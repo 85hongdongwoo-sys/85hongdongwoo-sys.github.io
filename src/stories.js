@@ -1,3 +1,4 @@
+import { MORE_STORIES } from './stories_more.js';
 // Artist stories: short, original biographies that link to each artist's works and products.
 export const STORIES = [
   {
@@ -123,4 +124,5 @@ export const STORIES = [
     },
   },
 ];
+STORIES.push(...MORE_STORIES);
 export const STORY_BY = Object.fromEntries(STORIES.map((s) => [s.slug, s]));
