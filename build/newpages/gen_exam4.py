@@ -100,7 +100,7 @@ for(var i=0;i<S.length;i++)$('#gm'+i).addEventListener('input',g);
 </script>""")
 PAGES.append(dict(slug='gumjeong', url='/ipsi/gumjeong.html', sec=('입시·시험', '/ipsi/'), crumb3=' › 검정고시', nosafe=True, warn='',
   name='검정고시 기출문제·합격 계산 (고졸·중졸·초졸 과목·일정)',
-  h1='검정고시 <b>기출·합격 계산</b>', lead='고졸·중졸·초졸 검정고시 기출문제 받는 곳, 과목 구성, 평균 60점 합격 판정을 한 곳에 모았어요. 과목 점수를 넣으면 합격 여부를 바로 알려 줘요.',
+  h1='검정고시 <b>기출·합격 계산</b>', lead='고졸·중졸·초졸 검정고시 기출문제 받는 곳, 과목 구성, 평균 60점 합격 판정을 한 곳에 모았어요. 과목 점수를 넣으면 합격 여부를 바로 알려 줘요. <a class="btn dl" href="/ipsi/gumjeong-gichul.html">▶ 기출 풀고 바로 채점 (초·중·고졸)</a>',
   desc='검정고시(고졸·중졸·초졸) 기출문제를 시·도 교육청에서 무료로 받는 법, 시험 과목과 연 2회 일정, 과목 60점·평균 60점 합격 기준을 정리했어요. 과목별 점수를 넣으면 평균과 합격 여부를 계산해 줘요.',
   tool=GUM_TOOL, rel=rel_for('/ipsi/gumjeong.html'),
   body=[
