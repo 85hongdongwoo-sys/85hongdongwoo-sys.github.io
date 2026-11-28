@@ -10,7 +10,8 @@
   ]).then(function (res) {
     var rows = res[0]; me = res[1].user; var membersOn = !res[1].off && res[1].user !== undefined;
     var A = {}; rows.forEach(function (r) { A[r.id] = { t: ko && r.tk ? r.tk : r.t, a: ko && r.ak ? r.ak : r.a, s: r.theme, w: r.w, h: r.h }; });
-    window.MA = { A: A, ORDER: rows.map(function (r) { return r.id; }), lang: lang, st: { unlocked: !!(me && me.plan === 'member') }, toast: toast, svg: function (id) { return '<img src="/img/' + id + '.jpg" alt="" loading="lazy">'; } };
+    window.MA = { A: A, ORDER: rows.map(function (r) { return r.id; }), lang: lang, st: { unlocked: !!(me && me.plan === 'member') }, toast: toast, SRC: {}, UP: [], svg: function (id) { return '<img src="' + (window.MA.SRC[id] || '/img/' + id + '.jpg') + '" alt="" loading="lazy">'; } };
+    fetch('/api/art.json?all=1').then(function (r) { return r.json(); }).then(function (all) { window.MA.ALL = all.map(function (r) { return { id: r.id, t: ko && r.tk ? r.tk : r.t, a: ko && r.ak ? r.ak : r.a, s: r.theme, w: r.w, h: r.h, k: [r.t, r.tk, r.a, r.ak].join(' ').toLowerCase().replace(/\s+/g, '') }; }); var n = document.getElementById('sArtN'); if (n) n.textContent = window.MA.ALL.length; }).catch(function () {});
     function render() {
       var h = location.hash.match(/^#\/studio\/([a-z]+)(?:\?d=(\d+))?/);
       var go = function () { app.innerHTML = Studio.html(h ? h[1] : (q.get('tool') || 'wallcal'), q.get('art')); Studio.mount(); addSave(); };

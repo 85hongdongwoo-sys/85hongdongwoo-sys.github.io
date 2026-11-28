@@ -166,6 +166,9 @@ window.Studio = (function () {
   function one() { return 1; }
   var MIXN = 24;
   function mixList() { var s = MA.A[o.art].s, l = MA.ORDER.filter(function (x) { return MA.A[x].s === s; }); l = l.filter(function (x) { return x !== o.art; }); l.unshift(o.art); return l.slice(0, MIXN); }
+  var Q = '';
+  function found() { var q = Q.toLowerCase().replace(/\s+/g, ''); if (!q || !MA.ALL) return null; var l = MA.ALL.filter(function (r) { return r.k.indexOf(q) > -1; }).slice(0, 40); l.forEach(function (r) { if (!MA.A[r.id]) MA.A[r.id] = { t: r.t, a: r.a, s: r.s, w: r.w, h: r.h }; }); return l.map(function (r) { return r.id; }); }
+  function artBtns() { var f = found(), l = f || (MA.UP || []).concat(picks().filter(function (x) { return (MA.UP || []).indexOf(x) < 0; })); if (f && !f.length) return '<p class="small" style="grid-column:1/-1">' + (ko() ? '찾는 명화가 없어요. 화가 이름이나 작품 이름을 다르게 적어 보세요.' : 'No artwork found. Try another title or artist name.') + '</p>'; return l.map(function (id) { return '<button class="sart" data-art="' + id + '" aria-pressed="' + (o.art === id) + '" aria-label="' + esc(MA.A[id].t) + '">' + MA.svg(id) + '</button>'; }).join(''); }
   function picks() { var l = MA.ORDER.filter(function (x, i) { return i % 9 === 0; }).slice(0, 19); if (l.indexOf(o.art) < 0) l.unshift(o.art); return l.slice(0, 20); }
   function used() { return mixList(); }
   var schT; function schedule() { clearTimeout(schT); schT = setTimeout(preview, 60); }
@@ -174,7 +177,7 @@ window.Studio = (function () {
   var cache = {};
   function img(id) {
     if (cache[id]) return cache[id];
-    var im = new Image(); im.src = '/img/' + id + '.jpg'; cache[id] = im; return im;
+    var im = new Image(); im.src = (MA.SRC && MA.SRC[id]) || '/img/' + id + '.jpg'; cache[id] = im; return im;
   }
   function ready() { return Promise.all(used().map(function (id) { var i = img(id); return i.complete && i.naturalWidth ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); })); }
   function cover(c, id, x, y, w, h) {
@@ -250,7 +253,7 @@ window.Studio = (function () {
   }
   function opts() {
     var t = cur(), f = t.fields, h = '';
-    h += '<span class="lbl">Artwork</span><div class="sarts">' + picks().map(function (id) { return '<button class="sart" data-art="' + id + '" aria-pressed="' + (o.art === id) + '" aria-label="' + esc(MA.A[id].t) + '">' + MA.svg(id) + '</button>'; }).join('') + '</div><p class="small">' + esc(MA.A[o.art].t) + ' · ' + esc(MA.A[o.art].a) + '</p><a class="small" href="' + (ko() ? '/ko' : '') + '/art" style="text-decoration:underline">' + (ko() ? '명화 ' + MA.ORDER.length + '점 모두 보기' : 'Browse all ' + MA.ORDER.length + ' artworks') + '</a>';
+    h += '<span class="lbl">Artwork</span><input type="search" id="sArtQ" autocomplete="off" value="' + esc(Q) + '" placeholder="' + (ko() ? '화가·작품 이름으로 찾기 (예: 고흐, 해바라기)' : 'Search by artist or title (e.g. Van Gogh)') + '" style="margin-bottom:8px"><div class="sarts" id="sArts">' + artBtns() + '</div><p class="small">' + esc(MA.A[o.art].t) + ' · ' + esc(MA.A[o.art].a) + '</p><a class="small" href="' + (ko() ? '/ko' : '') + '/art" style="text-decoration:underline">' + (ko() ? '명화 <span id="sArtN">' + (MA.ALL ? MA.ALL.length : MA.ORDER.length) + '</span>점 모두 보기' : 'Browse all <span id="sArtN">' + (MA.ALL ? MA.ALL.length : MA.ORDER.length) + '</span> artworks') + '</a>';
     h += '<label class="lbl" for="sSize">Size</label><select id="sSize" data-k="size">' + t.sizes.map(function (s, i) { return '<option value="' + i + '"' + (i == o.size ? ' selected' : '') + '>' + s[0] + '</option>'; }).join('') + '</select>';
     if (f.indexOf('title') > -1) h += '<label class="lbl" for="sTitle">Headline</label><input type="text" id="sTitle" data-k="title" maxlength="60" value="' + esc(o.title) + '" placeholder="Optional">';
     if (f.indexOf('sub') > -1) h += '<label class="lbl" for="sSub">Small line</label><input type="text" id="sSub" data-k="sub" maxlength="60" value="' + esc(o.sub) + '" placeholder="Optional">';
@@ -303,6 +306,15 @@ window.Studio = (function () {
   }
   window.addEventListener('afterprint', function () { document.body.classList.remove('printing'); });
 
+  function upload(file) {
+    if (!file) return; var rd = new FileReader();
+    rd.onload = function () { var im = new Image(); im.onload = function () {
+      var m = Math.min(1, 3000 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * m), h = Math.round(im.naturalHeight * m), cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h);
+      var id = 'u' + Date.now(); MA.SRC[id] = cv.toDataURL('image/jpeg', 0.92); MA.A[id] = { t: ko() ? '내 사진' : 'My photo', a: (file.name || '').replace(/\.[^.]+$/, '').slice(0, 40), s: 'mine', w: w, h: h }; MA.UP.unshift(id); o.art = id;
+      var so = document.getElementById('sopts'), y = window.scrollY; so.innerHTML = opts(); window.scrollTo(0, y); ready().then(preview);
+    }; im.src = rd.result; };
+    rd.readAsDataURL(file);
+  }
   function mount() {
     var root = document.querySelector('.studio'); if (!root) return;
     ready().then(function () { return document.fonts && document.fonts.load ? Promise.all(['600 20px "Playfair Display"', '600 20px "Cormorant Garamond"', '600 20px "Dancing Script"', '500 20px Inter'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : 0; }).then(preview);
@@ -316,6 +328,8 @@ window.Studio = (function () {
       preview();
     });
     root.addEventListener('input', function (e) {
+      if (e.target.id === 'sUp') { upload(e.target.files && e.target.files[0]); return; }
+      if (e.target.id === 'sArtQ') { Q = e.target.value; var g = document.getElementById('sArts'); if (g) g.innerHTML = artBtns(); return; }
       var el = e.target, k = el.dataset.k; if (!k) return;
       o[k] = el.type === 'checkbox' ? el.checked : (['size', 'year', 'count', 'scale'].indexOf(k) > -1 ? +el.value : el.value);
       if (k === 'size') o.page = Math.min(o.page, cur().pages(o) - 1);
