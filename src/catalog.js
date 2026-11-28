@@ -70,6 +70,26 @@ export async function pkParis(req, env) {
   return new Response(await r.text(), { status: r.status, headers: { 'content-type': 'application/json', ...CORS } });
 }
 
+// ---------- every artwork image used in catalog products (for the Studio picker search) ----------
+export async function pkWorks(env, ctx) {
+  const key = new Request('https://arttripstudio.com/__pkworks_v1');
+  const hit = await caches.default.match(key); if (hit) return hit;
+  const idx = await pkIndex(env); const chs = [...new Set(idx.filter((x) => x.k !== 'kids').map((x) => x.ch))];
+  const seen = new Set(), out = [];
+  for (const ch of chs) {
+    const d = (await env.VIDS.get('pk:ch:' + ch, { type: 'json', cacheTtl: 300 })) || {};
+    for (const it of Object.values(d)) {
+      if (!it || it.k === 'kids' || !Array.isArray(it.w)) continue;
+      for (const w of it.w) {
+        const u = w.v || w.u; if (!u || seen.has(u) || !w.t) continue; seen.add(u);
+        const src = /^https?:/.test(u) ? '/pi?u=' + encodeURIComponent(u) : u;
+        out.push({ u: src, t: w.t, a: w.a || '', W: w.W || 0, H: w.H || 0 });
+      }
+    }
+  }
+  const r = new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600' } });
+  ctx && ctx.waitUntil(caches.default.put(key, r.clone())); return r;
+}
 // ---------- image proxy (allow-listed museum hosts only) ----------
 export async function pkImg(url, ctx) {
   const u = url.searchParams.get('u') || '';
