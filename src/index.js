@@ -608,10 +608,12 @@ ${c.body.map((x) => `<p>${esc(x)}</p>`).join('')}<h2 class="h3">${t.whatYouGet}<
 }
 function pricing(lang, env) {
   const t = T[lang];
+  // subscriptions stay closed until member sign-in and the Polar webhook are configured, so nobody pays without getting the perks
+  const open = membersReady(env) && !!env.POLAR_WEBHOOK_SECRET;
   const plan = (k, price, per, link, best) => `<div class="plan${best ? ' best' : ''}">${best ? `<span class="tag">${t.bestValue}</span>` : ''}<b>${t[k]}</b><div class="pr">$${price}<small>${per}</small></div>
 <ul class="ul">${t.planPerks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${link ? `<a class="pill" href="${esc(link)}" data-polar-checkout>${t.subscribe}</a>` : `<span class="pill off">${t.soon}</span>`}</div>`;
   const body = `<section class="wrap sec center"><span class="lbl">${t.nav.pricing}</span><h1>${t.pricingTitle}</h1><p class="sub">${t.pricingSub}</p>
-<div class="plans">${plan('monthly', 9, t.perMonth, env.POLAR_SUB_MONTHLY)}${plan('yearly', 79, t.perYear, env.POLAR_SUB_YEARLY, true)}</div>${lang === 'ko' ? `<p class="small">${esc(T.ko.payNote)}</p>` : ''}</section>`;
+<div class="plans">${plan('monthly', 9, t.perMonth, open && env.POLAR_SUB_MONTHLY)}${plan('yearly', 79, t.perYear, open && env.POLAR_SUB_YEARLY, true)}</div>${lang === 'ko' ? `<p class="small">${esc(T.ko.payNote)}</p>` : ''}</section>`;
   return html(layout(lang, { title: `${t.nav.pricing} — ${t.site}`, desc: t.pricingSub, path: '/pricing', body }));
 }
 const INFO = {
