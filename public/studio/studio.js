@@ -167,7 +167,7 @@ window.Studio = (function () {
   var MIXN = 24;
   function mixList() { var s = MA.A[o.art].s, l = MA.ORDER.filter(function (x) { return MA.A[x].s === s; }); l = l.filter(function (x) { return x !== o.art; }); l.unshift(o.art); return l.slice(0, MIXN); }
   var Q = '';
-  function found() { var q = Q.toLowerCase().replace(/\s+/g, ''); if (!q || !MA.ALL) return null; var l = MA.ALL.filter(function (r) { return r.k.indexOf(q) > -1; }).slice(0, 40); l.forEach(function (r) { if (!MA.A[r.id]) MA.A[r.id] = { t: r.t, a: r.a, s: r.s, w: r.w, h: r.h }; }); return l.map(function (r) { return r.id; }); }
+  function found() { var q = Q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ''); if (!q || !MA.ALL) return null; var l = MA.ALL.filter(function (r) { return r.k.indexOf(q) > -1; }).slice(0, 40); l.forEach(function (r) { if (!MA.A[r.id]) MA.A[r.id] = { t: r.t, a: r.a, s: r.s, w: r.w, h: r.h }; }); return l.map(function (r) { return r.id; }); }
   function artBtns() { var f = found(), l = f || (MA.UP || []).concat(picks().filter(function (x) { return (MA.UP || []).indexOf(x) < 0; })); if (f && !f.length) return '<p class="small" style="grid-column:1/-1">' + (ko() ? '찾는 명화가 없어요. 화가 이름이나 작품 이름을 다르게 적어 보세요.' : 'No artwork found. Try another title or artist name.') + '</p>'; return l.map(function (id) { return '<button class="sart" data-art="' + id + '" aria-pressed="' + (o.art === id) + '" aria-label="' + esc(MA.A[id].t) + '">' + MA.svg(id) + '</button>'; }).join(''); }
   function picks() { var l = MA.ORDER.filter(function (x, i) { return i % 9 === 0; }).slice(0, 19); if (l.indexOf(o.art) < 0) l.unshift(o.art); return l.slice(0, 20); }
   function used() { return mixList(); }
