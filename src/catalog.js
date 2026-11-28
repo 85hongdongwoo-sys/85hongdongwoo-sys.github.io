@@ -203,11 +203,14 @@ function mock(it, lang) {
 const card = (it, lang, L, esc) => `<a class="pcard" href="${L(lang, '/shop/c/' + it.s)}"><div class="pimg">${["cal", "planner", "prints", "cards", "budget"].includes(it.k) ? mock(it, lang) : `<img src="${pi(it.v)}" alt="${esc((it[lang] || it.en).name)}" loading="lazy">`}</div><b>${esc((it[lang] || it.en).name)}</b><span>${esc(KIND[it.k][lang])}</span><em>$${it.p}</em></a>`;
 
 // ---------- shop front: catalogue sections ----------
+export async function pkKidsCards(lang, env, h) {
+  const { L, esc } = h; const all = await pkIndex(env);
+  return all.filter((x) => x.k === 'kids').map((x) => card(x, lang, L, esc)).join('');
+}
 export async function pkShopTop(lang, env, h) {
   const { L, esc } = h; const ko = lang === 'ko', ja = lang === 'ja';
   const all = await pkIndex(env); if (!all.length) return '';
   const S = [
-    ['kids', KIND.kids[lang], (x) => x.k === 'kids', '?k=kids'],
     ['korea', ko ? '한국 명화 (이중섭·김홍도·신윤복…)' : ja ? '韓国の名画（イ・ジュンソプ、キム・ホンド…）' : 'Korean masterpieces', (x) => x.s.startsWith('korean-'), '?c=korea'],
     ['paris', ko ? '파리 시립미술관 명화' : ja ? 'パリ市立美術館の名画' : 'Paris Musées masterpieces', (x) => x.s.startsWith('paris-'), '?c=paris'],
     ['pbn', KIND.pbn[lang], (x) => x.k === 'pbn', '?k=pbn'],
