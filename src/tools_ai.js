@@ -268,7 +268,7 @@ export function aiPage(lang, tool, { layout, html, L }) {
   const other = tool === 'color' ? TX.art : TX.color;
   const body = `<section class="wrap sec ait" id="ait" data-tool="${tool}" data-lang="${lang}">
 <span class="lbl">${lang === 'ko' ? 'AI 도구' : lang === 'ja' ? 'AIツール' : 'AI tools'}</span><h1>${o('h1')}</h1><p class="sub">${o('sub')}</p>
-<div class="ait-tabs"><a href="${L(lang, TX.color.path)}"${tool === 'color' ? ' aria-current="page"' : ''}>${TX.color.h1[lang]}</a><a href="${L(lang, TX.art.path)}"${tool === 'art' ? ' aria-current="page"' : ''}>${TX.art.h1[lang]}</a></div>
+<div class="ait-tabs"><a href="${L(lang, TX.color.path)}"${tool === 'color' ? ' aria-current="page"' : ''}>${TX.color.h1[lang]}</a><a href="${L(lang, TX.art.path)}"${tool === 'art' ? ' aria-current="page"' : ''}>${TX.art.h1[lang]}</a><a href="${L(lang, '/tools/photo-paint-by-number')}">${lang === 'ko' ? '사진으로 번호 색칠 도안' : lang === 'ja' ? '写真から数字ぬり絵' : 'Photo to paint-by-number'}</a></div>
 <div id="ait-app"><noscript>JavaScript</noscript></div>
 <p class="small ait-foot"><a href="${L(lang, other.path)}">${other.h1[lang]} →</a></p></section>
 <script>window.AIT_STYLES=${JSON.stringify(styles)};</script><script src="/js/ai-tools.js?v=2" defer></script>`;

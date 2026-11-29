@@ -7,7 +7,7 @@ import { memdb } from './memdb.js';
 import { STORIES, STORY_BY } from './stories.js';
 const fillJa = (o, d = 0) => { if (!o || typeof o !== 'object' || d > 6) return; if (Array.isArray(o)) { o.forEach((x) => fillJa(x, d + 1)); return; } if ('en' in o && 'ko' in o && !('ja' in o)) o.ja = o.en; for (const k of Object.keys(o)) if (k !== 'ja') fillJa(o[k], d + 1); };
 import { api, currentUser, membersReady } from './auth.js';
-import { aiApi, aiPage, aiBanner } from './tools_ai.js';
+import { aiApi, aiPage, aiBanner, AI_PATHS } from './tools_ai.js';
 export { AiQuota } from './tools_ai.js';
 import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows } from './catalog.js';
 import { toolPbn, TOOL_PBN_PATH } from './tools_pbn.js';
@@ -677,7 +677,7 @@ async function sitemapPart(url, env, kind, lg, n) {
   let paths = [];
   if (kind === 'pages' && lg === 'ja') { paths = [...(await pkPaths(env)), TOOL_PBN_PATH]; }
   else if (kind === 'pages') {
-    paths = ['/', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', TOOL_PBN_PATH, '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];
+    paths = ['/', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', TOOL_PBN_PATH, ...AI_PATHS, '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];
     paths.push(...(await pkPaths(env)));
     const artists = await all(env, 'SELECT artist_slug s, COUNT(*) c FROM artworks GROUP BY artist_slug HAVING c >= 2');
     paths.push(...artists.map((a) => '/artist/' + a.s));
