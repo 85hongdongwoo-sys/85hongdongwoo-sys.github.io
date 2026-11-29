@@ -591,7 +591,7 @@ function shop(lang, top = '', kids = '') {
     G('kids', 'Kids coloring books', '어린이 컬러링북', 'こどものぬりえ'),
     G('learn', 'Workbooks (math with a little art)', '학습 워크북 (수학 + 미술)', 'ワークブック（算数＋アート）'),
     G('seniors', 'Brain-game books for seniors', '어르신 두뇌활동 책', 'シニアの脳トレ本'),
-    G('art', 'Masterpiece paint-by-number & drawing', '명화 숫자 색칠(PBN)·따라 그리기', '名画の数字ぬり（PBN）・模写'),
+    G('art', 'Paint a masterpiece (numbered acrylic patterns)', '명화 그리기 (아크릴 번호 도안)', '名画を描く（アクリル番号図案）'),
     G('planners', 'Planners, calendars & cards', '플래너·달력·카드', 'プランナー・カレンダー・カード'),
     G('craft', 'Junk journal & paper', '정크저널·종이', 'ジャンクジャーナル・紙もの'),
     ['tools', ko ? '무료 디자인 도구' : ja ? '無料デザインツール' : 'Free design tools', []],
