@@ -1,4 +1,5 @@
 """공무원·임용 기출 페이지 생성 (배포 때 실행, gen_exams.py 다음).
+import os
 - /ipsi/gongmuwon/            공무원 기출 허브 (시험별)
 - /ipsi/gongmuwon/<slug>.html 시험별: 연도 × 과목 × 책형, 정답 공개 여부, 공식 페이지 받는 법
 - /ipsi/imyong/               임용 기출 허브 (학년도별)
@@ -344,19 +345,15 @@ JAG_TIME = {
     # 공인중개사: 1차 2과목 80문항 100분 / 2차 1교시 2과목 80문항 100분 / 2차 2교시 1과목 40문항 50분
     'junggaesa': (lambda c, kyo: (40, 50) if (c == '2' and kyo == '2') else (80, 100)),
 }
-# 사이트 안에 미러한 문제지 PDF(같은 도메인 → OMR에서 인라인으로 바로 열림). gId→(경로, {파일명})
-LOCAL_PDF = {
-    '08': ('/ipsi/exam-pdf/junggaesa/', {
-        '2244815_1.pdf', '2244815_2.pdf', '2244815_3.pdf',  # 2025 제36회 (1·2차)
-        '2230817_1.pdf', '2208340_1.pdf', '2205267_1.pdf', '2200691_1.pdf',  # 2024~2021 1차
-    }),
-}
+# 사이트 안에 미러한 문제지 PDF(같은 도메인 → OMR에서 인라인으로 바로 열림). gId→경로.
+# overlay에 파일이 실제로 있으면 자동으로 같은 도메인 경로를 쓴다(미러만 추가하면 됨).
+_OVL = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'overlay')
+LOCAL_PDF = {'08': '/ipsi/exam-pdf/junggaesa/'}
 def local_pdf(g, url):
-    m = LOCAL_PDF.get(g)
-    if not m or not url: return None
-    base, names = m
+    base = LOCAL_PDF.get(g)
+    if not base or not url: return None
     fn = url.rsplit('/', 1)[-1]
-    return base + fn if fn in names else None
+    return base + fn if os.path.exists(_OVL + base + fn) else None
 def qurl(g, f):
     name, path, seq = f
     return f'{QN}/cst003.do?id=cst00302s01&gSite=L&gId={g}&fileCode=R001&filePath={urllib.parse.quote(path)}&fileName={urllib.parse.quote(name)}&fileSeq={seq}'
