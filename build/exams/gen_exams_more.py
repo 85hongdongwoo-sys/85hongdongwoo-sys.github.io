@@ -339,6 +339,21 @@ QSLUG = {'07': 'gamaeng', '64': 'gamjeongsa', '60': 'gamjeong-pyeongga', '63': '
          '33': 'sobang-anjeon-gyoyuk', '73': 'sonhae-pyeongga', '72': 'susanmul-pumjil', '54': 'jeongsu-siseol', '59': 'jutaek-gwanri',
          '67': 'cheongsonyeon-sangdam', '66': 'cheongsonyeon-jido', '36': 'hangugeo-gyoyuk', '31': 'haengjeongsa', '39': 'hotel-gyeongyeong',
          '38': 'hotel-gwanri', '41': 'hotel-service'}
+# 종목별 (차수,교시)→(문항수, 제한시간 분). 정확히 아는 종목만; 모르면 OMR 기본값(사용자가 조정).
+JAG_TIME = {
+    # 공인중개사: 1차 2과목 80문항 100분 / 2차 1교시 2과목 80문항 100분 / 2차 2교시 1과목 40문항 50분
+    'junggaesa': (lambda c, kyo: (40, 50) if (c == '2' and kyo == '2') else (80, 100)),
+}
+# 사이트 안에 미러한 문제지 PDF(같은 도메인 → OMR에서 인라인으로 바로 열림). gId→(경로, {파일명})
+LOCAL_PDF = {
+    '08': ('/ipsi/exam-pdf/junggaesa/', {'2244815_1.pdf', '2244815_2.pdf', '2244815_3.pdf'}),
+}
+def local_pdf(g, url):
+    m = LOCAL_PDF.get(g)
+    if not m or not url: return None
+    base, names = m
+    fn = url.rsplit('/', 1)[-1]
+    return base + fn if fn in names else None
 def qurl(g, f):
     name, path, seq = f
     return f'{QN}/cst003.do?id=cst00302s01&gSite=L&gId={g}&fileCode=R001&filePath={urllib.parse.quote(path)}&fileName={urllib.parse.quote(name)}&fileSeq={seq}'
@@ -520,7 +535,23 @@ def qnet_pages(Q):
                     lab = f'{c}차 시험' + (f' {kyo}교시' if kyo else '') + (f' {h}형' if h else '') + ' 문제지'
                 else:
                     lab = r['title']
-                rows.append(f'<li><div><b>{E(lab)}</b><small>큐넷 게시 {GE.fmt_date(r["date"])} · 원제목: {E(r["title"])}</small></div><span class="ql">{btns(r["files"])}</span></li>')
+                # 이 문제지(릴리스 PDF)로 바로 OMR 열어 풀고 채점하는 버튼 (A형 우선)
+                _pu = None
+                for _f in r['files']:
+                    _pm = PM.get(_f[2])
+                    if _pm:
+                        _pick = _pm[0][1]
+                        for _l, _uu in _pm:
+                            if 'A형' in _l or 'A' == _l.strip()[-1:]:
+                                _pick = _uu; break
+                        _pu = _pick; break
+                if _pu: _pu = local_pdf(g, _pu) or _pu  # 미러 PDF면 같은 도메인으로(인라인 렌더)
+                _snm = f'{y}년' + (f' 제{n}회' if n else '') + f' {q} ' + lab.replace(' 문제지', '')
+                _nn, _tt = JAG_TIME.get(slug, lambda *_: (None, None))(c, kyo)
+                _ext = (f' data-n="{_nn}"' if _nn else '') + (f' data-t="{_tt}"' if _tt else '')
+                _solve = (f'<a class="btn omr-solve omr-go" data-pdf="{E(_pu)}" data-c="5"{_ext} data-name="{E(_snm)}" '
+                          f'title="문제지가 바로 열리고, 시간 재며 풀면 자동 채점돼요">▶ 시험풀기</a>') if _pu else ''
+                rows.append(f'<li><div><b>{E(lab)}</b><small>큐넷 게시 {GE.fmt_date(r["date"])} · 원제목: {E(r["title"])}</small></div><span class="ql">{_solve}{btns(r["files"])}</span></li>')
             lis += f'<h3 class="qy" id="y{y}{n}">{E(head)}</h3><ul class="qa">{"".join(rows)}</ul>'
         zipnote = '묶음 파일(ZIP)은 압축을 풀면 교시별 PDF가 들어 있어요. ' if any(f[0].lower().endswith('.zip') and not PM.get(f[2]) for r in rs for f in r['files']) else '버튼을 누르면 교시별 PDF가 바로 열려요. '
         qi_html, qi_names = qinfo_sections(g)
@@ -537,11 +568,12 @@ def qnet_pages(Q):
               (f'{q} 정답은 어디서 보나요?', '정답(가답안·최종정답)은 시험이 끝난 뒤 큐넷 ‘가답안/최종정답 공개’ 메뉴에 일정 기간 올라와요.')]
         main = (f'<header class="top hub">{cr}<h1>{E(q)} 기출문제 PDF</h1><p class="lead">{lo}년부터 {hi}년까지 {E(q)} 시험 문제지 {len(groups)}회분({sum(len(r["files"]) for r in rs)}개 파일)을 연도·회차별로 모았어요.' + (f' 제{min(rounds)}회부터 제{max(rounds)}회까지 들어 있어요.' if rounds else '') + ' 버튼을 누르면 큐넷 공식 파일이 바로 내려받아져요.</p>'
                 f'<p class="gc-ans">{zipnote}' + ('<a href="#job"><b>하는 일·연봉 보기</b></a>. ' if car_html else '') + ('<a href="#info"><b>시험과목·합격기준·시험일정 보기</b></a>. ' if qi_html else '') + f'출처: 한국산업인력공단 큐넷(Q-Net), 공공누리 제1유형 ({GE.fmt_date(Q["checked"])} 확인).</p></header>'
-                + car_html +
+                + car_html + GE.OMR_DOCK +
+                '<style>.ql{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ql .omr-solve{order:-1;background:#16A34A!important;color:#fff!important;border-color:#15803D!important;font-weight:700}.ql .omr-solve:hover{background:#15803D!important;color:#fff!important}</style>'
                 f'<section class="card"><h2>{E(q)} 연도별 기출문제</h2><p class="qyi">{"".join(yidx)}</p>{lis}</section>' + qi_html + faq_html(qa) +
                 '<section class="card"><h2>다른 자격증 기출</h2><p class="gc-nav"><a href="/ipsi/jagyeok/">자격증 기출 전체</a><a href="/ipsi/gongmuwon/">공무원 기출</a><a href="/ipsi/gumjung/">검정고시 기출</a></p></section>')
         ld = [crld, faq_ld(qa), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": SITE + path, "description": desc, "inLanguage": "ko"}]
-        made.append(page(path, title + ' | 홍라이프 도구', desc, XCSS + main, ld))
+        made.append(page(path, title + ' | 홍라이프 도구', desc, XCSS + main, ld, GE.OMR_DOCK_JS))
         cards.append((q, slug, lo, hi, len(rs)))
     path = '/ipsi/jagyeok/'
     title = '자격증 기출문제 PDF 모음 (공인중개사·주택관리사·사회복지사1급 등 국가전문자격)'
