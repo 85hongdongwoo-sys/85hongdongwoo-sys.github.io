@@ -69,6 +69,9 @@ jobs:
         run: |
           python3 build/hide_sections.py _site
           python3 build/patch_track.py _site || true
+      - name: 도구 가이드 글 (매일 2개, /today/ — 메인에는 안 걸음)
+        continue-on-error: true
+        run: python3 build/today/gen_today.py _site
       - name: 저장·공유 바 (블로그·즐겨찾기·X·스레드 등, 스크롤하면 따라다님)
         run: python3 build/patch_dock.py _site
       - name: 유사도 5% 미만 페이지만 검색에 남기기 (data-sim keep 목록)
