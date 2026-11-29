@@ -202,7 +202,7 @@ export async function aiApi(p, req, env) {
   // 1) safety: keywords → language model (translate + classify) → Llama Guard
   const kw = keywordCheck(raw); if (kw) return J({ error: 'blocked', reason: kw }, 422, hdr);
   let prep;
-  try { prep = await prepare(env, raw); } catch (e) { return J({ error: 'busy', detail: test ? String(e.message || e) : undefined }, 503, hdr); }
+  try { prep = await prepare(env, raw); } catch (e) { const em = String(e && e.message || e); return J({ error: /4006|neuron/i.test(em) ? 'global' : 'busy', detail: test ? em : undefined }, 503, hdr); }
   if (!prep.ok) return J({ error: 'blocked', reason: prep.reason || 'other' }, 422, hdr);
   const subj = prep.en || raw;
   const kw2 = keywordCheck(subj); if (kw2) return J({ error: 'blocked', reason: kw2 }, 422, hdr);
@@ -233,11 +233,11 @@ export async function aiApi(p, req, env) {
     if (!q.ok) return J({ error: q.code, limit: q.limit, wait: q.wait, member: w.member }, 429, hdr);
   }
   let img;
-  try { img = await runImage(env, model, { prompt, width, height, seed, steps, guidance }); }
+  try { const args = { prompt, width, height, seed, steps, guidance }; try { img = await runImage(env, model, args); } catch (e1) { if (!/3043|internal|timeout|capacity|overload/i.test(String(e1 && e1.message || e1))) throw e1; await new Promise((ok) => setTimeout(ok, 1500)); img = await runImage(env, model, args); } }
   catch (e) {
     if (!test) await stub.refund({ day, keys: w.keys, neurons });
     const msg = String(e && e.message || e);
-    return J({ error: /neuron|quota|limit|429|capacity/i.test(msg) ? 'global' : 'busy', detail: test ? msg : undefined }, 503, hdr);
+    return J({ error: /4006|neuron|daily free allocation/i.test(msg) ? 'global' : 'busy', detail: test ? msg : undefined }, 503, hdr);
   }
   const used = test ? 0 : (await stub.peek({ day, k: w.keys[0].k, ...limits(env) })).used;
   return new Response(img, { headers: { 'content-type': mime(img), 'cache-control': 'no-store', 'x-ai-used': String(used), 'x-ai-limit': String(w.per), 'x-ai-seed': String(seed), 'x-ai-model': model.split('/').pop(), 'x-ai-size': width + 'x' + height, 'x-ai-prompt': encodeURIComponent(subj).slice(0, 1500), 'x-ai-neurons': String(neurons), ...hdr } });
