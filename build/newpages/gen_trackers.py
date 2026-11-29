@@ -305,6 +305,109 @@ function render(){
 render();
 })();"""
 
+# ─────────────────────────────────────────── 5) 집중 잠금 (폰 내려놓기)
+FOCUS_HTML = TKCSS + """
+<style>
+.fk-stage{position:fixed;inset:0;z-index:9999;background:#0E1526;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font-family:inherit}
+.fk-stage.on{display:flex}
+.fk-ring{width:208px;height:208px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#22C55E 0deg,rgba(255,255,255,.12) 0deg)}
+.fk-ring>span{display:flex;align-items:center;justify-content:center;width:176px;height:176px;border-radius:50%;background:#0E1526;font-size:76px;line-height:1;transition:font-size .4s}
+.fk-time{font-size:62px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px;margin-top:4px}
+.fk-ph{font-size:15px;color:#9FB0CC}
+.fk-leave{font-size:13px;color:#F59E0B;min-height:18px;font-weight:700}
+.fk-giveup{margin-top:18px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:12px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.fk-done{font-size:19px;font-weight:800}
+@media(max-width:520px){.fk-time{font-size:50px}.fk-ring{width:180px;height:180px}.fk-ring>span{width:150px;height:150px;font-size:64px}}
+</style>
+<div class="tk" id="tk">
+ <div class="tk-card">
+  <h2 class="tk-h">얼마나 집중할까요?</h2>
+  <div class="tk-row" id="fkProto"></div>
+  <div class="tk-row" id="fkCustom" style="margin-top:10px;display:none">
+   <label class="tk-sub">직접 입력(분)</label>
+   <input class="tk-in" id="fkMin" type="number" min="1" max="240" value="30" style="width:120px">
+  </div>
+  <label class="tk-row" style="margin-top:14px;gap:8px;cursor:pointer;align-items:flex-start">
+   <input type="checkbox" id="fkStrict" checked style="margin-top:3px">
+   <span class="tk-sub">엄격 모드 — 집중 중 다른 앱·화면으로 나가면 ‘이탈’로 잡히고, 이탈 없이 끝내야 성공으로 기록돼요</span>
+  </label>
+  <div class="tk-row" style="margin-top:14px"><button class="tk-btn" id="fkStart">집중 시작 · 전체화면 잠금</button></div>
+  <p class="tk-note">타이머가 화면 전체를 덮어요. 끝까지 버티면 🌳 완성! 중간에 나가면 바로 들키고, 식물이 시들어요.</p>
+ </div>
+ <div class="tk-card">
+  <h2 class="tk-h">집중 기록</h2>
+  <div class="tk-stats" id="fkStats"></div>
+  <p class="tk-sub" style="margin:14px 0 0">최근 7일 집중 시간(분)</p>
+  <div class="tk-bars" id="fkBars"></div>
+  <div class="tk-lbl" id="fkLbl"></div>
+  <ul class="tk-log" id="fkLog"></ul>
+  <div class="tk-row" style="margin-top:12px">
+   <button class="tk-btn gh" id="fkCsv">CSV 내보내기</button>
+   <button class="tk-btn gh" id="fkClr">전체 지우기</button>
+  </div>
+ </div>
+</div>
+<div class="fk-stage" id="fkStage" aria-hidden="true">
+ <div class="fk-ring" id="fkRing"><span id="fkEmoji">🌱</span></div>
+ <div class="fk-time" id="fkTime">00:00</div>
+ <div class="fk-ph" id="fkPh">집중 시작</div>
+ <div class="fk-leave" id="fkLeave"></div>
+ <button class="fk-giveup" id="fkGiveup">집중 끝내기</button>
+</div>"""
+
+FOCUS_JS = JSLIB + r"""
+(function(){
+var K='hl_focus_v1';
+var P=[{k:'25분',m:25},{k:'50분',m:50},{k:'90분',m:90},{k:'직접',m:0}];
+var db=LS.g(K,{min:25,logs:[]});
+var run=null,timer=null,wake=null;
+var stage=$('#fkStage'),ring=$('#fkRing'),emo=$('#fkEmoji'),tEl=$('#fkTime'),phEl=$('#fkPh'),lvEl=$('#fkLeave');
+var pr=$('#fkProto');P.forEach(function(p){var b=document.createElement('button');b.className='tk-chip';b.textContent=p.k;b.setAttribute('aria-pressed',(db.min===p.m&&p.m)?'true':'false');b.onclick=function(){$$('.tk-chip',pr).forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');if(p.m===0){$('#fkCustom').style.display='flex';db.min=+$('#fkMin').value||30}else{$('#fkCustom').style.display='none';db.min=p.m}LS.s(K,db)};pr.appendChild(b)});
+$('#fkMin').oninput=function(){db.min=+this.value||30;LS.s(K,db)};
+function plant(p,wil){if(wil)return'🥀';if(p>=1)return'🌳';if(p>=.66)return'🌳';if(p>=.33)return'🌿';return'🌱'}
+function mmss(s){var m=Math.floor(s/60);return pad(m)+':'+pad(Math.floor(s%60))}
+function phase(f){if(f<.15)return'워밍업 — 숨 고르고 시작해요';if(f<.6)return'집중 흐름을 타는 중';if(f<.9)return'깊은 집중 구간 💪';return'마지막 스퍼트!'}
+function paintStage(){if(!run)return;var el=(Date.now()-run.start)/1000,rem=Math.max(0,run.sec-el),f=Math.min(el/run.sec,1);
+ tEl.textContent=mmss(rem);phEl.textContent=phase(f);
+ ring.style.background='conic-gradient(#22C55E '+(f*360)+'deg,rgba(255,255,255,.12) 0deg)';
+ emo.textContent=plant(f,run.leaves>0);emo.style.fontSize=(64+f*40)+'px';
+ lvEl.textContent=run.leaves>0?('이탈 '+run.leaves+'회 — 식물이 시들었어요'):'';
+ if(rem<=0)complete()}
+function reqWake(){try{if('wakeLock'in navigator)navigator.wakeLock.request('screen').then(function(w){wake=w},function(){})}catch(e){}}
+function relWake(){try{if(wake){wake.release();wake=null}}catch(e){}}
+function onVis(){if(!run)return;if(document.hidden){if(run.strict){run.leaves++;toast('집중이 깨졌어요! 돌아와요 🌱');paintStage()}}else{reqWake()}}
+function start(){var sec=(db.min||25)*60;run={start:Date.now(),sec:sec,leaves:0,strict:$('#fkStrict').checked};
+ stage.classList.add('on');stage.setAttribute('aria-hidden','false');
+ try{var r=stage.requestFullscreen||stage.webkitRequestFullscreen;if(r)r.call(stage).catch(function(){})}catch(e){}
+ reqWake();document.addEventListener('visibilitychange',onVis);
+ if(timer)clearInterval(timer);timer=setInterval(paintStage,1000);paintStage();toast('집중 시작! 폰 내려놓아요 🌳')}
+function cleanup(){if(timer){clearInterval(timer);timer=null}relWake();document.removeEventListener('visibilitychange',onVis);
+ stage.classList.remove('on');stage.setAttribute('aria-hidden','true');
+ try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){})}catch(e){}}
+function record(min,leaves,success){db.logs.push({ts:Date.now(),min:Math.round(min),leaves:leaves,success:success});LS.s(K,db);render()}
+function complete(){var el=(Date.now()-run.start)/1000/60;var lv=run.leaves;cleanup();record(run.sec/60,lv,lv===0);run=null;
+ setTimeout(function(){toast(lv===0?'완성! 나무를 키웠어요 🌳🎉':'끝까지 버텼어요! (이탈 '+lv+'회)')},100)}
+$('#fkGiveup').onclick=function(){if(!run)return;var el=(Date.now()-run.start)/1000/60;var lv=run.leaves;cleanup();record(el,lv,false);run=null;toast('이번엔 여기까지 — '+Math.round(el)+'분 집중')};
+$('#fkStart').onclick=start;
+$('#fkCsv').onclick=function(){var r=['일시,집중(분),이탈,성공'];db.logs.forEach(function(l){r.push([new Date(l.ts).toLocaleString('ko-KR'),l.min,l.leaves,l.success?'O':'X'].join(','))});dl('집중기록.csv',r.join('\n'))};
+$('#fkClr').onclick=function(){if(confirm('모든 집중 기록을 지울까요? 되돌릴 수 없어요.')){db.logs=[];LS.s(K,db);render();toast('지웠어요')}};
+function render(){
+ var logs=db.logs;var okDays=logs.filter(function(l){return l.success}).map(function(l){return iso(new Date(l.ts))});
+ var td=iso(),todayMin=logs.filter(function(l){return iso(new Date(l.ts))===td}).reduce(function(a,l){return a+l.min},0);
+ var done=logs.filter(function(l){return l.success}).length;
+ $('#fkStats').innerHTML='<div class="tk-stat"><b>'+streak(okDays)+'일</b><span>연속 집중</span></div>'+
+  '<div class="tk-stat"><b>'+todayMin+'분</b><span>오늘 집중</span></div>'+
+  '<div class="tk-stat"><b>'+done+'회</b><span>완성</span></div>'+
+  '<div class="tk-stat"><b>'+logs.length+'회</b><span>전체 시도</span></div>';
+ var day=[],lbl=[];for(var i=6;i>=0;i--){var d=addDays(td,-i);day.push(logs.filter(function(l){return iso(new Date(l.ts))===d}).reduce(function(a,l){return a+l.min},0));lbl.push(new Date(d+'T00:00:00').getDate())}
+ var mx=Math.max(60,Math.max.apply(null,day.concat([1])));
+ $('#fkBars').innerHTML=day.map(function(v){return '<div style="height:'+(v/mx*100)+'%;background:'+(v?'#2563EB':'#E5E8EC')+'" title="'+v+'분"></div>'}).join('');
+ $('#fkLbl').innerHTML=lbl.map(function(x){return '<span>'+x+'</span>'}).join('');
+ $('#fkLog').innerHTML=logs.slice(-8).reverse().map(function(l){return '<li><span class="tk-sub">'+kdate(iso(new Date(l.ts)))+'</span><b>'+l.min+'분</b><span class="tk-sub">'+(l.success?'성공 🌳':'이탈 '+l.leaves+'회')+'</span></li>'}).join('');
+}
+render();
+})();"""
+
 def body_rel(items, cur):
     li = ''.join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (u, t, d) for u, t, d in items if u != cur)
     return '<section class="card rel"><h2>다른 기록·습관 도구</h2><ul>' + li + '</ul></section>'
@@ -314,6 +417,7 @@ TRK = [
     ('/life/fasting-timer.html', '간헐적 단식 타이머', '16:8·OMAD 공복 시간 실시간 측정'),
     ('/life/gratitude-journal.html', '감사 일기', '하루 세 가지 감사 기록'),
     ('/life/sleep-tracker.html', '수면 일기', '취침·기상 기록, 수면 시간 자동 계산'),
+    ('/life/focus-lock.html', '집중 잠금 (폰 내려놓기)', '전체화면 집중 타이머·이탈 감지·식물 키우기'),
 ]
 
 PAGES = [
@@ -376,6 +480,22 @@ PAGES = [
        ('권장 수면 시간은 얼마인가요?','성인 기준 보통 7~9시간이 권장돼요. 다만 적정 수면은 사람마다 다르니 참고용으로 보세요.')],
   rel=body_rel(TRK, '/life/sleep-tracker.html'),
   src='<li><a href="https://health.kdca.go.kr/" rel="noopener" target="_blank">국가건강정보포털 (질병관리청)</a> — 수면·건강 생활 정보</li>'),
+
+ dict(slug='focus-lock', url='/life/focus-lock.html', sec=SEC, crumb3=' › 집중 잠금', nosafe=True, warn='',
+  name='집중 잠금 (폰 내려놓기) — 전체화면 집중 타이머',
+  desc='집중 시작을 누르면 화면 전체가 타이머로 잠기는 집중 잠금 도구. 중간에 다른 앱으로 나가면 이탈 감지, 끝까지 버티면 식물 완성. 포모도로·공부 타이머, 연속일 기록까지.',
+  h1='집중 잠금 <b>폰 내려놓기 타이머</b>',
+  lead='집중 시작을 누르면 화면 전체가 타이머로 잠겨요. 중간에 나가면 바로 들키고, 끝까지 버티면 식물이 자라요.',
+  tool=(FOCUS_HTML, FOCUS_JS),
+  body=[('이 도구로 폰이 진짜 잠기나요?','<p>웹 페이지는 보안상 폰 자체나 다른 앱(카톡·유튜브 등)을 강제로 막을 수 없어요. 대신 이 도구는 <b>전체화면으로 타이머가 화면을 덮고</b>, 집중 중 다른 앱·화면으로 <b>나가는 순간을 감지</b>해 ‘이탈’로 기록해요. "나가면 바로 들키고 식물이 시든다"는 장치로, 스스로 폰을 내려놓게 돕는 <b>집중 잠금·공부 타이머</b>예요.</p>'),
+        ('이렇게 쓰세요','<p>① 집중 시간(25·50·90분 또는 직접)을 고르고 ② <b>집중 시작</b>을 누르면 화면이 타이머로 잠겨요. 가운데 식물(🌱→🌳)이 시간에 따라 자라고, 화면도 꺼지지 않아요. ③ 끝까지 버티면 <b>성공</b>으로 기록되고, 중간에 다른 앱으로 나가면 <b>이탈</b>로 잡혀요. 포모도로처럼 25분씩 반복해도 좋아요.</p>'),
+        ('기록과 동기부여','<p>집중을 마치면 <b>연속 집중일(스트릭)</b>, 오늘 집중한 시간, 완성 횟수, 최근 7일 그래프가 쌓여요. 열품타·포레스트처럼 "오늘도 이어 가자"는 힘이 생겨요. 기록은 이 브라우저에만 저장되고 <b>CSV 내보내기</b>로 백업할 수 있어요.</p>')],
+  faq=[('정말로 다른 앱을 못 쓰게 막아 주나요?','아니요. 웹에서는 강제 차단이 불가능해요. 대신 다른 앱·화면으로 나가는 순간을 감지해 이탈로 기록해, 스스로 안 나가게 만드는 방식이에요. 완전 차단이 필요하면 아이폰 ‘집중 모드/스크린타임’, 안드로이드 ‘디지털 웰빙’을 함께 쓰세요.'),
+       ('화면이 중간에 꺼지지 않나요?','집중이 도는 동안 화면 꺼짐 방지(Wake Lock)를 사용해요. 기기·브라우저에 따라 지원이 다를 수 있어요.'),
+       ('엄격 모드가 뭔가요?','집중 중 다른 앱·화면으로 나가면 ‘이탈’로 세고, 이탈 없이 끝내야 성공으로 기록하는 모드예요. 끄면 이탈을 세지 않고 집중 시간만 기록해요.'),
+       ('포모도로로도 쓸 수 있나요?','네. 25분으로 맞추고 반복하면 포모도로가 돼요. 50·90분 딥워크(몰입)에도 좋아요.')],
+  rel=body_rel(TRK, '/life/focus-lock.html'),
+  src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/Screen_Wake_Lock_API" rel="noopener" target="_blank">Screen Wake Lock API — MDN</a> — 화면 꺼짐 방지 기술 문서</li>'),
 ]
 
 if __name__ == '__main__':
