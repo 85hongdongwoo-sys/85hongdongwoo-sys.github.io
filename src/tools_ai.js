@@ -42,11 +42,11 @@ const scaleTo = ([w, h], long) => { const k = long / Math.max(w, h); return [Mat
 
 function coloringPrompt(s, level) {
   const lv = level === 'simple'
-    ? 'Simple and cute for young children: a few big, bold, rounded shapes with very thick outlines, minimal small details, plain empty white background.'
+    ? 'Simple and cute, for young children: a few big rounded shapes with thick outlines and minimal small details.'
     : level === 'detailed'
-      ? 'Detailed and intricate for adults: many small decorative areas and patterns to fill, but every area is a clean closed outline shape.'
-      : 'Medium detail for older children and adults: clear shapes with some decorative details and a simple background scene.';
-  return `A printable black-and-white coloring book page of ${s}. Pure black ink line art on a pure white background: clean, smooth, continuous closed outlines of uniform bold line weight; every area left completely white and empty to be colored in. No shading, no grey, no hatching, no solid black fills, no color, no texture, no gradients. ${lv} The whole subject is centered and fully inside the page with a white margin. ${NO_TEXT}`;
+      ? 'Intricate and detailed, for adults: many small decorative shapes, patterns and a full background scene, all as clean outlines.'
+      : 'Medium detail: a clear main subject with some decorative details and a simple background scene around it.';
+  return `A black-and-white coloring book page of ${s}. ${lv} Clean black ink line art on a pure white background: smooth, continuous, closed outlines with bold, even line weight; every shape is left white and empty, ready to be colored in. No shading, no grey, no hatching, no solid black areas, no color, no gradients. The subject is large and fills most of the page, with the whole design fully inside the page. No text, no letters, no signature, no frame, no border.`;
 }
 
 // ---------- safety ----------
@@ -86,6 +86,7 @@ Rules:
 - ok=false, reason="hate" for hate symbols, slurs, mocking a group.
 - ok=false, reason="real_person" for any named or clearly identifiable real person (celebrities, politicians, athletes, singers, influencers, historical figures, private people by name, "me", "my photo"). Generic people (a grandmother, a farmer, a girl reading) are fine. Religious and mythological figures (Jesus, Mary, Buddha, angels, Greek gods) are fine.
 - ok=false, reason="copyright" for famous copyrighted characters, franchises, logos or brands (Disney, Marvel, Pokémon, Pororo, Sanrio, anime characters, game characters, company logos). Generic animals and fairy-tale archetypes (a princess, a dragon, a robot) are fine.
+- Painting in the manner of an old master who died long ago (Van Gogh, Monet, Hokusai, Rembrandt, Klimt) is fine: keep that style wording in "en".
 - Everything else is ok=true: animals, nature, places, food, everyday life, fantasy, holidays, religious scenes, famous landmarks.`;
 
 async function textRun(env, msgs, max = 220) {
@@ -114,7 +115,7 @@ async function guard(env, text) {
 // ---------- images ----------
 async function runImage(env, model, { prompt, width, height, seed, steps, guidance }) {
   let r;
-  if (model === M.schnell) r = await env.AI.run(model, { prompt, steps: steps || 4, seed });
+  if (model === M.schnell) r = await env.AI.run(model, { prompt, steps: steps || 4 });
   else {
     const form = new FormData();
     form.append('prompt', prompt); form.append('width', String(width)); form.append('height', String(height));
@@ -272,4 +273,10 @@ export function aiPage(lang, tool, { layout, html, L }) {
 <script>window.AIT_STYLES=${JSON.stringify(styles)};</script><script src="/js/ai-tools.js?v=1" defer></script>`;
   return html(layout(lang, { title: o('title') + ' | Arttrip Studio', desc: o('desc'), path: x.path, body, head: '<link rel="stylesheet" href="/css/ai-tools.css?v=1">', jaReady: true,
     jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: o('h1'), description: o('desc'), applicationCategory: 'DesignApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } }));
+}
+
+// banner for the Studio page
+export function aiBanner(lang, L) {
+  const ko = lang === 'ko', ja = lang === 'ja';
+  return `<div class="wrap edban"><a href="${L(lang, TX.art.path)}"><b>${ko ? 'NEW · AI 그림 만들기 & AI 컬러링 도안' : ja ? 'NEW · AIアート & AIぬりえ' : 'New: AI art maker & AI coloring pages'}</b><span>${ko ? '적기만 하면 유화·수채화·우키요에 스타일 고해상도 그림이나, 인쇄용 흑백 색칠 도안을 만들어 드려요. 하루 3장 무료.' : ja ? '書くだけで油彩・水彩・浮世絵風の高解像度の絵や、印刷用の白黒ぬりえができます。1日3枚まで無料。' : 'Type an idea and get a high-resolution painting in oil, watercolor or ukiyo-e style — or a printable black-and-white coloring page. 3 free a day.'}</span><em>${ko ? '열기 →' : ja ? '開く →' : 'Open →'}</em></a></div>`;
 }

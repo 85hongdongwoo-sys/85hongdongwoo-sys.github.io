@@ -82,6 +82,11 @@
     var x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(img, 0, 0, W, H);
     var d = x.getImageData(0, 0, W, H), p = d.data, N = W * H, bw = new Uint8Array(N), i;
     for (i = 0; i < N; i++) bw[i] = (p[i * 4] * 0.3 + p[i * 4 + 1] * 0.59 + p[i * 4 + 2] * 0.11) < 165 ? 1 : 0;
+    // remove a drawn page frame: long straight lines near the edges
+    var bandY = Math.round(H * 0.12), bandX = Math.round(W * 0.12), y0, x0, cnt, kill = [];
+    for (y0 = 0; y0 < H; y0++) { if (y0 >= bandY && y0 < H - bandY) continue; cnt = 0; for (x0 = 0; x0 < W; x0++) cnt += bw[y0 * W + x0]; if (cnt > W * 0.45) kill.push(['r', y0]); }
+    for (x0 = 0; x0 < W; x0++) { if (x0 >= bandX && x0 < W - bandX) continue; cnt = 0; for (y0 = 0; y0 < H; y0++) cnt += bw[y0 * W + x0]; if (cnt > H * 0.45) kill.push(['c', x0]); }
+    kill.forEach(function (k) { for (var o = -3; o <= 3; o++) { var v = k[1] + o, z; if (k[0] === 'r') { if (v >= 0 && v < H) for (z = 0; z < W; z++) bw[v * W + z] = 0; } else if (v >= 0 && v < W) for (z = 0; z < H; z++) bw[z * W + v] = 0; } });
     var lab = new Int32Array(N), stack = new Int32Array(N);
     var sweep = function (val, minA, eight) { lab.fill(0); var id = 0; for (var s = 0; s < N; s++) { if (bw[s] !== val || lab[s]) continue; id++; var sp = 0, n = 0, list = []; stack[sp++] = s; lab[s] = id; var touch = false;
       while (sp) { var k = stack[--sp]; n++; if (n <= minA) list.push(k); var y = (k / W) | 0, xx = k - y * W; if (xx === 0 || y === 0 || xx === W - 1 || y === H - 1) touch = true;
