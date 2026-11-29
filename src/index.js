@@ -582,24 +582,25 @@ function shop(lang, top = '', kids = '') {
     if (['christmas-story-coloring-book', 'scripture-lettering-posters-kjv', 'korean-scripture-posters', 'buddhist-sutra-lettering-posters'].includes(s)) return 'faith';
     if (p.cat === 'puzzles' || s === 'easy-large-print-coloring-book') return 'seniors';
     if (p.cat === 'coloring') return 'kids';
-    if (['planners', 'calendars', 'artist-calendars'].includes(p.cat) && s !== 'masterpiece-junk-journal-art-paper-kit' || s === 'cozy-days-2027-calendar') return 'planners';
-    if (p.cat === 'originals' && p.line === 'lettering') return 'art';
-    return 'craft';
+    if (s === 'masterpiece-junk-journal-art-paper-kit' || ['patterns', 'illustrations'].includes(p.cat) && s !== 'cozy-days-2027-calendar' || s === 'arttrip-original-seamless-patterns') return 'craft';
+    if (['planners', 'calendars', 'artist-calendars'].includes(p.cat) || s === 'cozy-days-2027-calendar') return 'planners';
+    return 'art';
   };
   const G = (id, en, k, j) => [id, ko ? k : ja ? j : en, PRODUCTS.filter((p) => SEC(p) === id)];
   const groups = [
-    G('kids', 'Kids & classroom', '어린이·교실', 'こども・教室'),
-    G('seniors', 'Seniors & brain games', '어르신 두뇌 활동', 'シニアの脳トレ'),
-    G('faith', 'Faith & Bible', '신앙·말씀', '信仰・聖書'),
-    G('planners', 'Planners & calendars', '플래너·달력', 'プランナー・カレンダー'),
-    G('art', 'Wall art & lettering', '벽그림·글씨 포스터', 'ウォールアート・文字ポスター'),
-    G('craft', 'Craft & paper', '공예·종이', 'クラフト・ペーパー'),
+    G('kids', 'Kids coloring books', '어린이 컬러링북', 'こどものぬりえ'),
+    G('learn', 'Kids workbooks', '어린이 학습 워크북', 'こどものワークブック'),
+    G('seniors', 'Brain books for seniors', '어르신 두뇌 책', 'シニアの脳トレ本'),
+    G('art', 'Masterpiece activities & art', '명화 활동책·명화 그림', '名画のアクティビティ・アート'),
+    G('faith', 'Faith & Bible', '신앙 책', '信仰・聖書'),
+    G('planners', 'Planners & journals', '플래너·기록장', 'プランナー・記録帳'),
+    G('craft', 'Junk journal & paper', '정크저널·종이', 'ジャンクジャーナル・紙もの'),
   ];
   const groupNote = `<div class="sh" id="groups" style="margin-top:34px"><h2>${ko ? '단체·기관용' : ja ? '団体・施設向け' : 'For schools, care homes & churches'}</h2></div><div class="dl" style="text-align:left"><b>${ko ? '곧 오픈' : ja ? '近日公開' : 'Coming soon'}</b><p class="small" style="margin:6px 0 0">${ko ? '학교·학원, 요양원·복지관, 교회에서 여러 명이 복사해 쓸 수 있는 단체 이용권을 준비하고 있어요. 문의: hello@arttripstudio.com' : ja ? '学校・施設・教会で複数人がコピーして使える団体ライセンスを準備中です。お問い合わせ: hello@arttripstudio.com' : 'Group licences that let a whole class, care home or church copy our books are on the way. Questions: hello@arttripstudio.com'}</p></div>`;
   const body = `<section class="wrap sec"><span class="lbl">${t.nav.shop}</span><h1>${ko ? '바로 쓰는 디지털 상품' : ja ? 'すぐに使えるデジタル商品' : 'Ready-to-use digital products'}</h1><p class="sub">${ko ? '어린이 컬러링북, 어르신 퍼즐북, 플래너·달력, 벽그림까지 바로 내려받아 인쇄하세요. 회원가입 없이 구매할 수 있어요.' : ja ? 'こどものぬりえ、シニアのパズル本、プランナー・カレンダー、ウォールアートをすぐにダウンロードして印刷。会員登録なしで購入できます。' : 'Kids\' coloring books, large-print puzzle books for seniors, planners, calendars and wall art. Instant download, print at home, no account needed.'}</p>
 <div class="chips wrapc">${groups.map(([id, h]) => `<a href="#${id}">${esc(h)}</a>`).join('')}<a href="#groups">${ko ? '단체·기관용' : ja ? '団体・施設向け' : 'Group licences'}</a></div>
 <a class="dl" href="${L(lang, '/shop/c')}" style="display:block;margin-top:18px;text-decoration:none"><b>${ko ? '명화 달력·포스터·엽서·컬러링북 전체 보기 →' : ja ? '名画カレンダー・プランナー・ポスター・パズル本をすべて見る →' : 'Browse all masterpiece calendars, prints, postcards & coloring books →'}</b></a>
-${top}${groups.map(([id, h, list]) => `<div class="sh" id="${id}" style="margin-top:34px"><h2>${esc(h)}</h2><span class="small">${list.length + (id === 'kids' ? (kids.match(/class="pcard/g) || []).length : 0)}</span></div><div class="pgrid">${list.map((p) => productCard(p, lang)).join('')}${id === 'kids' ? kids : ''}</div>`).join('')}${groupNote}</section>`;
+${top}${groups.map(([id, h, list]) => `<div class="sh" id="${id}" style="margin-top:34px"><h2>${esc(h)}</h2><span class="small">${list.length + (id === 'kids' ? (kids.match(/class="pcard/g) || []).length : 0)}</span></div><div class="pgrid">${list.map((p) => productCard(p, lang)).join('')}${id === 'kids' ? kids : ''}</div>${!list.length && id !== 'kids' ? `<p class="small">${ko ? '곧 오픈' : ja ? '近日公開' : 'Coming soon'}${id === 'art' || id === 'learn' ? '' : ''}</p>` : ''}${id === 'art' ? `<a class="dl" href="${L(lang, '/shop/c')}" style="display:block;margin-top:14px;text-decoration:none"><b>${ko ? '화가별 명화 포스터·엽서·달력 전체 보기 →' : ja ? '画家別の名画ポスター・ポストカード・カレンダーを見る →' : 'Browse masterpiece prints, postcards and calendars by artist →'}</b></a>` : ''}`).join('')}${groupNote}</section>`;
   return html(layout(lang, { title: `${ko ? '상품' : ja ? 'ショップ' : 'Shop'} — ${t.site}`, desc: t.heroSub, path: '/shop', body }));
 }
 function product(lang, env, slug) {
