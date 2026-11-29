@@ -145,7 +145,7 @@ function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex
   const enUrl = ORIGIN + path, koUrl = ORIGIN + '/ko' + (path === '/' ? '' : path), jaUrl = ORIGIN + '/ja' + (path === '/' ? '' : path), jaOk = jaReady || JA_INDEX.test(path);
   if (lang === 'ja' && !jaOk) noindex = true;
   const langs = [['en', 'English'], ['ko', '한국어'], ['ja', '日本語']].filter(([c]) => c !== lang);
-  const nav = [['col', '/collections'], ['stories', '/stories'], ['illus', '/originals'], ['studio', '/studio'], ['shop', '/shop'], ['pricing', '/pricing']].map(([k, href]) => `<a href="${L(lang, href)}">${t.nav[k]}</a>`).join('');
+  const nav = [['shop', '/shop'], ['col', '/collections'], ['studio', '/studio'], ['pricing', '/pricing']].map(([k, href]) => `<a href="${L(lang, href)}">${t.nav[k]}</a>`).join('');
   return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="naver-site-verification" content="a74a8b4192ac3a91a0f6ae4348f92390c8987c8e"><meta name="p:domain_verify" content="70c0cad26607126f64df6e33ef73e8ce"/><meta name="viewport" content="width=device-width,initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7XNEVZZ06X"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7XNEVZZ06X');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
@@ -158,7 +158,7 @@ function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex
 <a class="acct" href="${L(lang, '/account')}" aria-label="${t.nav.myAccount}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>${langs.map(([c, n]) => `<a class="lang" href="?setlang=${c}" hreflang="${c}">${n}</a>`).join('')}</div></header>
 <main>${body}</main>
 <footer class="foot"><div class="wrap"><div class="fl"><a class="logo" href="${L(lang, '/')}">Arttrip<span>Studio</span></a><p>${esc(t.footer)}</p></div>
-<div class="fr">${['about', 'license', 'privacy', 'terms'].map((k) => `<a href="${L(lang, '/' + k)}">${t[k]}</a>`).join('')}</div></div></footer>
+<div class="fr"><a href="${L(lang, '/stories')}">${t.nav.stories}</a><a href="${L(lang, '/originals')}">${t.nav.illus}</a>${['about', 'license', 'privacy', 'terms'].map((k) => `<a href="${L(lang, '/' + k)}">${t[k]}</a>`).join('')}</div></div></footer>
 <script src="/js/site.js" defer></script></body></html>`;
 }
 
@@ -452,15 +452,15 @@ function colTile(c, lang, big) {
 }
 function colStrip(lang) {
   const ko = lang === 'ko', ja = lang === 'ja';
-  return `<section class="wrap sec"><div class="sh"><div><span class="eyebrow dk">${ko ? '8가지 컬렉션' : '8 collections'}</span><h2>${ko ? '무엇을 찾으세요?' : 'What are you looking for?'}</h2></div><a href="${L(lang, '/collections')}">${ko ? '모든 컬렉션' : 'All collections'} →</a></div><div class="cgrid">${COLS.map((c) => colTile(c, lang, false)).join('')}</div></section>`;
+  return `<section class="wrap sec"><div class="sh"><div><span class="eyebrow dk">${ko ? '컬렉션' : 'Collections'}</span><h2>${ko ? '무엇을 찾으세요?' : 'What are you looking for?'}</h2></div><a href="${L(lang, '/collections')}">${ko ? '모든 컬렉션' : 'All collections'} →</a></div><div class="cgrid">${COLS.filter((c) => c[5]).map((c) => colTile(c, lang, false)).join('')}</div></section>`;
 }
 function collections(lang) {
   const ko = lang === 'ko', ja = lang === 'ja', t = T[lang];
   const title = ko ? '컬렉션 — 명화, 사진, 일러스트, 글씨 | 아트트립 스튜디오' : 'Collections — Art, Photography, Illustration & Lettering | Arttrip Studio';
   const desc = ko ? '명화, 아트트립 일러스트, 풍경 사진, 건축물, 빈티지 인물, 빈티지 도감, 글씨, 패턴까지 8가지 컬렉션.' : 'Eight collections: masterpieces, Arttrip illustration, landscape photography, architecture, vintage portraits, natural history, lettering and patterns.';
-  const body = `<section class="wrap sec"><span class="lbl">${t.nav.col}</span><h1>${ko ? '8가지 컬렉션' : 'Eight collections'}</h1>
+  const body = `<section class="wrap sec"><span class="lbl">${t.nav.col}</span><h1>${ko ? '명화·사진 컬렉션' : ja ? '名画・写真コレクション' : 'Art & photo collections'}</h1>
 <p class="sub">${ko ? '공개된 명화와 사진을 정성껏 다듬은 것, 그리고 우리가 직접 만든 일러스트와 글씨와 패턴. 모두 인쇄와 굿즈에 바로 쓸 수 있어요.' : 'Carefully restored public-domain art and photography, plus illustration, lettering and patterns we make ourselves. All ready to print and use.'}</p>
-<div class="cgrid wide">${COLS.map((c) => colTile(c, lang, true)).join('')}</div>
+<div class="cgrid wide">${COLS.filter((c) => c[5]).map((c) => colTile(c, lang, true)).join('')}</div>
 <div class="edban" style="margin-top:44px"><a href="${L(lang, '/editor')}?new=1"><b>${ko ? '내 사진으로 만들기' : 'Make it with your own photos'}</b><span>${ko ? '가족사진, 여행 사진을 올려 달력, 청첩장, 포스터로 꾸며 보세요. 컬렉션의 그림과 글씨를 함께 쓸 수 있어요.' : 'Upload family or travel photos and turn them into calendars, invitations and posters, mixed with anything from our collections.'}</span><em>${ko ? '편집기 열기 →' : 'Open the editor →'}</em></a></div></section>`;
   return html(layout(lang, { title, desc, path: '/collections', body, img: '/img/14598.jpg', jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc } }));
 }
