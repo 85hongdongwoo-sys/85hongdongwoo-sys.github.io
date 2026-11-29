@@ -80,3 +80,12 @@ POLAR_SUB_YEARLY = "https://buy.polar.sh/polar_cl_0qLWTxBWY7VkYO92rt3Svt9iK5pIVw
 
 [ai]
 binding = "AI"
+
+# AI tools daily limits (src/tools_ai.js): one SQLite Durable Object, works on the Workers Free plan
+[[durable_objects.bindings]]
+name = "AIQ"
+class_name = "AiQuota"
+
+[[migrations]]
+tag = "ai-quota-v1"
+new_sqlite_classes = ["AiQuota"]

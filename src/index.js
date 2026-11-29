@@ -7,6 +7,8 @@ import { memdb } from './memdb.js';
 import { STORIES, STORY_BY } from './stories.js';
 const fillJa = (o, d = 0) => { if (!o || typeof o !== 'object' || d > 6) return; if (Array.isArray(o)) { o.forEach((x) => fillJa(x, d + 1)); return; } if ('en' in o && 'ko' in o && !('ja' in o)) o.ja = o.en; for (const k of Object.keys(o)) if (k !== 'ja') fillJa(o[k], d + 1); };
 import { api, currentUser, membersReady } from './auth.js';
+import { aiApi, aiPage } from './tools_ai.js';
+export { AiQuota } from './tools_ai.js';
 import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks } from './catalog.js';
 
 const PER_PAGE = 48;
@@ -110,6 +112,8 @@ async function route(p, url, lang, env, REQ) {
   if (p === '/api/pk/put') return pkPut(REQ, env);
   if (p === '/api/pk/unlock' && REQ.method === 'POST') return pkUnlock(REQ, env);
   if (p === '/editor') return editor(lang, url);
+  if (p.startsWith('/api/ai/')) return aiApi(p, REQ, env);
+  if ((m = p.match(/^\/tools\/ai-(coloring|art)$/))) return aiPage(lang, m[1] === 'art' ? 'art' : 'color', { layout, html, L });
   if (p.startsWith('/api/')) return api(p, REQ, env);
   if (p === '/studio') return studio(lang, env);
   if (p === '/account') return account(lang, env, REQ);
@@ -139,7 +143,7 @@ async function route(p, url, lang, env, REQ) {
 // ---------- layout ----------
 const L = (lang, p) => (lang === 'en' ? p : '/' + lang + (p === '/' ? '' : p));
 const JA_INDEX = /^\/(shop\/c(\/[a-z0-9-]+)?)$/;
-const JA_PAGES = /^\/($|shop(\/c(\/[a-z0-9-]+)?)?$|dl\/[a-z0-9-]+$|pricing$|about$|license$|privacy$|terms$)/;
+const JA_PAGES = /^\/($|shop(\/c(\/[a-z0-9-]+)?)?$|dl\/[a-z0-9-]+$|pricing$|about$|license$|privacy$|terms$|tools\/ai-(coloring|art)$)/;
 function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex = false, jaReady = false }) {
   const t = T[lang];
   const enUrl = ORIGIN + path, koUrl = ORIGIN + '/ko' + (path === '/' ? '' : path), jaUrl = ORIGIN + '/ja' + (path === '/' ? '' : path), jaOk = jaReady || JA_INDEX.test(path);
