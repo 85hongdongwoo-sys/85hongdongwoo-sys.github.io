@@ -118,13 +118,13 @@ var PBN = (function () {
   function nearest(rgb, brand) { var L = lab(rgb[0], rgb[1], rgb[2]), b = 0, bd = 1e9; TUBES.forEach(function (t, i) { var d = d2(L, lab(t[4][0], t[4][1], t[4][2])); if (d < bd) { bd = d; b = i; } }); var t = TUBES[b]; return (brand ? t[3] : t[1]) + code(t, brand); }
   var SZ = { A4: [210, 297], Letter: [215.9, 279.4], A3: [297, 420], A2: [420, 594] };
   function pdf(r, size, title, artist) {
-    var S = SZ[size], land = r.w > r.h, W = land ? S[1] : S[0], H = land ? S[0] : S[1], M = 10, jp = window.jspdf.jsPDF, p = new jp({ unit: 'mm', format: [W, H] });
+    var S = SZ[size], land = r.w > r.h, W = land ? S[1] : S[0], H = land ? S[0] : S[1], M = 10, jp = window.jspdf.jsPDF, p = new jp({ unit: 'mm', format: [W, H], orientation: land ? 'l' : 'p' }); // jsPDF swaps W/H to portrait unless told
     var f = Math.min((W - 2 * M) / r.w, (H - 2 * M - 8) / r.h), iw = r.w * f, ih = r.h * f, x0 = (W - iw) / 2, y0 = M;
     p.addImage(outline(r, 3).toDataURL('image/png'), 'PNG', x0, y0, iw, ih, undefined, 'FAST'); p.setTextColor(45); p.setFont('helvetica', 'normal');
     r.marks.forEach(function (m) { var fs = Math.max(3.5, Math.min(8, m[2] * f * 1.7)); p.setFontSize(fs); p.text(String(m[3]), x0 + m[0] * f, y0 + m[1] * f + fs * 0.12, { align: 'center' }); });
     p.setFontSize(7); p.setTextColor(140); p.text(title + ' - ' + artist + ' - Arttrip Studio paint-by-number pattern', W / 2, H - M + 2, { align: 'center' });
     // key page (portrait)
-    p.addPage([S[0], S[1]]); W = S[0]; H = S[1]; p.setTextColor(30); p.setFont('times', 'bold'); p.setFontSize(20); p.text(p.splitTextToSize(title, W - 2 * M), M, M + 8);
+    p.addPage([S[0], S[1]], 'p'); W = S[0]; H = S[1]; p.setTextColor(30); p.setFont('times', 'bold'); p.setFontSize(20); p.text(p.splitTextToSize(title, W - 2 * M), M, M + 8);
     p.setFont('helvetica', 'normal'); p.setFontSize(10); p.setTextColor(90); p.text(artist + ' · Paint by numbers colour key · ' + r.paints.length + ' colours', M, M + 16);
     var pv = preview(r), pf = Math.min((W - 2 * M) / r.w, H * 0.3 / r.h); p.addImage(pv.toDataURL('image/jpeg', 0.85), 'JPEG', M, M + 20, r.w * pf, r.h * pf);
     var ty = M + 26 + r.h * pf, rh = Math.min(9, (H - ty - 40) / r.paints.length); p.setFontSize(8); p.setTextColor(60); p.setFont('helvetica', 'bold'); p.text('No.', M, ty); p.text('Liquitex BASICS', M + 22, ty); p.text('Winsor & Newton Galeria', M + 22 + (W - 2 * M - 22) / 2, ty); p.setFont('helvetica', 'normal');
@@ -132,7 +132,7 @@ var PBN = (function () {
     p.setFontSize(7.5); p.setTextColor(90);
     p.text(p.splitTextToSize('Bold = tube colour name and number. Mix = colour numbers to mix (White = Titanium White). Mix enough for every area with that number before you start. Paint one flat colour per area, light colours first. Easiest: print page 1 at 100% (no scaling) on 200 g/m² or heavier acrylic paper and paint on it directly. For canvas: shade the back of the printed outline with a 4B-6B pencil, tape it shaded side down on the canvas and trace every line with a ballpoint pen (use white pastel or chalk on a dark canvas); then copy the numbers in small pencil. Liquitex and Winsor & Newton are trademarks of their owners; Arttrip Studio is not affiliated with them.', W - 2 * M), M, H - M - 18);
     // page 3: printable colour key + shopping list (closest single tube and exact mix, by brand)
-    p.addPage([S[0], S[1]]); W = S[0]; H = S[1]; p.setTextColor(30); p.setFont('helvetica', 'bold'); p.setFontSize(16); p.text('Colour key & paint shopping list', M, M + 6);
+    p.addPage([S[0], S[1]], 'p'); W = S[0]; H = S[1]; p.setTextColor(30); p.setFont('helvetica', 'bold'); p.setFontSize(16); p.text('Colour key & paint shopping list', M, M + 6);
     p.setFont('helvetica', 'normal'); p.setFontSize(8.5); p.setTextColor(80); p.text(p.splitTextToSize(title + ' - ' + artist + '. Bold = closest tube colour (name and number on the tube). Mix = colour numbers to mix for a closer match (White = Titanium White).', W - 2 * M), M, M + 12);
     var used = [{}, {}]; r.paints.forEach(function (c) { c.parts.forEach(function (q) { used[0][TUBES[q[0]][1] + code(TUBES[q[0]], 0)] = 1; used[1][TUBES[q[0]][3] + code(TUBES[q[0]], 1)] = 1; }); [0, 1].forEach(function (b) { used[b][nearest(c.rgb, b)] = 1; }); });
     var cx = (W - 2 * M - 20) / 2, y3 = M + 24; p.setTextColor(30); p.setFont('helvetica', 'bold'); p.setFontSize(10); p.text('Shopping list: Liquitex BASICS', M, y3); p.text('Shopping list: Winsor & Newton Galeria', M + 20 + cx, y3);

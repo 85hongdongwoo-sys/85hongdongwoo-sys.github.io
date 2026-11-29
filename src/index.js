@@ -10,6 +10,7 @@ import { api, currentUser, membersReady } from './auth.js';
 import { aiApi, aiPage, aiBanner } from './tools_ai.js';
 export { AiQuota } from './tools_ai.js';
 import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows } from './catalog.js';
+import { toolPbn, TOOL_PBN_PATH } from './tools_pbn.js';
 
 const PER_PAGE = 48;
 let ORIGIN = '';
@@ -115,6 +116,7 @@ async function route(p, url, lang, env, REQ) {
   if (p.startsWith('/api/ai/')) return aiApi(p, REQ, env);
   if ((m = p.match(/^\/tools\/ai-(coloring|art)$/))) return aiPage(lang, m[1] === 'art' ? 'art' : 'color', { layout, html, L });
   if (p.startsWith('/api/')) return api(p, REQ, env);
+  if (p === TOOL_PBN_PATH) return toolPbn(lang, { layout, html, esc, L });
   if (p === '/studio') return studio(lang, env);
   if (p === '/account') return account(lang, env, REQ);
   if (p === '/thanks') return thanks(lang, url);
@@ -143,7 +145,7 @@ async function route(p, url, lang, env, REQ) {
 // ---------- layout ----------
 const L = (lang, p) => (lang === 'en' ? p : '/' + lang + (p === '/' ? '' : p));
 const JA_INDEX = /^\/(shop\/c(\/[a-z0-9-]+)?)$/;
-const JA_PAGES = /^\/($|shop(\/c(\/[a-z0-9-]+)?)?$|dl\/[a-z0-9-]+$|pricing$|about$|license$|privacy$|terms$|tools\/ai-(coloring|art)$)/;
+const JA_PAGES = /^\/($|photo-paint-by-number$|shop(\/c(\/[a-z0-9-]+)?)?$|dl\/[a-z0-9-]+$|pricing$|about$|license$|privacy$|terms$|tools\/ai-(coloring|art)$)/;
 function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex = false, jaReady = false }) {
   const t = T[lang];
   const enUrl = ORIGIN + path, koUrl = ORIGIN + '/ko' + (path === '/' ? '' : path), jaUrl = ORIGIN + '/ja' + (path === '/' ? '' : path), jaOk = jaReady || JA_INDEX.test(path);
@@ -162,7 +164,7 @@ function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex
 <a class="acct" href="${L(lang, '/account')}" aria-label="${t.nav.myAccount}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>${langs.map(([c, n]) => `<a class="lang" href="?setlang=${c}" hreflang="${c}">${n}</a>`).join('')}</div></header>
 <main>${body}</main>
 <footer class="foot"><div class="wrap"><div class="fl"><a class="logo" href="${L(lang, '/')}">Arttrip<span>Studio</span></a><p>${esc(t.footer)}</p></div>
-<div class="fr"><a href="${L(lang, '/tools/ai-art')}">${lang === 'ko' ? 'AI 그림 만들기' : lang === 'ja' ? 'AIアート' : 'AI art maker'}</a><a href="${L(lang, '/tools/ai-coloring')}">${lang === 'ko' ? 'AI 컬러링 도안' : lang === 'ja' ? 'AIぬりえ' : 'AI coloring pages'}</a><a href="${L(lang, '/stories')}">${t.nav.stories}</a><a href="${L(lang, '/originals')}">${t.nav.illus}</a>${['about', 'license', 'privacy', 'terms'].map((k) => `<a href="${L(lang, '/' + k)}">${t[k]}</a>`).join('')}</div></div></footer>
+<div class="fr"><a href="${L(lang, '/tools/ai-art')}">${lang === 'ko' ? 'AI 그림 만들기' : lang === 'ja' ? 'AIアート' : 'AI art maker'}</a><a href="${L(lang, '/tools/ai-coloring')}">${lang === 'ko' ? 'AI 컬러링 도안' : lang === 'ja' ? 'AIぬりえ' : 'AI coloring pages'}</a><a href="${L(lang, TOOL_PBN_PATH)}">${lang === 'ko' ? '사진으로 번호 도안' : lang === 'ja' ? '写真で数字ぬりえ' : 'Photo to paint-by-number'}</a><a href="${L(lang, '/stories')}">${t.nav.stories}</a><a href="${L(lang, '/originals')}">${t.nav.illus}</a>${['about', 'license', 'privacy', 'terms'].map((k) => `<a href="${L(lang, '/' + k)}">${t[k]}</a>`).join('')}</div></div></footer>
 <script src="/js/site.js" defer></script></body></html>`;
 }
 
@@ -321,7 +323,7 @@ ${others ? `<p class="stmore">${ko ? '다른 화가 이야기: ' : 'More stories
 function studio(lang, env) {
   const ko = lang === 'ko', ja = lang === 'ja';
   const head = `<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/studio/studio.css">`;
-  const body = `<div class="wrap edban"><a href="${L(lang, '/editor')}?new=1"><b>${ko ? '새로 나온 아트트립 에디터' : 'New: the Arttrip Editor'}</b><span>${ko ? '레이어, 내 사진, 글꼴 19종, 빈티지 효과, 달력 12개월 자동 만들기까지 — 아트페이퍼와 달력을 자유롭게 꾸며요' : 'Layers, your own photos, 19 fonts, vintage effects and 12-month calendars — design art papers and calendars freely'}</span><em>${ko ? '열기 →' : 'Open →'}</em></a></div>${aiBanner(lang, L)}<div id="app" data-lang="${lang}"><div class="wrap sec"><p class="small">${ko ? '불러오는 중…' : 'Loading…'}</p></div></div>
+  const body = `<div class="wrap edban"><a href="${L(lang, '/editor')}?new=1"><b>${ko ? '새로 나온 아트트립 에디터' : 'New: the Arttrip Editor'}</b><span>${ko ? '레이어, 내 사진, 글꼴 19종, 빈티지 효과, 달력 12개월 자동 만들기까지 — 아트페이퍼와 달력을 자유롭게 꾸며요' : 'Layers, your own photos, 19 fonts, vintage effects and 12-month calendars — design art papers and calendars freely'}</span><em>${ko ? '열기 →' : 'Open →'}</em></a><a href="${L(lang, TOOL_PBN_PATH)}" style="margin-top:10px"><b>${ko ? '내 사진으로 아크릴 번호 도안 만들기' : 'Turn your photo into a paint-by-number'}</b><span>${ko ? '반려동물·가족·여행 사진으로 번호 도안과 실제 물감 이름이 담긴 색 번호표를 무료로 만들어요' : 'Pets, family or travel photos → numbered outline and a colour key with real acrylic tube names, free'}</span><em>${ko ? '열기 →' : 'Open →'}</em></a></div>${aiBanner(lang, L)}<div id="app" data-lang="${lang}"><div class="wrap sec"><p class="small">${ko ? '불러오는 중…' : 'Loading…'}</p></div></div>
 <script src="/studio/studio.js?v=5"></script><script src="/studio/boot.js?v=5"></script>`;
   return html(layout(lang, { title: ko ? '스튜디오 — 명화로 달력·카드·포스터 만들기 | 아트트립 스튜디오' : 'Studio — Make Calendars, Cards and Posters from Masterpieces | Arttrip Studio',
     desc: ko ? '명화를 골라 달력, 카드, 포스터, 스티커, 배경화면을 만들고 인쇄용 파일로 내려받으세요. 회원은 작업을 저장할 수 있어요.' : 'Pick a masterpiece and make a calendar, card, poster, sticker sheet or wallpaper. Download a print-ready file. Members can save their work.',
@@ -605,7 +607,7 @@ function shop(lang, top = {}, kids = '') {
   const body = `<section class="wrap sec"><span class="lbl">${t.nav.shop}</span><h1>${ko ? '바로 쓰는 디지털 상품' : ja ? 'すぐに使えるデジタル商品' : 'Ready-to-use digital products'}</h1><p class="sub">${ko ? '어린이 컬러링북, 어르신 퍼즐북, 플래너·달력, 벽그림까지 바로 내려받아 인쇄하세요. 회원가입 없이 구매할 수 있어요.' : ja ? 'こどものぬりえ、シニアのパズル本、プランナー・カレンダー、ウォールアートをすぐにダウンロードして印刷。会員登録なしで購入できます。' : 'Kids\' coloring books, large-print puzzle books for seniors, planners, calendars and wall art. Instant download, print at home, no account needed.'}</p>
 ${top.css || ''}<div class="chips wrapc">${groups.map(([id, h]) => `<a href="#${id}">${esc(h)}</a>`).join('')}</div>
 <a class="dl" href="${L(lang, '/shop/c')}" style="display:block;margin-top:18px;text-decoration:none"><b>${ko ? '명화 달력·포스터·엽서·컬러링북 전체 보기 →' : ja ? '名画カレンダー・プランナー・ポスター・パズル本をすべて見る →' : 'Browse all masterpiece calendars, prints, postcards & coloring books →'}</b></a>
-${groups.map(([id, h, list]) => `<div class="sh" id="${id}" style="margin-top:34px"><h2>${esc(h)}</h2>${['tools', 'sub', 'learn'].includes(id) ? '' : `<span class="small">${list.length + (id === 'kids' ? (kids.match(/class="pcard/g) || []).length : 0)}</span>`}</div><div class="pgrid">${list.map((p) => productCard(p, lang)).join('')}${id === 'kids' ? kids : ''}</div>${id === 'tools' ? `<a class="dl" href="${L(lang, '/studio')}" style="display:block;text-decoration:none"><b>${ko ? '스튜디오에서 무료로 만들기 →' : ja ? 'スタジオで無料でつくる →' : 'Make your own for free in the Studio →'}</b><p class="small" style="margin:6px 0 0">${ko ? '명화 6천여 점이나 내 사진으로 달력·포스터·카드를 꾸며 바로 내려받아요.' : ja ? '6,000点以上の名画や自分の写真で、カレンダー・ポスター・カードをつくってすぐダウンロード。' : 'Design calendars, posters and cards with 6,000+ masterpieces or your own photos, then download.'}</p></a>` : ''}${(EXTRA[id] || []).map((x) => top[x] || '').join('')}${id === 'sub' ? `<a class="dl" href="${L(lang, '/pricing')}" style="display:block;text-decoration:none"><b>${ko ? '월 $9 · 연 $79 · 평생 $199 →' : ja ? '月$9・年$79・永久$199 →' : '$9/month · $79/year · $199 lifetime →'}</b><p class="small" style="margin:6px 0 0">${ko ? '모든 상품과 명화 고화질 원본을 한 번에. 곧 오픈해요.' : ja ? 'すべての商品と名画の高画質原本。近日公開。' : 'Every product plus full-resolution masterpieces. Opening soon.'}</p></a>` : ''}`).join('')}</section>`;
+${groups.map(([id, h, list]) => `<div class="sh" id="${id}" style="margin-top:34px"><h2>${esc(h)}</h2>${['tools', 'sub', 'learn'].includes(id) ? '' : `<span class="small">${list.length + (id === 'kids' ? (kids.match(/class="pcard/g) || []).length : 0)}</span>`}</div><div class="pgrid">${list.map((p) => productCard(p, lang)).join('')}${id === 'kids' ? kids : ''}</div>${id === 'tools' ? `<a class="dl" href="${L(lang, '/studio')}" style="display:block;text-decoration:none"><b>${ko ? '스튜디오에서 무료로 만들기 →' : ja ? 'スタジオで無料でつくる →' : 'Make your own for free in the Studio →'}</b><p class="small" style="margin:6px 0 0">${ko ? '명화 6천여 점이나 내 사진으로 달력·포스터·카드를 꾸며 바로 내려받아요.' : ja ? '6,000点以上の名画や自分の写真で、カレンダー・ポスター・カードをつくってすぐダウンロード。' : 'Design calendars, posters and cards with 6,000+ masterpieces or your own photos, then download.'}</p></a><a class="dl" href="${L(lang, TOOL_PBN_PATH)}" style="display:block;text-decoration:none"><b>${ko ? '내 사진으로 아크릴 번호 도안 만들기 (무료) →' : ja ? '写真から数字ぬりえ図案をつくる（無料）→' : 'Turn your photo into a paint-by-number (free) →'}</b><p class="small" style="margin:6px 0 0">${ko ? '반려동물·가족·여행 사진으로 번호 도안과 실제 물감 이름이 담긴 색 번호표를 만들어요. 사진은 서버에 올라가지 않아요.' : ja ? 'ペット・家族・旅行の写真から番号入り図案と実際の絵の具名の色番号表をつくります。写真はアップロードされません。' : 'Pets, family or travel photos → numbered outline and a colour key with real acrylic tube names. Your photo is never uploaded.'}</p></a>` : ''}${(EXTRA[id] || []).map((x) => top[x] || '').join('')}${id === 'sub' ? `<a class="dl" href="${L(lang, '/pricing')}" style="display:block;text-decoration:none"><b>${ko ? '월 $9 · 연 $79 · 평생 $199 →' : ja ? '月$9・年$79・永久$199 →' : '$9/month · $79/year · $199 lifetime →'}</b><p class="small" style="margin:6px 0 0">${ko ? '모든 상품과 명화 고화질 원본을 한 번에. 곧 오픈해요.' : ja ? 'すべての商品と名画の高画質原本。近日公開。' : 'Every product plus full-resolution masterpieces. Opening soon.'}</p></a>` : ''}`).join('')}</section>`;
   return html(layout(lang, { title: `${ko ? '상품' : ja ? 'ショップ' : 'Shop'} — ${t.site}`, desc: t.heroSub, path: '/shop', body }));
 }
 function product(lang, env, slug) {
@@ -671,11 +673,11 @@ async function sitemapIndex(url, env) {
 }
 async function sitemapPart(url, env, kind, lg, n) {
   const pre = url.origin + (lg === 'en' ? '' : '/' + lg);
-  const alt = (p) => `<xhtml:link rel="alternate" hreflang="en" href="${url.origin}${p}"/><xhtml:link rel="alternate" hreflang="ko" href="${url.origin}/ko${p === '/' ? '' : p}"/>${p.startsWith('/shop/c') ? `<xhtml:link rel="alternate" hreflang="ja" href="${url.origin}/ja${p}"/>` : ''}`;
+  const alt = (p) => `<xhtml:link rel="alternate" hreflang="en" href="${url.origin}${p}"/><xhtml:link rel="alternate" hreflang="ko" href="${url.origin}/ko${p === '/' ? '' : p}"/>${p.startsWith('/shop/c') || p === TOOL_PBN_PATH ? `<xhtml:link rel="alternate" hreflang="ja" href="${url.origin}/ja${p}"/>` : ''}`;
   let paths = [];
-  if (kind === 'pages' && lg === 'ja') { paths = await pkPaths(env); }
+  if (kind === 'pages' && lg === 'ja') { paths = [...(await pkPaths(env)), TOOL_PBN_PATH]; }
   else if (kind === 'pages') {
-    paths = ['/', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];
+    paths = ['/', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', TOOL_PBN_PATH, '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];
     paths.push(...(await pkPaths(env)));
     const artists = await all(env, 'SELECT artist_slug s, COUNT(*) c FROM artworks GROUP BY artist_slug HAVING c >= 2');
     paths.push(...artists.map((a) => '/artist/' + a.s));
