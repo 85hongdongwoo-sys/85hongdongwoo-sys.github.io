@@ -153,7 +153,7 @@ export async function pkUnlock(req, env) {
   const out = { ok: true, k: it.k, title: it.en.name, pass: await passFor(env, slug) };
   if (it.k === 'puz') return J({ ...out, pz: it.pz });
   if (it.k === 'pbn') { const ch = await env.VIDS.get('pk:pbnd:' + it.d, { type: 'json' }); const d = ch && ch[it.s]; if (!d) return J({ ok: false }); return J({ ...out, title: it.w[0].t, artist: it.w[0].a, pbn: d }); }
-  return J({ ...out, works: it.w.map((w) => ({ t: w.t, a: w.a, d: w.d, u: pi(w.u || w.v), W: w.W, H: w.H })) });
+  return J({ ...out, works: it.w.map((w) => ({ t: w.t, a: w.a, d: w.d, f: w.f, u: pi(w.u || w.v), W: w.W, H: w.H })) });
 }
 
 // ---------- copy ----------
@@ -182,7 +182,10 @@ function copy(it, lang) {
     cards: ko ? [`${who}의 그림 ${n}점으로 만든 엽서 세트예요. A4 한 장에 엽서 4장이 들어가고 자르는 선이 표시돼 있어요.`, `두꺼운 종이에 인쇄해 잘라서 카드, 초대장, 책갈피로 쓰세요.`]
       : ja ? [`${who}の作品${n}点でつくったポストカードセットです。A4用紙1枚に4枚分、切り取り線つきで入っています。`, `厚手の紙に印刷して切り取れば、メッセージカードや招待状、しおりとして使えます。`]
       : [`A set of ${n} postcards featuring ${who}, four cards per A4 or Letter page with crop marks.`, `Print on card stock and cut out for notes, invitations, party favours and scrapbooks.`],
-    kids: ko ? [`${who} 그림 ${n}장이 들어 있는 어린이 컬러링북이에요. 굵고 또렷한 선과 큼직한 모양이라 3~8살 아이도 쉽게 색칠할 수 있어요.`, `모두 아트트립 스튜디오가 새로 그린 오리지널 그림이에요. A4나 Letter로 인쇄해서 몇 번이든 다시 색칠할 수 있어요. 집, 어린이집, 생일 파티, 여행길에 좋아요.`]
+    kids: it.w && it.w[0] && it.w[0].f ? (ko ? [`${who} 그림 ${n}장이 들어 있는 어린이 컬러링북이에요. 장마다 제목과 재미있는 상식 한 줄이 있어서 색칠하면서 새로운 걸 배워요.`, `굵고 또렷한 선과 큼직한 모양이라 4~10살 아이도 쉽게 색칠할 수 있어요. 그림마다 뒷면을 비워 두어 사인펜이 다음 장에 번지지 않아요. A4·Letter로 몇 번이든 인쇄할 수 있어요.`]
+      : ja ? [`${who}の絵が${n}枚入った子ども向けぬりえです。各ページにタイトルと楽しい豆知識が一行ずつ入っています。`, `太くはっきりした線と大きな形で、4〜10歳の子どもでも塗りやすいです。裏面は白紙なのでペンがにじみません。A4・レターで何度でも印刷できます。`]
+      : [`A kids' coloring book with ${n} pages of ${who}. Every page has a title and a short, true fun fact, so children learn something new while they colour.`, `Bold, clean outlines and big shapes for ages 4 to 10. Each picture is printed on its own page with a blank back, so markers never bleed through. Print on A4 or Letter as many times as you like.`])
+      : ko ? [`${who} 그림 ${n}장이 들어 있는 어린이 컬러링북이에요. 굵고 또렷한 선과 큼직한 모양이라 3~8살 아이도 쉽게 색칠할 수 있어요.`, `모두 아트트립 스튜디오가 새로 그린 오리지널 그림이에요. A4나 Letter로 인쇄해서 몇 번이든 다시 색칠할 수 있어요. 집, 어린이집, 생일 파티, 여행길에 좋아요.`]
       : ja ? [`${who}の絵が${n}枚入った子ども向けぬりえです。太くはっきりした線と大きな形なので、3〜8歳の子どもでも塗りやすいです。`, `すべてArttrip Studioのオリジナルイラストです。A4やレターで何度でも印刷できます。おうち時間、保育園、誕生日会、旅行に。`]
       : [`A kids' coloring book with ${n} pages of ${who}. Bold, clean outlines and big shapes that children aged 3–8 can colour easily.`, `Every picture is an original Arttrip Studio illustration. Print on A4 or Letter as many times as you like: for home, classrooms, birthday parties and road trips.`],
     color: ko ? [`${who}에서 고른 옛 판화와 드로잉 ${n}점을 색칠하기 좋은 선 그림으로 바꾼 어른용 컬러링북이에요.`, `한 장에 그림 하나씩, 원작 제목과 작가를 작게 적었어요. 몇 번이든 다시 인쇄해서 색칠할 수 있어요.`]
@@ -291,7 +294,7 @@ export async function pkDownload(lang, env, slug, h) {
 ${it.k === 'budget' ? `<label class="small">${ko ? '화폐' : ja ? '通貨' : 'Currency'}</label><select id="cur" style="display:block;margin:6px 0 14px;padding:8px 10px;border:1px solid #d9d1c3;border-radius:10px;font:inherit">${[['$', 'US$ / A$ / C$'], ['€', 'Euro €'], ['£', 'Pound £'], ['₩', '원 ₩'], ['¥', '円 ¥'], ['CHF ', 'CHF'], ['R$', 'Real R$'], ['₹', 'Rupee ₹']].map(([v, l], i) => `<option value="${v}"${(ko ? i === 3 : ja ? i === 4 : i === 0) ? ' selected' : ''}>${l}</option>`).join('')}</select><label class="small">${ko ? '언어' : ja ? '言語' : 'Language'}</label><div class="row" style="margin:6px 0 14px">${[['en', 'English'], ['ko', '한국어'], ['ja', '日本語']].map(([v, l]) => `<label style="margin-right:14px"><input type="radio" name="lg" value="${v}"${v === lang ? ' checked' : ''}> ${l}</label>`).join('')}</div>` : `<label class="small">${ko ? '용지 크기' : ja ? '用紙サイズ' : 'Paper size'}</label><div class="row" id="sz" style="margin:6px 0 14px">${sizes.map((s, i) => `<label style="margin-right:14px"><input type="radio" name="sz" value="${s}"${i ? '' : ' checked'}> ${s}</label>`).join('')}</div>`}
 ${it.k === 'cal' || it.k === 'planner' || it.k === 'budget' ? `<label class="small">${ko ? '연도' : ja ? '年' : 'Year'}</label><div class="row" style="margin:6px 0 14px;flex-wrap:wrap">${[2027, 2028, 2029, 2030].map((y, i) => `<label style="margin-right:14px"><input type="radio" name="yr" value="${y}"${i ? '' : ' checked'}> ${y}</label>`).join('')}</div>` : ''}
 <button class="pill" id="go">${ko ? 'PDF 만들기' : ja ? 'PDFを作成' : 'Make my PDF'}</button><p class="small" id="st" style="margin-top:12px"></p></div></section>
-${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src="/js/budget.js?v=1"></script>' : ''}<script src="/editor/jspdf.umd.min.js"></script>${it.k === 'pbn' ? '<script src="/js/pbn.js?v=8"></script>' : ''}<script src="/js/pk.js?v=8"></script><script>PK.init(${JSON.stringify({ slug: it.s, lang, ko, ja })})</script>`;
+${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src="/js/budget.js?v=1"></script>' : ''}<script src="/editor/jspdf.umd.min.js"></script>${it.k === 'pbn' ? '<script src="/js/pbn.js?v=8"></script>' : ''}<script src="/js/pk.js?v=9"></script><script>PK.init(${JSON.stringify({ slug: it.s, lang, ko, ja })})</script>`;
   return html(layout(lang, { title: `${ko ? 'PDF 내려받기' : ja ? 'ダウンロード' : 'Download'} — ${t.site}`, desc: '', path: '/dl/' + it.s, body, noindex: true }));
 }
 

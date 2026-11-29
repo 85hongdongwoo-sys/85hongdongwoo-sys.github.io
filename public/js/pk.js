@@ -92,6 +92,14 @@ var PK = (function () {
         var q = i % 4, x0 = (q % 2) * cw, y0 = Math.floor(q / 2) * ch, pad = 7, ff = fit(im.w, im.h, cw - 2 * pad, ch - 2 * pad - 8);
         p.addImage(im.d, im.f, x0 + (cw - ff[0]) / 2, y0 + pad + (ch - 2 * pad - 8 - ff[1]) / 2, ff[0], ff[1]); p.setFont('helvetica', 'normal'); p.setTextColor(110); caption(p, works[i].t, x0 + cw / 2, y0 + ch - pad - 2, cw - 2 * pad, 6.5); p.setTextColor(0);
       });
+    } else if (k === 'kids' && works.length && works[0].f) {
+      // kids coloring book with a title and a fun fact on every page; backs left blank so markers never bleed through
+      p.setFont('helvetica', 'bold'); p.setFontSize(28); caption(p, title, W / 2, H * 0.36, W - 2 * M, 28); p.setFont('helvetica', 'normal'); p.setFontSize(16);
+      p.text('This book belongs to:', W / 2, H * 0.52, { align: 'center' }); p.setDrawColor(120); p.line(W * 0.25, H * 0.6, W * 0.75, H * 0.6); p.setFontSize(11); p.text('Arttrip Studio · arttripstudio.com', W / 2, H - M, { align: 'center' });
+      imgs.forEach(function (im, i) { var w0 = works[i]; page(false); page(false);
+        p.setFont('helvetica', 'bold'); p.setFontSize(18); p.text(w0.t, W / 2, M + 6, { align: 'center' });
+        var ff = fit(im.w, im.h, W - 2 * M, H - 2 * M - 30); p.addImage(im.d, im.f, (W - ff[0]) / 2, M + 11 + (H - 2 * M - 30 - ff[1]) / 2, ff[0], ff[1]);
+        p.setFont('helvetica', 'normal'); p.setTextColor(90); caption(p, 'Fun fact: ' + w0.f, W / 2, H - M - 4, W - 2 * M, 11); p.setTextColor(0); });
     } else {
       p.setFont('times', 'normal'); p.setFontSize(28); caption(p, title, W / 2, H * 0.4, W - 2 * M, 26); p.setFontSize(12); p.text('Arttrip Studio', W / 2, H * 0.55, { align: 'center' });
       imgs.forEach(function (im, i) { page(false); var w0 = works[i], ff = fit(im.w, im.h, W - 2 * M, H - 2 * M - 12); p.addImage(im.d, im.f, (W - ff[0]) / 2, M + (H - 2 * M - 12 - ff[1]) / 2, ff[0], ff[1]); p.setFont('helvetica', 'normal'); p.setTextColor(120); caption(p, w0.t + (w0.a ? ' — ' + w0.a : ''), W / 2, H - M, W - 2 * M, 7); p.setTextColor(0); });
