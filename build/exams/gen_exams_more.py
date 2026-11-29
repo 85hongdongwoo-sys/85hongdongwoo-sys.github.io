@@ -346,7 +346,10 @@ JAG_TIME = {
 }
 # 사이트 안에 미러한 문제지 PDF(같은 도메인 → OMR에서 인라인으로 바로 열림). gId→(경로, {파일명})
 LOCAL_PDF = {
-    '08': ('/ipsi/exam-pdf/junggaesa/', {'2244815_1.pdf', '2244815_2.pdf', '2244815_3.pdf'}),
+    '08': ('/ipsi/exam-pdf/junggaesa/', {
+        '2244815_1.pdf', '2244815_2.pdf', '2244815_3.pdf',  # 2025 제36회 (1·2차)
+        '2230817_1.pdf', '2208340_1.pdf', '2205267_1.pdf', '2200691_1.pdf',  # 2024~2021 1차
+    }),
 }
 def local_pdf(g, url):
     m = LOCAL_PDF.get(g)
