@@ -269,24 +269,265 @@ ${pages > 1 ? `<nav class="pager">${page > 1 ? `<a href="${qs({ p: page - 1 })}"
   return html(layout(lang, { title: `${ko ? '명화 달력·플래너·포스터·엽서·퍼즐북' : ja ? '名画カレンダー・プランナー・ポスター・パズル本' : 'Masterpiece calendars, planners, prints, postcards & puzzle books'}${page > 1 ? ` (${page})` : ''} — ${t.site}`, desc: ko ? '세계 미술관 명화로 만든 인쇄용 달력, 플래너, 포스터, 엽서, 큰 글씨 퍼즐북.' : ja ? '世界の美術館の名画でつくった印刷用カレンダー、プランナー、ポスター、ポストカード、大きな文字のパズル本。' : 'Printable calendars, planners, art prints, postcards and large-print puzzle books from museum masterpieces.', path: '/shop/c', body, jaReady: true, noindex: !!(q || page > 1 && (k || g || cc)) }));
 }
 
-// ---------- product page ----------
+// ---------- product page (store-style: gallery + buy box, long detail section, more products) ----------
+export const PD_CSS = `<style>
+.pd{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:44px;align-items:start;margin-bottom:28px}
+.pdg{min-width:0}.pdm{position:relative;aspect-ratio:4/3;background:var(--soft);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.pdm>.sl{position:absolute;inset:0;display:none;align-items:center;justify-content:center}.pdm>.sl.on{display:flex}
+.pdm>.sl>img{width:100%;height:100%;object-fit:contain;display:block}.pdm>.sl>.mk{border-radius:0;height:100%;aspect-ratio:auto}
+.pdm .cap{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:99px;padding:4px 11px;font-size:12px;color:var(--ink);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdt{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.pdt button{flex:0 0 auto;width:76px;height:76px;padding:0;border:2px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;font:600 11px/1.2 Inter,"Noto Sans KR",sans-serif;color:var(--mute);text-align:center}
+.pdt button[aria-current=true]{border-color:var(--ink)}.pdt button img{width:100%;height:100%;object-fit:cover;display:block}.pdt button .ti{padding:4px;overflow-wrap:anywhere}
+.pal{width:100%;height:100%;display:grid;grid-template-columns:repeat(var(--c,6),1fr);gap:6px;padding:6%;box-sizing:border-box;align-content:center;background:#fff}
+.pal i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:8px;font:700 13px/1 Inter,sans-serif;font-style:normal;border:1px solid rgba(0,0,0,.08)}
+.pdt .pal{padding:5px;gap:2px;--c:4}.pdt .pal i{border-radius:2px;font-size:0}
+.szs{width:100%;height:100%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:5%;box-sizing:border-box}
+.szs svg{height:72%;max-width:100%}.szs p{margin:0;font-size:13px;color:var(--mute);text-align:center}
+.pbx{border:1px solid var(--line);border-radius:16px;background:#fff;padding:24px 24px 20px;min-width:0}
+.pbx .lbl{display:block}.pbx h1{font-size:clamp(26px,3vw,38px);margin:8px 0 10px;overflow-wrap:anywhere}body.ko .pbx h1,body.ja .pbx h1{font-size:clamp(22px,2.4vw,30px)}
+.pbx .sum{margin:0 0 14px;color:#3c3c40;font-size:15px}
+.pbx .price{margin:4px 0 4px}.pbx .vat{font-size:13px;color:var(--mute);margin:0 0 14px}
+.pbx .paybtns{max-width:none}.pbx .small{margin:8px 0 0}
+.kf{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}.kf th,.kf td{text-align:left;vertical-align:top;padding:8px 0;border-top:1px solid var(--line)}
+.kf th{width:36%;color:var(--mute);font-weight:500;padding-right:10px}.kf td{overflow-wrap:anywhere}
+.pdtabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:61px;z-index:5;scrollbar-width:none;margin-top:18px}
+.pdtabs a{flex:0 0 auto;padding:13px 16px;font-size:15px;font-weight:500;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}.pdtabs a:hover{color:var(--ink);border-color:var(--ink)}
+.pdd{max-width:880px;margin:0 auto;padding-top:8px}.pdd section{scroll-margin-top:130px;padding:36px 0 8px}
+.pdh{text-align:center;padding:44px 20px 40px!important;background:var(--soft);border-radius:18px;margin-top:28px}
+.pdh .lbl{display:block;margin-bottom:10px}.pdh h2{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 auto 14px;max-width:20ch;overflow-wrap:anywhere}
+body.ko .pdh h2,body.ja .pdh h2{font:700 clamp(24px,3.4vw,36px)/1.3 "Noto Sans KR","Noto Sans JP",sans-serif}
+.pdh .nm{font-size:16px;color:var(--mute);margin:0 auto 18px;max-width:52ch}
+.chp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.chp span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:500}
+.pdd h3{font:600 26px/1.2 "Cormorant Garamond",serif;text-align:center;margin:0 0 18px}body.ko .pdd h3,body.ja .pdd h3{font:700 21px/1.35 "Noto Sans KR","Noto Sans JP",sans-serif}
+.pdd .lead p{font-size:17px;line-height:1.75;margin:0 0 14px;color:#2c2c30}
+.bigp{display:grid;gap:18px;margin-top:8px}.bigp figure{margin:0;background:var(--soft);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.bigp img{display:block;width:100%;height:auto;max-height:900px;object-fit:contain;background:#fff}.bigp figcaption{padding:10px 14px;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.pdd .stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.stp{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}.stp li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.stp li:before{content:counter(s);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:600 14px/28px Inter,sans-serif;text-align:center}
+.szrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.szrow span{border:1px dashed #b9b0a2;border-radius:10px;padding:10px 16px;font-weight:600;background:#fff}
+.who{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.who li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.who li b{display:block;margin-bottom:4px}.who li span{font-size:15px;color:var(--mute)}
+.faq details{border-top:1px solid var(--line);padding:4px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;padding:14px 4px;font-weight:600;list-style-position:outside}
+.faq details p{margin:0 4px 14px;color:#3c3c40}
+.pdmore .mk .cv b,.pdmore .mk .cv small{display:none}.pdmore .mk .cv .pic{flex:1}
+.pdmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px}.pdmore .pcard b{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:900px){.pd{grid-template-columns:minmax(0,1fr);gap:22px}.pdtabs{position:static}}
+@media(max-width:600px){.pdt button{width:62px;height:62px}.pbx{padding:18px 16px 16px;border-radius:14px}.pdh{padding:30px 14px 28px!important}.pdd .lead p{font-size:16px}
+.pdmore{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.pdmore .pcard b{font-size:14px}.pdmore .pcard span{font-size:12px}.pal i{font-size:11px;border-radius:6px}}
+</style>`;
+const PD_JS = `<script>(function(){var g=document.querySelector('.pdg');if(!g)return;var s=g.querySelectorAll('.pdm>.sl'),b=g.querySelectorAll('.pdt button');b.forEach(function(x,i){x.addEventListener('click',function(){s.forEach(function(e,j){e.classList.toggle('on',i===j)});b.forEach(function(e,j){e.setAttribute('aria-current',i===j?'true':'false')});});});})();</script>`;
+
+const PAPER = { A2: [420, 594], A3: [297, 420], A4: [210, 297], Letter: [216, 279] };
+function sizeSvg(sz) {
+  const L = sz.map((s) => [s, PAPER[s]]).filter((x) => x[1]).sort((a, b) => b[1][0] * b[1][1] - a[1][0] * a[1][1]); if (!L.length) return '';
+  const W = L[0][1][0], H = L[0][1][1], col = ['#a7573f', '#3d5a6c', '#5f7d3a', '#7a4a8c'];
+  return `<svg viewBox="-4 -4 ${W + 8} ${H + 8}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${L.map(([s, [w, h]], i) => `<rect x="0" y="${H - h}" width="${w}" height="${h}" fill="${i ? 'none' : '#faf7f1'}" stroke="${col[i % 4]}" stroke-width="3"${s === 'Letter' ? ' stroke-dasharray="10 7"' : ''}/><text x="${w - 10}" y="${H - h + 30}" text-anchor="end" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="${Math.max(18, w / 10)}" fill="${col[i % 4]}">${s}</text>`).join('')}</svg>`;
+}
+
+function pdInfo(it, lang, c) {
+  const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
+  const n = (it.w || []).length, z = it.pz || {}, nc = it.nc || (it.key || []).length || 20;
+  const sizes = it.k === 'wb' ? ['Letter'] : it.k === 'prints' ? ['A4', 'Letter', 'A3'] : it.k === 'pbn' ? ['A4', 'Letter', 'A3', 'A2'] : it.k === 'budget' ? [] : ['A4', 'Letter'];
+  const years = ['cal', 'planner', 'budget'].includes(it.k);
+  const contents = {
+    cal: tx(`${n} works · cover + 12 months`, `명화 ${n}점 · 표지 + 12달`, `名画${n}点・表紙＋12か月`),
+    planner: tx(`${n} works · year, monthly & weekly pages`, `명화 ${n}점 · 연간·월간·주간 페이지`, `名画${n}点・年間・月間・週間ページ`),
+    prints: tx(`${n} prints, one per page`, `포스터 ${n}장 (한 장에 한 점)`, `プリント${n}枚（1ページ1点）`),
+    cards: tx(`${n} postcards, 4 per sheet`, `엽서 ${n}장 (한 장에 4장)`, `ポストカード${n}枚（1枚に4枚分）`),
+    color: tx(`${n} coloring pages`, `색칠 페이지 ${n}장`, `ぬりえ${n}ページ`),
+    kids: tx(`${n} printable pages`, `인쇄용 ${n}쪽`, `印刷用${n}ページ`),
+    wb: (it[lang] || it.en).toc ? tx(`${(it[lang] || it.en).toc.length} topics, answer key`, `${(it[lang] || it.en).toc.length}개 단원, 정답 포함`, `${(it[lang] || it.en).toc.length}単元・解答つき`) : '',
+    puz: z.n ? tx(`${z.n} puzzles + answers`, `퍼즐 ${z.n}개 + 정답`, `パズル${z.n}問＋解答`) : '',
+    pbn: tx(`2 pages · ${nc} colours`, `2장 · ${nc}색`, `2枚・${nc}色`),
+    budget: tx(`${n} works · 12 monthly sheets`, `명화 ${n}점 · 12달 시트`, `名画${n}点・12か月シート`),
+  }[it.k] || '';
+  const tag = {
+    pbn: tx('Paint it with the acrylics you already own', '집에 있는 아크릴 물감으로 바로 그려요', '手持ちのアクリル絵の具でそのまま描けます'),
+    kids: tx('Print it, colour it, print it again', '인쇄해서 바로, 몇 번이든 다시', '印刷してすぐ、何度でも'),
+    wb: tx('Clear practice pages, ready to print', '인쇄해서 바로 푸는 연습 문제', '印刷してすぐ使える練習ページ'),
+    color: tx('Antique line art, waiting for your colours', '옛 판화와 드로잉을 내 색으로', '古い版画や素描を自分の色で'),
+    cal: tx('A masterpiece for every month', '달마다 걸리는 명화 한 점', '毎月ひとつの名画を壁に'),
+    planner: tx('Plan your days with masterpieces', '명화와 함께 쓰는 하루 계획', '名画と一緒に毎日を計画'),
+    prints: tx('Museum art for your walls, printed at home', '집에서 인쇄하는 미술관 그림', '美術館の名画をおうちで印刷'),
+    cards: tx('Postcards to print, cut and send', '인쇄해서 자르면 완성되는 엽서', '印刷して切るだけのポストカード'),
+    puz: tx('Big, clear puzzles that are easy on the eyes', '눈이 편한 큰 글씨 퍼즐', '目にやさしい大きな文字のパズル'),
+    budget: tx('Your budget, beautifully organised', '명화로 꾸민 나만의 가계부', '名画で彩る家計簿'),
+  }[it.k] || '';
+  const facts = [
+    [tx('Format', '형태', '形式'), it.k === 'budget' ? tx('Spreadsheet (Excel, Google Sheets, Numbers)', '스프레드시트 (엑셀·구글 시트·넘버스)', 'スプレッドシート（Excel・Googleスプレッドシート・Numbers）') : tx('Digital download (print-ready PDF)', '디지털 다운로드 (인쇄용 PDF)', 'デジタルダウンロード（印刷用PDF）')],
+    contents && [tx('Contents', '구성', '内容'), contents],
+    sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
+    years && [tx('Years', '연도', '年'), tx('2027–2030, choose when you download', '2027~2030년, 받을 때 선택', '2027〜2030年、ダウンロード時に選択')],
+    [tx('Delivery', '받는 방법', 'お届け'), tx('Instant: the download page opens after payment; nothing is shipped', '결제 후 바로 다운로드 (배송 없음)', 'お支払い後すぐダウンロード（配送なし）')],
+    [tx('Licence', '이용 범위', 'ご利用範囲'), tx('Personal use and small-shop projects; the files may not be resold or shared', '개인 용도와 소량 판매 굿즈 제작 가능, 파일 재판매·공유 금지', '個人利用と小規模な物販制作に使用可、ファイルの再販・共有は不可')],
+  ].filter(Boolean);
+  const chips = [contents, sizes.length ? sizes.join(' · ') : '', years ? '2027–2030' : '', tx('Instant download', '즉시 다운로드', 'すぐにダウンロード')].filter(Boolean);
+  const dl = tx('Pay with card, Apple Pay or Google Pay; no account needed.', '카드, Apple Pay, Google Pay로 결제해요. 회원가입은 필요 없어요.', 'カード、Apple Pay、Google Payでお支払いできます。会員登録は不要です。');
+  const dl2 = tx('The download page opens right after payment. The licence key in your receipt email lets you download again later.', '결제가 끝나면 바로 다운로드 페이지가 열려요. 영수증 메일의 라이선스 키로 나중에 다시 받을 수 있어요.', 'お支払い後すぐにダウンロードページが開きます。領収書メールのライセンスキーで後から再ダウンロードできます。');
+  const pick = sizes.length ? tx(`Choose your paper size (${sizes.join(', ')})${years ? ' and the year' : ''}; the PDF is made right in your browser.`, `용지 크기(${sizes.join(', ')})${years ? '와 연도' : ''}를 고르면 브라우저에서 바로 PDF가 만들어져요.`, `用紙サイズ（${sizes.join('、')}）${years ? 'と年' : ''}を選ぶと、ブラウザでPDFが作成されます。`) : tx('Choose the year, your currency and language, then download the spreadsheet.', '연도와 화폐, 언어를 골라 스프레드시트를 받아요.', '年・通貨・言語を選んでスプレッドシートをダウンロードします。');
+  const last = {
+    pbn: tx('Print page 1 at 100% on acrylic paper, or transfer it to canvas (see below), then paint by the numbers.', '1쪽 도안을 100% 크기로 아크릴 전용지에 인쇄하거나 캔버스에 옮겨(아래 방법 참고) 번호대로 칠하세요.', '1ページ目を100%でアクリル用紙に印刷するか、キャンバスに写して（下記参照）番号どおりに塗ります。'),
+    cards: tx('Print on card stock (about 200–300 g/m²) and cut along the crop marks.', '200~300g 정도의 두꺼운 종이에 인쇄하고 재단선을 따라 자르세요.', '200〜300g/m²ほどの厚紙に印刷し、トンボに沿って切ります。'),
+    prints: tx('Print on matte or photo paper at home or at a print shop, then frame.', '집이나 인쇄소에서 무광지나 사진용지에 인쇄해 액자에 넣으세요.', 'ご家庭や印刷店でマット紙や写真用紙に印刷し、額に入れて飾ります。'),
+    cal: tx('Print the 13 pages, punch or clip them together and hang it up. Print a new year whenever you like.', '13장을 인쇄해 펀치나 클립으로 묶어 걸어 두세요. 다음 해 달력도 언제든 다시 받아요.', '13ページを印刷し、穴あけやクリップでまとめて飾ります。翌年分もいつでも再ダウンロードできます。'),
+    planner: tx('Print and keep the pages in a binder, or have them bound at a copy shop.', '인쇄해서 바인더에 끼우거나 인쇄소에서 제본해 쓰세요.', '印刷してバインダーに挟むか、コピー店で製本してお使いください。'),
+    budget: tx('Open it in Excel, Google Sheets or Numbers and type in the white cells; totals update by themselves.', '엑셀, 구글 시트, 넘버스에서 열어 흰 칸에 적기만 하면 합계가 자동으로 계산돼요.', 'Excel・Googleスプレッドシート・Numbersで開き、白いセルに入力するだけで合計が自動計算されます。'),
+  }[it.k] || tx('Print on ordinary printer paper, as many copies as your home or class needs.', '일반 프린터 용지에 집이나 교실에서 필요한 만큼 인쇄하세요.', '普通のコピー用紙に、ご家庭や教室で必要な分だけ印刷できます。');
+  const steps = [dl, dl2, pick, last];
+  const W = (a, b) => ({ b: a, s: b });
+  const who = {
+    pbn: [W(tx('Hobby painters', '취미로 그림 그리는 분', '趣味で絵を描く方'), tx('Already have acrylics and want a guided picture.', '물감은 있는데 무엇을 그릴지 고민될 때', '絵の具はあるけれど何を描くか迷うとき')), W(tx('Beginners', '처음 시작하는 분', '初心者の方'), tx('Numbers and a colour key take the guesswork out.', '번호와 색 번호표만 따라가면 돼요', '番号と色番号表をたどるだけ')), W(tx('A slow evening', '조용한 저녁 시간', '静かな夜のひととき'), tx('A calm, screen-free project to finish over a few sessions.', '화면을 끄고 며칠에 걸쳐 완성하는 즐거움', '画面から離れて数日かけて完成させる楽しみ'))],
+    kids: [W(tx('Parents', '부모님', '保護者の方'), tx('Rainy days, waiting rooms and road trips.', '비 오는 날, 병원 대기실, 여행길에', '雨の日、待ち時間、旅行に')), W(tx('Teachers', '선생님', '先生'), tx('Print a copy for every child in the class.', '반 아이들 모두에게 한 장씩 인쇄해요', 'クラス全員分を印刷できます')), W(tx('Kids who love to draw', '그리기를 좋아하는 아이', 'お絵かきが好きな子'), tx('Big, friendly shapes and bold lines.', '큼직한 모양과 굵은 선', '大きな形と太い線'))],
+    wb: [W(tx('Parents', '부모님', '保護者の方'), tx('Extra practice at home, a few pages a day.', '집에서 하루 몇 쪽씩 꾸준히', 'おうちで1日数ページずつ')), W(tx('Homeschool', '홈스쿨', 'ホームスクール'), tx('Topics arranged from easy to harder.', '쉬운 것부터 어려운 것까지 차례대로', 'やさしい順に並んだ単元')), W(tx('Teachers & tutors', '선생님·과외', '先生・家庭教師'), tx('Print only the pages you need.', '필요한 쪽만 골라 인쇄해요', '必要なページだけ印刷できます'))],
+    color: [W(tx('Grown-up colourists', '어른 컬러링', '大人のぬりえ'), tx('Detailed antique designs for coloured pencils or fine pens.', '색연필이나 가는 펜으로 칠하는 섬세한 옛 그림', '色鉛筆や細いペンで塗る緻密な古典図案')), W(tx('Art lovers', '미술을 좋아하는 분', 'アート好きの方'), tx('Each page names the original work and artist.', '장마다 원작 제목과 작가를 적었어요', '各ページに原作名と作者を記載')), W(tx('Quiet time', '마음이 쉬는 시간', '心やすらぐ時間'), tx('Print a page whenever you want to unwind.', '쉬고 싶을 때 한 장씩 인쇄해요', 'ひと息つきたいときに1枚ずつ'))],
+    cal: [W(tx('Art lovers', '명화를 좋아하는 분', '名画が好きな方'), tx('A new picture on the wall every month.', '달마다 새 그림이 벽에 걸려요', '毎月新しい絵が壁に')), W(tx('Home & office', '집과 사무실', '家とオフィス'), tx('A4 or Letter, easy to print anywhere.', 'A4나 레터라 어디서든 인쇄해요', 'A4・レターでどこでも印刷')), W(tx('Last-minute gifts', '급한 선물', '急ぎの贈り物'), tx('Print, bind and wrap the same day.', '그날 인쇄해 묶어서 선물해요', 'その日に印刷して贈れます'))],
+    planner: [W(tx('Planners & list-makers', '계획 세우는 분', '計画好きの方'), tx('Year, month and week views in one set.', '연간·월간·주간을 한 세트로', '年間・月間・週間がひとつに')), W(tx('Art lovers', '명화를 좋아하는 분', '名画が好きな方'), tx('A painting opens every month.', '달마다 명화 한 점으로 시작해요', '毎月が名画で始まります')), W(tx('Binder fans', '바인더 사용자', 'バインダー派'), tx('Print only what you need, when you need it.', '필요한 만큼 그때그때 인쇄해요', '必要な分だけ印刷'))],
+    prints: [W(tx('Gallery walls', '갤러리 월', 'ギャラリーウォール'), tx('A matching set from one artist or theme.', '한 작가·주제로 어울리는 세트', '同じ画家・テーマでまとまるセット')), W(tx('Classrooms', '교실', '教室'), tx('Real artworks with titles and dates.', '제목과 연도가 적힌 진짜 명화', '題名と年代つきの本物の名画')), W(tx('Gifts', '선물', '贈り物'), tx('Frame one and give it the same day.', '한 장 골라 액자에 넣어 바로 선물', '1枚を額に入れてすぐ贈れます'))],
+    cards: [W(tx('Notes & letters', '짧은 편지', '手紙やメモ'), tx('Write on the back like a real postcard.', '뒷면에 엽서처럼 글을 써요', '裏にポストカードのように書けます')), W(tx('Invitations', '초대장', '招待状'), tx('Parties, showers and small events.', '파티와 작은 모임에', 'パーティーや小さな集まりに')), W(tx('Scrapbooks', '스크랩북·다꾸', 'スクラップブック'), tx('Cut, glue and decorate journals.', '잘라 붙여 다이어리를 꾸며요', '切って貼って手帳をデコ'))],
+    puz: [W(tx('Seniors', '어르신', 'シニアの方'), tx('Large letters you can read without straining.', '눈이 편한 큰 글씨', '目が疲れにくい大きな文字')), W(tx('Care homes & groups', '복지관·요양원', '介護施設・サークル'), tx('Print a copy for everyone at the table.', '모두에게 한 장씩 인쇄해요', '全員分を印刷できます')), W(tx('Travel & waiting rooms', '여행·대기 시간', '旅行・待ち時間'), tx('A few pages fold into any bag.', '몇 장만 접어서 가방에', '数枚折りたたんでかばんに'))],
+    budget: [W(tx('New budgeters', '가계부 처음 쓰는 분', '家計簿初心者'), tx('Totals and summaries are calculated for you.', '합계와 요약이 자동으로 계산돼요', '合計と集計は自動')), W(tx('Couples & families', '부부·가족', '夫婦・家族'), tx('Works in Google Sheets for sharing.', '구글 시트로 함께 써요', 'Googleスプレッドシートで共有')), W(tx('Art lovers', '명화를 좋아하는 분', '名画が好きな方'), tx('A masterpiece on every month.', '달마다 명화 한 점', '毎月に名画を1点'))],
+  }[it.k] || [];
+  const faq = [
+    [tx('Is this a physical product?', '실물 상품인가요?', '実物が届きますか？'), tx('No. It is a digital file you download and print yourself; nothing is shipped.', '아니요. 직접 내려받아 인쇄하는 디지털 파일이에요. 배송되는 물건은 없어요.', 'いいえ。ダウンロードしてご自身で印刷するデジタルファイルです。配送はありません。')],
+    [tx('How do I get the file?', '파일은 어떻게 받나요?', 'ファイルはどう受け取りますか？'), dl2],
+    [tx('Can I print it more than once?', '여러 번 인쇄해도 되나요?', '何度も印刷できますか？'), tx('Yes. Print as many copies as you need for your home, family or class.', '네. 집이나 가족, 교실에서 필요한 만큼 몇 번이든 인쇄할 수 있어요.', 'はい。ご家庭や教室で必要な分だけ何度でも印刷できます。')],
+    it.k === 'pbn' && [tx('Do I need a particular paint brand?', '꼭 그 브랜드 물감이어야 하나요?', '特定のメーカーの絵の具が必要ですか？'), tx('No. Liquitex BASICS and Winsor & Newton Galeria names are given as a guide; any acrylic of a similar colour works, and every colour is printed as a swatch.', '아니요. 리퀴텍스 베이직스와 윈저앤뉴튼 갤러리아 이름은 안내용이에요. 비슷한 색의 아크릴 물감이면 무엇이든 괜찮고, 모든 색을 색 견본으로도 보여 드려요.', 'いいえ。リキテックスとウィンザー＆ニュートンの名前は目安です。近い色のアクリル絵の具なら何でも使え、すべての色を色見本でも示しています。')],
+    years && [tx('Which year do I get?', '몇 년도 달력을 받나요?', '何年版がもらえますか？'), tx('All of them: choose any year from 2027 to 2030 each time you download.', '2027~2030년 모두예요. 받을 때마다 원하는 해를 골라요.', '2027〜2030年のすべてです。ダウンロードのたびに好きな年を選べます。')],
+    it.k === 'wb' && [tx('What paper size is it?', '용지 크기는요?', '用紙サイズは？'), tx('US Letter. On A4 paper choose “fit to page” in the print dialog.', '미국 레터 크기예요. A4 용지라면 인쇄 창에서 “용지에 맞춤”을 고르세요.', 'USレターです。A4用紙の場合は印刷画面で「用紙に合わせる」を選んでください。')],
+    [tx('What can I use it for?', '어디까지 쓸 수 있나요?', 'どこまで使えますか？'), tx('Personal use and small-shop projects. Please do not resell or share the files themselves.', '개인 용도와 소량 판매 굿즈 제작에 쓸 수 있어요. 파일 자체를 다시 팔거나 공유하는 것은 안 돼요.', '個人利用と小規模な物販制作に使えます。ファイルそのものの再販・共有はご遠慮ください。')],
+  ].filter(Boolean);
+  return { sizes, years, contents, tag, facts, chips, steps, who, faq };
+}
+
+// preview images that are safe to show on the page (never the full-resolution sellable files)
+function previews(it) {
+  const out = [], seen = new Set(), add = (u, t) => { if (!u || seen.has(u)) return; seen.add(u); out.push({ u: pi(u), t: t || '' }); };
+  const mockKind = ['cal', 'planner', 'prints', 'cards', 'budget'].includes(it.k);
+  if (it.k === 'pbn') { add(it.v, ''); (it.w || []).forEach((w) => add(w.v, w.t)); return out; }
+  if (it.k === 'kids' || it.k === 'color') {
+    add(it.v, ''); (it.vs || []).forEach((u) => add(u, ''));
+    (it.w || []).forEach((w, i) => add(w.v || (it.ch === 'kids2act' ? `/k2p/${it.s}/${String(i + 1).padStart(2, '0')}.jpg` : ''), w.t));
+    return out;
+  }
+  if (it.k === 'wb') { add(it.v, ''); (it.vs || []).forEach((u) => add(u, '')); return out; }
+  if (it.k === 'puz') { add(it.v || '/pk/svg/' + it.s + '.svg', ''); return out; }
+  if (!mockKind) add(it.v, '');
+  (it.w || []).forEach((w) => add(w.v || w.u, w.t + (w.d ? ', ' + w.d : '')));
+  if (!(it.w || []).length) { add(it.v, ''); (it.vs || []).forEach((u) => add(u, '')); }
+  return out;
+}
+
+async function moreProducts(env, it, lang) {
+  const all = (await pkIndex(env)).filter((x) => !x.h && x.s !== it.s && (x.k !== 'wb' || (lang === 'ko') === /-ko$/.test(x.s)));
+  const out = [], seen = new Set(), put = (x) => { if (x && !seen.has(x.s) && out.length < 12) { seen.add(x.s); out.push(x); } };
+  all.filter((x) => x.f === it.f).slice(0, 6).forEach(put);
+  all.filter((x) => x.k === it.k).slice(0, 12).forEach((x) => out.length < 8 && put(x));
+  let h = 0; for (const ch of it.s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const kinds = KIND_ORDER.filter((k) => k !== it.k);
+  for (let r = 0; out.length < 12 && r < 6; r++) for (const k of kinds) { const l = all.filter((x) => x.k === k); if (l.length) put(l[(h + r * 7) % l.length]); if (out.length >= 12) break; }
+  return out;
+}
+
 export async function pkPage(lang, env, slug, h) {
-  const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang];
+  const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang], tx = (e, k, j) => (ko ? k : ja ? j : e);
   const it = await pkItem(env, slug); if (!it) return pkRedir(env, slug, lang);
-  const c = copy(it, lang), k = KIND[it.k];
-  const sibs = (await pkIndex(env)).filter((x) => !x.h && x.f === it.f && x.s !== it.s).slice(0, 6);
+  const c = copy(it, lang), k = KIND[it.k], P = pdInfo(it, lang, c);
+  const X = it.x && Array.isArray(it.x[lang]) && it.x[lang].filter((p) => typeof p === 'string' && p.trim()).length ? it.x[lang].filter((p) => typeof p === 'string' && p.trim()) : null;
+  const about = X || c.body;
+  const sum = (c.short && c.short !== c.body[0] ? c.short : (X ? X[0] : c.body[0]));
+  const sumShort = sum.length > 260 ? sum.slice(0, sum.lastIndexOf(' ', 250) > 120 ? sum.lastIndexOf(' ', 250) : 250) + '…' : sum;
+  const mockKind = ['cal', 'planner', 'prints', 'cards', 'budget'].includes(it.k);
+  const pv = previews(it);
+  // gallery slides: [mainHtml, thumbHtml, caption]
+  const sl = [];
+  if (mockKind) sl.push([mock(it, lang), pv[0] ? `<img src="${pv[0].u}" alt="" loading="lazy">` : `<span class="ti">${esc(k[lang])}</span>`, tx('Product preview', '상품 미리보기', '商品イメージ')]);
+  const nImg = it.k === 'pbn' ? 2 : mockKind ? 3 : 4;
+  pv.slice(0, nImg).forEach((p, i) => sl.push([`<img src="${p.u}" alt="${esc(p.t || c.name)}"${sl.length ? ' loading="lazy"' : ''}>`, `<img src="${p.u}" alt="" loading="lazy">`, p.t]));
+  if (it.k === 'pbn' && Array.isArray(it.key) && it.key.length) {
+    const cols = it.key.length > 30 ? 8 : it.key.length > 20 ? 6 : 5;
+    const sw = (big) => `<div class="pal" style="--c:${big ? cols : 4}">${it.key.slice(0, big ? 48 : 16).map((q, i) => { const rgb = String(q[2] || '200,200,200'), lum = rgb.split(',').reduce((a, v, j) => a + (+v) * [0.3, 0.59, 0.11][j], 0); return `<i style="background:rgb(${esc(rgb)});color:${lum > 140 ? '#222' : '#fff'}">${i + 1}</i>`; }).join('')}</div>`;
+    sl.push([sw(true), sw(false), tx(`Colour key: ${it.key.length} colours`, `색 번호표: ${it.key.length}색`, `色番号表：${it.key.length}色`)]);
+  }
+  if (P.sizes.length > 1 && sl.length < 5) sl.push([`<div class="szs">${sizeSvg(P.sizes)}<p>${esc(tx('Print sizes included', '받을 수 있는 인쇄 크기', '印刷できるサイズ'))}: ${P.sizes.join(' · ')}</p></div>`, `<span class="ti">📄<br>${esc(tx(`${P.sizes.length} sizes`, `${P.sizes.length}가지 크기`, `${P.sizes.length}サイズ`))}</span>`, tx('Paper sizes', '용지 크기', '用紙サイズ')]);
+  const gallery = `<div class="pdg"><div class="pdm">${sl.map((s, i) => `<div class="sl${i ? '' : ' on'}">${s[0]}${s[2] ? `<span class="cap">${esc(s[2])}</span>` : ''}</div>`).join('')}</div>${sl.length > 1 ? `<div class="pdt" role="tablist" aria-label="${esc(tx('Product images', '상품 이미지', '商品画像'))}">${sl.map((s, i) => `<button type="button" aria-current="${i ? 'false' : 'true'}" aria-label="${esc(s[2] || tx('Image', '이미지', '画像') + ' ' + (i + 1))}">${s[1]}</button>`).join('')}</div>` : ''}</div>`;
+
   const btn = (it.c || tierFor(env, it)) ? `<a class="paybtn gl" href="${esc(it.c || '/buy/' + it.s)}" rel="nofollow noopener"><b>${ko ? '해외결제' : t.buy}</b><span>${ko ? '카드 · Apple Pay · Google Pay' : ja ? 'カード · Apple Pay · Google Pay（米ドル）' : 'Card · Apple Pay · Google Pay'}</span></a>` : `<span class="paybtn off"><b>${t.buy}</b><span>${t.soon}</span></span>`;
-  const body = `${['cal', 'planner', 'prints', 'cards', 'budget'].includes(it.k) ? '' : MOCK_CSS}<section class="wrap sec"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a> › <a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(k[lang])}</a></nav><div class="agrid">
-<figure class="big">${["cal", "planner", "prints", "cards", "budget"].includes(it.k) ? MOCK_CSS + mock(it, lang) : `<img src="${pi(it.v || it.w[0].v || it.w[0].u)}" alt="${esc(c.name)}">`}</figure><div class="meta"><span class="lbl">${t.instant} · ${esc(k[lang])}</span><h1>${esc(c.name)}</h1>
-${c.body.map((x) => `<p>${esc(x)}</p>`).join('')}
-<div class="buy"><div class="price">$${it.p}</div><div class="paybtns">${btn}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했어요 → 라이선스 키로 받기' : ja ? '購入済みの方 → ライセンスキーでダウンロード' : 'Already bought? Download with your licence key →'}</a></p></div></div></div>
-${it.k === 'pbn' ? `<h2 class="h3" style="margin-top:34px">${ko ? '도안을 옮기는 방법' : ja ? '図案の写し方' : 'How to get the outline onto your surface'}</h2><ol class="ul" style="padding-left:20px">${(ko ? ['<b>아크릴 전용지에 바로 인쇄 (가장 쉬워요):</b> 200g 이상 아크릴화 전용지나 두꺼운 종이에 1쪽 도안을 100%(실제 크기)로 인쇄하고, 그 위에 바로 칠하세요. 옮겨 그릴 필요가 없어요.', '<b>캔버스에 그리려면, 뒷면 연필 칠하기:</b> 인쇄한 도안 뒷면을 4B~6B 연필이나 흑연 막대로 빈틈없이 칠해요. 칠한 면이 캔버스에 닿게 대고 테이프로 고정한 뒤, 앞면의 선을 볼펜으로 꾹꾹 따라 그리면 먹지처럼 선이 옮겨져요. 번호는 도안을 옆에 두고 보면서 연필로 작게 적어 주세요. 짙은 색 캔버스라면 연필 대신 흰 파스텔이나 분필로 칠하세요.'] : ja ? ['<b>アクリル用紙に直接印刷（いちばん簡単）:</b> 200g以上のアクリル画用紙や厚手の紙に1ページ目を100%（実寸）で印刷し、そのまま塗ってください。', '<b>キャンバスに描く場合は裏面を鉛筆で塗る方法:</b> 印刷した図案の裏を4B〜6Bの鉛筆で塗りつぶし、その面をキャンバスに当ててテープで留め、表の線をボールペンでなぞると線が写ります。番号は図案を見ながら鉛筆で小さく書き込んでください。暗い色のキャンバスには白いパステルやチョークを使います。'] : ['<b>Print straight onto acrylic paper (easiest):</b> print page 1 at 100% / actual size on 200 g/m² or heavier acrylic or drawing paper and paint right on it. No tracing needed.', '<b>For canvas, shade the back with pencil:</b> cover the back of the printed outline with a 4B–6B pencil or graphite stick, tape it shaded-side down on the canvas and go over every line with a ballpoint pen; the graphite transfers like carbon paper. Copy the numbers in small pencil while looking at the print. On a dark canvas use white pastel or chalk instead of pencil.']).map((x) => `<li style="margin-bottom:8px">${x}</li>`).join('')}</ol>` : ''}
-${it.k === 'pbn' && it.key ? `<h2 class="h3" style="margin-top:34px">${ko ? `색 번호표 (${it.key.length}색) — 회사별 가장 비슷한 물감 이름·번호` : ja ? `色番号表（${it.key.length}色）— メーカー別の絵の具名` : `Colour key (${it.key.length} colours) — closest tube name and number by brand`}</h2><button class="pill ghost" type="button" style="margin:6px 0 12px" onclick="var w=window.open('','_blank');w.document.write('<html><head><meta charset=utf-8><title>'+document.title+'</title><style>body{font:13px system-ui,sans-serif;margin:24px}table{width:100%;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #ddd;text-align:left}span{display:inline-block;width:34px;height:20px;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body><h2>'+document.querySelector('h1').innerText+'</h2>'+document.getElementById('ckey').innerHTML+'</body></html>');w.document.close();w.focus();setTimeout(function(){w.print()},300)">${ko ? '🖨 색 번호표 인쇄하기' : ja ? '🖨 色番号表を印刷' : '🖨 Print the colour key'}</button><div id="ckey" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:520px"><thead><tr style="text-align:left;border-bottom:2px solid #ddd"><th style="padding:6px">No.</th><th></th><th style="padding:6px">Liquitex BASICS</th><th style="padding:6px">Winsor &amp; Newton Galeria</th></tr></thead><tbody>${it.key.map((k, i) => `<tr style="border-bottom:1px solid #eee"><td style="padding:6px;font-weight:700">${i + 1}</td><td style="padding:6px"><span style="display:inline-block;width:34px;height:20px;border-radius:4px;background:rgb(${k[2]})"></span></td><td style="padding:6px">${k[3] ? `<b>${esc(k[3])}</b><br><span class="small">${ko ? '섞기: ' : ja ? '混色: ' : 'Mix: '}${esc(ko ? k[0].replace(/White$/, '흰색') : ja ? k[0].replace(/White$/, '白') : k[0])}</span>` : esc(k[0])}</td><td style="padding:6px">${k[4] ? `<b>${esc(k[4])}</b><br><span class="small">${ko ? '섞기: ' : ja ? '混色: ' : 'Mix: '}${esc(ko ? k[1].replace(/White$/, '흰색') : ja ? k[1].replace(/White$/, '白') : k[1])}</span>` : esc(k[1])}</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:8px">${ko ? '굵은 글씨는 가장 비슷한 물감의 튜브 이름과 번호예요. 더 비슷하게 칠하려면 \'섞기\'의 번호 물감을 섞으세요. 흰색은 Titanium White예요.' : ja ? '太字はいちばん近い絵の具のチューブ名と番号です。より近づけたいときは「混色」の番号の絵の具を混ぜてください。白はTitanium Whiteです。' : 'Bold = the closest tube by name and number. For a closer match, mix the numbered colours under Mix. White = Titanium White.'}</p>` : ''}
-${it.k === 'wb' ? `<h2 class="h3" style="margin-top:34px">${ko ? '안쪽 페이지 미리보기' : ja ? '中のページ' : 'A look inside'}</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">${(it.vs || []).map((u) => `<img src="${pi(u)}" alt="" loading="lazy" style="width:100%;border:1px solid #e3ddd2;border-radius:6px;background:#fff">`).join('')}</div>${(it[lang] || it.en).toc ? `<h2 class="h3" style="margin-top:34px">${ko ? '단원' : ja ? '単元' : 'What is inside'}</h2><ul class="ul">${(it[lang] || it.en).toc.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}` : ''}${it.k === 'puz' || it.k === 'pbn' || it.k === 'wb' ? '' : `<h2 class="h3" style="margin-top:34px">${ko ? `들어 있는 그림 ${it.w.length}점` : ja ? `収録作品 ${it.w.length}点` : `The ${it.w.length} works inside`}</h2>
-<div class="stgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px">${it.w.map((w, i) => `<figure style="margin:0"><img src="${pi(w.v || (it.ch === 'kids2act' ? `/k2p/${it.s}/${String(i + 1).padStart(2, '0')}.jpg` : w.u))}" alt="${esc(w.t)}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#eee"><figcaption class="small" style="margin-top:6px;overflow-wrap:anywhere">${esc(w.t)}${w.d ? ', ' + esc(w.d) : ''}<br><span style="opacity:.7">${esc(w.a || '')}</span></figcaption></figure>`).join('')}</div>`}
-${sibs.length ? `<h2 class="h3" style="margin-top:34px">${it.k === 'wb' ? (ko ? '다른 워크북' : ja ? '他のワークブック' : 'More workbooks') : ko ? '같은 작가의 다른 상품' : ja ? '同じ画家の他の商品' : 'More from this artist'}</h2><div class="pgrid">${sibs.map((x) => card(x, lang, L, esc)).join('')}</div>` : ''}</section>`;
-  const jsonld = { '@context': 'https://schema.org', '@type': 'Product', name: it.en.name, image: 'https://arttripstudio.com' + pi(it.v || it.w[0].v || it.w[0].u), description: copy(it, 'en').body[0], offers: { '@type': 'Offer', price: it.p, priceCurrency: 'USD', availability: it.c ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
-  return html(layout(lang, { title: `${c.name} — ${t.site}`, desc: c.body[0].slice(0, 155), path: '/shop/c/' + it.s, body, img: pi(it.v || it.w[0].v || it.w[0].u), jsonld }));
+  const box = `<div class="pbx"><span class="lbl">${t.instant} · ${esc(k[lang])}</span><h1>${esc(c.name)}</h1><p class="sum">${esc(sumShort)}</p>
+<div class="price">$${it.p}</div><p class="vat">${esc(tx('Price in US dollars · digital download', '미국 달러 가격 · 디지털 다운로드', '米ドル価格・デジタルダウンロード'))}</p><div class="paybtns">${btn}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했어요 → 라이선스 키로 받기' : ja ? '購入済みの方 → ライセンスキーでダウンロード' : 'Already bought? Download with your licence key →'}</a></p>
+<table class="kf">${P.facts.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}${a === tx('Licence', '이용 범위', 'ご利用範囲') ? ` <a href="${L(lang, '/license')}" style="text-decoration:underline">${esc(tx('Details', '자세히', '詳細'))}</a>` : ''}</td></tr>`).join('')}</table></div>`;
+
+  // ----- long detail section -----
+  const big = (it.k === 'pbn' ? pv.slice(0, 2) : it.k === 'puz' ? pv.slice(0, 1) : mockKind ? pv.slice(0, 3) : pv.slice(1, 4).length ? pv.slice(1, 4) : pv.slice(0, 1));
+  const bigHtml = big.length ? `<section id="pd-look"><h3>${esc(tx('A closer look', '자세히 보기', '詳しく見る'))}</h3><div class="bigp">${big.map((p) => `<figure><img src="${p.u}" alt="${esc(p.t || c.name)}" loading="lazy">${p.t ? `<figcaption>${esc(p.t)}</figcaption>` : ''}</figure>`).join('')}</div></section>` : '';
+  let inside = '';
+  if (it.k === 'wb') {
+    const toc = (it[lang] || it.en).toc;
+    inside = `${(it.vs || []).length ? `<div class="stgrid">${it.vs.map((u) => `<img src="${pi(u)}" alt="" loading="lazy" style="width:100%;border:1px solid #e3ddd2;border-radius:6px;background:#fff">`).join('')}</div>` : ''}${Array.isArray(toc) ? `<ul class="who" style="margin-top:16px">${toc.map((x) => `<li><span style="color:var(--ink)">${esc(x)}</span></li>`).join('')}</ul>` : ''}`;
+  } else if (it.k === 'pbn') {
+    inside = `<p style="text-align:center;margin:0 0 6px">${esc(tx('Page 1: the numbered outline only. Page 2: the finished picture and the colour key.', '1장: 번호만 있는 도안 · 2장: 완성 그림과 색 번호표', '1枚目：番号入りの図案のみ　2枚目：完成見本と色番号表'))}</p>`;
+  } else if (it.k === 'puz') {
+    const z = it.pz || {};
+    inside = `<ul class="who">${[[tx('Puzzles', '퍼즐 수', '問題数'), String(z.n || '')], [tx('Level', '난이도', '難易度'), { easy: tx('Easy', '쉬움', 'やさしい'), medium: tx('Medium', '보통', 'ふつう'), hard: tx('Hard', '어려움', 'むずかしい') }[z.level] || ''], [tx('Layout', '구성', 'レイアウト'), tx('One puzzle per page, answers at the back', '한 쪽에 한 문제, 정답은 맨 뒤', '1ページ1問、解答は巻末')]].filter((x) => x[1]).map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`;
+  } else if ((it.w || []).length) {
+    inside = `<div class="stgrid">${it.w.map((w, i) => { const u = mockKind ? (w.v || w.u) : (w.v || (it.ch === 'kids2act' ? `/k2p/${it.s}/${String(i + 1).padStart(2, '0')}.jpg` : '')); return u ? `<figure style="margin:0"><img src="${pi(u)}" alt="${esc(w.t)}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#eee"><figcaption class="small" style="margin-top:6px;overflow-wrap:anywhere">${esc(w.t)}${w.d ? ', ' + esc(w.d) : ''}${w.a ? `<br><span style="opacity:.7">${esc(w.a)}</span>` : ''}</figcaption></figure>` : `<figure style="margin:0"><figcaption class="small" style="overflow-wrap:anywhere">${esc(w.t)}</figcaption></figure>`; }).join('')}</div>`;
+  }
+  const insideTitle = it.k === 'wb' ? tx('A look inside', '안쪽 페이지 미리보기', '中のページ') : it.k === 'pbn' ? tx('What you get', '구성', '内容') : it.k === 'puz' ? tx('What is inside', '구성', '内容') : it.k === 'kids' || it.k === 'color' ? tx(`All ${it.w.length} pages`, `들어 있는 ${it.w.length}쪽`, `収録 ${it.w.length}ページ`) : tx(`The ${(it.w || []).length} works inside`, `들어 있는 그림 ${(it.w || []).length}점`, `収録作品 ${(it.w || []).length}点`);
+  const pbnHow = it.k === 'pbn' ? `<h3 style="margin-top:34px">${ko ? '도안을 옮기는 방법' : ja ? '図案の写し方' : 'How to get the outline onto your surface'}</h3><ol class="stp">${(ko ? ['<b>아크릴 전용지에 바로 인쇄 (가장 쉬워요):</b> 200g 이상 아크릴화 전용지나 두꺼운 종이에 1쪽 도안을 100%(실제 크기)로 인쇄하고, 그 위에 바로 칠하세요. 옮겨 그릴 필요가 없어요.', '<b>캔버스에 그리려면, 뒷면 연필 칠하기:</b> 인쇄한 도안 뒷면을 4B~6B 연필이나 흑연 막대로 빈틈없이 칠해요. 칠한 면이 캔버스에 닿게 대고 테이프로 고정한 뒤, 앞면의 선을 볼펜으로 꾹꾹 따라 그리면 먹지처럼 선이 옮겨져요. 번호는 도안을 옆에 두고 보면서 연필로 작게 적어 주세요. 짙은 색 캔버스라면 연필 대신 흰 파스텔이나 분필로 칠하세요.'] : ja ? ['<b>アクリル用紙に直接印刷（いちばん簡単）:</b> 200g以上のアクリル画用紙や厚手の紙に1ページ目を100%（実寸）で印刷し、そのまま塗ってください。', '<b>キャンバスに描く場合は裏面を鉛筆で塗る方法:</b> 印刷した図案の裏を4B〜6Bの鉛筆で塗りつぶし、その面をキャンバスに当ててテープで留め、表の線をボールペンでなぞると線が写ります。番号は図案を見ながら鉛筆で小さく書き込んでください。暗い色のキャンバスには白いパステルやチョークを使います。'] : ['<b>Print straight onto acrylic paper (easiest):</b> print page 1 at 100% / actual size on 200 g/m² or heavier acrylic or drawing paper and paint right on it. No tracing needed.', '<b>For canvas, shade the back with pencil:</b> cover the back of the printed outline with a 4B–6B pencil or graphite stick, tape it shaded-side down on the canvas and go over every line with a ballpoint pen; the graphite transfers like carbon paper. Copy the numbers in small pencil while looking at the print. On a dark canvas use white pastel or chalk instead of pencil.']).map((x) => `<li>${x}</li>`).join('')}</ol>` : '';
+  const pbnKey = it.k === 'pbn' && it.key ? `<h3 style="margin-top:34px">${ko ? `색 번호표 (${it.key.length}색) — 회사별 가장 비슷한 물감 이름·번호` : ja ? `色番号表（${it.key.length}色）— メーカー別の絵の具名` : `Colour key (${it.key.length} colours) — closest tube name and number by brand`}</h3><p style="text-align:center"><button class="pill ghost" type="button" onclick="var w=window.open('','_blank');w.document.write('<html><head><meta charset=utf-8><title>'+document.title+'</title><style>body{font:13px system-ui,sans-serif;margin:24px}table{width:100%;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #ddd;text-align:left}span{display:inline-block;width:34px;height:20px;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body><h2>'+document.querySelector('h1').innerText+'</h2>'+document.getElementById('ckey').innerHTML+'</body></html>');w.document.close();w.focus();setTimeout(function(){w.print()},300)">${ko ? '🖨 색 번호표 인쇄하기' : ja ? '🖨 色番号表を印刷' : '🖨 Print the colour key'}</button></p><div id="ckey" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:520px;background:#fff"><thead><tr style="text-align:left;border-bottom:2px solid #ddd"><th style="padding:6px">No.</th><th></th><th style="padding:6px">Liquitex BASICS</th><th style="padding:6px">Winsor &amp; Newton Galeria</th></tr></thead><tbody>${it.key.map((q, i) => `<tr style="border-bottom:1px solid #eee"><td style="padding:6px;font-weight:700">${i + 1}</td><td style="padding:6px"><span style="display:inline-block;width:34px;height:20px;border-radius:4px;background:rgb(${esc(q[2])})"></span></td><td style="padding:6px">${q[3] ? `<b>${esc(q[3])}</b><br><span class="small">${ko ? '섞기: ' : ja ? '混色: ' : 'Mix: '}${esc(ko ? q[0].replace(/White$/, '흰색') : ja ? q[0].replace(/White$/, '白') : q[0])}</span>` : esc(q[0])}</td><td style="padding:6px">${q[4] ? `<b>${esc(q[4])}</b><br><span class="small">${ko ? '섞기: ' : ja ? '混色: ' : 'Mix: '}${esc(ko ? q[1].replace(/White$/, '흰색') : ja ? q[1].replace(/White$/, '白') : q[1])}</span>` : esc(q[1])}</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:8px">${ko ? '굵은 글씨는 가장 비슷한 물감의 튜브 이름과 번호예요. 더 비슷하게 칠하려면 \'섞기\'의 번호 물감을 섞으세요. 흰색은 Titanium White예요.' : ja ? '太字はいちばん近い絵の具のチューブ名と番号です。より近づけたいときは「混色」の番号の絵の具を混ぜてください。白はTitanium Whiteです。' : 'Bold = the closest tube by name and number. For a closer match, mix the numbered colours under Mix. White = Titanium White.'}</p>` : '';
+
+  const more = await moreProducts(env, it, lang);
+  const tabs = [['pd-about', tx('Details', '상품 설명', '商品説明')], [inside || pbnKey ? 'pd-inside' : '', tx('What’s inside', '구성', '内容')], ['pd-use', tx('How to use', '사용 방법', '使い方')], ['pd-faq', tx('FAQ', '자주 묻는 질문', 'よくある質問')], [more.length ? 'pd-more' : '', tx('More products', '다른 상품', '他の商品')]].filter((x) => x[0]);
+  const detail = `<nav class="pdtabs" aria-label="${esc(tx('Product sections', '상품 정보', '商品情報'))}">${tabs.map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join('')}</nav>
+<div class="pdd"><section class="pdh" id="pd-about"><span class="lbl">${esc(k[lang])}</span><h2>${esc(P.tag || c.name)}</h2><p class="nm">${esc(c.name)}</p><div class="chp">${P.chips.map((x) => `<span>${esc(x)}</span>`).join('')}</div></section>
+<section class="lead">${about.map((x) => `<p>${esc(x)}</p>`).join('')}</section>
+${bigHtml}
+${inside || pbnKey ? `<section id="pd-inside"><h3>${esc(insideTitle)}</h3>${inside}${pbnKey}</section>` : ''}
+<section id="pd-use"><h3>${esc(tx('How it works', '이렇게 사용해요', 'ご利用の流れ'))}</h3><ol class="stp">${P.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>${P.sizes.length ? `<div class="szrow">${P.sizes.map((s) => `<span>${s}</span>`).join('')}</div>` : ''}${pbnHow}</section>
+${P.who.length ? `<section><h3>${esc(tx('Who it’s for', '이런 분께 좋아요', 'こんな方におすすめ'))}</h3><ul class="who">${P.who.map((w) => `<li><b>${esc(w.b)}</b><span>${esc(w.s)}</span></li>`).join('')}</ul></section>` : ''}
+<section id="pd-faq" class="faq"><h3>${esc(tx('Questions & answers', '자주 묻는 질문', 'よくある質問'))}</h3>${P.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section></div>
+${more.length ? `<section id="pd-more" style="scroll-margin-top:130px;padding-top:40px"><div class="sh"><h2>${esc(tx('More products you may like', '함께 보면 좋은 상품', 'あわせて見たい商品'))}</h2><a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(tx('See all', '모두 보기', 'すべて見る'))} →</a></div><div class="pdmore">${more.map((x) => card(x, lang, L, esc)).join('')}</div></section>` : ''}`;
+
+  const body = `${MOCK_CSS}${PD_CSS}<section class="wrap sec" style="padding-top:28px"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a> › <a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(k[lang])}</a></nav>
+<div class="pd">${gallery}${box}</div>${detail}</section>${PD_JS}`;
+  const img0 = pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || '');
+  const enX = it.x && Array.isArray(it.x.en) && it.x.en[0];
+  const jsonld = { '@context': 'https://schema.org', '@type': 'Product', name: it.en.name, image: 'https://arttripstudio.com' + img0, description: enX || copy(it, 'en').body[0], brand: { '@type': 'Brand', name: 'Arttrip Studio' }, offers: { '@type': 'Offer', price: it.p, priceCurrency: 'USD', url: 'https://arttripstudio.com' + L(lang, '/shop/c/' + it.s), availability: (it.c || tierFor(env, it)) ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
+  return html(layout(lang, { title: `${c.name} — ${t.site}`, desc: (X ? X[0] : c.body[0]).slice(0, 155), path: '/shop/c/' + it.s, body, img: img0, jsonld }));
+}
+
+// ---------- home page product rows (store-style) ----------
+const HOME_CSS = `<style>.hcat{display:flex;gap:10px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}.hcat a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;text-align:center;font-size:13px;font-weight:500;line-height:1.3}
+.hcat a i{font-style:normal;font-size:26px;width:64px;height:64px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.hcat a:hover i{border-color:var(--ink)}
+.hrow{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*18px)/6);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}
+.hrow .pcard{scroll-snap-align:start;min-width:0}.hrow .pcard b{font-size:14px;overflow-wrap:anywhere}.hrow .pcard span{font-size:12px}
+.hrow .mk .cv b,.hrow .mk .cv small{display:none}.hrow .mk .cv .pic{flex:1}
+.hsec{padding-top:34px;padding-bottom:6px}.hsec .sh{margin-bottom:14px}.hsec .sh h2 small{display:block;font:400 14px/1.4 Inter,"Noto Sans KR",sans-serif;color:var(--mute);margin-top:4px}
+@media(max-width:1000px){.hrow{grid-auto-columns:calc((100% - 3*14px)/4);gap:14px}}
+@media(max-width:600px){.hrow{grid-auto-columns:42%;gap:12px}.hsec{padding-top:16px}.hcat a{width:76px;font-size:12px}.hcat a i{width:54px;height:54px;font-size:22px}}</style>`;
+export async function pkHomeRows(lang, env, h) {
+  const { L, esc } = h; const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
+  const all = (await pkIndex(env)).filter((x) => !x.h && (x.k !== 'wb' || ko === /-ko$/.test(x.s)));
+  if (!all.length) return '';
+  const capF = (list, n, perF = 2, perK = 99) => { const f = {}, k = {}, out = []; for (const x of list) { if (out.length >= n) break; if ((f[x.f] || 0) >= perF || (k[x.k] || 0) >= perK) continue; f[x.f] = (f[x.f] || 0) + 1; k[x.k] = (k[x.k] || 0) + 1; out.push(x); } return out; };
+  const picks = []; for (const kk of ['pbn', 'kids', 'cal', 'wb', 'color', 'planner', 'prints', 'puz', 'cards']) all.filter((x) => x.k === kk).slice(0, 2).forEach((x) => picks.push(x));
+  const newest = capF(all.slice().reverse(), 12, 2, 4);
+  const cheap = capF(all.slice().sort((a, b) => a.p - b.p), 12, 2, 4);
+  const row = (id, title, sub, list, href) => !list.length ? '' : `<section class="wrap hsec" id="${id}"><div class="sh"><h2>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h2>${href ? `<a href="${href}">${esc(tx('See all', '모두 보기', 'すべて見る'))} →</a>` : ''}</div><div class="hrow">${list.map((x) => card(x, lang, L, esc)).join('')}</div></section>`;
+  const K = (k) => all.filter((x) => k.includes(x.k));
+  const cats = [['pbn', '🎨', tx('Paint by numbers', '숫자 색칠 도안', '数字ぬりえ')], ['kids', '🖍', tx('Kids', '어린이', 'こども')], ['wb', '📘', tx('Workbooks', '워크북', 'ワークブック')], ['cal', '📅', tx('Calendars', '달력', 'カレンダー')], ['planner', '📒', tx('Planners', '플래너', 'プランナー')], ['color', '🌿', tx('Coloring', '컬러링북', 'ぬりえ')], ['puz', '🧩', tx('Puzzles', '퍼즐북', 'パズル')], ['prints', '🖼', tx('Art prints', '포스터', 'ポスター')], ['cards', '✉', tx('Postcards', '엽서', 'ポストカード')]].filter(([k]) => all.some((x) => x.k === k));
+  return `${MOCK_CSS}${HOME_CSS}<section class="wrap hsec"><nav class="hcat" aria-label="${esc(tx('Shop by category', '카테고리', 'カテゴリー'))}">${cats.map(([k, i, n]) => `<a href="${L(lang, '/shop/c?k=' + k)}"><i aria-hidden="true">${i}</i>${esc(n)}</a>`).join('')}</nav></section>
+${row('h-picks', tx("Editor's picks", '추천 상품', 'おすすめ商品'), tx('A few favourites from every shelf', '분야별로 골라 본 상품', '各ジャンルから選んだ商品'), capF(picks, 12), L(lang, '/shop/c'))}
+${row('h-new', tx('New arrivals', '신상품', '新着商品'), tx('Just added to the shop', '새로 들어온 상품', '新しく追加された商品'), newest, L(lang, '/shop/c'))}
+${row('h-value', tx('Best value', '알뜰 상품', 'お手頃価格'), tx('Our lowest-priced picks', '가격이 가장 낮은 상품', 'お求めやすい価格の商品'), cheap, null)}
+${row('h-pbn', tx('Paint by numbers', '아크릴화 숫자 색칠 도안', 'アクリル画 数字ぬりえ'), '', capF(K(['pbn']), 12, 3), L(lang, '/shop/c?k=pbn'))}
+${row('h-kids', tx('Kids coloring & activities', '어린이 컬러링·활동지', '子どものぬりえ・ワーク'), '', capF(K(['kids']), 12, 6), L(lang, '/shop/c?k=kids'))}
+${row('h-wb', tx('Workbooks', '워크북', 'ワークブック'), '', capF(K(['wb']), 12, 12), L(lang, '/shop/c?k=wb'))}
+${row('h-cal', tx('Calendars & planners', '달력·플래너', 'カレンダー・プランナー'), '2027–2030', capF(K(['cal', 'planner']), 12, 1), L(lang, '/shop/c?k=cal'))}
+${row('h-color', tx('Coloring books', '컬러링북', 'ぬりえ'), '', capF(K(['color']), 12, 4), L(lang, '/shop/c?k=color'))}
+${row('h-puz', tx('Large-print puzzle books', '큰 글씨 퍼즐북', '大きな文字のパズル本'), '', capF(K(['puz']), 12, 2), L(lang, '/shop/c?k=puz'))}
+${row('h-prints', tx('Art prints & postcards', '명화 포스터·엽서', 'アートプリント・ポストカード'), '', capF(K(['prints', 'cards']), 12, 1), L(lang, '/shop/c?k=prints'))}`;
 }
 
 // ---------- download page (PDF built in the browser) ----------
