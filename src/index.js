@@ -588,7 +588,7 @@ function shop(lang, top = {}, kids = '') {
   };
   const G = (id, en, k, j) => [id, ko ? k : ja ? j : en, PRODUCTS.filter((p) => SEC(p) === id)];
   const groups = [
-    G('kids', 'Coloring books', '컬러링북', 'ぬりえ'),
+    G('kids', 'Coloring & activity books', '컬러링북·활동지', 'ぬりえ・ワーク'),
     G('seniors', 'Brain-game books for seniors', '어르신 두뇌활동 책', 'シニアの脳トレ本'),
     G('planners', 'Calendars, planners & posters', '달력·플래너·포스터', 'カレンダー・プランナー・ポスター'),
     G('art', 'Paint a masterpiece (numbered acrylic patterns)', '명화 그리기 (아크릴 번호 도안)', '名画を描く（アクリル番号図案）'),

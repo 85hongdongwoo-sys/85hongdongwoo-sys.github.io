@@ -13,7 +13,7 @@ export const KIND = {
   color: { en: 'Coloring book', ko: '컬러링북', ja: 'ぬりえ', icon: '🖍' },
   puz: { en: 'Large-print puzzle book', ko: '큰 글씨 퍼즐북', ja: '大きな文字のパズル本', icon: '🧩' },
   pbn: { en: 'Acrylic paint-by-number pattern', ko: '아크릴화 도안키트(범용)', ja: 'アクリル画 数字ぬりえ図案', icon: '🎨' },
-  kids: { en: "Kids' coloring book", ko: '어린이 컬러링북', ja: '子ども向けぬりえ', icon: '🖍' },
+  kids: { en: "Kids' coloring & activity book", ko: '어린이 컬러링북·활동지', ja: '子ども向けぬりえ・ワーク', icon: '🖍' },
   wb: { en: 'Workbook (print-ready PDF)', ko: '워크북 (인쇄용 PDF)', ja: 'ワークブック（印刷用PDF）', icon: '📘' },
   budget: { en: 'Budget planner spreadsheet (Excel & Google Sheets)', ko: '명화 가계부 (엑셀·구글 시트)', ja: '名画の家計簿（Excel・Googleスプレッドシート）', icon: '💰' },
 };
