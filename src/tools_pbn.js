@@ -1,6 +1,6 @@
 // Free tool: turn your own photo into an acrylic paint-by-number pattern.
 // Everything happens in the visitor's browser (public/js/photo-pbn.js + photo-pbn-worker.js); the photo is never uploaded.
-export const TOOL_PBN_PATH = '/photo-paint-by-number';
+export const TOOL_PBN_PATH = '/tools/photo-paint-by-number';
 
 const TX = {
   en: {

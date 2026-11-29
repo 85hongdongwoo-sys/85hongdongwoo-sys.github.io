@@ -145,7 +145,7 @@ async function route(p, url, lang, env, REQ) {
 // ---------- layout ----------
 const L = (lang, p) => (lang === 'en' ? p : '/' + lang + (p === '/' ? '' : p));
 const JA_INDEX = /^\/(shop\/c(\/[a-z0-9-]+)?)$/;
-const JA_PAGES = /^\/($|photo-paint-by-number$|shop(\/c(\/[a-z0-9-]+)?)?$|dl\/[a-z0-9-]+$|pricing$|about$|license$|privacy$|terms$|tools\/ai-(coloring|art)$)/;
+const JA_PAGES = /^\/($|tools\/photo-paint-by-number$|shop(\/c(\/[a-z0-9-]+)?)?$|dl\/[a-z0-9-]+$|pricing$|about$|license$|privacy$|terms$|tools\/ai-(coloring|art)$)/;
 function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex = false, jaReady = false }) {
   const t = T[lang];
   const enUrl = ORIGIN + path, koUrl = ORIGIN + '/ko' + (path === '/' ? '' : path), jaUrl = ORIGIN + '/ja' + (path === '/' ? '' : path), jaOk = jaReady || JA_INDEX.test(path);
