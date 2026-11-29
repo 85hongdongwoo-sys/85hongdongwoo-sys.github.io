@@ -579,18 +579,19 @@ function shop(lang, top = '', kids = '') {
   const t = T[lang], ko = lang === 'ko', ja = lang === 'ja';
   const SEC = (p) => {
     const s = p.slug;
-    if (p.cat === 'coloring' || p.cat === 'paint-by-numbers') return 'kids';
-    if (p.cat === 'puzzles') return 'seniors';
+    if (p.cat === 'puzzles' || s === 'easy-large-print-coloring-book') return 'seniors';
+    if (p.cat === 'coloring') return 'kids';
+    if (p.cat === 'paint-by-numbers') return 'art';
     if (s === 'masterpiece-junk-journal-art-paper-kit' || ['patterns', 'illustrations'].includes(p.cat) && s !== 'cozy-days-2027-calendar' || s === 'arttrip-original-seamless-patterns') return 'craft';
     if (['planners', 'calendars', 'artist-calendars'].includes(p.cat) || s === 'cozy-days-2027-calendar' || p.line === 'lettering') return 'planners';
     return 'art';
   };
   const G = (id, en, k, j) => [id, ko ? k : ja ? j : en, PRODUCTS.filter((p) => SEC(p) === id)];
   const groups = [
-    G('kids', 'Coloring books (kids & adult acrylic)', '컬러링북 (아동·성인 아크릴)', 'ぬりえ（こども・大人のアクリル画）'),
+    G('kids', 'Kids coloring books', '어린이 컬러링북', 'こどものぬりえ'),
     G('learn', 'Workbooks (math with a little art)', '학습 워크북 (수학 + 미술)', 'ワークブック（算数＋アート）'),
     G('seniors', 'Brain-game books for seniors', '어르신 두뇌활동 책', 'シニアの脳トレ本'),
-    G('art', 'Masterpiece activity & drawing books', '명화 활동책·명화 그리기', '名画アクティビティ・名画を描く'),
+    G('art', 'Masterpiece paint-by-number & drawing', '명화 숫자 색칠(PBN)·따라 그리기', '名画の数字ぬり（PBN）・模写'),
     G('planners', 'Planners, calendars & cards', '플래너·달력·카드', 'プランナー・カレンダー・カード'),
     G('craft', 'Junk journal & paper', '정크저널·종이', 'ジャンクジャーナル・紙もの'),
     ['tools', ko ? '무료 디자인 도구' : ja ? '無料デザインツール' : 'Free design tools', []],
