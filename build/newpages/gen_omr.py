@@ -117,13 +117,13 @@ function grade(){var key=parseKey();
  var right=0,blank=0;
  for(var i=1;i<=N;i++){var row=$('#orow'+i);row.classList.remove('correct','wrong');
   row.querySelectorAll('.omr-b').forEach(function(b){b.classList.remove('ans','miss');});
-  var my=ans[i-1],co=key[i-1];
+  var my=ans[i-1],co=key[i-1];var allok=(co===0);// 0 = 모두정답(복수정답) → 무조건 정답
   row.querySelectorAll('.omr-b').forEach(function(b){var bc=+b.getAttribute('data-c');if(bc===co)b.classList.add('ans');});
   if(my===0)blank++;
-  if(my===co){right++;row.classList.add('correct');}
+  if(allok||my===co){right++;row.classList.add('correct');}
   else{row.classList.add('wrong');if(my>0)row.querySelector('.omr-b[data-c="'+my+'"]').classList.add('miss');}}
  var pct=Math.round(right/N*1000)/10;
- var wrongList=[];for(var j=1;j<=N;j++)if(ans[j-1]!==key[j-1])wrongList.push(j);
+ var wrongList=[];for(var j=1;j<=N;j++)if(key[j-1]!==0&&ans[j-1]!==key[j-1])wrongList.push(j);
  var el=$('#omr-res');el.style.display='block';
  el.innerHTML='<div class="tiles hk-tiles"><div class="tile"><div class="k">맞은 개수</div><div class="omr-score">'+right+'<small> / '+N+'</small></div></div>'
   +'<div class="tile light"><div class="k">정답률</div><div class="v">'+pct+'%</div></div>'

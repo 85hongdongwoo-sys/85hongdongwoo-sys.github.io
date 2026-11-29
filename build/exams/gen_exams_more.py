@@ -479,6 +479,7 @@ def career_section(g, q):
 
 def qnet_pages(Q):
     PM = load('qnet_pdf') or {}
+    KEYS = load('jagyeok_keys') or {}  # gId→{PDF파일명:정답키} 공식 최종정답(공공데이터포털)
     rows = [r for r in Q['rows'] if r.get('files')]
     by = collections.defaultdict(list)
     for r in rows: by[(r['g'], r['q'])].append(r)
@@ -548,9 +549,11 @@ def qnet_pages(Q):
                 if _pu: _pu = local_pdf(g, _pu) or _pu  # 미러 PDF면 같은 도메인으로(인라인 렌더)
                 _snm = f'{y}년' + (f' 제{n}회' if n else '') + f' {q} ' + lab.replace(' 문제지', '')
                 _nn, _tt = JAG_TIME.get(slug, lambda *_: (None, None))(c, kyo)
-                _ext = (f' data-n="{_nn}"' if _nn else '') + (f' data-t="{_tt}"' if _tt else '')
+                _key = KEYS.get(g, {}).get((_pu or '').rsplit('/', 1)[-1]) if _pu else None
+                _ext = (f' data-n="{_nn}"' if _nn else '') + (f' data-t="{_tt}"' if _tt else '') + (f' data-key="{_key}"' if _key else '')
+                _tip = '공식 정답 세팅됨 · 풀고 시간 끝나면 바로 자동 채점' if _key else '문제지가 바로 열리고, 시간 재며 풀면 채점'
                 _solve = (f'<a class="btn omr-solve omr-go" data-pdf="{E(_pu)}" data-c="5"{_ext} data-name="{E(_snm)}" '
-                          f'title="문제지가 바로 열리고, 시간 재며 풀면 자동 채점돼요">▶ 시험풀기</a>') if _pu else ''
+                          f'title="{_tip}">▶ 시험풀기{"<i>자동채점</i>" if _key else ""}</a>') if _pu else ''
                 rows.append(f'<li><div><b>{E(lab)}</b><small>큐넷 게시 {GE.fmt_date(r["date"])} · 원제목: {E(r["title"])}</small></div><span class="ql">{_solve}{btns(r["files"])}</span></li>')
             lis += f'<h3 class="qy" id="y{y}{n}">{E(head)}</h3><ul class="qa">{"".join(rows)}</ul>'
         zipnote = '묶음 파일(ZIP)은 압축을 풀면 교시별 PDF가 들어 있어요. ' if any(f[0].lower().endswith('.zip') and not PM.get(f[2]) for r in rs for f in r['files']) else '버튼을 누르면 교시별 PDF가 바로 열려요. '
