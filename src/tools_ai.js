@@ -28,8 +28,8 @@ export const STYLES = {
   oil: { en: 'Oil painting', ko: '유화', ja: '油彩画', p: (s) => `A museum-quality oil painting on canvas of ${s}. Rich, confident brushwork with visible impasto texture, luminous layered glazes, warm natural light with soft chiaroscuro, harmonious classical colour palette, masterful balanced composition, fine-art detail and depth.` },
   watercolor: { en: 'Watercolor', ko: '수채화', ja: '水彩画', p: (s) => `A delicate watercolor painting of ${s} on textured cold-press cotton paper. Transparent wet-in-wet washes, soft blooms and gentle colour bleeding, pigment granulation, crisp white paper left showing through, loose expressive brushwork with a few fine details, light and airy palette.` },
   impressionist: { en: 'Impressionist', ko: '인상주의', ja: '印象派', p: (s) => `An Impressionist oil painting of ${s}, in the plein-air spirit of late 19th-century French painting. Broken colour laid in short visible dabs of pure pigment, shimmering sunlight and coloured shadows, vibrant complementary hues, soft atmospheric edges, lively textured canvas.` },
-  ukiyoe: { en: 'Ukiyo-e woodblock', ko: '우키요에 목판화', ja: '浮世絵木版画', p: (s) => `A traditional Japanese ukiyo-e woodblock print of ${s}, Edo-period style. Elegant flowing black key-block outlines, flat areas of colour in Prussian blue, vermilion, soft ochre and pale green, bokashi gradient sky, visible washi paper texture and subtle wood grain, graceful asymmetric composition. No calligraphy, no seals, no cartouche.` },
-  ink: { en: 'Ink wash', ko: '수묵화', ja: '水墨画', p: (s) => `A traditional East Asian ink wash painting (sumi-e) of ${s}. Expressive black ink brushstrokes on warm rice paper, tones from deep black to pale grey washes, dry-brush texture, generous empty space, poetic minimal composition. No calligraphy, no red seal stamp.` },
+  ukiyoe: { en: 'Ukiyo-e woodblock', ko: '우키요에 목판화', ja: '浮世絵木版画', p: (s) => `A traditional Japanese ukiyo-e woodblock print of ${s}, Edo-period style. Elegant flowing black key-block outlines, flat areas of colour in Prussian blue, vermilion, soft ochre and pale green, bokashi gradient sky, visible washi paper texture and subtle wood grain, graceful asymmetric composition. A clean, purely pictorial print with plain empty margins.` },
+  ink: { en: 'Ink wash', ko: '수묵화', ja: '水墨画', p: (s) => `A traditional East Asian ink wash painting (sumi-e) of ${s}. Expressive black ink brushstrokes on warm rice paper, tones from deep black to pale grey washes, dry-brush texture, generous empty space, poetic minimal composition. A purely pictorial painting.` },
   poster: { en: 'Vintage poster', ko: '빈티지 포스터', ja: 'ヴィンテージポスター', p: (s) => `A 1930s Art Deco travel poster illustration of ${s}. Bold simplified shapes, flat graphic colour blocks with a limited elegant palette, strong geometric composition, dramatic perspective and long shadows, subtle lithographic grain. Image only, no lettering.` },
   nouveau: { en: 'Art Nouveau', ko: '아르누보', ja: 'アール・ヌーヴォー', p: (s) => `An Art Nouveau decorative illustration of ${s}, in the style of 1900 Paris lithographs. Graceful flowing lines, ornamental floral arabesques, soft muted palette of sage, gold, rose and cream, flat decorative areas with fine outlines, elegant symmetrical design.` },
   storybook: { en: 'Storybook', ko: '동화 그림', ja: '絵本風', p: (s) => `A charming children's picture-book illustration of ${s}, gouache and coloured pencil. Warm cosy palette, soft rounded shapes, gentle textured strokes, friendly expressive details, whimsical and heart-warming atmosphere.` },
@@ -79,7 +79,7 @@ const SYS = `You prepare prompts for a family-friendly art website that makes pa
 Read the user's request (any language). Reply with ONLY a JSON object, no other text:
 {"ok": true|false, "reason": "" | "sexual" | "minor" | "violence" | "hate" | "real_person" | "copyright" | "other", "en": "..."}
 Rules:
-- "en": a faithful, vivid English description of the requested picture (subject, setting, mood), at most 50 words. Do not add art-style words, do not add text or captions. Translate names of ordinary things naturally (e.g. 한옥 = traditional Korean hanok house).
+- "en": a faithful, vivid English description of the requested picture, at most 50 words. Keep EVERY detail the user gave (who/what, how many, actions, place, season, time of day, weather, colours, mood) and get the relationships right (e.g. "a reading nook by a rainy window with a cat" is a place where a person reads with a cat, not a cat reading). You may add one or two concrete visual details that fit. Do not add art-style words, text or captions. Translate names of ordinary things naturally (e.g. 한옥 = traditional Korean hanok house).
 - ok=false, reason="sexual" for nudity, sexual or erotic content, lingerie, suggestive poses.
 - ok=false, reason="minor" for any child or teenager in a suggestive, romantic or revealing context.
 - ok=false, reason="violence" for gore, blood, injury, killing, weapons aimed at people, torture, self-harm, terrorism, drugs.
@@ -218,7 +218,7 @@ export async function aiApi(p, req, env) {
     const st = STYLES[b.style] || STYLES.oil, base = RATIOS[b.ratio] || RATIOS['3:4'];
     const draft = b.quality === 'draft';
     model = draft ? M.k4 : M.k9; [width, height] = draft ? scaleTo(base, 1024) : base;
-    prompt = st.p(subj) + ' ' + NO_TEXT;
+    prompt = st.p(subj); // FLUX has no negative prompt: naming 'text' tends to add text, so only the poster style mentions it
   }
   if (test && b.t) { // owner test mode: compare models / parameters without touching quotas
     if (b.t.model && M[b.t.model]) model = M[b.t.model];
