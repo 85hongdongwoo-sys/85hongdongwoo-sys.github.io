@@ -146,7 +146,7 @@ function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex
   if (lang === 'ja' && !jaOk) noindex = true;
   const langs = [['en', 'English'], ['ko', '한국어'], ['ja', '日本語']].filter(([c]) => c !== lang);
   const nav = [['col', '/collections'], ['stories', '/stories'], ['illus', '/originals'], ['studio', '/studio'], ['shop', '/shop'], ['pricing', '/pricing']].map(([k, href]) => `<a href="${L(lang, href)}">${t.nav[k]}</a>`).join('');
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="naver-site-verification" content="a74a8b4192ac3a91a0f6ae4348f92390c8987c8e"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="naver-site-verification" content="a74a8b4192ac3a91a0f6ae4348f92390c8987c8e"><meta name="p:domain_verify" content="70c0cad26607126f64df6e33ef73e8ce"/><meta name="viewport" content="width=device-width,initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7XNEVZZ06X"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7XNEVZZ06X');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${lang === 'ko' ? koUrl : lang === 'ja' ? jaUrl : enUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="ko" href="${koUrl}">${jaOk ? `<link rel="alternate" hreflang="ja" href="${jaUrl}">` : ''}<link rel="alternate" hreflang="x-default" href="${enUrl}">
