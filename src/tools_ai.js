@@ -271,8 +271,8 @@ export function aiPage(lang, tool, { layout, html, L }) {
 <div class="ait-tabs"><a href="${L(lang, TX.color.path)}"${tool === 'color' ? ' aria-current="page"' : ''}>${TX.color.h1[lang]}</a><a href="${L(lang, TX.art.path)}"${tool === 'art' ? ' aria-current="page"' : ''}>${TX.art.h1[lang]}</a></div>
 <div id="ait-app"><noscript>JavaScript</noscript></div>
 <p class="small ait-foot"><a href="${L(lang, other.path)}">${other.h1[lang]} →</a></p></section>
-<script>window.AIT_STYLES=${JSON.stringify(styles)};</script><script src="/js/ai-tools.js?v=1" defer></script>`;
-  return html(layout(lang, { title: o('title') + ' | Arttrip Studio', desc: o('desc'), path: x.path, body, head: '<link rel="stylesheet" href="/css/ai-tools.css?v=1">', jaReady: true,
+<script>window.AIT_STYLES=${JSON.stringify(styles)};</script><script src="/js/ai-tools.js?v=2" defer></script>`;
+  return html(layout(lang, { title: o('title') + ' | Arttrip Studio', desc: o('desc'), path: x.path, body, head: '<link rel="stylesheet" href="/css/ai-tools.css?v=2">', jaReady: true,
     jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: o('h1'), description: o('desc'), applicationCategory: 'DesignApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } }));
 }
 
