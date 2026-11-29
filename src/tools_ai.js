@@ -196,6 +196,7 @@ export async function aiApi(p, req, env) {
   const raw = String(b.prompt || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 300);
   if (raw.length < 2) return J({ error: 'empty' }, 400);
   const test = !!(env.PK_HASH && (await sha(req.headers.get('x-ai-test') || '')) === env.PK_HASH);
+  if (test && b.probe) { try { const r = await env.AI.run(String(b.probe), {}); return J({ probe: 'ran', r: JSON.stringify(r).slice(0, 300) }); } catch (e) { return J({ probe: 'error', msg: String(e && e.message || e).slice(0, 400) }); } } // owner: check a model id is callable (empty input → no generation)
   const w = await who(req, env), hdr = w.setCookie ? { 'set-cookie': w.setCookie } : {};
 
   // 1) safety: keywords → language model (translate + classify) → Llama Guard
