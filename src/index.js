@@ -153,7 +153,7 @@ function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${img ? `<meta property="og:image" content="${esc(ORIGIN + img)}">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700${lang === 'ja' ? '&family=Noto+Sans+JP:wght@400;500;700' : ''}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=hv9">${head}${noindex ? '<meta name="robots" content="noindex">' : ''}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
+<link rel="stylesheet" href="/css/site.css?v=hv10">${head}${noindex ? '<meta name="robots" content="noindex">' : ''}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body class="${lang}"><header class="top"><div class="wrap bar"><a class="logo" href="${L(lang, '/')}">Arttrip<span>Studio</span></a><nav>${nav}</nav>
 <a class="acct" href="${L(lang, '/account')}" aria-label="${t.nav.myAccount}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>${langs.map(([c, n]) => `<a class="lang" href="?setlang=${c}" hreflang="${c}">${n}</a>`).join('')}</div></header>
 <main>${body}</main>
@@ -613,7 +613,7 @@ function pricing(lang, env) {
   const plan = (k, price, per, link, best) => `<div class="plan${best ? ' best' : ''}">${best ? `<span class="tag">${t.bestValue}</span>` : ''}<b>${t[k]}</b><div class="pr">$${price}<small>${per}</small></div>
 <ul class="ul">${t.planPerks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${link ? `<a class="pill" href="${esc(link)}" data-polar-checkout>${t.subscribe}</a>` : `<span class="pill off">${t.soon}</span>`}</div>`;
   const body = `<section class="wrap sec center"><span class="lbl">${t.nav.pricing}</span><h1>${t.pricingTitle}</h1><p class="sub">${t.pricingSub}</p>
-<div class="plans">${plan('monthly', 9, t.perMonth, open && env.POLAR_SUB_MONTHLY)}${plan('yearly', 79, t.perYear, open && env.POLAR_SUB_YEARLY, true)}</div>${lang === 'ko' ? `<p class="small">${esc(T.ko.payNote)}</p>` : ''}</section>`;
+<div class="plans">${plan('monthly', 9, t.perMonth, open && env.POLAR_SUB_MONTHLY)}${plan('yearly', 79, t.perYear, open && env.POLAR_SUB_YEARLY, true)}${plan('lifetime', 199, t.perOnce, open && env.POLAR_LIFETIME)}</div>${lang === 'ko' ? `<p class="small">${esc(T.ko.payNote)}</p>` : ''}</section>`;
   return html(layout(lang, { title: `${t.nav.pricing} — ${t.site}`, desc: t.pricingSub, path: '/pricing', body }));
 }
 const INFO = {
