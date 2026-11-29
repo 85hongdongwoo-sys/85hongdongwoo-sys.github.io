@@ -575,7 +575,7 @@ function illus(lang, cat) {
   return html(layout(lang, { title, desc, path, body, img: cat ? sets(cat)[0]?.img : '/p/cafe-girl-clipart.jpg', jsonld }));
 }
 
-function shop(lang, top = '', kids = '') {
+function shop(lang, top = {}, kids = '') {
   const t = T[lang], ko = lang === 'ko', ja = lang === 'ja';
   const SEC = (p) => {
     const s = p.slug;
@@ -588,19 +588,21 @@ function shop(lang, top = '', kids = '') {
   };
   const G = (id, en, k, j) => [id, ko ? k : ja ? j : en, PRODUCTS.filter((p) => SEC(p) === id)];
   const groups = [
-    G('kids', 'Kids coloring books', '어린이 컬러링북', 'こどものぬりえ'),
-    G('learn', 'Workbooks (math with a little art)', '학습 워크북 (수학 + 미술)', 'ワークブック（算数＋アート）'),
+    G('kids', 'Coloring books', '컬러링북', 'ぬりえ'),
     G('seniors', 'Brain-game books for seniors', '어르신 두뇌활동 책', 'シニアの脳トレ本'),
+    G('planners', 'Calendars, planners & posters', '달력·플래너·포스터', 'カレンダー・プランナー・ポスター'),
     G('art', 'Paint a masterpiece (numbered acrylic patterns)', '명화 그리기 (아크릴 번호 도안)', '名画を描く（アクリル番号図案）'),
-    G('planners', 'Planners, calendars & cards', '플래너·달력·카드', 'プランナー・カレンダー・カード'),
-    G('craft', 'Junk journal & paper', '정크저널·종이', 'ジャンクジャーナル・紙もの'),
-    ['tools', ko ? '무료 디자인 도구' : ja ? '無料デザインツール' : 'Free design tools', []],
-  ];
+    G('craft', 'Junk journal', '정크저널', 'ジャンクジャーナル'),
+    G('learn', 'Workbooks (math, English + a little art)', '학습 워크북 (수학·영어 + 미술)', 'ワークブック（算数・英語＋アート）'),
+    ['tools', ko ? '디자인 스튜디오 (무료)' : ja ? 'デザインスタジオ（無料）' : 'Design Studio (free)', []],
+    ['sub', ko ? '구독' : ja ? '定額プラン' : 'Subscription', []],
+  ].filter(([id, h, l]) => id !== 'learn' || l.length);
+  const EXTRA = { seniors: ['puz'], planners: ['cal', 'prints', 'korea', 'paris'], art: ['pbn'] };
   const groupNote = `<div class="sh" id="groups" style="margin-top:34px"><h2>${ko ? '단체·기관용' : ja ? '団体・施設向け' : 'For schools, care homes & churches'}</h2></div><div class="dl" style="text-align:left"><b>${ko ? '곧 오픈' : ja ? '近日公開' : 'Coming soon'}</b><p class="small" style="margin:6px 0 0">${ko ? '학교·학원, 요양원·복지관, 교회에서 여러 명이 복사해 쓸 수 있는 단체 이용권을 준비하고 있어요. 문의: hello@arttripstudio.com' : ja ? '学校・施設・教会で複数人がコピーして使える団体ライセンスを準備中です。お問い合わせ: hello@arttripstudio.com' : 'Group licences that let a whole class, care home or church copy our books are on the way. Questions: hello@arttripstudio.com'}</p></div>`;
   const body = `<section class="wrap sec"><span class="lbl">${t.nav.shop}</span><h1>${ko ? '바로 쓰는 디지털 상품' : ja ? 'すぐに使えるデジタル商品' : 'Ready-to-use digital products'}</h1><p class="sub">${ko ? '어린이 컬러링북, 어르신 퍼즐북, 플래너·달력, 벽그림까지 바로 내려받아 인쇄하세요. 회원가입 없이 구매할 수 있어요.' : ja ? 'こどものぬりえ、シニアのパズル本、プランナー・カレンダー、ウォールアートをすぐにダウンロードして印刷。会員登録なしで購入できます。' : 'Kids\' coloring books, large-print puzzle books for seniors, planners, calendars and wall art. Instant download, print at home, no account needed.'}</p>
-<div class="chips wrapc">${groups.map(([id, h]) => `<a href="#${id}">${esc(h)}</a>`).join('')}</div>
+${top.css || ''}<div class="chips wrapc">${groups.map(([id, h]) => `<a href="#${id}">${esc(h)}</a>`).join('')}</div>
 <a class="dl" href="${L(lang, '/shop/c')}" style="display:block;margin-top:18px;text-decoration:none"><b>${ko ? '명화 달력·포스터·엽서·컬러링북 전체 보기 →' : ja ? '名画カレンダー・プランナー・ポスター・パズル本をすべて見る →' : 'Browse all masterpiece calendars, prints, postcards & coloring books →'}</b></a>
-${groups.map(([id, h, list]) => `<div class="sh" id="${id}" style="margin-top:34px"><h2>${esc(h)}</h2>${id === 'tools' ? '' : `<span class="small">${list.length + (id === 'kids' ? (kids.match(/class="pcard/g) || []).length : 0)}</span>`}</div><div class="pgrid">${list.map((p) => productCard(p, lang)).join('')}${id === 'kids' ? kids : ''}</div>${id === 'tools' ? `<a class="dl" href="${L(lang, '/studio')}" style="display:block;text-decoration:none"><b>${ko ? '스튜디오에서 무료로 만들기 →' : ja ? 'スタジオで無料でつくる →' : 'Make your own for free in the Studio →'}</b><p class="small" style="margin:6px 0 0">${ko ? '명화 6천여 점이나 내 사진으로 달력·포스터·카드를 꾸며 바로 내려받아요.' : ja ? '6,000点以上の名画や自分の写真で、カレンダー・ポスター・カードをつくってすぐダウンロード。' : 'Design calendars, posters and cards with 6,000+ masterpieces or your own photos, then download.'}</p></a>` : !list.length && id !== 'kids' ? `<p class="small">${ko ? '곧 오픈' : ja ? '近日公開' : 'Coming soon'}</p>` : ''}${id === 'art' ? `<a class="dl" href="${L(lang, '/shop/c')}" style="display:block;margin-top:14px;text-decoration:none"><b>${ko ? '화가별 명화 포스터·엽서·달력 전체 보기 →' : ja ? '画家別の名画ポスター・ポストカード・カレンダーを見る →' : 'Browse masterpiece prints, postcards and calendars by artist →'}</b></a>${top}` : ''}`).join('')}</section>`;
+${groups.map(([id, h, list]) => `<div class="sh" id="${id}" style="margin-top:34px"><h2>${esc(h)}</h2>${['tools', 'sub'].includes(id) ? '' : `<span class="small">${list.length + (id === 'kids' ? (kids.match(/class="pcard/g) || []).length : 0)}</span>`}</div><div class="pgrid">${list.map((p) => productCard(p, lang)).join('')}${id === 'kids' ? kids : ''}</div>${id === 'tools' ? `<a class="dl" href="${L(lang, '/studio')}" style="display:block;text-decoration:none"><b>${ko ? '스튜디오에서 무료로 만들기 →' : ja ? 'スタジオで無料でつくる →' : 'Make your own for free in the Studio →'}</b><p class="small" style="margin:6px 0 0">${ko ? '명화 6천여 점이나 내 사진으로 달력·포스터·카드를 꾸며 바로 내려받아요.' : ja ? '6,000点以上の名画や自分の写真で、カレンダー・ポスター・カードをつくってすぐダウンロード。' : 'Design calendars, posters and cards with 6,000+ masterpieces or your own photos, then download.'}</p></a>` : ''}${(EXTRA[id] || []).map((x) => top[x] || '').join('')}${id === 'sub' ? `<a class="dl" href="${L(lang, '/pricing')}" style="display:block;text-decoration:none"><b>${ko ? '월 $9 · 연 $79 · 평생 $199 →' : ja ? '月$9・年$79・永久$199 →' : '$9/month · $79/year · $199 lifetime →'}</b><p class="small" style="margin:6px 0 0">${ko ? '모든 상품과 명화 고화질 원본을 한 번에. 곧 오픈해요.' : ja ? 'すべての商品と名画の高画質原本。近日公開。' : 'Every product plus full-resolution masterpieces. Opening soon.'}</p></a>` : ''}`).join('')}</section>`;
   return html(layout(lang, { title: `${ko ? '상품' : ja ? 'ショップ' : 'Shop'} — ${t.site}`, desc: t.heroSub, path: '/shop', body }));
 }
 function product(lang, env, slug) {
