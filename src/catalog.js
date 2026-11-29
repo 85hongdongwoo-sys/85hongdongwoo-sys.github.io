@@ -45,7 +45,7 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods
 // ---------- private writer (token-protected) ----------
 export async function pkPut(req, env) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
-  if (req.method === 'GET') { const u = new URL(req.url); if ((await sha(u.searchParams.get('tok') || '')) !== env.PK_HASH) return J({ ok: false }, 403, CORS); const r = env.POLAR_TOKEN ? await fetch('https://api.polar.sh/v1/products/?limit=1', { headers: { authorization: 'Bearer ' + env.POLAR_TOKEN } }) : null; return J({ ok: true, token: !!env.POLAR_TOKEN, polar: r ? r.status : 0 }, 200, CORS); }
+  if (req.method === 'GET') { const u = new URL(req.url); if ((await sha(u.searchParams.get('tok') || '')) !== env.PK_HASH) return J({ ok: false }, 403, CORS); if (u.searchParams.get('idx')) return J(await env.VIDS.get('pk:index', { type: 'json' }), 200, CORS); const r = env.POLAR_TOKEN ? await fetch('https://api.polar.sh/v1/products/?limit=1', { headers: { authorization: 'Bearer ' + env.POLAR_TOKEN } }) : null; return J({ ok: true, token: !!env.POLAR_TOKEN, polar: r ? r.status : 0 }, 200, CORS); }
   if (!env.PK_HASH || !env.VIDS) return J({ ok: false }, 501, CORS);
   if (req.method === 'PUT') { const u = new URL(req.url); if ((await sha(u.searchParams.get('tok') || '')) !== env.PK_HASH) return J({ ok: false }, 403, CORS); const k = u.searchParams.get('k') || ''; if (!/^pk:img:[\w-]+$/.test(k)) return J({ ok: false }, 400, CORS); await env.VIDS.put(k, await req.arrayBuffer()); return J({ ok: true }, 200, CORS); }
   let b; try { b = await req.json(); } catch { return J({ ok: false }, 400, CORS); }
@@ -228,7 +228,7 @@ const card = (it, lang, L, esc) => `<a class="pcard" href="${L(lang, '/shop/c/' 
 // ---------- shop front: catalogue sections ----------
 export async function pkKidsCards(lang, env, h) {
   const { L, esc } = h; const all = await pkIndex(env);
-  return all.filter((x) => x.k === 'kids').map((x) => card(x, lang, L, esc)).join('');
+  return all.filter((x) => x.k === 'kids' && !x.h).map((x) => card(x, lang, L, esc)).join('');
 }
 export async function pkShopTop(lang, env, h) {
   const { L, esc } = h; const ko = lang === 'ko', ja = lang === 'ja';
@@ -249,7 +249,7 @@ export async function pkList(lang, env, url, h) {
   const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang];
   const all = await pkIndex(env); if (!all.length) return null;
   const k = url.searchParams.get('k') || '', g = url.searchParams.get('g') || '', cc = url.searchParams.get('c') || '', q = (url.searchParams.get('q') || '').toLowerCase().slice(0, 60);
-  let list = all.filter((x) => (!k || x.k === k) && (!g || x.g === g) && (!cc || (cc === 'korea' ? x.s.startsWith('korean-') : cc === 'paris' ? x.s.startsWith('paris-') : true)) && (!q || (x.en.name + ' ' + (x.ko && x.ko.name)).toLowerCase().includes(q)));
+  let list = all.filter((x) => !x.h && (!k || x.k === k) && (!g || x.g === g) && (!cc || (cc === 'korea' ? x.s.startsWith('korean-') : cc === 'paris' ? x.s.startsWith('paris-') : true)) && (!q || (x.en.name + ' ' + (x.ko && x.ko.name)).toLowerCase().includes(q)));
   const per = 48, pages = Math.max(1, Math.ceil(list.length / per)), page = Math.min(pages, Math.max(1, +(url.searchParams.get('p') || 1)));
   const qs = (o) => { const s = new URLSearchParams(); const v = { k, g, c: cc, q, ...o }; for (const [a, b] of Object.entries(v)) if (b && !(a === 'p' && b === 1)) s.set(a, b); const x = s.toString(); return L(lang, '/shop/c') + (x ? '?' + x : ''); };
   const chip = (label, href, on) => `<a href="${href}"${on ? ' aria-current="true"' : ''}>${esc(label)}</a>`;
@@ -268,7 +268,7 @@ export async function pkPage(lang, env, slug, h) {
   const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang];
   const it = await pkItem(env, slug); if (!it) return pkRedir(env, slug, lang);
   const c = copy(it, lang), k = KIND[it.k];
-  const sibs = (await pkIndex(env)).filter((x) => x.f === it.f && x.s !== it.s).slice(0, 6);
+  const sibs = (await pkIndex(env)).filter((x) => !x.h && x.f === it.f && x.s !== it.s).slice(0, 6);
   const btn = (it.c || tierFor(env, it)) ? `<a class="paybtn gl" href="${esc(it.c || '/buy/' + it.s)}" rel="nofollow noopener"><b>${ko ? '해외결제' : t.buy}</b><span>${ko ? '카드 · Apple Pay · Google Pay' : ja ? 'カード · Apple Pay · Google Pay（米ドル）' : 'Card · Apple Pay · Google Pay'}</span></a>` : `<span class="paybtn off"><b>${t.buy}</b><span>${t.soon}</span></span>`;
   const body = `${['cal', 'planner', 'prints', 'cards', 'budget'].includes(it.k) ? '' : MOCK_CSS}<section class="wrap sec"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a> › <a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(k[lang])}</a></nav><div class="agrid">
 <figure class="big">${["cal", "planner", "prints", "cards", "budget"].includes(it.k) ? MOCK_CSS + mock(it, lang) : `<img src="${pi(it.v || it.w[0].v || it.w[0].u)}" alt="${esc(c.name)}">`}</figure><div class="meta"><span class="lbl">${t.instant} · ${esc(k[lang])}</span><h1>${esc(c.name)}</h1>
@@ -299,7 +299,7 @@ ${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src
 }
 
 // ---------- sitemap paths ----------
-export async function pkPaths(env) { return (await pkIndex(env)).map((x) => '/shop/c/' + x.s).concat(['/shop/c']); }
+export async function pkPaths(env) { return (await pkIndex(env)).filter((x) => !x.h).map((x) => '/shop/c/' + x.s).concat(['/shop/c']); }
 
 // ---------- puzzle book cover (SVG) ----------
 export async function pkCover(env, slug) {
