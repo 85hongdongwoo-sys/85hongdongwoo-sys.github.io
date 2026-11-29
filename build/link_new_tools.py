@@ -1,0 +1,70 @@
+# -*- coding: utf-8 -*-
+"""새 도구를 '유입 많은 기존 도구'에서 내부 링크로 연결 (2026-11-30).
+주제가 맞고 검색 유입이 큰 기존 페이지에 '함께 쓰면 좋은 도구' 카드를 넣어
+새 도구로 가는 내부 링크를 만든다. 사이트 기존 .card.rel 디자인을 그대로 사용.
+새 도구가 생기면 TOOLS·TARGETS만 늘리면 됨(항상 유입 페이지에서 연결).
+사용: python3 build/link_new_tools.py _site"""
+import os, sys
+
+root = sys.argv[1] if len(sys.argv) > 1 else '_site'
+
+# 연결할 새 도구들
+TOOLS = {
+    'mood':      ('/life/mood-tracker.html', '기분 일기 (무드 트래커)', '오늘 기분을 이모지로 1초에 기록'),
+    'fasting':   ('/life/fasting-timer.html', '간헐적 단식 타이머', '16:8·OMAD 공복 시간 실시간 측정'),
+    'gratitude': ('/life/gratitude-journal.html', '감사 일기', '하루 세 가지 감사 기록'),
+    'sleep':     ('/life/sleep-tracker.html', '수면 일기', '취침·기상으로 수면 시간 자동 계산'),
+    'focus':     ('/life/focus-lock.html', '집중 잠금 (폰 내려놓기)', '전체화면 집중 타이머·이탈 감지'),
+}
+
+# 유입 많은 기존 도구(주제 적합) → 걸어 줄 새 도구들
+TARGETS = {
+    'calendar/pomodoro.html':      ['focus', 'sleep'],
+    'calendar/timer.html':         ['focus', 'fasting'],
+    'calendar/multi-timer.html':   ['focus', 'fasting'],
+    'calendar/interval-timer.html':['focus', 'fasting'],
+    'calendar/exam-dday.html':     ['focus', 'sleep'],
+    'calendar/dday.html':          ['focus', 'gratitude', 'mood'],
+    'calendar/age.html':           ['mood', 'gratitude', 'focus'],
+    'calendar/weekly-planner.html':['focus', 'mood', 'gratitude'],
+    'calendar/vacation-planner.html':['mood', 'gratitude'],
+    'medical/sleep-cycle.html':    ['sleep', 'focus'],
+    'medical/water-reminder.html': ['fasting', 'sleep', 'mood'],
+    'study/study-time-log.html':   ['focus', 'sleep'],
+    'study/timetable.html':        ['focus', 'sleep'],
+    'study/univ-timetable.html':   ['focus', 'sleep'],
+    'sheet/study-plan.html':       ['focus', 'sleep'],
+    'sheet/habit-tracker.html':    ['mood', 'gratitude', 'focus'],
+    'sheet/weight-log.html':       ['fasting', 'sleep'],
+}
+
+H2 = '함께 쓰면 좋은 기록·집중 도구'
+done = skip = 0
+for rel, keys in TARGETS.items():
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('link: missing', rel); skip += 1; continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-newtools"' in s:
+        print('link: already', rel); skip += 1; continue
+    items = ''
+    for k in keys:
+        u, t, d = TOOLS[k]
+        if ('href="%s"' % u) in s:   # 이미 그 도구로 링크가 있으면 건너뜀
+            continue
+        items += '<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (u, t, d)
+    if not items:
+        print('link: nothing new', rel); skip += 1; continue
+    block = '<section class="card rel" id="hl-newtools"><h2>%s</h2><ul>%s</ul></section>' % (H2, items)
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        i = s.find('<footer')
+    if i < 0:
+        print('link: no anchor', rel); skip += 1; continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('link +', rel, '->', ','.join(keys)); done += 1
+
+print('link_new_tools: added', done, 'skipped', skip)
