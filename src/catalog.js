@@ -161,6 +161,7 @@ export async function pkUnlock(req, env) {
 // ---------- copy ----------
 function copy(it, lang) {
   const ko = lang === 'ko', ja = lang === 'ja', c = it[lang] || it.en, k = KIND[it.k], n = (it.w || []).length;
+  if (it.k === 'pbn' && c.body) return { name: c.name, body: c.body }; // photo-based patterns carry their own copy
   if (it.k === 'pbn') { const w = it.w[0], nc = it.nc || 20;
     return { name: c.name, body: ja ? [`${w.a}「${w.t}」（${w.d}）を数字ぬりえの図案にしました。キットを買わずに手持ちのアクリル絵の具で塗れるよう、番号ごとにリキテックス ベーシックスとウィンザー＆ニュートン ガレリアの絵の具名（または2色と白の混色比）を記しています。全${nc}色です。`, `2枚1セットです。1枚目は番号入りの図案のみ、2枚目は完成見本と色番号表です。A4・USレター・A3・A2でダウンロードでき、200g/m²以上の厚紙に印刷するか、カーボン紙でキャンバスに写してお使いください。`] : ko ? [`${w.a}의 「${w.t}」(${w.d})를 숫자 색칠 도안으로 만들었어요. 키트를 사지 않고 집에 있는 아크릴 물감으로 칠할 수 있게, 번호마다 리퀴텍스 베이직스와 윈저앤뉴튼 갤러리아 물감 이름(또는 두 물감과 흰색을 섞는 비율)을 적었어요. 모두 ${nc}가지 색이에요.`, `2장 한 세트예요. 1장은 번호 도안만, 2장은 완성작 미리보기와 색 번호표예요. A4·레터·A3·A2 크기로 받아 200g 이상 두꺼운 종이에 인쇄하거나, 먹지로 캔버스에 옮겨 그리세요.`]
       : [`${w.t} by ${w.a} (${w.d}) as a paint-by-number pattern you can paint with the acrylics you already own: every number is matched to real Liquitex BASICS and Winsor & Newton Galeria tube colours, or a simple mix of two tubes and white. ${nc} colours in all.`, `A 2-page set: page 1 is the numbered outline only, page 2 shows the finished picture and the colour key. Download A4, US Letter, A3 or A2 and print on 200 g/m² paper, or trace onto canvas with graphite transfer paper.`] }; }
