@@ -18,6 +18,8 @@ export const KIND = {
   wb: { en: 'Workbook (print-ready PDF)', ko: '워크북 (인쇄용 PDF)', ja: 'ワークブック（印刷用PDF）', icon: '📘' },
   budget: { en: 'Budget planner spreadsheet (Excel & Google Sheets)', ko: '명화 가계부 (엑셀·구글 시트)', ja: '名画の家計簿（Excel・Googleスプレッドシート）', icon: '💰' },
 };
+// printables that work in any language (charts, planners): shown on every language edition
+const UNIV = (x) => /^wb-(cls|life)$/.test(x.f || '');
 const KIND_ORDER = ['kids', 'wb', 'cal', 'planner', 'prints', 'cards', 'puz', 'pbn', 'color'];
 
 export async function pkIndex(env) {
@@ -270,7 +272,8 @@ export async function pkShopTop(lang, env, h) {
     ['korea', ko ? '한국 명화 (이중섭·김홍도·신윤복…)' : ja ? '韓国の名画（イ・ジュンソプ、キム・ホンド…）' : 'Korean masterpieces', (x) => x.s.startsWith('korean-'), '?c=korea'],
     ['paris', ko ? '파리 시립미술관 명화' : ja ? 'パリ市立美術館の名画' : 'Paris Musées masterpieces', (x) => x.s.startsWith('paris-'), '?c=paris'],
     ['pbn', KIND.pbn[lang], (x) => x.k === 'pbn', '?k=pbn'],
-    ['wb', ko ? '어린이 워크북' : ja ? 'こどものワークブック' : 'Kids workbooks', (x) => x.k === 'wb' && (lang === 'ko' ? /-ko$/.test(x.s) : !/-ko$/.test(x.s)), '?k=wb'],
+    ['wb', ko ? '어린이 워크북·학습 인쇄물' : ja ? 'こどものワークブック・学習プリント' : 'Kids workbooks & classroom printables', (x) => x.k === 'wb' && x.f !== 'wb-life' && (UNIV(x) || (lang === 'ko' ? /-ko$/.test(x.s) : !/-ko$/.test(x.s))), '?k=wb'],
+    ['life', ko ? '플래너·트래커 인쇄물' : ja ? 'プランナー・トラッカー' : 'Printable planners & trackers', (x) => x.f === 'wb-life', '?k=wb'],
     ['puz', ko ? '어르신 큰 글씨 퍼즐북' : ja ? '大きな文字のパズル本' : 'Large-print puzzle books', (x) => x.k === 'puz', '?k=puz'],
     ['cal', KIND.cal[lang], (x) => x.k === 'cal' && !/^(korean|paris)-/.test(x.s), '?k=cal'],
     ['prints', KIND.prints[lang], (x) => x.k === 'prints' && !/^(korean|paris)-/.test(x.s), '?k=prints'],
@@ -449,7 +452,7 @@ function previews(it) {
 }
 
 async function moreProducts(env, it, lang) {
-  const all = (await pkIndex(env)).filter((x) => !x.h && x.s !== it.s && (x.k !== 'wb' || (lang === 'ko') === /-ko$/.test(x.s)));
+  const all = (await pkIndex(env)).filter((x) => !x.h && x.s !== it.s && (x.k !== 'wb' || UNIV(x) || (lang === 'ko') === /-ko$/.test(x.s)));
   const out = [], seen = new Set(), put = (x) => { if (x && !seen.has(x.s) && out.length < 12) { seen.add(x.s); out.push(x); } };
   all.filter((x) => x.f === it.f).slice(0, 6).forEach(put);
   all.filter((x) => x.k === it.k).slice(0, 12).forEach((x) => out.length < 8 && put(x));
@@ -538,7 +541,7 @@ const HOME_CSS = `<style>.hcat{display:flex;gap:10px;overflow-x:auto;padding:4px
 @media(max-width:600px){.hrow{grid-auto-columns:42%;gap:12px}.hsec{padding-top:16px}.hcat a{width:76px;font-size:12px}.hcat a i{width:54px;height:54px;font-size:22px}}</style>`;
 export async function pkHomeRows(lang, env, h) {
   const { L, esc } = h; const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
-  const all = (await pkIndex(env)).filter((x) => !x.h && (x.k !== 'wb' || ko === /-ko$/.test(x.s)));
+  const all = (await pkIndex(env)).filter((x) => !x.h && (x.k !== 'wb' || UNIV(x) || ko === /-ko$/.test(x.s)));
   if (!all.length) return '';
   const capF = (list, n, perF = 2, perK = 99) => { const f = {}, k = {}, out = []; for (const x of list) { if (out.length >= n) break; if ((f[x.f] || 0) >= perF || (k[x.k] || 0) >= perK) continue; f[x.f] = (f[x.f] || 0) + 1; k[x.k] = (k[x.k] || 0) + 1; out.push(x); } return out; };
   const picks = []; for (const kk of ['pbn', 'kids', 'cal', 'wb', 'color', 'planner', 'prints', 'puz', 'cards']) all.filter((x) => x.k === kk).slice(0, 2).forEach((x) => picks.push(x));

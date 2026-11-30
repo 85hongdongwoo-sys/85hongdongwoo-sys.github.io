@@ -90,7 +90,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv52', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv53', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -627,7 +627,7 @@ function shop(lang, top = {}, kids = '') {
     ['tools', ko ? '디자인 스튜디오 (무료)' : ja ? 'デザインスタジオ（無料）' : 'Design Studio (free)', []],
     ['sub', ko ? '구독' : ja ? '定額プラン' : 'Subscription', []],
   ].filter(([id, h, l]) => id !== 'learn' || l.length || top.wb);
-  const EXTRA = { seniors: ['puz'], planners: ['cal', 'prints', 'korea', 'paris'], art: ['pbn'], learn: ['wb'] };
+  const EXTRA = { seniors: ['puz'], planners: ['life', 'cal', 'prints', 'korea', 'paris'], art: ['pbn'], learn: ['wb'] };
   const groupNote = `<div class="sh" id="groups" style="margin-top:34px"><h2>${ko ? '단체·기관용' : ja ? '団体・施設向け' : 'For schools, care homes & churches'}</h2></div><div class="dl" style="text-align:left"><b>${ko ? '곧 오픈' : ja ? '近日公開' : 'Coming soon'}</b><p class="small" style="margin:6px 0 0">${ko ? '학교·학원, 요양원·복지관, 교회에서 여러 명이 복사해 쓸 수 있는 단체 이용권을 준비하고 있어요. 문의: hello@arttripstudio.com' : ja ? '学校・施設・教会で複数人がコピーして使える団体ライセンスを準備中です。お問い合わせ: hello@arttripstudio.com' : 'Group licences that let a whole class, care home or church copy our books are on the way. Questions: hello@arttripstudio.com'}</p></div>`;
   const body = `<section class="wrap sec"><span class="lbl">${t.nav.shop}</span><h1>${ko ? '바로 쓰는 디지털 상품' : ja ? 'すぐに使えるデジタル商品' : 'Ready-to-use digital products'}</h1><p class="sub">${ko ? '어린이 컬러링북, 어르신 퍼즐북, 플래너·달력, 벽그림까지 바로 내려받아 인쇄하세요. 회원가입 없이 구매할 수 있어요.' : ja ? 'こどものぬりえ、シニアのパズル本、プランナー・カレンダー、ウォールアートをすぐにダウンロードして印刷。会員登録なしで購入できます。' : 'Kids\' coloring books, large-print puzzle books for seniors, planners, calendars and wall art. Instant download, print at home, no account needed.'}</p>
 ${top.css || ''}<div class="chips wrapc">${groups.map(([id, h]) => `<a href="#${id}">${esc(h)}</a>`).join('')}</div>
