@@ -126,9 +126,35 @@ export async function pkBuy(env, slug, url) {
   const j = r && r.ok ? await r.json().catch(() => null) : null;
   return j && j.url ? Response.redirect(j.url, 303) : new Response('Checkout is temporarily unavailable. Please try again in a minute or write to hello@arttripstudio.com.', { status: 503 });
 }
+const cartSlugs = (m) => Object.keys(m || {}).filter((k) => /^cart\d+$/.test(k)).sort((a, b) => +a.slice(4) - +b.slice(4)).map((k) => String(m[k])).join(',').split(',').filter(Boolean);
+export async function pkCartBuy(env, url) {
+  const ss = [...new Set(String(url.searchParams.get('s') || '').split(',').filter((x) => /^[a-z0-9-]{1,120}$/.test(x)))].slice(0, 30);
+  const its = (await Promise.all(ss.map((x) => pkItem(env, x)))).filter((it) => it && !it.c && tierFor(env, it));
+  if (!its.length) return null;
+  if (its.length === 1) return Response.redirect(url.origin + '/buy/' + its[0].s, 302);
+  const pid = env.POLAR_CART_PID; if (!pid || !env.POLAR_TOKEN) return null;
+  const cents = its.reduce((a, it) => a + Math.round(it.p * 100), 0);
+  const meta = {}; let cur = '', n = 0;
+  for (const it of its) { if ((cur + ',' + it.s).length > 480) { meta['cart' + n++] = cur; cur = ''; } cur = cur ? cur + ',' + it.s : it.s; }
+  if (cur) meta['cart' + n] = cur;
+  const lg = url.searchParams.get('lang'), pre = lg === 'ko' || lg === 'ja' ? '/' + lg : '';
+  const r = await fetch('https://api.polar.sh/v1/checkouts/', { method: 'POST', headers: { authorization: 'Bearer ' + env.POLAR_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify({ products: [pid], prices: { [pid]: [{ amount_type: 'fixed', price_amount: cents, price_currency: 'usd' }] }, metadata: meta, success_url: url.origin + pre + '/cart/done?checkout_id={CHECKOUT_ID}', allow_discount_codes: true }) }).catch(() => null);
+  const j = r && r.ok ? await r.json().catch(() => null) : null;
+  return j && j.url ? Response.redirect(j.url, 303) : new Response('Checkout is temporarily unavailable. Please try again in a minute or write to hello@arttripstudio.com.', { status: 503 });
+}
+export async function pkCartDone(lang, env, url, h) {
+  const { layout, html, esc, L } = h; const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
+  const cid = url.searchParams.get('checkout_id') || '';
+  let its = [], ok = false;
+  if (env.POLAR_TOKEN && /^[0-9a-f-]{36}$/.test(cid)) { const c = await polar(env, '/checkouts/' + cid); if (c && ['succeeded', 'confirmed'].includes(c.status) && c.product_id === env.POLAR_CART_PID) { ok = true; its = (await Promise.all(cartSlugs(c.metadata).map((x) => pkItem(env, x)))).filter(Boolean); } }
+  const list = its.map((it) => `<a class="cdl" href="${L(lang, '/dl/' + it.s)}?checkout_id=${esc(cid)}"><img src="${pi(it.v || '')}" alt="" loading="lazy"><span><b>${esc((it[lang] || it.en).name)}</b><i>${esc(tx('Download', '받기', 'ダウンロード'))} →</i></span></a>`).join('');
+  const body = `<style>.cdl{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px}.cdl img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--soft)}.cdl span{display:flex;flex-direction:column;gap:4px}.cdl i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px}</style><section class="wrap sec narrow"><span class="lbl">${esc(tx('Order complete', '주문 완료', 'ご注文完了'))}</span><h1>${esc(ok ? tx('Thank you! Here are your downloads', '결제해 주셔서 고마워요! 받을 상품이에요', 'ご購入ありがとうございます！') : tx('We could not confirm this order yet', '아직 결제를 확인하지 못했어요', '注文をまだ確認できません'))}</h1><p class="sub">${esc(ok ? tx('Open each item to download it. Keep this page — the links work again later.', '상품을 하나씩 눌러 받으세요. 이 페이지 주소를 저장해 두면 나중에 다시 받을 수 있어요.', '各商品を開いてダウンロードしてください。このページを保存すると後で再ダウンロードできます。') : tx('If you just paid, wait a minute and reload. Problems? hello@arttripstudio.com', '방금 결제하셨다면 1분 뒤 새로고침해 주세요. 문제가 있으면 hello@arttripstudio.com 으로 연락 주세요.', 'お支払い直後の場合は1分後に再読み込みしてください。'))}</p>${list}${ok ? '<script>try{localStorage.removeItem("atcart")}catch(e){}</script>' : ''}</section>`;
+  return html(layout(lang, { title: tx('Order complete', '주문 완료', 'ご注文完了') + ' — Arttrip Studio', desc: '', path: '/cart/done', body, noindex: true }));
+}
 async function paidByCheckout(env, it, cid) {
   if (!env.POLAR_TOKEN || !/^[0-9a-f-]{36}$/.test(cid)) return false;
   const c = await polar(env, '/checkouts/' + cid); if (!c || !['succeeded', 'confirmed'].includes(c.status)) return false;
+  if (env.POLAR_CART_PID && c.product_id === env.POLAR_CART_PID && cartSlugs(c.metadata).includes(it.s)) return true;
   if (it.pid && (c.product_id === it.pid || (c.products || []).some((p) => p.id === it.pid))) return true;
   return !!(c.metadata && c.metadata.slug === it.s && c.product_id === tierFor(env, it));
 }
@@ -140,6 +166,7 @@ async function paidByKey(env, it, key) {
   const all = String(env.PK_ALL_BENEFITS || '').split(',').filter(Boolean);
   if (j.benefit_id === it.b || all.includes(j.benefit_id)) return true;
   if (!env.POLAR_TOKEN || !j.customer_id) return false;
+  if (env.POLAR_CART_PID) { const oc = await polar(env, '/orders/?customer_id=' + encodeURIComponent(j.customer_id) + '&product_id=' + encodeURIComponent(env.POLAR_CART_PID) + '&limit=100'); if (oc && (oc.items || []).some((x) => x.paid !== false && x.status !== 'refunded' && cartSlugs(x.metadata).includes(it.s))) return true; }
   const pid = it.pid || tierFor(env, it); if (!pid) return false;
   const o = await polar(env, '/orders/?customer_id=' + encodeURIComponent(j.customer_id) + '&product_id=' + encodeURIComponent(pid) + '&limit=100');
   return !!o && (o.items || []).some((x) => x.paid !== false && x.status !== 'refunded' && (it.pid ? true : (x.metadata && x.metadata.slug === it.s)));
@@ -455,9 +482,10 @@ export async function pkPage(lang, env, slug, h) {
   if (P.sizes.length > 1 && sl.length < 5) sl.push([`<div class="szs">${sizeSvg(P.sizes)}<p>${esc(tx('Print sizes included', '받을 수 있는 인쇄 크기', '印刷できるサイズ'))}: ${P.sizes.join(' · ')}</p></div>`, `<span class="ti">📄<br>${esc(tx(`${P.sizes.length} sizes`, `${P.sizes.length}가지 크기`, `${P.sizes.length}サイズ`))}</span>`, tx('Paper sizes', '용지 크기', '用紙サイズ')]);
   const gallery = `<div class="pdg"><div class="pdm">${sl.map((s, i) => `<div class="sl${i ? '' : ' on'}">${s[0]}${s[2] ? `<span class="cap">${esc(s[2])}</span>` : ''}</div>`).join('')}</div>${sl.length > 1 ? `<div class="pdt" role="tablist" aria-label="${esc(tx('Product images', '상품 이미지', '商品画像'))}">${sl.map((s, i) => `<button type="button" aria-current="${i ? 'false' : 'true'}" aria-label="${esc(s[2] || tx('Image', '이미지', '画像') + ' ' + (i + 1))}">${s[1]}</button>`).join('')}</div>` : ''}</div>`;
 
+  const CARTOK = (!it.c && tierFor(env, it) && env.POLAR_CART_PID);
   const btn = (it.c || tierFor(env, it)) ? `<a class="paybtn gl" href="${esc(it.c || '/buy/' + it.s)}" rel="nofollow noopener"><b>${ko ? '해외결제' : t.buy}</b><span>${ko ? '카드 · Apple Pay · Google Pay' : ja ? 'カード · Apple Pay · Google Pay（米ドル）' : 'Card · Apple Pay · Google Pay'}</span></a>` : `<span class="paybtn off"><b>${t.buy}</b><span>${t.soon}</span></span>`;
   const box = `<div class="pbx"><span class="lbl">${t.instant} · ${esc(k[lang])}</span><h1>${esc(c.name)}</h1><p class="sum">${esc(sumShort)}</p>
-<div class="price">$${it.p}</div><p class="vat">${esc(tx('Price in US dollars · digital download', '미국 달러 가격 · 디지털 다운로드', '米ドル価格・デジタルダウンロード'))}</p><div class="paybtns">${btn}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했거나 구독 회원이에요 → 바로 받기' : ja ? '購入済み・会員の方 → ダウンロード' : 'Already bought or a member? Download here →'}</a></p>
+<div class="price">$${it.p}</div><p class="vat">${esc(tx('Price in US dollars · digital download', '미국 달러 가격 · 디지털 다운로드', '米ドル価格・デジタルダウンロード'))}</p><div class="paybtns">${btn}${CARTOK ? `<button type="button" class="addcart" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했거나 구독 회원이에요 → 바로 받기' : ja ? '購入済み・会員の方 → ダウンロード' : 'Already bought or a member? Download here →'}</a></p>
 <table class="kf">${P.facts.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}${a === tx('Licence', '이용 범위', 'ご利用範囲') ? ` <a href="${L(lang, '/license')}" style="text-decoration:underline">${esc(tx('Details', '자세히', '詳細'))}</a>` : ''}</td></tr>`).join('')}</table></div>`;
 
   // ----- long detail section -----
@@ -492,7 +520,7 @@ ${P.who.length ? `<section><h3>${esc(tx('Who it’s for', '이런 분께 좋아�
 ${more.length ? `<section id="pd-more" style="scroll-margin-top:130px;padding-top:40px"><div class="sh"><h2>${esc(tx('More products you may like', '함께 보면 좋은 상품', 'あわせて見たい商品'))}</h2><a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(tx('See all', '모두 보기', 'すべて見る'))} →</a></div><div class="pdmore">${more.map((x) => card(x, lang, L, esc)).join('')}</div></section>` : ''}`;
 
   const body = `${MOCK_CSS}${PD_CSS}<section class="wrap sec" style="padding-top:28px"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a> › <a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(k[lang])}</a></nav>
-<div class="pd">${gallery}${box}</div>${detail}</section>${(it.c || tierFor(env, it)) ? `<div class="mbuy"><div><b>$${it.p}</b><a href="${L(lang, '/dl/' + it.s)}">${esc(tx('Subscriber? Download', '구독 회원은 무료로 받기', '会員は無料'))} ›</a></div><a class="mbb" href="${esc(it.c || '/buy/' + it.s)}" rel="nofollow noopener">${esc(tx('Buy now', '바로 구매', '今すぐ購入'))}</a></div>` : ''}${PD_JS}`;
+<div class="pd">${gallery}${box}</div>${detail}</section>${(it.c || tierFor(env, it)) ? `<div class="mbuy"><div><b>$${it.p}</b><a href="${L(lang, '/dl/' + it.s)}">${esc(tx('Subscriber? Download', '구독 회원은 무료로 받기', '会員は無料'))} ›</a></div>${CARTOK ? `<button type="button" class="addcart mbc" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}<a class="mbb" href="${esc(it.c || '/buy/' + it.s)}" rel="nofollow noopener">${esc(tx('Buy now', '바로 구매', '今すぐ購入'))}</a></div>` : ''}${PD_JS}`;
   const img0 = pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || '');
   const enX = it.x && Array.isArray(it.x.en) && it.x.en[0];
   const jsonld = { '@context': 'https://schema.org', '@type': 'Product', name: it.en.name, image: 'https://arttripstudio.com' + img0, description: enX || copy(it, 'en').body[0], brand: { '@type': 'Brand', name: 'Arttrip Studio' }, offers: { '@type': 'Offer', price: it.p, priceCurrency: 'USD', url: 'https://arttripstudio.com' + L(lang, '/shop/c/' + it.s), availability: (it.c || tierFor(env, it)) ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
