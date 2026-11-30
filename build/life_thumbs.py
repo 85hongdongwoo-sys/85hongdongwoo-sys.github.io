@@ -4,7 +4,7 @@ import os, re, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
 art = os.path.join(root, 'assets/art/hl/lt')
 have = {f[:-5] for f in os.listdir(art) if f.endswith('.webp')} if os.path.isdir(art) else set()
-rx = re.compile(r'(<a\b[^>]*\bhref="(?:https://honglife\.co\.kr)?/(life|drive|image|medical)/([a-z0-9\-/]*?)(\.html|/)"[^>]*>(?:(?!</a>).){0,600}?\bsrc=")/assets/art/hl/cs-[\w-]+\.svg(")', re.S)
+rx = re.compile(r'(<a\b[^>]*\bhref="(?:https://honglife\.co\.kr)?/(life|drive|image|medical|excel|pdf|doc|convert)/([a-z0-9\-/]*?)(\.html|/)"[^>]*>(?:(?!</a>).){0,600}?\bsrc=")/assets/art/hl/cs-[\w-]+\.svg(")', re.S)
 def sub(m):
     seg, path = m.group(2), m.group(3) + ('/index' if m.group(4) == '/' else '')
     k = (path if seg == 'life' else f'{seg}/{path}').replace('/', '__')
@@ -21,7 +21,7 @@ for d, _, fs in os.walk(root):
             s = open(p, encoding='utf-8').read()
         except Exception:
             continue
-        if not re.search(r'/(life|drive|image|medical)/', s) or '/assets/art/hl/cs-' not in s:
+        if not re.search(r'/(life|drive|image|medical|excel|pdf|doc|convert)/', s) or '/assets/art/hl/cs-' not in s:
             continue
         o, n = rx.subn(sub, s)
         if o != s:
