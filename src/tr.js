@@ -17,19 +17,20 @@ const enc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>'
 async function hash(s) { const b = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)); return [...new Uint8Array(b)].slice(0, 12).map((x) => x.toString(16).padStart(2, '0')).join(''); }
 const wanted = (s) => s.length <= 2000 && /[A-Za-z]{2,}/.test(s) && !SKIP.has(s) && !/^(https?:|\/|[\w.-]+@[\w.-]+$)/.test(s) && !/^[\d\s$.,:×x%·—–-]*[A-Za-z]{0,2}[\d\s$.,:×x%·—–-]*$/.test(s);
 
-let ready = false;
+let ready = false; export let LAST = '';
 async function ensure(db) { if (ready) return; await db.prepare('CREATE TABLE IF NOT EXISTS tr (lang TEXT NOT NULL, h TEXT NOT NULL, out TEXT NOT NULL, PRIMARY KEY (lang, h))').run(); ready = true; }
 
 async function aiBatch(env, lang, list) {
   const sys = `You translate website text for Arttrip Studio, an online shop of printable digital art (calendars, paint-by-number patterns, puzzle books, coloring books, posters). Translate every string in the user's JSON array from English into natural, fluent ${TR_LANGS[lang]} as a native copywriter would. Keep unchanged: artwork titles in quotes or after a painter's name, people's names, the brand "Arttrip Studio"/"Arttrip", prices like $2, paper sizes (A4, US Letter), numbers, emoji, and symbols such as → › · —. Keep each string's meaning; do not add or drop information. Answer with ONLY a JSON array of exactly ${list.length} strings, same order.`;
   try {
     const r = await env.AI.run(MODEL, { max_tokens: 3500, temperature: 0.2, messages: [{ role: 'system', content: sys }, { role: 'user', content: JSON.stringify(list) }] });
-    let t = String((r && (r.response ?? r.result?.response)) || '').trim();
+    let t = typeof r?.response === 'string' ? r.response.trim() : '';
+    LAST = 'resp:' + (typeof r?.response) + ':' + String(t).slice(0, 120);
     if (typeof r?.response === 'object' && Array.isArray(r.response)) return r.response.length === list.length ? r.response.map(String) : null;
     const a = t.indexOf('['), b = t.lastIndexOf(']'); if (a < 0 || b < a) return null;
     const arr = JSON.parse(t.slice(a, b + 1));
     return Array.isArray(arr) && arr.length === list.length && arr.every((x) => typeof x === 'string' && x.trim()) ? arr : null;
-  } catch { return null; }
+  } catch (e) { LAST = String(e && e.message || e).slice(0, 200); return null; }
 }
 
 // Returns { html, complete }
@@ -82,5 +83,5 @@ export async function translatePage(env, lang, page, origin) {
   });
   if (!complete) s = s.replace('</head>', '<meta name="robots" content="noindex"></head>');
   s = s.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[+i]);
-  return { html: s, complete };
+  return { html: s, complete, info: `n=${list.length} have=${map.size} last=${LAST}` };
 }

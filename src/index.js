@@ -100,7 +100,7 @@ export default {
     if (trl && res.status === 200 && (res.headers.get('content-type') || '').startsWith('text/html')) {
       const t = await translatePage(env, trl, await res.text(), ORIGIN);
       const h = t.html.replace('<i class="lb"></i>', '<a class="lang" href="?setlang=en" hreflang="en">English</a>');
-      res = html(h, 200, t.complete ? {} : { 'cache-control': 'no-store' });
+      res = html(h, 200, t.complete ? {} : { 'cache-control': 'no-store', 'x-tr': encodeURIComponent(t.info || '').slice(0, 400) });
       if (!t.complete) return res;
     }
     if (!noCache && res.status === 200 && req.method === 'GET' && (res.headers.get('content-type') || '').startsWith('text/html')) {
