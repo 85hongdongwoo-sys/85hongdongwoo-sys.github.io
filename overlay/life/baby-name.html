@@ -200,7 +200,12 @@ function genHan(sung,need,ilgan){
  }
  var seen={};cand=cand.filter(function(c){if(seen[c.ko])return false;seen[c.ko]=1;return true;});
  cand.sort(function(x,y){return y.score-x.score});
- return cand;
+ // 다양성: 같은 첫/끝 글자가 몰리지 않게 (각 음절 최대 2회)
+ var out=[],fc={},sc={};
+ for(var k=0;k<cand.length;k++){var c=cand[k],f=c.ko[1],s=c.ko[2];
+  if((fc[f]||0)>=2||(sc[s]||0)>=2)continue;
+  fc[f]=(fc[f]||0)+1;sc[s]=(sc[s]||0)+1;out.push(c);}
+ return out;
 }
 var hanCand=[];
 function renderHan(reset){
