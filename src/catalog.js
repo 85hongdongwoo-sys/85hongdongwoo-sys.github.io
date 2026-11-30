@@ -314,7 +314,7 @@ body.ko .pdh h2,body.ja .pdh h2{font:700 clamp(24px,3.4vw,36px)/1.3 "Noto Sans K
 .pdmore .mk .cv b,.pdmore .mk .cv small{display:none}.pdmore .mk .cv .pic{flex:1}
 .pdmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px}.pdmore .pcard b{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:900px){.pd{grid-template-columns:minmax(0,1fr);gap:22px}.pdtabs{position:static}}
-@media(max-width:600px){.pdt button{width:62px;height:62px}.pbx{padding:18px 16px 16px;border-radius:14px}.pdh{padding:30px 14px 28px!important}.pdd .lead p{font-size:16px}
+@media(max-width:600px){.pdtabs{flex-wrap:wrap;overflow:visible;gap:0 2px}.pdtabs a{padding:10px 10px;font-size:14px}.pdt button{width:62px;height:62px}.pbx{padding:18px 16px 16px;border-radius:14px}.pdh{padding:30px 14px 28px!important}.pdd .lead p{font-size:16px}
 .pdmore{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.pdmore .pcard b{font-size:14px}.pdmore .pcard span{font-size:12px}.pal i{font-size:11px;border-radius:6px}}
 </style>`;
 const PD_JS = `<script>(function(){var g=document.querySelector('.pdg');if(!g)return;var s=g.querySelectorAll('.pdm>.sl'),b=g.querySelectorAll('.pdt button');b.forEach(function(x,i){x.addEventListener('click',function(){s.forEach(function(e,j){e.classList.toggle('on',i===j)});b.forEach(function(e,j){e.setAttribute('aria-current',i===j?'true':'false')});});});})();</script>`;
