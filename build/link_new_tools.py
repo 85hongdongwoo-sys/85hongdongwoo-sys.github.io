@@ -15,6 +15,7 @@ TOOLS = {
     'gratitude': ('/life/gratitude-journal.html', '감사 일기', '하루 세 가지 감사 기록'),
     'sleep':     ('/life/sleep-tracker.html', '수면 일기', '취침·기상으로 수면 시간 자동 계산'),
     'focus':     ('/life/focus-lock.html', '집중 잠금 (폰 내려놓기)', '전체화면 집중 타이머·이탈 감지'),
+    'golf':      ('/life/golf-strategy.html', '골프 홀 공략 도구', '위성지도 거리측정·스트로크 게인드'),
 }
 
 # 유입 많은 기존 도구(주제 적합) → 걸어 줄 새 도구들
@@ -36,6 +37,7 @@ TARGETS = {
     'sheet/study-plan.html':       ['focus', 'sleep'],
     'sheet/habit-tracker.html':    ['mood', 'gratitude', 'focus'],
     'sheet/weight-log.html':       ['fasting', 'sleep'],
+    'sheet/workout-log.html':      ['golf', 'focus'],
 }
 
 H2 = '함께 쓰면 좋은 기록·집중 도구'
