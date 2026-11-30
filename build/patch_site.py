@@ -307,11 +307,11 @@ ul.hl-cards .ft a{position:relative}
 
 # 2026-11-28: 상단/하단 카테고리 12개로 통합(사용자 요청). 접힌 카테고리는 FOLD로 부모에 귀속, URL은 모두 유지. 여행(trip)은 제외.
 CATBAR = [('excel', '엑셀'), ('pdf', '한글·PDF'), ('doc', '문서·양식'), ('image', '이미지·디자인'), ('convert', '파일 변환'), ('ai', 'AI'),
-          ('life', '생활'), ('gov', '공문서·민원'), ('drive', '자동차·내비'), ('medical', '건강'), ('ipsi', '시험·공부'), ('dev', '개발·인터넷')]
+          ('life', '생활'), ('drive', '자동차·내비'), ('medical', '건강'), ('ipsi', '시험·공부'), ('dev', '인터넷·드라이버')]
 FOLD = {'sheet': 'excel', 'text': 'convert', 'calendar': 'life', 'qr': 'image', 'design': 'image',
-        'driver': 'dev', 'legal': 'ipsi', 'study': 'ipsi', 'test': 'life', 'game': 'life', 'shop': 'life', 'net': 'dev'}
+        'driver': 'dev', 'gov': 'doc', 'legal': 'ipsi', 'study': 'ipsi', 'test': 'life', 'game': 'life', 'shop': 'life', 'net': 'dev'}
 CANON_RENAME = {'/excel/': '엑셀', '/pdf/': '한글·PDF', '/doc/': '문서·양식', '/image/': '이미지·디자인',
-                '/drive/': '자동차·내비', '/ipsi/': '시험·공부', '/dev/': '개발·인터넷', '/life/': '생활'}
+                '/drive/': '자동차·내비', '/ipsi/': '시험·공부', '/dev/': '인터넷·드라이버', '/life/': '생활'}
 
 # 홈: '분류별로 찾기'를 면 분할 색 카드(큰 장면 그림) 가로 줄로 — 12개 통합 카테고리로
 p = os.path.join(root, 'index.html')
@@ -370,6 +370,21 @@ HDK = ['#1E2A4A', '#2B1F3D', '#12352B', '#3A1E24', '#1F3340']
 HFC = {'test': '#B14FC5', 'game': '#7FA21B', 'excel': '#1F9D55', 'sheet': '#0CA678', 'doc': '#3B5BDB', 'pdf': '#E03131', 'image': '#7048E8', 'convert': '#1098AD',
        'text': '#F08C00', 'ai': '#6741D9', 'calendar': '#F76707', 'qr': '#495057', 'life': '#2F9E44', 'medical': '#E64980',
        'legal': '#5C6BC0', 'study': '#1C7ED6', 'ipsi': '#364FC7', 'dev': '#343A40', 'net': '#1971C2', 'design': '#D6336C', 'shop': '#E8590C', 'trip': '#1C7ED6', 'gov': '#0B7285', 'drive': '#E8590C'}
+# 접힌 섹션(driver→dev, gov→doc)을 부모 허브 맨 위 카드로 노출 — 클릭 시 바로 이동
+_FOLD_CARD = [('dev', '/driver/', '드라이버 다운로드 모음 (57종)', '프린터·그래픽카드·PC 드라이버 — HP·엔비디아·AMD·인텔·애플·안드로이드 설치 방법'),
+              ('doc', '/gov/', '공문서·민원 서식·발급 (27종)', '출생·사망·전입신고, 기초연금·생계급여, 위임장·사실확인서 등 민원 서식')]
+for _pc, _url, _t, _sb in _FOLD_CARD:
+    _hp = os.path.join(root, _pc, 'index.html')
+    if not os.path.exists(_hp):
+        continue
+    _hs = open(_hp, encoding='utf-8').read()
+    if ('href="%s"' % _url) in _hs:
+        continue
+    _card = '<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (_url, _t, _sb)
+    _hs2 = _hs.replace('<ul class="tlist">', '<ul class="tlist">' + _card, 1)
+    if _hs2 != _hs:
+        open(_hp, 'w', encoding='utf-8').write(_hs2); print('hub card:', _pc, '<-', _url)
+
 KW = [('printer', r'드라이버'), ('bus', r'노선 내비|경유지|셔틀'), ('navup2', r'(기아|쉐보레|KGM).*(업데이트|업그레이드)'), ('navup3', r'(제네시스|르노|아이나비).*(업데이트|업그레이드)'), ('navup', r'내비게이션 업데이트|내비게이션 지도 업데이트|내비 업데이트|지도 업그레이드|업데이트 모음|openR'), ('rest', r'휴게소'), ('park', r'주차장'), ('ev', r'충전소'), ('fuel', r'주유소'), ('mid', r'중간지점'), ('taxi', r'택시비|통행료'), ('pdf', r'PDF'), ('image', r'이미지|사진|PNG|JPG|증명'), ('qr', r'QR|바코드'), ('ai', r'AI|챗GPT|클로드|프롬프트'),
       ('calendar', r'달력|D-day|날짜|공휴일|요일'), ('sheet', r'차트|그래프|가계부|근무표'), ('excel', r'엑셀|수식|CSV'),
       ('dev', r'JSON|코드|정규식|Base64|HTML'), ('doc', r'계약서|견적서|이력서|서식|영수증'), ('text', r'글자|텍스트|맞춤법')]
