@@ -1,0 +1,103 @@
+<!--meta {"title": "PDF 합치기 무료 사이트 — 설치 없이 여러 PDF 하나로, 필요한 쪽만 골라 묶는 법", "desc": "PDF 여러 개는 설치 없이 브라우저에서 무료로 합칠 수 있어요. 파일 순서 정하기, '1-3, 5'처럼 필요한 쪽만 넣기, 합친 뒤 용량·쪽 번호 정리까지 순서대로 알려 드려요.", "h1": "PDF 합치기, <b>무료로 설치 없이</b> 필요한 쪽만 골라 묶기", "lead": "‘증빙 서류는 PDF 1개로 올려 주세요’ 같은 안내, 자주 보시죠. 견적서·통장 사본·스캔본이 따로따로라면 한 파일로 묶어야 해요. 프로그램을 깔지 않아도 되고, 파일을 서버에 올리지 않고도 합칠 수 있어요. 먼저 어떤 쪽이 어떤 순서로 들어갈지 아래에서 미리 맞춰 보세요.", "tool": "/pdf/merge.html", "tool_label": "PDF 합치기 도구 열기 (여러 파일 한 번에)", "kw": "pdf 합치기"} -->
+<section class="card guide">
+<h2>합치기 전에 쪽 순서 미리 맞춰 보기</h2>
+<p>파일 이름, 그 파일의 전체 쪽수, 넣을 쪽 범위를 적으면 합친 PDF가 몇 쪽이 되고 몇 쪽째에 무엇이 들어가는지 바로 보여 줘요. 범위 칸을 비우면 그 파일 전체가 들어가요. 실제 파일은 여기에 넣지 않아도 돼요.</p>
+<div class="td-mini">
+<div id="pmRows"></div>
+<p style="margin:8px 0 0"><button type="button" class="btn sm" id="pmAdd">파일 줄 더하기</button> <button type="button" class="btn sm ghost" id="pmEx">예시 넣기</button> <button type="button" class="btn sm ghost" id="pmClr">모두 지우기</button></p>
+<div id="pmOut" class="out" style="margin-top:12px">파일 정보를 적으면 여기에 합친 결과가 나와요.</div>
+</div>
+<p class="note">쪽 범위 적는 법: <b>1-3, 5</b>는 1·2·3·5쪽, <b>4-</b>는 4쪽부터 끝까지, <b>-2</b>는 처음부터 2쪽까지, <b>3-1</b>처럼 거꾸로 쓰면 거꾸로 들어가요. 홍라이프 PDF 합치기 도구의 쪽 범위 칸과 같은 방식이에요.</p>
+</section>
+
+<section class="card guide">
+<h2>PDF를 합치면 안에서 무슨 일이 생길까</h2>
+<p>PDF의 한 쪽은 사진 한 장이 아니에요. ‘여기에 이 글꼴로 이 글자를 써라’ 같은 그리기 명령과, 그 명령이 쓰는 글꼴·그림이 함께 들어 있는 묶음이에요.</p>
+<ul>
+<li><b>쪽을 통째로 옮겨 담아요.</b> 합치기 도구는 고른 쪽의 명령과 글꼴·그림을 새 파일로 그대로 옮기고, 차례만 새로 짜요. 그래서 합친 뒤에도 글자를 드래그해 복사하거나 검색할 수 있어요.</li>
+<li><b>용량은 대개 ‘원본의 합’ 정도예요.</b> 합친다고 저절로 가벼워지지는 않아요. 휴대폰으로 찍은 스캔본이 섞이면 금방 몇 MB가 돼요.</li>
+<li><b>쪽 크기와 방향은 원래대로 남아요.</b> A4 계약서 뒤에 작은 영수증 스캔본을 붙이면 그 쪽만 작게 남고, 옆으로 누운 쪽도 누운 채로 들어가요.</li>
+</ul>
+<p>반대로 화면을 그림으로 찍어 붙이는 방식은 글자 선택이 안 되고 확대하면 흐려져요. 제출용 서류라면 내용을 그대로 옮기는 방식이 좋아요.</p>
+<p class="note">PDF 구조는 국제 표준 ISO 32000을 따르고, 도구 기능은 홍라이프 PDF 합치기 도구의 설명과 쪽 범위 처리 방식을 직접 확인해서 적었어요.</p>
+</section>
+
+<section class="card guide">
+<h2>이런 경우엔 이렇게 하세요</h2>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>상황</th><th>먼저 할 일</th><th>합칠 때</th><th>합친 뒤</th></tr></thead><tbody>
+<tr><td>온라인 접수에 ‘PDF 1개’만 올릴 수 있을 때</td><td>안내문에 적힌 서류 순서를 메모해요</td><td>안내 순서대로 줄을 정렬해요</td><td>용량 제한이 있으면 PDF 압축</td></tr>
+<tr><td>견적서 첫 쪽만 필요할 때</td><td>필요한 쪽 번호를 확인해요</td><td>그 파일 범위 칸에 <b>1</b></td><td>쪽수가 맞는지 확인</td></tr>
+<tr><td>휴대폰 사진(JPG)이 섞여 있을 때</td><td>사진을 먼저 PDF로 바꿔요</td><td>바꾼 PDF를 다른 파일과 함께 넣어요</td><td>사진 쪽이 무거우면 압축</td></tr>
+<tr><td>한글(HWP) 문서가 섞여 있을 때</td><td>HWP를 PDF로 바꿔요</td><td>바꾼 PDF를 순서에 맞게 넣어요</td><td>글꼴이 바뀌지 않았는지 훑어봐요</td></tr>
+<tr><td>옆으로 누운 스캔본이 있을 때</td><td>그 파일을 먼저 바로 세워요</td><td>또는 합치기 목록의 ↻ 단추로 돌려요</td><td>인쇄 미리보기로 방향 확인</td></tr>
+<tr><td>전자서명이 들어간 계약서</td><td>합치지 말고 따로 내는 게 안전해요</td><td>—</td><td>새 파일이 되면 서명 검증이 사라져요</td></tr>
+</tbody></table></div>
+<p>맥을 쓴다면 기본 앱인 ‘미리보기’로도 여러 PDF를 합칠 수 있다고 애플 공식 도움말(macOS 사용 설명서 ‘PDF로 파일 결합하기’)에 나와 있어요. 윈도우·휴대폰처럼 기본 기능이 없을 때는 브라우저 도구가 편해요.</p>
+</section>
+
+<section class="card guide">
+<h2>PDF 합치기 도구로 묶는 순서</h2>
+<ol>
+<li class="td-step"><b>파일을 한꺼번에 넣어요.</b> 합칠 PDF를 점선 칸에 끌어다 놓거나 눌러서 여러 개를 골라요. 나중에 더 넣은 파일은 목록 맨 뒤에 붙어요.</li>
+<li class="td-step"><b>순서를 맞춰요.</b> 줄을 끌어다 놓거나 ▲▼ 단추로 옮겨요. ‘정렬’에서 이름순·날짜순으로 한 번에 정리할 수도 있어요.</li>
+<li class="td-step"><b>필요한 쪽만 적어요.</b> 파일 오른쪽 칸에 쪽 범위를 적고, 아래 요약 줄의 ‘합치면 ○쪽’이 위 미리 맞춰 보기 결과와 같은지 봐요.</li>
+<li class="td-step"><b>이름을 정하고 받아요.</b> 저장할 파일 이름을 적고 ‘합쳐서 PDF 받기’를 눌러요. ‘파일마다 책갈피 만들기’를 켜 두면 원래 파일 이름이 목차로 들어가요.</li>
+</ol>
+<p>파일은 서버로 올라가지 않고 내 기기 브라우저 안에서 합쳐져요. 주민등록등본이나 통장 사본처럼 민감한 서류도 밖으로 나가지 않아요.</p>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>PDF 합치기 무료 사이트는 파일이 어디로 가나요?</summary><p>사이트마다 달라요. 업로드형은 파일을 서버로 보낸 뒤 합쳐요. 홍라이프 PDF 합치기는 브라우저 안에서만 처리해서 파일이 기기 밖으로 나가지 않아요.</p></details>
+<details><summary>휴대폰에서 고른 파일 순서가 뒤죽박죽이에요.</summary><p>파일 고르는 창이 넘겨준 순서대로 쌓여서 그래요. 목록 앞 번호를 보며 ▲▼로 맞추거나, 파일 이름 앞에 1_, 2_처럼 번호를 붙여 두고 ‘이름순’ 정렬을 쓰면 편해요.</p></details>
+<details><summary>암호가 걸린 PDF도 합칠 수 있나요?</summary><p>열 때 암호를 묻는 PDF는 열 수 없어요. 암호를 알고 있다면 PDF 잠금 해제로 먼저 암호를 없앤 뒤 합치세요. 편집만 막힌 PDF는 그 쪽을 보이는 모양 그대로 그림으로 바꿔 넣어요.</p></details>
+<details><summary>합친 파일에 1쪽부터 이어지는 번호를 넣을 수 있나요?</summary><p>원래 쪽에 찍힌 번호는 그대로예요. 합친 파일을 PDF 페이지 번호 넣기에 넣으면 1쪽부터 새로 번호를 찍을 수 있어요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/pdf/jpg-to-pdf.html"><b>JPG를 PDF로 변환</b><span>휴대폰 사진 여러 장을 PDF 한 파일로</span></a></li>
+<li><a href="/pdf/compress.html"><b>PDF 압축</b><span>합친 파일이 제출 용량을 넘을 때</span></a></li>
+<li><a href="/pdf/hwp-to-pdf.html"><b>HWP를 PDF로 변환</b><span>한글 문서를 합치기 전에 PDF로</span></a></li>
+<li><a href="/pdf/page-numbers.html"><b>PDF 페이지 번호 넣기</b><span>합친 파일에 이어지는 쪽 번호</span></a></li>
+<li><a href="/pdf/split.html"><b>PDF 나누기</b><span>반대로 한 파일을 여러 개로</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},R=$("pmRows"),O=$("pmOut"),n=0;
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function parse(s,tot){s=String(s||"").replace(/\s+/g,"").replace(/[~–—]/g,"-");var out=[];
+ if(!s){for(var k=1;k<=tot;k++)out.push(k);return out}
+ var parts=s.split(/[,，]/);for(var p=0;p<parts.length;p++){var part=parts[p];if(!part)continue;var m=/^(\d*)-(\d*)$/.exec(part),a,b;
+  if(m){a=m[1]?+m[1]:1;b=m[2]?+m[2]:tot}else if(/^\d+$/.test(part)){a=b=+part}else throw"‘"+part+"’은(는) 알 수 없는 표기예요. 예: 1-3, 5, 4-";
+  if(a<1||b<1||a>tot||b>tot)throw"‘"+part+"’은(는) 범위를 벗어나요 (전체 "+tot+"쪽).";
+  var st=a<=b?1:-1;for(var i=a;st>0?i<=b:i>=b;i+=st)out.push(i)}
+ return out}
+function compact(a){var r=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]-a[j]===a[i+1]-a[i]&&Math.abs(a[i+1]-a[i])===1)j++;
+ r.push(j>i?a[i]+"~"+a[j]:String(a[i]));i=j+1}return r.join(", ")}
+function row(nm,pg,rg){n++;var d=document.createElement("div");d.className="grid g2";d.style.cssText="margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line-s,#ccc);grid-template-columns:repeat(auto-fit,minmax(130px,1fr))";
+ d.innerHTML='<div class="f"><label for="pmN'+n+'">파일 이름</label><input id="pmN'+n+'" class="pmN" type="text" autocomplete="off" style="width:100%;box-sizing:border-box" placeholder="예: 견적서"></div>'+
+ '<div class="f"><label for="pmP'+n+'">전체 쪽수</label><input id="pmP'+n+'" class="pmP" type="number" min="1" max="9999" inputmode="numeric" style="width:100%;box-sizing:border-box" placeholder="예: 3"></div>'+
+ '<div class="f"><label for="pmG'+n+'">넣을 쪽 (비우면 전체)</label><input id="pmG'+n+'" class="pmG" type="text" autocomplete="off" style="width:100%;box-sizing:border-box" placeholder="예: 1-3, 5"></div>';
+ R.appendChild(d);d.querySelector(".pmN").value=nm||"";d.querySelector(".pmP").value=pg||"";d.querySelector(".pmG").value=rg||"";
+ Array.prototype.forEach.call(d.querySelectorAll("input"),function(x){x.oninput=go})}
+function go(){var rows=R.children,total=0,lines=[],errs=[],used=0;
+ for(var i=0;i<rows.length;i++){var r=rows[i],nm=r.querySelector(".pmN").value.trim(),pv=r.querySelector(".pmP").value.trim(),rg=r.querySelector(".pmG").value;
+  if(!nm&&!pv&&!rg.trim())continue;used++;var label=nm||("파일 "+(i+1)),tot=parseInt(pv,10);
+  if(!pv||!(tot>=1)||tot>9999){errs.push(h(label)+": 전체 쪽수를 1 이상 숫자로 적어 주세요.");continue}
+  try{var pages=parse(rg,tot)}catch(e){errs.push(h(label)+": "+h(e));continue}
+  if(!pages.length){errs.push(h(label)+": 넣을 쪽이 없어요.");continue}
+  var s=total+1;total+=pages.length;
+  lines.push('<tr><td>'+(s===total?s:s+"~"+total)+'쪽</td><td>'+h(label)+'</td><td>'+compact(pages)+'쪽</td><td>'+pages.length+'쪽</td></tr>')}
+ if(!used){O.textContent="파일 정보를 적으면 여기에 합친 결과가 나와요.";return}
+ var html="";
+ if(lines.length)html+='<b>합치면 모두 '+total+'쪽</b>'+(used===1?' · 파일을 하나 더 적어 보세요':'')+
+  '<div class="scroll" style="margin-top:8px"><table style="min-width:360px"><thead><tr><th>합친 파일</th><th>원래 파일</th><th>들어가는 쪽</th><th>쪽수</th></tr></thead><tbody>'+lines.join("")+'</tbody></table></div>';
+ if(errs.length)html+='<p class="note" style="margin-top:8px">'+errs.join("<br>")+'</p>';
+ O.innerHTML=html}
+$("pmAdd").onclick=function(){row();go()};
+$("pmEx").onclick=function(){R.innerHTML="";row("견적서",2,"1");row("거래명세서",1,"");row("통장 사본",1,"");row("사업자등록증",2,"-1");go()};
+$("pmClr").onclick=function(){R.innerHTML="";row();row();go()};
+row();row();go();
+})();
+</script>
