@@ -19,6 +19,7 @@ TOOLS = {
     'measure':   ('/life/map-measure.html', '지도 거리·면적 재기', '점 찍어 거리·평수(㎡·평) 계산'),
     'naming':    ('/life/baby-name.html', '작명 도구 (사주·순우리말)', '사주 오행 이름+순우리말 이름·태명'),
     'course':    ('/life/course-distance.html', '등산로·러닝 코스 거리', '코스 거리+예상 시간·칼로리'),
+    'apt':       ('/life/apt-price.html', '서울 아파트 실거래가 지도', '구별 아파트 매매 실거래가·시세'),
 }
 
 # 유입 많은 기존 도구(주제 적합) → 걸어 줄 새 도구들
