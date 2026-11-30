@@ -1,0 +1,28 @@
+name: apt-test
+on:
+  workflow_dispatch: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test 실거래가 API key
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, urllib.parse
+          k = os.environ.get('DATA_GO_KR_KEY', '')
+          print('KEY_LEN', len(k))
+          base = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev'
+          p = {'serviceKey': k, 'LAWD_CD': '11680', 'DEAL_YMD': '202510', 'pageNo': 1, 'numOfRows': 3}
+          u = base + '?' + urllib.parse.urlencode(p, safe=':')
+          try:
+              r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'HL/1.0'}), timeout=40)
+              t = r.read().decode('utf-8', 'replace')
+              print('HTTP', r.status)
+              print('RESP_HEAD>>>')
+              print(t[:1000])
+              print('<<<RESP_END')
+          except Exception as e:
+              print('ERR', repr(e))
+          PY
