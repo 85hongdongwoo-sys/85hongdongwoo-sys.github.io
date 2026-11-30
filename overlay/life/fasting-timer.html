@@ -116,7 +116,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script src="/assets/js/hlocr.js?v=44965ff9"></script>
 <script src="/assets/js/hlhwp.js?v=04ee21e5"></script>
 <script src="/assets/js/hlhwpkit.js?v=7"></script>
-
+<script>
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var LS={g:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function pad(n){return (n<10?'0':'')+n}
@@ -167,7 +167,7 @@ $('#fStop').onclick=function(){if(!db.active)return;var dur=Date.now()-db.active
 $('#fCsv').onclick=function(){var r=['시작,종료,단식시간(시간),목표(시간),달성'];db.logs.forEach(function(l){r.push([new Date(l.start).toLocaleString('ko-KR'),new Date(l.end).toLocaleString('ko-KR'),(l.dur/3600000).toFixed(2),l.goalH,l.dur>=l.goalH*3600000?'O':'X'].join(','))});dl('단식기록.csv',r.join('\n'))};
 function start(){if(tick)clearInterval(tick);tick=setInterval(paint,1000);paint()}
 if(db.active)start();else paint();
-})();
+})();</script>
 
 </body>
 </html>

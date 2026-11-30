@@ -130,7 +130,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script src="/assets/js/hlocr.js?v=44965ff9"></script>
 <script src="/assets/js/hlhwp.js?v=04ee21e5"></script>
 <script src="/assets/js/hlhwpkit.js?v=7"></script>
-
+<script>
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var LS={g:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function pad(n){return (n<10?'0':'')+n}
@@ -191,7 +191,7 @@ function render(){
  $('#fkLog').innerHTML=logs.slice(-8).reverse().map(function(l){return '<li><span class="tk-sub">'+kdate(iso(new Date(l.ts)))+'</span><b>'+l.min+'분</b><span class="tk-sub">'+(l.success?'성공 🌳':'이탈 '+l.leaves+'회')+'</span></li>'}).join('');
 }
 render();
-})();
+})();</script>
 
 </body>
 </html>

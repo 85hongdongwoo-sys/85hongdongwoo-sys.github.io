@@ -109,7 +109,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script src="/assets/js/hlocr.js?v=44965ff9"></script>
 <script src="/assets/js/hlhwp.js?v=04ee21e5"></script>
 <script src="/assets/js/hlhwpkit.js?v=7"></script>
-
+<script>
 (function(){
 function $(s){return document.querySelector(s)}
 function toast(m){var t=document.getElementById('gkt');if(!t){t=document.createElement('div');t.id='gkt';t.className='gk-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(function(){t.classList.remove('on')},1900)}
@@ -222,7 +222,7 @@ function bindUI(){
  $('#gkSave').onclick=function(){if(!TEE||!PIN){toast('티와 핀을 먼저 찍어 주세요');return}var d={tee:[TEE.getLat(),TEE.getLng()],pin:[PIN.getLat(),PIN.getLng()],targs:TARGS.map(function(t){return[t.ll.getLat(),t.ll.getLng(),t.lie]})};localStorage.setItem('hl_golf_hole',JSON.stringify(d));toast('이 홀을 저장했어요')};
  $('#gkLoad').onclick=function(){var d=JSON.parse(localStorage.getItem('hl_golf_hole')||'null');if(!d){toast('저장된 홀이 없어요');return}$('#gkClear').onclick();TEE=new kakao.maps.LatLng(d.tee[0],d.tee[1]);mkTee=mk(TEE,'#DC2626','T');PIN=new kakao.maps.LatLng(d.pin[0],d.pin[1]);mkPin=mk(PIN,'#2563EB','P');(d.targs||[]).forEach(function(t,i){var ll=new kakao.maps.LatLng(t[0],t[1]);TARGS.push({ll:ll,lie:t[2]||'fw'});mkTargs.push(mk(ll,'#15803D',String(i+1)))});map.setCenter(TEE);draw();toast('불러왔어요')};
 }
-})();
+})();</script>
 
 </body>
 </html>
