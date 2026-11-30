@@ -16,6 +16,7 @@ TOOLS = {
     'sleep':     ('/life/sleep-tracker.html', '수면 일기', '취침·기상으로 수면 시간 자동 계산'),
     'focus':     ('/life/focus-lock.html', '집중 잠금 (폰 내려놓기)', '전체화면 집중 타이머·이탈 감지'),
     'golf':      ('/life/golf-strategy.html', '골프 홀 공략 도구', '위성지도 거리측정·스트로크 게인드'),
+    'measure':   ('/life/map-measure.html', '지도 거리·면적 재기', '점 찍어 거리·평수(㎡·평) 계산'),
 }
 
 # 유입 많은 기존 도구(주제 적합) → 걸어 줄 새 도구들
@@ -38,6 +39,9 @@ TARGETS = {
     'sheet/habit-tracker.html':    ['mood', 'gratitude', 'focus'],
     'sheet/weight-log.html':       ['fasting', 'sleep'],
     'sheet/workout-log.html':      ['golf', 'focus'],
+    'life/route-navi.html':        ['measure'],
+    'life/midpoint.html':          ['measure'],
+    'drive/parking.html':          ['measure'],
 }
 
 H2 = '함께 쓰면 좋은 기록·집중 도구'
