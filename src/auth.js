@@ -42,6 +42,11 @@ export async function api(p, req, env) {
       const plan = ['active', 'trialing'].includes(d.status) ? 'member' : 'free';
       await env.UDB.prepare('INSERT INTO users (email, plan, created) VALUES (?, ?, ?) ON CONFLICT(email) DO UPDATE SET plan = excluded.plan').bind(email, plan, Date.now()).run();
     }
+    const pid = d.product_id || (d.product && d.product.id);
+    if (email && env.POLAR_LIFETIME_PID && pid === env.POLAR_LIFETIME_PID && (ev.type === 'order.paid' || ev.type === 'order.refunded')) {
+      const plan = ev.type === 'order.paid' ? 'member' : 'free';
+      await env.UDB.prepare('INSERT INTO users (email, plan, created) VALUES (?, ?, ?) ON CONFLICT(email) DO UPDATE SET plan = excluded.plan').bind(email, plan, Date.now()).run();
+    }
     return json({ ok: true });
   }
   if (!membersReady(env)) return json({ error: 'members coming soon' }, 503);

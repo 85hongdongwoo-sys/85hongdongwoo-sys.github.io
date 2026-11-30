@@ -632,7 +632,7 @@ function pricing(lang, env) {
   const plan = (k, price, per, link, best) => `<div class="plan${best ? ' best' : ''}">${best ? `<span class="tag">${t.bestValue}</span>` : ''}<b>${t[k]}</b><div class="pr">$${price}<small>${per}</small></div>
 <ul class="ul">${t.planPerks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${link ? `<a class="pill" href="${esc(link)}" data-polar-checkout>${t.subscribe}</a>` : `<span class="pill off">${t.soon}</span>`}</div>`;
   const body = `<section class="wrap sec center"><span class="lbl">${t.nav.pricing}</span><h1>${t.pricingTitle}</h1><p class="sub">${t.pricingSub}</p>
-<div class="plans">${plan('monthly', 9, t.perMonth, open && env.POLAR_SUB_MONTHLY)}${plan('yearly', 79, t.perYear, open && env.POLAR_SUB_YEARLY, true)}${plan('lifetime', 199, t.perOnce, open && env.POLAR_LIFETIME)}</div>${lang === 'ko' ? `<p class="small">${esc(T.ko.payNote)}</p>` : ''}</section>`;
+<div class="plans">${plan('monthly', 9, t.perMonth, open && env.POLAR_SUB_MONTHLY)}${plan('yearly', 79, t.perYear, open && env.POLAR_SUB_YEARLY, true)}${plan('lifetime', 199, t.perOnce, open && env.POLAR_LIFETIME)}</div><p class="small" style="margin-top:14px">${lang === 'ko' ? '결제할 때 쓴 이메일과 같은 구글 계정으로 사이트에 로그인하면 회원 혜택(모든 상품 무료 다운로드)이 바로 적용돼요.' : lang === 'ja' ? 'お支払いと同じメールアドレスのGoogleアカウントでログインすると、会員特典（全商品ダウンロード）がすぐに使えます。' : 'Sign in with the Google account that uses the same email you paid with, and every download unlocks right away.'}</p>${lang === 'ko' ? `<p class="small">${esc(T.ko.payNote)}</p>` : ''}</section>`;
   return html(layout(lang, { title: `${t.nav.pricing} — ${t.site}`, desc: t.pricingSub, path: '/pricing', body }));
 }
 const INFO = {
