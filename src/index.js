@@ -85,7 +85,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv46', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv47', { method: 'GET' });
     const noCache = /^\/(api|account)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -147,7 +147,7 @@ const L = (lang, p) => (lang === 'en' ? p : '/' + lang + (p === '/' ? '' : p));
 const JA_INDEX = /^\/(shop\/c(\/[a-z0-9-]+)?)$/;
 const JA_PAGES = /^\/($|tools\/photo-paint-by-number$|shop(\/c(\/[a-z0-9-]+)?)?$|dl\/[a-z0-9-]+$|pricing$|about$|license$|privacy$|terms$|tools\/ai-(coloring|art)$)/;
 function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex = false, jaReady = false }) {
-  const t = T[lang];
+  const t = T[lang]; const tx = (e, k, j) => (lang === 'ko' ? k : lang === 'ja' ? j : e);
   const enUrl = ORIGIN + path, koUrl = ORIGIN + '/ko' + (path === '/' ? '' : path), jaUrl = ORIGIN + '/ja' + (path === '/' ? '' : path), jaOk = jaReady || JA_INDEX.test(path);
   if (lang === 'ja' && !jaOk) noindex = true;
   const langs = [['en', 'English'], ['ko', '한국어'], ['ja', '日本語']].filter(([c]) => c !== lang);
@@ -159,13 +159,13 @@ function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${img ? `<meta property="og:image" content="${esc(ORIGIN + img)}">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700${lang === 'ja' ? '&family=Noto+Sans+JP:wght@400;500;700' : ''}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=hv10">${head}${noindex ? '<meta name="robots" content="noindex">' : ''}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
+<link rel="stylesheet" href="/css/site.css?v=hv11">${head}${noindex ? '<meta name="robots" content="noindex">' : ''}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body class="${lang}"><header class="top"><div class="wrap bar"><a class="logo" href="${L(lang, '/')}">Arttrip<span>Studio</span></a><nav>${nav}</nav>
-<a class="acct" href="${L(lang, '/account')}" aria-label="${t.nav.myAccount}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>${langs.map(([c, n]) => `<a class="lang" href="?setlang=${c}" hreflang="${c}">${n}</a>`).join('')}</div></header>
+<a class="acct" href="${L(lang, '/account')}" aria-label="${t.nav.myAccount}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>${langs.map(([c, n]) => `<a class="lang" href="?setlang=${c}" hreflang="${c}">${n}</a>`).join('')}</div><form class="msch" action="${L(lang, '/shop/c')}" role="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="msq" type="search" name="q" placeholder="${tx('Search art, patterns, puzzle books', '명화, 번호 도안, 퍼즐북 검색', '名画・ぬりえ・パズル本を検索')}" aria-label="${tx('Search', '검색', '検索')}"><button type="submit">${tx('Search', '검색', '検索')}</button></form></header>
 <main>${body}</main>
 <footer class="foot"><div class="wrap"><div class="fl"><a class="logo" href="${L(lang, '/')}">Arttrip<span>Studio</span></a><p>${esc(t.footer)}</p></div>
 <div class="fr"><a href="${L(lang, '/tools/ai-art')}">${lang === 'ko' ? 'AI 그림 만들기' : lang === 'ja' ? 'AIアート' : 'AI art maker'}</a><a href="${L(lang, '/tools/ai-coloring')}">${lang === 'ko' ? 'AI 컬러링 도안' : lang === 'ja' ? 'AIぬりえ' : 'AI coloring pages'}</a><a href="${L(lang, TOOL_PBN_PATH)}">${lang === 'ko' ? '사진으로 번호 도안' : lang === 'ja' ? '写真で数字ぬりえ' : 'Photo to paint-by-number'}</a><a href="${L(lang, '/stories')}">${t.nav.stories}</a><a href="${L(lang, '/originals')}">${t.nav.illus}</a>${['about', 'license', 'privacy', 'terms'].map((k) => `<a href="${L(lang, '/' + k)}">${t[k]}</a>`).join('')}</div></div></footer>
-<script src="/js/site.js" defer></script></body></html>`;
+<nav class="tabbar" aria-label="${tx('Main menu', '주 메뉴', 'メインメニュー')}"><a href="${L(lang, '/')}"${path === '/' ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>${tx('Home', '홈', 'ホーム')}</a><a href="${L(lang, '/shop')}"${path.startsWith('/shop') ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>${tx('Shop', '카테고리', 'カテゴリー')}</a><label for="msq"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>${tx('Search', '검색', '検索')}</label><a href="${L(lang, '/studio')}"${path.startsWith('/studio') || path.startsWith('/editor') ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>${tx('Studio', '스튜디오', 'スタジオ')}</a><a href="${L(lang, '/account')}"${path.startsWith('/account') || path.startsWith('/pricing') ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>${tx('My', '마이', 'マイ')}</a></nav><script src="/js/site.js" defer></script></body></html>`;
 }
 
 // ---------- data helpers ----------
