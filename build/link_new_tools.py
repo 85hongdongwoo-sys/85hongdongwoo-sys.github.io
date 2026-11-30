@@ -17,6 +17,7 @@ TOOLS = {
     'focus':     ('/life/focus-lock.html', '집중 잠금 (폰 내려놓기)', '전체화면 집중 타이머·이탈 감지'),
     'golf':      ('/life/golf-strategy.html', '골프 홀 공략 도구', '위성지도 거리측정·스트로크 게인드'),
     'measure':   ('/life/map-measure.html', '지도 거리·면적 재기', '점 찍어 거리·평수(㎡·평) 계산'),
+    'naming':    ('/life/baby-name.html', '작명 도구 (사주·순우리말)', '사주 오행 이름+순우리말 이름·태명'),
 }
 
 # 유입 많은 기존 도구(주제 적합) → 걸어 줄 새 도구들
@@ -27,7 +28,7 @@ TARGETS = {
     'calendar/interval-timer.html':['focus', 'fasting'],
     'calendar/exam-dday.html':     ['focus', 'sleep'],
     'calendar/dday.html':          ['focus', 'gratitude', 'mood'],
-    'calendar/age.html':           ['mood', 'gratitude', 'focus'],
+    'calendar/age.html':           ['mood', 'gratitude', 'focus', 'naming'],
     'calendar/weekly-planner.html':['focus', 'mood', 'gratitude'],
     'calendar/vacation-planner.html':['mood', 'gratitude'],
     'medical/sleep-cycle.html':    ['sleep', 'focus'],
@@ -42,6 +43,8 @@ TARGETS = {
     'life/route-navi.html':        ['measure'],
     'life/midpoint.html':          ['measure'],
     'drive/parking.html':          ['measure'],
+    'calendar/baby-age.html':      ['naming'],
+    'life/birth-checklist.html':   ['naming'],
 }
 
 H2 = '함께 쓰면 좋은 기록·집중 도구'
