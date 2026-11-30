@@ -1,3 +1,4 @@
+import { currentUser } from './auth.js';
 // Large catalog of generated products (calendars, art-print sets, postcard sets, coloring books).
 // Data lives in KV (env.VIDS) under pk:index and pk:item:<slug>, written by the private /api/pk/put endpoint.
 // PDFs are built in the buyer's browser after the licence key from the receipt is checked against the product's benefit.
@@ -150,6 +151,7 @@ export async function pkUnlock(req, env) {
   let ok = (await passOk(env, slug, pass)) || !!(env.EDITOR_MASTER_KEY && key && key === env.EDITOR_MASTER_KEY);
   if (!ok && cid) ok = await paidByCheckout(env, it, cid);
   if (!ok && key) ok = await paidByKey(env, it, key);
+  if (!ok) { const u = await currentUser(req, env).catch(() => null); ok = !!(u && u.plan === 'member'); }
   if (!ok) return J({ ok: false });
   const out = { ok: true, k: it.k, title: it.en.name, pass: await passFor(env, slug) };
   if (it.k === 'puz') return J({ ...out, pz: it.pz });
@@ -455,7 +457,7 @@ export async function pkPage(lang, env, slug, h) {
 
   const btn = (it.c || tierFor(env, it)) ? `<a class="paybtn gl" href="${esc(it.c || '/buy/' + it.s)}" rel="nofollow noopener"><b>${ko ? '해외결제' : t.buy}</b><span>${ko ? '카드 · Apple Pay · Google Pay' : ja ? 'カード · Apple Pay · Google Pay（米ドル）' : 'Card · Apple Pay · Google Pay'}</span></a>` : `<span class="paybtn off"><b>${t.buy}</b><span>${t.soon}</span></span>`;
   const box = `<div class="pbx"><span class="lbl">${t.instant} · ${esc(k[lang])}</span><h1>${esc(c.name)}</h1><p class="sum">${esc(sumShort)}</p>
-<div class="price">$${it.p}</div><p class="vat">${esc(tx('Price in US dollars · digital download', '미국 달러 가격 · 디지털 다운로드', '米ドル価格・デジタルダウンロード'))}</p><div class="paybtns">${btn}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했어요 → 라이선스 키로 받기' : ja ? '購入済みの方 → ライセンスキーでダウンロード' : 'Already bought? Download with your licence key →'}</a></p>
+<div class="price">$${it.p}</div><p class="vat">${esc(tx('Price in US dollars · digital download', '미국 달러 가격 · 디지털 다운로드', '米ドル価格・デジタルダウンロード'))}</p><div class="paybtns">${btn}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했거나 구독 회원이에요 → 바로 받기' : ja ? '購入済み・会員の方 → ダウンロード' : 'Already bought or a member? Download here →'}</a></p>
 <table class="kf">${P.facts.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}${a === tx('Licence', '이용 범위', 'ご利用範囲') ? ` <a href="${L(lang, '/license')}" style="text-decoration:underline">${esc(tx('Details', '자세히', '詳細'))}</a>` : ''}</td></tr>`).join('')}</table></div>`;
 
   // ----- long detail section -----
@@ -535,13 +537,13 @@ export async function pkDownload(lang, env, slug, h) {
   const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang];
   const it = await pkItem(env, slug); if (!it) return pkRedir(env, slug, lang);
   const sizes = it.k === 'wb' ? ['Letter'] : it.k === 'prints' ? ['A4', 'Letter', 'A3'] : it.k === 'pbn' ? ['A3', 'A2', 'A4', 'Letter'] : ['A4', 'Letter'];
-  const body = `<section class="wrap sec narrow"><nav class="crumb"><a href="${L(lang, '/shop/c/' + it.s)}">${esc((it[lang] || it.en).name)}</a></nav><h1>${ko ? 'PDF 내려받기' : ja ? 'PDFをダウンロード' : 'Download your PDF'}</h1>
+  const body = `<section class="wrap sec narrow"><nav class="crumb"><a href="${L(lang, '/shop/c/' + it.s)}">${esc((it[lang] || it.en).name)}</a></nav><h1>${ko ? 'PDF 내려받기' : ja ? 'PDFをダウンロード' : 'Download your PDF'}</h1>${h.member ? `<p class="sub" style="color:#2f6b3a"><b>${ko ? '구독 회원이라 키 없이 바로 받을 수 있어요.' : ja ? '会員なのでキーなしでダウンロードできます。' : 'You are a member — no key needed.'}</b></p>` : ''}
 <p class="sub">${ko ? '결제 영수증 메일에 있는 라이선스 키를 넣어 주세요. 파일은 이 브라우저에서 바로 만들어져요(그림이 많으면 1~2분 걸려요).' : ja ? 'お支払い直後はキーなしでそのままダウンロードできます。あとで再ダウンロードするときは、領収書メールのライセンスキーを入力してください。ファイルはこのブラウザで作成されます（1〜2分かかることがあります）。' : 'Enter the licence key from your receipt email. The file is put together right here in your browser (large sets can take a minute or two).'}</p>
 <div class="dl" style="text-align:left"><label class="small">${ko ? '라이선스 키' : ja ? 'ライセンスキー' : 'Licence key'}</label><input id="k" autocomplete="off" style="width:100%;padding:10px 12px;margin:6px 0 12px;border:1px solid #d9d1c3;border-radius:10px;font:inherit">
 ${it.k === 'budget' ? `<label class="small">${ko ? '화폐' : ja ? '通貨' : 'Currency'}</label><select id="cur" style="display:block;margin:6px 0 14px;padding:8px 10px;border:1px solid #d9d1c3;border-radius:10px;font:inherit">${[['$', 'US$ / A$ / C$'], ['€', 'Euro €'], ['£', 'Pound £'], ['₩', '원 ₩'], ['¥', '円 ¥'], ['CHF ', 'CHF'], ['R$', 'Real R$'], ['₹', 'Rupee ₹']].map(([v, l], i) => `<option value="${v}"${(ko ? i === 3 : ja ? i === 4 : i === 0) ? ' selected' : ''}>${l}</option>`).join('')}</select><label class="small">${ko ? '언어' : ja ? '言語' : 'Language'}</label><div class="row" style="margin:6px 0 14px">${[['en', 'English'], ['ko', '한국어'], ['ja', '日本語']].map(([v, l]) => `<label style="margin-right:14px"><input type="radio" name="lg" value="${v}"${v === lang ? ' checked' : ''}> ${l}</label>`).join('')}</div>` : `<label class="small">${ko ? '용지 크기' : ja ? '用紙サイズ' : 'Paper size'}</label><div class="row" id="sz" style="margin:6px 0 14px">${sizes.map((s, i) => `<label style="margin-right:14px"><input type="radio" name="sz" value="${s}"${i ? '' : ' checked'}> ${s}</label>`).join('')}</div>`}
 ${it.k === 'cal' || it.k === 'planner' || it.k === 'budget' ? `<label class="small">${ko ? '연도' : ja ? '年' : 'Year'}</label><div class="row" style="margin:6px 0 14px;flex-wrap:wrap">${[2027, 2028, 2029, 2030].map((y, i) => `<label style="margin-right:14px"><input type="radio" name="yr" value="${y}"${i ? '' : ' checked'}> ${y}</label>`).join('')}</div>` : ''}
 <button class="pill" id="go">${ko ? 'PDF 만들기' : ja ? 'PDFを作成' : 'Make my PDF'}</button><p class="small" id="st" style="margin-top:12px"></p></div></section>
-${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src="/js/budget.js?v=1"></script>' : ''}<script src="/editor/jspdf.umd.min.js"></script>${it.k === 'pbn' ? '<script src="/js/pbn.js?v=8"></script>' : ''}<script src="/js/pk.js?v=10"></script><script>PK.init(${JSON.stringify({ slug: it.s, lang, ko, ja })})</script>`;
+${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src="/js/budget.js?v=1"></script>' : ''}<script src="/editor/jspdf.umd.min.js"></script>${it.k === 'pbn' ? '<script src="/js/pbn.js?v=8"></script>' : ''}<script src="/js/pk.js?v=11"></script><script>PK.init(${JSON.stringify({ slug: it.s, lang, ko, ja, member: !!h.member })})</script>`;
   return html(layout(lang, { title: `${ko ? 'PDF 내려받기' : ja ? 'ダウンロード' : 'Download'} — ${t.site}`, desc: '', path: '/dl/' + it.s, body, noindex: true }));
 }
 

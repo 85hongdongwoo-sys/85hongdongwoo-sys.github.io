@@ -135,7 +135,7 @@ async function route(p, url, lang, env, REQ) {
   if (p === '/shop') return shop(lang, await pkShopTop(lang, env, { L, esc }), await pkKidsCards(lang, env, { L, esc }));
   if (p === '/shop/c') return pkList(lang, env, url, { layout, html, esc, L, T });
   if ((m = p.match(/^\/shop\/c\/([a-z0-9-]+)$/))) return pkPage(lang, env, m[1], { layout, html, esc, L, T });
-  if ((m = p.match(/^\/dl\/([a-z0-9-]+)$/))) return pkDownload(lang, env, m[1], { layout, html, esc, L, T });
+  if ((m = p.match(/^\/dl\/([a-z0-9-]+)$/))) { const u = await currentUser(REQ, env).catch(() => null); return pkDownload(lang, env, m[1], { layout, html, esc, L, T, member: !!(u && u.plan === 'member') }); }
   if ((m = p.match(/^\/shop\/([a-z0-9-]+)$/))) return product(lang, env, m[1]);
   if (p === '/pricing') return pricing(lang, env);
   if (['/about', '/license', '/privacy', '/terms'].includes(p)) return info(lang, p.slice(1));

@@ -259,7 +259,7 @@ var PK = (function () {
   }
   function go() {
     var key = document.getElementById('k').value.trim(), qs = new URLSearchParams(location.search), cid = qs.get('checkout_id') || '', pass = ''; try { pass = localStorage.getItem('pkpass:' + O.slug) || ''; } catch (e) { }
-    if (!key && !cid && !pass) { say(O.ko ? '라이선스 키를 넣어 주세요.' : O.ja ? 'ライセンスキーを入力してください。' : 'Please enter your licence key.'); return; }
+    if (!key && !cid && !pass && !O.member) { say(O.ko ? '라이선스 키를 넣어 주세요.' : O.ja ? 'ライセンスキーを入力してください。' : 'Please enter your licence key.'); return; }
     var size = (document.querySelector('input[name=sz]:checked') || {}).value || 'A4', Y = +((document.querySelector('input[name=yr]:checked') || {}).value || 2027), btn = document.getElementById('go'); btn.disabled = true;
     say(O.ko ? '키를 확인하는 중…' : O.ja ? 'キーを確認しています…' : 'Checking your key…');
     fetch('/api/pk/unlock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug: O.slug, key: key, cid: cid, pass: pass }) }).then(function (r) { return r.json(); }).then(function (j) {
