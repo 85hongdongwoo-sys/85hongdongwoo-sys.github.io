@@ -295,6 +295,59 @@ JOBS = [  # (이름, 함수, 필요한 키, 몇 시간마다, 나눠 저장?)
     ('toilet', toilet, DK, 24 * 7, True), ('air.json', air, DK, 1, False), ('festival', festival, DK, 24, True), ('camping', camping, DK, 24 * 7, True),
     ('fuel', fuel, OK, 6, True), ('rest.json', rest, EK, 6, False)]
 
+# ── 아파트 매매 실거래가 (서울 25구, 최근 3개월) ──
+SEOUL_GU = {'11110': '종로구', '11140': '중구', '11170': '용산구', '11200': '성동구', '11215': '광진구', '11230': '동대문구', '11260': '중랑구', '11290': '성북구', '11305': '강북구', '11320': '도봉구', '11350': '노원구', '11380': '은평구', '11410': '서대문구', '11440': '마포구', '11470': '양천구', '11500': '강서구', '11530': '구로구', '11545': '금천구', '11560': '영등포구', '11590': '동작구', '11620': '관악구', '11650': '서초구', '11680': '강남구', '11710': '송파구', '11740': '강동구'}
+
+def _i(x):
+    try: return int(str(x).strip())
+    except Exception: return 0
+
+def _recent_months(n=3):
+    out = []; y, m = NOW.year, NOW.month
+    for i in range(n):
+        yy, mm = y, m - i
+        while mm <= 0: mm += 12; yy -= 1
+        out.append('%d%02d' % (yy, mm))
+    return out
+
+def apt():
+    base = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev'
+    months = _recent_months(3); ok_any = False; cnt = {}
+    for code, gu in SEOUL_GU.items():
+        rows = []
+        for ym in months:
+            try:
+                its, _ = items(get(base, {'serviceKey': DK, 'LAWD_CD': code, 'DEAL_YMD': ym, 'pageNo': 1, 'numOfRows': 1000}))
+                ok_any = True
+            except Exception as e:
+                log('apt', code, ym, 'err', repr(e)[:120]); its = []
+            for x in its:
+                amt = (x.get('dealAmount') or x.get('거래금액') or '').replace(',', '').strip()
+                try: amt = int(amt)
+                except Exception: continue
+                rows.append([(x.get('aptNm') or x.get('아파트') or '').strip(), (x.get('umdNm') or x.get('법정동') or '').strip(),
+                             amt, f(x.get('excluUseAr') or x.get('전용면적')), _i(x.get('floor') or x.get('층')),
+                             _i(x.get('buildYear') or x.get('건축년도')),
+                             '%s-%02d-%02d' % (x.get('dealYear', ''), _i(x.get('dealMonth')), _i(x.get('dealDay')))])
+            time.sleep(0.2)
+        write('apt/%s.json' % code, {'gu': gu, 'code': code, 'cols': ['apt', 'dong', 'amt', 'area', 'floor', 'year', 'date'], 'rows': rows})
+        cnt[code] = len(rows)
+    if not ok_any:  # 전부 실패(키 미승인 등) → 라이브 유지
+        if apt_keep(): return
+    write('apt/meta.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'months': months, 'gu': SEOUL_GU, 'count': cnt})
+    log('apt', 'ok', sum(cnt.values()))
+
+def apt_keep():
+    try:
+        meta = json.loads(get(LIVE + 'apt/meta.json', tries=2))
+    except Exception:
+        log('apt', 'no live copy'); return False
+    write('apt/meta.json', meta)
+    for code in SEOUL_GU:
+        try: write('apt/%s.json' % code, json.loads(get(LIVE + 'apt/%s.json' % code, tries=2)))
+        except Exception: write('apt/%s.json' % code, {'gu': SEOUL_GU[code], 'code': code, 'cols': ['apt', 'dong', 'amt', 'area', 'floor', 'year', 'date'], 'rows': []})
+    log('apt', 'kept', meta.get('updated')); return True
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for name, fn, key, every, split in JOBS:
@@ -308,4 +361,15 @@ if __name__ == '__main__':
         if not keep_live(name, split) and run is False and key and not FORCE:
             try: fn()  # 사이트에 아직 파일이 없으면 지금 한 번 받는다
             except Exception as e: log(name, 'FAILED(first)', repr(e)[:300])
+    # 아파트 실거래가: 수동 실행(FORCE) 또는 월요일 새벽에 갱신, 그 외엔 라이브 유지 (EV 전용 실행 때는 건너뜀)
+    if not EV_ONLY:
+        try:
+            if DK and (FORCE or (NOW.weekday() == 0 and NOW.hour == 4)):
+                apt()
+            elif not apt_keep():
+                if DK: apt()
+        except Exception as e:
+            log('apt', 'FAILED', repr(e)[:300])
+            try: apt_keep()
+            except Exception: pass
     write('status.json', {'run': NOW.strftime('%Y-%m-%d %H:%M'), 'log': LOG[-80:]})
