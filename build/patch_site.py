@@ -309,7 +309,7 @@ ul.hl-cards .ft a{position:relative}
 CATBAR = [('excel', '엑셀'), ('pdf', '한글·PDF'), ('doc', '문서·양식'), ('image', '이미지·디자인'), ('convert', '파일 변환'), ('ai', 'AI'),
           ('life', '생활'), ('gov', '공문서·민원'), ('drive', '자동차·내비'), ('medical', '건강'), ('ipsi', '시험·공부'), ('dev', '개발·인터넷')]
 FOLD = {'sheet': 'excel', 'text': 'convert', 'calendar': 'life', 'qr': 'image', 'design': 'image',
-        'driver': 'drive', 'legal': 'ipsi', 'study': 'ipsi', 'test': 'life', 'game': 'life', 'shop': 'life', 'net': 'dev'}
+        'driver': 'dev', 'legal': 'ipsi', 'study': 'ipsi', 'test': 'life', 'game': 'life', 'shop': 'life', 'net': 'dev'}
 CANON_RENAME = {'/excel/': '엑셀', '/pdf/': '한글·PDF', '/doc/': '문서·양식', '/image/': '이미지·디자인',
                 '/drive/': '자동차·내비', '/ipsi/': '시험·공부', '/dev/': '개발·인터넷', '/life/': '생활'}
 
