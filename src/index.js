@@ -9,6 +9,7 @@ const fillJa = (o, d = 0) => { if (!o || typeof o !== 'object' || d > 6) return;
 import { api, currentUser, membersReady } from './auth.js';
 import { aiApi, aiPage, aiBanner, AI_PATHS } from './tools_ai.js';
 export { AiQuota } from './tools_ai.js';
+import { TR_LANGS, TR_NAMES, TR_PAGES, translatePage } from './tr.js';
 import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows, pkCartBuy, pkCartDone } from './catalog.js';
 import { toolPbn, TOOL_PBN_PATH } from './tools_pbn.js';
 
@@ -60,23 +61,26 @@ export default {
 
     // explicit language choice: ?setlang=ko|en → remember and redirect
     const set = url.searchParams.get('setlang');
-    if (set === 'ko' || set === 'en' || set === 'ja') {
-      const base = path.replace(/^\/(ko|ja)(?=\/|$)/, '') || '/';
+    if (set === 'ko' || set === 'en' || set === 'ja' || TR_LANGS[set]) {
+      const base = path.replace(/^\/(ko|ja|de|fr|es)(?=\/|$)/, '') || '/';
       const to = set === 'en' ? base : '/' + set + (base === '/' ? '' : base);
       return new Response(null, { status: 302, headers: { location: to || '/', 'set-cookie': `lang=${set}; Path=/; Max-Age=31536000; SameSite=Lax` } });
     }
 
-    const pre = (path.match(/^\/(ko|ja)(?=\/|$)/) || [])[1];
-    const isKo = !!pre;
+    const pre0 = (path.match(/^\/(ko|ja|de|fr|es)(?=\/|$)/) || [])[1];
+    const trl = TR_LANGS[pre0] ? pre0 : '';
+    const pre = trl ? '' : pre0;
+    const isKo = !!pre0;
     const lang = pre || 'en';
-    const rest = pre ? (path.slice(3) || '/') : path;
+    const rest = pre0 ? (path.slice(3) || '/') : path;
+    if (trl && !TR_PAGES.test(rest)) return Response.redirect(url.origin + rest + url.search, 302);
     if (lang === 'ja' && !JA_PAGES.test(rest)) return Response.redirect(url.origin + rest + url.search, 302);
 
     // first visit from a Korean browser → Korean page (people only, never crawlers)
     if (!isKo && req.method === 'GET' && !/^\/(sitemap|robots|img|il|p|ph|css|js|api|studio\/)/.test(rest)) {
       const cookie = req.headers.get('cookie') || '';
       const ua = req.headers.get('user-agent') || '';
-      const al = req.headers.get('accept-language') || '', bl = /^ko\b/i.test(al) ? 'ko' : (/^ja\b/i.test(al) && JA_PAGES.test(rest)) ? 'ja' : '';
+      const al = req.headers.get('accept-language') || '', bl = /^ko\b/i.test(al) ? 'ko' : (/^ja\b/i.test(al) && JA_PAGES.test(rest)) ? 'ja' : (/^(de|fr|es)\b/i.test(al) && TR_PAGES.test(rest)) ? al.slice(0, 2).toLowerCase() : '';
       if (!/(?:^|;\s*)lang=/.test(cookie) && !BOT.test(ua) && bl) {
         return new Response(null, { status: 302, headers: { location: '/' + bl + (rest === '/' ? '' : rest) + url.search, 'set-cookie': `lang=${bl}; Path=/; Max-Age=31536000; SameSite=Lax`, vary: 'Accept-Language' } });
       }
@@ -86,13 +90,19 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv49', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv50', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
     let res;
     try { res = await route(rest, url, lang, env, req); } catch (e) { res = html(`<pre>${esc(e.stack || e)}</pre>`, 500); }
     if (!res) res = await notFound(lang, rest);
+    if (trl && res.status === 200 && (res.headers.get('content-type') || '').startsWith('text/html')) {
+      const t = await translatePage(env, trl, await res.text(), ORIGIN);
+      const h = t.html.replace('<i class="lb"></i>', '<a class="lang" href="?setlang=en" hreflang="en">English</a>');
+      res = html(h, 200, t.complete ? {} : { 'cache-control': 'no-store' });
+      if (!t.complete) return res;
+    }
     if (!noCache && res.status === 200 && req.method === 'GET' && (res.headers.get('content-type') || '').startsWith('text/html')) {
       res = new Response(res.body, res); res.headers.set('cache-control', 'public, max-age=600'); res.headers.set('vary', 'Accept-Language, Cookie');
       if (env.CACHE_HTML !== 'off') ctx.waitUntil(cache.put(cacheKey, res.clone()));
@@ -105,7 +115,7 @@ async function route(p, url, lang, env, REQ) {
   let m;
   if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain' } });
   if (p === '/sitemap.xml') return sitemapIndex(url, env);
-  if ((m = p.match(/^\/sitemaps\/(art|pages)-(en|ko|ja)-(\d+)\.xml$/))) return sitemapPart(url, env, m[1], m[2], +m[3]);
+  if ((m = p.match(/^\/sitemaps\/(art|pages)-(en|ko|ja|de|fr|es)-(\d+)\.xml$/))) return sitemapPart(url, env, m[1], m[2], +m[3]);
   if (p === '/api/art.json') return url.searchParams.get('all') ? libData(env) : studioData(url, env);
   if (p === '/api/license' && REQ.method === 'POST') return license(REQ, env);
   if (p === '/api/verses') return verses(url, env);
@@ -158,15 +168,15 @@ function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex
   return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="naver-site-verification" content="a74a8b4192ac3a91a0f6ae4348f92390c8987c8e"><meta name="p:domain_verify" content="70c0cad26607126f64df6e33ef73e8ce"/><meta name="viewport" content="width=device-width,initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7XNEVZZ06X"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7XNEVZZ06X');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${lang === 'ko' ? koUrl : lang === 'ja' ? jaUrl : enUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="ko" href="${koUrl}">${jaOk ? `<link rel="alternate" hreflang="ja" href="${jaUrl}">` : ''}<link rel="alternate" hreflang="x-default" href="${enUrl}">
+<link rel="canonical" href="${lang === 'ko' ? koUrl : lang === 'ja' ? jaUrl : enUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="ko" href="${koUrl}">${jaOk ? `<link rel="alternate" hreflang="ja" href="${jaUrl}">` : ''}${TR_PAGES.test(path) ? Object.keys(TR_LANGS).map((c) => `<link rel="alternate" hreflang="${c}" href="${ORIGIN}/${c}${path === '/' ? '' : path}">`).join('') : ''}<link rel="alternate" hreflang="x-default" href="${enUrl}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${img ? `<meta property="og:image" content="${esc(ORIGIN + img)}">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700${lang === 'ja' ? '&family=Noto+Sans+JP:wght@400;500;700' : ''}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=hv12">${head}${noindex ? '<meta name="robots" content="noindex">' : ''}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
+<link rel="stylesheet" href="/css/site.css?v=hv13">${head}${noindex ? '<meta name="robots" content="noindex">' : ''}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body class="${lang}"><header class="top"><div class="wrap bar"><a class="logo" href="${L(lang, '/')}">Arttrip<span>Studio</span></a><nav>${nav}</nav>
-<a class="cartic" href="${L(lang, '/cart')}" aria-label="${tx('Cart', '장바구니', 'カート')}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11h11L21 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span class="cb" hidden></span></a><a class="acct" href="${L(lang, '/account')}" aria-label="${t.nav.myAccount}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>${langs.map(([c, n]) => `<a class="lang" href="?setlang=${c}" hreflang="${c}">${n}</a>`).join('')}</div><form class="msch" action="${L(lang, '/shop/c')}" role="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="msq" type="search" name="q" placeholder="${tx('Search art & patterns', '명화, 도안, 퍼즐북 검색', '名画・ぬりえを検索')}" aria-label="${tx('Search', '검색', '検索')}"><button type="submit">${tx('Search', '검색', '検索')}</button></form></header>
+<a class="cartic" href="${L(lang, '/cart')}" aria-label="${tx('Cart', '장바구니', 'カート')}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11h11L21 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span class="cb" hidden></span></a><a class="acct" href="${L(lang, '/account')}" aria-label="${t.nav.myAccount}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>${lang === 'en' ? '<i class="lb"></i>' : '<a class="lang" href="?setlang=en" hreflang="en">English</a>'}</div><form class="msch" action="${L(lang, '/shop/c')}" role="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="msq" type="search" name="q" placeholder="${tx('Search art & patterns', '명화, 도안, 퍼즐북 검색', '名画・ぬりえを検索')}" aria-label="${tx('Search', '검색', '検索')}"><button type="submit">${tx('Search', '검색', '検索')}</button></form></header>
 <main>${body}</main>
-<footer class="foot"><div class="wrap"><div class="fl"><a class="logo" href="${L(lang, '/')}">Arttrip<span>Studio</span></a><p>${esc(t.footer)}</p></div>
+<footer class="foot"><div class="wrap"><div class="fl"><a class="logo" href="${L(lang, '/')}">Arttrip<span>Studio</span></a><p>${esc(t.footer)}</p><p class="flang">${[['en', 'English'], ['ko', '한국어'], ['ja', '日本語'], ...Object.entries(TR_NAMES)].map(([c, n]) => `<a href="?setlang=${c}" hreflang="${c}">${n}</a>`).join(' · ')}</p></div>
 <div class="fr"><a href="${L(lang, '/tools/ai-art')}">${lang === 'ko' ? 'AI 그림 만들기' : lang === 'ja' ? 'AIアート' : 'AI art maker'}</a><a href="${L(lang, '/tools/ai-coloring')}">${lang === 'ko' ? 'AI 컬러링 도안' : lang === 'ja' ? 'AIぬりえ' : 'AI coloring pages'}</a><a href="${L(lang, TOOL_PBN_PATH)}">${lang === 'ko' ? '사진으로 번호 도안' : lang === 'ja' ? '写真で数字ぬりえ' : 'Photo to paint-by-number'}</a><a href="${L(lang, '/stories')}">${t.nav.stories}</a><a href="${L(lang, '/originals')}">${t.nav.illus}</a>${['about', 'license', 'privacy', 'terms'].map((k) => `<a href="${L(lang, '/' + k)}">${t[k]}</a>`).join('')}</div></div></footer>
 <nav class="tabbar" aria-label="${tx('Main menu', '주 메뉴', 'メインメニュー')}"><a href="${L(lang, '/')}"${path === '/' ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>${tx('Home', '홈', 'ホーム')}</a><a href="${L(lang, '/shop')}"${path.startsWith('/shop') ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>${tx('Shop', '카테고리', 'カテゴリー')}</a><label for="msq"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>${tx('Search', '검색', '検索')}</label><a href="${L(lang, '/studio')}"${path.startsWith('/studio') || path.startsWith('/editor') ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>${tx('Studio', '스튜디오', 'スタジオ')}</a><a href="${L(lang, '/account')}"${path.startsWith('/account') || path.startsWith('/pricing') ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>${tx('My', '마이', 'マイ')}</a></nav><script src="/js/site.js?v=2" defer></script></body></html>`;
 }
@@ -683,14 +693,15 @@ async function sitemapIndex(url, env) {
   const n = (await one(env, 'SELECT COUNT(*) n FROM artworks')).n; const parts = Math.max(1, Math.ceil(n / SITEMAP_SIZE));
   const locs = [];
   for (const lg of ['en', 'ko']) { locs.push(`${url.origin}/sitemaps/pages-${lg}-1.xml`); for (let i = 1; i <= parts; i++) locs.push(`${url.origin}/sitemaps/art-${lg}-${i}.xml`); }
-  locs.push(`${url.origin}/sitemaps/pages-ja-1.xml`);
+  locs.push(`${url.origin}/sitemaps/pages-ja-1.xml`); for (const c of Object.keys(TR_LANGS)) locs.push(`${url.origin}/sitemaps/pages-${c}-1.xml`);
   return xml(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locs.map((l) => `<sitemap><loc>${l}</loc></sitemap>`).join('')}</sitemapindex>`);
 }
 async function sitemapPart(url, env, kind, lg, n) {
   const pre = url.origin + (lg === 'en' ? '' : '/' + lg);
-  const alt = (p) => `<xhtml:link rel="alternate" hreflang="en" href="${url.origin}${p}"/><xhtml:link rel="alternate" hreflang="ko" href="${url.origin}/ko${p === '/' ? '' : p}"/>${p.startsWith('/shop/c') || p === TOOL_PBN_PATH ? `<xhtml:link rel="alternate" hreflang="ja" href="${url.origin}/ja${p}"/>` : ''}`;
+  const alt = (p) => `<xhtml:link rel="alternate" hreflang="en" href="${url.origin}${p}"/><xhtml:link rel="alternate" hreflang="ko" href="${url.origin}/ko${p === '/' ? '' : p}"/>${p.startsWith('/shop/c') || p === TOOL_PBN_PATH ? `<xhtml:link rel="alternate" hreflang="ja" href="${url.origin}/ja${p}"/>` : ''}${TR_PAGES.test(p) ? Object.keys(TR_LANGS).map((c) => `<xhtml:link rel="alternate" hreflang="${c}" href="${url.origin}/${c}${p === '/' ? '' : p}"/>`).join('') : ''}`;
   let paths = [];
-  if (kind === 'pages' && lg === 'ja') { paths = [...(await pkPaths(env)), TOOL_PBN_PATH]; }
+  if (kind === 'pages' && TR_LANGS[lg]) { paths = ['/', '/shop', '/shop/c', '/pricing', '/about', '/license', '/privacy', '/terms', TOOL_PBN_PATH, ...AI_PATHS, ...(await pkPaths(env))]; }
+  else if (kind === 'pages' && lg === 'ja') { paths = [...(await pkPaths(env)), TOOL_PBN_PATH]; }
   else if (kind === 'pages') {
     paths = ['/', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', TOOL_PBN_PATH, ...AI_PATHS, '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];
     paths.push(...(await pkPaths(env)));
@@ -700,7 +711,7 @@ async function sitemapPart(url, env, kind, lg, n) {
     const rows = await all(env, 'SELECT slug FROM artworks ORDER BY rowid LIMIT ? OFFSET ?', SITEMAP_SIZE, (n - 1) * SITEMAP_SIZE);
     paths = rows.map((r) => '/art/' + r.slug);
   }
-  const body = paths.map((p) => `<url><loc>${pre}${p === '/' && lg === 'ko' ? '' : p}</loc>${alt(p)}</url>`).join('');
+  const body = paths.map((p) => `<url><loc>${pre}${p === '/' && lg !== 'en' ? '' : p}</loc>${alt(p)}</url>`).join('');
   return xml(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${body}</urlset>`);
 }
 
