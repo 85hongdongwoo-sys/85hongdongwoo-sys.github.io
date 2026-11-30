@@ -362,12 +362,13 @@ if __name__ == '__main__':
             try: fn()  # 사이트에 아직 파일이 없으면 지금 한 번 받는다
             except Exception as e: log(name, 'FAILED(first)', repr(e)[:300])
     # 아파트 실거래가: 수동 실행(FORCE) 또는 월요일 새벽에 갱신, 그 외엔 라이브 유지 (EV 전용 실행 때는 건너뜀)
+    # 실거래가: 수동(FORCE) 또는 월요일 새벽에만 수집, 그 외엔 라이브 유지 (키 미승인 시 매 배포 지연 방지)
     if not EV_ONLY:
         try:
             if DK and (FORCE or (NOW.weekday() == 0 and NOW.hour == 4)):
                 apt()
-            elif not apt_keep():
-                if DK: apt()
+            else:
+                apt_keep()
         except Exception as e:
             log('apt', 'FAILED', repr(e)[:300])
             try: apt_keep()
