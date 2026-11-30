@@ -20,6 +20,20 @@ const wanted = (s) => s.length <= 2000 && /[A-Za-z]{2,}/.test(s) && !SKIP.has(s)
 let ready = false; export let LAST = '';
 async function ensure(db) { if (ready) return; await db.prepare('CREATE TABLE IF NOT EXISTS tr (lang TEXT NOT NULL, h TEXT NOT NULL, out TEXT NOT NULL, PRIMARY KEY (lang, h))').run(); ready = true; }
 
+
+const G_DAILY = 15000; // characters per day (free tier: 500k / month)
+async function gUsed(db, day) { await db.prepare('CREATE TABLE IF NOT EXISTS trusage (day TEXT PRIMARY KEY, chars INTEGER NOT NULL)').run(); const r = await db.prepare('SELECT chars FROM trusage WHERE day = ?').bind(day).first(); return r ? r.chars : 0; }
+async function gBatch(env, lang, list) {
+  if (!env.GOOGLE_TRANSLATE_KEY) return null;
+  try {
+    const r = await fetch('https://translation.googleapis.com/language/translate/v2?key=' + encodeURIComponent(env.GOOGLE_TRANSLATE_KEY), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: list, source: 'en', target: lang, format: 'text' }) });
+    const j = await r.json().catch(() => null);
+    if (!r.ok) { LAST = 'google ' + r.status + ' ' + JSON.stringify(j && j.error && j.error.message || '').slice(0, 150); return null; }
+    const out = j && j.data && j.data.translations && j.data.translations.map((x) => x.translatedText);
+    return out && out.length === list.length ? out : null;
+  } catch (e) { LAST = 'google ' + String(e).slice(0, 150); return null; }
+}
+
 async function aiBatch(env, lang, list) {
   const sys = `You translate website text for Arttrip Studio, an online shop of printable digital art (calendars, paint-by-number patterns, puzzle books, coloring books, posters). Translate every string in the user's JSON array from English into natural, fluent ${TR_LANGS[lang]} as a native copywriter would. Keep unchanged: artwork titles in quotes or after a painter's name, people's names, the brand "Arttrip Studio"/"Arttrip", prices like $2, paper sizes (A4, US Letter), numbers, emoji, and symbols such as → › · —. Keep each string's meaning; do not add or drop information. Answer with ONLY a JSON array of exactly ${list.length} strings, same order.`;
   try {
@@ -47,7 +61,7 @@ export async function translatePage(env, lang, page, origin) {
   const list = [...items];
   const map = new Map();
   let complete = true;
-  if (list.length && env.UDB && env.AI) {
+  if (list.length && env.UDB && (env.AI || env.GOOGLE_TRANSLATE_KEY)) {
     await ensure(env.UDB);
     const hs = await Promise.all(list.map(hash));
     const byH = new Map(hs.map((h, i) => [h, list[i]]));
@@ -60,7 +74,14 @@ export async function translatePage(env, lang, page, origin) {
     const now = miss.slice(0, MAX_NEW);
     if (miss.length > now.length) complete = false;
     const chunks = []; for (let i = 0; i < now.length; i += CHUNK) chunks.push(now.slice(i, i + CHUNK));
-    const outs = await Promise.all(chunks.map((c) => aiBatch(env, lang, c)));
+    let outs = chunks.map(() => null);
+    if (env.GOOGLE_TRANSLATE_KEY) {
+      const day = new Date().toISOString().slice(0, 10); let used = await gUsed(env.UDB, day), spent = 0;
+      for (let i = 0; i < chunks.length; i++) { const n = chunks[i].join('').length; if (used + spent + n > G_DAILY) break; outs[i] = await gBatch(env, lang, chunks[i]); if (outs[i]) spent += n; }
+      if (spent) await env.UDB.prepare('INSERT INTO trusage (day, chars) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET chars = chars + excluded.chars').bind(day, spent).run();
+    }
+    const rest = chunks.map((c, i) => (outs[i] ? null : i)).filter((i) => i !== null);
+    if (env.AI && rest.length) { const ai = await Promise.all(rest.map((i) => aiBatch(env, lang, chunks[i]))); rest.forEach((i, k) => { outs[i] = ai[k]; }); }
     const ins = [];
     chunks.forEach((c, i) => {
       const o = outs[i]; if (!o) { complete = false; return; }
