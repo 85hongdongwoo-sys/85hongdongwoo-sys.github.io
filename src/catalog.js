@@ -588,7 +588,7 @@ export async function pkPaths(env) { return (await pkIndex(env)).filter((x) => !
 export async function pkCover(env, slug) {
   const it = await pkItem(env, slug); if (!it || it.k !== 'puz') return new Response('nf', { status: 404 });
   const z = it.pz, e = (x) => String(x).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  const pal = { ws: ['#f3e6c8', '#8a3b2b'], scramble: ['#f6e2d6', '#9a4a2a'], sudoku: ['#dfe8f1', '#23466b'], numsearch: ['#e6e2f2', '#4a3b7a'], crypto: ['#efe9d8', '#5a4a22'], mix: ['#f1e4ec', '#7a2b55'], maze: ['#e3efd9', '#2f5d34'] }[z.type] || ['#eee', '#333'];
+  const pal = { ws: ['#eef0fd', '#3b3fb0'], scramble: ['#f1ecfd', '#5b3fc4'], sudoku: ['#e6eefb', '#23466b'], numsearch: ['#ece9fb', '#4a3b9a'], crypto: ['#e9eefc', '#2f3f8f'], mix: ['#f0eafb', '#6a3aa8'], maze: ['#e6f0f8', '#2a5a8a'] }[z.type] || ['#eee', '#333'];
   let R = z.seed >>> 0; const rnd = () => ((R = (R * 1664525 + 1013904223) >>> 0) / 4294967296);
   let motif = '';
   if (z.type === 'ws' || z.type === 'scramble' || z.type === 'crypto' || z.type === 'mix') { const L = 'ABCDEFGHIJKLMNOPRSTUW'; for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) motif += `<text x="${330 + c * 64}" y="${560 + r * 64}" font-size="44" font-family="Courier New,monospace" font-weight="700" fill="${pal[1]}" opacity=".85" text-anchor="middle">${L[Math.floor(rnd() * L.length)]}</text>`; }
@@ -596,8 +596,8 @@ export async function pkCover(env, slug) {
   else { for (let k = 0; k < 90; k++) { const x = 280 + Math.floor(rnd() * 9) * 50, y = 500 + Math.floor(rnd() * 9) * 50; motif += rnd() < .5 ? `<line x1="${x}" y1="${y}" x2="${x + 50}" y2="${y}" stroke="${pal[1]}" stroke-width="7" stroke-linecap="round"/>` : `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 50}" stroke="${pal[1]}" stroke-width="7" stroke-linecap="round"/>`; } motif += `<rect x="280" y="500" width="450" height="450" fill="none" stroke="${pal[1]}" stroke-width="8"/>`; }
   const t = e(it.en.name), lines = []; let cur = ''; for (const w of t.split(' ')) { if ((cur + ' ' + w).trim().length > 24) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; } lines.push(cur.trim());
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" width="1000" height="1200"><rect width="1000" height="1200" fill="${pal[0]}"/><rect x="40" y="40" width="920" height="1120" fill="none" stroke="${pal[1]}" stroke-width="4"/>
-${lines.slice(0, 3).map((l, i) => `<text x="500" y="${160 + i * 78}" font-size="66" font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="${pal[1]}">${l}</text>`).join('')}
-<text x="500" y="${180 + Math.min(3, lines.length) * 78}" font-size="34" font-family="Arial" text-anchor="middle" fill="#444">LARGE PRINT · ${z.n} PUZZLES · ANSWERS INCLUDED</text>${motif}
+${lines.slice(0, 3).map((l, i) => `<text x="500" y="${275 + i * 62}" font-size="54" font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="${pal[1]}">${l}</text>`).join('')}
+<text x="500" y="${255 + Math.min(3, lines.length) * 62}" font-size="26" font-family="Arial" text-anchor="middle" fill="#444">LARGE PRINT · ${z.n} PUZZLES · ANSWERS INCLUDED</text>${motif}
 <text x="500" y="1110" font-size="30" font-family="Georgia,serif" text-anchor="middle" fill="#555">Arttrip Studio</text></svg>`;
   return new Response(svg, { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' } });
 }
