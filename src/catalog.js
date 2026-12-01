@@ -290,6 +290,7 @@ export async function pkList(lang, env, url, h) {
   const all = await pkIndex(env); if (!all.length) return null;
   const k = url.searchParams.get('k') || '', g = url.searchParams.get('g') || '', cc = url.searchParams.get('c') || '', q = (url.searchParams.get('q') || '').toLowerCase().slice(0, 60);
   let list = all.filter((x) => !x.h && (!k || (k === 'puz' ? (x.k === 'puz' || x.ch === 'puz1') : x.k === k && !(k === 'wb' && x.ch === 'puz1'))) && (!g || x.g === g) && (!cc || (cc === 'korea' ? x.s.startsWith('korean-') : cc === 'paris' ? x.s.startsWith('paris-') : true)) && (!q || (x.en.name + ' ' + (x.ko && x.ko.name)).toLowerCase().includes(q)));
+  if (k === 'puz') list = [...list.filter((x) => x.ch === 'puz1'), ...list.filter((x) => x.ch !== 'puz1')];
   const per = 48, pages = Math.max(1, Math.ceil(list.length / per)), page = Math.min(pages, Math.max(1, +(url.searchParams.get('p') || 1)));
   const qs = (o) => { const s = new URLSearchParams(); const v = { k, g, c: cc, q, ...o }; for (const [a, b] of Object.entries(v)) if (b && !(a === 'p' && b === 1)) s.set(a, b); const x = s.toString(); return L(lang, '/shop/c') + (x ? '?' + x : ''); };
   const chip = (label, href, on) => `<a href="${href}"${on ? ' aria-current="true"' : ''}>${esc(label)}</a>`;
