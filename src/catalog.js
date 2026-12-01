@@ -20,7 +20,8 @@ export const KIND = {
 };
 // printables that work in any language (charts, planners): shown on every language edition
 const UNIV = (x) => /^wb-(cls|life)$/.test(x.f || '');
-const kindOf = (it) => it && it.f === 'wb-life' ? { en: 'Printable PDF', ko: '인쇄용 PDF', ja: '印刷用PDF', icon: '📄' } : it && it.f === 'wb-cls' ? { en: 'Kids & classroom printable (PDF)', ko: '어린이·교실 인쇄물 (PDF)', ja: 'こども・教室プリント（PDF）', icon: '📄' } : KIND[it.k];
+const isArt = (it) => !!it && /(^wallart-|wall-art)/.test(it.s || '');
+const kindOf = (it) => isArt(it) ? { en: 'Printable wall art (PDF)', ko: '인쇄용 벽걸이 아트 (PDF)', ja: '印刷用ウォールアート（PDF）', icon: '🖼' } : it && it.f === 'wb-life' ? { en: 'Printable PDF', ko: '인쇄용 PDF', ja: '印刷用PDF', icon: '📄' } : it && it.f === 'wb-cls' ? { en: 'Kids & classroom printable (PDF)', ko: '어린이·교실 인쇄물 (PDF)', ja: 'こども・教室プリント（PDF）', icon: '📄' } : KIND[it.k];
 const KIND_ORDER = ['kids', 'wb', 'cal', 'planner', 'prints', 'cards', 'puz', 'pbn', 'color'];
 
 export async function pkIndex(env) {
@@ -259,7 +260,7 @@ function mock(it, lang) {
   return `<div class="mk"><div class="cv"><div class="pic">${im(0)}</div><b>${nm}</b><small>${kind}</small></div><div class="sp">${left}${right}</div></div>`;
 }
 
-const card = (it, lang, L, esc) => `<a class="pcard" href="${L(lang, '/shop/c/' + it.s)}"><div class="pimg">${["cal", "planner", "prints", "cards", "budget"].includes(it.k) ? mock(it, lang) : `<img src="${pi(it.v)}" alt="${esc((it[lang] || it.en).name)}" loading="lazy">`}</div><b>${esc((it[lang] || it.en).name)}</b><span>${esc(it.f === 'wb-life' ? (lang === 'ko' ? '인쇄용 PDF' : lang === 'ja' ? '印刷用PDF' : 'Printable PDF') : it.f === 'wb-cls' ? (lang === 'ko' ? '어린이·교실 인쇄물' : lang === 'ja' ? 'こども・教室プリント' : 'Kids & classroom printable') : KIND[it.k][lang])}</span><em>$${it.p}</em><i class="ib">${lang === 'ko' ? '⚡ 즉시 다운로드' : lang === 'ja' ? '⚡ すぐダウンロード' : '⚡ Instant download'}</i></a>`;
+const card = (it, lang, L, esc) => `<a class="pcard" href="${L(lang, '/shop/c/' + it.s)}"><div class="pimg">${["cal", "planner", "prints", "cards", "budget"].includes(it.k) ? mock(it, lang) : `<img src="${pi(it.v)}" alt="${esc((it[lang] || it.en).name)}" loading="lazy">`}</div><b>${esc((it[lang] || it.en).name)}</b><span>${esc(isArt(it) ? (lang === 'ko' ? '벽걸이 아트' : lang === 'ja' ? 'ウォールアート' : 'Printable wall art') : it.f === 'wb-life' ? (lang === 'ko' ? '인쇄용 PDF' : lang === 'ja' ? '印刷用PDF' : 'Printable PDF') : it.f === 'wb-cls' ? (lang === 'ko' ? '어린이·교실 인쇄물' : lang === 'ja' ? 'こども・教室プリント' : 'Kids & classroom printable') : KIND[it.k][lang])}</span><em>$${it.p}</em><i class="ib">${lang === 'ko' ? '⚡ 즉시 다운로드' : lang === 'ja' ? '⚡ すぐダウンロード' : '⚡ Instant download'}</i></a>`;
 
 // ---------- shop front: catalogue sections ----------
 export async function pkKidsCards(lang, env, h) {
@@ -362,7 +363,7 @@ function sizeSvg(sz) {
 function pdInfo(it, lang, c) {
   const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
   const n = (it.w || []).length, z = it.pz || {}, nc = it.nc || (it.key || []).length || 20;
-  const sizes = it.k === 'wb' ? ['Letter'] : it.k === 'prints' ? ['A4', 'Letter', 'A3'] : it.k === 'pbn' ? ['A4', 'Letter', 'A3', 'A2'] : it.k === 'budget' ? [] : ['A4', 'Letter'];
+  const sizes = isArt(it) ? ['8×10 in', '11×14 in', 'A4'] : it.k === 'wb' ? ['Letter'] : it.k === 'prints' ? ['A4', 'Letter', 'A3'] : it.k === 'pbn' ? ['A4', 'Letter', 'A3', 'A2'] : it.k === 'budget' ? [] : ['A4', 'Letter'];
   const years = ['cal', 'planner', 'budget'].includes(it.k);
   const contents = {
     cal: tx(`${n} works · cover + 12 months`, `명화 ${n}점 · 표지 + 12달`, `名画${n}点・表紙＋12か月`),
@@ -371,7 +372,7 @@ function pdInfo(it, lang, c) {
     cards: tx(`${n} postcards, 4 per sheet`, `엽서 ${n}장 (한 장에 4장)`, `ポストカード${n}枚（1枚に4枚分）`),
     color: tx(`${n} coloring pages`, `색칠 페이지 ${n}장`, `ぬりえ${n}ページ`),
     kids: tx(`${n} printable pages`, `인쇄용 ${n}쪽`, `印刷用${n}ページ`),
-    wb: UNIV(it) ? (it.ans ? tx('Printable pages with answer key', '인쇄용 페이지, 정답 포함', '印刷用ページ・解答つき') : tx('Printable pages, ready to use', '바로 쓰는 인쇄용 페이지', 'すぐ使える印刷用ページ')) : (it[lang] || it.en).toc ? tx(`${(it[lang] || it.en).toc.length} topics, answer key`, `${(it[lang] || it.en).toc.length}개 단원, 정답 포함`, `${(it[lang] || it.en).toc.length}単元・解答つき`) : '',
+    wb: isArt(it) ? tx('Each artwork in 3 sizes', '작품마다 3가지 크기', '各作品3サイズ') : UNIV(it) ? (it.ans ? tx('Printable pages with answer key', '인쇄용 페이지, 정답 포함', '印刷用ページ・解答つき') : tx('Printable pages, ready to use', '바로 쓰는 인쇄용 페이지', 'すぐ使える印刷用ページ')) : (it[lang] || it.en).toc ? tx(`${(it[lang] || it.en).toc.length} topics, answer key`, `${(it[lang] || it.en).toc.length}개 단원, 정답 포함`, `${(it[lang] || it.en).toc.length}単元・解答つき`) : '',
     puz: z.n ? tx(`${z.n} puzzles + answers`, `퍼즐 ${z.n}개 + 정답`, `パズル${z.n}問＋解答`) : '',
     pbn: tx(`2 pages · ${nc} colours`, `2장 · ${nc}색`, `2枚・${nc}色`),
     budget: tx(`${n} works · 12 monthly sheets`, `명화 ${n}점 · 12달 시트`, `名画${n}点・12か月シート`),
@@ -379,7 +380,7 @@ function pdInfo(it, lang, c) {
   const tag = {
     pbn: tx('Paint it with the acrylics you already own', '집에 있는 아크릴 물감으로 바로 그려요', '手持ちのアクリル絵の具でそのまま描けます'),
     kids: tx('Print it, colour it, print it again', '인쇄해서 바로, 몇 번이든 다시', '印刷してすぐ、何度でも'),
-    wb: UNIV(it) ? tx('Clean printable pages, ready to use', '인쇄해서 바로 쓰는 깔끔한 페이지', '印刷してすぐ使えるページ') : tx('Clear practice pages, ready to print', '인쇄해서 바로 푸는 연습 문제', '印刷してすぐ使える練習ページ'),
+    wb: isArt(it) ? tx('Original art to print and frame', '인쇄해서 액자에 거는 오리지널 아트', '印刷して飾るオリジナルアート') : UNIV(it) ? tx('Clean printable pages, ready to use', '인쇄해서 바로 쓰는 깔끔한 페이지', '印刷してすぐ使えるページ') : tx('Clear practice pages, ready to print', '인쇄해서 바로 푸는 연습 문제', '印刷してすぐ使える練習ページ'),
     color: tx('Antique line art, waiting for your colours', '옛 판화와 드로잉을 내 색으로', '古い版画や素描を自分の色で'),
     cal: tx('A masterpiece for every month', '달마다 걸리는 명화 한 점', '毎月ひとつの名画を壁に'),
     planner: tx('Plan your days with masterpieces', '명화와 함께 쓰는 하루 계획', '名画と一緒に毎日を計画'),
@@ -391,7 +392,7 @@ function pdInfo(it, lang, c) {
   const facts = [
     [tx('Format', '형태', '形式'), it.k === 'budget' ? tx('Spreadsheet (Excel, Google Sheets, Numbers)', '스프레드시트 (엑셀·구글 시트·넘버스)', 'スプレッドシート（Excel・Googleスプレッドシート・Numbers）') : tx('Digital download (print-ready PDF)', '디지털 다운로드 (인쇄용 PDF)', 'デジタルダウンロード（印刷用PDF）')],
     contents && [tx('Contents', '구성', '内容'), contents],
-    sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
+    sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' && !isArt(it) ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
     years && [tx('Years', '연도', '年'), tx('2027–2030, choose when you download', '2027~2030년, 받을 때 선택', '2027〜2030年、ダウンロード時に選択')],
     [tx('Delivery', '받는 방법', 'お届け'), tx('Instant: the download page opens after payment; nothing is shipped', '결제 후 바로 다운로드 (배송 없음)', 'お支払い後すぐダウンロード（配送なし）')],
     [tx('License', '이용 범위', 'ご利用範囲'), UNIV(it) ? tx('Personal, classroom and homeschool use; the files may not be resold or shared', '개인·교실·홈스쿨에서 사용할 수 있어요. 파일 재판매·공유는 안 돼요', '個人・教室・ホームスクールで使えます。ファイルの再販売・共有はできません') : tx('Personal use and small-shop projects; the files may not be resold or shared', '개인 용도와 소량 판매 굿즈 제작 가능, 파일 재판매·공유 금지', '個人利用と小規模な物販制作に使用可、ファイルの再販・共有は不可')],
@@ -413,7 +414,7 @@ function pdInfo(it, lang, c) {
   const who = {
     pbn: [W(tx('Hobby painters', '취미로 그림 그리는 분', '趣味で絵を描く方'), tx('Already have acrylics and want a guided picture.', '물감은 있는데 무엇을 그릴지 고민될 때', '絵の具はあるけれど何を描くか迷うとき')), W(tx('Beginners', '처음 시작하는 분', '初心者の方'), tx('Numbers and a colour key take the guesswork out.', '번호와 색 번호표만 따라가면 돼요', '番号と色番号表をたどるだけ')), W(tx('A slow evening', '조용한 저녁 시간', '静かな夜のひととき'), tx('A calm, screen-free project to finish over a few sessions.', '화면을 끄고 며칠에 걸쳐 완성하는 즐거움', '画面から離れて数日かけて完成させる楽しみ'))],
     kids: [W(tx('Parents', '부모님', '保護者の方'), tx('Rainy days, waiting rooms and road trips.', '비 오는 날, 병원 대기실, 여행길에', '雨の日、待ち時間、旅行に')), W(tx('Teachers', '선생님', '先生'), tx('Print a copy for every child in the class.', '반 아이들 모두에게 한 장씩 인쇄해요', 'クラス全員分を印刷できます')), W(tx('Kids who love to draw', '그리기를 좋아하는 아이', 'お絵かきが好きな子'), tx('Big, friendly shapes and bold lines.', '큼직한 모양과 굵은 선', '大きな形と太い線'))],
-    wb: it.f === 'wb-life' ? [W(tx('Planner lovers', '플래너 쓰는 분', '手帳好きの方'), tx('Print a fresh page whenever you need one.', '필요할 때마다 새 페이지를 인쇄해요', '必要なときに何度でも印刷できます')), W(tx('Families', '가족', 'ご家族'), tx('One printable the whole household can use.', '온 가족이 함께 쓰는 인쇄물', '家族みんなで使えます')), W(tx('Gift idea', '선물', 'ギフト'), tx('Print, bind and give as a thoughtful gift.', '인쇄해서 묶으면 정성스러운 선물', '印刷して綴じればすてきな贈り物に'))] : [W(tx('Parents', '부모님', '保護者の方'), tx('Extra practice at home, a few pages a day.', '집에서 하루 몇 쪽씩 꾸준히', 'おうちで1日数ページずつ')), (UNIV(it) ? W(tx('Homeschool', '홈스쿨', 'ホームスクール'), tx('Ready-made pages for lessons and centers.', '수업과 활동에 바로 쓰는 페이지', '授業や活動にすぐ使えます')) : W(tx('Homeschool', '홈스쿨', 'ホームスクール'), tx('Topics arranged from easy to harder.', '쉬운 것부터 어려운 것까지 차례대로', 'やさしい順に並んだ単元'))), W(tx('Teachers & tutors', '선생님·과외', '先生・家庭教師'), tx('Print only the pages you need.', '필요한 쪽만 골라 인쇄해요', '必要なページだけ印刷できます'))],
+    wb: isArt(it) ? [W(tx('Home decor', '집 꾸미기', 'インテリア'), tx('Print, frame and refresh a room in an afternoon.', '인쇄해서 액자에 넣으면 오후 한나절에 방 분위기가 바뀌어요', '印刷して額に入れるだけで部屋の印象が変わります')), W(tx('Renters', '전월세 사는 분', '賃貸の方'), tx('No nails? Use washi tape or clip frames.', '못을 못 박아도 마스킹테이프나 집게 액자로 OK', '釘なしでもマスキングテープやクリップフレームで')), W(tx('Gift idea', '선물', 'ギフト'), tx('Print a set as a thoughtful housewarming gift.', '세트로 인쇄해 집들이 선물로', 'セットで印刷して新居祝いに'))] : it.f === 'wb-life' ? [W(tx('Planner lovers', '플래너 쓰는 분', '手帳好きの方'), tx('Print a fresh page whenever you need one.', '필요할 때마다 새 페이지를 인쇄해요', '必要なときに何度でも印刷できます')), W(tx('Families', '가족', 'ご家族'), tx('One printable the whole household can use.', '온 가족이 함께 쓰는 인쇄물', '家族みんなで使えます')), W(tx('Gift idea', '선물', 'ギフト'), tx('Print, bind and give as a thoughtful gift.', '인쇄해서 묶으면 정성스러운 선물', '印刷して綴じればすてきな贈り物に'))] : [W(tx('Parents', '부모님', '保護者の方'), tx('Extra practice at home, a few pages a day.', '집에서 하루 몇 쪽씩 꾸준히', 'おうちで1日数ページずつ')), (UNIV(it) ? W(tx('Homeschool', '홈스쿨', 'ホームスクール'), tx('Ready-made pages for lessons and centers.', '수업과 활동에 바로 쓰는 페이지', '授業や活動にすぐ使えます')) : W(tx('Homeschool', '홈스쿨', 'ホームスクール'), tx('Topics arranged from easy to harder.', '쉬운 것부터 어려운 것까지 차례대로', 'やさしい順に並んだ単元'))), W(tx('Teachers & tutors', '선생님·과외', '先生・家庭教師'), tx('Print only the pages you need.', '필요한 쪽만 골라 인쇄해요', '必要なページだけ印刷できます'))],
     color: [W(tx('Grown-up colourists', '어른 컬러링', '大人のぬりえ'), tx('Detailed antique designs for coloured pencils or fine pens.', '색연필이나 가는 펜으로 칠하는 섬세한 옛 그림', '色鉛筆や細いペンで塗る緻密な古典図案')), W(tx('Art lovers', '미술을 좋아하는 분', 'アート好きの方'), tx('Each page names the original work and artist.', '장마다 원작 제목과 작가를 적었어요', '各ページに原作名と作者を記載')), W(tx('Quiet time', '마음이 쉬는 시간', '心やすらぐ時間'), tx('Print a page whenever you want to unwind.', '쉬고 싶을 때 한 장씩 인쇄해요', 'ひと息つきたいときに1枚ずつ'))],
     cal: [W(tx('Art lovers', '명화를 좋아하는 분', '名画が好きな方'), tx('A new picture on the wall every month.', '달마다 새 그림이 벽에 걸려요', '毎月新しい絵が壁に')), W(tx('Home & office', '집과 사무실', '家とオフィス'), tx('A4 or Letter, easy to print anywhere.', 'A4나 레터라 어디서든 인쇄해요', 'A4・レターでどこでも印刷')), W(tx('Last-minute gifts', '급한 선물', '急ぎの贈り物'), tx('Print, bind and wrap the same day.', '그날 인쇄해 묶어서 선물해요', 'その日に印刷して贈れます'))],
     planner: [W(tx('Planners & list-makers', '계획 세우는 분', '計画好きの方'), tx('Year, month and week views in one set.', '연간·월간·주간을 한 세트로', '年間・月間・週間がひとつに')), W(tx('Art lovers', '명화를 좋아하는 분', '名画が好きな方'), tx('A painting opens every month.', '달마다 명화 한 점으로 시작해요', '毎月が名画で始まります')), W(tx('Binder fans', '바인더 사용자', 'バインダー派'), tx('Print only what you need, when you need it.', '필요한 만큼 그때그때 인쇄해요', '必要な分だけ印刷'))],
