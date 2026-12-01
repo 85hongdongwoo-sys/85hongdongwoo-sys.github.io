@@ -33,6 +33,7 @@ jobs:
           python3 build/life_thumbs.py _site || true   # 생활·행정 도구 카드 썸네일을 도구별 화면 그림으로
           python3 build/patch_jeongsi_guide.py _site || true   # 정시 계산기에 대학별 2027 요강 정리 탭·목록
           python3 build/link_new_tools.py _site || true   # 유입 많은 기존 도구에서 새 도구로 내부 링크
+          python3 build/patch_office_dl.py _site || true   # 문서 양식 11종에 한글(HWP·HWPX)·워드·엑셀로 받기 버튼
           python3 build/exams/gen_exams.py _site
           python3 build/exams/gen_exams_more.py _site || true
           python3 build/exams/gen_exams_school.py _site || true
