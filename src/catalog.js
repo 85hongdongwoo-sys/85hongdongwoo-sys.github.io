@@ -275,8 +275,8 @@ export async function pkShopTop(lang, env, h) {
     ['paris', ko ? '파리 시립미술관 명화' : ja ? 'パリ市立美術館の名画' : 'Paris Musées masterpieces', (x) => x.s.startsWith('paris-'), '?c=paris'],
     ['pbn', KIND.pbn[lang], (x) => x.k === 'pbn', '?k=pbn'],
     ['wb', ko ? '어린이 워크북·학습 인쇄물' : ja ? 'こどものワークブック・学習プリント' : 'Kids workbooks & classroom printables', (x) => x.k === 'wb' && x.f !== 'wb-life' && (UNIV(x) || (lang === 'ko' ? /-ko$/.test(x.s) : !/-ko$/.test(x.s))), '?k=wb'],
-    ['life', ko ? '플래너·트래커 인쇄물' : ja ? 'プランナー・トラッカー' : 'Printable planners & trackers', (x) => x.f === 'wb-life', '?k=wb'],
-    ['puz', ko ? '어르신 큰 글씨 퍼즐북' : ja ? '大きな文字のパズル本' : 'Large-print puzzle books', (x) => x.k === 'puz', '?k=puz'],
+    ['life', ko ? '플래너·트래커 인쇄물' : ja ? 'プランナー・トラッカー' : 'Printable planners & trackers', (x) => x.f === 'wb-life' && x.ch !== 'puz1', '?k=wb'],
+    ['puz', ko ? '어르신 큰 글씨 퍼즐북' : ja ? '大きな文字のパズル本' : 'Large-print puzzle books', (x) => x.k === 'puz' || x.ch === 'puz1', '?k=puz'],
     ['cal', KIND.cal[lang], (x) => x.k === 'cal' && !/^(korean|paris)-/.test(x.s), '?k=cal'],
     ['prints', KIND.prints[lang], (x) => x.k === 'prints' && !/^(korean|paris)-/.test(x.s), '?k=prints'],
   ];
@@ -289,7 +289,7 @@ export async function pkList(lang, env, url, h) {
   const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang];
   const all = await pkIndex(env); if (!all.length) return null;
   const k = url.searchParams.get('k') || '', g = url.searchParams.get('g') || '', cc = url.searchParams.get('c') || '', q = (url.searchParams.get('q') || '').toLowerCase().slice(0, 60);
-  let list = all.filter((x) => !x.h && (!k || x.k === k) && (!g || x.g === g) && (!cc || (cc === 'korea' ? x.s.startsWith('korean-') : cc === 'paris' ? x.s.startsWith('paris-') : true)) && (!q || (x.en.name + ' ' + (x.ko && x.ko.name)).toLowerCase().includes(q)));
+  let list = all.filter((x) => !x.h && (!k || (k === 'puz' ? (x.k === 'puz' || x.ch === 'puz1') : x.k === k && !(k === 'wb' && x.ch === 'puz1'))) && (!g || x.g === g) && (!cc || (cc === 'korea' ? x.s.startsWith('korean-') : cc === 'paris' ? x.s.startsWith('paris-') : true)) && (!q || (x.en.name + ' ' + (x.ko && x.ko.name)).toLowerCase().includes(q)));
   const per = 48, pages = Math.max(1, Math.ceil(list.length / per)), page = Math.min(pages, Math.max(1, +(url.searchParams.get('p') || 1)));
   const qs = (o) => { const s = new URLSearchParams(); const v = { k, g, c: cc, q, ...o }; for (const [a, b] of Object.entries(v)) if (b && !(a === 'p' && b === 1)) s.set(a, b); const x = s.toString(); return L(lang, '/shop/c') + (x ? '?' + x : ''); };
   const chip = (label, href, on) => `<a href="${href}"${on ? ' aria-current="true"' : ''}>${esc(label)}</a>`;
@@ -561,7 +561,7 @@ ${row('h-kids', tx('Kids coloring & activities', '어린이 컬러링·활동지
 ${row('h-wb', tx('Workbooks', '워크북', 'ワークブック'), '', capF(K(['wb']), 12, 12), L(lang, '/shop/c?k=wb'))}
 ${row('h-cal', tx('Calendars & planners', '달력·플래너', 'カレンダー・プランナー'), '2027–2030', capF(K(['cal', 'planner']), 12, 1), L(lang, '/shop/c?k=cal'))}
 ${row('h-color', tx('Coloring books', '컬러링북', 'ぬりえ'), '', capF(K(['color']), 12, 4), L(lang, '/shop/c?k=color'))}
-${row('h-puz', tx('Large-print puzzle books', '큰 글씨 퍼즐북', '大きな文字のパズル本'), '', capF(K(['puz']), 12, 2), L(lang, '/shop/c?k=puz'))}
+${row('h-puz', tx('Large-print puzzle books', '큰 글씨 퍼즐북', '大きな文字のパズル本'), '', capF([...all.filter((x) => x.ch === 'puz1'), ...K(['puz'])], 12, 2), L(lang, '/shop/c?k=puz'))}
 ${row('h-prints', tx('Art prints & postcards', '명화 포스터·엽서', 'アートプリント・ポストカード'), '', capF(K(['prints', 'cards']), 12, 1), L(lang, '/shop/c?k=prints'))}`;
 }
 
