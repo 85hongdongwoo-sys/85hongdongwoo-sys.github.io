@@ -361,6 +361,14 @@ function sizeSvg(sz) {
   return `<svg viewBox="-4 -4 ${W + 8} ${H + 8}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${L.map(([s, [w, h]], i) => `<rect x="0" y="${H - h}" width="${w}" height="${h}" fill="${i ? 'none' : '#f6f7fc'}" stroke="${col[i % 4]}" stroke-width="3"${s === 'Letter' ? ' stroke-dasharray="10 7"' : ''}/><text x="${w - 10}" y="${H - h + 30}" text-anchor="end" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="${Math.max(18, w / 10)}" fill="${col[i % 4]}">${s}</text>`).join('')}</svg>`;
 }
 
+// language of the printed content (shown on every product page so ko/ja/de/fr/es buyers know)
+const contentLang = (it, tx) => {
+  const ko = /-ko$/.test(it.s || '');
+  const isPz = it.k === 'puz' || it.ch === 'puz1' || /word-search|puzzle|sudoku|cryptogram|crossword|scramble/.test(it.s || '');
+  if (isPz) return ko ? tx('Puzzles and answers are in Korean', '퍼즐과 정답은 한국어예요', 'パズルと解答は韓国語です') : tx('Puzzles and answers are in English', '퍼즐과 정답은 영어로 되어 있어요', 'パズルと解答は英語です');
+  if (it.k === 'wb' && !isArt(it)) return ko ? tx('The printed pages are in Korean', '페이지 안 글자는 한국어예요', 'ページ内の文字は韓国語です') : tx('The printed pages are in English', '페이지 안 글자는 영어로 되어 있어요', 'ページ内の文字は英語です');
+  return '';
+};
 function pdInfo(it, lang, c) {
   const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
   const n = (it.w || []).length, z = it.pz || {}, nc = it.nc || (it.key || []).length || 20;
@@ -390,9 +398,11 @@ function pdInfo(it, lang, c) {
     puz: tx('Big, clear puzzles that are easy on the eyes', '눈이 편한 큰 글씨 퍼즐', '目にやさしい大きな文字のパズル'),
     budget: tx('Your budget, beautifully organised', '명화로 꾸민 나만의 가계부', '名画で彩る家計簿'),
   }[it.k] || '';
+  const pzLang = contentLang(it, tx);
   const facts = [
     [tx('Format', '형태', '形式'), it.k === 'budget' ? tx('Spreadsheet (Excel, Google Sheets, Numbers)', '스프레드시트 (엑셀·구글 시트·넘버스)', 'スプレッドシート（Excel・Googleスプレッドシート・Numbers）') : tx('Digital download (print-ready PDF)', '디지털 다운로드 (인쇄용 PDF)', 'デジタルダウンロード（印刷用PDF）')],
     contents && [tx('Contents', '구성', '内容'), contents],
+    pzLang && [tx('Language', '언어', '言語'), pzLang],
     sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' && !isArt(it) ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
     years && [tx('Years', '연도', '年'), tx('2027–2030, choose when you download', '2027~2030년, 받을 때 선택', '2027〜2030年、ダウンロード時に選択')],
     [tx('Delivery', '받는 방법', 'お届け'), tx('Instant: the download page opens after payment; nothing is shipped', '결제 후 바로 다운로드 (배송 없음)', 'お支払い後すぐダウンロード（配送なし）')],
@@ -491,7 +501,7 @@ export async function pkPage(lang, env, slug, h) {
   const CARTOK = (!it.c && tierFor(env, it) && env.POLAR_CART_PID);
   const btn = (it.c || tierFor(env, it)) ? `<a class="paybtn gl" href="${esc(it.c || '/buy/' + it.s)}" rel="nofollow noopener"><b>${ko ? '해외결제' : t.buy}</b><span>${ko ? '카드 · Apple Pay · Google Pay' : ja ? 'カード · Apple Pay · Google Pay（米ドル）' : 'Card · Apple Pay · Google Pay'}</span></a>` : `<span class="paybtn off"><b>${t.buy}</b><span>${t.soon}</span></span>`;
   const box = `<div class="pbx"><span class="lbl">${t.instant} · ${esc(k[lang])}</span><h1>${esc(c.name)}</h1><p class="sum">${esc(sumShort)}</p>
-<div class="price">$${it.p}</div><p class="vat">${esc(tx('Price in US dollars · digital download', '미국 달러 가격 · 디지털 다운로드', '米ドル価格・デジタルダウンロード'))}</p><div class="paybtns">${btn}${CARTOK ? `<button type="button" class="addcart" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했거나 구독 회원이에요 → 바로 받기' : ja ? '購入済み・会員の方 → ダウンロード' : 'Already bought or a member? Download here →'}</a></p>
+<div class="price">$${it.p}</div><p class="vat">${esc(tx('Price in US dollars · digital download', '미국 달러 가격 · 디지털 다운로드', '米ドル価格・デジタルダウンロード'))}</p>${contentLang(it, tx) ? `<p class="vat clang">🔤 ${esc(contentLang(it, tx))}</p>` : ''}<div class="paybtns">${btn}${CARTOK ? `<button type="button" class="addcart" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했거나 구독 회원이에요 → 바로 받기' : ja ? '購入済み・会員の方 → ダウンロード' : 'Already bought or a member? Download here →'}</a></p>
 <table class="kf">${P.facts.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}${a === tx('License', '이용 범위', 'ご利用範囲') ? ` <a href="${L(lang, '/license')}" style="text-decoration:underline">${esc(tx('Details', '자세히', '詳細'))}</a>` : ''}</td></tr>`).join('')}</table></div>`;
 
   // ----- long detail section -----
