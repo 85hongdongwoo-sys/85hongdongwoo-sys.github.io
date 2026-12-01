@@ -20,6 +20,7 @@ export const KIND = {
 };
 // printables that work in any language (charts, planners): shown on every language edition
 const UNIV = (x) => /^wb-(cls|life)$/.test(x.f || '');
+const kindOf = (it) => it && it.f === 'wb-life' ? { en: 'Printable PDF', ko: '인쇄용 PDF', ja: '印刷用PDF', icon: '📄' } : it && it.f === 'wb-cls' ? { en: 'Kids & classroom printable (PDF)', ko: '어린이·교실 인쇄물 (PDF)', ja: 'こども・教室プリント（PDF）', icon: '📄' } : KIND[it.k];
 const KIND_ORDER = ['kids', 'wb', 'cal', 'planner', 'prints', 'cards', 'puz', 'pbn', 'color'];
 
 export async function pkIndex(env) {
@@ -191,7 +192,7 @@ export async function pkUnlock(req, env) {
 
 // ---------- copy ----------
 function copy(it, lang) {
-  const ko = lang === 'ko', ja = lang === 'ja', c = it[lang] || it.en, k = KIND[it.k], n = (it.w || []).length;
+  const ko = lang === 'ko', ja = lang === 'ja', c = it[lang] || it.en, k = kindOf(it), n = (it.w || []).length;
   if (it.k === 'pbn' && c.body) return { name: c.name, body: c.body }; // photo-based patterns carry their own copy
   if (it.k === 'pbn') { const w = it.w[0], nc = it.nc || 20;
     return { name: c.name, body: ja ? [`${w.a}「${w.t}」（${w.d}）を数字ぬりえの図案にしました。キットを買わずに手持ちのアクリル絵の具で塗れるよう、番号ごとにリキテックス ベーシックスとウィンザー＆ニュートン ガレリアの絵の具名（または2色と白の混色比）を記しています。全${nc}色です。`, `2枚1セットです。1枚目は番号入りの図案のみ、2枚目は完成見本と色番号表です。A4・USレター・A3・A2でダウンロードでき、200g/m²以上の厚紙に印刷するか、カーボン紙でキャンバスに写してお使いください。`] : ko ? [`${w.a}의 「${w.t}」(${w.d})를 숫자 색칠 도안으로 만들었어요. 키트를 사지 않고 집에 있는 아크릴 물감으로 칠할 수 있게, 번호마다 리퀴텍스 베이직스와 윈저앤뉴튼 갤러리아 물감 이름(또는 두 물감과 흰색을 섞는 비율)을 적었어요. 모두 ${nc}가지 색이에요.`, `2장 한 세트예요. 1장은 번호 도안만, 2장은 완성작 미리보기와 색 번호표예요. A4·레터·A3·A2 크기로 받아 200g 이상 두꺼운 종이에 인쇄하거나, 먹지로 캔버스에 옮겨 그리세요.`]
@@ -370,7 +371,7 @@ function pdInfo(it, lang, c) {
     cards: tx(`${n} postcards, 4 per sheet`, `엽서 ${n}장 (한 장에 4장)`, `ポストカード${n}枚（1枚に4枚分）`),
     color: tx(`${n} coloring pages`, `색칠 페이지 ${n}장`, `ぬりえ${n}ページ`),
     kids: tx(`${n} printable pages`, `인쇄용 ${n}쪽`, `印刷用${n}ページ`),
-    wb: UNIV(it) ? tx(`${(it.en.toc || []).length} sections${it.ans ? ', answer key' : ''}`, `${(it.en.toc || []).length}가지 구성${it.ans ? ', 정답 포함' : ''}`, `${(it.en.toc || []).length}種類の内容${it.ans ? '・解答つき' : ''}`) : (it[lang] || it.en).toc ? tx(`${(it[lang] || it.en).toc.length} topics, answer key`, `${(it[lang] || it.en).toc.length}개 단원, 정답 포함`, `${(it[lang] || it.en).toc.length}単元・解答つき`) : '',
+    wb: UNIV(it) ? (it.ans ? tx('Printable pages with answer key', '인쇄용 페이지, 정답 포함', '印刷用ページ・解答つき') : tx('Printable pages, ready to use', '바로 쓰는 인쇄용 페이지', 'すぐ使える印刷用ページ')) : (it[lang] || it.en).toc ? tx(`${(it[lang] || it.en).toc.length} topics, answer key`, `${(it[lang] || it.en).toc.length}개 단원, 정답 포함`, `${(it[lang] || it.en).toc.length}単元・解答つき`) : '',
     puz: z.n ? tx(`${z.n} puzzles + answers`, `퍼즐 ${z.n}개 + 정답`, `パズル${z.n}問＋解答`) : '',
     pbn: tx(`2 pages · ${nc} colours`, `2장 · ${nc}색`, `2枚・${nc}色`),
     budget: tx(`${n} works · 12 monthly sheets`, `명화 ${n}점 · 12달 시트`, `名画${n}点・12か月シート`),
@@ -393,7 +394,7 @@ function pdInfo(it, lang, c) {
     sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
     years && [tx('Years', '연도', '年'), tx('2027–2030, choose when you download', '2027~2030년, 받을 때 선택', '2027〜2030年、ダウンロード時に選択')],
     [tx('Delivery', '받는 방법', 'お届け'), tx('Instant: the download page opens after payment; nothing is shipped', '결제 후 바로 다운로드 (배송 없음)', 'お支払い後すぐダウンロード（配送なし）')],
-    [tx('License', '이용 범위', 'ご利用範囲'), tx('Personal use and small-shop projects; the files may not be resold or shared', '개인 용도와 소량 판매 굿즈 제작 가능, 파일 재판매·공유 금지', '個人利用と小規模な物販制作に使用可、ファイルの再販・共有は不可')],
+    [tx('License', '이용 범위', 'ご利用範囲'), UNIV(it) ? tx('Personal, classroom and homeschool use; the files may not be resold or shared', '개인·교실·홈스쿨에서 사용할 수 있어요. 파일 재판매·공유는 안 돼요', '個人・教室・ホームスクールで使えます。ファイルの再販売・共有はできません') : tx('Personal use and small-shop projects; the files may not be resold or shared', '개인 용도와 소량 판매 굿즈 제작 가능, 파일 재판매·공유 금지', '個人利用と小規模な物販制作に使用可、ファイルの再販・共有は不可')],
   ].filter(Boolean);
   const chips = [contents, sizes.length ? sizes.join(' · ') : '', years ? '2027–2030' : '', tx('Instant download', '즉시 다운로드', 'すぐにダウンロード')].filter(Boolean);
   const dl = tx('Pay with card, Apple Pay or Google Pay; no account needed.', '카드, Apple Pay, Google Pay로 결제해요. 회원가입은 필요 없어요.', 'カード、Apple Pay、Google Payでお支払いできます。会員登録は不要です。');
@@ -465,7 +466,7 @@ async function moreProducts(env, it, lang) {
 export async function pkPage(lang, env, slug, h) {
   const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang], tx = (e, k, j) => (ko ? k : ja ? j : e);
   const it = await pkItem(env, slug); if (!it) return pkRedir(env, slug, lang);
-  const c = copy(it, lang), k = KIND[it.k], P = pdInfo(it, lang, c);
+  const c = copy(it, lang), k = kindOf(it), P = pdInfo(it, lang, c);
   const X = it.x && Array.isArray(it.x[lang]) && it.x[lang].filter((p) => typeof p === 'string' && p.trim()).length ? it.x[lang].filter((p) => typeof p === 'string' && p.trim()) : null;
   const about = X || c.body;
   const sum = (c.short && c.short !== c.body[0] ? c.short : (X ? X[0] : c.body[0]));
