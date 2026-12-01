@@ -385,7 +385,7 @@ const contentLang = (it, tx) => {
 function pdInfo(it, lang, c) {
   const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
   const n = (it.w || []).length, z = it.pz || {}, nc = it.nc || (it.key || []).length || 20;
-  const sizes = isArt(it) ? ['8×10 in', '11×14 in', 'A4'] : it.ch === 'dp1' ? [tx('Tablet, landscape (GoodNotes, Notability)', '태블릿 가로형 (굿노트·노타빌리티)', 'タブレット横向き（GoodNotes・Notability）')] : it.ch === 'pw1' ? ['Letter', 'A4', 'A5'] : it.ch === 'stk1' ? [tx('Digital (GoodNotes)', '디지털 (굿노트)', 'デジタル（GoodNotes）'), 'Letter', 'A4', 'Cricut Print Then Cut', 'Silhouette'] : it.k === 'wb' ? ['Letter'] : it.k === 'prints' ? ['A4', 'Letter', 'A3'] : it.k === 'pbn' ? ['A4', 'Letter', 'A3', 'A2'] : it.k === 'budget' ? [] : ['A4', 'Letter'];
+  const sizes = Array.isArray(it.sz) && it.sz.length ? it.sz : isArt(it) ? ['8×10 in', '11×14 in', 'A4'] : it.ch === 'dp1' ? [tx('Tablet, landscape (GoodNotes, Notability)', '태블릿 가로형 (굿노트·노타빌리티)', 'タブレット横向き（GoodNotes・Notability）')] : it.ch === 'pw1' ? ['Letter', 'A4', 'A5'] : it.ch === 'stk1' ? [tx('Digital (GoodNotes)', '디지털 (굿노트)', 'デジタル（GoodNotes）'), 'Letter', 'A4', 'Cricut Print Then Cut', 'Silhouette'] : it.k === 'wb' ? ['Letter'] : it.k === 'prints' ? ['A4', 'Letter', 'A3'] : it.k === 'pbn' ? ['A4', 'Letter', 'A3', 'A2'] : it.k === 'budget' ? [] : ['A4', 'Letter'];
   const years = ['cal', 'planner', 'budget'].includes(it.k);
   const contents = {
     cal: tx(`${n} works · cover + 12 months`, `명화 ${n}점 · 표지 + 12달`, `名画${n}点・表紙＋12か月`),
@@ -416,7 +416,7 @@ function pdInfo(it, lang, c) {
     [tx('Format', '형태', '形式'), it.k === 'budget' ? tx('Spreadsheet (Excel, Google Sheets, Numbers)', '스프레드시트 (엑셀·구글 시트·넘버스)', 'スプレッドシート（Excel・Googleスプレッドシート・Numbers）') : tx('Digital download (print-ready PDF)', '디지털 다운로드 (인쇄용 PDF)', 'デジタルダウンロード（印刷用PDF）')],
     contents && [tx('Contents', '구성', '内容'), contents],
     pzLang && [tx('Language', '언어', '言語'), pzLang],
-    sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' && !isArt(it) && !/^(dp1|pw1|stk1)$/.test(it.ch || '') ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
+    sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' && !isArt(it) && !/^(dp1|pw1|stk1)$/.test(it.ch || '') && !Array.isArray(it.sz) ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
     years && [tx('Years', '연도', '年'), tx('2027–2030, choose when you download', '2027~2030년, 받을 때 선택', '2027〜2030年、ダウンロード時に選択')],
     [tx('Delivery', '받는 방법', 'お届け'), tx('Instant: the download page opens after payment; nothing is shipped', '결제 후 바로 다운로드 (배송 없음)', 'お支払い後すぐダウンロード（配送なし）')],
     [tx('License', '이용 범위', 'ご利用範囲'), UNIV(it) ? tx('Personal, classroom and homeschool use; the files may not be resold or shared', '개인·교실·홈스쿨에서 사용할 수 있어요. 파일 재판매·공유는 안 돼요', '個人・教室・ホームスクールで使えます。ファイルの再販売・共有はできません') : tx('Personal use and small-shop projects; the files may not be resold or shared', '개인 용도와 소량 판매 굿즈 제작 가능, 파일 재판매·공유 금지', '個人利用と小規模な物販制作に使用可、ファイルの再販・共有は不可')],
@@ -454,7 +454,8 @@ function pdInfo(it, lang, c) {
     it.k === 'pbn' && [tx('Do I need a particular paint brand?', '꼭 그 브랜드 물감이어야 하나요?', '特定のメーカーの絵の具が必要ですか？'), tx('No. Liquitex BASICS and Winsor & Newton Galeria names are given as a guide; any acrylic of a similar colour works, and every colour is printed as a swatch.', '아니요. 리퀴텍스 베이직스와 윈저앤뉴튼 갤러리아 이름은 안내용이에요. 비슷한 색의 아크릴 물감이면 무엇이든 괜찮고, 모든 색을 색 견본으로도 보여 드려요.', 'いいえ。リキテックスとウィンザー＆ニュートンの名前は目安です。近い色のアクリル絵の具なら何でも使え、すべての色を色見本でも示しています。')],
     years && [tx('Which year do I get?', '몇 년도 달력을 받나요?', '何年版がもらえますか？'), tx('All of them: choose any year from 2027 to 2030 each time you download.', '2027~2030년 모두예요. 받을 때마다 원하는 해를 골라요.', '2027〜2030年のすべてです。ダウンロードのたびに好きな年を選べます。')],
     it.ch === 'stk1' && [tx('What paper size is it?', '용지 크기는요?', '用紙サイズは？'), tx('Separate sheets for US Letter and A4 are included, plus Cricut Print Then Cut and Silhouette cutting sheets. Print at 100% (actual size).', '미국 레터용과 A4용 시트, 크리컷 Print Then Cut·실루엣 커팅 시트가 따로 들어 있어요. 100%(실제 크기)로 인쇄하세요.', 'USレター用とA4用のシート、Cricut Print Then Cut・シルエット用のカットシートが別々に入っています。100%（実際のサイズ）で印刷してください。')],
-    it.k === 'wb' && it.ch !== 'stk1' && [tx('What paper size is it?', '용지 크기는요?', '用紙サイズは？'), tx('US Letter. On A4 paper choose “fit to page” in the print dialog.', '미국 레터 크기예요. A4 용지라면 인쇄 창에서 “용지에 맞춤”을 고르세요.', 'USレターです。A4用紙の場合は印刷画面で「用紙に合わせる」を選んでください。')],
+    it.k === 'wb' && it.ch !== 'stk1' && Array.isArray(it.sz) && [tx('What paper size is it?', '용지 크기는요?', '用紙サイズは？'), tx(`Included: ${it.sz.join(', ')}. Print the page set for your paper at 100% (actual size).`, `포함: ${it.sz.join(', ')}. 내 용지에 맞는 페이지를 100%(실제 크기)로 인쇄하세요.`, `収録: ${it.sz.join('、')}。お使いの用紙用のページを100%（実際のサイズ）で印刷してください。`)],
+    it.k === 'wb' && it.ch !== 'stk1' && !Array.isArray(it.sz) && [tx('What paper size is it?', '용지 크기는요?', '用紙サイズは？'), tx('US Letter. On A4 paper choose “fit to page” in the print dialog.', '미국 레터 크기예요. A4 용지라면 인쇄 창에서 “용지에 맞춤”을 고르세요.', 'USレターです。A4用紙の場合は印刷画面で「用紙に合わせる」を選んでください。')],
     [tx('What can I use it for?', '어디까지 쓸 수 있나요?', 'どこまで使えますか？'), tx('Personal use and small-shop projects. Please do not resell or share the files themselves.', '개인 용도와 소량 판매 굿즈 제작에 쓸 수 있어요. 파일 자체를 다시 팔거나 공유하는 것은 안 돼요.', '個人利用と小規模な物販制作に使えます。ファイルそのものの再販・共有はご遠慮ください。')],
   ].filter(Boolean);
   return { sizes, years, contents, tag, facts, chips, steps, who, faq };
