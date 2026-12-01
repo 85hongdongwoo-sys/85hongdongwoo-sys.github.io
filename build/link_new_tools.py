@@ -79,3 +79,21 @@ for rel, keys in TARGETS.items():
     print('link +', rel, '->', ','.join(keys)); done += 1
 
 print('link_new_tools: added', done, 'skipped', skip)
+
+# 급여·퇴직 도구 연결 (2026-12-02): 2027 퇴직금 가이드를 급여 관련 유입 페이지에서 연결
+PAY = ('/life/severance-2027.html', '2027 퇴직금 계산기·퇴직소득세', '입사·퇴사일과 월급으로 퇴직금·세금·실수령액 단계별 계산')
+for rel in ['doc/resignation.html', 'sheet/payroll.html', 'life/min-wage-2027.html', 'sheet/insurance-table.html', 'sheet/parttime-hours.html', 'doc/labor-contract.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('pay link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-paytools"' in s or ('href="%s"' % PAY[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-paytools"><h2>함께 보면 좋은 급여·퇴직 도구</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % PAY
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        continue
+    open(p, 'w', encoding='utf-8').write(s[:i] + block + s[i:])
+    print('pay link +', rel)
