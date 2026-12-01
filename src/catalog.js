@@ -21,7 +21,7 @@ export const KIND = {
 // printables that work in any language (charts, planners): shown on every language edition
 const UNIV = (x) => /^wb-(cls|life)$/.test(x.f || '');
 const isArt = (it) => !!it && /(^wallart-|wall-art)/.test(it.s || '');
-const kindOf = (it) => isArt(it) ? { en: 'Printable wall art (PDF)', ko: '인쇄용 벽걸이 아트 (PDF)', ja: '印刷用ウォールアート（PDF）', icon: '🖼' } : it && it.f === 'wb-life' ? { en: 'Printable PDF', ko: '인쇄용 PDF', ja: '印刷用PDF', icon: '📄' } : it && it.f === 'wb-cls' ? { en: 'Kids & classroom printable (PDF)', ko: '어린이·교실 인쇄물 (PDF)', ja: 'こども・教室プリント（PDF）', icon: '📄' } : KIND[it.k];
+const kindOf = (it) => it && it.ch === 'dp1' ? { en: 'Digital planner (hyperlinked PDF)', ko: '디지털 플래너 (하이퍼링크 PDF)', ja: 'デジタルプランナー（ハイパーリンクPDF）', icon: '📱' } : isArt(it) ? { en: 'Printable wall art (PDF)', ko: '인쇄용 벽걸이 아트 (PDF)', ja: '印刷用ウォールアート（PDF）', icon: '🖼' } : it && it.f === 'wb-life' ? { en: 'Printable PDF', ko: '인쇄용 PDF', ja: '印刷用PDF', icon: '📄' } : it && it.f === 'wb-cls' ? { en: 'Kids & classroom printable (PDF)', ko: '어린이·교실 인쇄물 (PDF)', ja: 'こども・教室プリント（PDF）', icon: '📄' } : KIND[it.k];
 const KIND_ORDER = ['kids', 'wb', 'cal', 'planner', 'prints', 'cards', 'puz', 'pbn', 'color'];
 
 export async function pkIndex(env) {
