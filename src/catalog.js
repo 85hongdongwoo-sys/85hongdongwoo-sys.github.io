@@ -122,10 +122,13 @@ async function passOk(env, slug, pass) { const [exp, sig] = String(pass || '').s
 const polar = (env, path) => fetch('https://api.polar.sh/v1' + path, { headers: { authorization: 'Bearer ' + env.POLAR_TOKEN, accept: 'application/json' } }).then((r) => r.ok ? r.json() : null).catch(() => null);
 const tiers = (env) => { try { return JSON.parse(env.PK_TIERS || '{}'); } catch { return {}; } };
 export const tierFor = (env, it) => { const t = tiers(env); return it.k === 'puz' ? t['puz' + it.p] : it.k === 'budget' ? t.planner : it.k === 'kids' || it.k === 'wb' ? t.color : t[it.k]; };
+// printables normally sell at the tier price ($6.99); an item with another price is sold through the cart product with an ad-hoc price
+const customPrice = (it) => it && it.k === 'wb' && typeof it.p === 'number' && Math.abs(it.p - 6.99) > 0.001;
 export async function pkBuy(env, slug, url) {
   const it = await pkItem(env, slug); if (!it) return null;
   if (it.c) return Response.redirect(it.c, 302);
   const tid = tierFor(env, it); if (!tid || !env.POLAR_TOKEN) return null;
+  if (customPrice(it) && env.POLAR_CART_PID) return Response.redirect(url.origin + '/cart/buy?s=' + encodeURIComponent(it.s), 302);
   const r = await fetch('https://api.polar.sh/v1/checkouts/', { method: 'POST', headers: { authorization: 'Bearer ' + env.POLAR_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify({ products: [tid], metadata: { slug }, success_url: url.origin + '/dl/' + slug + '?checkout_id={CHECKOUT_ID}', allow_discount_codes: true }) }).catch(() => null);
   const j = r && r.ok ? await r.json().catch(() => null) : null;
   return j && j.url ? Response.redirect(j.url, 303) : new Response('Checkout is temporarily unavailable. Please try again in a minute or write to hello@arttripstudio.com.', { status: 503 });
@@ -135,7 +138,7 @@ export async function pkCartBuy(env, url) {
   const ss = [...new Set(String(url.searchParams.get('s') || '').split(',').filter((x) => /^[a-z0-9-]{1,120}$/.test(x)))].slice(0, 30);
   const its = (await Promise.all(ss.map((x) => pkItem(env, x)))).filter((it) => it && !it.c && tierFor(env, it));
   if (!its.length) return null;
-  if (its.length === 1) return Response.redirect(url.origin + '/buy/' + its[0].s, 302);
+  if (its.length === 1 && !customPrice(its[0])) return Response.redirect(url.origin + '/buy/' + its[0].s, 302);
   const pid = env.POLAR_CART_PID; if (!pid || !env.POLAR_TOKEN) return null;
   const cents = its.reduce((a, it) => a + Math.round(it.p * 100), 0);
   const meta = {}; let cur = '', n = 0;
