@@ -5,7 +5,7 @@ overlay/assets/js/hloffice.js 를 hldocui.js 바로 다음에 넣고, 제목·�
 import os, re, sys
 
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
-VER = '1'
+VER = '2'
 PAGES = ['employment-cert', 'career-cert', 'payslip', 'loan-note', 'power-of-attorney', 'incident-report',
          'apology-letter', 'petition', 'estimate', 'meeting-minutes', 'leave-request']
 TAG = f'<script src="/assets/js/hloffice.js?v={VER}"></script>'

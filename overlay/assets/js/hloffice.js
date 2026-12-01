@@ -196,7 +196,7 @@ function addUI(o){var pdf=o.pdf;if(!pdf||!pdf.parentNode||pdf.parentNode.querySe
       var name=(o.name?o.name(v):document.title.split('|')[0].trim())||'문서';name=String(name).replace(/[\\\/:*?"<>|]+/g,' ').trim()||'문서';var blob;
       if(fmt==='docx')blob=await toDocx(m,name);else if(fmt==='xlsx')blob=await toXlsx(m,name);
       else blob=await toHwp(m,fmt,function(a,b){stEl.textContent='한글 문서 엔진 받는 중… '+(b?Math.round(a/b*100)+'%':'')});
-      HL.download(blob,name+'.'+fmt);stEl.textContent=name+'.'+fmt+' 파일을 받았어요.'};
+      HL.download(blob,name+'.'+fmt);try{if(window.gtag)gtag('event','office_download',{format:fmt,tool:location.pathname})}catch(e){}stEl.textContent=name+'.'+fmt+' 파일을 받았어요.'};
     btn.onclick=HL.run?HL.run(btn,run,'만드는 중…'):function(){run().catch(function(e){stEl.textContent=e.message})}})}
 var oSetup=D.setup;D.setup=function(o){var r=oSetup.apply(this,arguments);try{addUI(o||{})}catch(e){console.warn(e)}return r};
 window.HLOffice={model:model,docx:toDocx,xlsx:toXlsx,hwp:toHwp};
