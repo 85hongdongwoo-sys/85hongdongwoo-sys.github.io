@@ -43,7 +43,7 @@ async function pkRedir(env, slug, lang) {
   return new Response(null, { status: 301, headers: { location: (lang === 'en' ? '' : '/' + lang) + '/shop/c/' + to } });
 }
 const CH = new Map();
-async function pkItem(env, slug) {
+export async function pkItem(env, slug) {
   if (!env.VIDS) return null;
   const x = (await pkIndex(env)).find((i) => i.s === slug); if (!x) return null;
   let c = CH.get(x.ch);

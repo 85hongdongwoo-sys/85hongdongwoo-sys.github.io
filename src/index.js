@@ -10,7 +10,7 @@ import { api, currentUser, membersReady } from './auth.js';
 import { aiApi, aiPage, aiBanner, AI_PATHS } from './tools_ai.js';
 export { AiQuota } from './tools_ai.js';
 import { TR_LANGS, TR_NAMES, TR_PAGES, translatePage } from './tr.js';
-import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows, pkCartBuy, pkCartDone, REQ as PKREQ } from './catalog.js';
+import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows, pkCartBuy, pkCartDone, REQ as PKREQ, pkItem } from './catalog.js';
 import { toolPbn, TOOL_PBN_PATH } from './tools_pbn.js';
 
 const PER_PAGE = 48;
@@ -90,7 +90,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv70', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv71', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -99,6 +99,9 @@ export default {
     if (!res) res = await notFound(lang, rest);
     if (trl && res.status === 200 && (res.headers.get('content-type') || '').startsWith('text/html')) {
       const preset = []; try { for (const x of await pkIndex(env)) { const nm = x[trl] && x[trl].name; if (nm && x.en && x.en.name) { preset.push([x.en.name, nm]); preset.push([x.en.name + ' — Arttrip Studio', nm + ' — Arttrip Studio']); } } } catch {}
+      // product pages: use the hand-written texts of the product in this language (short, body, contents) when they exist
+      try { const mm = rest.match(/^\/shop\/c\/([a-z0-9-]{1,120})$/); const it = mm && await pkItem(env, mm[1]); const a = it && it.en, b = it && it[trl];
+        if (a && b) { const nz = (x) => String(x).replace(/\s+/g, ' ').trim(); if (a.short && b.short) preset.push([nz(a.short), b.short]); for (const k of ['body', 'toc']) if (Array.isArray(a[k]) && Array.isArray(b[k])) a[k].forEach((v, i) => { if (v && b[k][i]) preset.push([nz(v), b[k][i]]); }); } } catch {}
       const t = await translatePage(env, trl, await res.text(), ORIGIN, preset);
       const h = t.html.replace('<i class="lb"></i>', '<a class="lang" href="?setlang=en" hreflang="en">English</a>');
       res = html(h, 200, t.complete ? {} : { 'cache-control': 'no-store', 'x-tr': encodeURIComponent(t.info || '').slice(0, 400) });
