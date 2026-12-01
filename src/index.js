@@ -117,7 +117,7 @@ export default {
 
 async function route(p, url, lang, env, REQ) {
   let m;
-  if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain' } });
+  if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /pi\nDisallow: /api/\nDisallow: /dl/\nDisallow: /buy/\nDisallow: /cart\nDisallow: /pk/svg/\nCrawl-delay: 5\n\nUser-agent: ClaudeBot\nUser-agent: GPTBot\nUser-agent: CCBot\nUser-agent: Bytespider\nUser-agent: meta-externalagent\nDisallow: /\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain', 'cache-control': 'public, max-age=3600' } });
   if (p === '/sitemap.xml') return sitemapIndex(url, env);
   if (p === '/feeds/products.xml') return productFeed(url, env);
   if ((m = p.match(/^\/sitemaps\/(art|pages)-(en|ko|ja|de|fr|es)-(\d+)\.xml$/))) return sitemapPart(url, env, m[1], m[2], +m[3]);
