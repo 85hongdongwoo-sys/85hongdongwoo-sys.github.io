@@ -109,7 +109,7 @@ export async function pkImg(url, ctx) {
   ctx && ctx.waitUntil && ctx.waitUntil(caches.default.put(key, res.clone()));
   return res;
 }
-const pi = (u) => (u && u[0] === '/') ? u : '/pi?u=' + encodeURIComponent(u || '');
+const pi = (u) => (u && u[0] === '/') ? (u.startsWith('/pk/svg/') ? u + '?c=2' : u) : '/pi?u=' + encodeURIComponent(u || '');
 
 // ---------- unlock: (1) signed download pass, (2) Polar checkout id after payment, (3) licence key from the receipt ----------
 const enc = new TextEncoder();
