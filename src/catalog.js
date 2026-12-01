@@ -372,7 +372,7 @@ const contentLang = (it, tx) => {
 function pdInfo(it, lang, c) {
   const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
   const n = (it.w || []).length, z = it.pz || {}, nc = it.nc || (it.key || []).length || 20;
-  const sizes = isArt(it) ? ['8×10 in', '11×14 in', 'A4'] : it.k === 'wb' ? ['Letter'] : it.k === 'prints' ? ['A4', 'Letter', 'A3'] : it.k === 'pbn' ? ['A4', 'Letter', 'A3', 'A2'] : it.k === 'budget' ? [] : ['A4', 'Letter'];
+  const sizes = isArt(it) ? ['8×10 in', '11×14 in', 'A4'] : it.ch === 'dp1' ? [tx('Tablet, landscape (GoodNotes, Notability)', '태블릿 가로형 (굿노트·노타빌리티)', 'タブレット横向き（GoodNotes・Notability）')] : it.ch === 'pw1' ? ['Letter', 'A4', 'A5'] : it.k === 'wb' ? ['Letter'] : it.k === 'prints' ? ['A4', 'Letter', 'A3'] : it.k === 'pbn' ? ['A4', 'Letter', 'A3', 'A2'] : it.k === 'budget' ? [] : ['A4', 'Letter'];
   const years = ['cal', 'planner', 'budget'].includes(it.k);
   const contents = {
     cal: tx(`${n} works · cover + 12 months`, `명화 ${n}점 · 표지 + 12달`, `名画${n}点・表紙＋12か月`),
@@ -403,7 +403,7 @@ function pdInfo(it, lang, c) {
     [tx('Format', '형태', '形式'), it.k === 'budget' ? tx('Spreadsheet (Excel, Google Sheets, Numbers)', '스프레드시트 (엑셀·구글 시트·넘버스)', 'スプレッドシート（Excel・Googleスプレッドシート・Numbers）') : tx('Digital download (print-ready PDF)', '디지털 다운로드 (인쇄용 PDF)', 'デジタルダウンロード（印刷用PDF）')],
     contents && [tx('Contents', '구성', '内容'), contents],
     pzLang && [tx('Language', '언어', '言語'), pzLang],
-    sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' && !isArt(it) ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
+    sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' && !isArt(it) && !/^(dp1|pw1)$/.test(it.ch || '') ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
     years && [tx('Years', '연도', '年'), tx('2027–2030, choose when you download', '2027~2030년, 받을 때 선택', '2027〜2030年、ダウンロード時に選択')],
     [tx('Delivery', '받는 방법', 'お届け'), tx('Instant: the download page opens after payment; nothing is shipped', '결제 후 바로 다운로드 (배송 없음)', 'お支払い後すぐダウンロード（配送なし）')],
     [tx('License', '이용 범위', 'ご利用範囲'), UNIV(it) ? tx('Personal, classroom and homeschool use; the files may not be resold or shared', '개인·교실·홈스쿨에서 사용할 수 있어요. 파일 재판매·공유는 안 돼요', '個人・教室・ホームスクールで使えます。ファイルの再販売・共有はできません') : tx('Personal use and small-shop projects; the files may not be resold or shared', '개인 용도와 소량 판매 굿즈 제작 가능, 파일 재판매·공유 금지', '個人利用と小規模な物販制作に使用可、ファイルの再販・共有は不可')],
@@ -587,7 +587,7 @@ export async function pkDownload(lang, env, slug, h) {
 ${it.k === 'budget' ? `<label class="small">${ko ? '화폐' : ja ? '通貨' : 'Currency'}</label><select id="cur" style="display:block;margin:6px 0 14px;padding:8px 10px;border:1px solid #d5d9e8;border-radius:10px;font:inherit">${[['$', 'US$ / A$ / C$'], ['€', 'Euro €'], ['£', 'Pound £'], ['₩', '원 ₩'], ['¥', '円 ¥'], ['CHF ', 'CHF'], ['R$', 'Real R$'], ['₹', 'Rupee ₹']].map(([v, l], i) => `<option value="${v}"${(ko ? i === 3 : ja ? i === 4 : i === 0) ? ' selected' : ''}>${l}</option>`).join('')}</select><label class="small">${ko ? '언어' : ja ? '言語' : 'Language'}</label><div class="row" style="margin:6px 0 14px">${[['en', 'English'], ['ko', '한국어'], ['ja', '日本語']].map(([v, l]) => `<label style="margin-right:14px"><input type="radio" name="lg" value="${v}"${v === lang ? ' checked' : ''}> ${l}</label>`).join('')}</div>` : `<label class="small">${ko ? '용지 크기' : ja ? '用紙サイズ' : 'Paper size'}</label><div class="row" id="sz" style="margin:6px 0 14px">${sizes.map((s, i) => `<label style="margin-right:14px"><input type="radio" name="sz" value="${s}"${i ? '' : ' checked'}> ${s}</label>`).join('')}</div>`}
 ${it.k === 'cal' || it.k === 'planner' || it.k === 'budget' ? `<label class="small">${ko ? '연도' : ja ? '年' : 'Year'}</label><div class="row" style="margin:6px 0 14px;flex-wrap:wrap">${[2027, 2028, 2029, 2030].map((y, i) => `<label style="margin-right:14px"><input type="radio" name="yr" value="${y}"${i ? '' : ' checked'}> ${y}</label>`).join('')}</div>` : ''}
 <button class="pill" id="go">${ko ? 'PDF 만들기' : ja ? 'PDFを作成' : 'Make my PDF'}</button><p class="small" id="st" style="margin-top:12px"></p></div></section>
-${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src="/js/budget.js?v=1"></script>' : ''}<script src="/editor/jspdf.umd.min.js"></script>${it.k === 'pbn' ? '<script src="/js/pbn.js?v=8"></script>' : ''}<script src="/js/pk.js?v=11"></script><script>PK.init(${JSON.stringify({ slug: it.s, lang, ko, ja, member: !!h.member })})</script>`;
+${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src="/js/budget.js?v=1"></script>' : ''}<script src="/editor/jspdf.umd.min.js"></script>${it.k === 'pbn' ? '<script src="/js/pbn.js?v=8"></script>' : ''}<script src="/js/pk.js?v=12"></script><script>PK.init(${JSON.stringify({ slug: it.s, lang, ko, ja, member: !!h.member })})</script>`;
   return html(layout(lang, { title: `${ko ? 'PDF 내려받기' : ja ? 'ダウンロード' : 'Download'} — ${t.site}`, desc: '', path: '/dl/' + it.s, body, noindex: true }));
 }
 
