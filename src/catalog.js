@@ -376,6 +376,7 @@ const contentLang = (it, tx) => {
   const pl = it.pl || it.cl; // pl: printed language shown as a label only (no filtering); cl: localized product shown only to that language
   const ko = /-ko$/.test(it.s || '') || pl === 'ko';
   const LN = { ja: ['Japanese', '일본어', '日本語'], de: ['German', '독일어', 'ドイツ語'], fr: ['French', '프랑스어', 'フランス語'], es: ['Spanish', '스페인어', 'スペイン語'], 'en-es': ['English and Spanish', '영어와 스페인어', '英語とスペイン語'], 'en-fr': ['English and French', '영어와 프랑스어', '英語とフランス語'] }[pl];
+  if (it.ch === 'ftv1') return tx('No text in the paintings; the guide is in English', '그림에는 글자가 없어요. 안내서는 영어예요', '絵に文字はありません。ガイドは英語です');
   if (LN) return tx(`The printed pages are in ${LN[0]}`, `페이지 안 글자는 ${LN[1]}예요`, `ページ内の文字は${LN[2]}です`);
   const isPz = it.k === 'puz' || it.ch === 'puz1' || /word-search|puzzle|sudoku|cryptogram|crossword|scramble/.test(it.s || '');
   if (isPz) return ko ? tx('Puzzles and answers are in Korean', '퍼즐과 정답은 한국어예요', 'パズルと解答は韓国語です') : tx('Puzzles and answers are in English', '퍼즐과 정답은 영어로 되어 있어요', 'パズルと解答は英語です');
@@ -458,7 +459,40 @@ function pdInfo(it, lang, c) {
     it.k === 'wb' && it.ch !== 'stk1' && !Array.isArray(it.sz) && [tx('What paper size is it?', '용지 크기는요?', '用紙サイズは？'), tx('US Letter. On A4 paper choose “fit to page” in the print dialog.', '미국 레터 크기예요. A4 용지라면 인쇄 창에서 “용지에 맞춤”을 고르세요.', 'USレターです。A4用紙の場合は印刷画面で「用紙に合わせる」を選んでください。')],
     [tx('What can I use it for?', '어디까지 쓸 수 있나요?', 'どこまで使えますか？'), tx('Personal use and small-shop projects. Please do not resell or share the files themselves.', '개인 용도와 소량 판매 굿즈 제작에 쓸 수 있어요. 파일 자체를 다시 팔거나 공유하는 것은 안 돼요.', '個人利用と小規模な物販制作に使えます。ファイルそのものの再販・共有はご遠慮ください。')],
   ].filter(Boolean);
+  if (it.ch === 'ftv1') return ftvInfo(it, tx, dl, dl2, faq);
   return { sizes, years, contents, tag, facts, chips, steps, who, faq };
+}
+
+// Frame TV art sets (ch ftv1): screen files, not printables
+function ftvInfo(it, tx, dl, dl2, faq0) {
+  const n = (it.en.toc && /^(\d+)/.exec(it.en.toc[0]) || [])[1] || '';
+  const sizes = ['3840 × 2160 px (16:9, 4K)'];
+  const contents = tx(`${n} paintings (JPG) + PDF guide`, `그림 ${n}점(JPG) + PDF 안내서`, `絵${n}枚（JPG）＋PDFガイド`);
+  const tag = tx('Art for your Frame TV, painted at full 4K size', '프레임 TV에 거는 4K 원본 크기 그림', 'フレームTVに飾る、4K原寸で描いた絵');
+  const facts = [
+    [tx('Format', '형태', '形式'), tx('Digital download: ZIP of JPG images + PDF guide', '디지털 다운로드: JPG 그림 묶음(ZIP) + PDF 안내서', 'デジタルダウンロード：JPG画像のZIP＋PDFガイド')],
+    [tx('Contents', '구성', '内容'), contents],
+    [tx('Language', '언어', '言語'), tx('No text in the paintings; the guide is in English', '그림에는 글자가 없어요. 안내서는 영어예요', '絵に文字はありません。ガイドは英語です')],
+    [tx('Image size', '이미지 크기', '画像サイズ'), sizes[0]],
+    [tx('Works with', '사용', '対応'), tx('Samsung The Frame and other 16:9 TVs, digital frames, desktops', '삼성 더 프레임과 다른 16:9 TV, 디지털 액자, PC 배경화면', 'Samsung The Frame ほか16:9のTV、デジタルフォトフレーム、PC壁紙')],
+    [tx('Delivery', '받는 방법', 'お届け'), tx('Instant: the download page opens after payment; nothing is shipped', '결제 후 바로 다운로드 (배송 없음)', 'お支払い後すぐダウンロード（配送なし）')],
+    [tx('License', '이용 범위', 'ご利用範囲'), tx('Personal use on your own screens; the files may not be resold or shared', '내 화면에서 개인적으로 사용, 파일 재판매·공유 금지', 'ご自身の画面での個人利用。ファイルの再販・共有は不可')],
+  ];
+  const chips = [contents, '4K 3840 × 2160', tx('Instant download', '즉시 다운로드', 'すぐにダウンロード')];
+  const steps = [dl, dl2, tx('Download the ZIP of paintings and the PDF guide on the download page.', '다운로드 페이지에서 그림 ZIP과 PDF 안내서를 받으세요.', 'ダウンロードページで絵のZIPとPDFガイドを保存します。'),
+    tx('Add them to your TV with the SmartThings app (Art Mode > Add Your Photos) or a USB stick; the guide shows each step.', 'SmartThings 앱(Art Mode > Add Your Photos)이나 USB로 TV에 넣으세요. 안내서에 단계별로 있어요.', 'SmartThingsアプリ（Art Mode > Add Your Photos）またはUSBでTVに追加します。手順はガイドにあります。')];
+  const W = (a, b) => ({ b: a, s: b });
+  const who = [W(tx('Frame TV owners', '프레임 TV 사용자', 'フレームTVをお持ちの方'), tx('A matching set to rotate through the season.', '계절 내내 바꿔 걸 수 있는 한 세트', '季節を通して掛け替えられるセット')),
+    W(tx('Home styling', '집 꾸미기', 'インテリア'), tx('Change the look of a room in a minute.', '1분 만에 방 분위기가 바뀌어요', '1分で部屋の雰囲気が変わります')),
+    W(tx('Gift idea', '선물', 'ギフト'), tx('An instant present for anyone with an art TV.', '아트 TV가 있는 분께 바로 보내는 선물', 'アートTVを持つ方へのすぐ届く贈り物'))];
+  const faq = [
+    [tx('Is this a physical product?', '실물 상품인가요?', '実物が届きますか？'), tx('No. You download the JPG images and the PDF guide; nothing is shipped.', '아니요. JPG 그림과 PDF 안내서를 내려받는 디지털 상품이에요. 배송은 없어요.', 'いいえ。JPG画像とPDFガイドをダウンロードするデジタル商品です。配送はありません。')],
+    [tx('How do I get the files?', '파일은 어떻게 받나요?', 'ファイルはどう受け取りますか？'), dl2],
+    [tx('Will it fit my TV?', '제 TV에 맞나요?', '私のTVに合いますか？'), tx('Every image is 3840 × 2160 pixels (16:9), the native 4K size of The Frame and most TVs, so it fills the screen at any size from 32 to 85 inches.', '모든 그림이 3840 × 2160픽셀(16:9)이에요. 더 프레임과 대부분의 TV의 4K 원본 크기라 32~85인치 어느 크기든 화면을 꽉 채워요.', 'すべて3840 × 2160ピクセル（16:9）で、The Frameやほとんどのテレビの4Kネイティブサイズです。32〜85インチのどのサイズでも画面いっぱいに表示されます。')],
+    [tx('Is it made by Samsung?', '삼성 제품인가요?', 'Samsungの製品ですか？'), tx('No. These are original paintings by Arttrip Studio. Samsung and The Frame are trademarks of Samsung Electronics; we are not affiliated with Samsung.', '아니요. 아트트립 스튜디오의 오리지널 그림이에요. Samsung과 The Frame은 삼성전자의 상표이며, 저희는 삼성전자와 관련이 없어요.', 'いいえ。Arttrip Studioのオリジナル作品です。SamsungおよびThe FrameはSamsung Electronicsの商標で、当店はSamsungと提携していません。')],
+    [tx('What can I use it for?', '어디까지 쓸 수 있나요?', 'どこまで使えますか？'), tx('Display the paintings on your own screens and print them for your own walls. Please do not resell or share the files.', '내 화면에 띄우고 내 벽에 걸 용도로 인쇄할 수 있어요. 파일을 다시 팔거나 공유하는 것은 안 돼요.', 'ご自身の画面での表示と、ご自宅用の印刷に使えます。ファイルの再販・共有はご遠慮ください。')],
+  ];
+  return { sizes, years: false, contents, tag, facts, chips, steps, who, faq };
 }
 
 // preview images that are safe to show on the page (never the full-resolution sellable files)
@@ -601,7 +635,7 @@ export async function pkDownload(lang, env, slug, h) {
 <div class="dl" style="text-align:left"><label class="small">${ko ? '라이선스 키' : ja ? 'ライセンスキー' : 'Licence key'}</label><input id="k" autocomplete="off" style="width:100%;padding:10px 12px;margin:6px 0 12px;border:1px solid #d5d9e8;border-radius:10px;font:inherit">
 ${it.k === 'budget' ? `<label class="small">${ko ? '화폐' : ja ? '通貨' : 'Currency'}</label><select id="cur" style="display:block;margin:6px 0 14px;padding:8px 10px;border:1px solid #d5d9e8;border-radius:10px;font:inherit">${[['$', 'US$ / A$ / C$'], ['€', 'Euro €'], ['£', 'Pound £'], ['₩', '원 ₩'], ['¥', '円 ¥'], ['CHF ', 'CHF'], ['R$', 'Real R$'], ['₹', 'Rupee ₹']].map(([v, l], i) => `<option value="${v}"${(ko ? i === 3 : ja ? i === 4 : i === 0) ? ' selected' : ''}>${l}</option>`).join('')}</select><label class="small">${ko ? '언어' : ja ? '言語' : 'Language'}</label><div class="row" style="margin:6px 0 14px">${[['en', 'English'], ['ko', '한국어'], ['ja', '日本語']].map(([v, l]) => `<label style="margin-right:14px"><input type="radio" name="lg" value="${v}"${v === lang ? ' checked' : ''}> ${l}</label>`).join('')}</div>` : `<label class="small">${ko ? '용지 크기' : ja ? '用紙サイズ' : 'Paper size'}</label><div class="row" id="sz" style="margin:6px 0 14px">${sizes.map((s, i) => `<label style="margin-right:14px"><input type="radio" name="sz" value="${s}"${i ? '' : ' checked'}> ${s}</label>`).join('')}</div>`}
 ${it.k === 'cal' || it.k === 'planner' || it.k === 'budget' ? `<label class="small">${ko ? '연도' : ja ? '年' : 'Year'}</label><div class="row" style="margin:6px 0 14px;flex-wrap:wrap">${[2027, 2028, 2029, 2030].map((y, i) => `<label style="margin-right:14px"><input type="radio" name="yr" value="${y}"${i ? '' : ' checked'}> ${y}</label>`).join('')}</div>` : ''}
-${Array.isArray(it.sz) && it.sz.length ? `<p class="small" style="margin:0 0 12px">${ko ? '포함된 크기' : ja ? '収録サイズ' : 'Included sizes'}: ${esc(it.sz.join(' · '))}</p>` : ''}<button class="pill" id="go">${ko ? 'PDF 만들기' : ja ? 'PDFを作成' : 'Make my PDF'}</button>${it.enc2 && it.enc2.u ? ` <button class="pill" id="go2" style="margin-top:8px">${ko ? '크리컷용 PNG 묶음 받기 (ZIP)' : ja ? 'Cricut用PNGセットをダウンロード (ZIP)' : 'Download Cricut PNG pack (ZIP)'}</button>` : ''}<p class="small" id="st" style="margin-top:12px"></p></div></section>
+${Array.isArray(it.sz) && it.sz.length ? `<p class="small" style="margin:0 0 12px">${ko ? '포함된 크기' : ja ? '収録サイズ' : 'Included sizes'}: ${esc(it.sz.join(' · '))}</p>` : ''}<button class="pill" id="go">${it.ch === 'ftv1' ? (ko ? 'PDF 안내서 받기' : ja ? 'PDFガイドをダウンロード' : 'Download the PDF guide') : ko ? 'PDF 만들기' : ja ? 'PDFを作成' : 'Make my PDF'}</button>${it.enc2 && it.enc2.u ? ` <button class="pill" id="go2" style="margin-top:8px">${it.ch === 'ftv1' ? (ko ? '4K 그림 받기 (ZIP)' : ja ? '4K画像をダウンロード (ZIP)' : 'Download the 4K paintings (ZIP)') : ko ? '크리컷용 PNG 묶음 받기 (ZIP)' : ja ? 'Cricut用PNGセットをダウンロード (ZIP)' : 'Download Cricut PNG pack (ZIP)'}</button>` : ''}<p class="small" id="st" style="margin-top:12px"></p></div></section>
 ${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src="/js/budget.js?v=1"></script>' : ''}<script src="/editor/jspdf.umd.min.js"></script>${it.k === 'pbn' ? '<script src="/js/pbn.js?v=8"></script>' : ''}<script src="/js/pk.js?v=14"></script><script>PK.init(${JSON.stringify({ slug: it.s, lang, ko, ja, member: !!h.member, sz: Array.isArray(it.sz) ? it.sz : null })})</script>`;
   return html(layout(lang, { title: `${ko ? 'PDF 내려받기' : ja ? 'ダウンロード' : 'Download'} — ${t.site}`, desc: '', path: '/dl/' + it.s, body, noindex: true }));
 }
