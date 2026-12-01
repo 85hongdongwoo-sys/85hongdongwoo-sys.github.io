@@ -90,7 +90,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv72', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv73', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -669,7 +669,7 @@ const INFO = {
   about: { en: ['About Arttrip Studio', 'We restore public-domain masterpieces from museum open-access collections and turn them into planners, calendars, prints and patterns.'], ko: ['아트트립 스튜디오 소개', '미술관이 공개한 퍼블릭 도메인 명화를 손질해 플래너, 달력, 인쇄용 그림, 패턴으로 만들어요.'] },
   license: { en: ['License', 'The artworks themselves are in the public domain. Our designs, layouts and restored files may be used for personal projects and small-shop products (up to 500 physical units per design). Reselling or sharing the files themselves is not allowed.'], ko: ['이용 범위', '작품 자체는 퍼블릭 도메인이에요. 우리가 만든 디자인·레이아웃·보정 파일은 개인 용도와 소규모 상품 제작(디자인당 실물 500개까지)에 쓸 수 있어요. 파일 자체를 재판매하거나 공유하는 것은 안 돼요.'] },
   privacy: { en: ['Privacy', 'We only keep what we need to deliver your purchase. Payments are handled by our payment partner; we never see your card details.'], ko: ['개인정보', '구매한 파일을 전달하는 데 필요한 정보만 보관해요. 결제는 결제 대행사가 처리하며, 카드 정보는 저희가 볼 수 없어요.'] },
-  terms: { en: ['Terms', 'Digital products are delivered instantly. If a file does not work as described, contact us and we will fix it or refund you.'], ko: ['약관', '디지털 상품은 결제 즉시 전달돼요. 설명과 다르게 작동하면 연락 주세요. 고쳐 드리거나 환불해 드려요.'] },
+  terms: { en: ['Terms & Refund Policy', 'Digital products are delivered instantly as downloadable files. Because files cannot be returned once downloaded, all sales are final and we do not offer returns, exchanges or refunds. If a file is damaged or does not open, contact us and we will fix it or send a working replacement.'], ko: ['약관 및 환불 정책', '디지털 상품은 결제 즉시 다운로드 파일로 전달돼요. 내려받은 파일은 돌려받을 수 없어서 반품·교환·환불은 되지 않아요. 파일이 깨졌거나 열리지 않으면 연락 주세요. 고치거나 정상 파일로 다시 보내 드려요.'] },
 };
 function info(lang, k) {
   const [h, p] = INFO[k][lang];
