@@ -1,78 +1,6 @@
 {
   "queue": [
     {
-      "book": "unicorn",
-      "id": "u04",
-      "title": "Picnic Friends",
-      "fact": "Apples float in water because they are about one quarter air.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m04",
-      "title": "Hair-Brushing Time",
-      "fact": "Rocks by the sea are home to crabs, snails and sea stars.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w04",
-      "title": "Polar Bear Cub",
-      "fact": "Polar bear cubs are born in snow dens in the middle of winter.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s04",
-      "title": "Moon Buggy",
-      "fact": "Footprints on the Moon can last for millions of years because there is no wind.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u05",
-      "title": "Butterfly Dance",
-      "fact": "Butterflies taste with their feet.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m05",
-      "title": "Underwater Library",
-      "fact": "Sunlight can only reach the top part of the ocean.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
       "book": "winter",
       "id": "w05",
       "title": "Ice Skating",
@@ -1377,6 +1305,36 @@
       "book": "space",
       "id": "s03",
       "date": "2026-11-30"
+    },
+    {
+      "book": "unicorn",
+      "id": "u04",
+      "date": "2026-12-01"
+    },
+    {
+      "book": "mermaid",
+      "id": "m04",
+      "date": "2026-12-01"
+    },
+    {
+      "book": "winter",
+      "id": "w04",
+      "date": "2026-12-01"
+    },
+    {
+      "book": "space",
+      "id": "s04",
+      "date": "2026-12-01"
+    },
+    {
+      "book": "unicorn",
+      "id": "u05",
+      "date": "2026-12-01"
+    },
+    {
+      "book": "mermaid",
+      "id": "m05",
+      "date": "2026-12-01"
     }
   ]
 }
