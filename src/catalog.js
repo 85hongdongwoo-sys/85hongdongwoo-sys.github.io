@@ -373,8 +373,9 @@ function sizeSvg(sz) {
 
 // language of the printed content (shown on every product page so ko/ja/de/fr/es buyers know)
 const contentLang = (it, tx) => {
-  const ko = /-ko$/.test(it.s || '') || it.cl === 'ko';
-  const LN = { ja: ['Japanese', '일본어', '日本語'], de: ['German', '독일어', 'ドイツ語'], fr: ['French', '프랑스어', 'フランス語'], es: ['Spanish', '스페인어', 'スペイン語'] }[it.cl];
+  const pl = it.pl || it.cl; // pl: printed language shown as a label only (no filtering); cl: localized product shown only to that language
+  const ko = /-ko$/.test(it.s || '') || pl === 'ko';
+  const LN = { ja: ['Japanese', '일본어', '日本語'], de: ['German', '독일어', 'ドイツ語'], fr: ['French', '프랑스어', 'フランス語'], es: ['Spanish', '스페인어', 'スペイン語'], 'en-es': ['English and Spanish', '영어와 스페인어', '英語とスペイン語'], 'en-fr': ['English and French', '영어와 프랑스어', '英語とフランス語'] }[pl];
   if (LN) return tx(`The printed pages are in ${LN[0]}`, `페이지 안 글자는 ${LN[1]}예요`, `ページ内の文字は${LN[2]}です`);
   const isPz = it.k === 'puz' || it.ch === 'puz1' || /word-search|puzzle|sudoku|cryptogram|crossword|scramble/.test(it.s || '');
   if (isPz) return ko ? tx('Puzzles and answers are in Korean', '퍼즐과 정답은 한국어예요', 'パズルと解答は韓国語です') : tx('Puzzles and answers are in English', '퍼즐과 정답은 영어로 되어 있어요', 'パズルと解答は英語です');
