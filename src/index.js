@@ -90,7 +90,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv55', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv56', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -98,7 +98,8 @@ export default {
     try { res = await route(rest, url, lang, env, req); } catch (e) { res = html(`<pre>${esc(e.stack || e)}</pre>`, 500); }
     if (!res) res = await notFound(lang, rest);
     if (trl && res.status === 200 && (res.headers.get('content-type') || '').startsWith('text/html')) {
-      const t = await translatePage(env, trl, await res.text(), ORIGIN);
+      const preset = []; try { for (const x of await pkIndex(env)) { const nm = x[trl] && x[trl].name; if (nm && x.en && x.en.name) { preset.push([x.en.name, nm]); preset.push([x.en.name + ' — Arttrip Studio', nm + ' — Arttrip Studio']); } } } catch {}
+      const t = await translatePage(env, trl, await res.text(), ORIGIN, preset);
       const h = t.html.replace('<i class="lb"></i>', '<a class="lang" href="?setlang=en" hreflang="en">English</a>');
       res = html(h, 200, t.complete ? {} : { 'cache-control': 'no-store', 'x-tr': encodeURIComponent(t.info || '').slice(0, 400) });
       if (!t.complete) return res;

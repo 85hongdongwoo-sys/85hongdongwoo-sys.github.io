@@ -258,7 +258,7 @@ function mock(it, lang) {
   return `<div class="mk"><div class="cv"><div class="pic">${im(0)}</div><b>${nm}</b><small>${kind}</small></div><div class="sp">${left}${right}</div></div>`;
 }
 
-const card = (it, lang, L, esc) => `<a class="pcard" href="${L(lang, '/shop/c/' + it.s)}"><div class="pimg">${["cal", "planner", "prints", "cards", "budget"].includes(it.k) ? mock(it, lang) : `<img src="${pi(it.v)}" alt="${esc((it[lang] || it.en).name)}" loading="lazy">`}</div><b>${esc((it[lang] || it.en).name)}</b><span>${esc(KIND[it.k][lang])}</span><em>$${it.p}</em><i class="ib">${lang === 'ko' ? '⚡ 즉시 다운로드' : lang === 'ja' ? '⚡ すぐダウンロード' : '⚡ Instant download'}</i></a>`;
+const card = (it, lang, L, esc) => `<a class="pcard" href="${L(lang, '/shop/c/' + it.s)}"><div class="pimg">${["cal", "planner", "prints", "cards", "budget"].includes(it.k) ? mock(it, lang) : `<img src="${pi(it.v)}" alt="${esc((it[lang] || it.en).name)}" loading="lazy">`}</div><b>${esc((it[lang] || it.en).name)}</b><span>${esc(it.f === 'wb-life' ? (lang === 'ko' ? '인쇄용 PDF' : lang === 'ja' ? '印刷用PDF' : 'Printable PDF') : it.f === 'wb-cls' ? (lang === 'ko' ? '어린이·교실 인쇄물' : lang === 'ja' ? 'こども・教室プリント' : 'Kids & classroom printable') : KIND[it.k][lang])}</span><em>$${it.p}</em><i class="ib">${lang === 'ko' ? '⚡ 즉시 다운로드' : lang === 'ja' ? '⚡ すぐダウンロード' : '⚡ Instant download'}</i></a>`;
 
 // ---------- shop front: catalogue sections ----------
 export async function pkKidsCards(lang, env, h) {

@@ -48,7 +48,7 @@ async function aiBatch(env, lang, list) {
 }
 
 // Returns { html, complete }
-export async function translatePage(env, lang, page, origin) {
+export async function translatePage(env, lang, page, origin, preset) {
   // 1. shield scripts, styles, svg, comments, JSON-LD
   const keep = [];
   let s = page.replace(/<(script|style|svg|textarea)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, (m) => `\u0000${keep.push(m) - 1}\u0000`);
@@ -59,7 +59,7 @@ export async function translatePage(env, lang, page, origin) {
   s.replace(/\s(alt|title|placeholder|aria-label)="([^"]*)"/g, (m, a, v) => { take(v); return m; });
   s.replace(/<meta (?:name="description"|property="og:(?:title|description)") content="([^"]*)"/g, (m, v) => { take(v); return m; });
   const list = [...items];
-  const map = new Map();
+  const map = new Map(preset || []);
   let complete = true;
   if (list.length && env.UDB && (env.AI || env.GOOGLE_TRANSLATE_KEY)) {
     await ensure(env.UDB);
@@ -68,7 +68,7 @@ export async function translatePage(env, lang, page, origin) {
     for (let i = 0; i < hs.length; i += 90) {
       const part = hs.slice(i, i + 90);
       const rows = (await env.UDB.prepare(`SELECT h, out FROM tr WHERE lang = ? AND h IN (${part.map(() => '?').join(',')})`).bind(lang, ...part).all()).results || [];
-      for (const r of rows) map.set(byH.get(r.h), r.out);
+      for (const r of rows) { const k = byH.get(r.h); if (!map.has(k)) map.set(k, r.out); }
     }
     const miss = list.filter((x) => !map.has(x));
     const now = miss.slice(0, MAX_NEW);
