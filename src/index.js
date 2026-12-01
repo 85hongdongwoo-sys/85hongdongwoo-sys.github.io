@@ -10,7 +10,7 @@ import { api, currentUser, membersReady } from './auth.js';
 import { aiApi, aiPage, aiBanner, AI_PATHS } from './tools_ai.js';
 export { AiQuota } from './tools_ai.js';
 import { TR_LANGS, TR_NAMES, TR_PAGES, translatePage } from './tr.js';
-import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows, pkCartBuy, pkCartDone } from './catalog.js';
+import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows, pkCartBuy, pkCartDone, REQ as PKREQ } from './catalog.js';
 import { toolPbn, TOOL_PBN_PATH } from './tools_pbn.js';
 
 const PER_PAGE = 48;
@@ -90,12 +90,12 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv68', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv69', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
     let res;
-    try { res = await route(rest, url, lang, env, req); } catch (e) { res = html(`<pre>${esc(e.stack || e)}</pre>`, 500); }
+    try { res = await PKREQ.run({ trl }, () => route(rest, url, lang, env, req)); } catch (e) { res = html(`<pre>${esc(e.stack || e)}</pre>`, 500); }
     if (!res) res = await notFound(lang, rest);
     if (trl && res.status === 200 && (res.headers.get('content-type') || '').startsWith('text/html')) {
       const preset = []; try { for (const x of await pkIndex(env)) { const nm = x[trl] && x[trl].name; if (nm && x.en && x.en.name) { preset.push([x.en.name, nm]); preset.push([x.en.name + ' — Arttrip Studio', nm + ' — Arttrip Studio']); } } } catch {}

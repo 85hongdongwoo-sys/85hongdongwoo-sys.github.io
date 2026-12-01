@@ -1,4 +1,11 @@
 import { currentUser } from './auth.js';
+import { AsyncLocalStorage } from 'node:async_hooks';
+// request-scoped page language (de/fr/es pages are rendered as English and translated afterwards)
+export const REQ = new AsyncLocalStorage();
+const pageLang = (lang) => { const st = REQ.getStore(); return (st && st.trl) || lang; };
+// products whose printed pages are in one language (item.cl) are shown only to visitors of that language
+const langFit = (x, lang) => !x.cl || x.cl === pageLang(lang);
+const langFirst = (arr, lang) => { const L = pageLang(lang); return [...arr.filter((x) => x.cl && x.cl === L), ...arr.filter((x) => !x.cl)]; };
 // Large catalog of generated products (calendars, art-print sets, postcard sets, coloring books).
 // Data lives in KV (env.VIDS) under pk:index and pk:item:<slug>, written by the private /api/pk/put endpoint.
 // PDFs are built in the buyer's browser after the licence key from the receipt is checked against the product's benefit.
@@ -272,7 +279,7 @@ export async function pkKidsCards(lang, env, h) {
 }
 export async function pkShopTop(lang, env, h) {
   const { L, esc } = h; const ko = lang === 'ko', ja = lang === 'ja';
-  const all = await pkIndex(env); if (!all.length) return '';
+  const all = langFirst((await pkIndex(env)).filter((x) => langFit(x, lang)), lang); if (!all.length) return '';
   const S = [
     ['korea', ko ? '한국 명화 (이중섭·김홍도·신윤복…)' : ja ? '韓国の名画（イ・ジュンソプ、キム・ホンド…）' : 'Korean masterpieces', (x) => x.s.startsWith('korean-'), '?c=korea'],
     ['paris', ko ? '파리 시립미술관 명화' : ja ? 'パリ市立美術館の名画' : 'Paris Musées masterpieces', (x) => x.s.startsWith('paris-'), '?c=paris'],
@@ -292,7 +299,7 @@ export async function pkList(lang, env, url, h) {
   const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang];
   const all = await pkIndex(env); if (!all.length) return null;
   const k = url.searchParams.get('k') || '', g = url.searchParams.get('g') || '', cc = url.searchParams.get('c') || '', q = (url.searchParams.get('q') || '').toLowerCase().slice(0, 60);
-  let list = all.filter((x) => !x.h && (!k || (k === 'puz' ? (x.k === 'puz' || x.ch === 'puz1') : x.k === k && !(k === 'wb' && x.ch === 'puz1'))) && (!g || x.g === g) && (!cc || (cc === 'korea' ? x.s.startsWith('korean-') : cc === 'paris' ? x.s.startsWith('paris-') : true)) && (!q || (x.en.name + ' ' + (x.ko && x.ko.name)).toLowerCase().includes(q)));
+  let list = langFirst(all, lang).filter((x) => !x.h && langFit(x, lang) && (!k || (k === 'puz' ? (x.k === 'puz' || x.ch === 'puz1') : x.k === k && !(k === 'wb' && x.ch === 'puz1'))) && (!g || x.g === g) && (!cc || (cc === 'korea' ? x.s.startsWith('korean-') : cc === 'paris' ? x.s.startsWith('paris-') : true)) && (!q || (x.en.name + ' ' + (x.ko && x.ko.name)).toLowerCase().includes(q)));
   if (k === 'puz') list = [...list.filter((x) => x.ch === 'puz1'), ...list.filter((x) => x.ch !== 'puz1')];
   const per = 48, pages = Math.max(1, Math.ceil(list.length / per)), page = Math.min(pages, Math.max(1, +(url.searchParams.get('p') || 1)));
   const qs = (o) => { const s = new URLSearchParams(); const v = { k, g, c: cc, q, ...o }; for (const [a, b] of Object.entries(v)) if (b && !(a === 'p' && b === 1)) s.set(a, b); const x = s.toString(); return L(lang, '/shop/c') + (x ? '?' + x : ''); };
@@ -470,7 +477,7 @@ function previews(it) {
 }
 
 async function moreProducts(env, it, lang) {
-  const all = (await pkIndex(env)).filter((x) => !x.h && x.s !== it.s && (x.k !== 'wb' || UNIV(x) || (lang === 'ko') === /-ko$/.test(x.s)));
+  const all = (await pkIndex(env)).filter((x) => !x.h && x.s !== it.s && langFit(x, lang) && (x.k !== 'wb' || UNIV(x) || (lang === 'ko') === /-ko$/.test(x.s)));
   const out = [], seen = new Set(), put = (x) => { if (x && !seen.has(x.s) && out.length < 12) { seen.add(x.s); out.push(x); } };
   all.filter((x) => x.f === it.f).slice(0, 6).forEach(put);
   all.filter((x) => x.k === it.k).slice(0, 12).forEach((x) => out.length < 8 && put(x));
@@ -559,7 +566,7 @@ const HOME_CSS = `<style>.hcat{display:flex;gap:10px;overflow-x:auto;padding:4px
 @media(max-width:600px){.hrow{grid-auto-columns:42%;gap:12px}.hsec{padding-top:16px}.hcat a{width:76px;font-size:12px}.hcat a i{width:54px;height:54px;font-size:22px}}</style>`;
 export async function pkHomeRows(lang, env, h) {
   const { L, esc } = h; const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
-  const all = (await pkIndex(env)).filter((x) => !x.h && (x.k !== 'wb' || UNIV(x) || ko === /-ko$/.test(x.s)));
+  const all = langFirst((await pkIndex(env)).filter((x) => !x.h && langFit(x, lang) && (x.k !== 'wb' || UNIV(x) || ko === /-ko$/.test(x.s))), lang);
   if (!all.length) return '';
   const capF = (list, n, perF = 2, perK = 99) => { const f = {}, k = {}, out = []; for (const x of list) { if (out.length >= n) break; if ((f[x.f] || 0) >= perF || (k[x.k] || 0) >= perK) continue; f[x.f] = (f[x.f] || 0) + 1; k[x.k] = (k[x.k] || 0) + 1; out.push(x); } return out; };
   const picks = []; for (const kk of ['pbn', 'kids', 'cal', 'wb', 'color', 'planner', 'prints', 'puz', 'cards']) all.filter((x) => x.k === kk).slice(0, 2).forEach((x) => picks.push(x));

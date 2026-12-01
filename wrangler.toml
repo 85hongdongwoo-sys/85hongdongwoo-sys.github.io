@@ -1,6 +1,7 @@
 name = "85hongdongwoo-sys-github-io"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_als"]
 
 [assets]
 directory = "./public"
