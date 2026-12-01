@@ -1,0 +1,102 @@
+<!--meta {"title": "만 나이 계산기 — 생년월일만 넣으면 바로, 음력 생일·엑셀 수식까지", "desc": "만 나이는 올해 연도에서 태어난 연도를 빼고, 올해 생일이 아직 안 지났으면 1을 더 빼면 돼요. 생년월일만 넣는 계산기와 음력 생일, 엑셀 DATEDIF 수식, 연 나이를 쓰는 예외까지 정리했어요.", "h1": "만 나이 계산기, <b>생일 지났는지</b>만 따지면 끝나요", "lead": "서류에 나이를 적다가 ‘만으로 몇 살이더라?’ 하고 멈칫한 적 있죠. 만 나이는 계산법이 딱 한 줄이라, 원리만 알면 헷갈릴 일이 없어요. 먼저 아래 칸에 생년월일을 넣어 바로 확인해 보고, 연 나이와 다른 점, 음력 생일과 엑셀로 구하는 법을 차례로 볼게요.", "tool": "/calendar/age.html", "tool_label": "만 나이 계산기 열기 (음력 생일·띠·기념 나이)", "kw": "만 나이 계산기"} -->
+<section class="card guide">
+<h2>지금 바로 만 나이 확인하기</h2>
+<p>생년월일과 기준일을 넣으면 만 나이, 연 나이, 다음 생일까지 남은 날을 알려 줘요. 기준일은 처음에 오늘로 맞춰져 있고, 서류에 적힌 날짜가 따로 있다면 그 날로 바꾸면 돼요.</p>
+<div class="td-mini">
+<div class="f"><label for="maBirth">생년월일 (양력)</label><input id="maBirth" type="date" min="1900-01-01" max="2100-12-31" style="width:100%;box-sizing:border-box"></div>
+<div class="f" style="margin-top:10px"><label for="maRef">기준일</label><input id="maRef" type="date" min="1900-01-01" max="2100-12-31" style="width:100%;box-sizing:border-box"></div>
+<div id="maOut" class="out" style="margin-top:12px">생년월일을 넣으면 여기에 나이가 나와요.</div>
+</div>
+<p class="note">음력 생일이라면 양력으로 바꾼 날짜를 넣어야 해요. 위 버튼의 만 나이 계산기는 ‘음력·음력(윤달)’을 고르면 알아서 바꿔 계산해 줘요.</p>
+</section>
+
+<section class="card guide">
+<h2>만 나이 계산법은 한 줄이에요</h2>
+<p><b>만 나이 = 기준 연도 − 태어난 연도 − (올해 생일이 아직 안 왔으면 1)</b></p>
+<p>태어난 날은 0살로 시작하고, 생일이 돌아올 때마다 한 살씩 늘어요. 그래서 같은 해에 태어난 친구라도 생일이 지났는지에 따라 한 살 차이가 날 수 있어요.</p>
+<ul>
+<li><b>연 나이</b>는 생일과 상관없이 ‘올해 − 태어난 해’예요. 1월 1일이 되면 같은 해 태어난 사람이 모두 같이 한 살 먹어요.</li>
+<li><b>세는 나이</b>는 태어나자마자 1살, 새해마다 1살씩 더하는 예전 방식이에요. 연 나이보다 늘 1살 많아요.</li>
+<li><b>2023년 6월 28일부터</b> 법령·계약·공문서에 나오는 나이는 따로 정한 경우가 아니면 만 나이로 읽어요. 민법과 행정기본법이 이렇게 바뀌었어요.</li>
+</ul>
+<p class="note">출처: 법무부 보도자료 ‘만 나이 통일을 위한 민법 및 행정기본법 개정안, 2023년 6월 28일부터 시행’(moj.go.kr). 법률 상담을 대신하지 않아요.</p>
+</section>
+
+<section class="card guide">
+<h2>같은 해에 태어나도 이렇게 달라요</h2>
+<p>기준일을 2026년 12월 1일로 잡고 세 사람의 나이를 비교해 봤어요.</p>
+<div class="scroll"><table style="min-width:520px"><thead><tr><th>생년월일</th><th>올해 생일</th><th>만 나이</th><th>연 나이</th><th>세는 나이</th></tr></thead><tbody>
+<tr><td>2000년 3월 10일</td><td>지났어요</td><td>26세</td><td>26세</td><td>27세</td></tr>
+<tr><td>2000년 12월 25일</td><td>아직이에요</td><td>25세</td><td>26세</td><td>27세</td></tr>
+<tr><td>2001년 1월 5일</td><td>지났어요</td><td>25세</td><td>25세</td><td>26세</td></tr>
+</tbody></table></div>
+<p>12월 25일생은 같은 2000년생보다 만 나이가 한 살 적고, 오히려 2001년 1월생과 같아요. 생일이 지나는 순간 만 나이와 연 나이가 같아진다고 기억하면 쉬워요.</p>
+</section>
+
+<section class="card guide">
+<h2>어디서는 아직 연 나이를 써요</h2>
+<p>만 나이로 통일됐어도, 법에서 ‘연 나이’를 따로 정해 둔 곳은 그대로예요. 대표적인 예는 아래와 같아요.</p>
+<div class="scroll"><table style="min-width:480px"><thead><tr><th>상황</th><th>나이 기준</th><th>이렇게 확인해요</th></tr></thead><tbody>
+<tr><td>계약서·보험·채용 서류</td><td>만 나이</td><td>생년월일과 서류 작성일로 계산</td></tr>
+<tr><td>병원·관공서 안내문의 ‘○세 이상’</td><td>만 나이 (따로 적힌 게 없으면)</td><td>안내문의 기준일 확인</td></tr>
+<tr><td>술·담배 구매 (청소년 보호법)</td><td>연 나이</td><td>만 19세가 되는 해 1월 1일부터</td></tr>
+<tr><td>병역 (병역법)</td><td>연 나이</td><td>태어난 해 기준으로 계산</td></tr>
+<tr><td>친구끼리 나이 말할 때</td><td>자유</td><td>정부는 일상에서도 만 나이를 권해요</td></tr>
+</tbody></table></div>
+<p class="note">여기 없는 상황은 그 제도를 안내하는 기관 공지를 꼭 확인하세요. 기관마다 기준일(신청일, 접수 마감일 등)이 달라요.</p>
+</section>
+
+<section class="card guide">
+<h2>만 나이 계산기로 더 자세히 보는 순서</h2>
+<ol>
+<li class="td-step"><b>생년월일을 넣어요.</b> 맨 위 빠른 입력 칸에 19900515처럼 숫자 8자리를 넣으면 날짜 칸이 바로 채워져요. 1990.5.15나 900515도 받아요.</li>
+<li class="td-step"><b>양력·음력을 골라요.</b> ‘달력’에서 양력, 음력, 음력(윤달) 중 하나를 골라요. 음력이면 양력 날짜로 바꾼 뒤 만 나이를 계산해요.</li>
+<li class="td-step"><b>기준일을 맞춰요.</b> 처음엔 오늘이에요. 원서 마감일이나 계약일처럼 특정 날짜 기준이 필요하면 바꿔 주세요.</li>
+<li class="td-step"><b>결과를 읽어요.</b> 만 나이, 연 나이, 세는 나이, 띠, 살아온 날, 다음 생일까지 D-day가 한 번에 나와요. 아래 ‘만 나이가 바뀌는 날’ 표에는 만 19세·60세·65세가 되는 날과 남은 날이 정리돼요.</li>
+</ol>
+<p>엑셀 명단에 수십 명의 나이를 넣어야 한다면 <a href="/excel/age-formula.html">나이 계산 수식</a> 도구가 편해요. 생년월일 칸 주소만 넣으면 <code>=DATEDIF(B2,TODAY(),"Y")</code> 같은 만 나이 수식을 만들어 주고, 예제 엑셀 파일도 받을 수 있어요.</p>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>음력 만 나이 계산기는 따로 있나요?</summary><p>따로 찾지 않아도 돼요. 만 나이 계산기에서 달력을 ‘음력’으로 고르면 그 해의 양력 날짜로 바꿔서 계산하고, 다음 음력 생일이 양력으로 언제인지도 알려 줘요. 윤달 생일은 ‘음력(윤달)’을 고르세요.</p></details>
+<details><summary>엑셀에서 만 나이 계산은 어떻게 하나요?</summary><p>생년월일이 B2 칸에 있다면 =DATEDIF(B2,TODAY(),"Y")를 넣으면 돼요. TODAY() 대신 기준일이 적힌 칸을 넣으면 그 날짜 기준 만 나이가 나와요. 나이 계산 수식 도구에서 ‘몇 세 몇 개월’ 수식도 함께 만들 수 있어요.</p></details>
+<details><summary>2월 29일생은 평년에 언제 한 살 많아지나요?</summary><p>평년에는 2월 29일이 없어서, 만 나이 계산기는 3월 1일에 한 살 늘어나는 것으로 계산해요. 위 미니 계산기도 같은 방식이에요.</p></details>
+<details><summary>띠도 만 나이처럼 생일 기준인가요?</summary><p>아니에요. 띠는 음력 설날을 기준으로 바뀌어서, 양력 1~2월에 태어났다면 앞 해의 띠일 수 있어요. 만 나이 계산기가 간지(예: 경오년생)와 함께 알려 줘요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/excel/age-formula.html"><b>나이 계산 수식</b><span>엑셀 명단의 만 나이를 DATEDIF 수식으로 한 번에</span></a></li>
+<li><a href="/calendar/lunar.html"><b>음력 ↔ 양력 변환</b><span>음력 생일이 올해 양력으로 며칠인지 볼 때</span></a></li>
+<li><a href="/calendar/zodiac.html"><b>띠 계산</b><span>출생 연도로 띠와 간지를 확인할 때</span></a></li>
+<li><a href="/calendar/baby-age.html"><b>아기 개월 수 계산</b><span>만 0세 아기의 생후 일수·백일·돌을 셀 때</span></a></li>
+<li><a href="/calendar/dday.html"><b>D-day 계산기</b><span>생일이나 기념일까지 남은 날을 셀 때</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},B=$("maBirth"),R=$("maRef"),O=$("maOut");
+function pad(n){return(n<10?"0":"")+n}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return d.getMonth()===+m[2]-1?d:null}
+function kr(d){return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일"}
+function bday(b,y){var d=new Date(y,b.getMonth(),b.getDate());if(d.getMonth()!==b.getMonth())d=new Date(y,2,1);return d}
+function days(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000)}
+function calc(){
+ var b=parse(B.value),r=parse(R.value);
+ if(!b){O.textContent="생년월일을 넣으면 여기에 나이가 나와요.";return}
+ if(!r){O.textContent="기준일을 넣어 주세요.";return}
+ if(r<b){O.textContent="기준일이 생년월일보다 빨라요. 날짜를 다시 확인해 주세요.";return}
+ var y=r.getFullYear()-b.getFullYear(),thisB=bday(b,r.getFullYear()),passed=r>=thisB,man=passed?y:y-1;
+ var next=r<thisB?thisB:bday(b,r.getFullYear()+1),left=days(r,next),today=days(r,thisB)===0;
+ var why=passed?"올해 생일("+(thisB.getMonth()+1)+"월 "+thisB.getDate()+"일)이 지나서 "+r.getFullYear()+" − "+b.getFullYear()+" = "+y+"세예요.":"올해 생일("+(thisB.getMonth()+1)+"월 "+thisB.getDate()+"일)이 아직이라 "+r.getFullYear()+" − "+b.getFullYear()+" − 1 = "+man+"세예요.";
+ O.innerHTML="<b style=\"font-size:1.25em\">만 "+man+"세</b>"+(today?" · 오늘 생일이에요!":"")+
+  "<br>"+why+
+  "<br>연 나이 "+y+"세 · 세는 나이 "+(y+1)+"세"+
+  "<br>다음 생일 "+kr(next)+(left===0?" (오늘)":"까지 D-"+left)+", 그날부터 만 "+(man+1)+"세";
+}
+R.value=ymd(new Date());
+B.addEventListener("input",calc);R.addEventListener("input",calc);B.addEventListener("change",calc);R.addEventListener("change",calc);
+calc();
+})();
+</script>
