@@ -116,6 +116,7 @@ async function route(p, url, lang, env, REQ) {
   let m;
   if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain' } });
   if (p === '/sitemap.xml') return sitemapIndex(url, env);
+  if (p === '/feeds/products.xml') return productFeed(url, env);
   if ((m = p.match(/^\/sitemaps\/(art|pages)-(en|ko|ja|de|fr|es)-(\d+)\.xml$/))) return sitemapPart(url, env, m[1], m[2], +m[3]);
   if (p === '/api/art.json') return url.searchParams.get('all') ? libData(env) : studioData(url, env);
   if (p === '/api/license' && REQ.method === 'POST') return license(REQ, env);
@@ -674,6 +675,20 @@ function info(lang, k) {
 async function notFound(lang) {
   const t = T[lang];
   return html(layout(lang, { title: t.notFound, desc: t.notFound, path: '/', body: `<section class="wrap sec center"><h1>${t.notFound}</h1><a class="pill" href="${L(lang, '/')}">${t.back}</a></section>` }), 404);
+}
+
+// ---------- product feed (Google Merchant Center free listings, Pinterest catalog) ----------
+async function productFeed(url, env) {
+  const ix = await pkIndex(env); const X = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const items = [];
+  for (const it of ix) {
+    const name = it.en && it.en.name; const v = it.v || ''; if (!name || !it.p || !it.s) continue;
+    if (!/\.(jpe?g|png|webp)(\?|$)/i.test(v)) continue;
+    const img = v.startsWith('http') ? v : url.origin + v;
+    const desc = name + ' — instant digital download (printable PDF) from Arttrip Studio. Nothing is shipped.';
+    items.push(`<item><g:id>${X(it.s)}</g:id><title>${X(name.slice(0, 150))}</title><description>${X(desc)}</description><link>${url.origin}/shop/c/${encodeURIComponent(it.s)}</link><g:image_link>${X(img)}</g:image_link><g:price>${Number(it.p).toFixed(2)} USD</g:price><g:availability>in_stock</g:availability><g:condition>new</g:condition><g:brand>Arttrip Studio</g:brand><g:identifier_exists>no</g:identifier_exists><g:google_product_category>Media &gt; Books</g:google_product_category><g:product_type>${X(it.f === 'wb-cls' ? 'Printables > Kids & Classroom' : it.f === 'wb-life' ? 'Printables > Planners & Organizers' : 'Printables > Art & Puzzles')}</g:product_type><g:custom_label_0>${X(it.ch || it.k || '')}</g:custom_label_0></item>`);
+  }
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Arttrip Studio printables</title><link>${url.origin}</link><description>Printable PDFs: planners, worksheets, coloring books, puzzles, wall art</description>${items.join('')}</channel></rss>`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 }
 
 // ---------- sitemaps ----------
