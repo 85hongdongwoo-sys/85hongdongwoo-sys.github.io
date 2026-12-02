@@ -62,12 +62,12 @@ export default {
     // explicit language choice: ?setlang=ko|en → remember and redirect
     const set = url.searchParams.get('setlang');
     if (set === 'ko' || set === 'en' || set === 'ja' || TR_LANGS[set]) {
-      const base = path.replace(/^\/(ko|ja|de|fr|es)(?=\/|$)/, '') || '/';
+      const base = path.replace(/^\/(ko|ja|de|fr|es|zh)(?=\/|$)/, '') || '/';
       const to = set === 'en' ? base : '/' + set + (base === '/' ? '' : base);
       return new Response(null, { status: 302, headers: { location: to || '/', 'set-cookie': `lang=${set}; Path=/; Max-Age=31536000; SameSite=Lax` } });
     }
 
-    const pre0 = (path.match(/^\/(ko|ja|de|fr|es)(?=\/|$)/) || [])[1];
+    const pre0 = (path.match(/^\/(ko|ja|de|fr|es|zh)(?=\/|$)/) || [])[1];
     const trl = TR_LANGS[pre0] ? pre0 : '';
     const pre = trl ? '' : pre0;
     const isKo = !!pre0;
@@ -80,7 +80,7 @@ export default {
     if (!isKo && req.method === 'GET' && !/^\/(sitemap|robots|img|il|p|ph|css|js|api|studio\/)/.test(rest)) {
       const cookie = req.headers.get('cookie') || '';
       const ua = req.headers.get('user-agent') || '';
-      const al = req.headers.get('accept-language') || '', bl = /^ko\b/i.test(al) ? 'ko' : (/^ja\b/i.test(al) && JA_PAGES.test(rest)) ? 'ja' : (/^(de|fr|es)\b/i.test(al) && TR_PAGES.test(rest)) ? al.slice(0, 2).toLowerCase() : '';
+      const al = req.headers.get('accept-language') || '', bl = /^ko\b/i.test(al) ? 'ko' : (/^ja\b/i.test(al) && JA_PAGES.test(rest)) ? 'ja' : (/^(de|fr|es|zh)\b/i.test(al) && TR_PAGES.test(rest)) ? al.slice(0, 2).toLowerCase() : '';
       if (!/(?:^|;\s*)lang=/.test(cookie) && !BOT.test(ua) && bl) {
         return new Response(null, { status: 302, headers: { location: '/' + bl + (rest === '/' ? '' : rest) + url.search, 'set-cookie': `lang=${bl}; Path=/; Max-Age=31536000; SameSite=Lax`, vary: 'Accept-Language' } });
       }
@@ -90,7 +90,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv90', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv91', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -120,7 +120,7 @@ async function route(p, url, lang, env, REQ) {
   if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /pi\nDisallow: /api/\nDisallow: /dl/\nDisallow: /buy/\nDisallow: /cart\nDisallow: /pk/svg/\nCrawl-delay: 5\n\nUser-agent: ClaudeBot\nUser-agent: GPTBot\nUser-agent: CCBot\nUser-agent: Bytespider\nUser-agent: meta-externalagent\nDisallow: /\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain', 'cache-control': 'public, max-age=3600' } });
   if (p === '/sitemap.xml') return sitemapIndex(url, env);
   if (p === '/feeds/products.xml') return productFeed(url, env);
-  if ((m = p.match(/^\/sitemaps\/(art|pages)-(en|ko|ja|de|fr|es)-(\d+)\.xml$/))) return sitemapPart(url, env, m[1], m[2], +m[3]);
+  if ((m = p.match(/^\/sitemaps\/(art|pages)-(en|ko|ja|de|fr|es|zh)-(\d+)\.xml$/))) return sitemapPart(url, env, m[1], m[2], +m[3]);
   if (p === '/api/art.json') return url.searchParams.get('all') ? libData(env) : studioData(url, env);
   if (p === '/api/license' && REQ.method === 'POST') return license(REQ, env);
   if (p === '/api/verses') return verses(url, env);
