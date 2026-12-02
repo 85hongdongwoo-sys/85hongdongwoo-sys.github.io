@@ -282,12 +282,12 @@ var PK = (function () {
       R.forEach(function (r, i) { q = q.then(function () {
         msg('Cutting ratio ' + (i + 1) + ' / 7', '비율 파일 만드는 중 ' + (i + 1) + ' / 7', '比率ファイルを作成中 ' + (i + 1) + ' / 7');
         var a = land ? r[2] / r[1] : r[1] / r[2], cw = CW, ch = Math.round(CW / a); if (ch > CH) { ch = CH; cw = Math.round(CH * a); }
-        var c = document.createElement('canvas'); c.width = cw; c.height = ch; c.getContext('2d').drawImage(big, Math.round((CW - cw) / 2), Math.round((CH - ch) / 2), cw, ch, 0, 0, cw, ch);
+        var c = document.createElement('canvas'); c.width = cw; c.height = ch; var fy = w.fy == null ? 0.5 : w.fy; c.getContext('2d').drawImage(big, Math.round((CW - cw) / 2), Math.round((CH - ch) * fy), cw, ch, 0, 0, cw, ch);
         return toBlob(c).then(function (bl) { c.width = c.height = 1; zip.file(base + '_' + r[0] + (land ? '_landscape' : '_portrait') + '_' + cw + 'x' + ch + '.jpg', bl); });
       }); });
       return q.then(function () { msg('Saving the original 7 / 7', '원본 파일 만드는 중 7 / 7', '原画ファイルを作成中 7 / 7'); return toBlob(big); }).then(function (bl) {
         zip.file(base + '_original_' + CW + 'x' + CH + '.jpg', bl); big.width = big.height = 1;
-        zip.file('README.txt', (w.a + ', ' + w.t + ' (' + w.d + ')\r\nImage: National Gallery of Art, Washington (Open Access)\r\nPrepared by Arttrip Studio - arttripstudio.com\r\n\r\n2x3: 4x6, 8x12, 12x18, 16x24, 20x30, 24x36 in\r\n3x4: 6x8, 9x12, 12x16, 18x24 in\r\n4x5: 8x10, 16x20 in\r\n5x7: 5x7, 10x14 in\r\nISO-A: A5, A4, A3, A2, A1\r\n11x14: 11x14, 22x28 in\r\noriginal: the whole painting, uncropped\r\n'));
+        zip.file('README.txt', (w.a + ', ' + w.t + ' (' + w.d + ')\r\nImage: National Gallery of Art, Washington (Open Access)\r\nPrepared by Arttrip Studio - arttripstudio.com\r\n\r\nLargest sharp print (150 dpi): about ' + Math.floor(Math.max(CW, CH) / 150) + ' in / ' + Math.round(Math.max(CW, CH) / 150 * 2.54) + ' cm on the long side\r\n2x3: 4x6, 8x12, 12x18, 16x24, 20x30, 24x36 in\r\n3x4: 6x8, 9x12, 12x16, 18x24 in\r\n4x5: 8x10, 16x20 in\r\n5x7: 5x7, 10x14 in\r\nISO-A: A5, A4, A3, A2, A1\r\n11x14: 11x14, 22x28 in\r\noriginal: the whole painting, uncropped\r\n'));
         msg('Packing the ZIP…', 'ZIP으로 묶는 중…', 'ZIPにまとめています…');
         return zip.generateAsync({ type: 'blob', compression: 'STORE' });
       }).then(function (z) {
