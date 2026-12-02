@@ -9,7 +9,7 @@ var CAL2 = (function () {
   function loadFonts() {
     if (fontData) return Promise.resolve(fontData);
     return Promise.all(FONTS.map(function (f) {
-      return fetch('/fonts/pdf/' + f[0]).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
+      return fetch('/fonts/pdf/' + f[0]).then(function (r) { if (!r.ok) throw new Error('font'); return r.arrayBuffer(); }).then(function (b) {
         var u = new Uint8Array(b), s = '', i; for (i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
         return btoa(s);
       });
@@ -25,13 +25,13 @@ var CAL2 = (function () {
   function palette(im) {
     var c = document.createElement('canvas'), n = 48; c.width = n; c.height = n; var x = c.getContext('2d'), img = new Image();
     return new Promise(function (res) {
-      img.onload = function () {
+      img.onload = function () { try {
         x.drawImage(img, 0, 0, n, n); var d = x.getImageData(0, 0, n, n).data, bins = {}, i;
         for (i = 0; i < d.length; i += 4) { var hsl = rgb2hsl(d[i], d[i + 1], d[i + 2]); if (hsl[1] < 0.18 || hsl[2] < 0.12 || hsl[2] > 0.9) continue; var k = Math.round(hsl[0] * 18) % 18; (bins[k] = bins[k] || []).push(hsl); }
         var best = null, bw = 0; for (var k2 in bins) { var b = bins[k2], w = b.reduce(function (a, h) { return a + h[1]; }, 0); if (w > bw) { bw = w; best = b; } }
         var h = best ? best.reduce(function (a, v) { return a + v[0]; }, 0) / best.length : 0.68, s = best ? Math.min(0.55, best.reduce(function (a, v) { return a + v[1]; }, 0) / best.length) : 0.35;
         res({ acc: hsl2rgb(h, Math.max(0.28, s), 0.3), tint: hsl2rgb(h, Math.min(0.45, s), 0.95), mid: hsl2rgb(h, Math.max(0.2, s * 0.7), 0.62) });
-      };
+      } catch (e) { res({ acc: [52, 58, 120], tint: [240, 241, 250], mid: [140, 146, 196] }); } };
       img.onerror = function () { res({ acc: [52, 58, 120], tint: [240, 241, 250], mid: [140, 146, 196] }); };
       img.src = im.d;
     });
@@ -58,10 +58,10 @@ var CAL2 = (function () {
   }
   function mini(p, Y, m, x, y, w, col, hmax) { // small month for empty grid cells
     if (m < 0) { m = 11; Y--; } if (m > 11) { m = 0; Y++; }
-    var f = new Date(Y, m, 1).getDay(), n = new Date(Y, m + 1, 0).getDate(), cw = w / 7, nr = Math.ceil((f + n) / 7), st = Math.min(2.5, ((hmax || 20) - 7.5) / Math.max(1, nr - 1));
-    p.setFont('ms', 'bold'); p.setFontSize(5.2); p.setTextColor(col[0], col[1], col[2]); p.text(MON[m].toUpperCase() + ' ' + Y, x + w / 2, y, { align: 'center' });
+    var f = new Date(Y, m, 1).getDay(), n = new Date(Y, m + 1, 0).getDate(), cw = w / 7, nr = Math.ceil((f + n) / 7), st = Math.min(2.5, ((hmax || 20) - 7) / Math.max(1, nr - 1));
+    p.setFont('ms', 'bold'); p.setFontSize(5.2); p.setTextColor(col[0], col[1], col[2]); p.text(MON[m].toUpperCase() + ' ' + Y, x + w / 2, y + 2.4, { align: 'center' });
     p.setFont('ms', 'normal'); p.setFontSize(4.4); p.setTextColor(120, 120, 128);
-    for (var i = 0; i < 7; i++) p.text('SMTWTFS'[i], x + cw * i + cw / 2, y + 3, { align: 'center' });
+    for (var i = 0; i < 7; i++) p.text('SMTWTFS'[i], x + cw * i + cw / 2, y + 4.3, { align: 'center' });
     for (var d = 1; d <= n; d++) { var k = f + d - 1; p.text(String(d), x + cw * (k % 7) + cw / 2, y + 6 + st * Math.floor(k / 7), { align: 'center' }); }
   }
 
@@ -77,8 +77,8 @@ var CAL2 = (function () {
       p.addImage(a.d, a.f, ix, iy, f[0], f[1]);
       var ty = iy + f[1] + 26;
       p.setTextColor(c0.acc[0], c0.acc[1], c0.acc[2]); p.setFont('cg', 'bold'); p.setFontSize(58); p.text(String(Y), W / 2, ty, { align: 'center' });
-      p.setFont('cg', 'italic'); p.setFontSize(24); p.setTextColor(40, 40, 48); p.text(meta.who || '', W / 2, ty + 12, { align: 'center' });
-      p.setFont('ms', 'normal'); p.setFontSize(7.5); p.setTextColor(110, 110, 120); spaced(p, (meta.sub || 'A YEAR OF MASTERPIECES').toUpperCase(), W / 2, ty + 21, 0.9, 'center');
+      p.setFont('cg', 'italic'); p.setFontSize(24); p.setTextColor(40, 40, 48); p.text(meta.who || '', W / 2, ty + 16, { align: 'center' });
+      p.setFont('ms', 'normal'); p.setFontSize(7.5); p.setTextColor(110, 110, 120); spaced(p, (meta.sub || 'A YEAR OF MASTERPIECES').toUpperCase(), W / 2, ty + 25, 0.9, 'center');
       p.setFontSize(6); p.setTextColor(150, 150, 158); p.text('arttripstudio.com', W / 2, H - 8, { align: 'center' });
       // ----- months -----
       for (var m = 0; m < 12; m++) {
@@ -87,7 +87,7 @@ var CAL2 = (function () {
         p.addImage(im.d, im.f, x0, y0, ff[0], ff[1]);
         // caption
         p.setFont('cg', 'italic'); p.setFontSize(9.5); p.setTextColor(50, 50, 58);
-        var cap = p.splitTextToSize(w0.t || '', W - 2 * M); p.text(cap.slice(0, 1), W / 2, M + ih + 2.5, { align: 'center' });
+        var cap = p.splitTextToSize(w0.t || '', W - 2 * M); p.text(cap.length > 1 ? cap[0].replace(/[\s,;:]*$/, '') + '…' : cap[0] || '', W / 2, M + ih + 2.5, { align: 'center' });
         p.setFont('ms', 'normal'); p.setFontSize(6.2); p.setTextColor(125, 125, 135); p.text([w0.a, w0.d].filter(Boolean).join(' · '), W / 2, M + ih + 6.5, { align: 'center' });
         // month header
         var hy = M + ih + 19;
@@ -107,9 +107,8 @@ var CAL2 = (function () {
           if (hol) { p.setFont('ms', 'normal'); p.setFontSize(4.6); p.setTextColor(pc.acc[0], pc.acc[1], pc.acc[2]); p.text(p.splitTextToSize(hol.join(' / '), cw - 2.4).slice(0, 2), cx + 1.3, cy + rh - (p.splitTextToSize(hol.join(' / '), cw - 2.4).length > 1 ? 3.6 : 1.6)); }
         }
         // previous / next month in empty cells
-        var empties = []; for (var e = 0; e < first; e++) empties.push(e); for (var e2 = first + days; e2 < rows * 7; e2++) empties.push(e2);
-        if (first >= 2) { mini(p, Y, m - 1, gx + 1.5, gy + hh + 3.2, cw - 3, pc.acc, rh); if (first >= 3) mini(p, Y, m + 1, gx + cw + 1.5, gy + hh + 3.2, cw - 3, pc.acc, rh); }
-        else if (rows * 7 - (first + days) >= 2) { var lk = rows * 7 - 2; mini(p, Y, m - 1, gx + cw * (lk % 7) + 1.5, gy + hh + rh * Math.floor(lk / 7) + 3.2, cw - 3, pc.acc, rh); mini(p, Y, m + 1, gx + cw * ((lk + 1) % 7) + 1.5, gy + hh + rh * Math.floor(lk / 7) + 3.2, cw - 3, pc.acc, rh); }
+        if (first >= 2) { mini(p, Y, m - 1, gx + 1.5, gy + hh, cw - 3, pc.acc, rh); mini(p, Y, m + 1, gx + cw + 1.5, gy + hh, cw - 3, pc.acc, rh); }
+        else if (rows * 7 - (first + days) >= 2) { var lk = rows * 7 - 2; mini(p, Y, m - 1, gx + cw * (lk % 7) + 1.5, gy + hh + rh * Math.floor(lk / 7), cw - 3, pc.acc, rh); mini(p, Y, m + 1, gx + cw * ((lk + 1) % 7) + 1.5, gy + hh + rh * Math.floor(lk / 7), cw - 3, pc.acc, rh); }
         p.setFont('ms', 'normal'); p.setFontSize(5.5); p.setTextColor(160, 160, 168); p.text('arttripstudio.com', W / 2, H - 5.5, { align: 'center' });
       }
       return p;
