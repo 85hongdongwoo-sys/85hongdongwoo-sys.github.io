@@ -316,6 +316,9 @@ ${pages > 1 ? `<nav class="pager">${page > 1 ? `<a href="${qs({ p: page - 1 })}"
 
 // ---------- product page (store-style: gallery + buy box, long detail section, more products) ----------
 export const PD_CSS = `<style>
+.tips{list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:10px}.tips li{position:relative;padding:12px 14px 12px 40px;background:#fff;border:1px solid var(--line);border-radius:12px;line-height:1.55;overflow-wrap:anywhere}.tips li:before{content:'✓';position:absolute;left:14px;top:12px;color:var(--acc);font-weight:700}.tips a{color:var(--acc);text-decoration:underline}
+.pdd .tab{max-width:760px;margin:14px auto 0;padding:12px 14px;background:var(--soft);border-radius:12px;line-height:1.55}
+#pd-print,#pd-terms{scroll-margin-top:130px}
 .pd{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:44px;align-items:start;margin-bottom:28px}
 .pdg{min-width:0}.pdm{position:relative;aspect-ratio:4/3;background:var(--soft);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .pdm>.sl{position:absolute;inset:0;display:none;align-items:center;justify-content:center}.pdm>.sl.on{display:flex}
@@ -388,7 +391,7 @@ function pdInfo(it, lang, c) {
   const n = (it.w || []).length, z = it.pz || {}, nc = it.nc || (it.key || []).length || 20;
   const sizes = Array.isArray(it.sz) && it.sz.length ? it.sz : isArt(it) ? ['8×10 in', '11×14 in', 'A4'] : it.ch === 'dp1' ? [tx('Tablet, landscape (GoodNotes, Notability)', '태블릿 가로형 (굿노트·노타빌리티)', 'タブレット横向き（GoodNotes・Notability）')] : it.ch === 'pw1' ? ['Letter', 'A4', 'A5'] : it.ch === 'stk1' ? [tx('Digital (GoodNotes)', '디지털 (굿노트)', 'デジタル（GoodNotes）'), 'Letter', 'A4', 'Cricut Print Then Cut', 'Silhouette'] : it.k === 'wb' ? ['Letter'] : it.k === 'prints' ? ['A4', 'Letter', 'A3'] : it.k === 'pbn' ? ['A4', 'Letter', 'A3', 'A2'] : it.k === 'budget' ? [] : ['A4', 'Letter'];
   const years = ['cal', 'planner', 'budget'].includes(it.k);
-  const contents = {
+  let contents = {
     cal: tx(`${n} works · cover + 12 months`, `명화 ${n}점 · 표지 + 12달`, `名画${n}点・表紙＋12か月`),
     planner: tx(`${n} works · year, monthly & weekly pages`, `명화 ${n}점 · 연간·월간·주간 페이지`, `名画${n}点・年間・月間・週間ページ`),
     prints: tx(`${n} prints, one per page`, `포스터 ${n}장 (한 장에 한 점)`, `プリント${n}枚（1ページ1点）`),
@@ -400,6 +403,8 @@ function pdInfo(it, lang, c) {
     pbn: tx(`2 pages · ${nc} colours`, `2장 · ${nc}색`, `2枚・${nc}色`),
     budget: tx(`${n} works · 12 monthly sheets`, `명화 ${n}점 · 12달 시트`, `名画${n}点・12か月シート`),
   }[it.k] || '';
+  const pgM = it.k === 'wb' && !isArt(it) && /\((\d[\d,]*) pages?\)/i.exec((it.en && it.en.name) || '');
+  if (pgM) contents = tx(`${pgM[1]} printable pages${it.ans ? ', answer key included' : ''}`, `인쇄용 ${pgM[1]}쪽${it.ans ? ', 정답 포함' : ''}`, `印刷用${pgM[1]}ページ${it.ans ? '・解答つき' : ''}`);
   const tag = {
     pbn: tx('Paint it with the acrylics you already own', '집에 있는 아크릴 물감으로 바로 그려요', '手持ちのアクリル絵の具でそのまま描けます'),
     kids: tx('Print it, colour it, print it again', '인쇄해서 바로, 몇 번이든 다시', '印刷してすぐ、何度でも'),
@@ -425,7 +430,7 @@ function pdInfo(it, lang, c) {
   const chips = [contents, sizes.length ? sizes.join(' · ') : '', years ? '2027–2030' : '', tx('Instant download', '즉시 다운로드', 'すぐにダウンロード')].filter(Boolean);
   const dl = tx('Pay with card, Apple Pay or Google Pay; no account needed.', '카드, Apple Pay, Google Pay로 결제해요. 회원가입은 필요 없어요.', 'カード、Apple Pay、Google Payでお支払いできます。会員登録は不要です。');
   const dl2 = tx('The download page opens right after payment. The license key in your receipt email lets you download again later.', '결제가 끝나면 바로 다운로드 페이지가 열려요. 영수증 메일의 라이선스 키로 나중에 다시 받을 수 있어요.', 'お支払い後すぐにダウンロードページが開きます。領収書メールのライセンスキーで後から再ダウンロードできます。');
-  const pick = sizes.length ? tx(`Choose your paper size (${sizes.join(', ')})${years ? ' and the year' : ''}; the PDF is made right in your browser.`, `용지 크기(${sizes.join(', ')})${years ? '와 연도' : ''}를 고르면 브라우저에서 바로 PDF가 만들어져요.`, `用紙サイズ（${sizes.join('、')}）${years ? 'と年' : ''}を選ぶと、ブラウザでPDFが作成されます。`) : tx('Choose the year, your currency and language, then download the spreadsheet.', '연도와 화폐, 언어를 골라 스프레드시트를 받아요.', '年・通貨・言語を選んでスプレッドシートをダウンロードします。');
+  const pick = it.k === 'wb' && Array.isArray(it.sz) && it.sz.length && it.ch !== 'ftv1' ? tx(`Download the file: it already contains the pages for ${it.sz.join(', ')}. Print the pages for your paper at 100% (actual size).`, `파일을 내려받으세요. ${it.sz.join(', ')}용 페이지가 모두 들어 있어요. 내 용지에 맞는 페이지를 100%(실제 크기)로 인쇄하세요.`, `ファイルをダウンロードしてください。${it.sz.join('、')}用のページがすべて入っています。お使いの用紙用のページを100%（実際のサイズ）で印刷します。`) : sizes.length ? tx(`Choose your paper size (${sizes.join(', ')})${years ? ' and the year' : ''}; the PDF is made right in your browser.`, `용지 크기(${sizes.join(', ')})${years ? '와 연도' : ''}를 고르면 브라우저에서 바로 PDF가 만들어져요.`, `用紙サイズ（${sizes.join('、')}）${years ? 'と年' : ''}を選ぶと、ブラウザでPDFが作成されます。`) : tx('Choose the year, your currency and language, then download the spreadsheet.', '연도와 화폐, 언어를 골라 스프레드시트를 받아요.', '年・通貨・言語を選んでスプレッドシートをダウンロードします。');
   const last = {
     pbn: tx('Print page 1 at 100% on acrylic paper, or transfer it to canvas (see below), then paint by the numbers.', '1쪽 도안을 100% 크기로 아크릴 전용지에 인쇄하거나 캔버스에 옮겨(아래 방법 참고) 번호대로 칠하세요.', '1ページ目を100%でアクリル用紙に印刷するか、キャンバスに写して（下記参照）番号どおりに塗ります。'),
     cards: tx('Print on card stock (about 200–300 g/m²) and cut along the crop marks.', '200~300g 정도의 두꺼운 종이에 인쇄하고 재단선을 따라 자르세요.', '200〜300g/m²ほどの厚紙に印刷し、トンボに沿って切ります。'),
@@ -457,10 +462,38 @@ function pdInfo(it, lang, c) {
     it.ch === 'stk1' && [tx('What paper size is it?', '용지 크기는요?', '用紙サイズは？'), tx('Separate sheets for US Letter and A4 are included, plus Cricut Print Then Cut and Silhouette cutting sheets. Print at 100% (actual size).', '미국 레터용과 A4용 시트, 크리컷 Print Then Cut·실루엣 커팅 시트가 따로 들어 있어요. 100%(실제 크기)로 인쇄하세요.', 'USレター用とA4用のシート、Cricut Print Then Cut・シルエット用のカットシートが別々に入っています。100%（実際のサイズ）で印刷してください。')],
     it.k === 'wb' && it.ch !== 'stk1' && Array.isArray(it.sz) && [tx('What paper size is it?', '용지 크기는요?', '用紙サイズは？'), tx(`Included: ${it.sz.join(', ')}. Print the pages for your paper at 100% (actual size); a size marked “fit to page” prints on that paper with the “fit to page” option.`, `포함: ${it.sz.join(', ')}. 내 용지용 페이지를 100%(실제 크기)로 인쇄하세요. “fit to page”라고 적힌 크기는 인쇄 창에서 “용지에 맞춤”을 고르면 돼요.`, `収録: ${it.sz.join('、')}。お使いの用紙用のページを100%（実際のサイズ）で印刷してください。「fit to page」とある用紙は「用紙に合わせる」で印刷できます。`)],
     it.k === 'wb' && it.ch !== 'stk1' && !Array.isArray(it.sz) && [tx('What paper size is it?', '용지 크기는요?', '用紙サイズは？'), tx('US Letter. On A4 paper choose “fit to page” in the print dialog.', '미국 레터 크기예요. A4 용지라면 인쇄 창에서 “용지에 맞춤”을 고르세요.', 'USレターです。A4用紙の場合は印刷画面で「用紙に合わせる」を選んでください。')],
-    [tx('What can I use it for?', '어디까지 쓸 수 있나요?', 'どこまで使えますか？'), tx('Personal use and small-shop projects. Please do not resell or share the files themselves.', '개인 용도와 소량 판매 굿즈 제작에 쓸 수 있어요. 파일 자체를 다시 팔거나 공유하는 것은 안 돼요.', '個人利用と小規模な物販制作に使えます。ファイルそのものの再販・共有はご遠慮ください。')],
+    [tx('What can I use it for?', '어디까지 쓸 수 있나요?', 'どこまで使えますか？'), (UNIV(it) ? tx('Personal, classroom and homeschool use: print as many copies as your home or your own class needs. Please do not resell or share the files themselves.', '개인·교실·홈스쿨에서 쓸 수 있어요. 집이나 내 반에서 필요한 만큼 인쇄하세요. 파일 자체를 다시 팔거나 공유하는 것은 안 돼요.', '個人・教室・ホームスクールで使えます。ご家庭や担当クラスで必要な分だけ印刷できます。ファイルそのものの再販・共有はご遠慮ください。') : tx('Personal use and small-shop projects. Please do not resell or share the files themselves.', '개인 용도와 소량 판매 굿즈 제작에 쓸 수 있어요. 파일 자체를 다시 팔거나 공유하는 것은 안 돼요.', '個人利用と小規模な物販制作に使えます。ファイルそのものの再販・共有はご遠慮ください。'))],
+    it.k !== 'budget' && [tx('Can a print shop print it for me?', '인쇄소에 맡겨도 되나요?', '印刷店に頼めますか？'), tx('Yes. Take or email the PDF to a copy shop such as Staples, Office Depot or FedEx Office for color copies, cardstock or spiral binding. Ask for “actual size” (100%).', '네. PDF를 동네 인쇄소나 킨코스에 가져가거나 보내면 컬러 인쇄, 두꺼운 종이, 스프링 제본까지 할 수 있어요. “100%(실제 크기)”로 인쇄해 달라고 말씀하세요.', 'はい。PDFをキンコーズなどの印刷店やコンビニのマルチコピー機で印刷できます。カラー、厚紙、製本も可能です。「100%（実際のサイズ）」で印刷してください。')],
+    [tx('Can I get a refund?', '환불되나요?', '返金できますか？'), tx('Because the files are delivered instantly, all sales are final. If a file will not open, prints wrong or is missing pages, email hello@arttripstudio.com and we will fix it or send a replacement.', '파일이 바로 전달되는 디지털 상품이라 환불은 되지 않아요. 파일이 열리지 않거나, 인쇄가 잘못되거나, 페이지가 빠져 있다면 hello@arttripstudio.com 으로 알려 주세요. 고쳐 드리거나 새 파일을 보내 드려요.', 'すぐにお届けするデジタル商品のため、返金はできません。ファイルが開かない、正しく印刷されない、ページが足りない場合は hello@arttripstudio.com までご連絡ください。修正版または交換ファイルをお送りします。')],
   ].filter(Boolean);
+  // printing tips (competitor listings all carry these; ours are specific to the product type)
+  const sl = it.s || '', paperKind = it.ch === 'stk1' ? 'sticker' : isArt(it) ? 'art' : /^(fc1|grt1)$/.test(it.ch || '') || /flash-card|greeting-card|invitation|place-card|gift-tag/.test(sl) ? 'card' : /colou?r|cbn|mandala/.test(sl) || it.k === 'color' ? 'color' : 'plain';
+  const paper = {
+    sticker: tx('Paper: printable sticker paper (matte or glossy vinyl) for stickers; plain paper is fine for a test print first.', '용지: 스티커는 인쇄용 스티커 용지(무광·유광 비닐)에 인쇄하세요. 먼저 일반 용지로 시험 인쇄해 보면 좋아요.', '用紙：ステッカーは印刷用ステッカー用紙（マット・グロス）に。まず普通紙で試し刷りすると安心です。'),
+    art: tx('Paper: heavy matte paper or photo paper gives the richest colors; a print shop can print larger sizes.', '용지: 두꺼운 무광지나 사진용지에 인쇄하면 색이 가장 좋아요. 큰 크기는 인쇄소에 맡기세요.', '用紙：厚手のマット紙や写真用紙だと色がきれいに出ます。大きいサイズは印刷店へ。'),
+    card: tx('Paper: cardstock (65–110 lb, about 175–300 g/m²) so the cards stand up to handling.', '용지: 카드가 튼튼하도록 두꺼운 종이(약 175~300g)에 인쇄하세요.', '用紙：カードが丈夫になるよう厚紙（約175〜300g/m²）に印刷します。'),
+    color: tx('Paper: plain paper works for colored pencils; use cardstock (65–110 lb, about 175–300 g/m²) for markers so they do not bleed through.', '용지: 색연필은 일반 용지로 충분해요. 마커를 쓴다면 번지지 않게 두꺼운 종이(약 175~300g)를 쓰세요.', '用紙：色鉛筆なら普通紙で十分。マーカーを使うなら裏移りしない厚紙（約175〜300g/m²）がおすすめです。'),
+    plain: tx('Paper: ordinary printer paper (20–24 lb, about 75–90 g/m²) is all you need; heavier paper feels nicer for pages you keep.', '용지: 일반 프린터 용지(75~90g)면 충분해요. 오래 쓸 페이지는 조금 두꺼운 종이가 더 좋아요.', '用紙：普通のコピー用紙（75〜90g/m²）で十分です。長く使うページは少し厚めの紙が快適です。'),
+  }[paperKind];
+  const bound = it.f === 'wb-life' && !isArt(it) && it.ch !== 'stk1' && it.ch !== 'dp1';
+  const tips = it.k === 'budget' || it.ch === 'ftv1' || it.ch === 'dp1' ? [] : [
+    tx('Print at 100% or “Actual size”, not “Shrink to fit”, so lines and boxes keep their size.', '“100%” 또는 “실제 크기”로 인쇄하세요. “크기에 맞게 축소”를 고르면 칸과 선이 작아져요.', '「100%」または「実際のサイズ」で印刷してください。「縮小して印刷」だと枠や線が小さくなります。'),
+    paper,
+    bound && tx('Keep it together: hole-punch the pages for a binder, or ask a copy shop for spiral binding.', '묶어서 쓰려면 구멍을 뚫어 바인더에 끼우거나, 인쇄소에서 스프링 제본을 하세요.', 'まとめて使うなら穴をあけてバインダーへ。印刷店でリング製本もできます。'),
+    tx('Print only the pages you need, and print them again whenever you run out.', '필요한 페이지만 골라 인쇄하고, 다 쓰면 언제든 다시 인쇄하세요.', '必要なページだけ印刷し、なくなったらいつでも印刷し直せます。'),
+    tx('Saving ink: choose “draft” or grayscale for practice copies.', '잉크 절약: 연습용은 “초안” 모드나 흑백으로 인쇄하세요.', 'インク節約：練習用は「下書き」モードやモノクロで。'),
+    tx('Colors on paper can look slightly different from your screen, depending on the printer and paper.', '프린터와 용지에 따라 종이에 인쇄된 색이 화면과 조금 다를 수 있어요.', 'プリンターや用紙によって、印刷した色が画面と少し違って見えることがあります。'),
+  ].filter(Boolean);
+  const tablet = UNIV(it) && !isArt(it) && !/^(stk1|dp1|ftv1)$/.test(it.ch || '') ? (paperKind === 'color'
+    ? tx('Prefer to color on a tablet? Import the PDF pages into Procreate, GoodNotes or another drawing app and color with a stylus.', '태블릿에서 색칠하고 싶다면 PDF 페이지를 프로크리에이트나 굿노트 같은 앱에 불러와 펜으로 칠하세요.', 'タブレットで塗りたい場合は、PDFのページをProcreateやGoodNotesなどのアプリに読み込んでペンで塗れます。')
+    : tx('Prefer paperless? Open the PDF in GoodNotes, Notability, Noteshelf or Xodo and write on the pages with a stylus.', '종이 없이 쓰고 싶다면 굿노트, 노타빌리티, 노트쉘프, Xodo 같은 앱에서 PDF를 열고 펜으로 바로 쓰세요.', '紙を使わないなら、GoodNotes・Notability・Noteshelf・XodoなどでPDFを開き、ペンで直接書き込めます。')) : '';
+  const terms = [
+    UNIV(it) ? tx('License: personal, classroom and homeschool use. Do not resell, share or upload the files.', '이용 범위: 개인·교실·홈스쿨. 파일을 다시 팔거나 공유·업로드하면 안 돼요.', 'ご利用範囲：個人・教室・ホームスクール。ファイルの再販・共有・アップロードはできません。') : tx('License: personal use and small-shop projects. Do not resell, share or upload the files.', '이용 범위: 개인 용도와 소량 판매 굿즈 제작. 파일을 다시 팔거나 공유·업로드하면 안 돼요.', 'ご利用範囲：個人利用と小規模な物販制作。ファイルの再販・共有・アップロードはできません。'),
+    tx('Designed by Arttrip Studio. Download again any time with the license key in your receipt email.', '아트트립 스튜디오가 만들었어요. 영수증 메일의 라이선스 키로 언제든 다시 받을 수 있어요.', 'Arttrip Studio制作。領収書メールのライセンスキーでいつでも再ダウンロードできます。'),
+    tx('All sales are final, but a file that does not work is always fixed or replaced: hello@arttripstudio.com.', '환불은 되지 않지만, 문제가 있는 파일은 꼭 고쳐 드리거나 새로 보내 드려요: hello@arttripstudio.com', '返金はできませんが、不具合のあるファイルは必ず修正または交換します：hello@arttripstudio.com'),
+  ];
   if (it.ch === 'ftv1') return ftvInfo(it, tx, dl, dl2, faq);
-  return { sizes, years, contents, tag, facts, chips, steps, who, faq };
+  return { sizes, years, contents, tag, facts, chips, steps, who, faq, tips, tablet, terms };
 }
 
 // Frame TV art sets (ch ftv1): screen files, not printables
@@ -573,15 +606,17 @@ export async function pkPage(lang, env, slug, h) {
   const pbnKey = it.k === 'pbn' && it.key ? `<h3 style="margin-top:34px">${ko ? `색 번호표 (${it.key.length}색) — 회사별 가장 비슷한 물감 이름·번호` : ja ? `色番号表（${it.key.length}色）— メーカー別の絵の具名` : `Colour key (${it.key.length} colours) — closest tube name and number by brand`}</h3><p style="text-align:center"><button class="pill ghost" type="button" onclick="var w=window.open('','_blank');w.document.write('<html><head><meta charset=utf-8><title>'+document.title+'</title><style>body{font:13px system-ui,sans-serif;margin:24px}table{width:100%;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #ddd;text-align:left}span{display:inline-block;width:34px;height:20px;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body><h2>'+document.querySelector('h1').innerText+'</h2>'+document.getElementById('ckey').innerHTML+'</body></html>');w.document.close();w.focus();setTimeout(function(){w.print()},300)">${ko ? '🖨 색 번호표 인쇄하기' : ja ? '🖨 色番号表を印刷' : '🖨 Print the colour key'}</button></p><div id="ckey" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:520px;background:#fff"><thead><tr style="text-align:left;border-bottom:2px solid #ddd"><th style="padding:6px">No.</th><th></th><th style="padding:6px">Liquitex BASICS</th><th style="padding:6px">Winsor &amp; Newton Galeria</th></tr></thead><tbody>${it.key.map((q, i) => `<tr style="border-bottom:1px solid #eee"><td style="padding:6px;font-weight:700">${i + 1}</td><td style="padding:6px"><span style="display:inline-block;width:34px;height:20px;border-radius:4px;background:rgb(${esc(q[2])})"></span></td><td style="padding:6px">${q[3] ? `<b>${esc(q[3])}</b><br><span class="small">${ko ? '섞기: ' : ja ? '混色: ' : 'Mix: '}${esc(ko ? q[0].replace(/White$/, '흰색') : ja ? q[0].replace(/White$/, '白') : q[0])}</span>` : esc(q[0])}</td><td style="padding:6px">${q[4] ? `<b>${esc(q[4])}</b><br><span class="small">${ko ? '섞기: ' : ja ? '混色: ' : 'Mix: '}${esc(ko ? q[1].replace(/White$/, '흰색') : ja ? q[1].replace(/White$/, '白') : q[1])}</span>` : esc(q[1])}</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:8px">${ko ? '굵은 글씨는 가장 비슷한 물감의 튜브 이름과 번호예요. 더 비슷하게 칠하려면 \'섞기\'의 번호 물감을 섞으세요. 흰색은 Titanium White예요.' : ja ? '太字はいちばん近い絵の具のチューブ名と番号です。より近づけたいときは「混色」の番号の絵の具を混ぜてください。白はTitanium Whiteです。' : 'Bold = the closest tube by name and number. For a closer match, mix the numbered colours under Mix. White = Titanium White.'}</p>` : '';
 
   const more = await moreProducts(env, it, lang);
-  const tabs = [['pd-about', tx('Details', '상품 설명', '商品説明')], [inside || pbnKey ? 'pd-inside' : '', tx('What’s inside', '구성', '内容')], ['pd-use', tx('How to use', '사용 방법', '使い方')], ['pd-faq', tx('FAQ', '자주 묻는 질문', 'よくある質問')], [more.length ? 'pd-more' : '', tx('More products', '다른 상품', '他の商品')]].filter((x) => x[0]);
+  const tabs = [['pd-about', tx('Details', '상품 설명', '商品説明')], [inside || pbnKey ? 'pd-inside' : '', tx('What’s inside', '구성', '内容')], ['pd-use', tx('How to use', '사용 방법', '使い方')], [(P.tips || []).length ? 'pd-print' : '', tx('Printing', '인쇄', '印刷')], ['pd-faq', tx('FAQ', '자주 묻는 질문', 'よくある質問')], [more.length ? 'pd-more' : '', tx('More products', '다른 상품', '他の商品')]].filter((x) => x[0]);
   const detail = `<nav class="pdtabs" aria-label="${esc(tx('Product sections', '상품 정보', '商品情報'))}">${tabs.map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join('')}</nav>
 <div class="pdd"><section class="pdh" id="pd-about"><span class="lbl">${esc(k[lang])}</span><h2>${esc(P.tag || c.name)}</h2><p class="nm">${esc(c.name)}</p><div class="chp">${P.chips.map((x) => `<span>${esc(x)}</span>`).join('')}</div></section>
 <section class="lead">${about.map((x) => `<p>${esc(x)}</p>`).join('')}</section>
 ${bigHtml}
 ${inside || pbnKey ? `<section id="pd-inside"><h3>${esc(insideTitle)}</h3>${inside}${pbnKey}</section>` : ''}
 <section id="pd-use"><h3>${esc(tx('How it works', '이렇게 사용해요', 'ご利用の流れ'))}</h3><ol class="stp">${P.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>${P.sizes.length ? `<div class="szrow">${P.sizes.map((s) => `<span>${s}</span>`).join('')}</div>` : ''}${pbnHow}</section>
+${(P.tips || []).length ? `<section id="pd-print"><h3>${esc(tx('Printing tips', '인쇄 팁', '印刷のコツ'))}</h3><ul class="tips">${P.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${P.tablet ? `<p class="tab">📱 ${esc(P.tablet)}</p>` : ''}</section>` : ''}
 ${P.who.length ? `<section><h3>${esc(tx('Who it’s for', '이런 분께 좋아요', 'こんな方におすすめ'))}</h3><ul class="who">${P.who.map((w) => `<li><b>${esc(w.b)}</b><span>${esc(w.s)}</span></li>`).join('')}</ul></section>` : ''}
-<section id="pd-faq" class="faq"><h3>${esc(tx('Questions & answers', '자주 묻는 질문', 'よくある質問'))}</h3>${P.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section></div>
+<section id="pd-faq" class="faq"><h3>${esc(tx('Questions & answers', '자주 묻는 질문', 'よくある質問'))}</h3>${P.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+${(P.terms || []).length ? `<section id="pd-terms"><h3>${esc(tx('Good to know', '알아 두세요', 'ご購入前に'))}</h3><ul class="tips">${P.terms.map((x) => `<li>${esc(x).replace('hello@arttripstudio.com', '<a href="mailto:hello@arttripstudio.com">hello@arttripstudio.com</a>')}</li>`).join('')}</ul><p class="small" style="text-align:center"><a href="${L(lang, '/terms')}">${esc(tx('Terms & refunds', '이용약관·환불', '利用規約・返金'))}</a> · <a href="${L(lang, '/license')}">${esc(tx('License', '이용 범위', 'ご利用範囲'))}</a> · <a href="${L(lang, '/contact')}">${esc(tx('Contact', '문의', 'お問い合わせ'))}</a></p></section>` : ''}</div>
 ${more.length ? `<section id="pd-more" style="scroll-margin-top:130px;padding-top:40px"><div class="sh"><h2>${esc(tx('More products you may like', '함께 보면 좋은 상품', 'あわせて見たい商品'))}</h2><a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(tx('See all', '모두 보기', 'すべて見る'))} →</a></div><div class="pdmore">${more.map((x) => card(x, lang, L, esc)).join('')}</div></section>` : ''}`;
 
   const body = `${MOCK_CSS}${PD_CSS}<section class="wrap sec" style="padding-top:28px"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a> › <a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(k[lang])}</a></nav>
