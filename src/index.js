@@ -208,7 +208,7 @@ async function all(env, sql, ...args) { return (await env.DB.prepare(sql).bind(.
 async function one(env, sql, ...args) { return env.DB.prepare(sql).bind(...args).first(); }
 
 // ---------- pages ----------
-const HERO_HI = 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg/2560px-Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg';
+const HERO_HI = 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg/1920px-Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg';
 async function home(lang, env) {
   const t = T[lang];
   const feat = await all(env, "SELECT * FROM artworks WHERE id IN ('89503','87088','14598','100829','33406','16617','59927','16549') ");
@@ -240,7 +240,7 @@ ${rows}
 ${colStrip(lang)}
 <section class="wrap sec"><div class="sh"><h2>${t.themes}</h2><a href="${L(lang, '/art')}">${t.allArt} (${total}) →</a></div>
 <div class="themes">${counts.map((c) => `<a class="theme" href="${L(lang, '/art/theme/' + c.theme)}"><img src="/img/${covers[c.theme]}.jpg" alt="" loading="lazy"><b>${esc(THEMES[c.theme]?.[lang] || c.theme)}</b><span>${c.n} ${ko ? '점' : ja ? '点' : 'artworks'}</span></a>`).join('')}</div></section>`;
-  const homeLd = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${t.site} — ${t.tagline}`, url: 'https://arttripstudio.com' + L(lang, '/'), primaryImageOfPage: { '@type': 'ImageObject', url: 'https://arttripstudio.com/pi?u=' + encodeURIComponent(HERO_HI), width: 2560, height: 3383, caption: 'Pierre-Auguste Renoir, Two Young Girls at the Piano' }, publisher: { '@type': 'Organization', name: 'Arttrip Studio', url: 'https://arttripstudio.com' } };
+  const homeLd = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${t.site} — ${t.tagline}`, url: 'https://arttripstudio.com' + L(lang, '/'), primaryImageOfPage: { '@type': 'ImageObject', url: 'https://arttripstudio.com/pi?u=' + encodeURIComponent(HERO_HI), width: 1920, height: 2537, caption: 'Pierre-Auguste Renoir, Two Young Girls at the Piano' }, publisher: { '@type': 'Organization', name: 'Arttrip Studio', url: 'https://arttripstudio.com' } };
   return html(layout(lang, { title: `${t.site} — ${t.tagline}`, desc: t.heroSub, path: '/', body, img: '/pi?u=' + encodeURIComponent(HERO_HI), jsonld: homeLd }));
 }
 
