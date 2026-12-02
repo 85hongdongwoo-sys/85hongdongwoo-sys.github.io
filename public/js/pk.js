@@ -262,7 +262,7 @@ var PK = (function () {
   function buildOne(j, btn) {
     var w = j.works[0], b = w.b, W = w.W, H = w.H, ua = navigator.userAgent || '';
     var mobile = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    var cap = mobile ? 4096 * 4096 * (Math.min(W, H) / Math.max(W, H)) : 40e6, s = Math.min(1, Math.sqrt(cap / (W * H)));
+    var s = Math.min(1, (mobile ? 4096 : 7200) / Math.max(W, H), Math.sqrt(40e6 / (W * H)));
     var CW = Math.round(W * s), CH = Math.round(H * s), T = 3600, jobs = [], done = 0;
     for (var y = 0; y < H; y += T) for (var x = 0; x < W; x += T) jobs.push([x, y, Math.min(T, W - x), Math.min(T, H - y)]);
     var big = document.createElement('canvas'); big.width = CW; big.height = CH; var g = big.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, CW, CH);
