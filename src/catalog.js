@@ -585,11 +585,11 @@ function oneInfo(it, tx, dl, dl2) {
   const maxIn = Math.floor(L / 150), maxCm = Math.round(L / 150 * 2.54), in3 = Math.floor(L / 300), cm3 = Math.round(L / 300 * 2.54);
   const sizes = ONE_RATIOS.map((r) => r[0]).concat([tx('Original (uncropped)', '원본 비율(자르지 않음)', '元の比率（トリミングなし）')]);
   const contents = tx('7 high-resolution JPG files: 6 print ratios + the full uncropped painting', '고해상도 JPG 7개: 인쇄 비율 6가지 + 자르지 않은 원본', '高解像度JPG 7点：印刷比率6種＋トリミングなしの原画');
-  const tag = tx('One masterpiece, every frame size, in museum-scan high resolution', '명화 한 점을 모든 액자 크기로, 미술관 스캔 고해상도로', '名画1点をあらゆる額サイズで、美術館スキャンの高解像度で');
+  const tag = tx('One masterpiece, every frame size, in high resolution', '명화 한 점을 모든 액자 크기로, 고해상도로', '名画1点をあらゆる額サイズで、高解像度で');
   const facts = [
     [tx('Format', '형태', '形式'), tx('Digital download: ZIP of JPG files (sRGB)', '디지털 다운로드: JPG 파일 묶음(ZIP, sRGB)', 'デジタルダウンロード：JPGファイルのZIP（sRGB）')],
     [tx('Contents', '구성', '内容'), contents],
-    [tx('Image size', '이미지 크기', '画像サイズ'), tx(`Up to ${px}, made from the museum’s full-resolution scan`, `최대 ${px} (미술관 원본 고해상도 스캔에서 제작)`, `最大 ${px}（美術館の高解像度スキャンから作成）`)],
+    [tx('Image size', '이미지 크기', '画像サイズ'), (w.mu ? tx(`Up to ${px}, made from the museum’s open-content (CC0) image`, `최대 ${px} (미술관이 공개한 고해상도 이미지로 제작)`, `最大 ${px}（美術館が公開した高解像度画像から作成）`) : tx(`Up to ${px}, made from the museum’s full-resolution scan`, `최대 ${px} (미술관 원본 고해상도 스캔에서 제작)`, `最大 ${px}（美術館の高解像度スキャンから作成）`))],
     [tx('Print up to', '인쇄 가능 크기', '印刷できる大きさ'), tx(`${in3} in (${cm3} cm) on the long side at 300 dpi; about ${maxIn} in at 150 dpi`, `300dpi 기준 긴 변 ${cm3}cm, 150dpi 기준 약 ${maxCm}cm`, `300dpiで長辺${cm3}cm、150dpiで約${maxCm}cm`)],
     [tx('Ratios', '비율', '比率'), ONE_RATIOS.map((r) => r[0]).join(' · ') + tx(' + original', ' + 원본', ' ＋ 原画')],
     [tx('Artwork', '작품', '作品'), tx(`${w.a}, ${w.t} (${w.d})`, `${w.ak || w.a}, 「${w.tk || w.t}」 (${w.dk || w.d})`, `${w.aj || w.a}「${w.tj || w.t}」（${w.dj || w.d}）`)],
@@ -599,7 +599,7 @@ function oneInfo(it, tx, dl, dl2) {
   ];
   const chips = [tx('7 JPG files', 'JPG 7개', 'JPG 7点'), tx('6 frame ratios', '액자 비율 6가지', '額の比率6種'), tx(`${in3} in at 300 dpi`, `300dpi ${cm3}cm`, `300dpiで${cm3}cm`), tx('Instant download', '즉시 다운로드', 'すぐにダウンロード')];
   const steps = [dl, dl2,
-    tx('Press the button on the download page: the files are made from the museum’s high-resolution scan in your browser and saved as one ZIP (a large painting takes about a minute).', '다운로드 페이지의 버튼을 누르면 미술관 고해상도 스캔에서 파일이 브라우저 안에서 바로 만들어져 ZIP 하나로 저장돼요(큰 그림은 1분쯤 걸려요).', 'ダウンロードページのボタンを押すと、美術館の高解像度スキャンからブラウザ内でファイルが作られ、ZIPひとつで保存されます（大きな絵は1分ほど）。'),
+    tx('Press the button on the download page: the files are made from the museum’s high-resolution image in your browser and saved as one ZIP (a large painting takes about a minute).', '다운로드 페이지의 버튼을 누르면 미술관 고해상도 이미지에서 파일이 브라우저 안에서 바로 만들어져 ZIP 하나로 저장돼요(큰 그림은 1분쯤 걸려요).', 'ダウンロードページのボタンを押すと、美術館の高解像度画像からブラウザ内でファイルが作られ、ZIPひとつで保存されます（大きな絵は1分ほど）。'),
     tx('Pick the file that matches your frame, print at home or send it to a print shop (Walgreens, CVS, Costco, Staples, Shutterfly), then frame.', '액자 크기에 맞는 파일을 골라 집에서 인쇄하거나 사진 인화점·인쇄소에 맡긴 뒤 액자에 넣으세요.', '額に合うファイルを選び、ご家庭で印刷するか写真店・印刷店に依頼して額に入れます。')];
   const W = (a, b) => ({ b: a, s: b });
   const who = [W(tx('Gallery walls', '갤러리 월', 'ギャラリーウォール'), tx('One famous painting in exactly the size your frame needs.', '내 액자에 딱 맞는 크기로 명화 한 점', '手持ちの額にぴったりの名画を1点')),
@@ -610,7 +610,7 @@ function oneInfo(it, tx, dl, dl2) {
     [tx('Which file fits my frame?', '제 액자에는 어떤 파일이 맞나요?', 'どのファイルが額に合いますか？'), tx(ONE_RATIOS.map(([r]) => `${r}: ${oneSizes(r, L, false)}`).join('; ') + '. The original file keeps the whole painting with nothing cut off.', ONE_RATIOS.map(([r]) => `${r}: ${oneSizes(r, L, true)}`).join(' / ') + '. 원본 파일은 그림을 하나도 자르지 않은 전체 모습이에요.', ONE_RATIOS.map(([r]) => `${r}：${oneSizes(r, L, true)}`).join('／') + '。原画ファイルは絵を一切切らない全体です。')],
     [tx('Will part of the painting be cut off?', '그림이 잘리나요?', '絵が切れますか？'), tx('Each ratio file is trimmed evenly from the centre, so a little of the edge is lost when the ratio differs from the painting. If you want every corner, print the original file and add a mat or white border.', '비율 파일은 가운데를 기준으로 고르게 잘라서, 그림과 비율이 다르면 가장자리가 조금 잘려요. 전부 보이게 하려면 원본 파일을 인쇄하고 매트나 흰 여백을 두세요.', '比率ファイルは中央から均等にトリミングするため、絵と比率が違うと端が少し切れます。全体を残したい場合は原画ファイルを印刷し、マットや白い余白を付けてください。')],
     [tx('How large can I print it?', '얼마나 크게 인쇄할 수 있나요?', 'どこまで大きく印刷できますか？'), tx(`The largest file is ${px}, made from the museum’s full-resolution scan: ${in3} in on the long side at 300 dpi for close viewing, and about ${maxIn} in at 150 dpi for a poster seen from across the room.`, `가장 큰 파일이 ${px}이고 미술관 원본 고해상도 스캔으로 만들었어요. 가까이서 보는 300dpi 기준 긴 변 ${cm3}cm, 멀리서 보는 포스터용 150dpi 기준 약 ${maxCm}cm까지 선명해요.`, `最大のファイルは${px}で、美術館の高解像度スキャンから作っています。近くで見る300dpiで長辺${cm3}cm、離れて見るポスター向けの150dpiで約${maxCm}cmまで鮮明です。`)],
-    [tx('Is the painting in the public domain?', '저작권이 없는 그림인가요?', 'パブリックドメインの絵ですか？'), tx(`Yes. The painting is in the public domain and the ${MU.en} shares its photograph as ${OA}. What you buy is our print-ready preparation: a high-resolution image assembled from the museum’s scan and cut into six standard frame ratios, with this printing guide.`, `네. 그림은 퍼블릭 도메인이고 ${MU.ko}가 사진을 ${OA}로 공개하고 있어요. 이 상품은 미술관 스캔으로 고해상도 이미지를 만들어 액자 비율 6가지로 잘라 바로 인쇄할 수 있게 준비해 드리는 거예요.`, `はい。絵はパブリックドメインで、${MU.ja}が写真を${OA}で公開しています。本商品は、美術館のスキャンから高解像度画像を組み立て、6種の額比率にトリミングしてすぐ印刷できる形に整えたものです。`)],
+    [tx('Is the painting in the public domain?', '저작권이 없는 그림인가요?', 'パブリックドメインの絵ですか？'), tx(`Yes. The painting is in the public domain and the ${MU.en} shares its photograph as ${OA}. What you buy is our print-ready preparation: a high-resolution image prepared from the museum’s photograph and cut into six standard frame ratios, with this printing guide.`, `네. 그림은 퍼블릭 도메인이고, 사진은 ${MU.ko}에서 ${OA}로 공개하고 있어요. 이 상품은 미술관 사진으로 고해상도 이미지를 만들어 액자 비율 6가지로 잘라 바로 인쇄할 수 있게 준비해 드리는 거예요.`, `はい。絵はパブリックドメインで、${MU.ja}が写真を${OA}で公開しています。本商品は、美術館の写真から高解像度画像を用意し、6種の額比率にトリミングしてすぐ印刷できる形に整えたものです。`)],
     [tx('Does it work on my phone?', '휴대폰에서도 받을 수 있나요?', 'スマートフォンでも受け取れますか？'), tx('Yes, but phones limit picture size, so a phone saves a smaller version (about 4,000 px). For the largest files, open the download page on a computer with the license key from your receipt.', '네. 다만 휴대폰은 처리할 수 있는 그림 크기가 작아서 약 4,000픽셀 버전으로 저장돼요. 가장 큰 해상도 파일은 영수증 메일의 라이선스 키로 컴퓨터에서 받아 주세요.', 'はい。ただしスマートフォンは扱える画像サイズが小さいため、約4,000pxの版で保存されます。最大サイズのファイルは領収書メールのキーでパソコンから受け取ってください。')],
     [tx('Can I get a refund?', '환불되나요?', '返金できますか？'), tx('Because the files are delivered instantly, all sales are final. If a file will not open or prints wrong, write to hello@arttripstudio.com and we will fix it.', '즉시 전달되는 파일이라 환불은 되지 않아요. 파일이 열리지 않거나 잘못 인쇄되면 hello@arttripstudio.com 으로 알려 주세요. 꼭 고쳐 드려요.', 'すぐにお届けするファイルのため返金はできません。開けない・正しく印刷できない場合は hello@arttripstudio.com までご連絡ください。必ず対応します。')],
   ];
@@ -621,7 +621,7 @@ function oneInfo(it, tx, dl, dl2) {
     tx('Colours on paper can look slightly different from your screen, depending on the printer and paper.', '프린터와 용지에 따라 종이에 인쇄된 색이 화면과 조금 다를 수 있어요.', 'プリンタや用紙により、印刷の色が画面と少し異なる場合があります。'),
   ];
   const terms = [tx('Download again any time with the license key in your receipt email.', '영수증 메일의 라이선스 키로 언제든 다시 받을 수 있어요.', '領収書メールのライセンスキーでいつでも再ダウンロードできます。'),
-    tx(`Image courtesy ${MU.en} (${OA}). Arttrip Studio is not affiliated with the museum.`, `이미지 제공: ${MU.ko}(${OA}). 아트트립 스튜디오는 미술관과 관련이 없어요.`, `画像提供：${MU.ja}（${OA}）。Arttrip Studioは美術館とは無関係です。`)];
+    tx(`Image courtesy ${MU.en} (${OA}). Arttrip Studio is not affiliated with the museum.`, `이미지 제공: ${MU.ko}, ${OA}. 아트트립 스튜디오는 미술관과 관련이 없어요.`, `画像提供：${MU.ja}、${OA}。Arttrip Studioは美術館とは無関係です。`)];
   return { sizes, years: false, contents, tag, facts, chips, steps, who, faq, tips, tablet: '', terms };
 }
 
