@@ -320,7 +320,7 @@ export const PD_CSS = `<style>
 .pdd .tab{max-width:760px;margin:14px auto 0;padding:12px 14px;background:var(--soft);border-radius:12px;line-height:1.55}
 #pd-print,#pd-terms{scroll-margin-top:130px}
 .pd{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:44px;align-items:start;margin-bottom:28px}
-.pdg{min-width:0}.pdm{position:relative;aspect-ratio:4/3;background:var(--soft);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.pdg{min-width:0}.pdm{position:relative;aspect-ratio:1/1;background:var(--soft);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .pdm>.sl{position:absolute;inset:0;display:none;align-items:center;justify-content:center}.pdm>.sl.on{display:flex}
 .pdm>.sl>img{width:100%;height:100%;object-fit:contain;display:block}.pdm>.sl>.mk{border-radius:0;height:100%;aspect-ratio:auto}
 .pdm .cap{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:99px;padding:4px 11px;font-size:12px;color:var(--ink);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
