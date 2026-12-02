@@ -1,78 +1,6 @@
 {
   "queue": [
     {
-      "book": "winter",
-      "id": "w05",
-      "title": "Ice Skating",
-      "fact": "Ice skates were first made from animal bones long ago.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s05",
-      "title": "Saturn's Rings",
-      "fact": "Saturn's rings are made of billions of pieces of ice and rock.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u06",
-      "title": "Sparkling Pond",
-      "fact": "Frogs can breathe through their skin.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m06",
-      "title": "Octopus Friend",
-      "fact": "An octopus has eight arms and three hearts.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w06",
-      "title": "Cozy Cabin",
-      "fact": "Snow is a good insulator, so it can help keep a house warm.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s06",
-      "title": "Our Solar System",
-      "fact": "There are eight planets in our solar system.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
       "book": "unicorn",
       "id": "u07",
       "title": "Unicorn Castle",
@@ -1335,6 +1263,36 @@
       "book": "mermaid",
       "id": "m05",
       "date": "2026-12-01"
+    },
+    {
+      "book": "winter",
+      "id": "w05",
+      "date": "2026-12-02"
+    },
+    {
+      "book": "space",
+      "id": "s05",
+      "date": "2026-12-02"
+    },
+    {
+      "book": "unicorn",
+      "id": "u06",
+      "date": "2026-12-02"
+    },
+    {
+      "book": "mermaid",
+      "id": "m06",
+      "date": "2026-12-02"
+    },
+    {
+      "book": "winter",
+      "id": "w06",
+      "date": "2026-12-02"
+    },
+    {
+      "book": "space",
+      "id": "s06",
+      "date": "2026-12-02"
     }
   ]
 }
