@@ -271,7 +271,7 @@ var PK = (function () {
       var ow = Math.max(1, Math.round(t[2] * s)), u = b + '/' + t.join(',') + '/' + ow + ',/0/default.jpg';
       return fetch('/pi?u=' + encodeURIComponent(u)).then(function (r) { if (!r.ok) throw new Error('tile'); return r.blob(); }).then(function (bl) { return createImageBitmap(bl); }).then(function (bm) {
         g.drawImage(bm, Math.round(t[0] * s), Math.round(t[1] * s), Math.round((t[0] + t[2]) * s) - Math.round(t[0] * s), Math.round((t[1] + t[3]) * s) - Math.round(t[1] * s)); if (bm.close) bm.close();
-        done++; msg('Loading the museum image ' + done + ' / ' + jobs.length, '미술관 원본 그림 불러오는 중 ' + done + ' / ' + jobs.length, '美術館の原寸画像を読み込み中 ' + done + ' / ' + jobs.length);
+        done++; msg('Loading the museum image ' + done + ' / ' + jobs.length, '미술관 그림 불러오는 중 ' + done + ' / ' + jobs.length, '美術館の画像を読み込み中 ' + done + ' / ' + jobs.length);
       });
     }
     var chain = Promise.resolve(); jobs.forEach(function (t) { chain = chain.then(function () { return tile(t).catch(function () { return tile(t); }); }); });
@@ -292,7 +292,7 @@ var PK = (function () {
         return zip.generateAsync({ type: 'blob', compression: 'STORE' });
       }).then(function (z) {
         var a = document.createElement('a'); a.href = URL.createObjectURL(z); a.download = base + '-print-files.zip'; document.body.appendChild(a); a.click(); a.remove(); btn.disabled = false;
-        msg('Done! Check your downloads for the ZIP with 7 JPG files.' + (s < 1 ? (mobile ? ' Phones save a smaller version; use a computer for full resolution.' : '') : ''), '완료! 다운로드 폴더에서 JPG 7개가 든 ZIP을 확인하세요.' + (mobile && s < 1 ? ' 휴대폰에서는 작은 버전으로 저장돼요. 원본 해상도는 컴퓨터에서 받아 주세요.' : ''), '完了しました！ダウンロードフォルダのZIP（JPG 7点）をご確認ください。' + (mobile && s < 1 ? ' スマートフォンでは小さい版になります。原寸はパソコンでどうぞ。' : ''));
+        msg('Done! Check your downloads for the ZIP with 7 JPG files.' + (s < 1 ? (mobile ? ' Phones save a smaller version; use a computer for the largest files.' : '') : ''), '완료! 다운로드 폴더에서 JPG 7개가 든 ZIP을 확인하세요.' + (mobile && s < 1 ? ' 휴대폰에서는 작은 버전으로 저장돼요. 가장 큰 파일은 컴퓨터에서 받아 주세요.' : ''), '完了しました！ダウンロードフォルダのZIP（JPG 7点）をご確認ください。' + (mobile && s < 1 ? ' スマートフォンでは小さい版になります。最大サイズはパソコンでどうぞ。' : ''));
       });
     });
   }
