@@ -501,7 +501,7 @@ function ftvInfo(it, tx, dl, dl2, faq0) {
   const n = (it.en.toc && /^(\d+)/.exec(it.en.toc[0]) || [])[1] || '';
   const sizes = ['3840 × 2160 px (16:9, 4K)'];
   const contents = tx(`${n} paintings (JPG) + PDF guide`, `그림 ${n}점(JPG) + PDF 안내서`, `絵${n}枚（JPG）＋PDFガイド`);
-  const tag = tx('Art for your Frame TV, painted at full 4K size', '프레임 TV에 거는 4K 원본 크기 그림', 'フレームTVに飾る、4K原寸で描いた絵');
+  const tag = tx('Vintage-style paintings for your Frame TV, ready in 4K', '프레임 TV에 거는 빈티지풍 그림, 4K 크기로 준비', 'フレームTVに飾るヴィンテージ風の絵、4Kサイズで用意');
   const facts = [
     [tx('Format', '형태', '形式'), tx('Digital download: ZIP of JPG images + PDF guide', '디지털 다운로드: JPG 그림 묶음(ZIP) + PDF 안내서', 'デジタルダウンロード：JPG画像のZIP＋PDFガイド')],
     [tx('Contents', '구성', '内容'), contents],
@@ -522,7 +522,8 @@ function ftvInfo(it, tx, dl, dl2, faq0) {
     [tx('Is this a physical product?', '실물 상품인가요?', '実物が届きますか？'), tx('No. You download the JPG images and the PDF guide; nothing is shipped.', '아니요. JPG 그림과 PDF 안내서를 내려받는 디지털 상품이에요. 배송은 없어요.', 'いいえ。JPG画像とPDFガイドをダウンロードするデジタル商品です。配送はありません。')],
     [tx('How do I get the files?', '파일은 어떻게 받나요?', 'ファイルはどう受け取りますか？'), dl2],
     [tx('Will it fit my TV?', '제 TV에 맞나요?', '私のTVに合いますか？'), tx('Every image is 3840 × 2160 pixels (16:9), the native 4K size of The Frame and most TVs, so it fills the screen at any size from 32 to 85 inches.', '모든 그림이 3840 × 2160픽셀(16:9)이에요. 더 프레임과 대부분의 TV의 4K 원본 크기라 32~85인치 어느 크기든 화면을 꽉 채워요.', 'すべて3840 × 2160ピクセル（16:9）で、The Frameやほとんどのテレビの4Kネイティブサイズです。32〜85インチのどのサイズでも画面いっぱいに表示されます。')],
-    [tx('Is it made by Samsung?', '삼성 제품인가요?', 'Samsungの製品ですか？'), tx('No. These are original paintings by Arttrip Studio. Samsung and The Frame are trademarks of Samsung Electronics; we are not affiliated with Samsung.', '아니요. 아트트립 스튜디오의 오리지널 그림이에요. Samsung과 The Frame은 삼성전자의 상표이며, 저희는 삼성전자와 관련이 없어요.', 'いいえ。Arttrip Studioのオリジナル作品です。SamsungおよびThe FrameはSamsung Electronicsの商標で、当店はSamsungと提携していません。')],
+    [tx('Is it made by Samsung?', '삼성 제품인가요?', 'Samsungの製品ですか？'), tx('No. The paintings are made by Arttrip Studio. Samsung and The Frame are trademarks of Samsung Electronics; we are not affiliated with Samsung.', '아니요. 그림은 아트트립 스튜디오가 만들었어요. Samsung과 The Frame은 삼성전자의 상표이며, 저희는 삼성전자와 관련이 없어요.', 'いいえ。絵はArttrip Studioが制作しました。SamsungおよびThe FrameはSamsung Electronicsの商標で、当店はSamsungと提携していません。')],
+    [tx('How were the paintings made?', '그림은 어떻게 만들었나요?', '絵はどのように作られましたか？'), tx('They are vintage-style oil paintings created by Arttrip Studio with AI image tools, then hand-picked and prepared at 3840 × 2160 (4K UHD). They are not scans of museum paintings.', '아트트립 스튜디오가 AI 이미지 도구로 만든 빈티지풍 유화 스타일 그림이에요. 한 점씩 골라 3840 × 2160(4K UHD)으로 준비했어요. 미술관 그림을 스캔한 것은 아니에요.', 'Arttrip StudioがAI画像ツールで制作したヴィンテージ風の油絵スタイルの作品で、1点ずつ選んで3840 × 2160（4K UHD）に仕上げました。美術館の絵画のスキャンではありません。')],
     [tx('What can I use it for?', '어디까지 쓸 수 있나요?', 'どこまで使えますか？'), tx('Display the paintings on your own screens and print them for your own walls. Please do not resell or share the files.', '내 화면에 띄우고 내 벽에 걸 용도로 인쇄할 수 있어요. 파일을 다시 팔거나 공유하는 것은 안 돼요.', 'ご自身の画面での表示と、ご自宅用の印刷に使えます。ファイルの再販・共有はご遠慮ください。')],
   ];
   return { sizes, years: false, contents, tag, facts, chips, steps, who, faq };
