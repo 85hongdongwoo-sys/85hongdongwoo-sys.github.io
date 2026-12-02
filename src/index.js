@@ -689,7 +689,7 @@ async function productFeed(url, env) {
   const ix = await pkIndex(env); const X = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const items = [];
   for (const it of ix) {
-    const name = it.en && it.en.name; const v = it.v || ''; if (!name || !it.p || !it.s) continue;
+    const name = it.en && it.en.name; const v = it.gv || it.v || ''; if (!name || !it.p || !it.s) continue;
     if (!/\.(jpe?g|png|webp)(\?|$)/i.test(v)) continue;
     const img = v.startsWith('http') ? v : url.origin + v;
     const desc = name + ' — instant digital download (printable PDF) from Arttrip Studio. Nothing is shipped.';
