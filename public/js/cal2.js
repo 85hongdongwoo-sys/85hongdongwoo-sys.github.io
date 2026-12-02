@@ -72,7 +72,7 @@ var CAL2 = (function () {
     return Promise.all(imgs.map(palette)).then(function (pals) {
       // ----- cover -----
       var c0 = pals[0], a = imgs[0], f = fit(a.w, a.h, W - 2 * M - 10, H * 0.6);
-      var ix = (W - f[0]) / 2, iy = M + 12;
+      var ix = (W - f[0]) / 2, iy = Math.max(M + 12, (H - (f[1] + 8 + 52)) / 2 - 6);
       p.setDrawColor(c0.mid[0], c0.mid[1], c0.mid[2]); p.setLineWidth(0.25); p.rect(ix - 4, iy - 4, f[0] + 8, f[1] + 8);
       p.addImage(a.d, a.f, ix, iy, f[0], f[1]);
       var ty = iy + f[1] + 26;
