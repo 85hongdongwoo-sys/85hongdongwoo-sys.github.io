@@ -324,6 +324,7 @@ var PK = (function () {
       var done = 0, maxPx = j.k === 'cards' ? 1600 : j.k === 'color' ? 2200 : j.k === 'kids' ? 2400 : 2600;
       return Promise.all(j.works.map(function (w) { return load(w.u, maxPx, j.k === 'color' ? 'line' : '').then(function (x) { done++; say((O.ko ? '그림 불러오는 중 ' : O.ja ? '画像を読み込み中 ' : 'Loading pictures ') + done + ' / ' + j.works.length); return x; }); })).then(function (imgs) {
         say(O.ko ? 'PDF 만드는 중…' : O.ja ? 'PDFを作成しています…' : 'Building the PDF…');
+        if (j.k === 'cal' && window.CAL2) return CAL2.loadFonts().then(function () { return CAL2.build(j.works, imgs, size, j.title, Y, SIZES, { who: String(j.title || '').replace(/\s*(\d{4}\s*)?(Wall\s+)?Calendar.*$/i, '').replace(/\s+\d{4}.*$/, '') }); }).then(function (p2) { p2.save(O.slug.replace(/2027/, Y) + '-' + size + '.pdf'); btn.disabled = false; say(O.ko ? '완료! 다운로드 폴더를 확인하세요. 다른 크기와 다른 해도 같은 키로 받을 수 있어요.' : O.ja ? '完了しました！ダウンロードフォルダをご確認ください。同じキーで他のサイズや年も作れます。' : 'Done! Check your downloads. You can get other sizes and years with the same key.'); });
         var p = build(j.k, j.works, imgs, size, j.title, Y); p.save(O.slug.replace(/2027/, (j.k === 'cal' || j.k === 'planner') ? Y : 2027) + '-' + size + '.pdf'); btn.disabled = false;
         say(O.ko ? '완료! 다운로드 폴더를 확인하세요. 다른 크기와 다른 해도 같은 키로 받을 수 있어요.' : O.ja ? '完了しました！ダウンロードフォルダをご確認ください。同じキーで他のサイズや年も作れます。' : 'Done! Check your downloads. You can get other sizes and years with the same key.');
       });
