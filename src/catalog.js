@@ -381,6 +381,7 @@ const contentLang = (it, tx) => {
   const LN = { ja: ['Japanese', '일본어', '日本語'], de: ['German', '독일어', 'ドイツ語'], fr: ['French', '프랑스어', 'フランス語'], es: ['Spanish', '스페인어', 'スペイン語'], 'en-es': ['English and Spanish', '영어와 스페인어', '英語とスペイン語'], 'en-fr': ['English and French', '영어와 프랑스어', '英語とフランス語'] }[pl];
   if (it.ch === 'res1') return tx('Templates and example text are in English (US)', '템플릿과 예시 문구는 영어(미국식)예요', 'テンプレートと例文は英語（米国式）です');
   if (it.xl) return tx('The spreadsheet is in English and works with any currency', '스프레드시트 글자는 영어이고 어떤 화폐로든 쓸 수 있어요', 'スプレッドシートは英語表記で、どの通貨でも使えます');
+  if (it.ch === 'mp1') return tx('The PDF pages, spreadsheet and recipes are in English (US cups, ounces and °F)', 'PDF 페이지·스프레드시트·레시피는 영어예요 (미국식 컵·온스·화씨)', 'PDFページ・スプレッドシート・レシピは英語です（米国式のカップ・オンス・華氏）');
   if (it.ch === 'ftv1') return tx('No text in the paintings; the guide is in English', '그림에는 글자가 없어요. 안내서는 영어예요', '絵に文字はありません。ガイドは英語です');
   if (LN) return tx(`The printed pages are in ${LN[0]}`, `페이지 안 글자는 ${LN[1]}예요`, `ページ内の文字は${LN[2]}です`);
   const isPz = it.k === 'puz' || it.ch === 'puz1' || /word-search|puzzle|sudoku|cryptogram|crossword|scramble/.test(it.s || '');
@@ -420,9 +421,10 @@ function pdInfo(it, lang, c) {
     budget: tx('Your budget, beautifully organised', '명화로 꾸민 나만의 가계부', '名画で彩る家計簿'),
   }[it.k] || '';
   if (it.xl) { contents = tx('23-tab spreadsheet + PDF guide', '23개 탭 스프레드시트 + PDF 안내서', '23タブのスプレッドシート＋PDFガイド'); }
+  if (it.ch === 'mp1') contents = tx('193-page fillable PDF (16 page types × 3 sizes × 4 colors) + spreadsheet with 43 recipes', '입력 가능한 PDF 193쪽 (16종 × 3가지 크기 × 4가지 색) + 레시피 43개 스프레드시트', '記入できるPDF 193ページ（16種類×3サイズ×4色）＋レシピ43品のスプレッドシート');
   const pzLang = contentLang(it, tx);
   const facts = [
-    [tx('Format', '형태', '形式'), it.k === 'budget' || it.xl ? tx('Spreadsheet (Excel, Google Sheets, Numbers)', '스프레드시트 (엑셀·구글 시트·넘버스)', 'スプレッドシート（Excel・Googleスプレッドシート・Numbers）') : tx('Digital download (print-ready PDF)', '디지털 다운로드 (인쇄용 PDF)', 'デジタルダウンロード（印刷用PDF）')],
+    [tx('Format', '형태', '形式'), it.ch === 'mp1' ? tx('Digital download: fillable PDF + Excel / Google Sheets spreadsheet (.xlsx)', '디지털 다운로드: 입력 가능한 PDF + 엑셀·구글 시트 스프레드시트(.xlsx)', 'デジタルダウンロード：記入できるPDF＋Excel・Googleスプレッドシート（.xlsx）') : it.k === 'budget' || it.xl ? tx('Spreadsheet (Excel, Google Sheets, Numbers)', '스프레드시트 (엑셀·구글 시트·넘버스)', 'スプレッドシート（Excel・Googleスプレッドシート・Numbers）') : tx('Digital download (print-ready PDF)', '디지털 다운로드 (인쇄용 PDF)', 'デジタルダウンロード（印刷用PDF）')],
     contents && [tx('Contents', '구성', '内容'), contents],
     pzLang && [tx('Language', '언어', '言語'), pzLang],
     sizes.length && [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ') + (it.k === 'wb' && !isArt(it) && !/^(dp1|pw1|stk1)$/.test(it.ch || '') && !Array.isArray(it.sz) ? tx(' (A4: “fit to page”)', ' (A4는 “용지에 맞춤”)', '（A4は「用紙に合わせる」）') : '')],
@@ -430,7 +432,7 @@ function pdInfo(it, lang, c) {
     [tx('Delivery', '받는 방법', 'お届け'), tx('Instant: the download page opens after payment; nothing is shipped', '결제 후 바로 다운로드 (배송 없음)', 'お支払い後すぐダウンロード（配送なし）')],
     [tx('License', '이용 범위', 'ご利用範囲'), UNIV(it) ? tx('Personal, classroom and homeschool use; the files may not be resold or shared', '개인·교실·홈스쿨에서 사용할 수 있어요. 파일 재판매·공유는 안 돼요', '個人・教室・ホームスクールで使えます。ファイルの再販売・共有はできません') : tx('Personal use and small-shop projects; the files may not be resold or shared', '개인 용도와 소량 판매 굿즈 제작 가능, 파일 재판매·공유 금지', '個人利用と小規模な物販制作に使用可、ファイルの再販・共有は不可')],
   ].filter(Boolean);
-  const chips = [contents, sizes.length ? sizes.join(' · ') : '', years ? '2027–2030' : '', tx('Instant download', '즉시 다운로드', 'すぐにダウンロード')].filter(Boolean);
+  const chips = [it.ch === 'mp1' ? tx('193-page fillable PDF + spreadsheet', '입력 PDF 193쪽 + 스프레드시트', '記入式PDF 193ページ＋スプレッドシート') : contents, sizes.length ? sizes.join(' · ') : '', years ? '2027–2030' : '', tx('Instant download', '즉시 다운로드', 'すぐにダウンロード')].filter(Boolean);
   const dl = tx('Pay with card, Apple Pay or Google Pay; no account needed.', '카드, Apple Pay, Google Pay로 결제해요. 회원가입은 필요 없어요.', 'カード、Apple Pay、Google Payでお支払いできます。会員登録は不要です。');
   const dl2 = tx('The download page opens right after payment. The license key in your receipt email lets you download again later.', '결제가 끝나면 바로 다운로드 페이지가 열려요. 영수증 메일의 라이선스 키로 나중에 다시 받을 수 있어요.', 'お支払い後すぐにダウンロードページが開きます。領収書メールのライセンスキーで後から再ダウンロードできます。');
   const pick = it.xl ? tx('Download the .xlsx spreadsheet and the PDF guide on the download page.', '다운로드 페이지에서 .xlsx 스프레드시트와 PDF 안내서를 받아요.', 'ダウンロードページで.xlsxスプレッドシートとPDFガイドを受け取ります。') : it.k === 'wb' && Array.isArray(it.sz) && it.sz.length && it.ch !== 'ftv1' ? tx(`Download the file: it already contains the pages for ${it.sz.join(', ')}. Print the pages for your paper at 100% (actual size).`, `파일을 내려받으세요. ${it.sz.join(', ')}용 페이지가 모두 들어 있어요. 내 용지에 맞는 페이지를 100%(실제 크기)로 인쇄하세요.`, `ファイルをダウンロードしてください。${it.sz.join('、')}用のページがすべて入っています。お使いの用紙用のページを100%（実際のサイズ）で印刷します。`) : sizes.length ? tx(`Choose your paper size (${sizes.join(', ')})${years ? ' and the year' : ''}; the PDF is made right in your browser.`, `용지 크기(${sizes.join(', ')})${years ? '와 연도' : ''}를 고르면 브라우저에서 바로 PDF가 만들어져요.`, `用紙サイズ（${sizes.join('、')}）${years ? 'と年' : ''}を選ぶと、ブラウザでPDFが作成されます。`) : tx('Choose the year, your currency and language, then download the spreadsheet.', '연도와 화폐, 언어를 골라 스프레드시트를 받아요.', '年・通貨・言語を選んでスプレッドシートをダウンロードします。');
