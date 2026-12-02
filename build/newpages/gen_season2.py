@@ -85,6 +85,8 @@ PAGES.append(dict(slug='seollal-2027', url='/calendar/seollal-2027.html', sec=('
   desc='2027년 설날(구정)은 2월 7일 일요일, 연휴는 2월 6일~9일 4일이고 2월 9일이 대체공휴일이에요. D-day 카운트다운, 연차 활용, 열차 예매·택배·세뱃돈 준비를 정리했어요.',
   tool=SEOL_TOOL, rel=('<section class="card rel"><h2>함께 보면 좋은 도구</h2><ul>'
     '<li><a href="/calendar/holidays.html"><b>2027 공휴일·대체공휴일</b></a></li>'
+    '<li><a href="/calendar/calendar-2027.html"><b>2027년 달력 (공휴일 표시·인쇄)</b></a></li>'
+    '<li><a href="/calendar/newyear-2027.html"><b>2027 새해 카운트다운</b></a></li>'
     '<li><a href="/calendar/dday.html"><b>디데이 계산기</b></a></li>'
     '<li><a href="/calendar/"><b>날짜·달력 도구 모음</b></a></li></ul></section>'),
   body=[
