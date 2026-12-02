@@ -28,7 +28,7 @@ export const KIND = {
 // printables that work in any language (charts, planners): shown on every language edition
 const UNIV = (x) => /^wb-(cls|life)$/.test(x.f || '');
 const isArt = (it) => !!it && (/(^wallart-|wall-art)/.test(it.s || '') || it.ch === 'art1' || it.ch === 'art2' || it.ch === 'art3');
-const kindOf = (it) => it && it.ch === 'stk1' ? { en: 'Digital & printable stickers (PDF)', ko: '디지털·인쇄용 스티커 (PDF)', ja: 'デジタル＆印刷用ステッカー（PDF）', icon: '🏷' } : it && it.ch === 'dp1' ? { en: 'Digital planner (hyperlinked PDF)', ko: '디지털 플래너 (하이퍼링크 PDF)', ja: 'デジタルプランナー（ハイパーリンクPDF）', icon: '📱' } : isArt(it) ? { en: 'Printable wall art (PDF)', ko: '인쇄용 벽걸이 아트 (PDF)', ja: '印刷用ウォールアート（PDF）', icon: '🖼' } : it && it.f === 'wb-life' ? { en: 'Printable PDF', ko: '인쇄용 PDF', ja: '印刷用PDF', icon: '📄' } : it && it.f === 'wb-cls' ? { en: 'Kids & classroom printable (PDF)', ko: '어린이·교실 인쇄물 (PDF)', ja: 'こども・教室プリント（PDF）', icon: '📄' } : KIND[it.k];
+const kindOf = (it) => it && it.ch === 'res1' ? { en: 'Editable resume templates (Word, Google Docs)', ko: '편집용 이력서 템플릿 (워드·구글 문서)', ja: '編集できる履歴書テンプレート（Word・Googleドキュメント）', icon: '📝' } : it && it.ch === 'stk1' ? { en: 'Digital & printable stickers (PDF)', ko: '디지털·인쇄용 스티커 (PDF)', ja: 'デジタル＆印刷用ステッカー（PDF）', icon: '🏷' } : it && it.ch === 'dp1' ? { en: 'Digital planner (hyperlinked PDF)', ko: '디지털 플래너 (하이퍼링크 PDF)', ja: 'デジタルプランナー（ハイパーリンクPDF）', icon: '📱' } : isArt(it) ? { en: 'Printable wall art (PDF)', ko: '인쇄용 벽걸이 아트 (PDF)', ja: '印刷用ウォールアート（PDF）', icon: '🖼' } : it && it.f === 'wb-life' ? { en: 'Printable PDF', ko: '인쇄용 PDF', ja: '印刷用PDF', icon: '📄' } : it && it.f === 'wb-cls' ? { en: 'Kids & classroom printable (PDF)', ko: '어린이·교실 인쇄물 (PDF)', ja: 'こども・教室プリント（PDF）', icon: '📄' } : KIND[it.k];
 const KIND_ORDER = ['kids', 'wb', 'cal', 'planner', 'prints', 'cards', 'puz', 'pbn', 'color'];
 
 export async function pkIndex(env) {
@@ -379,6 +379,7 @@ const contentLang = (it, tx) => {
   const pl = it.pl || it.cl; // pl: printed language shown as a label only (no filtering); cl: localized product shown only to that language
   const ko = /-ko$/.test(it.s || '') || pl === 'ko';
   const LN = { ja: ['Japanese', '일본어', '日本語'], de: ['German', '독일어', 'ドイツ語'], fr: ['French', '프랑스어', 'フランス語'], es: ['Spanish', '스페인어', 'スペイン語'], 'en-es': ['English and Spanish', '영어와 스페인어', '英語とスペイン語'], 'en-fr': ['English and French', '영어와 프랑스어', '英語とフランス語'] }[pl];
+  if (it.ch === 'res1') return tx('Templates and example text are in English (US)', '템플릿과 예시 문구는 영어(미국식)예요', 'テンプレートと例文は英語（米国式）です');
   if (it.ch === 'ftv1') return tx('No text in the paintings; the guide is in English', '그림에는 글자가 없어요. 안내서는 영어예요', '絵に文字はありません。ガイドは英語です');
   if (LN) return tx(`The printed pages are in ${LN[0]}`, `페이지 안 글자는 ${LN[1]}예요`, `ページ内の文字は${LN[2]}です`);
   const isPz = it.k === 'puz' || it.ch === 'puz1' || /word-search|puzzle|sudoku|cryptogram|crossword|scramble/.test(it.s || '');
@@ -493,7 +494,43 @@ function pdInfo(it, lang, c) {
     tx('All sales are final, but a file that does not work is always fixed or replaced: hello@arttripstudio.com.', '환불은 되지 않지만, 문제가 있는 파일은 꼭 고쳐 드리거나 새로 보내 드려요: hello@arttripstudio.com', '返金はできませんが、不具合のあるファイルは必ず修正または交換します：hello@arttripstudio.com'),
   ];
   if (it.ch === 'ftv1') return ftvInfo(it, tx, dl, dl2, faq);
+  if (it.ch === 'res1') return resInfo(it, tx, dl, dl2);
   return { sizes, years, contents, tag, facts, chips, steps, who, faq, tips, tablet, terms };
+}
+
+// Resume template bundles (ch res1): editable Word files, not printables
+function resInfo(it, tx, dl, dl2) {
+  const sizes = Array.isArray(it.sz) && it.sz.length ? it.sz : ['Letter', 'A4'];
+  const n = it.rn || 12;
+  const contents = tx(`${n} designs × 4 documents, Word (.docx) + PDF guide`, `디자인 ${n}종 × 문서 4종, 워드(.docx) + PDF 안내서`, `デザイン${n}種 × 4書類、Word（.docx）＋PDFガイド`);
+  const tag = tx('Resume templates you edit in Word, Google Docs or Pages', '워드·구글 문서·페이지스에서 바로 고쳐 쓰는 이력서 템플릿', 'Word・Googleドキュメント・Pagesで編集できる履歴書テンプレート');
+  const facts = [
+    [tx('Format', '형태', '形式'), tx('Digital download: ZIP of editable Word files (.docx) + PDF guide', '디지털 다운로드: 편집 가능한 워드 파일(.docx) ZIP + PDF 안내서', 'デジタルダウンロード：編集できるWordファイル（.docx）のZIP＋PDFガイド')],
+    [tx('Contents', '구성', '内容'), tx(`${n} designs, each with a 1-page resume, 2-page resume, cover letter and references page`, `디자인 ${n}종, 각각 1쪽 이력서·2쪽 이력서·커버레터·추천인 페이지`, `デザイン${n}種、各1ページ履歴書・2ページ履歴書・カバーレター・リファレンス`)],
+    [tx('Files', '파일 수', 'ファイル数'), tx(`${n * 8} .docx files (${n * 4} US Letter + ${n * 4} A4) + 12-page PDF guide`, `.docx ${n * 8}개 (US 레터 ${n * 4} + A4 ${n * 4}) + 12쪽 PDF 안내서`, `.docx ${n * 8}ファイル（USレター${n * 4}＋A4 ${n * 4}）＋12ページのPDFガイド`)],
+    [tx('Language', '언어', '言語'), tx('Templates and example text are in English (US)', '템플릿과 예시 문구는 영어(미국식)예요', 'テンプレートと例文は英語（米国式）です')],
+    [tx('Paper sizes', '용지 크기', '用紙サイズ'), sizes.join(' · ')],
+    [tx('Works with', '사용 프로그램', '対応ソフト'), 'Microsoft Word · Google Docs · Apple Pages'],
+    [tx('Delivery', '받는 방법', 'お届け'), tx('Instant: the download page opens after payment; nothing is shipped', '결제 후 바로 다운로드 (배송 없음)', 'お支払い後すぐダウンロード（配送なし）')],
+    [tx('License', '이용 범위', 'ご利用範囲'), tx('For your own job search; the template files may not be resold or shared', '본인 구직용으로 사용, 템플릿 파일 재판매·공유 금지', 'ご自身の就職活動用。テンプレートファイルの再販・共有は不可')],
+  ];
+  const chips = [tx(`${n} designs`, `디자인 ${n}종`, `${n}デザイン`), tx(`${n * 8} Word files`, `워드 파일 ${n * 8}개`, `Wordファイル${n * 8}点`), sizes.join(' · '), tx('Instant download', '즉시 다운로드', 'すぐにダウンロード')];
+  const steps = [dl, dl2, tx('On the download page, save the ZIP of Word templates and the PDF guide.', '다운로드 페이지에서 워드 템플릿 ZIP과 PDF 안내서를 저장하세요.', 'ダウンロードページでWordテンプレートのZIPとPDFガイドを保存します。'),
+    tx('Unzip it, open a .docx file in Word, Google Docs (File > Open > Upload) or Pages, type over the example text and save it as a PDF.', '압축을 풀고 .docx 파일을 워드, 구글 문서(파일 > 열기 > 업로드), 페이지스에서 열어 예시 문구 위에 내 내용을 입력한 뒤 PDF로 저장하세요.', 'ZIPを解凍し、.docxファイルをWord、Googleドキュメント（ファイル > 開く > アップロード）、Pagesで開いて例文を書き換え、PDFで保存します。')];
+  const W = (a, b) => ({ b: a, s: b });
+  const who = [W(tx('Job seekers', '구직자', '求職中の方'), tx('A clean, ATS-friendly resume in an evening.', '저녁 한나절이면 깔끔한 ATS 친화 이력서 완성', 'ひと晩でATS対応のすっきりした履歴書に')),
+    W(tx('Students & graduates', '학생·졸업 예정자', '学生・新卒'), tx('An education-first design and example text for a first job.', '학력이 먼저 오는 디자인과 첫 취업용 예시 문구', '学歴を先に置くデザインと初めての就職向け例文')),
+    W(tx('Career changers', '직무 전환', 'キャリアチェンジ'), tx('Examples that show transferable skills clearly.', '옮겨 쓸 수 있는 역량을 잘 보여 주는 예시', '活かせるスキルを伝える例文'))];
+  const faq = [
+    [tx('Is this a physical product?', '실물 상품인가요?', '実物が届きますか？'), tx('No. You download a ZIP of Word files and a PDF guide; nothing is shipped.', '아니요. 워드 파일 ZIP과 PDF 안내서를 내려받는 디지털 상품이에요. 배송은 없어요.', 'いいえ。WordファイルのZIPとPDFガイドをダウンロードするデジタル商品です。配送はありません。')],
+    [tx('How do I get the files?', '파일은 어떻게 받나요?', 'ファイルはどう受け取りますか？'), dl2],
+    [tx('Do I need Microsoft Word?', '마이크로소프트 워드가 꼭 있어야 하나요?', 'Microsoft Wordは必要ですか？'), tx('No. The .docx files also open in free Google Docs (File > Open > Upload) and in Apple Pages on Mac, iPhone and iPad. The guide shows the steps for each.', '아니요. .docx 파일은 무료 구글 문서(파일 > 열기 > 업로드)와 맥·아이폰·아이패드의 페이지스에서도 열려요. 안내서에 각각의 방법이 있어요.', 'いいえ。.docxファイルは無料のGoogleドキュメント（ファイル > 開く > アップロード）や、Mac・iPhone・iPadのPagesでも開けます。手順はガイドにあります。')],
+    [tx('What does ATS-friendly mean here?', 'ATS 친화적이라는 게 무슨 뜻인가요?', 'ATS対応とはどういう意味ですか？'), tx('All text is real, selectable text (no text boxes or images of text), contact details sit in the page body, not in a header, and sections use standard names and common fonts. Two designs use a simple two-column table; the guide explains when to choose a single-column design. No template can guarantee how every employer’s system reads a file.', '모든 글자가 실제로 선택되는 텍스트이고(텍스트 상자·글자 이미지 없음), 연락처는 머리글이 아닌 본문에 있으며, 섹션 이름과 글꼴도 표준적인 것을 썼어요. 2개 디자인은 간단한 2단 표를 써서, 언제 1단 디자인을 고르면 좋은지 안내서에 적어 두었어요. 다만 모든 회사의 시스템에서 똑같이 읽힌다고 보장할 수 있는 템플릿은 없어요.', 'すべての文字は選択できる本物のテキストで（テキストボックスや文字画像なし）、連絡先はヘッダーではなく本文にあり、見出し名とフォントも一般的なものです。2つのデザインはシンプルな2段組の表を使っているため、1段組を選ぶべき場面をガイドで説明しています。ただし、すべての企業のシステムでの読み取りを保証できるテンプレートはありません。')],
+    [tx('Which paper size should I use?', '어떤 용지 크기를 써야 하나요?', 'どの用紙サイズを使えばいいですか？'), tx('US Letter for jobs in the United States and Canada, A4 for most other countries. Both versions are included.', '미국·캐나다 지원은 US 레터, 그 밖의 나라 대부분은 A4예요. 두 가지가 모두 들어 있어요.', '米国・カナダはUSレター、その他の多くの国はA4です。両方入っています。')],
+    [tx('Is the example text in English?', '예시 문구는 영어인가요?', '例文は英語ですか？'), tx('Yes. Templates, headings and example text are in US English, with 12 realistic example roles and fictional names. Replace them with your own details.', '네. 템플릿·제목·예시 문구가 모두 미국식 영어이고, 가상의 이름으로 된 12가지 직무 예시가 들어 있어요. 내 정보로 바꿔 쓰면 돼요.', 'はい。テンプレート・見出し・例文はすべて米国式英語で、架空の名前による12職種の例文が入っています。ご自身の内容に書き換えてください。')],
+    [tx('Can I get a refund?', '환불되나요?', '返金できますか？'), tx('Because the files are delivered instantly, all sales are final. If a file will not open or looks wrong, email hello@arttripstudio.com and we will fix it or send a replacement.', '파일이 바로 전달되는 디지털 상품이라 환불은 되지 않아요. 파일이 열리지 않거나 이상하면 hello@arttripstudio.com 으로 알려 주세요. 고쳐 드리거나 새 파일을 보내 드려요.', 'すぐにお届けするデジタル商品のため返金はできません。ファイルが開かない・表示がおかしい場合は hello@arttripstudio.com までご連絡ください。修正または差し替えいたします。')],
+  ];
+  return { sizes, years: false, contents, tag, facts, chips, steps, who, faq };
 }
 
 // Frame TV art sets (ch ftv1): screen files, not printables
@@ -671,8 +708,8 @@ export async function pkDownload(lang, env, slug, h) {
 <div class="dl" style="text-align:left"><label class="small">${ko ? '라이선스 키' : ja ? 'ライセンスキー' : 'Licence key'}</label><input id="k" autocomplete="off" style="width:100%;padding:10px 12px;margin:6px 0 12px;border:1px solid #d5d9e8;border-radius:10px;font:inherit">
 ${it.k === 'budget' ? `<label class="small">${ko ? '화폐' : ja ? '通貨' : 'Currency'}</label><select id="cur" style="display:block;margin:6px 0 14px;padding:8px 10px;border:1px solid #d5d9e8;border-radius:10px;font:inherit">${[['$', 'US$ / A$ / C$'], ['€', 'Euro €'], ['£', 'Pound £'], ['₩', '원 ₩'], ['¥', '円 ¥'], ['CHF ', 'CHF'], ['R$', 'Real R$'], ['₹', 'Rupee ₹']].map(([v, l], i) => `<option value="${v}"${(ko ? i === 3 : ja ? i === 4 : i === 0) ? ' selected' : ''}>${l}</option>`).join('')}</select><label class="small">${ko ? '언어' : ja ? '言語' : 'Language'}</label><div class="row" style="margin:6px 0 14px">${[['en', 'English'], ['ko', '한국어'], ['ja', '日本語']].map(([v, l]) => `<label style="margin-right:14px"><input type="radio" name="lg" value="${v}"${v === lang ? ' checked' : ''}> ${l}</label>`).join('')}</div>` : `<label class="small">${ko ? '용지 크기' : ja ? '用紙サイズ' : 'Paper size'}</label><div class="row" id="sz" style="margin:6px 0 14px">${sizes.map((s, i) => `<label style="margin-right:14px"><input type="radio" name="sz" value="${s}"${i ? '' : ' checked'}> ${s}</label>`).join('')}</div>`}
 ${it.k === 'cal' || it.k === 'planner' || it.k === 'budget' ? `<label class="small">${ko ? '연도' : ja ? '年' : 'Year'}</label><div class="row" style="margin:6px 0 14px;flex-wrap:wrap">${[2027, 2028, 2029, 2030].map((y, i) => `<label style="margin-right:14px"><input type="radio" name="yr" value="${y}"${i ? '' : ' checked'}> ${y}</label>`).join('')}</div>` : ''}
-${Array.isArray(it.sz) && it.sz.length ? `<p class="small" style="margin:0 0 12px">${ko ? '포함된 크기' : ja ? '収録サイズ' : 'Included sizes'}: ${esc(it.sz.join(' · '))}</p>` : ''}<button class="pill" id="go">${it.ch === 'ftv1' ? (ko ? 'PDF 안내서 받기' : ja ? 'PDFガイドをダウンロード' : 'Download the PDF guide') : ko ? 'PDF 만들기' : ja ? 'PDFを作成' : 'Make my PDF'}</button>${it.enc2 && it.enc2.u ? ` <button class="pill" id="go2" style="margin-top:8px">${it.ch === 'ftv1' ? (ko ? '4K 그림 받기 (ZIP)' : ja ? '4K画像をダウンロード (ZIP)' : 'Download the 4K paintings (ZIP)') : ko ? '크리컷용 PNG 묶음 받기 (ZIP)' : ja ? 'Cricut用PNGセットをダウンロード (ZIP)' : 'Download Cricut PNG pack (ZIP)'}</button>` : ''}<p class="small" id="st" style="margin-top:12px"></p></div></section>
-${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src="/js/budget.js?v=1"></script>' : ''}<script src="/editor/jspdf.umd.min.js"></script>${it.k === 'pbn' ? '<script src="/js/pbn.js?v=8"></script>' : ''}<script src="/js/pk.js?v=14"></script><script>PK.init(${JSON.stringify({ slug: it.s, lang, ko, ja, member: !!h.member, sz: Array.isArray(it.sz) ? it.sz : null })})</script>`;
+${Array.isArray(it.sz) && it.sz.length ? `<p class="small" style="margin:0 0 12px">${ko ? '포함된 크기' : ja ? '収録サイズ' : 'Included sizes'}: ${esc(it.sz.join(' · '))}</p>` : ''}<button class="pill" id="go">${/^(ftv1|res1)$/.test(it.ch || '') ? (ko ? 'PDF 안내서 받기' : ja ? 'PDFガイドをダウンロード' : 'Download the PDF guide') : ko ? 'PDF 만들기' : ja ? 'PDFを作成' : 'Make my PDF'}</button>${it.enc2 && it.enc2.u ? ` <button class="pill" id="go2" style="margin-top:8px">${it.ch === 'res1' ? (ko ? '워드 템플릿 받기 (ZIP)' : ja ? 'Wordテンプレートをダウンロード (ZIP)' : 'Download the Word templates (ZIP)') : it.ch === 'ftv1' ? (ko ? '4K 그림 받기 (ZIP)' : ja ? '4K画像をダウンロード (ZIP)' : 'Download the 4K paintings (ZIP)') : ko ? '크리컷용 PNG 묶음 받기 (ZIP)' : ja ? 'Cricut用PNGセットをダウンロード (ZIP)' : 'Download Cricut PNG pack (ZIP)'}</button>` : ''}<p class="small" id="st" style="margin-top:12px"></p></div></section>
+${it.k === 'budget' ? '<script src="/editor/exceljs.min.js"></script><script src="/js/budget.js?v=1"></script>' : ''}<script src="/editor/jspdf.umd.min.js"></script>${it.k === 'pbn' ? '<script src="/js/pbn.js?v=8"></script>' : ''}<script src="/js/pk.js?v=15"></script><script>PK.init(${JSON.stringify({ slug: it.s, lang, ko, ja, member: !!h.member, sz: Array.isArray(it.sz) ? it.sz : null })})</script>`;
   return html(layout(lang, { title: `${ko ? 'PDF 내려받기' : ja ? 'ダウンロード' : 'Download'} — ${t.site}`, desc: '', path: '/dl/' + it.s, body, noindex: true }));
 }
 
