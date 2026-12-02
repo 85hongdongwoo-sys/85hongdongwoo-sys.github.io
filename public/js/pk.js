@@ -274,7 +274,13 @@ var PK = (function () {
         done++; msg('Loading the museum image ' + done + ' / ' + jobs.length, '미술관 그림 불러오는 중 ' + done + ' / ' + jobs.length, '美術館の画像を読み込み中 ' + done + ' / ' + jobs.length);
       });
     }
-    var chain = Promise.resolve(); jobs.forEach(function (t) { chain = chain.then(function () { return tile(t).catch(function () { return tile(t); }); }); });
+    var chain = Promise.resolve();
+    if (w.u) { // one image file (e.g. a museum's open-content JPEG): load it whole, then scale
+      chain = fetch(mobile && w.um ? w.um : w.u).then(function (r) { if (!r.ok) throw new Error('img'); msg('Loading the museum image…', '미술관 그림 불러오는 중…', '美術館の画像を読み込み中…'); return r.blob(); }).then(function (bl) { return createImageBitmap(bl); }).then(function (bm) {
+        var s2 = Math.min(1, (mobile ? 4096 : 7200) / Math.max(bm.width, bm.height), Math.sqrt(40e6 / (bm.width * bm.height))); CW = big.width = Math.round(bm.width * s2); CH = big.height = Math.round(bm.height * s2); s = s2 * bm.width / W;
+        g = big.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, CW, CH); g.imageSmoothingQuality = 'high'; g.drawImage(bm, 0, 0, CW, CH); if (bm.close) bm.close();
+      });
+    } else jobs.forEach(function (t) { chain = chain.then(function () { return tile(t).catch(function () { return tile(t); }); }); });
     var land = W > H, R = [['2x3', 2, 3], ['3x4', 3, 4], ['4x5', 4, 5], ['5x7', 5, 7], ['ISO-A', 1, Math.SQRT2], ['11x14', 11, 14]];
     function toBlob(c) { return new Promise(function (res, rej) { c.toBlob(function (bl) { bl ? res(bl) : rej(new Error('blob')); }, 'image/jpeg', 0.93); }); }
     return chain.then(function () {
@@ -287,7 +293,7 @@ var PK = (function () {
       }); });
       return q.then(function () { msg('Saving the original 7 / 7', '원본 파일 만드는 중 7 / 7', '原画ファイルを作成中 7 / 7'); return toBlob(big); }).then(function (bl) {
         zip.file(base + '_original_' + CW + 'x' + CH + '.jpg', bl); big.width = big.height = 1;
-        zip.file('README.txt', (w.a + ', ' + w.t + ' (' + w.d + ')\r\nImage: National Gallery of Art, Washington (Open Access)\r\nPrepared by Arttrip Studio - arttripstudio.com\r\n\r\nLargest sharp print (150 dpi): about ' + Math.floor(Math.max(CW, CH) / 150) + ' in / ' + Math.round(Math.max(CW, CH) / 150 * 2.54) + ' cm on the long side\r\n2x3: 4x6, 8x12, 12x18, 16x24, 20x30, 24x36 in\r\n3x4: 6x8, 9x12, 12x16, 18x24 in\r\n4x5: 8x10, 16x20 in\r\n5x7: 5x7, 10x14 in\r\nISO-A: A5, A4, A3, A2, A1\r\n11x14: 11x14, 22x28 in\r\noriginal: the whole painting, uncropped\r\n'));
+        zip.file('README.txt', (w.a + ', ' + w.t + ' (' + w.d + ')\r\nImage: ' + (w.mu ? w.mu + ' (Open Content, CC0)' : 'National Gallery of Art, Washington (Open Access)') + '\r\nPrepared by Arttrip Studio - arttripstudio.com\r\n\r\nLargest sharp print (150 dpi): about ' + Math.floor(Math.max(CW, CH) / 150) + ' in / ' + Math.round(Math.max(CW, CH) / 150 * 2.54) + ' cm on the long side\r\n2x3: 4x6, 8x12, 12x18, 16x24, 20x30, 24x36 in\r\n3x4: 6x8, 9x12, 12x16, 18x24 in\r\n4x5: 8x10, 16x20 in\r\n5x7: 5x7, 10x14 in\r\nISO-A: A5, A4, A3, A2, A1\r\n11x14: 11x14, 22x28 in\r\noriginal: the whole painting, uncropped\r\n'));
         msg('Packing the ZIP…', 'ZIP으로 묶는 중…', 'ZIPにまとめています…');
         return zip.generateAsync({ type: 'blob', compression: 'STORE' });
       }).then(function (z) {
