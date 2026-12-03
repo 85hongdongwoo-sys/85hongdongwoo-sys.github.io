@@ -1,4 +1,5 @@
 import { currentUser } from './auth.js';
+import { PRODUCTS } from './i18n.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
 // request-scoped page language (de/fr/es pages are rendered as English and translated afterwards)
 export const REQ = new AsyncLocalStorage();
@@ -305,6 +306,7 @@ export async function pkList(lang, env, url, h) {
   const per = 48, pages = Math.max(1, Math.ceil(list.length / per)), page = Math.min(pages, Math.max(1, +(url.searchParams.get('p') || 1)));
   const qs = (o) => { const s = new URLSearchParams(); const v = { k, g, c: cc, q, ...o }; for (const [a, b] of Object.entries(v)) if (b && !(a === 'p' && b === 1)) s.set(a, b); const x = s.toString(); return L(lang, '/shop/c') + (x ? '?' + x : ''); };
   const chip = (label, href, on) => `<a href="${href}"${on ? ' aria-current="true"' : ''}>${esc(label)}</a>`;
+  const feat = xmas ? ['christmas-story-coloring-book', 'christmas-coloring-book-for-kids'].map((sl) => PRODUCTS.find((p) => p.slug === sl)).filter(Boolean).map((p) => { const q = p[lang] || p.en; return `<a class="promo" href="${L(lang, '/shop/' + p.slug)}"><img src="${p.img}" alt="" loading="lazy"><span><b>${esc(q.name)}</b><em>${esc(q.short)} · $${p.price}</em></span></a>`; }).join('') : '';
   const body = `${MOCK_CSS}<section class="wrap sec"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a></nav><span class="lbl">${ko ? `${all.length}종` : ja ? `${all.length}点` : `${all.length} products`}</span><h1>${ko ? '명화 달력·플래너·포스터·엽서·퍼즐북' : ja ? '名画カレンダー・プランナー・ポスター・ポストカード・パズル本' : 'Masterpiece calendars, planners, prints, postcards & puzzle books'}</h1>
 <p class="sub">${ko ? '세계 미술관이 공개한 명화로 만든 인쇄용 디지털 상품이에요. 결제 후 바로 PDF로 받아요.' : ja ? '世界の美術館が公開した名画でつくった、印刷して使えるデジタル商品です。お支払い後すぐにPDFをダウンロードできます。' : 'Printable digital products made from open-access museum masterpieces. Instant PDF download.'}</p>
 <p style="margin-top:6px"><a href="${L(lang, '/christmas')}">🎄 ${ko ? '크리스마스 인쇄물' : ja ? 'クリスマスのプリント' : 'Christmas printables'}</a> · <a href="${L(lang, '/new-year')}">✨ ${ko ? '2027 새해 인쇄물' : ja ? '2027年 新年のプリント' : 'New Year 2027 printables'}</a></p>
@@ -844,7 +846,7 @@ export async function pkSeason(lang, env, kind, h) {
       '2027년을 종이 위에서 시작해 보세요. 목표 플래너, 습관 트래커, 비전 보드, 새해 전야 게임, 아이들 새해 활동지, 그리고 세계 미술관 명화로 만든 2027 벽걸이 달력까지 있어요. 결제 후 바로 PDF로 받아 레터나 A4로 인쇄하세요.',
       '2027年を紙の上で始めましょう。目標プランナー、習慣トラッカー、ビジョンボード、大晦日のゲーム、こどもの新年アクティビティ、そして世界の美術館の名画でつくった2027年の壁掛けカレンダーまで。お支払い後すぐにPDFをダウンロードし、レターまたはA4で印刷できます。');
   const other = xmas ? `<a href="${L(lang, '/new-year')}">${tx('New Year 2027 printables', '2027 새해 인쇄물', '2027年 新年のプリント')} →</a>` : `<a href="${L(lang, '/christmas')}">${tx('Christmas printables', '크리스마스 인쇄물', 'クリスマスのプリント')} →</a>`;
-  const body = `${MOCK_CSS}<section class="wrap sec"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a></nav><span class="lbl">${tx(`${pool.length} products`, `${pool.length}종`, `${pool.length}点`)}</span><h1>${esc(H1)}</h1><p class="sub">${esc(intro)}</p><p style="margin-top:8px">${other}</p>${sec}${extra}</section>`;
+  const body = `${MOCK_CSS}<section class="wrap sec"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a></nav><span class="lbl">${tx(`${pool.length} products`, `${pool.length}종`, `${pool.length}点`)}</span><h1>${esc(H1)}</h1><p class="sub">${esc(intro)}</p><p style="margin-top:8px">${other}</p>${feat}${sec}${extra}</section>`;
   const title = xmas ? tx('Christmas Printables — Kids Activities, Party Games, Gift Tags & Wall Art', '크리스마스 인쇄물 — 아이 활동지·파티 게임·선물 태그·벽걸이 그림', 'クリスマスのプリント — こどものアクティビティ・パーティーゲーム・ギフトタグ・ウォールアート')
     : tx('New Year 2027 Printables — Goal Planners, Party Games, Kids Activities & Calendars', '2027 새해 인쇄물 — 목표 플래너·파티 게임·아이 활동지·달력', '2027年 新年のプリント — 目標プランナー・パーティーゲーム・こどもの活動・カレンダー');
   return html(layout(lang, { title: `${title} — ${t.site}`, desc: intro.slice(0, 155), path: xmas ? '/christmas' : '/new-year', body, jaReady: true }));
