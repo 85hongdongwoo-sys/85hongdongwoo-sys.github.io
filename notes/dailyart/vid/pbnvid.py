@@ -1,0 +1,443 @@
+import json, os, math
+import numpy as np
+from scipy import ndimage
+from common import *
+
+PV = os.environ.get('PV', 'pv'); d = json.load(open(PV + '.json')); LB = np.load(PV + '_lbl.npy')
+PAL = np.array([p['rgb'] for p in d['paints']], np.float32)
+NAMES = d['names']; NC = len(PAL)
+TITLE, ARTIST = os.environ.get('TITLE', 'Low Tide at Pourville, near Dieppe, 1882'), os.environ.get('ARTIST', 'Claude Monet')
+HEAD = os.environ.get('HEAD', 'PAINT A MONET BY NUMBERS')
+TUBES = [[432, 'Titanium White', 644, 'Titanium White'], [434, 'Unbleached Titanium', 422, 'Naples Yellow'], [159, 'Cadmium Yellow Light Hue', 114, 'Cadmium Yellow Pale Hue'], [830, 'Cadmium Yellow Medium Hue', 120, 'Cadmium Yellow Medium Hue'], [720, 'Cadmium Orange Hue', 90, 'Cadmium Orange Hue'], [151, 'Cadmium Red Medium Hue', 95, 'Cadmium Red Hue'], [116, 'Alizarin Crimson Hue Permanent', 203, 'Crimson'], [186, 'Dioxazine Purple', 728, 'Winsor Violet'], [680, 'Light Blue Violet', 444, 'Pale Violet'], [380, 'Ultramarine Blue', 660, 'Ultramarine'], [316, 'Phthalocyanine Blue', 706, 'Winsor Blue'], [470, 'Cerulean Blue Hue', 138, 'Cerulean Blue Hue'], [770, 'Light Blue Permanent', 446, 'Powder Blue'], [46, 'Turquoise Blue', 232, 'Deep Turquoise'], [312, 'Light Green Permanent', 483, 'Permanent Green Light'], [224, "Hooker's Green Hue Permanent", 482, 'Permanent Green Deep'], [317, 'Phthalocyanine Green', 522, 'Phthalo Green'], [330, 'Raw Sienna', 552, 'Raw Sienna'], [127, 'Burnt Sienna', 74, 'Burnt Sienna'], [331, 'Raw Umber', 554, 'Raw Umber'], [128, 'Burnt Umber', 76, 'Burnt Umber'], [310, "Payne's Gray", 465, 'Paynes Gray'], [276, 'Mars Black', 386, 'Mars Black']]
+def RECIPE(parts, brand):
+    """Exactly what the colour key in the PDF tells you to mix (parts, tube name, tube number)."""
+    out = []
+    for ti, w in parts:
+        t = TUBES[ti]; nm, no = (t[3], t[2]) if brand else (t[1], t[0])
+        out.append((f'{w} ' if len(parts) > 1 else '') + f'{nm} #{no:03d}')
+    return ' + '.join(out)
+SH, SW = LB.shape
+# ---------- display layer ----------
+FIVE = os.environ.get('FIVE') == '1'
+s = max(min(int(os.environ.get('PANW', 1660)) / SW, 1.12 * 1080 / SH), min(1080 / SH, 1600 / SW)) if FIVE else min(1000 / SH, 1356 / SW); DH = int(round(SH * s)); DW = int(round(SW * s))
+yy = (np.arange(DH) / s).astype(int).clip(0, SH - 1); xx = (np.arange(DW) / s).astype(int).clip(0, SW - 1)
+L = LB[yy][:, xx]
+edge = np.zeros_like(L, bool); edge[1:, :] |= L[1:, :] != L[:-1, :]; edge[:, 1:] |= L[:, 1:] != L[:, :-1]
+if FIVE: edge[:, :44] = False; edge[:, -44:] = False; edge[:30, :] = False; edge[-30:, :] = False
+_rng = np.random.default_rng(31)
+def _lowf(sig, seed): z = ndimage.gaussian_filter(np.random.default_rng(seed).random((DH, DW)).astype(np.float32), sig); return (z - z.mean()) / z.std()
+_wy = _lowf(6, 41) * 1.6 + _lowf(2, 42) * 0.6; _wx = _lowf(6, 43) * 1.6 + _lowf(2, 44) * 0.6
+_yi = (np.arange(DH)[:, None] + _wy).round().astype(int).clip(0, DH - 1); _xi = (np.arange(DW)[None, :] + _wx).round().astype(int).clip(0, DW - 1)
+LW = L[_yi, _xi]                      # wobbly painted label (what the brush actually covered)
+TARGET = PAL[LW]
+# uneven paint: thicker/thinner areas change the tone very slightly, different per patch
+_tone = _lowf(14, 45) * 0.022 + _lowf(4, 46) * 0.010
+TARGET = TARGET * (1 + _tone[..., None])
+# tiny spots where the paint did not quite reach next to the printed line
+_gap = (_lowf(1.5, 47) > 2.9) & ndimage.binary_dilation(L[1:, :].repeat(1, 0)[:0].any() if False else (np.pad((L[1:, :] != L[:-1, :]), ((0, 1), (0, 0))) | np.pad((L[:, 1:] != L[:, :-1]), ((0, 0), (0, 1)))), iterations=2)
+TARGET = np.where(_gap[..., None], TARGET * 0.55 + 248 * 0.45, TARGET)
+SOFT = float(os.environ.get('SOFT', 0.8))
+TARGET = ndimage.gaussian_filter(TARGET, (SOFT, SOFT, 0))
+EDGEW = np.zeros_like(LW, bool); EDGEW[1:, :] |= LW[1:, :] != LW[:-1, :]; EDGEW[:, 1:] |= LW[:, 1:] != LW[:, :-1]
+# numbers layer (alpha mask) at display res
+fmm = min((420 - 20) / SW, (297 - 28) / SH)
+numL = Image.new('L', (DW, DH), 0); nd = ImageDraw.Draw(numL)
+for x, y, sz, num in d['marks']:
+    pt = max(3.5, min(8, sz * fmm * 1.7)); px = max(11, pt * 0.3528 / fmm * s)
+    nd.text((x * s, y * s), str(num), font=REG(int(px)), fill=255, anchor='mm')
+NUM = np.array(numL, np.float32) / 255
+if FIVE: NUM[:, :44] = 0; NUM[:, -44:] = 0; NUM[:30, :] = 0; NUM[-30:, :] = 0
+# regions & paint order (light colours first)
+lum = PAL @ np.array([0.299, 0.587, 0.114])
+ORDER = list(np.argsort(-lum))
+RID = np.zeros_like(L, np.int32); starts = [np.inf]; nreg = 0
+LONG = os.environ.get('LONG') == '1'
+TA, TB, TC, TD, TE, TF, TOTAL = tuple(float(x) for x in os.environ['T5'].split(',')) if os.environ.get('T5') else (36, 58, 66, 86, 282, 292, 308) if FIVE else (6, 16, 24, 34, 112, 120, 128) if LONG else (5, 11, 16, 21, 55, 60, 66.0)
+T_PAINT0, T_PAINT = float(TD), float(TE - TD - 1); per = T_PAINT / NC
+COLOR_T = {}
+rng = np.random.default_rng(3)
+for k, c in enumerate(ORDER):
+    comp, n = ndimage.label(L == c)
+    if n == 0: continue
+    cy = ndimage.center_of_mass(np.ones_like(comp), comp, range(1, n + 1))
+    key = [p[0] * 0.6 + p[1] + rng.uniform(0, 120) for p in cy]
+    t0 = T_PAINT0 + k * per; COLOR_T[c] = t0
+    for rank, i in enumerate(np.argsort(key)):
+        RID[comp == i + 1] = len(starts); starts.append(t0 + per * 0.8 * rank / max(1, n))
+START = np.array(starts, np.float32)
+WHITE = np.full((DH, DW, 3), 250, np.float32)
+# ---- matiere: brush-stroke relief per region, lit from top-left ----
+ANG = [20, 65, 110, 155, 0, 90]
+yyg, xxg = np.mgrid[0:DH, 0:DW].astype(np.float32)
+HGT = np.zeros((DH, DW), np.float32); RELS = np.zeros((DH, DW), np.float32)
+nr = len(starts)
+rang = np.random.default_rng(11).integers(0, len(ANG), nr)
+for ai, ang in enumerate(ANG):
+    r = np.random.default_rng(100 + ai).random((DH, DW)).astype(np.float32)
+    r = ndimage.rotate(ndimage.gaussian_filter(ndimage.rotate(r, ang, reshape=False, mode='wrap'), (2.2, 13)), -ang, reshape=False, mode='wrap')
+    r = (r - r.mean()) / (r.std() + 1e-6)
+    m = rang[RID] == ai
+    HGT[m] = r[m]
+    th = np.deg2rad(ang); proj = xxg * np.cos(th) + yyg * np.sin(th)
+    RELS[m] = proj[m]
+HGT = ndimage.gaussian_filter(HGT, 0.6)
+gy, gx = np.gradient(HGT)
+SHADE = np.clip(-(gx + gy) * 2.2, -1, 1)
+mn = ndimage.minimum(RELS, RID, range(nr)); mx = ndimage.maximum(RELS, RID, range(nr))
+mn = np.nan_to_num(np.array(mn, np.float32)); mx = np.nan_to_num(np.array(mx, np.float32))
+REL = (RELS - mn[RID]) / np.maximum(1, (mx - mn)[RID])
+_pm = ndimage.gaussian_filter(np.random.default_rng(21).random((DH, DW)).astype(np.float32), 22); _pm = (_pm - _pm.mean()) / _pm.std()
+PATCH = np.clip(_pm * 1.2 - 0.8, 0, 1)   # irregular patches where brush texture shows
+SHADE = SHADE * PATCH
+TEXT = TARGET * (1 + 0.012 * SHADE[..., None] + 0.025 * np.minimum(SHADE, 0)[..., None])
+# raised paint edges: each patch casts a soft shadow down-right onto its neighbour, light rim up-left
+_e = EDGEW.astype(np.float32)
+_sh = ndimage.gaussian_filter(np.roll(np.roll(_e, 2, 0), 2, 1), 1.2); _hl = ndimage.gaussian_filter(np.roll(np.roll(_e, -1, 0), -1, 1), 0.8)
+_em = np.clip(_pm * 1.2 - 0.6, 0, 1)
+TEXT = TEXT * (1 - 0.08 * min(1, 0.8 / SOFT) * (np.clip(_sh * 2.2, 0, 1) * _em)[..., None]) + 5 * np.clip(_hl * 1.5, 0, 1)[..., None]
+
+CENT = ndimage.center_of_mass(np.ones_like(RID), RID, range(nr))
+DURS = 0.55
+
+HANDS = []
+def hand_at(t):
+    for h in HANDS:
+        if h[0] <= t < h[0] + h[1]: return h
+    return None
+
+HAND = None
+if os.environ.get('HAND'):
+    _hs = float(os.environ.get('HANDS', 0.95))
+    HAND = Image.open(os.environ['HAND']).convert('RGBA'); HAND = HAND.resize((int(HAND.width * _hs), int(HAND.height * _hs)), Image.LANCZOS)
+    HTIP = (6 * _hs, 360 * _hs)
+    _ha = np.asarray(HAND).astype(np.float32)
+    _yy2, _xx2 = np.mgrid[0:HAND.height, 0:HAND.width]
+    _r, _g, _b = _ha[..., 0], _ha[..., 1], _ha[..., 2]
+    TIPM = ((_xx2 < 70 * _hs) & (np.hypot(_xx2 - HTIP[0], _yy2 - HTIP[1]) < 60 * _hs) & (_r > 120) & (_b < 140) & (_g > 80)).astype(np.float32)
+    from scipy.ndimage import gaussian_filter as _gf
+    TIPM = np.clip(_gf(TIPM, 1.0) * 1.6, 0, 1)
+
+def hand_sprite(col):
+    a = _ha.copy(); lum = a[..., :3].mean(2, keepdims=True) / 170.0
+    tint = np.array(col, np.float32)[None, None, :] * np.clip(lum, 0.55, 1.25)
+    a[..., :3] = a[..., :3] * (1 - TIPM[..., None]) + tint * TIPM[..., None]
+    a[..., :3] = a[..., :3] * np.array([1.02, 1.0, 0.97])
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
+
+def hand_frame(hs, t):
+    h0, hd, i, col, sprite = hs
+    lt = t - h0; prog = np.clip((lt - 0.45) / (hd - 0.9), 0, 1) * 1.05
+    pic = painting(0, hold=(i, prog, TD + math.floor((h0 - TD) / 0.2) * 0.2))
+    # tip follows the painting front inside region i
+    ys, xs = RPIX[i]; rel = REL[ys, xs]
+    f = min(0.98, prog * 1.3 * 0.9)
+    sel = np.abs(rel - f) < 0.06
+    if sel.sum() < 5: sel = np.abs(rel - f) < 0.2
+    if sel.sum() < 2: sel = np.ones_like(rel, bool)
+    py, px = ys[sel], xs[sel]; order = np.argsort(py * 0.6 + px)
+    ph = 0.5 + 0.42 * math.sin(lt * 2 * math.pi * 1.9)
+    k = order[int(ph * (len(order) - 1))]
+    tx, ty = float(px[k]), float(py[k]) + (H - DH) // 2
+    # glide in / out
+    e_in = ease(min(1, lt / 0.45)); e_out = ease(min(1, (hd - lt) / 0.45))
+    off = (1 - min(e_in, e_out)) * 520
+    tx += off * 0.8; ty += off * 0.9
+    lift = (1 - min(e_in, e_out))
+    ang = 1.4 * math.sin(lt * 2 * math.pi * 1.9 + 0.6)
+    spr = sprite.rotate(ang, resample=Image.BICUBIC, center=HTIP, expand=False)
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    # shadow: grows away from the tip (hand is higher at the wrist), light from top-left
+    A = np.asarray(spr.getchannel('A')).astype(np.float32) / 255
+    sh_im = Image.fromarray((A * 255).astype(np.uint8))
+    sw, shh = spr.size; sc = 1.06
+    sh_big = sh_im.resize((int(sw * sc), int(shh * sc)), Image.BILINEAR)
+    d0 = 10 + lift * 40
+    sx = int(tx - HTIP[0] * sc + d0 * 0.8); sy = int(ty - HTIP[1] * sc + d0)
+    shadow = Image.new('L', (W, H), 0); shadow.paste(sh_big, (sx + 14, sy + 22))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(16))
+    near = Image.new('L', (W, H), 0); near.paste(sh_im, (int(tx - HTIP[0]) + 3, int(ty - HTIP[1]) + 4)); near = near.filter(ImageFilter.GaussianBlur(4))
+    shv = np.maximum(np.asarray(shadow, np.float32) * 0.42, np.asarray(near, np.float32) * 0.22)
+    sl = np.zeros((H, W, 4), np.uint8); sl[..., 0] = 30; sl[..., 1] = 24; sl[..., 2] = 20; sl[..., 3] = shv.clip(0, 255).astype(np.uint8)
+    layer.alpha_composite(Image.fromarray(sl, 'RGBA'))
+    tmp = Image.new('RGBA', (W, H), (0, 0, 0, 0)); tmp.paste(spr, (int(round(tx - HTIP[0])), int(round(ty - HTIP[1]))))
+    layer.alpha_composite(tmp)
+    return pic, layer
+
+RPIX = {}
+if HAND is not None and os.environ.get('HT'):
+    _areas = np.bincount(RID.ravel(), minlength=nr)
+    for h0 in [float(x) for x in os.environ['HT'].split(',')]:
+        hd = float(os.environ.get('HD', 3.0)); best = None
+        cs = sorted(COLOR_T, key=lambda c: abs(COLOR_T[c] - h0))
+        for cur in cs[:3]:
+            rl = {}
+            for j in np.unique(RID[(L == cur)]):
+                if j == 0: continue
+                if 60 < CENT[j][1] < 900 and 220 < CENT[j][0] < DH - 200 and _areas[j] > 900: rl[j] = _areas[j]
+            if rl: break
+        if rl:
+            best = max(rl, key=lambda j: min(rl[j], 20000) - 400 * abs(START[j] - COLOR_T[cur] - 2))
+            h0 = max(COLOR_T[cur] + 0.05, START[best] - 1.0)
+        print('dbg', h0, cur, len(rl))
+        if best is None: continue
+        ys, xs = np.nonzero(RID == best); RPIX[best] = (ys, xs)
+        c = int(np.bincount(L[ys, xs]).argmax()); col = tuple(float(v) for v in PAL[c])
+        START[best] = h0 + 0.05  # this region is painted by the visible brush
+        HANDS.append((h0, hd, best, col, hand_sprite(col)))
+    print('hands', [(h[0], h[2]) for h in HANDS])
+
+def painting(t, line_a=1.0, hold=None):
+    p = (t - START[RID]) / DURS
+    if hold is not None: p = np.where(RID == hold[0], hold[1], (hold[2] - START[RID]) / DURS)
+    a = np.clip((p * 1.3 - REL) * 5, 0, 1)[..., None]
+    img = WHITE * (1 - a) + TEXT * a
+    la = np.where(a[..., 0] > 0.5, 0.12, 1.0) * line_a
+    e = edge[..., None] * la[..., None]
+    img = img * (1 - e) + 55 * e
+    nm = (NUM * (1 - a[..., 0]) * line_a)[..., None]
+    img = img * (1 - nm) + 70 * nm
+    return Image.fromarray(img.clip(0, 255).astype(np.uint8))
+
+FIN = Image.fromarray(TEXT.clip(0, 255).astype(np.uint8))
+BG = (236, 231, 222)
+def brush(col):
+    L, Wd = 520, 46
+    im = Image.new('RGBA', (L, Wd + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cy = (Wd + 40) // 2
+    # handle (tapered, lacquered wood)
+    d.polygon([(150, cy - 13), (L - 10, cy - 7), (L - 10, cy + 7), (150, cy + 13)], fill=(150, 38, 30))
+    d.line([(160, cy - 8), (L - 20, cy - 4)], fill=(205, 90, 70), width=3)
+    # metal ferrule
+    d.rectangle((88, cy - 17, 152, cy + 17), fill=(178, 180, 186)); d.line([(92, cy - 11), (150, cy - 11)], fill=(230, 232, 236), width=4)
+    # bristles loaded with the paint colour
+    d.polygon([(10, cy - 12), (90, cy - 19), (90, cy + 19), (10, cy + 12)], fill=(222, 196, 150))
+    d.polygon([(4, cy - 11), (46, cy - 15), (46, cy + 15), (4, cy + 11)], fill=tuple(col))
+    im = im.rotate(-38, expand=True, resample=Image.BICUBIC)
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(im.getchannel('A').point(lambda v: 70 if v else 0))
+    sh = sh.filter(ImageFilter.GaussianBlur(8))
+    out = Image.new('RGBA', (im.width + 30, im.height + 30), (0, 0, 0, 0)); out.alpha_composite(sh, (22, 26)); out.alpha_composite(im, (0, 0))
+    return out
+# bristle tip position inside the sprite (after rotation): find left-most opaque pixel region
+_b = brush((0, 0, 0)); _a = np.array(_b.getchannel('A')); _ys, _xs = np.nonzero(_a > 200); TIP = (int(_xs.min()) + 10, int(_ys[_xs.argmin()]))
+INK = (34, 34, 40)
+
+def label(d, x, y, text, f, fill=INK, maxw=None):
+    if maxw: f = fit_text(d, text, lambda z: type(f)(f.path, z) if False else f.font_variant(size=z), f.size, maxw)
+    d.text((x, y), text, font=f, fill=fill)
+
+def base_bg(): return Image.new('RGBA', (W, H), BG + (255,))
+
+def sheet_img(size_name='A3'):
+    """The printed page 1 exactly like the site's PDF: landscape A3, 10 mm margins, numbers, footer."""
+    PW = 1300; mm = PW / 420; PH = int(297 * mm)
+    pg = Image.new('RGB', (PW, PH), (255, 255, 255))
+    iw, ih = SW * fmm * mm, SH * fmm * mm; x0 = (PW - iw) / 2; y0 = 10 * mm
+    pv = Image.fromarray((np.where(edge, 55, 255)).astype(np.uint8)).resize((int(iw), int(ih)), Image.LANCZOS).convert('RGB')
+    pg.paste(pv, (int(x0), int(y0)))
+    dd = ImageDraw.Draw(pg); k = iw / SW
+    for x, y, sz, num in d['marks']:
+        pt = max(3.5, min(8, sz * fmm * 1.7)); px = max(6, pt * 0.3528 * mm)
+        dd.text((x0 + x * k, y0 + y * k), str(num), font=REG(int(px)), fill=(45, 45, 45), anchor='mm')
+    dd.text((PW / 2, PH - 8 * mm), f'{TITLE} - {ARTIST} - Arttrip Studio paint-by-number pattern', font=REG(int(7 * 0.3528 * mm)), fill=(140, 140, 140), anchor='mm')
+    return pg
+
+SHEET = sheet_img()
+_dd = ImageDraw.Draw(Image.new('RGB', (10, 10)))
+KEYFS = 26
+while KEYFS > 14 and max(_dd.textlength(RECIPE(p['parts'], 0), font=MED(KEYFS)) for p in d['paints']) > 720: KEYFS -= 1
+SHEET_BIG = None
+
+def side_text(img, lines, x0=None):
+    d = ImageDraw.Draw(img)
+    for (txt, f, col, y) in lines: d.text((x0 or 0, y), txt, font=f, fill=col)
+
+SKETCH = None
+def frame(t):
+    if t < TA and FIVE and os.environ.get('NOAD') == '1':  # title: sketch big on the left, words in the side panel
+        im = base_bg(); im.paste(SKETCH, (0, (H - DH) // 2)); dr = ImageDraw.Draw(im); x0 = DW + 24; PW = W - x0 - 20
+        y = 300
+        for l in wrap(dr, HEAD, BOLD(20), PW): dr.text((x0, y), l, font=BOLD(20), fill=(176, 110, 40)); y += 28
+        y += 18
+        for l in wrap(dr, TITLE, SER(40), PW): dr.text((x0, y), l, font=SER(40), fill=INK); y += 48
+        y += 18
+        for l in wrap(dr, ARTIST, MED(24), PW): dr.text((x0, y), l, font=MED(24), fill=(90, 90, 100)); y += 32
+        y += 24
+        for l in ['Acrylic', 'paint by numbers', f'{NC} colours']: dr.text((x0, y), l, font=REG(22), fill=(110, 110, 120)); y += 30
+        return im
+    if t < TA:  # title over finished look
+        z = 1.0 + 0.05 * ease(t / TA)
+        _th = int(W * DH / DW); im = zoom_img(FIN, z, size=(W, _th)).crop((0, (_th - H) // 2, W, (_th - H) // 2 + H)).convert('RGBA')
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+        od.rectangle((0, H - 330, W, H), fill=(15, 15, 20, 170))
+        od.text((90, H - 290), HEAD, font=BOLD(34), fill=(240, 196, 92))
+        od.text((90, H - 240), TITLE, font=SER(66), fill=(255, 255, 255))
+        od.text((90, H - 150), f'{ARTIST} · acrylic paint-by-number pattern · {NC} colours', font=MED(34), fill=(220, 220, 225))
+        a = ease(min(1, t / 0.8)); ov.putalpha(ov.getchannel('A').point(lambda v: int(v * a)))
+        im.alpha_composite(ov); return im
+    if t < TB:  # printed sheet
+        lt = t - TA; im = base_bg(); z = 1.0 + 0.04 * ease(lt / (TB - TA))
+        sh = zoom_img(SHEET, z) if z > 1 else SHEET
+        shadow_paste(im, sh, 70, (H - SHEET.height) // 2)
+        dr = ImageDraw.Draw(im); x0 = 1420
+        dr.text((x0, 250), 'STEP 1', font=BOLD(30), fill=(176, 110, 40))
+        for i, l in enumerate(['Print the', 'numbered outline']): dr.text((x0, 295 + i * 64), l, font=SER(58), fill=INK)
+        dr.text((x0, 450), 'Sizes included:', font=MED(30), fill=(90, 90, 100))
+        for i, sname in enumerate(['A4', 'US Letter', 'A3', 'A2']):
+            y = 500 + i * 62; on = sname == 'A3'
+            dr.rounded_rectangle((x0, y, x0 + 300, y + 48), 24, fill=(34, 34, 40) if on else (255, 255, 255), outline=(34, 34, 40), width=2)
+            dr.text((x0 + 150, y + 24), sname + ('  (shown)' if on else ''), font=BOLD(26), fill=(255, 255, 255) if on else INK, anchor='mm')
+        dr.text((x0, 770), 'Print on 200 g/m² acrylic', font=REG(26), fill=(90, 90, 100))
+        dr.text((x0, 806), 'paper, or trace onto canvas.', font=REG(26), fill=(90, 90, 100))
+        return im
+    if t < TC:  # detail zoom (numbers readable)
+        lt = t - TB; im = base_bg()
+        z = 2.2 + 0.6 * ease(lt / (TC - TB))
+        crop = zoom_img(SHEET_BIG, z, 0.42, 0.55, size=(1300, 900))
+        shadow_paste(im, crop, 70, 90)
+        dr = ImageDraw.Draw(im); x0 = 1420
+        dr.text((x0, 300), 'STEP 2', font=BOLD(30), fill=(176, 110, 40))
+        for i, l in enumerate(['Every area', 'has a colour', 'number']): dr.text((x0, 345 + i * 64), l, font=SER(58), fill=INK)
+        return im
+    if t < TD and FIVE:  # colour key beside the big outline
+        lt = t - TC; im = base_bg(); im.paste(painting(-1), (0, (H - DH) // 2)); dr = ImageDraw.Draw(im)
+        x0 = DW + 24; PW = W - x0 - 20
+        dr.text((x0, 60), 'STEP 3', font=BOLD(26), fill=(176, 110, 40)); dr.text((x0, 92), 'Colour key', font=SER(40), fill=INK)
+        rows = (NC + 1) // 2; rh = min(78, (H - 200) / rows); cw = PW / 2
+        for i in range(NC):
+            a = ease((lt - i * 0.35) / 0.4)
+            if a <= 0: continue
+            x = x0 + (i // rows) * cw; y = 160 + (i % rows) * rh
+            dr.text((x + 34, y + rh * 0.4), str(i + 1), font=BOLD(26), fill=INK, anchor='rm')
+            dr.rounded_rectangle((x + 44, y + 4, x + cw - 14, y + rh - 14), 8, fill=tuple(int(v) for v in PAL[i]))
+        return im
+    if t < TD:  # colour key
+        lt = t - TC; im = base_bg(); dr = ImageDraw.Draw(im)
+        dr.text((90, 70), 'STEP 3 · COLOUR KEY', font=BOLD(30), fill=(176, 110, 40))
+        dr.text((90, 110), f'{NC} colours, each matched to a real tube', font=SER(54), fill=INK)
+        
+        cols = 2; rows = (NC + 1) // 2
+        for i in range(NC):
+            cc, rr = i // rows, i % rows; x = 90 + cc * 900; y = 210 + rr * min(82, (H - 240) / rows)
+            a = ease((lt - i * (0.25 if LONG else 0.12)) / 0.4)
+            if a <= 0: continue
+            col = tuple(int(v) for v in PAL[i])
+            rh = min(82, (H - 240) / rows)
+            dr.rounded_rectangle((x + 60, y, x + 150, y + rh - 20), 8, fill=col)
+            dr.text((x, y + (rh - 20) / 2), str(i + 1), font=BOLD(34), fill=INK, anchor='lm')
+            dr.text((x + 175, y + 4), 'Liquitex BASICS  ' + NAMES[i][0], font=BOLD(25), fill=INK)
+            dr.text((x + 175, y + 36), 'W&N Galeria  ' + NAMES[i][1], font=REG(22), fill=(100, 100, 110))
+        return im
+    if t < TE:  # painting
+        hs = hand_at(t); tq = t if os.environ.get('TL', '0') != '1' else TD + math.floor((t - TD) / 0.2) * 0.2
+        im = base_bg()
+        if hs: pic, hl = hand_frame(hs, t)
+        else: pic = painting(tq)
+        if FIVE: im.paste(pic, (0, (H - DH) // 2))
+        else: shadow_paste(im, pic, 60, (H - DH) // 2)
+        if hs: hl = hl.crop((0, 0, DW, H)); im.alpha_composite(hl, (0, 0))
+        act = np.nonzero((START <= t) & (t < START + DURS))[0]
+        if False:
+            i = int(act[np.argmax(START[act])]); cy, cx = CENT[i]
+            c = int(np.bincount(L[RID == i].ravel()).argmax()) if (RID == i).any() else 0
+            wob = 10 * math.sin(t * 9)
+            bx, by = 60 + cx + wob, (H - DH) // 2 + cy + 4 * math.cos(t * 7)
+            br = brush(tuple(int(v) for v in PAL[c]))
+            im.alpha_composite(br, (int(bx - TIP[0]), int(by - TIP[1])))
+        dr = ImageDraw.Draw(im); x0 = DW + (24 if FIVE else 130); PW = W - x0 - 20 if FIVE else 400
+        cur = None
+        for c in ORDER:
+            if COLOR_T.get(c, 1e9) <= t: cur = c
+        dr.text((x0, 150), 'STEP 4 · PAINT', font=BOLD(28 if not FIVE else 24), fill=(176, 110, 40))
+        if not FIVE: dr.text((x0, 190), 'Light colours first', font=SER(44), fill=INK)
+        else: dr.text((x0, 185), ('Light first' if cur is None or ORDER.index(cur) < NC / 3 else 'Mid tones' if ORDER.index(cur) < NC * 2 / 3 else 'Dark last'), font=SER(38), fill=INK)
+        if cur is not None:
+            k = ORDER.index(cur) + 1; col = tuple(int(v) for v in PAL[cur])
+            dr.rounded_rectangle((x0, 300, x0 + min(360, PW), 470), 16, fill=col)
+            dr.text((x0, 500), f'Colour {cur + 1}', font=BOLD(46 if not FIVE else 38), fill=INK)
+            f1 = fit_text(dr, NAMES[cur][0], BOLD, 28, PW, 14); dr.text((x0, 565), 'Liquitex BASICS', font=REG(22), fill=(110, 110, 120)); dr.text((x0, 593), NAMES[cur][0], font=f1, fill=INK)
+            f2 = fit_text(dr, NAMES[cur][1], BOLD, 28, PW, 14); dr.text((x0, 645), 'W&N Galeria', font=REG(22), fill=(110, 110, 120)); dr.text((x0, 673), NAMES[cur][1], font=f2, fill=INK)
+            dr.text((x0, 760), f'{k} / {NC}', font=BOLD(36), fill=(176, 110, 40))
+            _bw = min(360, PW); _py = 815; dr.rounded_rectangle((x0, _py, x0 + _bw, _py + 14), 7, fill=(210, 204, 194))
+            dr.rounded_rectangle((x0, _py, x0 + int(_bw * k / NC), _py + 14), 7, fill=(176, 110, 40))
+        return im
+    if t < TF:  # lines fade, finished
+        lt = t - TE; im = base_bg(); la = 1 - ease(lt / 2.0)
+        pic = painting(1e9, la)
+        if FIVE: im.paste(pic, (0, (H - DH) // 2))
+        else: shadow_paste(im, pic, 60, (H - DH) // 2)
+        dr = ImageDraw.Draw(im); x0 = DW + (24 if FIVE else 130)
+        dr.text((x0, 380), 'FINISHED', font=BOLD(30), fill=(176, 110, 40))
+        for i, l in enumerate(['Same colours', 'as the colour key'] if not FIVE else ['Same', 'colours as', 'the key']): dr.text((x0, 425 + i * 58), l, font=SER(50 if not FIVE else 38), fill=INK)
+        return im
+    # end card
+    if FIVE and os.environ.get('NOAD') == '1':
+        im = base_bg(); im.paste(painting(1e9, 0.0), (0, (H - DH) // 2))
+        dr = ImageDraw.Draw(im); x0 = DW + 24
+        dr.text((x0, 380), 'THANK YOU', font=BOLD(26), fill=(176, 110, 40))
+        for i, l in enumerate(['for painting', 'with me']): dr.text((x0, 425 + i * 52), l, font=SER(38), fill=INK)
+        for i, l in enumerate(['See you next', 'time on', 'Daily art']): dr.text((x0, 560 + i * 40), l, font=MED(26), fill=(110, 110, 120))
+        return im
+    lt = t - TF; im = base_bg()
+    _fs = min(0.92, 1120 / DW, 860 / DH) if FIVE else 0.92; fin = FIN.resize((int(DW * _fs), int(DH * _fs)), Image.LANCZOS)
+    shadow_paste(im, fin, 70, (H - fin.height) // 2)
+    dr = ImageDraw.Draw(im); x0 = fin.width + 150; mw = W - x0 - 60
+    dr.text((x0, 230), 'GET THIS PATTERN', font=BOLD(28), fill=(176, 110, 40))
+    for i, l in enumerate(wrap(dr, f'{ARTIST}: {TITLE}', SER(46), mw)): dr.text((x0, 275 + i * 56), l, font=SER(46), fill=INK)
+    y = 275 + len(wrap(dr, f'{ARTIST}: {TITLE}', SER(46), mw)) * 56 + 30
+    for l in [f'{NC} colours with tube names', 'A4 · Letter · A3 · A2 PDF', 'Instant download']:
+        dr.ellipse((x0, y + 13, x0 + 12, y + 25), fill=(176, 110, 40)); dr.text((x0 + 24, y), l, font=REG(30), fill=(60, 60, 70)); y += 50
+    dr.rounded_rectangle((x0, y + 30, x0 + 480, y + 106), 38, fill=INK)
+    dr.text((x0 + 240, y + 68), 'arttripstudio.com', font=BOLD(36), fill=(255, 255, 255), anchor='mm')
+    dr.text((x0, y + 130), 'Link in the description', font=MED(28), fill=(110, 110, 120))
+    return im
+
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+_LIGHT = (1.0 + 0.035 * (1 - ((_xx - W * 0.35) / W) ** 2 * 2 - ((_yy - H * 0.3) / H) ** 2 * 2)).clip(0.93, 1.04)
+_LIGHT = _LIGHT[..., None] * np.array([1.0, 0.993, 0.972], np.float32)
+_GR = np.random.default_rng(7)
+def camlook(fr, t):
+    a = np.asarray(fr.convert('RGB'), np.float32)
+    clip = math.floor(t / 7.3); ex = 1 + 0.012 * math.sin(clip * 2.1) + 0.004 * math.sin(t * 1.7)
+    g = _GR.normal(0, 2.2, (H // 2, W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1)
+    a = a * _LIGHT * ex + g
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+def main():
+    global SHEET_BIG
+    # high-res sheet for the detail zoom
+    globals()['SHEET_BIG'] = SHEET.resize((SHEET.width * 3, SHEET.height * 3), Image.NEAREST)
+    big = sheet_hi(); globals()['SHEET_BIG'] = big; globals()['SKETCH'] = painting(-1)
+    if os.environ.get('TEST'):
+        for i, t in enumerate([float(x) for x in os.environ.get('TT', '3,8,13,20,30,50,58,63').split(',')]):
+            fr = frame(t)
+            if FIVE and TC <= t < TF: fr = camlook(fr, t)
+            fr.convert('RGB').save(f'p_t{i}.jpg')
+        return
+    w = writer(os.environ.get('OUT', 'pbn_noaudio.mp4')); N = int(TOTAL * FPS); prev = None
+    cuts = [TA, TB, TC, TD, TE, TF] if not (FIVE and os.environ.get('NOAD') == '1') else [TA, TB, TC]
+    for n in range(N):
+        t = n / FPS; fr = frame(t)
+        for c in cuts:
+            if c <= t < c + 0.5: fr = Image.blend(frame(c - 0.001).convert('RGBA'), fr.convert('RGBA'), ease((t - c) / 0.5))
+        if t < 0.6: fr = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), fr.convert('RGBA'), ease(t / 0.6))
+        if TOTAL - t < 0.8: fr = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), fr.convert('RGBA'), ease((TOTAL - t) / 0.8))
+        if FIVE and os.environ.get('CAM') == '1' and TC <= t < TF: fr = camlook(fr, t)
+        w.stdin.write(fr.convert('RGB').tobytes())
+    w.stdin.close(); w.wait(); print('done')
+
+def sheet_hi():
+    """Same printed sheet at 3x for legible numbers in the zoom."""
+    PW = 3900; mm = PW / 420; PH = int(297 * mm)
+    pg = Image.new('RGB', (PW, PH), (255, 255, 255))
+    iw, ih = SW * fmm * mm, SH * fmm * mm; x0 = (PW - iw) / 2; y0 = 10 * mm
+    e = np.zeros((SH, SW), bool); e[1:, :] |= LB[1:, :] != LB[:-1, :]; e[:, 1:] |= LB[:, 1:] != LB[:, :-1]
+    ei = Image.fromarray(np.where(e, 0, 255).astype(np.uint8)).resize((int(iw), int(ih)), Image.BILINEAR)
+    ei = ei.point(lambda v: 55 if v < 200 else 255)
+    pg.paste(ei.convert('RGB'), (int(x0), int(y0)))
+    dd = ImageDraw.Draw(pg); k = iw / SW
+    for x, y, sz, num in d['marks']:
+        pt = max(3.5, min(8, sz * fmm * 1.7)); px = pt * 0.3528 * mm
+        dd.text((x0 + x * k, y0 + y * k), str(num), font=REG(max(8, int(px))), fill=(45, 45, 45), anchor='mm')
+    return pg
+
+if __name__ == '__main__': main()
