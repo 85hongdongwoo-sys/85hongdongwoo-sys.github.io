@@ -47,7 +47,7 @@ MM_HTML = MM_CSS + """
   <button class="mm-btn gh" id="mmUndo">되돌리기</button>
   <button class="mm-btn gh" id="mmClear">초기화</button>
  </div>
- <p class="mm-hint">지도를 클릭해 점을 찍으세요. <b>거리 재기</b>는 선을 따라 길이를, <b>면적 재기</b>는 점 3개 이상을 이으면 넓이(평·㎡)를 계산해요. 위성지도로 바꾸면 땅·건물을 보며 잴 수 있어요.</p>
+ <p class="mm-hint">지도를 클릭해 점을 찍으세요. <b>거리 재기</b>는 선을 따라 길이를, <b>면적 재기</b>는 점 3개 이상을 이으면 안쪽이 파랗게 채워지며 넓이(평·㎡)를 계산해요. 거리 재기 중에도 <b>첫 점을 다시 누르면</b> 면으로 닫혀요. 위성지도로 바꾸면 땅·건물을 보며 잴 수 있어요.</p>
  <div class="mm-res" id="mmRes">
   <div class="mm-big" id="mmMain">0 <span>m</span></div>
   <div class="mm-grid" id="mmGrid"></div>
@@ -71,17 +71,19 @@ function fmtLen(m){if(m>=1000)return (m/1000).toFixed(m>=10000?1:2)+' km';return
 var map,mode='dist',pts=[],poly=null,area=null,dots=[],labels=[];
 kakao.maps.load(function(){
  map=new kakao.maps.Map($('#mmMap'),{center:new kakao.maps.LatLng(37.5666,126.9784),level:3});
- kakao.maps.event.addListener(map,'click',function(e){pts.push(e.latLng);draw()});
+ kakao.maps.event.addListener(map,'click',function(e){if(nearFirst(e.latLng)){closeShape();return}pts.push(e.latLng);draw()});
  bind();
 });
 function dotImg(){return new kakao.maps.MarkerImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"><circle cx="7" cy="7" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/></svg>'),new kakao.maps.Size(14,14),{offset:new kakao.maps.Point(7,7)})}
+function nearFirst(ll){if(pts.length<3)return false;var pr=map.getProjection(),a=pr.containerPointFromCoords(pts[0]),b=pr.containerPointFromCoords(ll);return Math.abs(a.x-b.x)<=16&&Math.abs(a.y-b.y)<=16}
+function closeShape(){if(pts.length<3)return;if(mode!=='area'){setMode('area')}else{draw()}toast('첫 점과 이어 면으로 만들었어요')}
 function clearOv(){if(poly){poly.setMap(null);poly=null}if(area){area.setMap(null);area=null}dots.forEach(function(d){d.setMap(null)});dots=[];labels.forEach(function(l){l.setMap(null)});labels=[];}
 function mid(a,b){return new kakao.maps.LatLng((a.getLat()+b.getLat())/2,(a.getLng()+b.getLng())/2)}
 function label(pos,txt){var ov=new kakao.maps.CustomOverlay({position:pos,content:'<span class="mm-lab">'+txt+'</span>',yAnchor:0.5,xAnchor:0.5});ov.setMap(map);labels.push(ov);}
 
 function draw(){
  clearOv();
- pts.forEach(function(p){dots.push(new kakao.maps.Marker({position:p,image:dotImg(),map:map,zIndex:5}))});
+ pts.forEach(function(p,i){var mk=new kakao.maps.Marker({position:p,image:dotImg(),map:map,zIndex:5,clickable:i===0});if(i===0)kakao.maps.event.addListener(mk,'click',closeShape);dots.push(mk)});
  if(mode==='dist'){
   if(pts.length>=2){
    poly=new kakao.maps.Polyline({path:pts,strokeWeight:4,strokeColor:'#2563EB',strokeOpacity:0.9});poly.setMap(map);
@@ -89,7 +91,7 @@ function draw(){
   }
  }else{
   if(pts.length>=2){poly=new kakao.maps.Polyline({path:pts.concat(pts.length>=3?[pts[0]]:[]),strokeWeight:3,strokeColor:'#1D4ED8',strokeOpacity:0.9,strokeStyle:pts.length>=3?'solid':'shortdash'});poly.setMap(map);}
-  if(pts.length>=3){area=new kakao.maps.Polygon({path:pts,strokeWeight:0,fillColor:'#2563EB',fillOpacity:0.28});area.setMap(map);}
+  if(pts.length>=3){area=new kakao.maps.Polygon({path:pts,strokeWeight:0,fillColor:'#2563EB',fillOpacity:0.4});area.setMap(map);}
  }
  renderRes();
 }
