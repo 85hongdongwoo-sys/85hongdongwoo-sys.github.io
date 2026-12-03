@@ -18,12 +18,18 @@ let ORIGIN = '';
 const SITEMAP_SIZE = 45000;
 // A Polar checkout session is opened only after the visitor's browser runs this small script:
 // link checkers, crawlers and scanners that fetch /buy/ links without running JavaScript never create one.
-function buyGate(url) {
+function buyGate(req, url) {
+  // A checkout is opened only for a real click on our own site: browsers send Sec-Fetch-User ?1 and
+  // Sec-Fetch-Site same-origin for a user-activated navigation. Anything else (crawlers, link checkers,
+  // headless renderers that run JavaScript but never click) gets a page with a button and no automatic redirect.
+  const h = (k) => (req.headers.get(k) || '').toLowerCase();
+  const site = h('sec-fetch-site'), user = h('sec-fetch-user');
+  if (user === '?1' && (site === 'same-origin' || site === 'same-site')) return null;
   const go = url.searchParams.get('go'), t = go && parseInt(go, 36);
-  if (t && Math.abs(Date.now() - t) < 10 * 60 * 1000) return null;
+  if (!site && t && Math.abs(Date.now() - t) < 10 * 60 * 1000) return null; // older browsers without Sec-Fetch: the button sets go on click
   const u = new URL(url); u.searchParams.delete('go');
-  const target = JSON.stringify(u.pathname + u.search);
-  return new Response(`<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening secure checkout…</title><style>body{font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;color:#334;background:#f6f6fc}</style></head><body><p>Opening secure checkout…</p><script>(function(){var t=${target};location.replace(t+(t.indexOf('?')<0?'?':'&')+'go='+Date.now().toString(36));})();</script><noscript><p>Please enable JavaScript to open the checkout.</p></noscript></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  const target = esc(u.pathname + u.search);
+  return new Response(`<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secure checkout</title><style>body{font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;color:#334;background:#f6f6fc;text-align:center}a{display:inline-block;margin-top:14px;padding:14px 28px;border-radius:12px;background:#4b4fc4;color:#fff;font-weight:700;text-decoration:none}</style></head><body><div><p>Continue to secure checkout (Polar).<br>계속하려면 아래 버튼을 눌러 주세요.</p><a id="go" href="${target}" rel="nofollow">Continue to checkout · 결제 계속</a></div><script>document.getElementById('go').addEventListener('click',function(){var t=this.getAttribute('href');this.href=t+(t.indexOf('?')<0?'?':'&')+'go='+Date.now().toString(36);});</script></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 }
 
 const BOT = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora|pinterest|whatsapp|telegram|lighthouse|headless/i;
@@ -42,13 +48,13 @@ export default {
     if (url.pathname === '/pi') return pkImg(url, ctx);
     if (url.pathname === '/api/pk/works.json') return pkWorks(env, ctx);
     if (url.pathname === '/cart/buy' && (BOT.test(req.headers.get('user-agent') || '') || !req.headers.get('user-agent'))) return Response.redirect(url.origin + '/cart', 302);
-    if (url.pathname === '/cart/buy') { const g = buyGate(url); if (g) return g; }
+    if (url.pathname === '/cart/buy') { const g = buyGate(req, url); if (g) return g; }
     if (url.pathname === '/cart/buy') { const r = await pkCartBuy(env, url); return r || Response.redirect(url.origin + '/cart', 302); }
     { const bm = url.pathname.match(/^\/buy\/([a-z0-9-]+)$/); if (bm) {
       // crawlers, link previews and prefetches must not open a Polar checkout session
       const ua = req.headers.get('user-agent') || '', pf = (req.headers.get('sec-purpose') || req.headers.get('purpose') || '').toLowerCase();
       if (req.method !== 'GET' || BOT.test(ua) || !ua || /prefetch|prerender/.test(pf)) return new Response(null, { status: 302, headers: { location: '/shop/c/' + bm[1], 'x-robots-tag': 'noindex' } });
-      { const g = buyGate(url); if (g) return g; }
+      { const g = buyGate(req, url); if (g) return g; }
       const r = await pkBuy(env, bm[1], url); if (r) return r; } }
     { const cm = url.pathname.match(/^\/pk\/svg\/([a-z0-9-]+)\.svg$/); if (cm) return pkCover(env, cm[1]); }
     { const im = url.pathname.match(/^\/pk\/img\/([a-z0-9-]+)\.jpg$/); if (im) { const v = env.VIDS && await env.VIDS.get('pk:img:' + im[1], { type: 'arrayBuffer', cacheTtl: 86400 }); return v ? new Response(v, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=604800', 'access-control-allow-origin': '*' } }) : new Response('not found', { status: 404 }); } }
@@ -108,7 +114,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv104', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv105', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
