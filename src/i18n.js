@@ -743,4 +743,6 @@ export const ARTIST_CALS = [
   }
  }
 ];
-PRODUCTS.push(...ARTIST_CALS);
+// old pre-made artist calendars now replaced by the new-design calendars in the shop catalogue (301 redirects)
+export const CAL_MOVED = { 'claude-monet': 'claude-monet-2027-wall-calendar-nga', 'edouard-manet': 'edouard-manet-2027-wall-calendar-vol-3', 'pierre-auguste-renoir': 'pierre-auguste-renoir-2027-wall-calendar-vol-1', 'camille-pissarro': 'camille-pissarro-2027-wall-calendar-nga', 'mary-cassatt': 'mary-cassatt-2027-wall-calendar-nga', 'paul-gauguin': 'paul-gauguin-2027-wall-calendar-nga', 'henri-de-toulouse-lautrec': 'henri-de-toulouse-lautrec-2027-wall-calendar-vol-1', 'odilon-redon': 'odilon-redon-2027-wall-calendar-vol-3', 'utagawa-hiroshige': 'utagawa-hiroshige-2027-wall-calendar-vol-4', 'kitagawa-utamaro': 'kitagawa-utamaro-2027-wall-calendar-vol-4', 'winslow-homer': 'winslow-homer-2027-wall-calendar-vol-2', 'john-singer-sargent': 'john-singer-sargent-2027-wall-calendar' };
+PRODUCTS.push(...ARTIST_CALS.filter((p) => !CAL_MOVED[p.artist_slug]));

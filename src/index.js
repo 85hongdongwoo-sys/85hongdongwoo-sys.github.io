@@ -2,7 +2,7 @@ import { VERSE_TOPICS } from './verses.js';
 import { QUOTE_TOPICS } from './quotes.js';
 import { PHOTOS } from './photos.js';
 // Arttrip Studio — pages are generated on request from D1 data, in English and Korean.
-import { T, THEMES, PRODUCTS, IL_CATS, IL_STYLES, colorName } from './i18n.js';
+import { T, THEMES, PRODUCTS, IL_CATS, IL_STYLES, colorName, CAL_MOVED } from './i18n.js';
 import { memdb } from './memdb.js';
 import { STORIES, STORY_BY } from './stories.js';
 const fillJa = (o, d = 0) => { if (!o || typeof o !== 'object' || d > 6) return; if (Array.isArray(o)) { o.forEach((x) => fillJa(x, d + 1)); return; } if ('en' in o && 'ko' in o && !('ja' in o)) o.ja = o.en; for (const k of Object.keys(o)) if (k !== 'ja') fillJa(o[k], d + 1); };
@@ -107,7 +107,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv101', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv102', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -171,6 +171,7 @@ async function route(p, url, lang, env, REQ) {
   if (p === '/shop/c') return pkList(lang, env, url, { layout, html, esc, L, T });
   if ((m = p.match(/^\/shop\/c\/([a-z0-9-]+)$/))) return pkPage(lang, env, m[1], { layout, html, esc, L, T });
   if ((m = p.match(/^\/dl\/([a-z0-9-]+)$/))) { const u = await currentUser(REQ, env).catch(() => null); return pkDownload(lang, env, m[1], { layout, html, esc, L, T, member: !!(u && u.plan === 'member') }); }
+  if ((m = p.match(/^\/shop\/2027-([a-z0-9-]+)-wall-calendar$/)) && CAL_MOVED[m[1]]) return new Response(null, { status: 301, headers: { location: L(lang, '/shop/c/' + CAL_MOVED[m[1]]) } });
   if ((m = p.match(/^\/shop\/([a-z0-9-]+)$/))) return product(lang, env, m[1]);
   if (p === '/pricing') return pricing(lang, env);
   if (['/about', '/license', '/privacy', '/terms', '/contact'].includes(p)) return info(lang, p.slice(1));
