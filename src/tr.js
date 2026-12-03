@@ -7,6 +7,8 @@ export const TR_LANGS = { de: 'German', fr: 'French', es: 'Spanish', zh: 'Simpli
 export const TR_NAMES = { de: 'Deutsch', fr: 'Français', es: 'Español', zh: '中文' };
 export const TR_PAGES = /^\/($|tools\/photo-paint-by-number$|tools\/ai-(coloring|art)$|shop(\/c(\/[a-z0-9-]+)?)?$|pricing$|about$|license$|privacy$|terms$)/;
 
+// known machine-translation mistakes, corrected after translation
+const FIX = { zh: [['李钟瑞', '李仲燮'], ['张承晖', '张承业'], ['何荣', '许炼']], es: [['reventaos', 'revendidos']] };
 const MODEL = '@cf/meta/llama-3.1-8b-instruct-fast';
 const MAX_NEW = 160; // strings translated per request
 const CHUNK = 20;    // strings per AI call
@@ -102,6 +104,7 @@ export async function translatePage(env, lang, page, origin, preset) {
     if (/^\/(ko|ja|de|fr|es|zh)(\/|$)/.test(pp) || !TR_PAGES.test(pp)) return m;
     return ` ${a}="/${lang}${pp === '/' ? '' : pp}${q}"`;
   });
+  for (const [a, b] of (FIX[lang] || [])) s = s.split(a).join(b);
   if (!complete) s = s.replace('</head>', '<meta name="robots" content="noindex"></head>');
   s = s.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[+i]);
   return { html: s, complete, info: `n=${list.length} have=${map.size} last=${LAST}` };

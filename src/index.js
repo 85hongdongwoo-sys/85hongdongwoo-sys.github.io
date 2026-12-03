@@ -90,6 +90,7 @@ export default {
     const isKo = !!pre0;
     const lang = pre || 'en';
     const rest = pre0 ? (path.slice(3) || '/') : path;
+    { const mm = rest.match(/^\/shop\/2027-([a-z0-9-]+)-wall-calendar$/); if (mm && CAL_MOVED[mm[1]]) return new Response(null, { status: 301, headers: { location: (pre0 ? '/' + pre0 : '') + '/shop/c/' + CAL_MOVED[mm[1]] } }); }
     if (trl && !TR_PAGES.test(rest)) return Response.redirect(url.origin + rest + url.search, 302);
     if (lang === 'ja' && !JA_PAGES.test(rest)) return Response.redirect(url.origin + rest + url.search, 302);
 
@@ -107,7 +108,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv102', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv103', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -195,7 +196,7 @@ function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${img ? `<meta property="og:image" content="${esc(ORIGIN + img)}">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700${lang === 'ja' ? '&family=Noto+Sans+JP:wght@400;500;700' : ''}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=hv18"><link rel="manifest" href="/app/manifest.webmanifest?v=2"><meta name="theme-color" content="#f8f9fd"><link rel="icon" type="image/png" sizes="48x48" href="/app/favicon-48.png?v=2"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png?v=2"><meta name="apple-mobile-web-app-title" content="Arttrip">${head}${noindex ? '<meta name="robots" content="noindex">' : ''}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
+<link rel="stylesheet" href="/css/site.css?v=hv19"><link rel="manifest" href="/app/manifest.webmanifest?v=2"><meta name="theme-color" content="#f8f9fd"><link rel="icon" type="image/png" sizes="48x48" href="/app/favicon-48.png?v=2"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png?v=2"><meta name="apple-mobile-web-app-title" content="Arttrip">${head}${noindex ? '<meta name="robots" content="noindex">' : ''}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body class="${lang}"><header class="top"><div class="wrap bar"><a class="logo" href="${L(lang, '/')}">Arttrip<span>Studio</span></a><nav>${nav}</nav>
 <button type="button" class="appdl" hidden>${tx('Get app', '앱 받기', 'アプリ')}</button><a class="cartic" href="${L(lang, '/cart')}" aria-label="${tx('Cart', '장바구니', 'カート')}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11h11L21 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span class="cb" hidden></span></a><a class="acct" href="${L(lang, '/account')}" aria-label="${t.nav.myAccount}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>${lang === 'en' ? '<i class="lb"></i>' : '<a class="lang" href="?setlang=en" hreflang="en">English</a>'}</div><form class="msch" action="${L(lang, '/shop/c')}" role="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="msq" type="search" name="q" placeholder="${tx('Search art & patterns', '명화, 도안, 퍼즐북 검색', '名画・ぬりえを検索')}" aria-label="${tx('Search', '검색', '検索')}"><button type="submit">${tx('Search', '검색', '検索')}</button></form></header>
 <main>${body}</main>
