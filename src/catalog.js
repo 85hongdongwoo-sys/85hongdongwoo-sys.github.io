@@ -135,7 +135,7 @@ export async function pkBuy(env, slug, url) {
   const it = await pkItem(env, slug); if (!it) return null;
   if (it.c) return Response.redirect(it.c, 302);
   const tid = tierFor(env, it); if (!tid || !env.POLAR_TOKEN) return null;
-  if (customPrice(it) && env.POLAR_CART_PID) return Response.redirect(url.origin + '/cart/buy?s=' + encodeURIComponent(it.s), 302);
+  if (customPrice(it) && env.POLAR_CART_PID) return Response.redirect(url.origin + '/cart/buy?s=' + encodeURIComponent(it.s) + (url.searchParams.get('go') ? '&go=' + encodeURIComponent(url.searchParams.get('go')) : ''), 302);
   const r = await fetch('https://api.polar.sh/v1/checkouts/', { method: 'POST', headers: { authorization: 'Bearer ' + env.POLAR_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify({ products: [tid], metadata: { slug }, success_url: url.origin + '/dl/' + slug + '?checkout_id={CHECKOUT_ID}', allow_discount_codes: true }) }).catch(() => null);
   const j = r && r.ok ? await r.json().catch(() => null) : null;
   return j && j.url ? Response.redirect(j.url, 303) : new Response('Checkout is temporarily unavailable. Please try again in a minute or write to hello@arttripstudio.com.', { status: 503 });
