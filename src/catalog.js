@@ -671,6 +671,7 @@ export async function pkPage(lang, env, slug, h) {
   const pv = previews(it);
   // gallery slides: [mainHtml, thumbHtml, caption]
   const sl = [];
+  if (it.gv && it.k !== 'wb') sl.push([`<img src="${pi(it.gv)}" alt="${esc(c.name)}">`, `<img src="${pi(it.gv)}" alt="" loading="lazy">`, tx('Product preview', '상품 미리보기', '商品イメージ')]);
   if (mockKind) sl.push([mock(it, lang), pv[0] ? `<img src="${pv[0].u}" alt="" loading="lazy">` : `<span class="ti">${esc(k[lang])}</span>`, tx('Product preview', '상품 미리보기', '商品イメージ')]);
   const nImg = it.k === 'pbn' ? 2 : mockKind ? 3 : 4;
   pv.slice(0, nImg).forEach((p, i) => sl.push([`<img src="${p.u}" alt="${esc(p.t || c.name)}"${sl.length ? ' loading="lazy"' : ''}>`, `<img src="${p.u}" alt="" loading="lazy">`, p.t]));
@@ -729,7 +730,7 @@ ${more.length ? `<section id="pd-more" style="scroll-margin-top:130px;padding-to
 
   const body = `${MOCK_CSS}${PD_CSS}<section class="wrap sec" style="padding-top:28px"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a> › <a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(k[lang])}</a></nav>
 <div class="pd">${gallery}${box}</div>${detail}</section>${(it.c || tierFor(env, it)) ? `<div class="mbuy"><div><b>$${it.p}</b><a href="${L(lang, '/dl/' + it.s)}">${esc(tx('Subscriber? Download', '구독 회원은 무료로 받기', '会員は無料'))} ›</a></div>${CARTOK ? `<button type="button" class="addcart mbc" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}<a class="mbb" href="${esc(it.c || '/buy/' + it.s)}" rel="nofollow noopener">${esc(tx('Buy now', '바로 구매', '今すぐ購入'))}</a></div>` : ''}${PD_JS}`;
-  const img0 = pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || '');
+  const img0 = pi((it.k !== 'wb' && it.gv) || it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || '');
   const enX = it.x && Array.isArray(it.x.en) && it.x.en[0];
   const prodUrl = 'https://arttripstudio.com' + L(lang, '/shop/c/' + it.s);
   const jsonld0 = { '@context': 'https://schema.org', '@type': 'Product', sku: it.s, name: c.name, image: 'https://arttripstudio.com' + img0, description: XD || (X ? X.find((x) => !/^## /.test(x)) : '') || (lang === 'en' ? enX : '') || c.body[0], brand: { '@type': 'Brand', name: 'Arttrip Studio' }, offers: { '@type': 'Offer', price: it.p, priceCurrency: 'USD', url: prodUrl, hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'US', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' }, availability: (it.c || tierFor(env, it)) ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
