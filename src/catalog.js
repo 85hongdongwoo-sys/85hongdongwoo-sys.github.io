@@ -307,6 +307,7 @@ export async function pkList(lang, env, url, h) {
   const chip = (label, href, on) => `<a href="${href}"${on ? ' aria-current="true"' : ''}>${esc(label)}</a>`;
   const body = `${MOCK_CSS}<section class="wrap sec"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a></nav><span class="lbl">${ko ? `${all.length}종` : ja ? `${all.length}点` : `${all.length} products`}</span><h1>${ko ? '명화 달력·플래너·포스터·엽서·퍼즐북' : ja ? '名画カレンダー・プランナー・ポスター・ポストカード・パズル本' : 'Masterpiece calendars, planners, prints, postcards & puzzle books'}</h1>
 <p class="sub">${ko ? '세계 미술관이 공개한 명화로 만든 인쇄용 디지털 상품이에요. 결제 후 바로 PDF로 받아요.' : ja ? '世界の美術館が公開した名画でつくった、印刷して使えるデジタル商品です。お支払い後すぐにPDFをダウンロードできます。' : 'Printable digital products made from open-access museum masterpieces. Instant PDF download.'}</p>
+<p style="margin-top:6px"><a href="${L(lang, '/christmas')}">🎄 ${ko ? '크리스마스 인쇄물' : ja ? 'クリスマスのプリント' : 'Christmas printables'}</a> · <a href="${L(lang, '/new-year')}">✨ ${ko ? '2027 새해 인쇄물' : ja ? '2027年 新年のプリント' : 'New Year 2027 printables'}</a></p>
 <form class="row" action="${L(lang, '/shop/c')}" style="margin:14px 0"><input name="q" value="${esc(q)}" placeholder="${ko ? '작가나 주제 검색 (예: Monet, cats)' : ja ? '画家やテーマで検索（例：Monet, cats）' : 'Search an artist or theme (e.g. Monet, cats)'}" style="flex:1;min-width:0;padding:10px 14px;border:1px solid #d5d9e8;border-radius:999px;font:inherit">${k ? `<input type="hidden" name="k" value="${esc(k)}">` : ''}</form>
 <div class="chips wrapc">${chip(ko ? '전체' : ja ? 'すべて' : 'All', qs({ k: '', p: 1 }), !k)}${KIND_ORDER.map((x) => chip(KIND[x][lang], qs({ k: x, p: 1 }), k === x)).join('')}</div>
 <div class="chips wrapc" style="margin-top:8px">${chip(ko ? '작가별' : ja ? '画家別' : 'By artist', qs({ g: g === 'artist' ? '' : 'artist', p: 1 }), g === 'artist')}${chip(ko ? '주제별' : ja ? 'テーマ別' : 'By theme', qs({ g: g === 'theme' ? '' : 'theme', p: 1 }), g === 'theme')}</div>
@@ -807,4 +808,44 @@ ${lines.slice(0, 3).map((l, i) => `<text x="500" y="${275 + i * 62}" font-size="
 <text x="500" y="${255 + Math.min(3, lines.length) * 62}" font-size="26" font-family="Arial" text-anchor="middle" fill="#444">LARGE PRINT · ${z.n} PUZZLES · ANSWERS INCLUDED</text>${motif}
 <text x="500" y="1110" font-size="30" font-family="Georgia,serif" text-anchor="middle" fill="#555">Arttrip Studio</text></svg>`;
   return new Response(svg, { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' } });
+}
+
+// ---------- seasonal landing pages: /christmas and /new-year ----------
+export async function pkSeason(lang, env, kind, h) {
+  const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang], tx = (e, k, j) => (ko ? k : ja ? j : e);
+  const all = langFirst((await pkIndex(env)).filter((x) => !x.h && langFit(x, lang)), lang); if (!all.length) return null;
+  const nm = (x) => (x.en && x.en.name || '');
+  const xmas = kind === 'christmas';
+  const hit = xmas ? (x) => /christmas|santa|advent|holiday|gift tag|cookie exchange|hot cocoa|nativity|winter|snow/i.test(nm(x)) && !/lunar|new year/i.test(nm(x))
+                   : (x) => /new year|2027|goal|resolution|vision board|habit|lunar new year/i.test(nm(x)) && x.k !== 'cal' && x.k !== 'planner';
+  const pool = all.filter(hit);
+  const kidsF = (x) => x.k === 'kids' || /kids|grade|kindergarten|santa|advent|scavenger|classroom|centers|centres/i.test(nm(x));
+  const S = xmas ? [
+    ['kids', tx('For kids: coloring, activities & classroom', '아이들용: 색칠·활동지·교실 자료', 'こども向け：ぬりえ・アクティビティ・教室'), (x) => kidsF(x)],
+    ['party', tx('Party games, planners, tags & cards', '파티 게임·플래너·선물 태그·카드', 'パーティーゲーム・プランナー・タグ・カード'), (x) => !kidsF(x) && /game|bingo|trivia|party|cookie|cocoa|planner|tag|card|junk journal/i.test(nm(x))],
+    ['puz', tx('Large-print puzzles & coloring for adults', '어르신·어른용 큰 글씨 퍼즐과 색칠', '大人・シニア向け 大きな文字のパズルとぬりえ'), (x) => !kidsF(x) && (x.k === 'puz' || /word search|scramble|for adults/i.test(nm(x)))],
+    ['art', tx('Christmas & winter wall art', '크리스마스·겨울 벽걸이 그림', 'クリスマスと冬のウォールアート'), (x) => !kidsF(x) && (x.k === 'prints' || x.k === 'pbn' || /wall art|frame tv|folk art|christmas story/i.test(nm(x)))],
+  ] : [
+    ['goal', tx('2027 goal planners & trackers', '2027 목표 플래너·트래커', '2027年 目標プランナー・トラッカー'), (x) => /goal|planner|habit|vision|sticker|budget/i.test(nm(x)) && !kidsF(x)],
+    ['party', tx("New Year's Eve games & party printables", '새해 전야 게임·파티 인쇄물', '大晦日のゲーム・パーティー用プリント'), (x) => /eve|party|word search|scramble/i.test(nm(x)) && !kidsF(x)],
+    ['kids', tx('New Year activities for kids', '아이들 새해 활동지', 'こどもの新年アクティビティ'), (x) => kidsF(x) || /lunar/i.test(nm(x))],
+    ['print', tx('2027 printable calendars', '2027 인쇄용 달력', '2027年 印刷用カレンダー'), (x) => /calendar/i.test(nm(x))],
+  ];
+  const used = new Set(); const sec = S.map(([id, h2, f]) => { const l = pool.filter((x) => !used.has(x.s) && f(x)); l.forEach((x) => used.add(x.s)); return l.length ? `<div class="sh" id="s-${id}" style="margin-top:30px"><h2>${esc(h2)}</h2></div><div class="pgrid">${l.map((x) => card(x, lang, L, esc)).join('')}</div>` : ''; }).join('');
+  const rest = pool.filter((x) => !used.has(x.s));
+  const cals = all.filter((x) => x.k === 'cal').slice(0, 12);
+  const extra = xmas ? (rest.length ? `<div class="sh" style="margin-top:30px"><h2>${tx('More holiday printables', '더 많은 연말 인쇄물', 'その他のホリデー用プリント')}</h2></div><div class="pgrid">${rest.map((x) => card(x, lang, L, esc)).join('')}</div>` : '')
+    : `<div class="sh" style="margin-top:30px"><h2>${tx('2027 masterpiece wall calendars', '2027 명화 벽걸이 달력', '2027年 名画の壁掛けカレンダー')}</h2><a href="${L(lang, '/shop/c')}?k=cal">${tx('See all', '모두 보기', 'すべて見る')} →</a></div><div class="pgrid">${cals.map((x) => card(x, lang, L, esc)).join('')}</div>`;
+  const H1 = xmas ? tx('Christmas Printables', '크리스마스 인쇄물', 'クリスマスのプリント') : tx('New Year 2027 Printables', '2027 새해 인쇄물', '2027年 新年のプリント');
+  const intro = xmas ? tx('Instant-download Christmas printables to print at home: coloring pages and activity packs for kids, party games, gift tags, holiday planners, large-print word searches and winter wall art. Pay once, download the PDF straight away and print as many copies as you need for your family or classroom.',
+      '집에서 바로 인쇄하는 크리스마스 인쇄물이에요. 아이들 색칠공부와 활동지, 파티 게임, 선물 태그, 연말 플래너, 큰 글씨 낱말찾기, 겨울 벽걸이 그림까지 결제하면 바로 PDF로 받아 가족이나 교실에서 필요한 만큼 인쇄할 수 있어요.',
+      'ご自宅ですぐ印刷できるクリスマスのプリントです。こどものぬりえやアクティビティ、パーティーゲーム、ギフトタグ、ホリデープランナー、大きな文字の単語探し、冬のウォールアートまで。お支払い後すぐにPDFをダウンロードし、ご家族や教室で必要な分だけ印刷できます。')
+    : tx("Start 2027 on paper: printable goal planners, habit trackers and vision board pages, New Year's Eve games, New Year activities for kids and 2027 calendars, including wall calendars with paintings from the world's great museums. Instant PDF download, ready to print in US Letter or A4.",
+      '2027년을 종이 위에서 시작해 보세요. 목표 플래너, 습관 트래커, 비전 보드, 새해 전야 게임, 아이들 새해 활동지, 그리고 세계 미술관 명화로 만든 2027 벽걸이 달력까지 있어요. 결제 후 바로 PDF로 받아 레터나 A4로 인쇄하세요.',
+      '2027年を紙の上で始めましょう。目標プランナー、習慣トラッカー、ビジョンボード、大晦日のゲーム、こどもの新年アクティビティ、そして世界の美術館の名画でつくった2027年の壁掛けカレンダーまで。お支払い後すぐにPDFをダウンロードし、レターまたはA4で印刷できます。');
+  const other = xmas ? `<a href="${L(lang, '/new-year')}">${tx('New Year 2027 printables', '2027 새해 인쇄물', '2027年 新年のプリント')} →</a>` : `<a href="${L(lang, '/christmas')}">${tx('Christmas printables', '크리스마스 인쇄물', 'クリスマスのプリント')} →</a>`;
+  const body = `${MOCK_CSS}<section class="wrap sec"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a></nav><span class="lbl">${tx(`${pool.length} products`, `${pool.length}종`, `${pool.length}点`)}</span><h1>${esc(H1)}</h1><p class="sub">${esc(intro)}</p><p style="margin-top:8px">${other}</p>${sec}${extra}</section>`;
+  const title = xmas ? tx('Christmas Printables — Kids Activities, Party Games, Gift Tags & Wall Art', '크리스마스 인쇄물 — 아이 활동지·파티 게임·선물 태그·벽걸이 그림', 'クリスマスのプリント — こどものアクティビティ・パーティーゲーム・ギフトタグ・ウォールアート')
+    : tx('New Year 2027 Printables — Goal Planners, Party Games, Kids Activities & Calendars', '2027 새해 인쇄물 — 목표 플래너·파티 게임·아이 활동지·달력', '2027年 新年のプリント — 目標プランナー・パーティーゲーム・こどもの活動・カレンダー');
+  return html(layout(lang, { title: `${title} — ${t.site}`, desc: intro.slice(0, 155), path: xmas ? '/christmas' : '/new-year', body, jaReady: true }));
 }

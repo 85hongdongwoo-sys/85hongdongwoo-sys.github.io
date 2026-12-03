@@ -10,7 +10,7 @@ import { api, currentUser, membersReady } from './auth.js';
 import { aiApi, aiPage, aiBanner, AI_PATHS } from './tools_ai.js';
 export { AiQuota } from './tools_ai.js';
 import { TR_LANGS, TR_NAMES, TR_PAGES, translatePage } from './tr.js';
-import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows, pkCartBuy, pkCartDone, REQ as PKREQ, pkItem } from './catalog.js';
+import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows, pkCartBuy, pkCartDone, REQ as PKREQ, pkItem, pkSeason } from './catalog.js';
 import { toolPbn, TOOL_PBN_PATH } from './tools_pbn.js';
 
 const PER_PAGE = 48;
@@ -114,7 +114,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv106', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv107', { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -172,6 +172,7 @@ async function route(p, url, lang, env, REQ) {
   if ((m = p.match(/^\/illustrations\/([a-z-]+)$/)) && IL_CATS[m[1]]) return illus(lang, m[1]);
   if (p === '/stories') return storiesIndex(lang);
   if ((m = p.match(/^\/stories\/([a-z0-9-]+)$/)) && STORY_BY[m[1]]) return story(lang, env, STORY_BY[m[1]]);
+  if (p === '/christmas' || p === '/new-year') { const r = await pkSeason(lang, env, p === '/christmas' ? 'christmas' : 'new-year', { layout, html, esc, L, T }); if (r) return r; }
   if (p === '/shop') return shop(lang, await pkShopTop(lang, env, { L, esc }), await pkKidsCards(lang, env, { L, esc }));
   if (p === '/cart') return cartPage(lang);
   if (p === '/cart/done') return pkCartDone(lang, env, url, { layout, html, esc, L });
@@ -188,7 +189,7 @@ async function route(p, url, lang, env, REQ) {
 // ---------- layout ----------
 const L = (lang, p) => (lang === 'en' ? p : '/' + lang + (p === '/' ? '' : p));
 const JA_INDEX = /^\/(shop\/c(\/[a-z0-9-]+)?)$/;
-const JA_PAGES = /^\/($|tools\/photo-paint-by-number$|shop(\/c(\/[a-z0-9-]+)?)?$|dl\/[a-z0-9-]+$|pricing$|about$|license$|privacy$|terms$|tools\/ai-(coloring|art)$)/;
+const JA_PAGES = /^\/($|christmas$|new-year$|tools\/photo-paint-by-number$|shop(\/c(\/[a-z0-9-]+)?)?$|dl\/[a-z0-9-]+$|pricing$|about$|license$|privacy$|terms$|tools\/ai-(coloring|art)$)/;
 function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex = false, jaReady = false }) {
   const t = T[lang]; const tx = (e, k, j) => (lang === 'ko' ? k : lang === 'ja' ? j : e);
   const enUrl = ORIGIN + path, koUrl = ORIGIN + '/ko' + (path === '/' ? '' : path), jaUrl = ORIGIN + '/ja' + (path === '/' ? '' : path), jaOk = jaReady || JA_INDEX.test(path);
@@ -234,6 +235,7 @@ async function one(env, sql, ...args) { return env.DB.prepare(sql).bind(...args)
 
 // ---------- pages ----------
 const HERO_HI = 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg/1920px-Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg';
+const seasonStrip = (lang) => { const ko = lang === 'ko', ja = lang === 'ja'; const a = (p, e, k, j, bg) => `<a href="${L(lang, p)}" style="flex:1 1 240px;display:block;padding:18px 20px;border-radius:16px;background:${bg};color:#fff;text-decoration:none;font-weight:700;font-size:18px">${ko ? k : ja ? j : e} →</a>`; return `<section class="wrap" style="margin-top:22px"><div style="display:flex;gap:12px;flex-wrap:wrap">${a('/christmas', '🎄 Christmas printables', '🎄 크리스마스 인쇄물', '🎄 クリスマスのプリント', 'linear-gradient(135deg,#7a1f2b,#b8323f)')}${a('/new-year', '✨ New Year 2027 printables', '✨ 2027 새해 인쇄물', '✨ 2027年 新年のプリント', 'linear-gradient(135deg,#2c2f7a,#5a4fc4)')}</div></section>`; };
 async function home(lang, env) {
   const t = T[lang];
   const feat = await all(env, "SELECT * FROM artworks WHERE id IN ('89503','87088','14598','100829','33406','16617','59927','16549') ");
@@ -257,6 +259,7 @@ async function home(lang, env) {
 <div class="row"><a class="pill lt" href="${L(lang, '/editor')}?new=1">${ko ? '편집기로 만들기' : ja ? 'エディターでつくる' : 'Start designing'}</a><a class="pill gh" href="${L(lang, '/shop')}">${ko ? '상품 보기' : ja ? '商品を見る' : 'Shop products'}</a></div>
 <ul class="stats"><li><b>300<small>dpi</small></b><span>${ko ? '인쇄용 고화질' : ja ? '印刷用の高画質' : 'print quality'}</span></li><li><b>A4<small>+Letter</small></b><span>${ko ? '두 가지 크기' : ja ? '2つのサイズ' : 'both sizes'}</span></li><li><b>0<small>${ko ? '초' : ja ? '秒' : 's'}</small></b><span>${ko ? '결제 후 바로 다운로드' : ja ? 'お支払い後すぐダウンロード' : 'wait to download'}</span></li></ul></div>
 <div class="hxa"><a class="ha1" href="${L(lang, '/artist/pierre-auguste-renoir')}"><img src="/v/hero-piano.jpg" alt="${ko ? '르누아르, 피아노 치는 소녀들' : ja ? 'ルノワール《ピアノに寄る少女たち》' : 'Renoir, Two Young Girls at the Piano'}" width="1600" height="900"><video class="hv" data-src="/v/hero-piano.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></a>${side.map((a, i) => `<a class="ha${i + 2}" href="${L(lang, '/art/' + a.slug)}"><img src="/img/${a.id}.jpg" alt="${esc(tl(a, lang))}" loading="lazy"><video class="hv" data-src="/v/hero-${i ? 'beach' : 'bridge'}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></a>`).join('')}<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var s=navigator.connection&&navigator.connection.saveData;if(s)return;document.querySelectorAll('.hxa .hv').forEach(function(v,i){if(i&&innerWidth<600)return;v.src=v.dataset.src;v.addEventListener('playing',function(){v.classList.add('on')});var p=v.play();if(p&&p.catch)p.catch(function(){});});})();</script></div></div></section>
+${seasonStrip(lang)}
 ${rows}
 <section class="wrap sec"><div class="sh"><h2>${t.products}</h2><a href="${L(lang, '/shop')}">${t.nav.shop} →</a></div>${rail(PRODUCTS.filter((p) => !isOrig(p) && !['artist-calendars', 'puzzles', 'coloring', 'paint-by-numbers'].includes(p.cat)))}</section>
 <section class="wrap sec"><div class="sh"><h2>${ko ? '화가별 명화 달력 2027' : ja ? '画家別名画カレンダー2027' : 'Artist calendars 2027'}</h2><a href="${L(lang, '/shop')}#calendars">${ko ? '15명 모두 보기' : ja ? '15人すべて見る' : 'All 15 artists'} →</a></div>${rail(PRODUCTS.filter((p) => p.cat === 'artist-calendars'))}</section>
@@ -751,10 +754,10 @@ async function sitemapPart(url, env, kind, lg, n) {
   const pre = url.origin + (lg === 'en' ? '' : '/' + lg);
   const alt = (p) => `<xhtml:link rel="alternate" hreflang="en" href="${url.origin}${p}"/><xhtml:link rel="alternate" hreflang="ko" href="${url.origin}/ko${p === '/' ? '' : p}"/>${p.startsWith('/shop/c') || p === TOOL_PBN_PATH ? `<xhtml:link rel="alternate" hreflang="ja" href="${url.origin}/ja${p}"/>` : ''}${TR_PAGES.test(p) ? Object.keys(TR_LANGS).map((c) => `<xhtml:link rel="alternate" hreflang="${c}" href="${url.origin}/${c}${p === '/' ? '' : p}"/>`).join('') : ''}`;
   let paths = [];
-  if (kind === 'pages' && TR_LANGS[lg]) { paths = ['/', '/shop', '/shop/c', '/pricing', '/about', '/contact', '/license', '/privacy', '/terms', TOOL_PBN_PATH, ...AI_PATHS, ...(await pkPaths(env))]; }
-  else if (kind === 'pages' && lg === 'ja') { paths = [...(await pkPaths(env)), TOOL_PBN_PATH]; }
+  if (kind === 'pages' && TR_LANGS[lg]) { paths = ['/', '/christmas', '/new-year', '/shop', '/shop/c', '/pricing', '/about', '/contact', '/license', '/privacy', '/terms', TOOL_PBN_PATH, ...AI_PATHS, ...(await pkPaths(env))]; }
+  else if (kind === 'pages' && lg === 'ja') { paths = [...(await pkPaths(env)), TOOL_PBN_PATH, '/christmas', '/new-year']; }
   else if (kind === 'pages') {
-    paths = ['/', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', TOOL_PBN_PATH, ...AI_PATHS, '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/contact', '/terms', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];
+    paths = ['/', '/christmas', '/new-year', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', TOOL_PBN_PATH, ...AI_PATHS, '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/contact', '/terms', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];
     paths.push(...(await pkPaths(env)));
     const artists = await all(env, 'SELECT artist_slug s, COUNT(*) c FROM artworks GROUP BY artist_slug HAVING c >= 2');
     paths.push(...artists.map((a) => '/artist/' + a.s));

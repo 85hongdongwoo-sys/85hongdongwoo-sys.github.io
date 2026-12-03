@@ -5,7 +5,7 @@
 // (or crawl) fills in more until the page is complete.
 export const TR_LANGS = { de: 'German', fr: 'French', es: 'Spanish', zh: 'Simplified Chinese' };
 export const TR_NAMES = { de: 'Deutsch', fr: 'Français', es: 'Español', zh: '中文' };
-export const TR_PAGES = /^\/($|tools\/photo-paint-by-number$|tools\/ai-(coloring|art)$|shop(\/c(\/[a-z0-9-]+)?)?$|pricing$|about$|license$|privacy$|terms$)/;
+export const TR_PAGES = /^\/($|christmas$|new-year$|tools\/photo-paint-by-number$|tools\/ai-(coloring|art)$|shop(\/c(\/[a-z0-9-]+)?)?$|pricing$|about$|license$|privacy$|terms$)/;
 
 // known machine-translation mistakes, corrected after translation
 const FIX = { zh: [['李钟瑞', '李仲燮'], ['张承晖', '张承业'], ['何荣', '许炼']], es: [['reventaos', 'revendidos']] };
