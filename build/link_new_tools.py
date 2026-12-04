@@ -20,16 +20,10 @@ TOOLS = {
     'naming':    ('/life/baby-name.html', '작명 도구 (사주·순우리말)', '사주 오행 이름+순우리말 이름·태명'),
     'course':    ('/life/course-distance.html', '등산로·러닝 코스 거리', '코스 거리+예상 시간·칼로리'),
     'apt':       ('/life/apt-price.html', '서울 아파트 실거래가 지도', '구별 아파트 매매 실거래가·시세'),
-    'pickle':    ('/ai/pickle-ai-service-status.html', '피클 AI 되는·막힌 서비스 현황', '코레일·네이버·통신사 상태 + 안전 요청문 생성기'),
 }
 
 # 유입 많은 기존 도구(주제 적합) → 걸어 줄 새 도구들
 TARGETS = {
-    'ai/check-ai-answer.html':     ['pickle'],
-    'ai/email-draft.html':         ['pickle'],
-    'ai/complaint-reply.html':     ['pickle'],
-    'ai/english-study.html':       ['pickle'],
-    'ai/image-prompt.html':        ['pickle'],
     'calendar/pomodoro.html':      ['focus', 'sleep'],
     'calendar/timer.html':         ['focus', 'fasting'],
     'calendar/multi-timer.html':   ['focus', 'fasting'],

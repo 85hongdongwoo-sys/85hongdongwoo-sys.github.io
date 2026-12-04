@@ -556,7 +556,6 @@ if os.path.exists(_nc_p):
 
 # ── 아티팩트에서 옮긴 페이지: 자격증 시험달력(/calendar/exam-schedule.html), 청약·줍줍+투자계산기(/life/invest.html) ──
 MOVED = [('driver', '/driver/', '드라이버 다운로드 모음', '프린터·복합기 드라이버를 회사별로, 설치 순서 그림', '드라이버 다운로드 프린터 드라이버 복합기 드라이버 드라이버 설치 방법 CD 없이 프린터 설치', '드라이버'),
-         ('ai', '/ai/pickle-ai-service-status.html', '피클 AI 되는·막힌 서비스 현황', '코레일·네이버·통신사까지 피클로 되는·막힌 서비스 한눈에 + 안전 요청문 생성기', '피클 피클AI pickle 피클 AI 피클 사용법 AI 비서 AI 에이전트 피클 코레일 피클 되는 서비스 피클 막힘 피클 요청문 피클 프롬프트 피클플러스 피클 한도', 'AI 활용'),
          ('driver', '/driver/hp.html', 'HP 프린터 드라이버 다운로드 (삼성 프린터 포함)', '공식 사이트에서 받기 + 설치 6단계 그림', 'HP 프린터 드라이버 HP 드라이버 다운로드 삼성 프린터 드라이버 HP 복합기 드라이버 HP Smart', '드라이버'),
          ('driver', '/driver/nvidia.html', '엔비디아 그래픽 드라이버 다운로드', 'Game Ready·Studio, NVIDIA App 자동 업데이트', '엔비디아 드라이버 NVIDIA 드라이버 지포스 드라이버 그래픽 드라이버 RTX 드라이버 Game Ready Studio NVIDIA App', '드라이버'),
          ('driver', '/driver/amd.html', 'AMD 라데온·라이젠 칩셋 드라이버 다운로드', 'Auto-Detect 자동 감지 설치, 제품별 바로가기', 'AMD 드라이버 라데온 드라이버 Radeon 드라이버 라이젠 칩셋 드라이버 Adrenalin', '드라이버'),
