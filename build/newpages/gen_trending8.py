@@ -7,17 +7,25 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hwp'))
 import gen_hwp_tools as G
 
 BASE = """<style>
-.tk{--b:#2563EB;--v:#7C3AED;--bg:#F5F6FB;--card:#fff;--line:#E4E7EE;--ink:#1D2230;--sub:#5B6475;font-family:inherit}
+.tk{--b:#2563EB;--v:#7C3AED;--bg:#F5F6FB;--card:#fff;--line:#E6E9F2;--ink:#161A26;--sub:#5B6475;font-family:inherit;color:var(--ink)}
 .tk,.tk *{box-sizing:border-box}
 .tk-wrap{margin:14px 0}
-.tk-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(29,34,48,.04)}
-.tk-btn{border:0;background:linear-gradient(135deg,var(--b),var(--v));color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
-.tk-btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tk-hero{background:linear-gradient(135deg,var(--b),var(--v));border-radius:20px;padding:20px;color:#fff;position:relative;overflow:hidden;margin:14px 0}
+.tk-hero:after{content:"";position:absolute;right:-34px;top:-34px;width:160px;height:160px;background:radial-gradient(circle,rgba(255,255,255,.17),transparent 70%)}
+.tk-hero .ic{font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px}
+.tk-hero h2{margin:12px 0 5px;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.tk-hero p{margin:0;font-size:13.5px;opacity:.95;line-height:1.55;max-width:34em}
+.tk-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 12px rgba(22,26,38,.055),0 1px 2px rgba(22,26,38,.04)}
+.tk-btn{border:0;background:linear-gradient(135deg,var(--b),var(--v));color:#fff;border-radius:13px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 3px 10px color-mix(in srgb,var(--b) 28%,transparent);transition:transform .1s,box-shadow .15s,filter .15s}
+.tk-btn:hover{filter:brightness(1.05)}
+.tk-btn.gh{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .tk-btn:active{transform:scale(.97)}
 .tk-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tk-in,.tk-sel{border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.tk-in,.tk-sel{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.tk-in:focus,.tk-sel:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 15%,transparent)}
+.tk input[type=range]{accent-color:var(--v)}
 .tk-lab{font-size:13px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:7px}
-.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#1D2230;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#161A26;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
 .tk-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .tk-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 </style>"""
@@ -25,7 +33,7 @@ BASE = """<style>
 PAGES = []
 
 # ───────────────────────── 1. 서버시간 시계
-st_html = BASE + """<div class="tk tk-wrap">
+st_html = BASE + """<div class="tk tk-wrap" style="--b:#2563EB;--v:#06B6D4">
 <div class="tk-card" style="text-align:center">
   <div class="tk-lab" id="stStatus" style="justify-content:center;margin-bottom:6px">서버 시간 동기화 중…</div>
   <div id="stClock" class="tk-mono" style="font-size:clamp(40px,13vw,86px);font-weight:800;letter-spacing:-.02em;line-height:1;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">--:--:--<span style="font-size:.42em;color:#7C3AED;-webkit-text-fill-color:#7C3AED">.000</span></div>
@@ -141,7 +149,7 @@ PAGES.append(dict(slug='server-time', url='/life/server-time.html', sec=('생활
   src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/Performance/now" rel="noopener" target="_blank">MDN — performance.now()</a> · 지연 보정에 사용</li>'))
 
 # ───────────────────────── 2. LED 전광판
-led_html = BASE + """<div class="tk tk-wrap">
+led_html = BASE + """<div class="tk tk-wrap" style="--b:#EF4444;--v:#F59E0B">
 <div class="tk-card">
   <div class="tk-row"><input class="tk-in" id="ledText" style="flex:1;min-width:180px" placeholder="전광판에 띄울 문구 (예: 생일 축하해!)" value="홍라이프 ♥ 응원합니다"></div>
   <div class="tk-row" style="margin-top:10px">
@@ -208,7 +216,7 @@ PAGES.append(dict(slug='led-board', url='/life/led-board.html', sec=('생활·�
   src='<li><a href="https://developer.mozilla.org/ko/docs/Web/CSS/animation" rel="noopener" target="_blank">MDN — CSS 애니메이션</a></li>'))
 
 # ───────────────────────── 3. 키보드 타건음 ASMR
-kb_html = BASE + """<div class="tk tk-wrap">
+kb_html = BASE + """<div class="tk tk-wrap" style="--b:#4F46E5;--v:#0EA5E9">
 <div class="tk-card">
   <div class="tk-row">
     <label class="tk-lab">축 선택
@@ -283,7 +291,7 @@ PAGES.append(dict(slug='keyboard-asmr', url='/life/keyboard-asmr.html', sec=('�
   src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/Web_Audio_API" rel="noopener" target="_blank">MDN — Web Audio API</a> · 소리 합성</li>'))
 
 # ───────────────────────── 4. 소음·데시벨 측정기
-nm_html = BASE + """<div class="tk tk-wrap">
+nm_html = BASE + """<div class="tk tk-wrap" style="--b:#0D9488;--v:#F59E0B">
 <div class="tk-card" style="text-align:center">
   <div id="nmVal" class="tk-mono" style="font-size:clamp(46px,15vw,96px);font-weight:800;line-height:1;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">--<span style="font-size:.35em;color:#5B6475;-webkit-text-fill-color:#5B6475"> dB</span></div>
   <div id="nmLabel" style="font-weight:800;margin-top:4px;color:#5B6475">마이크를 켜면 측정이 시작돼요</div>
@@ -360,7 +368,7 @@ PAGES.append(dict(slug='noise-meter', url='/life/noise-meter.html', sec=('생활
   src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/AnalyserNode" rel="noopener" target="_blank">MDN — AnalyserNode</a> · 음량 분석</li>'))
 
 # ───────────────────────── 5. 사진 글자 추출·번역 (OCR)
-ocr_html = BASE + """<div class="tk tk-wrap">
+ocr_html = BASE + """<div class="tk tk-wrap" style="--b:#4F46E5;--v:#7C3AED">
 <div class="tk-card">
   <label id="ocrDrop" style="display:block;border:2px dashed #C6CDE6;border-radius:14px;padding:26px;text-align:center;cursor:pointer;color:#5B6475">
     📷 <b>사진을 올리거나·끌어다 놓거나·여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지 · 캡처는 <b>Ctrl+V</b>, 파일은 <b>드래그&드롭</b></span>
@@ -450,7 +458,7 @@ PAGES.append(dict(slug='photo-ocr', url='/image/photo-ocr.html', sec=('이미지
   src='<li><a href="https://github.com/naptha/tesseract.js" rel="noopener" target="_blank">Tesseract.js (Apache-2.0)</a> · 브라우저 글자 인식</li><li><a href="https://mymemory.translated.net/" rel="noopener" target="_blank">MyMemory</a> · 무료 번역 API</li>'))
 
 # ───────────────────────── 6. 카메라 거울
-mir_html = BASE + """<div class="tk tk-wrap">
+mir_html = BASE + """<div class="tk tk-wrap" style="--b:#06B6D4;--v:#3B82F6">
 <div class="tk-card" style="padding:0;overflow:hidden;background:#000">
   <div style="position:relative">
     <video id="mirVid" playsinline autoplay muted style="width:100%;display:block;transform:scaleX(-1)"></video>
@@ -609,7 +617,7 @@ PAGES.append(dict(slug='big-timer', url='/life/big-timer.html', sec=('생활·�
   src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/Performance/now" rel="noopener" target="_blank">MDN — performance.now()</a> · 정확한 시간 측정</li>'))
 
 # ───────────────────────── 8. 네온사인 간판
-ne_html = BASE + """<div class="tk tk-wrap">
+ne_html = BASE + """<div class="tk tk-wrap" style="--b:#DB2777;--v:#7C3AED">
 <div class="tk-card" style="padding:0">
   <div id="neStage" style="background:#07070d;border-radius:18px;padding:44px 20px;text-align:center;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative">
     <span id="neText" style="font-size:64px;font-weight:800;color:#FF4DA6;font-family:'Noto Sans KR',sans-serif;line-height:1.15;word-break:keep-all">OPEN</span>

@@ -752,6 +752,13 @@ _en = [u for u in ('/en/driver/', '/en/driver/hp.html', '/en/driver/sindoh.html'
 if _en:
     open(p, 'w', encoding='utf-8').write(s.replace('</urlset>', ''.join(f'<url><loc>https://honglife.co.kr{u}</loc><lastmod>2026-11-22</lastmod></url>\n' for u in _en) + '</urlset>', 1)); print('sitemap + en driver', len(_en))
 
+# ── 영어 글로벌 도구(/en/) 사이트맵 (overlay, 2026-12-05) ──
+p = os.path.join(root, 'sitemap.xml'); s = open(p, encoding='utf-8').read()
+_eng = [u for u in ('/en/text/whatsapp-chat-analyzer.html', '/en/wheel-of-names.html', '/en/typing-speed-test.html', '/en/reaction-time-test.html')
+        if os.path.exists(os.path.join(root, u.lstrip('/'))) and f'honglife.co.kr{u}<' not in s]
+if _eng:
+    open(p, 'w', encoding='utf-8').write(s.replace('</urlset>', ''.join(f'<url><loc>https://honglife.co.kr{u}</loc><lastmod>2026-12-05</lastmod></url>\n' for u in _eng) + '</urlset>', 1)); print('sitemap + en global', len(_eng))
+
 # ── 새 분류: 드라이버(/driver/) (overlay, 2026-11-22) — 홈 카드 ──
 p = os.path.join(root, 'index.html'); s = open(p, encoding='utf-8').read()
 if 'href="/driver/"' not in s and os.path.exists(os.path.join(root, 'driver', 'index.html')):

@@ -29,20 +29,28 @@
 <main class="wrap wide">
 <header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/life/">생활·행정</a> › 측정</p><h1><b>소음·데시벨 측정기</b></h1><p class="lead">마이크로 주변 소음을 데시벨(dB)로 바로 측정해요. 층간소음·작업환경·수면환경 확인용.</p></header>
 <div class="warn">측정값은 기기 마이크 기준의 참고용 상대값이에요. 법적 소음 측정(층간소음 분쟁 등)에는 공인 측정기를 쓰세요.</div><style>
-.tk{--b:#2563EB;--v:#7C3AED;--bg:#F5F6FB;--card:#fff;--line:#E4E7EE;--ink:#1D2230;--sub:#5B6475;font-family:inherit}
+.tk{--b:#2563EB;--v:#7C3AED;--bg:#F5F6FB;--card:#fff;--line:#E6E9F2;--ink:#161A26;--sub:#5B6475;font-family:inherit;color:var(--ink)}
 .tk,.tk *{box-sizing:border-box}
 .tk-wrap{margin:14px 0}
-.tk-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(29,34,48,.04)}
-.tk-btn{border:0;background:linear-gradient(135deg,var(--b),var(--v));color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
-.tk-btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tk-hero{background:linear-gradient(135deg,var(--b),var(--v));border-radius:20px;padding:20px;color:#fff;position:relative;overflow:hidden;margin:14px 0}
+.tk-hero:after{content:"";position:absolute;right:-34px;top:-34px;width:160px;height:160px;background:radial-gradient(circle,rgba(255,255,255,.17),transparent 70%)}
+.tk-hero .ic{font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px}
+.tk-hero h2{margin:12px 0 5px;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.tk-hero p{margin:0;font-size:13.5px;opacity:.95;line-height:1.55;max-width:34em}
+.tk-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 12px rgba(22,26,38,.055),0 1px 2px rgba(22,26,38,.04)}
+.tk-btn{border:0;background:linear-gradient(135deg,var(--b),var(--v));color:#fff;border-radius:13px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 3px 10px color-mix(in srgb,var(--b) 28%,transparent);transition:transform .1s,box-shadow .15s,filter .15s}
+.tk-btn:hover{filter:brightness(1.05)}
+.tk-btn.gh{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .tk-btn:active{transform:scale(.97)}
 .tk-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tk-in,.tk-sel{border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.tk-in,.tk-sel{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.tk-in:focus,.tk-sel:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 15%,transparent)}
+.tk input[type=range]{accent-color:var(--v)}
 .tk-lab{font-size:13px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:7px}
-.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#1D2230;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#161A26;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
 .tk-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .tk-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-</style><div class="tk tk-wrap">
+</style><div class="tk tk-wrap" style="--b:#0D9488;--v:#F59E0B">
 <div class="tk-card" style="text-align:center">
   <div id="nmVal" class="tk-mono" style="font-size:clamp(46px,15vw,96px);font-weight:800;line-height:1;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">--<span style="font-size:.35em;color:#5B6475;-webkit-text-fill-color:#5B6475"> dB</span></div>
   <div id="nmLabel" style="font-weight:800;margin-top:4px;color:#5B6475">마이크를 켜면 측정이 시작돼요</div>

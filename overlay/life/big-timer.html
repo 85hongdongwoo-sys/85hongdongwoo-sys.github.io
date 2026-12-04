@@ -29,17 +29,25 @@
 <main class="wrap wide">
 <header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/life/">생활·행정</a> › 시간</p><h1>크게 보이는 <b>타이머·스톱워치</b></h1><p class="lead">멀리서도 보이는 큰 숫자 타이머와 스톱워치. 요리·운동·시험·발표에. 끝나면 소리로 알려줘요.</p></header>
 <style>
-.tk{--b:#2563EB;--v:#7C3AED;--bg:#F5F6FB;--card:#fff;--line:#E4E7EE;--ink:#1D2230;--sub:#5B6475;font-family:inherit}
+.tk{--b:#2563EB;--v:#7C3AED;--bg:#F5F6FB;--card:#fff;--line:#E6E9F2;--ink:#161A26;--sub:#5B6475;font-family:inherit;color:var(--ink)}
 .tk,.tk *{box-sizing:border-box}
 .tk-wrap{margin:14px 0}
-.tk-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(29,34,48,.04)}
-.tk-btn{border:0;background:linear-gradient(135deg,var(--b),var(--v));color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
-.tk-btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tk-hero{background:linear-gradient(135deg,var(--b),var(--v));border-radius:20px;padding:20px;color:#fff;position:relative;overflow:hidden;margin:14px 0}
+.tk-hero:after{content:"";position:absolute;right:-34px;top:-34px;width:160px;height:160px;background:radial-gradient(circle,rgba(255,255,255,.17),transparent 70%)}
+.tk-hero .ic{font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px}
+.tk-hero h2{margin:12px 0 5px;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.tk-hero p{margin:0;font-size:13.5px;opacity:.95;line-height:1.55;max-width:34em}
+.tk-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 12px rgba(22,26,38,.055),0 1px 2px rgba(22,26,38,.04)}
+.tk-btn{border:0;background:linear-gradient(135deg,var(--b),var(--v));color:#fff;border-radius:13px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 3px 10px color-mix(in srgb,var(--b) 28%,transparent);transition:transform .1s,box-shadow .15s,filter .15s}
+.tk-btn:hover{filter:brightness(1.05)}
+.tk-btn.gh{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .tk-btn:active{transform:scale(.97)}
 .tk-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tk-in,.tk-sel{border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.tk-in,.tk-sel{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.tk-in:focus,.tk-sel:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 15%,transparent)}
+.tk input[type=range]{accent-color:var(--v)}
 .tk-lab{font-size:13px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:7px}
-.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#1D2230;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#161A26;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
 .tk-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .tk-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 </style><div class="tk tk-wrap">

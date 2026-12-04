@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2PPV7NV8CP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2PPV7NV8CP');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3029906673973335" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Wheel of Names — Free Random Name Picker Spinner | HongLife Tools</title>
+<meta name="description" content="Enter names and spin the wheel to pick a random winner. Free random name picker for classrooms, giveaways, raffles and team decisions. No sign‑up, works in your browser.">
+<link rel="canonical" href="https://honglife.co.kr/en/wheel-of-names.html">
+<link rel="alternate" hreflang="en" href="https://honglife.co.kr/en/wheel-of-names.html">
+<link rel="alternate" hreflang="x-default" href="https://honglife.co.kr/en/wheel-of-names.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="HongLife Tools">
+<meta property="og:title" content="Wheel of Names — Free Random Name Picker Spinner"><meta property="og:description" content="Enter names, spin the wheel, pick a winner. Free, no sign‑up, runs in your browser."><meta property="og:url" content="https://honglife.co.kr/en/wheel-of-names.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=c979392f">
+<style>
+.wn{--p:#6D28D9;--p2:#DB2777;--ink:#1A1033;--sub:#6B6480;--line:#ECE7F4;--soft:#F5F0FF;font-family:inherit;color:var(--ink)}
+.wn,.wn *{box-sizing:border-box}
+.wn-stage{display:grid;grid-template-columns:1fr;gap:16px;margin-top:4px}
+@media(min-width:760px){.wn-stage{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}}
+.wn-wheelbox{background:linear-gradient(135deg,#2B1065,#6D28D9 60%,#DB2777);border-radius:24px;padding:22px;position:relative;display:flex;flex-direction:column;align-items:center}
+.wn-wrap{position:relative;width:100%;max-width:360px;aspect-ratio:1}
+.wn-wrap canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.28))}
+.wn-ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:28px solid #fff;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.wn-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#fff;z-index:2;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;font-weight:900;color:var(--p);font-size:14px;border:0}
+.wn-hub:active{transform:translate(-50%,-50%) scale(.94)}
+.wn-spin{margin-top:18px;width:100%;max-width:360px;border:0;background:#fff;color:var(--p);border-radius:14px;padding:15px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.wn-spin:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wn-spin[disabled]{opacity:.6;cursor:default}
+.wn-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.wn-panel h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.wn-ta{width:100%;min-height:200px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;line-height:1.6;resize:vertical;color:var(--ink)}
+.wn-opts{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:12px;font-size:14px;color:var(--sub)}
+.wn-opts label{display:flex;align-items:center;gap:7px;font-weight:600}
+.wn-mini{display:flex;gap:8px;margin-top:12px}
+.wn-mini button{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px;font-size:13.5px;font-weight:700;cursor:pointer}
+.wn-cnt{font-size:12.5px;color:var(--sub);margin-top:8px}
+.wn-win{position:fixed;inset:0;background:rgba(26,16,51,.6);display:none;align-items:center;justify-content:center;z-index:80;padding:24px}
+.wn-win.on{display:flex}
+.wn-wincard{background:#fff;border-radius:22px;padding:30px 26px;text-align:center;max-width:360px;width:100%;position:relative;animation:wnpop .3s ease}
+@keyframes wnpop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.wn-wincard .lab{font-size:13px;color:var(--sub);font-weight:700;letter-spacing:.05em}
+.wn-wincard .nm{font-size:30px;font-weight:900;margin:8px 0 18px;background:linear-gradient(135deg,var(--p),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word;line-height:1.2}
+.wn-wincard button{border:0;border-radius:12px;padding:12px 18px;font-size:14.5px;font-weight:800;cursor:pointer;margin:4px}
+.wn-wincard .pri{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+.wn-wincard .sec{background:var(--soft);color:var(--p)}
+.wn-cf{position:fixed;top:-10px;width:10px;height:14px;z-index:85;pointer-events:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Wheel of Names","url":"https://honglife.co.kr/en/wheel-of-names.html","description":"Free random name picker. Enter names and spin the wheel to choose a winner, in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Modern browser with JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://honglife.co.kr/en/"},{"@type":"ListItem","position":2,"name":"Wheel of Names","item":"https://honglife.co.kr/en/wheel-of-names.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the wheel really random?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each spin picks a landing position using your browser's random number generator, so every name has an equal chance."}},{"@type":"Question","name":"Can I remove a name after it wins?","acceptedAnswer":{"@type":"Answer","text":"Yes. Turn on 'Remove winner' and each winner is taken off the wheel for the next spin — handy for drawing several winners in a row."}}]}</script>
+</head>
+<body>
+<div class="brandbar"><div class="in"><a class="logo" href="/en/"><img class="mark" src="/assets/brand/symbol-small.svg" width="28" height="28" alt=""><span>HongLife Tools</span></a><nav aria-label="Main categories"><a href="/en/pdf/">PDF</a><a href="/en/image/">Images</a><a href="/en/convert/">Convert</a><a href="/en/text/">Text</a><a href="/en/dev/">Dev</a><a class="srch" href="/en/#search">Find a tool</a></nav></div></div>
+<main class="wrap wide">
+<header class="top"><p class="crumb"><a href="/en/">Home</a> › Wheel of Names</p>
+<h1>Wheel of Names</h1>
+<p class="lead">Type in some names, hit spin, and let the wheel choose. A free random name picker for classrooms, giveaways, raffles, chores and “who's buying coffee?” — no sign‑up, right in your browser.</p></header>
+
+<div class="wn">
+  <div class="wn-stage">
+    <div class="wn-wheelbox">
+      <div class="wn-wrap">
+        <div class="wn-ptr"></div>
+        <canvas id="wnCanvas" width="600" height="600"></canvas>
+        <button class="wn-hub" id="wnHub">SPIN</button>
+      </div>
+      <button class="wn-spin" id="wnSpin">🎯 Spin the wheel</button>
+    </div>
+    <div class="wn-panel">
+      <h3>Entries</h3>
+      <textarea class="wn-ta" id="wnNames" spellcheck="false" placeholder="One name per line…">Alex
+Jordan
+Taylor
+Sam
+Riley
+Casey
+Morgan
+Jamie</textarea>
+      <div class="wn-opts">
+        <label><input type="checkbox" id="wnRemove"> Remove winner after spin</label>
+        <label><input type="checkbox" id="wnSound" checked> Sound</label>
+      </div>
+      <div class="wn-mini">
+        <button id="wnShuffle">🔀 Shuffle</button>
+        <button id="wnSort">↕ Sort A–Z</button>
+        <button id="wnClear">✕ Clear</button>
+      </div>
+      <p class="wn-cnt" id="wnCnt">8 entries</p>
+    </div>
+  </div>
+</div>
+
+<div class="wn-win" id="wnWin">
+  <div class="wn-wincard">
+    <p class="lab">🎉 WINNER</p>
+    <p class="nm" id="wnWinName">—</p>
+    <button class="pri" id="wnAgain">Spin again</button>
+    <button class="sec" id="wnRemoveWin">Remove & close</button>
+  </div>
+</div>
+
+<section class="card"><h2>Great for…</h2>
+<ul>
+<li><b>Classrooms</b> — pick who answers next, fairly and with a bit of fun.</li>
+<li><b>Giveaways & raffles</b> — draw a winner live on screen.</li>
+<li><b>Teams</b> — decide who presents, who runs standup, who picks lunch.</li>
+<li><b>Home</b> — chores, chores, and settling “whose turn is it?”.</li>
+</ul></section>
+
+<section class="card"><h2>How it works</h2>
+<p>Type one name per line. Press <b>Spin</b> (or tap the centre) and the wheel accelerates, then eases to a stop on a random slice — every name has an equal chance. Turn on <b>Remove winner</b> to draw several winners in a row without repeats. Everything runs in your browser; nothing is saved or uploaded.</p></section>
+
+<section class="card"><h2>FAQ</h2>
+<dl class="pe-faq">
+<dt>Is the wheel really random?</dt><dd>Yes — each spin lands using your browser's random generator, so names have equal odds.</dd>
+<dt>Can I remove a name after it wins?</dt><dd>Turn on <b>Remove winner</b> and each winner is taken off for the next spin.</dd>
+<dt>How many names can I add?</dt><dd>As many as you like; labels shrink to fit. Around 30–40 stays easy to read.</dd>
+</dl></section>
+</main>
+<footer class="site"><div class="in"><div class="fl"><a href="/en/">Home</a><a href="/en/about.html">About</a><a href="/en/privacy.html">Privacy</a><a href="https://honglifecalc.com/en/">HongLife Calculators</a></div>
+<div>HongLife Tools is a free collection of browser-based tools — no sign-up, nothing to install. Files and text you enter are processed in your browser and never uploaded to a server. Results are for reference only, so double-check anything important.</div>
+<div>© HongLife · honglife.co.kr</div></div></footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var cv=$('wnCanvas'),ctx=cv.getContext('2d'),R=cv.width/2;
+  var COLORS=['#6D28D9','#DB2777','#2563EB','#059669','#D97706','#DC2626','#0891B2','#7C3AED','#DB2777','#16A34A','#EA580C','#4F46E5'];
+  var names=[],rot=0,spinning=false,raf=null;
+  function read(){ names=$('wnNames').value.split('\n').map(function(s){return s.trim()}).filter(Boolean); $('wnCnt').textContent=names.length+' entr'+(names.length===1?'y':'ies'); draw(); }
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var n=names.length||1, seg=2*Math.PI/n;
+    ctx.save();ctx.translate(R,R);ctx.rotate(rot);
+    for(var i=0;i<n;i++){
+      var a0=i*seg,a1=a0+seg;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R-4,a0,a1);ctx.closePath();
+      ctx.fillStyle=COLORS[i%COLORS.length];ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.stroke();
+      // label
+      if(names.length){ ctx.save();ctx.rotate(a0+seg/2);ctx.textAlign='right';ctx.fillStyle='#fff';
+        var fs=Math.max(11,Math.min(26,R/Math.max(6,n)*1.6)); ctx.font='700 '+fs+'px Pretendard,system-ui,sans-serif';
+        var lab=names[i]; if(lab.length>16)lab=lab.slice(0,15)+'…';
+        ctx.fillText(lab, R-20, fs*0.35);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+    // rim
+    ctx.beginPath();ctx.arc(R,R,R-3,0,2*Math.PI);ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=6;ctx.stroke();
+  }
+  function tone(f,t){ try{var c=new(window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.start();g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+(t||.08));o.stop(c.currentTime+(t||.08))}catch(e){} }
+  function winnerIndex(){
+    var n=names.length,seg=2*Math.PI/n;
+    // pointer at top (-90°); local angle = (-PI/2 - rot)
+    var a=(-Math.PI/2 - rot)%(2*Math.PI); if(a<0)a+=2*Math.PI;
+    return Math.floor(a/seg)%n;
+  }
+  var lastTick=-1;
+  function spin(){
+    read(); if(spinning||names.length<1)return; spinning=true; $('wnSpin').disabled=true;
+    var n=names.length,seg=2*Math.PI/n;
+    var turns=5+Math.random()*3, target=rot+turns*2*Math.PI+Math.random()*2*Math.PI;
+    var start=rot,dur=4200+Math.random()*800,t0=performance.now();
+    function frame(now){
+      var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); // easeOutCubic
+      rot=start+(target-start)*e; draw();
+      var tick=Math.floor(rot/seg); if(tick!==lastTick){lastTick=tick; if($('wnSound').checked)tone(1100,.03);}
+      if(p<1){raf=requestAnimationFrame(frame);}
+      else{ spinning=false; $('wnSpin').disabled=false; var w=names[winnerIndex()];
+        if($('wnSound').checked){tone(880,.15);setTimeout(function(){tone(1320,.25)},140);}
+        confetti(); $('wnWinName').textContent=w; $('wnWin').classList.add('on'); $('wnWin').dataset.w=w;
+      }
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function confetti(){
+    var cols=COLORS,n=70;
+    for(var i=0;i<n;i++){(function(){
+      var d=document.createElement('div');d.className='wn-cf';
+      d.style.left=Math.random()*100+'vw';d.style.background=cols[i%cols.length];
+      d.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(d);
+      var fall=1200+Math.random()*1400, drift=(Math.random()*2-1)*120;
+      d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+drift+'px,100vh) rotate('+(Math.random()*720)+'deg)',opacity:.9}],{duration:fall,easing:'ease-in'});
+      setTimeout(function(){d.remove()},fall);
+    })();}
+  }
+  $('wnNames').addEventListener('input',read);
+  $('wnSpin').addEventListener('click',spin);
+  $('wnHub').addEventListener('click',spin);
+  $('wnShuffle').addEventListener('click',function(){var a=$('wnNames').value.split('\n').filter(function(s){return s.trim()});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}$('wnNames').value=a.join('\n');read();});
+  $('wnSort').addEventListener('click',function(){var a=$('wnNames').value.split('\n').filter(function(s){return s.trim()}).sort(function(x,y){return x.localeCompare(y)});$('wnNames').value=a.join('\n');read();});
+  $('wnClear').addEventListener('click',function(){$('wnNames').value='';read();});
+  $('wnAgain').addEventListener('click',function(){$('wnWin').classList.remove('on');spin();});
+  $('wnRemoveWin').addEventListener('click',function(){removeWinner();$('wnWin').classList.remove('on');});
+  $('wnWin').addEventListener('click',function(e){if(e.target===this){if($('wnRemove').checked)removeWinner();this.classList.remove('on');}});
+  function removeWinner(){var w=$('wnWin').dataset.w;var a=$('wnNames').value.split('\n');for(var i=0;i<a.length;i++){if(a[i].trim()===w){a.splice(i,1);break;}}$('wnNames').value=a.join('\n');read();}
+  // init
+  read();
+})();
+</script>
+</body>
+</html>

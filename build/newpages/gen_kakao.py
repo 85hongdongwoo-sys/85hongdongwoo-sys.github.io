@@ -6,65 +6,83 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hwp'))
 import gen_hwp_tools as G
 
 BASE = """<style>
-.tk{--b:#2563EB;--v:#7C3AED;--bg:#F5F6FB;--card:#fff;--line:#E4E7EE;--ink:#1D2230;--sub:#5B6475;font-family:inherit}
+/* 카톡 대화 분석기 — 카카오 옐로 테마 */
+.tk{--k:#FEE500;--k2:#FFD400;--amber:#E8830C;--amber2:#C2410C;--ink:#2A1E12;--sub:#8A7B68;--line:#EFE7D6;--soft:#FFF8D6;--card:#fff;font-family:inherit;color:var(--ink)}
 .tk,.tk *{box-sizing:border-box}
 .tk-wrap{margin:14px 0}
-.tk-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(29,34,48,.04)}
-.tk-btn{border:0;background:linear-gradient(135deg,var(--b),var(--v));color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
-.tk-btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.tk-btn:active{transform:scale(.97)}
-.tk-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tk-in,.tk-sel{border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
-.tk-lab{font-size:13px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:7px}
-.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#1D2230;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
-.tk-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-.tk-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-.ka-h{font-weight:800;font-size:16px;margin:0 0 12px;color:var(--ink)}
-.ka-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.ka-s{background:#F7F8FD;border-radius:14px;padding:14px;text-align:center}
-.ka-s b{display:block;font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--b),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
-.ka-s span{font-size:12px;color:var(--sub)}
-.ka-bar{display:flex;align-items:center;gap:10px;margin:7px 0}
-.ka-bar .nm{width:84px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
-.ka-bar .tr{flex:1;background:#EEF0F6;border-radius:7px;overflow:hidden;height:20px}
-.ka-bar .fl{height:100%;background:linear-gradient(90deg,var(--b),var(--v));border-radius:7px}
-.ka-bar .vl{width:62px;text-align:right;font-size:12px;color:var(--sub);flex:none}
-.ka-cols{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:6px}
-.ka-cols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
-.ka-cols .c i{width:100%;background:linear-gradient(180deg,var(--v),var(--b));border-radius:4px 4px 0 0;min-height:2px}
+.ka-hero{background:linear-gradient(135deg,#FEE500,#FFD400);border-radius:22px;padding:24px 20px;color:#3B2512;position:relative;overflow:hidden}
+.ka-hero:after{content:"";position:absolute;right:-36px;top:-36px;width:170px;height:170px;background:radial-gradient(circle,rgba(255,255,255,.4),transparent 70%)}
+.ka-hero .pill{display:inline-flex;align-items:center;gap:7px;background:rgba(59,37,18,.1);border:1px solid rgba(59,37,18,.18);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800}
+.ka-hero h2{margin:13px 0 6px;font-size:22px;font-weight:800;line-height:1.28;letter-spacing:-.01em}
+.ka-hero p{margin:0;font-size:14px;line-height:1.55;max-width:34em;color:#5A4020}
+.ka-drop{margin-top:16px;background:#fff;border:2px dashed #E7C84A;border-radius:16px;padding:26px 18px;text-align:center;cursor:pointer;transition:.15s;display:block}
+.ka-drop:hover{border-color:var(--amber);background:var(--soft)}
+.ka-drop .em{font-size:30px}
+.ka-drop b{display:block;margin:8px 0 3px;font-size:16px;color:var(--ink)}
+.ka-drop span{font-size:13px;color:var(--sub)}
+.ka-btn{border:0;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.ka-btn.gh{background:#fff;color:var(--amber2);border:1.5px solid #F0D9B0}
+.ka-btn:active{transform:scale(.97)}
+.ka-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ka-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#2A1E12;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.ka-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.ka-mono{font-variant-numeric:tabular-nums}
+.ka-steps{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ka-steps summary{cursor:pointer;padding:13px 15px;font-weight:800;font-size:14px;color:var(--amber2);list-style:none}
+.ka-steps summary::-webkit-details-marker{display:none}
+.ka-steps summary:before{content:"▸ ";color:var(--amber)}
+.ka-steps details[open] summary:before{content:"▾ "}
+.ka-steps .bd{padding:0 16px 15px;font-size:13.5px;line-height:1.75;color:#5A4a38}
+.ka-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 12px rgba(120,90,20,.06),0 1px 2px rgba(120,90,20,.04)}
+.ka-h{font-weight:800;font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.ka-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.ka-s{background:linear-gradient(135deg,#FFFCEC,#FFF6CF);border:1px solid #F3E6B0;border-radius:14px;padding:15px 12px;text-align:center}
+.ka-s b{display:block;font-size:27px;font-weight:800;color:var(--amber2);line-height:1.05;font-variant-numeric:tabular-nums}
+.ka-s span{font-size:12px;color:var(--sub);font-weight:600}
+.ka-bar{display:flex;align-items:center;gap:11px;margin:9px 0}
+.ka-bar .nm{width:88px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.ka-bar .tr{flex:1;background:#FBF4D8;border-radius:13px 13px 13px 4px;overflow:hidden;height:26px;min-width:26px}
+.ka-bar .fl{height:100%;background:linear-gradient(90deg,var(--amber2),var(--amber));border-radius:13px 13px 13px 4px;min-width:6px}
+.ka-bar .vl{width:70px;text-align:right;font-size:12px;color:var(--sub);flex:none;font-variant-numeric:tabular-nums}
+.ka-cols{display:flex;align-items:flex-end;gap:3px;height:112px;margin-top:4px}
+.ka-cols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.ka-cols .c i{width:100%;background:linear-gradient(180deg,var(--amber),var(--amber2));border-radius:4px 4px 0 0;min-height:2px}
 .ka-cols .c u{font-size:9px;color:var(--sub);font-style:normal}
-.ka-badge{display:flex;align-items:center;gap:10px;background:#F7F8FD;border-radius:12px;padding:11px 13px;margin:7px 0}
-.ka-badge .e{font-size:22px}
-.ka-badge .t{font-size:13px;color:var(--sub)}
-.ka-badge .t b{color:var(--ink);font-size:15px}
+.ka-badge{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#FFFBEA,#fff);border:1px solid #F3E6B0;border-radius:14px;padding:12px 14px;margin:9px 0}
+.ka-badge .e{font-size:24px}
+.ka-badge .t{font-size:13px;color:var(--sub);line-height:1.4}
+.ka-badge .t b{display:block;color:var(--ink);font-size:15.5px;font-weight:800}
 .ka-kw{display:flex;flex-wrap:wrap;gap:7px}
-.ka-kw span{background:#F0F1FA;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
-.ka-kw span b{color:var(--v)}
+.ka-kw span{background:var(--soft);border:1px solid #F0DF9E;border-radius:999px;padding:6px 12px;font-size:13px}
+.ka-kw span b{color:var(--amber2)}
 </style>"""
 
 tool_html = BASE + """<div class="tk tk-wrap">
-<div class="tk-card">
-  <label id="kaDrop" style="display:block;border:2px dashed #C6CDE6;border-radius:14px;padding:28px;text-align:center;cursor:pointer;color:#5B6475">
-    💬 <b>카톡 대화 .txt 파일을 올리거나·끌어다 놓으세요</b><br>
-    <span style="font-size:13px">여러 파일(분할 저장)도 한 번에 · 전부 내 기기에서만 분석</span>
+<div class="ka-hero">
+  <span class="pill">🔒 전부 내 기기에서만 분석 · 서버 전송 없음</span>
+  <h2>단톡방에 숨은 이야기를 한눈에.</h2>
+  <p>사람별 메시지 수, 언제 활발한지, 자주 쓰는 말, 그리고 수다왕 👑·잠수왕 🤿 같은 재미 배지까지 — 파일 하나면 끝.</p>
+  <label class="ka-drop" id="kaDrop">
+    <span class="em">💬</span>
+    <b>카톡 대화 .txt를 올리거나·끌어다 놓으세요</b>
+    <span>분할 저장된 여러 파일도 한 번에 · 내 기기에서만 처리</span>
     <input id="kaFile" type="file" accept=".txt,text/plain" multiple hidden>
   </label>
-  <details style="margin-top:12px">
-    <summary style="cursor:pointer;font-weight:700;color:#2563EB;font-size:14px">📤 카톡 대화 내보내는 방법 (안드로이드·아이폰·PC)</summary>
-    <div style="font-size:13.5px;color:#444;line-height:1.7;margin-top:8px">
-      <b>휴대폰</b> — 채팅방 → 오른쪽 위 ☰ → <b>대화 내용</b> → <b>대화 내용 내보내기</b> → "텍스트만 보내기" → 메일·파일로 저장한 <b>.txt</b>를 여기에 올리세요.<br>
-      <b>PC(카카오톡)</b> — 채팅방 메뉴 → <b>대화 내용 → 대화 내보내기</b>로 저장한 .txt를 올리면 돼요.<br>
-      <span style="color:#8A90A0">※ 이름(별명)은 내보낼 때의 표시 이름 그대로 분석돼요.</span>
-    </div>
+</div>
+<div class="ka-steps">
+  <details><summary>카톡 대화 내보내는 방법 (안드로이드·아이폰·PC)</summary>
+    <div class="bd"><b>휴대폰</b> — 채팅방 → 오른쪽 위 ☰ → <b>대화 내용</b> → <b>대화 내용 내보내기</b> → "텍스트만 보내기" → 저장한 <b>.txt</b>를 올리세요.<br>
+    <b>PC(카카오톡)</b> — 채팅방 메뉴 → <b>대화 내용 → 대화 내보내기</b>로 저장한 .txt를 올리면 돼요.<br>
+    <span style="color:#A08C6E">※ 이름(별명)은 내보낼 당시의 표시 이름 그대로 분석돼요.</span></div>
   </details>
-  <div id="kaProg" style="display:none;font-size:13px;color:#5B6475;margin-top:10px">분석 중…</div>
 </div>
+<div id="kaProg" style="display:none;font-size:13.5px;color:#8A7B68;margin-top:12px">분석 중…</div>
 <div id="kaResult" style="display:none"></div>
-<div class="tk-row" id="kaExport" style="display:none;margin-top:4px">
-  <button class="tk-btn gh" id="kaCsv">📊 사람별 통계 CSV</button>
-  <button class="tk-btn gh" id="kaReset">다른 대화 분석</button>
+<div class="ka-row" id="kaExport" style="display:none;margin-top:4px">
+  <button class="ka-btn gh" id="kaCsv">📊 사람별 통계 CSV</button>
+  <button class="ka-btn gh" id="kaReset">다른 대화 분석</button>
 </div>
-<div class="tk-toast" id="kaToast">완료</div>
+<div class="ka-toast" id="kaToast">완료</div>
 </div>"""
 
 tool_js = r"""<script>
@@ -143,7 +161,7 @@ tool_js = r"""<script>
     var f=R.first, l=R.last;
     function dstr(d){return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()}
     // 요약
-    H+='<div class="tk-card"><div class="ka-sum">'
+    H+='<div class="ka-card"><div class="ka-sum">'
       +'<div class="ka-s"><b>'+R.total.toLocaleString()+'</b><span>총 메시지</span></div>'
       +'<div class="ka-s"><b>'+P.length+'</b><span>참여자</span></div>'
       +'<div class="ka-s"><b>'+R.days+'</b><span>기간(일)</span></div>'
@@ -156,7 +174,7 @@ tool_js = r"""<script>
     var repliers=P.filter(function(p){return p.gaps.length>=5});
     var fast=repliers.length?repliers.map(function(p){return{n:p.n,m:median(p.gaps)}}).sort(function(a,b){return a.m-b.m})[0]:null;
     var quiet=P[P.length-1];
-    H+='<div class="tk-card"><p class="ka-h">🏆 우리 대화방 캐릭터</p>';
+    H+='<div class="ka-card"><p class="ka-h">🏆 우리 대화방 캐릭터</p>';
     H+='<div class="ka-badge"><span class="e">👑</span><span class="t">수다왕 &nbsp;<b>'+esc(talk.n)+'</b> · '+talk.c.toLocaleString()+'개</span></div>';
     if(starter&&starter.starts>0)H+='<div class="ka-badge"><span class="e">🌅</span><span class="t">대화 시작왕 &nbsp;<b>'+esc(starter.n)+'</b> · '+starter.starts+'번 먼저 말 걸음</span></div>';
     if(fast)H+='<div class="ka-badge"><span class="e">⚡</span><span class="t">답장왕 &nbsp;<b>'+esc(fast.n)+'</b> · 보통 '+fmtGap(fast.m)+' 안에 답장</span></div>';
@@ -164,27 +182,27 @@ tool_js = r"""<script>
     if(P.length>1)H+='<div class="ka-badge"><span class="e">🤿</span><span class="t">잠수왕 &nbsp;<b>'+esc(quiet.n)+'</b> · '+quiet.c.toLocaleString()+'개</span></div>';
     H+='</div>';
     // 사람별 막대
-    H+='<div class="tk-card"><p class="ka-h">🗣️ 사람별 메시지 수</p>';
+    H+='<div class="ka-card"><p class="ka-h">🗣️ 사람별 메시지 수</p>';
     P.slice(0,15).forEach(function(p){ var pct=Math.round(p.c/R.total*100);
       H+='<div class="ka-bar"><span class="nm">'+esc(p.n)+'</span><span class="tr"><span class="fl" style="width:'+Math.max(2,p.c/maxC*100)+'%"></span></span><span class="vl">'+p.c.toLocaleString()+' · '+pct+'%</span></div>';
     });
     H+='</div>';
     // 시간대별
     var mh=Math.max.apply(null,R.hour)||1;
-    H+='<div class="tk-card"><p class="ka-h">⏰ 시간대별 활동</p><div class="ka-cols">';
+    H+='<div class="ka-card"><p class="ka-h">⏰ 시간대별 활동</p><div class="ka-cols">';
     for(var h=0;h<24;h++){ H+='<div class="c"><i style="height:'+(R.hour[h]/mh*100)+'%"></i>'+(h%3===0?'<u>'+h+'</u>':'<u></u>')+'</div>'; }
     H+='</div></div>';
     // 요일별
     var md=Math.max.apply(null,R.dow)||1;
-    H+='<div class="tk-card"><p class="ka-h">📅 요일별 활동</p><div class="ka-cols">';
+    H+='<div class="ka-card"><p class="ka-h">📅 요일별 활동</p><div class="ka-cols">';
     for(var w=0;w<7;w++){ H+='<div class="c"><i style="height:'+(R.dow[w]/md*100)+'%"></i><u>'+WD[w]+'</u></div>'; }
     H+='</div></div>';
     // 키워드
     var kw=Object.keys(R.words).map(function(k){return[k,R.words[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,24);
-    if(kw.length){ H+='<div class="tk-card"><p class="ka-h">🔤 자주 쓴 말 TOP '+kw.length+'</p><div class="ka-kw">';
+    if(kw.length){ H+='<div class="ka-card"><p class="ka-h">🔤 자주 쓴 말 TOP '+kw.length+'</p><div class="ka-kw">';
       kw.forEach(function(k){H+='<span>'+esc(k[0])+' <b>'+k[1]+'</b></span>'}); H+='</div></div>'; }
     // 미디어
-    H+='<div class="tk-card"><p class="ka-h">📎 사진·링크</p><div class="ka-sum">'
+    H+='<div class="ka-card"><p class="ka-h">📎 사진·링크</p><div class="ka-sum">'
       +'<div class="ka-s"><b>'+R.media.toLocaleString()+'</b><span>사진·이모티콘</span></div>'
       +'<div class="ka-s"><b>'+R.link.toLocaleString()+'</b><span>링크</span></div></div></div>';
     $('kaResult').innerHTML=H; $('kaResult').style.display='block';
