@@ -1,0 +1,239 @@
+# -*- coding: utf-8 -*-
+"""카톡 대화 분석기 — 유료앱(아이폰 전용)을 무료 웹으로. 전부 브라우저에서 처리."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hwp'))
+import gen_hwp_tools as G
+
+BASE = """<style>
+.tk{--b:#2563EB;--v:#7C3AED;--bg:#F5F6FB;--card:#fff;--line:#E4E7EE;--ink:#1D2230;--sub:#5B6475;font-family:inherit}
+.tk,.tk *{box-sizing:border-box}
+.tk-wrap{margin:14px 0}
+.tk-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(29,34,48,.04)}
+.tk-btn{border:0;background:linear-gradient(135deg,var(--b),var(--v));color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.tk-btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tk-btn:active{transform:scale(.97)}
+.tk-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tk-in,.tk-sel{border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.tk-lab{font-size:13px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:7px}
+.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#1D2230;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.tk-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tk-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.ka-h{font-weight:800;font-size:16px;margin:0 0 12px;color:var(--ink)}
+.ka-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ka-s{background:#F7F8FD;border-radius:14px;padding:14px;text-align:center}
+.ka-s b{display:block;font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--b),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.ka-s span{font-size:12px;color:var(--sub)}
+.ka-bar{display:flex;align-items:center;gap:10px;margin:7px 0}
+.ka-bar .nm{width:84px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.ka-bar .tr{flex:1;background:#EEF0F6;border-radius:7px;overflow:hidden;height:20px}
+.ka-bar .fl{height:100%;background:linear-gradient(90deg,var(--b),var(--v));border-radius:7px}
+.ka-bar .vl{width:62px;text-align:right;font-size:12px;color:var(--sub);flex:none}
+.ka-cols{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:6px}
+.ka-cols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.ka-cols .c i{width:100%;background:linear-gradient(180deg,var(--v),var(--b));border-radius:4px 4px 0 0;min-height:2px}
+.ka-cols .c u{font-size:9px;color:var(--sub);font-style:normal}
+.ka-badge{display:flex;align-items:center;gap:10px;background:#F7F8FD;border-radius:12px;padding:11px 13px;margin:7px 0}
+.ka-badge .e{font-size:22px}
+.ka-badge .t{font-size:13px;color:var(--sub)}
+.ka-badge .t b{color:var(--ink);font-size:15px}
+.ka-kw{display:flex;flex-wrap:wrap;gap:7px}
+.ka-kw span{background:#F0F1FA;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
+.ka-kw span b{color:var(--v)}
+</style>"""
+
+tool_html = BASE + """<div class="tk tk-wrap">
+<div class="tk-card">
+  <label id="kaDrop" style="display:block;border:2px dashed #C6CDE6;border-radius:14px;padding:28px;text-align:center;cursor:pointer;color:#5B6475">
+    💬 <b>카톡 대화 .txt 파일을 올리거나·끌어다 놓으세요</b><br>
+    <span style="font-size:13px">여러 파일(분할 저장)도 한 번에 · 전부 내 기기에서만 분석</span>
+    <input id="kaFile" type="file" accept=".txt,text/plain" multiple hidden>
+  </label>
+  <details style="margin-top:12px">
+    <summary style="cursor:pointer;font-weight:700;color:#2563EB;font-size:14px">📤 카톡 대화 내보내는 방법 (안드로이드·아이폰·PC)</summary>
+    <div style="font-size:13.5px;color:#444;line-height:1.7;margin-top:8px">
+      <b>휴대폰</b> — 채팅방 → 오른쪽 위 ☰ → <b>대화 내용</b> → <b>대화 내용 내보내기</b> → "텍스트만 보내기" → 메일·파일로 저장한 <b>.txt</b>를 여기에 올리세요.<br>
+      <b>PC(카카오톡)</b> — 채팅방 메뉴 → <b>대화 내용 → 대화 내보내기</b>로 저장한 .txt를 올리면 돼요.<br>
+      <span style="color:#8A90A0">※ 이름(별명)은 내보낼 때의 표시 이름 그대로 분석돼요.</span>
+    </div>
+  </details>
+  <div id="kaProg" style="display:none;font-size:13px;color:#5B6475;margin-top:10px">분석 중…</div>
+</div>
+<div id="kaResult" style="display:none"></div>
+<div class="tk-row" id="kaExport" style="display:none;margin-top:4px">
+  <button class="tk-btn gh" id="kaCsv">📊 사람별 통계 CSV</button>
+  <button class="tk-btn gh" id="kaReset">다른 대화 분석</button>
+</div>
+<div class="tk-toast" id="kaToast">완료</div>
+</div>"""
+
+tool_js = r"""<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function toast(m){var t=$('kaToast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+  var WD=['일','월','화','수','목','금','토'];
+  var STOP={'ㅋㅋ':1,'ㅋㅋㅋ':1,'ㅎㅎ':1,'ㅠㅠ':1,'ㅜㅜ':1,'그래':1,'근데':1,'그리고':1,'그럼':1,'그거':1,'이거':1,'저거':1,'진짜':1,'그냥':1,'너무':1,'우리':1,'근까':1,'아니':1,'그게':1,'그런':1,'해서':1,'하고':1,'있는':1,'없는':1,'네네':1,'예예':1,'그러':1,'하는':1,'이제':1,'인데':1,'한테':1,'에서':1,'까지':1,'부터':1,'사진':1,'이모티콘':1,'동영상':1,'삭제된':1,'메시지입니다':1};
+  var MEDIA={'사진':1,'이모티콘':1,'동영상':1,'음성메시지':1,'삭제된 메시지입니다.':1,'(파일)':1};
+  var msgs=[];
+
+  function toDate(y,mo,d,ap,h,mi){ h=+h; if(ap==='오후'&&h<12)h+=12; if(ap==='오전'&&h===12)h=0; return new Date(y,mo-1,d,h,+mi); }
+  // 한 줄을 파싱 → {date, name, text} 또는 날짜헤더면 {dateOnly} 또는 null(이어쓰기)
+  var reMobile=/^(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일\s*(오전|오후)\s*(\d{1,2}):(\d{2}),\s*(.+?)\s:\s([\s\S]*)$/;
+  var reMobileIOS=/^(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(오전|오후)?\s*(\d{1,2}):(\d{2}),\s*(.+?)\s:\s([\s\S]*)$/;
+  var reHeaderPC=/^-+\s*(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일[^-]*-+$/;
+  var rePC=/^\[(.+?)\]\s*\[(오전|오후)\s*(\d{1,2}):(\d{2})\]\s([\s\S]*)$/;
+
+  function parse(text){
+    var lines=text.split(/\r?\n/), curDate=null, out=[];
+    for(var i=0;i<lines.length;i++){
+      var ln=lines[i]; if(ln==='') continue;
+      var m;
+      if(m=ln.match(reHeaderPC)){ curDate={y:+m[1],mo:+m[2],d:+m[3]}; continue; }
+      if(m=ln.match(rePC)){ // PC: [이름] [오후 3:24] 내용 (날짜는 직전 헤더)
+        if(!curDate){continue}
+        out.push({t:toDate(curDate.y,curDate.mo,curDate.d,m[2],m[3],m[4]),n:m[1].trim(),x:m[5]}); continue;
+      }
+      if(m=ln.match(reMobile)){ out.push({t:toDate(+m[1],+m[2],+m[3],m[4],m[5],m[6]),n:m[7].trim(),x:m[8]}); continue; }
+      if(m=ln.match(reMobileIOS)){ var ap=m[4]||((+m[5])<12?'오전':'오후'); out.push({t:toDate(+m[1],+m[2],+m[3],ap,m[5],m[6]),n:m[7].trim(),x:m[8]}); continue; }
+      // 그 외: 직전 메시지의 이어쓰기(여러 줄 메시지)
+      if(out.length) out[out.length-1].x+='\n'+ln;
+    }
+    return out;
+  }
+
+  function analyze(all){
+    // 시스템 라인 제거(들어왔습니다/나갔습니다/방장 등)
+    msgs=all.filter(function(m){ return m.n && !/님이 (들어왔습니다|나갔습니다|들어왔어요|나갔어요)|방장이 되었습니다|내보냈습니다/.test(m.x) && !/^\d{4}년 \d/.test(m.n); });
+    if(msgs.length<2){ $('kaProg').textContent='대화를 인식하지 못했어요. 카카오톡 "대화 내용 내보내기"로 만든 .txt가 맞는지 확인해 주세요.'; return; }
+    var per={}, order=[], hour=new Array(24).fill(0), dow=new Array(7).fill(0), words={}, media=0, link=0;
+    var firstT=msgs[0].t, lastT=msgs[0].t, lastSender=null, lastTime=null, gapStart=true;
+    function P(n){ if(!per[n]){per[n]={n:n,c:0,ch:0,night:0,starts:0,gaps:[]};order.push(n)} return per[n] }
+    for(var i=0;i<msgs.length;i++){
+      var m=msgs[i], d=m.t; if(isNaN(d)) continue;
+      if(d<firstT)firstT=d; if(d>lastT)lastT=d;
+      var p=P(m.n); p.c++;
+      var tx=m.x.trim();
+      // 미디어/링크
+      if(MEDIA[tx]||/^사진\s*\d+장$/.test(tx)){ media++; }
+      else if(/https?:\/\//.test(tx)){ link++; }
+      else { p.ch+=tx.length;
+        var toks=tx.toLowerCase().replace(/[^0-9a-z가-힣\s]/g,' ').split(/\s+/);
+        for(var k=0;k<toks.length;k++){var w=toks[k]; if(w.length>=2&&!STOP[w]&&!/^\d+$/.test(w)) words[w]=(words[w]||0)+1;}
+      }
+      var hh=d.getHours(); hour[hh]++; dow[d.getDay()]++;
+      if(hh>=0&&hh<6)p.night++;
+      // 대화 시작왕: 직전 메시지와 1시간 이상 간격이면 '시작'
+      if(lastTime===null||(d-lastTime)>3600000){ p.starts++; }
+      // 답장: 직전 발신자와 다르면 반응속도
+      if(lastSender&&lastSender!==m.n&&lastTime){ var g=d-lastTime; if(g>0&&g<3*3600000)p.gaps.push(g); }
+      lastSender=m.n; lastTime=d;
+    }
+    var people=order.map(function(n){return per[n]}).filter(function(p){return p.c>0});
+    people.sort(function(a,b){return b.c-a.c});
+    var total=msgs.length, days=Math.max(1,Math.round((lastT-firstT)/86400000)+1);
+    render({people:people,total:total,days:days,first:firstT,last:lastT,hour:hour,dow:dow,words:words,media:media,link:link});
+  }
+
+  function median(a){ if(!a.length)return null; a=a.slice().sort(function(x,y){return x-y}); var h=Math.floor(a.length/2); return a.length%2?a[h]:(a[h-1]+a[h])/2; }
+  function fmtGap(ms){ if(ms==null)return '-'; var s=Math.round(ms/1000); if(s<60)return s+'초'; var mi=Math.round(s/60); if(mi<60)return mi+'분'; return (mi/60).toFixed(1)+'시간'; }
+  function esc(s){return String(s).replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})}
+
+  function render(R){
+    var P=R.people, maxC=P[0].c, H='';
+    var f=R.first, l=R.last;
+    function dstr(d){return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()}
+    // 요약
+    H+='<div class="tk-card"><div class="ka-sum">'
+      +'<div class="ka-s"><b>'+R.total.toLocaleString()+'</b><span>총 메시지</span></div>'
+      +'<div class="ka-s"><b>'+P.length+'</b><span>참여자</span></div>'
+      +'<div class="ka-s"><b>'+R.days+'</b><span>기간(일)</span></div>'
+      +'<div class="ka-s"><b>'+Math.round(R.total/R.days).toLocaleString()+'</b><span>하루 평균</span></div>'
+      +'</div><p style="font-size:12px;color:#8A90A0;margin:10px 0 0;text-align:center">'+dstr(f)+' ~ '+dstr(l)+'</p></div>';
+    // 재미 뱃지
+    var talk=P[0];
+    var starter=P.slice().sort(function(a,b){return b.starts-a.starts})[0];
+    var night=P.slice().sort(function(a,b){return b.night-a.night})[0];
+    var repliers=P.filter(function(p){return p.gaps.length>=5});
+    var fast=repliers.length?repliers.map(function(p){return{n:p.n,m:median(p.gaps)}}).sort(function(a,b){return a.m-b.m})[0]:null;
+    var quiet=P[P.length-1];
+    H+='<div class="tk-card"><p class="ka-h">🏆 우리 대화방 캐릭터</p>';
+    H+='<div class="ka-badge"><span class="e">👑</span><span class="t">수다왕 &nbsp;<b>'+esc(talk.n)+'</b> · '+talk.c.toLocaleString()+'개</span></div>';
+    if(starter&&starter.starts>0)H+='<div class="ka-badge"><span class="e">🌅</span><span class="t">대화 시작왕 &nbsp;<b>'+esc(starter.n)+'</b> · '+starter.starts+'번 먼저 말 걸음</span></div>';
+    if(fast)H+='<div class="ka-badge"><span class="e">⚡</span><span class="t">답장왕 &nbsp;<b>'+esc(fast.n)+'</b> · 보통 '+fmtGap(fast.m)+' 안에 답장</span></div>';
+    if(night&&night.night>0)H+='<div class="ka-badge"><span class="e">🌙</span><span class="t">새벽형 &nbsp;<b>'+esc(night.n)+'</b> · 0~6시 '+night.night+'개</span></div>';
+    if(P.length>1)H+='<div class="ka-badge"><span class="e">🤿</span><span class="t">잠수왕 &nbsp;<b>'+esc(quiet.n)+'</b> · '+quiet.c.toLocaleString()+'개</span></div>';
+    H+='</div>';
+    // 사람별 막대
+    H+='<div class="tk-card"><p class="ka-h">🗣️ 사람별 메시지 수</p>';
+    P.slice(0,15).forEach(function(p){ var pct=Math.round(p.c/R.total*100);
+      H+='<div class="ka-bar"><span class="nm">'+esc(p.n)+'</span><span class="tr"><span class="fl" style="width:'+Math.max(2,p.c/maxC*100)+'%"></span></span><span class="vl">'+p.c.toLocaleString()+' · '+pct+'%</span></div>';
+    });
+    H+='</div>';
+    // 시간대별
+    var mh=Math.max.apply(null,R.hour)||1;
+    H+='<div class="tk-card"><p class="ka-h">⏰ 시간대별 활동</p><div class="ka-cols">';
+    for(var h=0;h<24;h++){ H+='<div class="c"><i style="height:'+(R.hour[h]/mh*100)+'%"></i>'+(h%3===0?'<u>'+h+'</u>':'<u></u>')+'</div>'; }
+    H+='</div></div>';
+    // 요일별
+    var md=Math.max.apply(null,R.dow)||1;
+    H+='<div class="tk-card"><p class="ka-h">📅 요일별 활동</p><div class="ka-cols">';
+    for(var w=0;w<7;w++){ H+='<div class="c"><i style="height:'+(R.dow[w]/md*100)+'%"></i><u>'+WD[w]+'</u></div>'; }
+    H+='</div></div>';
+    // 키워드
+    var kw=Object.keys(R.words).map(function(k){return[k,R.words[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,24);
+    if(kw.length){ H+='<div class="tk-card"><p class="ka-h">🔤 자주 쓴 말 TOP '+kw.length+'</p><div class="ka-kw">';
+      kw.forEach(function(k){H+='<span>'+esc(k[0])+' <b>'+k[1]+'</b></span>'}); H+='</div></div>'; }
+    // 미디어
+    H+='<div class="tk-card"><p class="ka-h">📎 사진·링크</p><div class="ka-sum">'
+      +'<div class="ka-s"><b>'+R.media.toLocaleString()+'</b><span>사진·이모티콘</span></div>'
+      +'<div class="ka-s"><b>'+R.link.toLocaleString()+'</b><span>링크</span></div></div></div>';
+    $('kaResult').innerHTML=H; $('kaResult').style.display='block';
+    $('kaExport').style.display='flex';
+    window.__kaPeople=P;
+  }
+
+  function loadFiles(files){
+    if(!files.length)return; $('kaProg').style.display='block'; $('kaProg').textContent='파일 읽는 중…';
+    var all=[], done=0;
+    Array.prototype.forEach.call(files,function(f){
+      var r=new FileReader();
+      r.onload=function(){ all.push(parse(r.result)); if(++done===files.length){ var merged=[].concat.apply([],all).filter(function(m){return m.t&&!isNaN(m.t)}); merged.sort(function(a,b){return a.t-b.t}); $('kaProg').textContent='분석 중…'; setTimeout(function(){analyze(merged);$('kaProg').style.display='none';toast('분석 완료!')},30); } };
+      r.onerror=function(){ $('kaProg').textContent='파일을 읽지 못했어요.'; };
+      r.readAsText(f,'utf-8');
+    });
+  }
+  $('kaFile').addEventListener('change',function(e){loadFiles(e.target.files)});
+  var dz=$('kaDrop');
+  ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.style.borderColor='#2563EB';dz.style.background='#F0F4FF'})});
+  ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.style.borderColor='#C6CDE6';dz.style.background=''})});
+  dz.addEventListener('drop',function(e){ var fs=(e.dataTransfer&&e.dataTransfer.files)||[]; if(fs.length)loadFiles(fs); });
+  $('kaReset').addEventListener('click',function(){ $('kaResult').style.display='none'; $('kaResult').innerHTML=''; $('kaExport').style.display='none'; $('kaFile').value=''; window.scrollTo(0,0); });
+  $('kaCsv').addEventListener('click',function(){
+    var P=window.__kaPeople||[]; if(!P.length)return;
+    var rows=[['이름','메시지수','글자수','새벽(0-6시)','먼저말건횟수']];
+    P.forEach(function(p){rows.push([p.n,p.c,p.ch,p.night,p.starts])});
+    var csv='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='카톡분석.csv';a.click();
+  });
+})();
+</script>"""
+
+P = dict(slug='kakao-chat-analysis', url='/life/kakao-chat-analysis.html', sec=('생활·행정','/life/'),
+  nosafe=True, crumb3=' › 분석',
+  warn='대화 파일은 서버로 전송되지 않고 내 기기(브라우저)에서만 분석돼요. 새로고침하면 깨끗이 사라집니다.',
+  name='카톡 대화 분석기 (단톡방 통계·누가 수다왕)',
+  h1='<b>카톡 대화 분석기</b>',
+  lead='카카오톡 대화 내보내기 파일(.txt)을 올리면 누가 제일 많이 말하는지, 언제 활발한지, 자주 쓰는 말까지 분석해줘요. 설치·가입 없이, 전부 내 폰·PC 안에서.',
+  desc='카카오톡 단톡방·오픈채팅 대화 내보내기(.txt)를 분석해 사람별 메시지 수, 시간대·요일별 활동, 자주 쓰는 키워드, 수다왕·잠수왕·답장왕까지 보여주는 무료 웹 도구. 안드로이드·아이폰·PC 모두, 서버 전송 없이 브라우저에서.',
+  tool=(tool_html, tool_js),
+  body=[('무엇을 알 수 있나요','<ul><li><b>사람별 메시지 수</b>와 비율 — 누가 대화를 이끄는지 한눈에</li><li><b>시간대·요일별 활동</b> — 우리 방이 언제 가장 활발한지</li><li><b>자주 쓰는 말 TOP</b> — 이 방의 유행어·관심사</li><li><b>캐릭터 배지</b> — 수다왕 👑, 대화 시작왕 🌅, 답장왕 ⚡, 새벽형 🌙, 잠수왕 🤿</li><li>사진·이모티콘·링크 개수까지</li></ul>'),
+    ('이렇게 쓰세요','<ol><li>카카오톡 채팅방에서 <b>대화 내용 내보내기</b> → "텍스트만"으로 저장해요.</li><li>저장한 <b>.txt 파일을 올리거나 끌어다 놓으면</b> 바로 분석돼요. 분할 저장된 여러 파일도 한 번에 됩니다.</li><li>결과는 캡처해서 공유하거나, 사람별 통계를 <b>CSV</b>로 내려받을 수 있어요.</li></ol><p>안드로이드·아이폰·PC에서 만든 파일 모두 인식해요. 대화 내용은 서버로 보내지 않고 <b>내 브라우저 안에서만</b> 분석됩니다.</p>'),
+    ('유료 앱과 뭐가 다른가요','<p>같은 기능을 하는 앱들은 대부분 <b>유료(7,700~9,700원)에 아이폰 전용</b>이에요. 이 도구는 <b>무료</b>이고, <b>안드로이드·아이폰·PC 어디서나</b> 브라우저로 바로 쓸 수 있어요. 설치도 가입도 필요 없습니다.</p>')],
+  faq=[('대화 내용이 서버로 올라가나요?','아니요. 파일은 업로드되지 않고 내 기기(브라우저) 안에서만 분석돼요. 새로고침하면 데이터가 사라지고, 어디에도 저장되지 않습니다.'),
+    ('아이폰에서도 되나요?','네. 안드로이드·아이폰·PC에서 내보낸 .txt 모두 인식해요. 아이폰은 채팅방 설정에서 대화 내보내기로 저장한 파일을 올리면 됩니다.'),
+    ('왜 이름이 이상하게 나와요?','카카오톡에 저장된 상대방 표시 이름(또는 별명) 그대로 분석돼요. 내보낼 당시의 이름으로 표시됩니다.'),
+    ('분석이 안 돼요.','"대화 내용 내보내기 → 텍스트만"으로 만든 .txt가 맞는지 확인해 주세요. 사진이 포함된 형식이나 다른 메신저 파일은 인식하지 못할 수 있어요.')],
+  src='<li><a href="https://cs.kakao.com/helps?service=8&category=94&locale=ko" rel="noopener" target="_blank">카카오톡 고객센터</a> · 대화 내용 내보내기</li>')
+
+if __name__ == '__main__':
+    print('wrote', G.page(P))
