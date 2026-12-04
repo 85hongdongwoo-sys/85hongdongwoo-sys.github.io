@@ -1,0 +1,586 @@
+# -*- coding: utf-8 -*-
+"""홍라이프 도구 — 스토어에서 뜨는 유틸 8종의 '웹으로 더 좋게' 버전.
+라이트 테마 + 블루바이올렛. gen_hwp_tools.page 사용. tool_js는 <script>로 감쌈."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hwp'))
+import gen_hwp_tools as G
+
+BASE = """<style>
+.tk{--b:#2563EB;--v:#7C3AED;--bg:#F5F6FB;--card:#fff;--line:#E4E7EE;--ink:#1D2230;--sub:#5B6475;font-family:inherit}
+.tk,.tk *{box-sizing:border-box}
+.tk-wrap{margin:14px 0}
+.tk-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(29,34,48,.04)}
+.tk-btn{border:0;background:linear-gradient(135deg,var(--b),var(--v));color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.tk-btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tk-btn:active{transform:scale(.97)}
+.tk-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tk-in,.tk-sel{border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.tk-lab{font-size:13px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:7px}
+.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#1D2230;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.tk-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tk-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+</style>"""
+
+PAGES = []
+
+# ───────────────────────── 1. 서버시간 시계
+st_html = BASE + """<div class="tk tk-wrap">
+<div class="tk-card" style="text-align:center">
+  <div class="tk-lab" id="stStatus" style="justify-content:center;margin-bottom:6px">서버 시간 동기화 중…</div>
+  <div id="stClock" class="tk-mono" style="font-size:clamp(40px,13vw,86px);font-weight:800;letter-spacing:-.02em;line-height:1;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">--:--:--<span style="font-size:.42em;color:#7C3AED;-webkit-text-fill-color:#7C3AED">.000</span></div>
+  <div id="stDate" style="color:#5B6475;font-size:14px;margin-top:8px"></div>
+  <div class="tk-row" style="justify-content:center;margin-top:14px">
+    <button class="tk-btn gh" id="stResync">다시 동기화</button>
+    <button class="tk-btn gh" id="stFull">전체화면</button>
+  </div>
+</div>
+<div class="tk-card">
+  <div class="tk-lab" style="margin-bottom:10px">🎯 목표 시각까지 카운트다운 (수강신청·티켓팅)</div>
+  <div class="tk-row">
+    <input class="tk-in" id="stTarget" type="time" step="1" style="flex:1;min-width:150px">
+    <button class="tk-btn" id="stSet">맞추기</button>
+  </div>
+  <div id="stCount" class="tk-mono" style="display:none;text-align:center;margin-top:14px">
+    <div style="font-size:13px;color:#5B6475">남은 시간</div>
+    <div id="stLeft" style="font-size:clamp(34px,10vw,64px);font-weight:800;color:#2563EB;line-height:1.1">00:00.000</div>
+  </div>
+</div>
+<div class="tk-toast" id="stToast">알림</div>
+</div>"""
+
+st_js = r"""<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var offset=0, synced=false, targetMs=null, beeped=false;
+  function pad(n,l){n=String(n);while(n.length<(l||2))n='0'+n;return n}
+  async function sync(){
+    $('stStatus').textContent='서버 시간 동기화 중…';
+    try{
+      var t0=performance.now();
+      var r=await fetch(location.href,{method:'HEAD',cache:'no-store'});
+      var t1=performance.now();
+      var d=r.headers.get('Date');
+      if(!d) throw 0;
+      var server=new Date(d).getTime()+(t1-t0)/2; // 왕복 지연 보정
+      offset=server-(Date.now());
+      synced=true;
+      $('stStatus').innerHTML='✅ 서버 시간 동기화됨 (내 폰 시계와 무관하게 정확)';
+    }catch(e){ synced=false; $('stStatus').textContent='⚠️ 동기화 실패 — 내 기기 시계로 표시'; }
+  }
+  var WD=['일','월','화','수','목','금','토'];
+  function now(){ return new Date(Date.now()+offset) }
+  function tick(){
+    var n=now();
+    $('stClock').innerHTML=pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds())
+      +'<span style="font-size:.42em;color:#7C3AED;-webkit-text-fill-color:#7C3AED">.'+pad(n.getMilliseconds(),3)+'</span>';
+    $('stDate').textContent=n.getFullYear()+'. '+pad(n.getMonth()+1)+'. '+pad(n.getDate())+' ('+WD[n.getDay()]+')';
+    if(targetMs!=null){
+      var left=targetMs-(Date.now()+offset);
+      if(left<=0){
+        $('stLeft').textContent='00:00.000'; $('stLeft').style.color='#1F9D55';
+        if(!beeped){beeped=true;try{beep()}catch(e){}; toast('⏰ 지금입니다!');}
+      }else{
+        var m=Math.floor(left/60000), s=Math.floor(left%60000/1000), ms=Math.floor(left%1000);
+        $('stLeft').textContent=pad(m)+':'+pad(s)+'.'+pad(ms,3);
+        $('stLeft').style.color=left<10000?'#E03131':'#2563EB';
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  function beep(){var c=new(window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start();g.gain.setValueAtTime(.3,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.stop(c.currentTime+.6)}
+  function toast(m){var t=$('stToast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2500)}
+  $('stResync').addEventListener('click',sync);
+  $('stFull').addEventListener('click',function(){var el=document.querySelector('.tk');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
+  $('stSet').addEventListener('click',function(){
+    var v=$('stTarget').value; if(!v){toast('목표 시각을 입력하세요');return}
+    var p=v.split(':'); var n=now(); var t=new Date(n); t.setHours(+p[0],+p[1],+(p[2]||0),0);
+    if(t.getTime()<(Date.now()+offset)) t.setDate(t.getDate()+1); // 이미 지났으면 내일
+    targetMs=t.getTime(); beeped=false; $('stCount').style.display='block';
+    toast('⏳ '+v+' 까지 카운트다운 시작');
+  });
+  sync(); requestAnimationFrame(tick);
+  setInterval(function(){ if(document.visibilityState==='visible') sync(); }, 60000);
+})();
+</script>"""
+
+PAGES.append(dict(slug='server-time', url='/life/server-time.html', sec=('생활·행정','/life/'), nosafe=True, crumb3=' › 시간',
+  warn='', name='서버 시간 시계 (수강신청·티켓팅 밀리초 시계)',
+  h1='정확한 <b>서버 시간 시계</b>',
+  lead='내 폰 시계가 몇 초 빨라도, 서버 기준 밀리초까지 정확한 시간을 보여줘요. 수강신청·콘서트 티켓팅 정각 맞추기에 딱.',
+  desc='수강신청·티켓팅 정각을 위한 밀리초 단위 서버 시간 시계. 내 기기 시계 오차와 무관하게 서버 기준 시간을 표시하고, 목표 시각까지 카운트다운·알림음을 제공하는 무료 도구.',
+  tool=(st_html, st_js),
+  body=[('왜 "서버 시간"이 중요한가요','<p>수강신청이나 티켓팅은 <b>서버 시계 기준 정각</b>에 열려요. 그런데 내 폰·PC 시계는 보통 몇 초씩 빠르거나 느립니다. 이 시계는 서버에서 받은 시간으로 맞춰, "내 시계로 10시인데 아직 안 열렸다" 같은 실수를 막아줘요.</p>'),
+    ('정확하게 쓰는 법','<ol><li>이 페이지를 열면 자동으로 서버 시간에 동기화돼요(1분마다 재동기화).</li><li>목표 시각(예: 10:00:00)을 넣고 <b>맞추기</b>를 누르면 밀리초 카운트다운이 떠요.</li><li><b>전체화면</b>으로 크게 띄워두고, 0이 되는 순간 새로고침·클릭하세요.</li></ol><p>네트워크 지연을 왕복 시간으로 보정하지만, 1초 미만 오차는 남을 수 있어요. 중요한 예매는 1~2초 여유를 두세요.</p>')],
+  faq=[('내 컴퓨터 시계와 왜 달라요?','이 시계는 서버에서 받은 시간으로 맞추기 때문이에요. 내 기기 시계가 오차가 있어도 정확한 기준 시간을 보여줍니다.'),
+    ('밀리초까지 정확한가요?','서버와의 왕복 네트워크 지연을 보정해 최대한 맞추지만, 수백 밀리초 오차는 생길 수 있어요. 아주 치열한 예매는 1초 여유를 권해요.'),
+    ('설치해야 하나요?','아니요. 웹페이지라 열기만 하면 돼요. 즐겨찾기 해두면 수강신청·예매 때 바로 쓸 수 있어요.')],
+  src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/Performance/now" rel="noopener" target="_blank">MDN — performance.now()</a> · 지연 보정에 사용</li>'))
+
+# ───────────────────────── 2. LED 전광판
+led_html = BASE + """<div class="tk tk-wrap">
+<div class="tk-card">
+  <div class="tk-row"><input class="tk-in" id="ledText" style="flex:1;min-width:180px" placeholder="전광판에 띄울 문구 (예: 생일 축하해!)" value="홍라이프 ♥ 응원합니다"></div>
+  <div class="tk-row" style="margin-top:10px">
+    <label class="tk-lab">색 <input id="ledColor" type="color" value="#FF2D55" style="width:40px;height:30px;border:0;background:none"></label>
+    <label class="tk-lab">배경 <input id="ledBg" type="color" value="#000000" style="width:40px;height:30px;border:0;background:none"></label>
+    <label class="tk-lab">속도 <input id="ledSpeed" type="range" min="2" max="30" value="12"></label>
+    <label class="tk-lab"><input type="checkbox" id="ledBlink"> 깜빡임</label>
+  </div>
+  <div class="tk-row" style="margin-top:10px">
+    <button class="tk-btn" id="ledPlay">▶ 전체화면 전광판</button>
+  </div>
+</div>
+<div class="tk-card" style="padding:0;overflow:hidden">
+  <div id="ledStage" style="background:#000;height:120px;display:flex;align-items:center;overflow:hidden;border-radius:18px">
+    <div id="ledMarq" style="white-space:nowrap;font-weight:900;font-size:84px;color:#FF2D55;padding-left:100%;text-shadow:0 0 18px currentColor">홍라이프 ♥ 응원합니다</div>
+  </div>
+</div>
+</div>"""
+
+led_js = r"""<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var marq=$('ledMarq'),stage=$('ledStage');
+  function apply(){
+    marq.textContent=$('ledText').value||' ';
+    marq.style.color=$('ledColor').value;
+    stage.style.background=$('ledBg').value;
+    var dur=(32-($('ledSpeed').value))/1.2;
+    marq.style.animation='none'; void marq.offsetWidth;
+    marq.style.animation='ledmove '+dur+'s linear infinite';
+    marq.style.animationName='ledmove';
+    marq.style.opacity=1;
+  }
+  if(!document.getElementById('ledkeyframes')){var s=document.createElement('style');s.id='ledkeyframes';s.textContent='@keyframes ledmove{from{transform:translateX(0)}to{transform:translateX(-100%)}}@keyframes ledblink{50%{opacity:.15}}';document.head.appendChild(s)}
+  ['ledText','ledColor','ledBg','ledSpeed'].forEach(function(id){$(id).addEventListener('input',apply)});
+  $('ledBlink').addEventListener('change',function(){
+    if(this.checked){marq.style.animation='ledmove '+((32-$('ledSpeed').value)/1.2)+'s linear infinite, ledblink .6s steps(1) infinite'}else{apply()}
+  });
+  $('ledPlay').addEventListener('click',function(){
+    var el=stage; el.style.height='100vh';
+    if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}
+    document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement) el.style.height='120px'; },{once:true});
+  });
+  apply();
+})();
+</script>"""
+
+PAGES.append(dict(slug='led-board', url='/life/led-board.html', sec=('생활·행정','/life/'), nosafe=True, crumb3=' › 재미',
+  warn='', name='LED 전광판 만들기 (흐르는 글자, 응원·행사용)',
+  h1='<b>LED 전광판</b> 만들기',
+  lead='문구만 넣으면 흐르는 LED 전광판이 바로 떠요. 콘서트 응원, 행사 안내, 가게 홍보에 전체화면으로.',
+  desc='문구·색·속도·깜빡임을 정해 전체화면 흐르는 LED 전광판을 만드는 무료 웹 도구. 콘서트 응원봉 대신, 행사 안내, 가게 홍보 문구에 설치 없이 바로.',
+  tool=(led_html, led_js),
+  body=[('이렇게 쓰세요','<ol><li>문구를 입력하고 색·배경·속도를 고르세요.</li><li><b>전체화면 전광판</b>을 누르면 폰·태블릿 화면 가득 흐르는 글자가 떠요.</li><li>콘서트장·행사장에서 그대로 들어 보여주면 됩니다.</li></ol>'),
+    ('이럴 때 좋아요','<ul><li>콘서트·팬미팅 응원 문구</li><li>행사·부스 안내("이쪽으로 오세요")</li><li>가게 앞 홍보("오픈 세일 50%")</li><li>생일·프로포즈 깜짝 메시지</li></ul>')],
+  faq=[('설치하거나 가입해야 하나요?','아니요. 웹페이지라 열고 바로 쓰면 돼요. 밝기는 기기 화면 밝기를 최대로 올리면 더 잘 보여요.'),
+    ('가로로 눕혀서 쓸 수 있나요?','네. 폰을 가로로 돌리고 전체화면을 켜면 더 길고 시원하게 보여요.'),
+    ('글자가 안 흐르게 고정할 수 있나요?','속도를 낮추면 아주 천천히 흐릅니다. 완전 고정 네온 스타일은 "네온사인 간판 만들기" 도구를 써보세요.')],
+  src='<li><a href="https://developer.mozilla.org/ko/docs/Web/CSS/animation" rel="noopener" target="_blank">MDN — CSS 애니메이션</a></li>'))
+
+# ───────────────────────── 3. 키보드 타건음 ASMR
+kb_html = BASE + """<div class="tk tk-wrap">
+<div class="tk-card">
+  <div class="tk-row">
+    <label class="tk-lab">축 선택
+      <select class="tk-sel" id="kbType">
+        <option value="blue">청축 (딸깍, 경쾌)</option>
+        <option value="brown">갈축 (도독, 중간)</option>
+        <option value="red">적축 (툭툭, 부드러움)</option>
+        <option value="cream">크림 (몽글, 저음)</option>
+      </select>
+    </label>
+    <label class="tk-lab">볼륨 <input id="kbVol" type="range" min="0" max="100" value="70"></label>
+  </div>
+  <p style="color:#5B6475;font-size:14px;margin:12px 0 0">아래 칸에 타이핑하면 타건음이 나요. 키보드 없이 버튼만 눌러도 돼요.</p>
+  <textarea id="kbArea" rows="3" style="width:100%;margin-top:10px;border:1px solid #E4E7EE;border-radius:12px;padding:12px;font-size:15px;font-family:inherit" placeholder="여기에 타이핑…"></textarea>
+  <div class="tk-row" style="margin-top:10px">
+    <button class="tk-btn" id="kbTap">🔊 한 번 쳐보기</button>
+    <button class="tk-btn gh" id="kbSpace">스페이스바 소리</button>
+  </div>
+</div>
+</div>"""
+
+kb_js = r"""<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var AC=window.AudioContext||window.webkitAudioContext, ctx=null;
+  function ac(){ if(!ctx) ctx=new AC(); if(ctx.state==='suspended') ctx.resume(); return ctx }
+  // 합성 타건음: 축별로 클릭(노이즈 버스트)+바디(저음 임펄스)
+  var PROF={blue:{click:1,freq:2600,body:190,dur:.055},brown:{click:.5,freq:1700,body:150,dur:.06},red:{click:.18,freq:1200,body:130,dur:.07},cream:{click:.25,freq:900,body:95,dur:.085}};
+  function vol(){return (+$('kbVol').value)/100}
+  function noise(c,dur){var n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2);var s=c.createBufferSource();s.buffer=b;return s}
+  function hit(space){
+    var c=ac(),p=PROF[$('kbType').value],v=vol()*(space?1.15:1);
+    // click
+    var ns=noise(c,p.dur),hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=p.freq*.6;
+    var ng=c.createGain();ng.gain.value=.5*p.click*v;
+    ns.connect(hp);hp.connect(ng);ng.connect(c.destination);ns.start();
+    // body thock
+    var o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=p.body*(space?.8:1);
+    og.gain.setValueAtTime(.0001,c.currentTime);og.gain.exponentialRampToValueAtTime(.5*v,c.currentTime+.004);og.gain.exponentialRampToValueAtTime(.0001,c.currentTime+p.dur*1.4);
+    o.connect(og);og.connect(c.destination);o.start();o.stop(c.currentTime+p.dur*1.5);
+  }
+  $('kbArea').addEventListener('keydown',function(e){ if(e.key==='Backspace'||e.key.length===1||e.key===' ') hit(e.key===' ') });
+  $('kbTap').addEventListener('click',function(){hit(false)});
+  $('kbSpace').addEventListener('click',function(){hit(true)});
+})();
+</script>"""
+
+PAGES.append(dict(slug='keyboard-asmr', url='/life/keyboard-asmr.html', sec=('생활·행정','/life/'), nosafe=True, crumb3=' › 재미',
+  warn='', name='기계식 키보드 타건음 ASMR (축별 소리)',
+  h1='기계식 <b>키보드 타건음</b> ASMR',
+  lead='청축·갈축·적축·크림축 타건음을 브라우저에서 바로. 타이핑하면 소리가 나요. 공부·집중·ASMR용.',
+  desc='기계식 키보드 청축·갈축·적축·크림축 타건음을 브라우저에서 합성해 들려주는 무료 ASMR 도구. 타이핑에 맞춰 소리가 나고, 볼륨 조절·스페이스바 소리까지. 설치 없이.',
+  tool=(kb_html, kb_js),
+  body=[('축마다 소리가 달라요','<ul><li><b>청축</b> — 딸깍하는 경쾌한 클릭음, 타건감 확실</li><li><b>갈축</b> — 도독거리는 중간 느낌, 사무실에서도 무난</li><li><b>적축</b> — 툭툭 부드럽고 조용</li><li><b>크림축</b> — 몽글몽글 저음, 요즘 인기</li></ul>'),
+    ('이렇게 쓰세요','<p>칸에 타이핑하면 그대로 타건음이 나요. 키보드가 없으면 버튼만 눌러도 됩니다. 공부·작업할 때 틀어두면 집중에 도움이 되고, 영상·방송 배경 ASMR로도 좋아요. 소리는 브라우저에서 바로 만들어내서 다운로드 없이 들을 수 있어요.</p>')],
+  faq=[('진짜 키보드 녹음인가요?','브라우저가 실시간으로 합성한 소리예요. 그래서 다운로드 없이 바로 나고, 저작권 걱정도 없어요.'),
+    ('소리가 안 나요.','휴대폰 무음 모드를 끄고, 화면을 한 번 터치(또는 버튼 클릭)한 뒤 다시 해보세요. 브라우저는 사용자가 한 번 누른 뒤에야 소리를 낼 수 있어요.'),
+    ('영상에 써도 되나요?','네, 합성음이라 자유롭게 쓸 수 있어요.')],
+  src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/Web_Audio_API" rel="noopener" target="_blank">MDN — Web Audio API</a> · 소리 합성</li>'))
+
+# ───────────────────────── 4. 소음·데시벨 측정기
+nm_html = BASE + """<div class="tk tk-wrap">
+<div class="tk-card" style="text-align:center">
+  <div id="nmVal" class="tk-mono" style="font-size:clamp(46px,15vw,96px);font-weight:800;line-height:1;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">--<span style="font-size:.35em;color:#5B6475;-webkit-text-fill-color:#5B6475"> dB</span></div>
+  <div id="nmLabel" style="font-weight:800;margin-top:4px;color:#5B6475">마이크를 켜면 측정이 시작돼요</div>
+  <div style="height:12px;background:#EEF0F6;border-radius:8px;overflow:hidden;margin:16px 0 6px"><div id="nmBar" style="height:100%;width:0;background:linear-gradient(90deg,#1F9D55,#FBBF24,#E03131);transition:width .08s"></div></div>
+  <div class="tk-row" style="justify-content:space-between;font-size:12px;color:#8A90A0"><span>조용함 30</span><span>대화 60</span><span>시끄러움 80</span><span>위험 100+</span></div>
+  <div class="tk-row" style="justify-content:center;gap:18px;margin-top:14px">
+    <div><div style="font-size:12px;color:#5B6475">최대</div><b id="nmMax" class="tk-mono" style="font-size:22px">--</b></div>
+    <div><div style="font-size:12px;color:#5B6475">평균</div><b id="nmAvg" class="tk-mono" style="font-size:22px">--</b></div>
+  </div>
+  <div class="tk-row" style="justify-content:center;margin-top:14px">
+    <button class="tk-btn" id="nmStart">🎙️ 측정 시작</button>
+    <button class="tk-btn gh" id="nmReset">초기화</button>
+  </div>
+</div>
+</div>"""
+
+nm_js = r"""<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var running=false, stream=null, raf=null, maxV=0, sum=0, cnt=0;
+  function lab(db){ if(db<35)return['매우 조용','#1F9D55']; if(db<50)return['조용함','#1F9D55']; if(db<65)return['보통 대화','#2563EB']; if(db<80)return['다소 시끄러움','#FBBF24']; if(db<95)return['시끄러움','#F76707']; return['매우 큼·위험','#E03131'] }
+  async function start(){
+    if(running){ stop(); return }
+    try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
+    catch(e){ $('nmLabel').textContent='마이크 권한이 필요해요. 브라우저에서 허용해 주세요.'; return }
+    var c=new(window.AudioContext||window.webkitAudioContext)();
+    var src=c.createMediaStreamSource(stream), an=c.createAnalyser(); an.fftSize=2048; src.connect(an);
+    var buf=new Float32Array(an.fftSize);
+    running=true; $('nmStart').textContent='⏹ 멈추기';
+    (function loop(){
+      an.getFloatTimeDomainData(buf);
+      var s=0; for(var i=0;i<buf.length;i++) s+=buf[i]*buf[i];
+      var rms=Math.sqrt(s/buf.length);
+      var db=20*Math.log10(rms||1e-7)+94; // 대략적 보정(상대값)
+      db=Math.max(25,Math.min(120,db));
+      var l=lab(db); $('nmVal').innerHTML=Math.round(db)+'<span style="font-size:.35em;color:#5B6475;-webkit-text-fill-color:#5B6475"> dB</span>';
+      $('nmLabel').textContent=l[0]; $('nmLabel').style.color=l[1];
+      $('nmBar').style.width=Math.min(100,(db-25)/95*100)+'%';
+      if(db>maxV)maxV=db; sum+=db; cnt++;
+      $('nmMax').textContent=Math.round(maxV); $('nmAvg').textContent=Math.round(sum/cnt);
+      raf=requestAnimationFrame(loop);
+    })();
+  }
+  function stop(){ running=false; if(raf)cancelAnimationFrame(raf); if(stream)stream.getTracks().forEach(function(t){t.stop()}); $('nmStart').textContent='🎙️ 측정 시작'; }
+  $('nmStart').addEventListener('click',start);
+  $('nmReset').addEventListener('click',function(){maxV=0;sum=0;cnt=0;$('nmMax').textContent='--';$('nmAvg').textContent='--'});
+})();
+</script>"""
+
+PAGES.append(dict(slug='noise-meter', url='/life/noise-meter.html', sec=('생활·행정','/life/'), nosafe=True, crumb3=' › 측정',
+  warn='측정값은 기기 마이크 기준의 참고용 상대값이에요. 법적 소음 측정(층간소음 분쟁 등)에는 공인 측정기를 쓰세요.',
+  name='소음 측정기 (데시벨 dB 측정, 층간소음)',
+  h1='<b>소음·데시벨 측정기</b>',
+  lead='마이크로 주변 소음을 데시벨(dB)로 바로 측정해요. 층간소음·작업환경·수면환경 확인용.',
+  desc='휴대폰·PC 마이크로 주변 소음을 데시벨(dB)로 실시간 측정하는 무료 도구. 최대·평균, 소음 수준 안내(조용함·대화·시끄러움), 층간소음·작업환경 참고용.',
+  tool=(nm_html, nm_js),
+  body=[('데시벨(dB) 기준 잡기','<ul><li><b>30~40</b> 도서관·조용한 방</li><li><b>50~60</b> 일상 대화</li><li><b>70~80</b> 번화가·청소기</li><li><b>85+</b> 오래 들으면 청력에 해로움</li><li><b>100+</b> 공사장·콘서트, 위험</li></ul>'),
+    ('정확도와 한계','<p>웹 마이크는 기기마다 감도가 달라, 이 값은 <b>절대 수치가 아니라 상대적 참고값</b>이에요. 같은 기기에서 "조용할 때 vs 시끄러울 때"를 비교하는 용도로 좋아요. 층간소음 분쟁 증거 같은 공식 측정에는 공인 소음계가 필요합니다.</p>')],
+  faq=[('마이크 권한이 꼭 필요한가요?','네. 소음을 들어야 측정할 수 있어서 마이크 허용이 필요해요. 소리는 기기 밖으로 전송되지 않고 측정에만 쓰여요.'),
+    ('왜 다른 소음계와 값이 달라요?','기기 마이크 감도 차이 때문이에요. 공인 측정이 아닌 참고용으로 봐주세요.'),
+    ('층간소음 신고에 쓸 수 있나요?','참고는 되지만 법적 증거로는 부족해요. 정식 측정은 한국환경공단·전문 업체의 공인 측정을 이용하세요.')],
+  src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/AnalyserNode" rel="noopener" target="_blank">MDN — AnalyserNode</a> · 음량 분석</li>'))
+
+# ───────────────────────── 5. 사진 글자 추출·번역 (OCR)
+ocr_html = BASE + """<div class="tk tk-wrap">
+<div class="tk-card">
+  <label id="ocrDrop" style="display:block;border:2px dashed #C6CDE6;border-radius:14px;padding:26px;text-align:center;cursor:pointer;color:#5B6475">
+    📷 <b>사진을 올리거나 여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지</span>
+    <input id="ocrFile" type="file" accept="image/*" hidden>
+  </label>
+  <img id="ocrPrev" style="display:none;max-width:100%;border-radius:12px;margin-top:12px">
+  <div class="tk-row" style="margin-top:12px">
+    <label class="tk-lab">글자 언어
+      <select class="tk-sel" id="ocrLang"><option value="kor+eng">한국어+영어</option><option value="eng">영어</option><option value="jpn">일본어</option><option value="chi_sim">중국어</option></select>
+    </label>
+    <button class="tk-btn" id="ocrRun" disabled>글자 추출</button>
+  </div>
+  <div id="ocrProg" style="display:none;font-size:13px;color:#5B6475;margin-top:10px">인식 준비 중…</div>
+  <textarea id="ocrText" rows="4" style="width:100%;margin-top:12px;border:1px solid #E4E7EE;border-radius:12px;padding:12px;font-size:15px;font-family:inherit;display:none" placeholder="추출된 글자가 여기에…"></textarea>
+  <div class="tk-row" id="ocrActions" style="margin-top:10px;display:none">
+    <button class="tk-btn gh" id="ocrCopy">글자 복사</button>
+    <label class="tk-lab">번역
+      <select class="tk-sel" id="ocrTo"><option value="ko">한국어로</option><option value="en">영어로</option><option value="ja">일본어로</option><option value="zh-CN">중국어로</option></select>
+    </label>
+    <button class="tk-btn" id="ocrTrans">번역하기</button>
+  </div>
+  <textarea id="ocrTr" rows="4" style="width:100%;margin-top:10px;border:1px solid #E4E7EE;border-radius:12px;padding:12px;font-size:15px;font-family:inherit;display:none;background:#F5F3FE" readonly></textarea>
+</div>
+<div class="tk-toast" id="ocrToast">복사됐어요</div>
+</div>"""
+
+ocr_js = r"""<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var imgData=null, T=null;
+  function toast(m){var t=$('ocrToast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1500)}
+  function loadTess(cb){ if(window.Tesseract)return cb(); var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload=cb; s.onerror=function(){$('ocrProg').textContent='인식 엔진을 불러오지 못했어요. 잠시 후 다시 시도하세요.'}; document.head.appendChild(s) }
+  $('ocrFile').addEventListener('change',function(e){
+    var f=e.target.files[0]; if(!f)return; var r=new FileReader();
+    r.onload=function(){ imgData=r.result; $('ocrPrev').src=imgData; $('ocrPrev').style.display='block'; $('ocrRun').disabled=false; };
+    r.readAsDataURL(f);
+  });
+  $('ocrRun').addEventListener('click',function(){
+    if(!imgData)return;
+    $('ocrProg').style.display='block'; $('ocrProg').textContent='인식 엔진 불러오는 중…'; $('ocrRun').disabled=true;
+    loadTess(function(){
+      $('ocrProg').textContent='글자 인식 중… (처음엔 언어 데이터 받느라 조금 걸려요)';
+      Tesseract.recognize(imgData,$('ocrLang').value,{logger:function(m){ if(m.status==='recognizing text') $('ocrProg').textContent='글자 인식 중… '+Math.round(m.progress*100)+'%'; }})
+      .then(function(res){
+        $('ocrProg').style.display='none'; $('ocrRun').disabled=false;
+        var t=(res.data.text||'').trim();
+        $('ocrText').value=t||'(글자를 찾지 못했어요. 더 또렷한 사진으로 시도해 보세요.)';
+        $('ocrText').style.display='block'; $('ocrActions').style.display='flex';
+      }).catch(function(){ $('ocrProg').textContent='인식에 실패했어요. 다른 사진으로 시도해 보세요.'; $('ocrRun').disabled=false; });
+    });
+  });
+  $('ocrCopy').addEventListener('click',function(){var v=$('ocrText').value;navigator.clipboard&&navigator.clipboard.writeText(v).then(function(){toast('복사됐어요')},function(){});});
+  $('ocrTrans').addEventListener('click',function(){
+    var q=$('ocrText').value.trim(); if(!q)return;
+    $('ocrTr').style.display='block'; $('ocrTr').value='번역 중…';
+    fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q.slice(0,480))+'&langpair=autodetect|'+$('ocrTo').value)
+      .then(function(r){return r.json()})
+      .then(function(d){ $('ocrTr').value=(d.responseData&&d.responseData.translatedText)||'번역 결과를 받지 못했어요.'; })
+      .catch(function(){ $('ocrTr').value='번역 서비스에 연결하지 못했어요. 잠시 후 다시 시도하세요.'; });
+  });
+})();
+</script>"""
+
+PAGES.append(dict(slug='photo-ocr', url='/image/photo-ocr.html', sec=('이미지·디자인','/image/'), nosafe=True, crumb3=' › 사진 글자',
+  warn='사진은 기기에서만 처리되고 서버로 올라가지 않아요. 번역은 외부 무료 번역 서비스를 거칩니다.',
+  name='사진 글자 추출·번역 (이미지 OCR)',
+  h1='사진 속 <b>글자 추출·번역</b>',
+  lead='사진이나 캡처를 올리면 그 안의 글자를 뽑아내고, 원하면 번역까지 해줘요. 메뉴판·간판·문서 사진에.',
+  desc='사진·캡처 이미지 속 글자를 인식해 텍스트로 추출(OCR)하고 번역까지 해주는 무료 웹 도구. 한국어·영어·일본어·중국어 지원, 메뉴판·간판·외국어 문서 사진에. 설치 없이 브라우저에서.',
+  tool=(ocr_html, ocr_js),
+  body=[('이렇게 쓰세요','<ol><li>글자가 있는 사진을 올려요(메뉴판·간판·문서 캡처 등).</li><li>글자 언어를 고르고 <b>글자 추출</b>을 누르면 텍스트가 나와요.</li><li>필요하면 번역할 언어를 골라 <b>번역하기</b>.</li></ol><p>처음 한 번은 인식용 언어 데이터를 받느라 조금 걸릴 수 있어요. 이후엔 빨라집니다.</p>'),
+    ('잘 되는 팁','<ul><li>글자가 <b>또렷하고 수평</b>인 사진일수록 정확해요.</li><li>그림자·반사가 적게, 글자가 크게 나오게 찍으세요.</li><li>손글씨·디자인 글씨체는 인식률이 떨어질 수 있어요.</li></ul>')],
+  faq=[('사진이 서버로 올라가나요?','아니요. 글자 인식은 내 기기(브라우저) 안에서 처리돼요. 번역을 누를 때만 추출된 글자 텍스트가 무료 번역 서비스로 전송됩니다.'),
+    ('번역 품질은 어떤가요?','무료 번역 서비스를 쓰기 때문에 간단한 문장은 괜찮지만, 긴 문장·전문 용어는 완벽하지 않을 수 있어요.'),
+    ('손글씨도 되나요?','인쇄된 또렷한 글자에 최적화돼 있어요. 손글씨·흘림체는 인식률이 낮습니다.')],
+  src='<li><a href="https://github.com/naptha/tesseract.js" rel="noopener" target="_blank">Tesseract.js (Apache-2.0)</a> · 브라우저 글자 인식</li><li><a href="https://mymemory.translated.net/" rel="noopener" target="_blank">MyMemory</a> · 무료 번역 API</li>'))
+
+# ───────────────────────── 6. 카메라 거울
+mir_html = BASE + """<div class="tk tk-wrap">
+<div class="tk-card" style="padding:0;overflow:hidden;background:#000">
+  <div style="position:relative">
+    <video id="mirVid" playsinline autoplay muted style="width:100%;display:block;transform:scaleX(-1)"></video>
+    <div id="mirHint" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;text-align:center;padding:30px">카메라를 켜면 거울로 쓸 수 있어요</div>
+  </div>
+</div>
+<div class="tk-card">
+  <div class="tk-row">
+    <button class="tk-btn" id="mirStart">🪞 거울 켜기</button>
+    <button class="tk-btn gh" id="mirFlip">좌우 반전</button>
+    <button class="tk-btn gh" id="mirSwitch">전/후면 전환</button>
+    <button class="tk-btn gh" id="mirFull">전체화면</button>
+  </div>
+  <div class="tk-row" style="margin-top:12px">
+    <label class="tk-lab" style="flex:1">🔍 확대 <input id="mirZoom" type="range" min="100" max="300" value="100" style="flex:1"></label>
+  </div>
+  <div class="tk-row" style="margin-top:8px">
+    <label class="tk-lab" style="flex:1">☀️ 밝기 <input id="mirBri" type="range" min="50" max="180" value="100" style="flex:1"></label>
+  </div>
+</div>
+</div>"""
+
+mir_js = r"""<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var v=$('mirVid'), stream=null, facing='user', flip=true;
+  async function start(){
+    try{ if(stream)stream.getTracks().forEach(function(t){t.stop()});
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
+      v.srcObject=stream; $('mirHint').style.display='none';
+    }catch(e){ $('mirHint').textContent='카메라 권한이 필요해요. 브라우저에서 허용해 주세요.'; }
+  }
+  function css(){ v.style.transform='scaleX('+(flip?-1:1)+') scale('+((+$('mirZoom').value)/100)+')'; v.style.filter='brightness('+((+$('mirBri').value)/100)+')'; }
+  $('mirStart').addEventListener('click',start);
+  $('mirFlip').addEventListener('click',function(){flip=!flip;css()});
+  $('mirSwitch').addEventListener('click',function(){facing=facing==='user'?'environment':'user';flip=(facing==='user');start();css()});
+  $('mirZoom').addEventListener('input',css); $('mirBri').addEventListener('input',css);
+  $('mirFull').addEventListener('click',function(){var el=v.parentElement;if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
+  css();
+})();
+</script>"""
+
+PAGES.append(dict(slug='mirror', url='/life/mirror.html', sec=('생활·행정','/life/'), nosafe=True, crumb3=' › 생활',
+  warn='영상은 기기에서만 보여지고 어디에도 저장·전송되지 않아요.',
+  name='카메라 거울 (셀카 거울, 확대·밝기)',
+  h1='<b>카메라 거울</b>',
+  lead='앞 카메라를 거울처럼. 확대·밝기 조절로 메이크업·렌즈·앞니 확인에 편해요. 설치 없이 바로.',
+  desc='휴대폰·노트북 앞 카메라를 거울로 쓰는 무료 웹 도구. 확대·밝기·좌우반전·전후면 전환으로 메이크업·콘택트렌즈·치아·머리 확인에. 영상은 저장·전송되지 않아요.',
+  tool=(mir_html, mir_js),
+  body=[('이럴 때 좋아요','<ul><li>메이크업 고치기, 앞머리·눈썹 정리</li><li>콘택트렌즈 착용·확인</li><li>이에 뭐 꼈나 확대해서 보기</li><li>밝기를 올려 어두운 곳에서도 또렷하게</li></ul>'),
+    ('확대·밝기 활용','<p>확대 슬라이더로 얼굴 일부를 크게 보고, 밝기를 올리면 어두운 실내에서도 잘 보여요. 전체화면으로 띄우면 더 큰 거울이 됩니다. 앞·뒤 카메라도 전환할 수 있어요.</p>')],
+  faq=[('카메라 영상이 저장되나요?','아니요. 화면에만 보이고 저장·전송되지 않아요. 카메라 권한은 거울로 보여주기 위해서만 쓰입니다.'),
+    ('노트북에서도 되나요?','네. 웹캠이 있으면 노트북·PC에서도 거울로 쓸 수 있어요.'),
+    ('화면이 안 떠요.','카메라 권한을 허용했는지 확인하고, 다른 앱이 카메라를 쓰고 있으면 종료한 뒤 다시 켜보세요.')],
+  src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/MediaDevices/getUserMedia" rel="noopener" target="_blank">MDN — getUserMedia</a> · 카메라 접근</li>'))
+
+# ───────────────────────── 7. 전체화면 큰 타이머·스톱워치
+tm_html = BASE + """<div class="tk tk-wrap">
+<div class="tk-card">
+  <div class="tk-row" style="gap:6px">
+    <button class="tk-btn" id="tmTabT" style="flex:1">⏲️ 타이머</button>
+    <button class="tk-btn gh" id="tmTabS" style="flex:1">⏱️ 스톱워치</button>
+  </div>
+</div>
+<div class="tk-card" id="tmStage" style="text-align:center;padding:30px 16px">
+  <div id="tmDisp" class="tk-mono" style="font-size:clamp(52px,20vw,140px);font-weight:800;line-height:1;letter-spacing:-.03em;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">00:00</div>
+  <div id="tmSet" class="tk-row" style="justify-content:center;margin-top:16px">
+    <input class="tk-in tk-mono" id="tmMin" type="number" min="0" max="999" value="5" style="width:80px;text-align:center"> 분
+    <input class="tk-in tk-mono" id="tmSec" type="number" min="0" max="59" value="0" style="width:80px;text-align:center"> 초
+  </div>
+  <div class="tk-row" style="justify-content:center;margin-top:18px">
+    <button class="tk-btn" id="tmStart">시작</button>
+    <button class="tk-btn gh" id="tmReset">초기화</button>
+    <button class="tk-btn gh" id="tmFull">전체화면</button>
+  </div>
+  <div id="tmLaps" style="margin-top:14px;font-size:14px;color:#5B6475"></div>
+</div>
+</div>"""
+
+tm_js = r"""<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var mode='timer', running=false, t0=0, acc=0, raf=null, targetMs=0, laps=[], done=false;
+  function pad(n){n=String(n);return n.length<2?'0'+n:n}
+  function fmt(ms,showMs){ms=Math.max(0,ms);var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),c=Math.floor(ms%1000/10);return pad(m)+':'+pad(s)+(showMs?'<span style="font-size:.4em">.'+pad(c)+'</span>':'')}
+  function beep(){try{var c=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(d){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start(c.currentTime+d);g.gain.setValueAtTime(.3,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.2);o.stop(c.currentTime+d+.2)})}catch(e){}}
+  function render(){
+    if(mode==='timer'){ var left=targetMs-(performance.now()-t0+acc); $('tmDisp').innerHTML=fmt(left,false);
+      if(left<=0&&running&&!done){done=true;running=false;$('tmStart').textContent='시작';$('tmDisp').style.filter='none';beep();flash();}
+    } else { $('tmDisp').innerHTML=fmt(performance.now()-t0+acc,true); }
+    if(running)raf=requestAnimationFrame(render);
+  }
+  function flash(){var s=$('tmStage');var n=0;var iv=setInterval(function(){s.style.background=(n%2?'#FFE3E3':'#fff');if(++n>6){clearInterval(iv);s.style.background='#fff'}},250)}
+  function setMode(m){ mode=m; running=false; acc=0; done=false; if(raf)cancelAnimationFrame(raf);
+    $('tmTabT').className='tk-btn'+(m==='timer'?'':' gh'); $('tmTabS').className='tk-btn'+(m==='stopwatch'?'':' gh');
+    $('tmSet').style.display=m==='timer'?'flex':'none'; $('tmStart').textContent='시작'; $('tmLaps').innerHTML=''; laps=[];
+    $('tmDisp').innerHTML=m==='timer'?'00:00':'00:00<span style="font-size:.4em">.00</span>';
+  }
+  $('tmTabT').addEventListener('click',function(){setMode('timer')});
+  $('tmTabS').addEventListener('click',function(){setMode('stopwatch')});
+  $('tmStart').addEventListener('click',function(){
+    if(mode==='timer'){
+      if(!running){ if(done||acc===0){targetMs=((+$('tmMin').value)*60+(+$('tmSec').value))*1000; acc=0; done=false;} t0=performance.now(); running=true; $('tmStart').textContent='일시정지'; render(); }
+      else { running=false; acc+=performance.now()-t0; $('tmStart').textContent='계속'; if(raf)cancelAnimationFrame(raf); }
+    } else {
+      if(!running){ t0=performance.now(); running=true; $('tmStart').textContent='랩/정지'; render(); }
+      else { laps.push(performance.now()-t0+acc); $('tmLaps').innerHTML=laps.map(function(l,i){return '랩 '+(i+1)+' · '+fmt(l,true)}).reverse().join('<br>'); }
+    }
+  });
+  $('tmReset').addEventListener('click',function(){running=false;acc=0;done=false;laps=[];if(raf)cancelAnimationFrame(raf);setMode(mode)});
+  $('tmFull').addEventListener('click',function(){var el=$('tmStage');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
+})();
+</script>"""
+
+PAGES.append(dict(slug='big-timer', url='/life/big-timer.html', sec=('생활·행정','/life/'), nosafe=True, crumb3=' › 시간',
+  warn='', name='전체화면 큰 타이머·스톱워치 (알림음)',
+  h1='크게 보이는 <b>타이머·스톱워치</b>',
+  lead='멀리서도 보이는 큰 숫자 타이머와 스톱워치. 요리·운동·시험·발표에. 끝나면 소리로 알려줘요.',
+  desc='화면 가득 크게 보이는 전체화면 타이머와 스톱워치 무료 도구. 분·초 설정 카운트다운, 끝나면 알림음·깜빡임, 스톱워치 랩 기록까지. 요리·운동·공부·발표에.',
+  tool=(tm_html, tm_js),
+  body=[('이렇게 쓰세요','<ul><li><b>타이머</b> — 분·초를 넣고 시작. 0이 되면 소리와 깜빡임으로 알려줘요.</li><li><b>스톱워치</b> — 시작하고 "랩"으로 구간 기록.</li><li><b>전체화면</b> — 숫자를 화면 가득 키워 멀리서도 보이게.</li></ul>'),
+    ('이럴 때 좋아요','<p>요리 타이머, 운동 인터벌·플랭크, 시험·발표 시간 재기, 라면 3분까지. 큰 숫자라 주방·헬스장·교실에서 멀리서도 잘 보여요. 설치 없이 열기만 하면 됩니다.</p>')],
+  faq=[('화면을 꺼도 울리나요?','화면이 켜져 있어야 정확히 울려요. 중요한 타이머는 화면이 꺼지지 않게 해두세요.'),
+    ('소리가 안 나요.','무음 모드를 끄고, 화면을 한 번 터치한 뒤 시작하세요. 브라우저는 사용자가 한 번 누른 뒤에야 소리를 낼 수 있어요.'),
+    ('랩 기록이 저장되나요?','현재 화면에만 보여요. 새로고침하면 지워집니다.')],
+  src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/Performance/now" rel="noopener" target="_blank">MDN — performance.now()</a> · 정확한 시간 측정</li>'))
+
+# ───────────────────────── 8. 네온사인 간판
+ne_html = BASE + """<div class="tk tk-wrap">
+<div class="tk-card" style="padding:0">
+  <div id="neStage" style="background:#0a0a12;border-radius:18px;padding:40px 20px;text-align:center;min-height:160px;display:flex;align-items:center;justify-content:center">
+    <span id="neText" style="font-size:clamp(34px,10vw,70px);font-weight:800;color:#FF4DA6;font-family:'Noto Sans KR',sans-serif">OPEN</span>
+  </div>
+</div>
+<div class="tk-card">
+  <div class="tk-row"><input class="tk-in" id="neIn" style="flex:1;min-width:160px" value="OPEN" placeholder="네온 글자 (예: 홍라이프)"></div>
+  <div class="tk-row" style="margin-top:10px">
+    <label class="tk-lab">색 <input id="neColor" type="color" value="#FF4DA6" style="width:40px;height:30px;border:0;background:none"></label>
+    <label class="tk-lab">배경 <input id="neBg" type="color" value="#0a0a12" style="width:40px;height:30px;border:0;background:none"></label>
+    <label class="tk-lab">글꼴
+      <select class="tk-sel" id="neFont"><option value="'Noto Sans KR',sans-serif">기본</option><option value="cursive">필기체</option><option value="'Pretendard',sans-serif">프리텐다드</option><option value="monospace">고정폭</option></select>
+    </label>
+    <label class="tk-lab"><input type="checkbox" id="neFlick"> 깜빡임</label>
+  </div>
+  <div class="tk-row" style="margin-top:12px">
+    <button class="tk-btn" id="neSave">🖼️ 이미지로 저장</button>
+    <button class="tk-btn gh" id="neFull">전체화면</button>
+  </div>
+</div>
+</div>"""
+
+ne_js = r"""<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var el=$('neText');
+  function glow(c){return '0 0 4px #fff,0 0 8px '+c+',0 0 18px '+c+',0 0 32px '+c+',0 0 48px '+c}
+  function apply(){
+    el.textContent=$('neIn').value||' ';
+    el.style.color=$('neColor').value; el.style.textShadow=glow($('neColor').value);
+    el.style.fontFamily=$('neFont').value;
+    $('neStage').style.background=$('neBg').value;
+    el.style.animation=$('neFlick').checked?'neflick 1.6s infinite':'none';
+  }
+  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}';document.head.appendChild(s)}
+  ['neIn','neColor','neBg','neFont'].forEach(function(id){$(id).addEventListener('input',apply)});
+  $('neFlick').addEventListener('change',apply);
+  $('neFull').addEventListener('click',function(){var s=$('neStage');if(!document.fullscreenElement){(s.requestFullscreen||s.webkitRequestFullscreen).call(s)}else{document.exitFullscreen()}});
+  $('neSave').addEventListener('click',function(){
+    var txt=$('neIn').value||' ', col=$('neColor').value, bg=$('neBg').value;
+    var W=1200,H=1200,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+    x.fillStyle=bg;x.fillRect(0,0,W,H);
+    var fs=Math.min(260, W*1.6/Math.max(txt.length,1)); x.font='800 '+fs+"px 'Noto Sans KR',sans-serif";
+    x.textAlign='center';x.textBaseline='middle';
+    for(var i=4;i>=1;i--){x.shadowColor=col;x.shadowBlur=i*22;x.fillStyle=col;x.fillText(txt,W/2,H/2);}
+    x.shadowBlur=6;x.fillStyle='#fff';x.fillText(txt,W/2,H/2);
+    var a=document.createElement('a');a.download='neon-'+Date.now()+'.png';a.href=cv.toDataURL('image/png');a.click();
+  });
+  apply();
+})();
+</script>"""
+
+PAGES.append(dict(slug='neon-sign', url='/image/neon-sign.html', sec=('이미지·디자인','/image/'), nosafe=True, crumb3=' › 디자인',
+  warn='', name='네온사인 간판 만들기 (네온 글자 이미지)',
+  h1='<b>네온사인</b> 간판 만들기',
+  lead='글자만 넣으면 감성 네온사인이 바로. 색·글꼴·깜빡임을 고르고 정사각 이미지로 저장해요. 가게·카페·인테리어·SNS에.',
+  desc='원하는 글자로 네온사인 간판을 만들어 정사각 이미지로 저장하는 무료 웹 도구. 색·글꼴·깜빡임 효과, 가게·카페 홍보, 인테리어 목업, SNS 프로필·배경에. 설치 없이.',
+  tool=(ne_html, ne_js),
+  body=[('이렇게 쓰세요','<ol><li>네온으로 띄울 글자를 입력해요(가게 이름·문구).</li><li>색·배경·글꼴을 고르고, 원하면 깜빡임 효과.</li><li><b>이미지로 저장</b>하면 정사각 PNG로 받아요 — SNS·상세페이지에 바로.</li></ol>'),
+    ('이럴 때 좋아요','<ul><li>카페·가게 홍보 이미지, 메뉴판 포인트</li><li>인테리어 네온사인 목업(주문 전 미리보기)</li><li>SNS 프로필·배경, 감성 사진</li><li>생일·파티·프로포즈 문구</li></ul>')],
+  faq=[('저장한 이미지를 자유롭게 써도 되나요?','네, 직접 입력한 글자로 만든 이미지라 자유롭게 쓸 수 있어요.'),
+    ('정사각으로 저장되나요?','네. SNS·상품 이미지에 쓰기 좋게 정사각(1200×1200) PNG로 저장돼요.'),
+    ('한글도 되나요?','네, 한글·영어·이모지 모두 네온으로 만들 수 있어요.')],
+  src='<li><a href="https://developer.mozilla.org/ko/docs/Web/API/Canvas_API" rel="noopener" target="_blank">MDN — Canvas</a> · 이미지 저장</li>'))
+
+if __name__ == '__main__':
+    for p in PAGES:
+        print('wrote', G.page(p))
