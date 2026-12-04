@@ -1,78 +1,6 @@
 {
   "queue": [
     {
-      "book": "winter",
-      "id": "w14",
-      "title": "Ski Day",
-      "fact": "Skiing began as a way to travel across snow, not as a sport.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s14",
-      "title": "Spacewalk",
-      "fact": "Spacesuits have their own air supply, heating and cooling.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u15",
-      "title": "Rainbow Painter",
-      "fact": "A rainbow always has its colours in the same order.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m15",
-      "title": "Deep Sea Light",
-      "fact": "Some deep-sea fish make their own light.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w15",
-      "title": "Squirrel's Pantry",
-      "fact": "Squirrels bury nuts in autumn and dig them up in winter.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s15",
-      "title": "Space Dog",
-      "fact": "A dog named Laika was one of the first animals to go into orbit, in 1957.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
       "book": "unicorn",
       "id": "u16",
       "title": "Magic Forest",
@@ -1082,6 +1010,36 @@
     {
       "book": "mermaid",
       "id": "m14",
+      "date": "2026-12-04"
+    },
+    {
+      "book": "winter",
+      "id": "w14",
+      "date": "2026-12-04"
+    },
+    {
+      "book": "space",
+      "id": "s14",
+      "date": "2026-12-04"
+    },
+    {
+      "book": "unicorn",
+      "id": "u15",
+      "date": "2026-12-04"
+    },
+    {
+      "book": "mermaid",
+      "id": "m15",
+      "date": "2026-12-04"
+    },
+    {
+      "book": "winter",
+      "id": "w15",
+      "date": "2026-12-04"
+    },
+    {
+      "book": "space",
+      "id": "s15",
       "date": "2026-12-04"
     }
   ]
