@@ -57,6 +57,9 @@ for f in sorted(glob.glob(os.path.join(HERE, 'posts', '*.html'))):
     posts.append((meta, body))
 posts.sort(key=lambda p: p[0]['date'] + p[0]['slug'], reverse=True)
 os.makedirs(os.path.join(root, 'today'), exist_ok=True)
+if os.path.isdir(os.path.join(HERE, 'img')):  # 글 사진: build/today/img/<slug>/N.webp -> /today/img/<slug>/N.webp
+    import shutil
+    shutil.copytree(os.path.join(HERE, 'img'), os.path.join(root, 'today', 'img'), dirs_exist_ok=True)
 for i, (m, body) in enumerate(posts):
     y, mo, d = m['date'].split('-')
     ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
