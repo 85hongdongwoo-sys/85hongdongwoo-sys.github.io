@@ -42,6 +42,14 @@ st_html = BASE + """<div class="tk tk-wrap">
     <input class="tk-in" id="stTarget" type="time" step="1" style="flex:1;min-width:150px">
     <button class="tk-btn" id="stSet">맞추기</button>
   </div>
+  <div class="tk-row" style="flex-wrap:wrap;gap:6px;margin-top:8px">
+    <button class="tk-btn gh stPre" data-t="08:00:00" style="padding:6px 11px">08:00</button>
+    <button class="tk-btn gh stPre" data-t="09:00:00" style="padding:6px 11px">09:00</button>
+    <button class="tk-btn gh stPre" data-t="10:00:00" style="padding:6px 11px">10:00</button>
+    <button class="tk-btn gh stPre" data-t="14:00:00" style="padding:6px 11px">14:00</button>
+    <button class="tk-btn gh stPre" data-t="20:00:00" style="padding:6px 11px">20:00</button>
+    <button class="tk-btn gh" id="stClear" style="padding:6px 11px">해제</button>
+  </div>
   <div id="stCount" class="tk-mono" style="display:none;text-align:center;margin-top:14px">
     <div style="font-size:13px;color:#5B6475">남은 시간</div>
     <div id="stLeft" style="font-size:clamp(34px,10vw,64px);font-weight:800;color:#2563EB;line-height:1.1">00:00.000</div>
@@ -53,7 +61,7 @@ st_html = BASE + """<div class="tk tk-wrap">
 st_js = r"""<script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var offset=0, synced=false, targetMs=null, beeped=false;
+  var offset=0, synced=false, targetMs=null, beeped=false, lastSec=-1;
   function pad(n,l){n=String(n);while(n.length<(l||2))n='0'+n;return n}
   async function sync(){
     $('stStatus').textContent='서버 시간 동기화 중…';
@@ -84,16 +92,18 @@ st_js = r"""<script>
       var left=targetMs-(Date.now()+offset);
       if(left<=0){
         $('stLeft').textContent='00:00.000'; $('stLeft').style.color='#1F9D55';
-        if(!beeped){beeped=true;try{beep()}catch(e){}; toast('⏰ 지금입니다!');}
+        if(!beeped){beeped=true;try{beep(1320)}catch(e){}; if(navigator.vibrate)navigator.vibrate([200,80,200,80,400]); toast('⏰ 지금입니다!');}
       }else{
         var m=Math.floor(left/60000), s=Math.floor(left%60000/1000), ms=Math.floor(left%1000);
         $('stLeft').textContent=pad(m)+':'+pad(s)+'.'+pad(ms,3);
         $('stLeft').style.color=left<10000?'#E03131':'#2563EB';
+        var secLeft=Math.ceil(left/1000);
+        if(secLeft<=3&&secLeft!==lastSec){lastSec=secLeft;try{beep(880)}catch(e){};if(navigator.vibrate)navigator.vibrate(60);}
       }
     }
     requestAnimationFrame(tick);
   }
-  function beep(){var c=new(window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start();g.gain.setValueAtTime(.3,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.stop(c.currentTime+.6)}
+  function beep(f){var c=new(window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f||880;o.start();g.gain.setValueAtTime(.3,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.stop(c.currentTime+.5)}
   function toast(m){var t=$('stToast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2500)}
   var wl=null;
   async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
@@ -105,9 +115,13 @@ st_js = r"""<script>
     var v=$('stTarget').value; if(!v){toast('목표 시각을 입력하세요');return}
     var p=v.split(':'); var n=now(); var t=new Date(n); t.setHours(+p[0],+p[1],+(p[2]||0),0);
     if(t.getTime()<(Date.now()+offset)) t.setDate(t.getDate()+1); // 이미 지났으면 내일
-    targetMs=t.getTime(); beeped=false; $('stCount').style.display='block'; wake(true);
+    targetMs=t.getTime(); beeped=false; lastSec=-1; $('stCount').style.display='block'; wake(true);
     toast('⏳ '+v+' 까지 카운트다운 시작 · 화면 꺼짐 방지됨');
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.stPre'),function(b){
+    b.addEventListener('click',function(){ $('stTarget').value=b.getAttribute('data-t'); $('stSet').click(); });
+  });
+  $('stClear').addEventListener('click',function(){ targetMs=null; $('stCount').style.display='none'; wake(false); toast('카운트다운 해제'); });
   sync(); requestAnimationFrame(tick);
   setInterval(function(){ if(document.visibilityState==='visible') sync(); }, 60000);
 })();
@@ -135,6 +149,7 @@ led_html = BASE + """<div class="tk tk-wrap">
     <label class="tk-lab">배경 <input id="ledBg" type="color" value="#000000" style="width:40px;height:30px;border:0;background:none"></label>
     <label class="tk-lab">속도 <input id="ledSpeed" type="range" min="2" max="30" value="12"></label>
     <label class="tk-lab">크기 <input id="ledSize" type="range" min="40" max="140" value="84"></label>
+    <label class="tk-lab"><input type="checkbox" id="ledDotsOn" checked> LED 질감</label>
     <label class="tk-lab"><input type="checkbox" id="ledBlink"> 깜빡임</label>
   </div>
   <div class="tk-row" style="margin-top:10px">
@@ -142,8 +157,9 @@ led_html = BASE + """<div class="tk tk-wrap">
   </div>
 </div>
 <div class="tk-card" style="padding:0;overflow:hidden">
-  <div id="ledStage" style="background:#000;height:120px;display:flex;align-items:center;overflow:hidden;border-radius:18px">
+  <div id="ledStage" style="background:#000;height:120px;display:flex;align-items:center;overflow:hidden;border-radius:18px;position:relative">
     <div id="ledMarq" style="white-space:nowrap;font-weight:900;font-size:84px;color:#FF2D55;padding-left:100%;text-shadow:0 0 18px currentColor">홍라이프 ♥ 응원합니다</div>
+    <div id="ledDots" style="position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,transparent 48%,rgba(0,0,0,.6) 52%);background-size:7px 7px;mix-blend-mode:multiply"></div>
   </div>
 </div>
 </div>"""
@@ -168,6 +184,7 @@ led_js = r"""<script>
   if(!document.getElementById('ledkeyframes')){var s=document.createElement('style');s.id='ledkeyframes';s.textContent='@keyframes ledmove{from{transform:translateX(0)}to{transform:translateX(-100%)}}@keyframes ledblink{50%{opacity:.15}}';document.head.appendChild(s)}
   ['ledText','ledColor','ledBg','ledSpeed','ledSize'].forEach(function(id){$(id).addEventListener('input',apply)});
   $('ledBlink').addEventListener('change',apply);
+  $('ledDotsOn').addEventListener('change',function(){ $('ledDots').style.display=this.checked?'block':'none'; });
   $('ledPlay').addEventListener('click',function(){
     var el=stage; el.style.height='100vh';
     if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}
@@ -199,6 +216,8 @@ kb_html = BASE + """<div class="tk tk-wrap">
         <option value="blue">청축 (딸깍, 경쾌)</option>
         <option value="brown">갈축 (도독, 중간)</option>
         <option value="red">적축 (툭툭, 부드러움)</option>
+        <option value="silent">저소음 적축 (조용조용)</option>
+        <option value="black">흑축 (묵직, 선형)</option>
         <option value="cream">크림 (몽글, 저음)</option>
       </select>
     </label>
@@ -209,7 +228,7 @@ kb_html = BASE + """<div class="tk tk-wrap">
   <div class="tk-row" style="margin-top:10px;align-items:center">
     <button class="tk-btn" id="kbTap">🔊 한 번 쳐보기</button>
     <button class="tk-btn gh" id="kbSpace">스페이스바 소리</button>
-    <span class="tk-mono" style="margin-left:auto;font-size:14px;color:#5B6475">타수 <b id="kbCount" style="color:#2563EB;font-size:18px">0</b></span>
+    <span class="tk-mono" style="margin-left:auto;font-size:14px;color:#5B6475">타수 <b id="kbCount" style="color:#2563EB;font-size:18px">0</b> · <b id="kbCpm" style="color:#7C3AED">0</b> 타/분</span>
   </div>
 </div>
 </div>"""
@@ -220,7 +239,7 @@ kb_js = r"""<script>
   var AC=window.AudioContext||window.webkitAudioContext, ctx=null;
   function ac(){ if(!ctx) ctx=new AC(); if(ctx.state==='suspended') ctx.resume(); return ctx }
   // 합성 타건음: 축별로 클릭(노이즈 버스트)+바디(저음 임펄스)
-  var PROF={blue:{click:1,freq:2600,body:190,dur:.055},brown:{click:.5,freq:1700,body:150,dur:.06},red:{click:.18,freq:1200,body:130,dur:.07},cream:{click:.25,freq:900,body:95,dur:.085}};
+  var PROF={blue:{click:1,freq:2600,body:190,dur:.055},brown:{click:.5,freq:1700,body:150,dur:.06},red:{click:.18,freq:1200,body:130,dur:.07},silent:{click:.08,freq:1000,body:110,dur:.06},black:{click:.12,freq:800,body:115,dur:.08},cream:{click:.25,freq:900,body:95,dur:.085}};
   function vol(){return (+$('kbVol').value)/100}
   function noise(c,dur){var n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2);var s=c.createBufferSource();s.buffer=b;return s}
   function hit(space){
@@ -234,8 +253,9 @@ kb_js = r"""<script>
     og.gain.setValueAtTime(.0001,c.currentTime);og.gain.exponentialRampToValueAtTime(.5*v,c.currentTime+.004);og.gain.exponentialRampToValueAtTime(.0001,c.currentTime+p.dur*1.4);
     o.connect(og);og.connect(c.destination);o.start();o.stop(c.currentTime+p.dur*1.5);
   }
-  var cnt=0;
-  function bump(){ cnt++; $('kbCount').textContent=cnt; }
+  var cnt=0, times=[];
+  function bump(){ cnt++; $('kbCount').textContent=cnt; var now=Date.now(); times.push(now); }
+  setInterval(function(){ var cut=Date.now()-60000; while(times.length&&times[0]<cut)times.shift(); $('kbCpm').textContent=times.length; },500);
   $('kbArea').addEventListener('keydown',function(e){ if(e.key==='Backspace'||e.key.length===1||e.key===' '){ hit(e.key===' '); bump(); } });
   // 전역: 다른 입력칸이 아니면 어디서 타이핑해도 소리
   document.addEventListener('keydown',function(e){
@@ -269,9 +289,11 @@ nm_html = BASE + """<div class="tk tk-wrap">
   <div id="nmLabel" style="font-weight:800;margin-top:4px;color:#5B6475">마이크를 켜면 측정이 시작돼요</div>
   <div style="height:12px;background:#EEF0F6;border-radius:8px;overflow:hidden;margin:16px 0 6px"><div id="nmBar" style="height:100%;width:0;background:linear-gradient(90deg,#1F9D55,#FBBF24,#E03131);transition:width .08s"></div></div>
   <div class="tk-row" style="justify-content:space-between;font-size:12px;color:#8A90A0"><span>조용함 30</span><span>대화 60</span><span>시끄러움 80</span><span>위험 100+</span></div>
+  <canvas id="nmSpark" height="56" style="width:100%;height:56px;margin-top:12px;background:#FAFBFF;border-radius:10px;display:block"></canvas>
   <div class="tk-row" style="justify-content:center;gap:18px;margin-top:14px">
     <div><div style="font-size:12px;color:#5B6475">최대</div><b id="nmMax" class="tk-mono" style="font-size:22px">--</b></div>
     <div><div style="font-size:12px;color:#5B6475">평균</div><b id="nmAvg" class="tk-mono" style="font-size:22px">--</b></div>
+    <div><div style="font-size:12px;color:#5B6475">측정 시간</div><b id="nmTime" class="tk-mono" style="font-size:22px">0:00</b></div>
   </div>
   <div class="tk-row" style="justify-content:center;margin-top:14px">
     <button class="tk-btn" id="nmStart">🎙️ 측정 시작</button>
@@ -283,7 +305,13 @@ nm_html = BASE + """<div class="tk tk-wrap">
 nm_js = r"""<script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var running=false, stream=null, raf=null, maxV=0, sum=0, cnt=0, wl=null;
+  var running=false, stream=null, raf=null, maxV=0, sum=0, cnt=0, wl=null, hist=[], t0=0;
+  function spark(){ var cv=$('nmSpark'),x=cv.getContext('2d'),W=cv.width=cv.offsetWidth,H=cv.height; x.clearRect(0,0,W,H);
+    if(hist.length<2)return; var n=hist.length, step=W/Math.max(1,n-1);
+    x.beginPath(); for(var i=0;i<n;i++){ var y=H-((hist[i]-25)/95)*H; i?x.lineTo(i*step,y):x.moveTo(0,y); }
+    x.strokeStyle='#7C3AED'; x.lineWidth=2; x.stroke();
+    x.lineTo(W,H); x.lineTo(0,H); x.closePath(); x.fillStyle='rgba(124,58,237,.10)'; x.fill();
+  }
   async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&running)wake(true)});
   function lab(db){ if(db<35)return['매우 조용','#1F9D55']; if(db<50)return['조용함','#1F9D55']; if(db<65)return['보통 대화','#2563EB']; if(db<80)return['다소 시끄러움','#FBBF24']; if(db<95)return['시끄러움','#F76707']; return['매우 큼·위험','#E03131'] }
@@ -294,7 +322,7 @@ nm_js = r"""<script>
     var c=new(window.AudioContext||window.webkitAudioContext)();
     var src=c.createMediaStreamSource(stream), an=c.createAnalyser(); an.fftSize=2048; src.connect(an);
     var buf=new Float32Array(an.fftSize);
-    running=true; wake(true); $('nmStart').textContent='⏹ 멈추기';
+    running=true; wake(true); t0=Date.now(); $('nmStart').textContent='⏹ 멈추기';
     (function loop(){
       an.getFloatTimeDomainData(buf);
       var s=0; for(var i=0;i<buf.length;i++) s+=buf[i]*buf[i];
@@ -306,12 +334,14 @@ nm_js = r"""<script>
       $('nmBar').style.width=Math.min(100,(db-25)/95*100)+'%';
       if(db>maxV)maxV=db; sum+=db; cnt++;
       $('nmMax').textContent=Math.round(maxV); $('nmAvg').textContent=Math.round(sum/cnt);
+      if(cnt%4===0){ hist.push(db); if(hist.length>120)hist.shift(); spark();
+        var el=Math.floor((Date.now()-t0)/1000); $('nmTime').textContent=Math.floor(el/60)+':'+('0'+(el%60)).slice(-2); }
       raf=requestAnimationFrame(loop);
     })();
   }
   function stop(){ running=false; wake(false); if(raf)cancelAnimationFrame(raf); if(stream)stream.getTracks().forEach(function(t){t.stop()}); $('nmStart').textContent='🎙️ 측정 시작'; }
   $('nmStart').addEventListener('click',start);
-  $('nmReset').addEventListener('click',function(){maxV=0;sum=0;cnt=0;$('nmMax').textContent='--';$('nmAvg').textContent='--'});
+  $('nmReset').addEventListener('click',function(){maxV=0;sum=0;cnt=0;hist=[];t0=Date.now();$('nmMax').textContent='--';$('nmAvg').textContent='--';$('nmTime').textContent='0:00';spark()});
 })();
 </script>"""
 
@@ -333,7 +363,7 @@ PAGES.append(dict(slug='noise-meter', url='/life/noise-meter.html', sec=('생활
 ocr_html = BASE + """<div class="tk tk-wrap">
 <div class="tk-card">
   <label id="ocrDrop" style="display:block;border:2px dashed #C6CDE6;border-radius:14px;padding:26px;text-align:center;cursor:pointer;color:#5B6475">
-    📷 <b>사진을 올리거나 여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지 · 캡처는 <b>Ctrl+V</b>로 바로 붙여넣기</span>
+    📷 <b>사진을 올리거나·끌어다 놓거나·여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지 · 캡처는 <b>Ctrl+V</b>, 파일은 <b>드래그&드롭</b></span>
     <input id="ocrFile" type="file" accept="image/*" hidden>
   </label>
   <img id="ocrPrev" style="display:none;max-width:100%;border-radius:12px;margin-top:12px">
@@ -345,8 +375,9 @@ ocr_html = BASE + """<div class="tk tk-wrap">
   </div>
   <div id="ocrProg" style="display:none;font-size:13px;color:#5B6475;margin-top:10px">인식 준비 중…</div>
   <textarea id="ocrText" rows="4" style="width:100%;margin-top:12px;border:1px solid #E4E7EE;border-radius:12px;padding:12px;font-size:15px;font-family:inherit;display:none" placeholder="추출된 글자가 여기에…"></textarea>
-  <div class="tk-row" id="ocrActions" style="margin-top:10px;display:none">
+  <div class="tk-row" id="ocrActions" style="margin-top:10px;display:none;align-items:center">
     <button class="tk-btn gh" id="ocrCopy">글자 복사</button>
+    <span id="ocrCount" style="font-size:13px;color:#8A90A0"></span>
     <label class="tk-lab">번역
       <select class="tk-sel" id="ocrTo"><option value="ko">한국어로</option><option value="en">영어로</option><option value="ja">일본어로</option><option value="zh-CN">중국어로</option></select>
     </label>
@@ -372,6 +403,10 @@ ocr_js = r"""<script>
     var items=(e.clipboardData||{}).items||[];
     for(var i=0;i<items.length;i++){ if(items[i].type&&items[i].type.indexOf('image')===0){ loadFile(items[i].getAsFile()); e.preventDefault(); return; } }
   });
+  var dz=$('ocrDrop');
+  ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.style.borderColor='#2563EB';dz.style.background='#F0F4FF';})});
+  ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.style.borderColor='#C6CDE6';dz.style.background='';})});
+  dz.addEventListener('drop',function(e){ var f=(e.dataTransfer&&e.dataTransfer.files||[])[0]; if(f&&/^image\//.test(f.type))loadFile(f); });
   $('ocrRun').addEventListener('click',function(){
     if(!imgData)return;
     $('ocrProg').style.display='block'; $('ocrProg').textContent='인식 엔진 불러오는 중…'; $('ocrRun').disabled=true;
@@ -383,6 +418,8 @@ ocr_js = r"""<script>
         var t=(res.data.text||'').trim();
         $('ocrText').value=t||'(글자를 찾지 못했어요. 더 또렷한 사진으로 시도해 보세요.)';
         $('ocrText').style.display='block'; $('ocrActions').style.display='flex';
+        function cc(){var v=$('ocrText').value;$('ocrCount').textContent=v.replace(/\s/g,'').length+'자 · 공백포함 '+v.length+'자';}
+        cc(); $('ocrText').oninput=cc;
       }).catch(function(){ $('ocrProg').textContent='인식에 실패했어요. 다른 사진으로 시도해 보세요.'; $('ocrRun').disabled=false; });
     });
   });
@@ -417,6 +454,7 @@ mir_html = BASE + """<div class="tk tk-wrap">
 <div class="tk-card" style="padding:0;overflow:hidden;background:#000">
   <div style="position:relative">
     <video id="mirVid" playsinline autoplay muted style="width:100%;display:block;transform:scaleX(-1)"></video>
+    <div id="mirGrid" style="position:absolute;inset:0;pointer-events:none;display:none;background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:33.33% 33.33%"></div>
     <div id="mirHint" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;text-align:center;padding:30px">카메라를 켜면 거울로 쓸 수 있어요</div>
   </div>
 </div>
@@ -424,6 +462,7 @@ mir_html = BASE + """<div class="tk tk-wrap">
   <div class="tk-row">
     <button class="tk-btn" id="mirStart">🪞 거울 켜기</button>
     <button class="tk-btn gh" id="mirShot">📸 사진 저장</button>
+    <button class="tk-btn gh" id="mirGridBtn">⊞ 격자</button>
     <button class="tk-btn gh" id="mirFlip">좌우 반전</button>
     <button class="tk-btn gh" id="mirSwitch">전/후면 전환</button>
     <button class="tk-btn gh" id="mirFull">전체화면</button>
@@ -460,6 +499,7 @@ mir_js = r"""<script>
   function css(){ v.style.transform='scaleX('+(flip?-1:1)+') scale('+((+$('mirZoom').value)/100)+')'; v.style.filter='brightness('+((+$('mirBri').value)/100)+')'; }
   $('mirStart').addEventListener('click',start);
   $('mirShot').addEventListener('click',shot);
+  $('mirGridBtn').addEventListener('click',function(){var g=$('mirGrid');g.style.display=g.style.display==='none'?'block':'none';this.classList.toggle('gh')});
   $('mirFlip').addEventListener('click',function(){flip=!flip;css()});
   $('mirSwitch').addEventListener('click',function(){facing=facing==='user'?'environment':'user';flip=(facing==='user');start();css()});
   $('mirZoom').addEventListener('input',css); $('mirBri').addEventListener('input',css);
@@ -491,6 +531,7 @@ tm_html = BASE + """<div class="tk tk-wrap">
   </div>
 </div>
 <div class="tk-card" id="tmStage" style="text-align:center;padding:30px 16px">
+  <div id="tmProgWrap" style="height:8px;background:#EEF0F6;border-radius:6px;overflow:hidden;margin:0 0 20px;display:none"><div id="tmProg" style="height:100%;width:100%;background:linear-gradient(90deg,#2563EB,#7C3AED);transition:width .25s linear"></div></div>
   <div id="tmDisp" class="tk-mono" style="font-size:clamp(52px,20vw,140px);font-weight:800;line-height:1;letter-spacing:-.03em;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">00:00</div>
   <div id="tmSet" class="tk-row" style="justify-content:center;margin-top:16px">
     <input class="tk-in tk-mono" id="tmMin" type="number" min="0" max="999" value="5" style="width:80px;text-align:center"> 분
@@ -524,14 +565,15 @@ tm_js = r"""<script>
   function beep(){try{var c=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(d){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start(c.currentTime+d);g.gain.setValueAtTime(.3,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.2);o.stop(c.currentTime+d+.2)})}catch(e){}}
   function render(){
     if(mode==='timer'){ var left=targetMs-(performance.now()-t0+acc); $('tmDisp').innerHTML=fmt(left,false);
-      if(left<=0&&running&&!done){done=true;running=false;wake(false);$('tmStart').textContent='시작';$('tmDisp').style.filter='none';beep();flash();}
+      if(targetMs>0){ $('tmProgWrap').style.display='block'; var r=Math.max(0,Math.min(1,left/targetMs)); $('tmProg').style.width=(r*100)+'%'; $('tmProg').style.background=left<10000?'#E03131':'linear-gradient(90deg,#2563EB,#7C3AED)'; }
+      if(left<=0&&running&&!done){done=true;running=false;wake(false);$('tmStart').textContent='시작';$('tmDisp').style.filter='none';beep();flash();if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);}
     } else { $('tmDisp').innerHTML=fmt(performance.now()-t0+acc,true); }
     if(running)raf=requestAnimationFrame(render);
   }
   function flash(){var s=$('tmStage');var n=0;var iv=setInterval(function(){s.style.background=(n%2?'#FFE3E3':'#fff');if(++n>6){clearInterval(iv);s.style.background='#fff'}},250)}
   function setMode(m){ mode=m; running=false; acc=0; done=false; if(raf)cancelAnimationFrame(raf);
     $('tmTabT').className='tk-btn'+(m==='timer'?'':' gh'); $('tmTabS').className='tk-btn'+(m==='stopwatch'?'':' gh');
-    $('tmSet').style.display=m==='timer'?'flex':'none'; $('tmStart').textContent='시작'; $('tmLaps').innerHTML=''; laps=[];
+    $('tmSet').style.display=m==='timer'?'flex':'none'; $('tmChips').style.display=m==='timer'?'flex':'none'; $('tmProgWrap').style.display='none'; $('tmStart').textContent='시작'; $('tmLaps').innerHTML=''; laps=[];
     $('tmDisp').innerHTML=m==='timer'?'00:00':'00:00<span style="font-size:.4em">.00</span>';
   }
   $('tmTabT').addEventListener('click',function(){setMode('timer')});
@@ -577,6 +619,15 @@ ne_html = BASE + """<div class="tk tk-wrap">
 <button class="tk-btn" id="neFull" style="width:100%;margin:12px 0;font-size:16px;padding:15px">📱 전체화면 네온 켜기 (폰을 들어 간판처럼)</button>
 <div class="tk-card">
   <div class="tk-row"><input class="tk-in" id="neIn" style="flex:1;min-width:160px" value="OPEN" placeholder="네온 글자 (예: 홍라이프)"></div>
+  <div class="tk-row" style="flex-wrap:wrap;gap:6px;margin-top:8px">
+    <button class="tk-btn gh nePre" style="padding:6px 11px">OPEN</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">♥</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">★</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">앵콜</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">사랑해</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">생일 축하해</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">SALE</button>
+  </div>
   <div class="tk-row" style="margin-top:10px">
     <label class="tk-lab">색 <input id="neColor" type="color" value="#FF4DA6" style="width:38px;height:30px;border:0;background:none"></label>
     <label class="tk-lab">바탕 <input id="neBg" type="color" value="#07070d" style="width:38px;height:30px;border:0;background:none"></label>
@@ -610,11 +661,18 @@ ne_html = BASE + """<div class="tk tk-wrap">
 ne_js = r"""<script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var el=$('neText'),stage=$('neStage'),wl=null;
-  function glow(c){var n=+$('neGlow').value,p='0 0 4px #fff';for(var i=1;i<=n;i++)p+=','+(i*8)+'px '.replace(' ','')+'0 0 '+(i*8)+'px '+c;return '0 0 4px #fff,0 0 '+(6*n)+'px '+c+',0 0 '+(12*n)+'px '+c+',0 0 '+(20*n)+'px '+c}
+  var el=$('neText'),stage=$('neStage'),wl=null,lit=false;
+  function tint(c){ // 유리관 코어: 선택색을 흰색쪽으로 섞어 밝게
+    var r=parseInt(c.substr(1,2),16),g=parseInt(c.substr(3,2),16),b=parseInt(c.substr(5,2),16);
+    var m=function(v){return Math.round(v+(255-v)*0.72)};
+    return 'rgb('+m(r)+','+m(g)+','+m(b)+')';
+  }
+  function glow(c){var n=+$('neGlow').value; // 튜브 네온: 흰 코어 2겹 + 컬러 글로우 다겹
+    return '0 0 1px #fff,0 0 2px #fff,0 0 '+(4+2*n)+'px '+c+',0 0 '+(9+4*n)+'px '+c+',0 0 '+(16+8*n)+'px '+c+',0 0 '+(26+13*n)+'px '+c;
+  }
   function apply(){
     el.textContent=$('neIn').value||' ';
-    el.style.color=$('neColor').value; el.style.textShadow=glow($('neColor').value);
+    el.style.color=tint($('neColor').value); el.style.textShadow=glow($('neColor').value);
     el.style.fontFamily=$('neFont').value;
     el.style.fontSize=(document.fullscreenElement?Math.round($('neSize').value*1.9):(+$('neSize').value))+'px';
     el.style.writingMode=$('neVert').checked?'vertical-rl':'horizontal-tb';
@@ -629,15 +687,20 @@ ne_js = r"""<script>
     el.style.animation=anims.length?anims.join(','):'none';
     $('neColor').style.opacity=$('neRainbow').checked?.4:1;
   }
-  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}@keyframes nesway{0%,100%{transform:translateX(-7%) rotate(-2deg)}50%{transform:translateX(7%) rotate(2deg)}}@keyframes nebeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes neflow{0%{transform:translateX(70%)}100%{transform:translateX(-70%)}}@keyframes nehue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}#neStage{overflow:hidden}#neStage:fullscreen{min-height:100vh;border-radius:0}';document.head.appendChild(s)}
+  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}@keyframes nesway{0%,100%{transform:translateX(-7%) rotate(-2deg)}50%{transform:translateX(7%) rotate(2deg)}}@keyframes nebeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes neflow{0%{transform:translateX(70%)}100%{transform:translateX(-70%)}}@keyframes nehue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}@keyframes neon-on{0%{opacity:.15}8%{opacity:1}11%{opacity:.25}16%{opacity:1}22%{opacity:.4}27%{opacity:1}42%{opacity:.5}47%{opacity:1}100%{opacity:1}}#neStage{overflow:hidden}#neStage:fullscreen{min-height:100vh;border-radius:0}';document.head.appendChild(s)}
   ['neIn','neColor','neBg','neFont','neSize','neGlow','neSpeed'].forEach(function(id){$(id).addEventListener('input',apply)});
   ['neFlick','neVert','neMove','neRainbow'].forEach(function(id){$(id).addEventListener('change',apply)});
+  Array.prototype.forEach.call(document.querySelectorAll('.nePre'),function(b){
+    b.addEventListener('click',function(){ $('neIn').value=b.textContent; apply(); });
+  });
+  function flickerOn(){ el.style.animation='neon-on 1.2s ease-out'; setTimeout(apply,1250); }
   async function keepAwake(on){ try{ if(on){ if('wakeLock' in navigator){wl=await navigator.wakeLock.request('screen'); $('neWake').textContent='🔆 화면 유지 켜짐';} } else { if(wl){wl.release();wl=null;} $('neWake').textContent=''; } }catch(e){} }
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&document.fullscreenElement) keepAwake(true); });
   document.addEventListener('fullscreenchange',function(){
     var fs=!!document.fullscreenElement;
     $('neExit').style.display=fs?'block':'none';
-    keepAwake(fs); apply();
+    keepAwake(fs);
+    if(fs){ apply(); flickerOn(); } else { apply(); }
   });
   $('neFull').addEventListener('click',function(){ if(!document.fullscreenElement){(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage)} else {document.exitFullscreen()} });
   $('neExit').addEventListener('click',function(e){e.stopPropagation();document.exitFullscreen()});

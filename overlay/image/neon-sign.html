@@ -52,6 +52,15 @@
 <button class="tk-btn" id="neFull" style="width:100%;margin:12px 0;font-size:16px;padding:15px">📱 전체화면 네온 켜기 (폰을 들어 간판처럼)</button>
 <div class="tk-card">
   <div class="tk-row"><input class="tk-in" id="neIn" style="flex:1;min-width:160px" value="OPEN" placeholder="네온 글자 (예: 홍라이프)"></div>
+  <div class="tk-row" style="flex-wrap:wrap;gap:6px;margin-top:8px">
+    <button class="tk-btn gh nePre" style="padding:6px 11px">OPEN</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">♥</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">★</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">앵콜</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">사랑해</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">생일 축하해</button>
+    <button class="tk-btn gh nePre" style="padding:6px 11px">SALE</button>
+  </div>
   <div class="tk-row" style="margin-top:10px">
     <label class="tk-lab">색 <input id="neColor" type="color" value="#FF4DA6" style="width:38px;height:30px;border:0;background:none"></label>
     <label class="tk-lab">바탕 <input id="neBg" type="color" value="#07070d" style="width:38px;height:30px;border:0;background:none"></label>
@@ -100,11 +109,18 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var el=$('neText'),stage=$('neStage'),wl=null;
-  function glow(c){var n=+$('neGlow').value,p='0 0 4px #fff';for(var i=1;i<=n;i++)p+=','+(i*8)+'px '.replace(' ','')+'0 0 '+(i*8)+'px '+c;return '0 0 4px #fff,0 0 '+(6*n)+'px '+c+',0 0 '+(12*n)+'px '+c+',0 0 '+(20*n)+'px '+c}
+  var el=$('neText'),stage=$('neStage'),wl=null,lit=false;
+  function tint(c){ // 유리관 코어: 선택색을 흰색쪽으로 섞어 밝게
+    var r=parseInt(c.substr(1,2),16),g=parseInt(c.substr(3,2),16),b=parseInt(c.substr(5,2),16);
+    var m=function(v){return Math.round(v+(255-v)*0.72)};
+    return 'rgb('+m(r)+','+m(g)+','+m(b)+')';
+  }
+  function glow(c){var n=+$('neGlow').value; // 튜브 네온: 흰 코어 2겹 + 컬러 글로우 다겹
+    return '0 0 1px #fff,0 0 2px #fff,0 0 '+(4+2*n)+'px '+c+',0 0 '+(9+4*n)+'px '+c+',0 0 '+(16+8*n)+'px '+c+',0 0 '+(26+13*n)+'px '+c;
+  }
   function apply(){
     el.textContent=$('neIn').value||' ';
-    el.style.color=$('neColor').value; el.style.textShadow=glow($('neColor').value);
+    el.style.color=tint($('neColor').value); el.style.textShadow=glow($('neColor').value);
     el.style.fontFamily=$('neFont').value;
     el.style.fontSize=(document.fullscreenElement?Math.round($('neSize').value*1.9):(+$('neSize').value))+'px';
     el.style.writingMode=$('neVert').checked?'vertical-rl':'horizontal-tb';
@@ -119,15 +135,20 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
     el.style.animation=anims.length?anims.join(','):'none';
     $('neColor').style.opacity=$('neRainbow').checked?.4:1;
   }
-  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}@keyframes nesway{0%,100%{transform:translateX(-7%) rotate(-2deg)}50%{transform:translateX(7%) rotate(2deg)}}@keyframes nebeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes neflow{0%{transform:translateX(70%)}100%{transform:translateX(-70%)}}@keyframes nehue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}#neStage{overflow:hidden}#neStage:fullscreen{min-height:100vh;border-radius:0}';document.head.appendChild(s)}
+  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}@keyframes nesway{0%,100%{transform:translateX(-7%) rotate(-2deg)}50%{transform:translateX(7%) rotate(2deg)}}@keyframes nebeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes neflow{0%{transform:translateX(70%)}100%{transform:translateX(-70%)}}@keyframes nehue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}@keyframes neon-on{0%{opacity:.15}8%{opacity:1}11%{opacity:.25}16%{opacity:1}22%{opacity:.4}27%{opacity:1}42%{opacity:.5}47%{opacity:1}100%{opacity:1}}#neStage{overflow:hidden}#neStage:fullscreen{min-height:100vh;border-radius:0}';document.head.appendChild(s)}
   ['neIn','neColor','neBg','neFont','neSize','neGlow','neSpeed'].forEach(function(id){$(id).addEventListener('input',apply)});
   ['neFlick','neVert','neMove','neRainbow'].forEach(function(id){$(id).addEventListener('change',apply)});
+  Array.prototype.forEach.call(document.querySelectorAll('.nePre'),function(b){
+    b.addEventListener('click',function(){ $('neIn').value=b.textContent; apply(); });
+  });
+  function flickerOn(){ el.style.animation='neon-on 1.2s ease-out'; setTimeout(apply,1250); }
   async function keepAwake(on){ try{ if(on){ if('wakeLock' in navigator){wl=await navigator.wakeLock.request('screen'); $('neWake').textContent='🔆 화면 유지 켜짐';} } else { if(wl){wl.release();wl=null;} $('neWake').textContent=''; } }catch(e){} }
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&document.fullscreenElement) keepAwake(true); });
   document.addEventListener('fullscreenchange',function(){
     var fs=!!document.fullscreenElement;
     $('neExit').style.display=fs?'block':'none';
-    keepAwake(fs); apply();
+    keepAwake(fs);
+    if(fs){ apply(); flickerOn(); } else { apply(); }
   });
   $('neFull').addEventListener('click',function(){ if(!document.fullscreenElement){(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage)} else {document.exitFullscreen()} });
   $('neExit').addEventListener('click',function(e){e.stopPropagation();document.exitFullscreen()});

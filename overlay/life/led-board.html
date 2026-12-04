@@ -50,6 +50,7 @@
     <label class="tk-lab">배경 <input id="ledBg" type="color" value="#000000" style="width:40px;height:30px;border:0;background:none"></label>
     <label class="tk-lab">속도 <input id="ledSpeed" type="range" min="2" max="30" value="12"></label>
     <label class="tk-lab">크기 <input id="ledSize" type="range" min="40" max="140" value="84"></label>
+    <label class="tk-lab"><input type="checkbox" id="ledDotsOn" checked> LED 질감</label>
     <label class="tk-lab"><input type="checkbox" id="ledBlink"> 깜빡임</label>
   </div>
   <div class="tk-row" style="margin-top:10px">
@@ -57,8 +58,9 @@
   </div>
 </div>
 <div class="tk-card" style="padding:0;overflow:hidden">
-  <div id="ledStage" style="background:#000;height:120px;display:flex;align-items:center;overflow:hidden;border-radius:18px">
+  <div id="ledStage" style="background:#000;height:120px;display:flex;align-items:center;overflow:hidden;border-radius:18px;position:relative">
     <div id="ledMarq" style="white-space:nowrap;font-weight:900;font-size:84px;color:#FF2D55;padding-left:100%;text-shadow:0 0 18px currentColor">홍라이프 ♥ 응원합니다</div>
+    <div id="ledDots" style="position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,transparent 48%,rgba(0,0,0,.6) 52%);background-size:7px 7px;mix-blend-mode:multiply"></div>
   </div>
 </div>
 </div>
@@ -98,6 +100,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
   if(!document.getElementById('ledkeyframes')){var s=document.createElement('style');s.id='ledkeyframes';s.textContent='@keyframes ledmove{from{transform:translateX(0)}to{transform:translateX(-100%)}}@keyframes ledblink{50%{opacity:.15}}';document.head.appendChild(s)}
   ['ledText','ledColor','ledBg','ledSpeed','ledSize'].forEach(function(id){$(id).addEventListener('input',apply)});
   $('ledBlink').addEventListener('change',apply);
+  $('ledDotsOn').addEventListener('change',function(){ $('ledDots').style.display=this.checked?'block':'none'; });
   $('ledPlay').addEventListener('click',function(){
     var el=stage; el.style.height='100vh';
     if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}

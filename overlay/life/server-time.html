@@ -59,6 +59,14 @@
     <input class="tk-in" id="stTarget" type="time" step="1" style="flex:1;min-width:150px">
     <button class="tk-btn" id="stSet">맞추기</button>
   </div>
+  <div class="tk-row" style="flex-wrap:wrap;gap:6px;margin-top:8px">
+    <button class="tk-btn gh stPre" data-t="08:00:00" style="padding:6px 11px">08:00</button>
+    <button class="tk-btn gh stPre" data-t="09:00:00" style="padding:6px 11px">09:00</button>
+    <button class="tk-btn gh stPre" data-t="10:00:00" style="padding:6px 11px">10:00</button>
+    <button class="tk-btn gh stPre" data-t="14:00:00" style="padding:6px 11px">14:00</button>
+    <button class="tk-btn gh stPre" data-t="20:00:00" style="padding:6px 11px">20:00</button>
+    <button class="tk-btn gh" id="stClear" style="padding:6px 11px">해제</button>
+  </div>
   <div id="stCount" class="tk-mono" style="display:none;text-align:center;margin-top:14px">
     <div style="font-size:13px;color:#5B6475">남은 시간</div>
     <div id="stLeft" style="font-size:clamp(34px,10vw,64px);font-weight:800;color:#2563EB;line-height:1.1">00:00.000</div>
@@ -85,7 +93,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var offset=0, synced=false, targetMs=null, beeped=false;
+  var offset=0, synced=false, targetMs=null, beeped=false, lastSec=-1;
   function pad(n,l){n=String(n);while(n.length<(l||2))n='0'+n;return n}
   async function sync(){
     $('stStatus').textContent='서버 시간 동기화 중…';
@@ -116,16 +124,18 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
       var left=targetMs-(Date.now()+offset);
       if(left<=0){
         $('stLeft').textContent='00:00.000'; $('stLeft').style.color='#1F9D55';
-        if(!beeped){beeped=true;try{beep()}catch(e){}; toast('⏰ 지금입니다!');}
+        if(!beeped){beeped=true;try{beep(1320)}catch(e){}; if(navigator.vibrate)navigator.vibrate([200,80,200,80,400]); toast('⏰ 지금입니다!');}
       }else{
         var m=Math.floor(left/60000), s=Math.floor(left%60000/1000), ms=Math.floor(left%1000);
         $('stLeft').textContent=pad(m)+':'+pad(s)+'.'+pad(ms,3);
         $('stLeft').style.color=left<10000?'#E03131':'#2563EB';
+        var secLeft=Math.ceil(left/1000);
+        if(secLeft<=3&&secLeft!==lastSec){lastSec=secLeft;try{beep(880)}catch(e){};if(navigator.vibrate)navigator.vibrate(60);}
       }
     }
     requestAnimationFrame(tick);
   }
-  function beep(){var c=new(window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start();g.gain.setValueAtTime(.3,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.stop(c.currentTime+.6)}
+  function beep(f){var c=new(window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f||880;o.start();g.gain.setValueAtTime(.3,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.stop(c.currentTime+.5)}
   function toast(m){var t=$('stToast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2500)}
   var wl=null;
   async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
@@ -137,9 +147,13 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
     var v=$('stTarget').value; if(!v){toast('목표 시각을 입력하세요');return}
     var p=v.split(':'); var n=now(); var t=new Date(n); t.setHours(+p[0],+p[1],+(p[2]||0),0);
     if(t.getTime()<(Date.now()+offset)) t.setDate(t.getDate()+1); // 이미 지났으면 내일
-    targetMs=t.getTime(); beeped=false; $('stCount').style.display='block'; wake(true);
+    targetMs=t.getTime(); beeped=false; lastSec=-1; $('stCount').style.display='block'; wake(true);
     toast('⏳ '+v+' 까지 카운트다운 시작 · 화면 꺼짐 방지됨');
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.stPre'),function(b){
+    b.addEventListener('click',function(){ $('stTarget').value=b.getAttribute('data-t'); $('stSet').click(); });
+  });
+  $('stClear').addEventListener('click',function(){ targetMs=null; $('stCount').style.display='none'; wake(false); toast('카운트다운 해제'); });
   sync(); requestAnimationFrame(tick);
   setInterval(function(){ if(document.visibilityState==='visible') sync(); }, 60000);
 })();

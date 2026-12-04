@@ -45,7 +45,7 @@
 </style><div class="tk tk-wrap">
 <div class="tk-card">
   <label id="ocrDrop" style="display:block;border:2px dashed #C6CDE6;border-radius:14px;padding:26px;text-align:center;cursor:pointer;color:#5B6475">
-    📷 <b>사진을 올리거나 여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지 · 캡처는 <b>Ctrl+V</b>로 바로 붙여넣기</span>
+    📷 <b>사진을 올리거나·끌어다 놓거나·여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지 · 캡처는 <b>Ctrl+V</b>, 파일은 <b>드래그&드롭</b></span>
     <input id="ocrFile" type="file" accept="image/*" hidden>
   </label>
   <img id="ocrPrev" style="display:none;max-width:100%;border-radius:12px;margin-top:12px">
@@ -57,8 +57,9 @@
   </div>
   <div id="ocrProg" style="display:none;font-size:13px;color:#5B6475;margin-top:10px">인식 준비 중…</div>
   <textarea id="ocrText" rows="4" style="width:100%;margin-top:12px;border:1px solid #E4E7EE;border-radius:12px;padding:12px;font-size:15px;font-family:inherit;display:none" placeholder="추출된 글자가 여기에…"></textarea>
-  <div class="tk-row" id="ocrActions" style="margin-top:10px;display:none">
+  <div class="tk-row" id="ocrActions" style="margin-top:10px;display:none;align-items:center">
     <button class="tk-btn gh" id="ocrCopy">글자 복사</button>
+    <span id="ocrCount" style="font-size:13px;color:#8A90A0"></span>
     <label class="tk-lab">번역
       <select class="tk-sel" id="ocrTo"><option value="ko">한국어로</option><option value="en">영어로</option><option value="ja">일본어로</option><option value="zh-CN">중국어로</option></select>
     </label>
@@ -99,6 +100,10 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
     var items=(e.clipboardData||{}).items||[];
     for(var i=0;i<items.length;i++){ if(items[i].type&&items[i].type.indexOf('image')===0){ loadFile(items[i].getAsFile()); e.preventDefault(); return; } }
   });
+  var dz=$('ocrDrop');
+  ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.style.borderColor='#2563EB';dz.style.background='#F0F4FF';})});
+  ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.style.borderColor='#C6CDE6';dz.style.background='';})});
+  dz.addEventListener('drop',function(e){ var f=(e.dataTransfer&&e.dataTransfer.files||[])[0]; if(f&&/^image\//.test(f.type))loadFile(f); });
   $('ocrRun').addEventListener('click',function(){
     if(!imgData)return;
     $('ocrProg').style.display='block'; $('ocrProg').textContent='인식 엔진 불러오는 중…'; $('ocrRun').disabled=true;
@@ -110,6 +115,8 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
         var t=(res.data.text||'').trim();
         $('ocrText').value=t||'(글자를 찾지 못했어요. 더 또렷한 사진으로 시도해 보세요.)';
         $('ocrText').style.display='block'; $('ocrActions').style.display='flex';
+        function cc(){var v=$('ocrText').value;$('ocrCount').textContent=v.replace(/\s/g,'').length+'자 · 공백포함 '+v.length+'자';}
+        cc(); $('ocrText').oninput=cc;
       }).catch(function(){ $('ocrProg').textContent='인식에 실패했어요. 다른 사진으로 시도해 보세요.'; $('ocrRun').disabled=false; });
     });
   });

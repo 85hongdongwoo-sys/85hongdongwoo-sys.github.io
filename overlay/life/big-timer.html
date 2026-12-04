@@ -50,6 +50,7 @@
   </div>
 </div>
 <div class="tk-card" id="tmStage" style="text-align:center;padding:30px 16px">
+  <div id="tmProgWrap" style="height:8px;background:#EEF0F6;border-radius:6px;overflow:hidden;margin:0 0 20px;display:none"><div id="tmProg" style="height:100%;width:100%;background:linear-gradient(90deg,#2563EB,#7C3AED);transition:width .25s linear"></div></div>
   <div id="tmDisp" class="tk-mono" style="font-size:clamp(52px,20vw,140px);font-weight:800;line-height:1;letter-spacing:-.03em;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">00:00</div>
   <div id="tmSet" class="tk-row" style="justify-content:center;margin-top:16px">
     <input class="tk-in tk-mono" id="tmMin" type="number" min="0" max="999" value="5" style="width:80px;text-align:center"> 분
@@ -98,14 +99,15 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
   function beep(){try{var c=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(d){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start(c.currentTime+d);g.gain.setValueAtTime(.3,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.2);o.stop(c.currentTime+d+.2)})}catch(e){}}
   function render(){
     if(mode==='timer'){ var left=targetMs-(performance.now()-t0+acc); $('tmDisp').innerHTML=fmt(left,false);
-      if(left<=0&&running&&!done){done=true;running=false;wake(false);$('tmStart').textContent='시작';$('tmDisp').style.filter='none';beep();flash();}
+      if(targetMs>0){ $('tmProgWrap').style.display='block'; var r=Math.max(0,Math.min(1,left/targetMs)); $('tmProg').style.width=(r*100)+'%'; $('tmProg').style.background=left<10000?'#E03131':'linear-gradient(90deg,#2563EB,#7C3AED)'; }
+      if(left<=0&&running&&!done){done=true;running=false;wake(false);$('tmStart').textContent='시작';$('tmDisp').style.filter='none';beep();flash();if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);}
     } else { $('tmDisp').innerHTML=fmt(performance.now()-t0+acc,true); }
     if(running)raf=requestAnimationFrame(render);
   }
   function flash(){var s=$('tmStage');var n=0;var iv=setInterval(function(){s.style.background=(n%2?'#FFE3E3':'#fff');if(++n>6){clearInterval(iv);s.style.background='#fff'}},250)}
   function setMode(m){ mode=m; running=false; acc=0; done=false; if(raf)cancelAnimationFrame(raf);
     $('tmTabT').className='tk-btn'+(m==='timer'?'':' gh'); $('tmTabS').className='tk-btn'+(m==='stopwatch'?'':' gh');
-    $('tmSet').style.display=m==='timer'?'flex':'none'; $('tmStart').textContent='시작'; $('tmLaps').innerHTML=''; laps=[];
+    $('tmSet').style.display=m==='timer'?'flex':'none'; $('tmChips').style.display=m==='timer'?'flex':'none'; $('tmProgWrap').style.display='none'; $('tmStart').textContent='시작'; $('tmLaps').innerHTML=''; laps=[];
     $('tmDisp').innerHTML=m==='timer'?'00:00':'00:00<span style="font-size:.4em">.00</span>';
   }
   $('tmTabT').addEventListener('click',function(){setMode('timer')});

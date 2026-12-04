@@ -46,6 +46,7 @@
 <div class="tk-card" style="padding:0;overflow:hidden;background:#000">
   <div style="position:relative">
     <video id="mirVid" playsinline autoplay muted style="width:100%;display:block;transform:scaleX(-1)"></video>
+    <div id="mirGrid" style="position:absolute;inset:0;pointer-events:none;display:none;background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:33.33% 33.33%"></div>
     <div id="mirHint" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;text-align:center;padding:30px">카메라를 켜면 거울로 쓸 수 있어요</div>
   </div>
 </div>
@@ -53,6 +54,7 @@
   <div class="tk-row">
     <button class="tk-btn" id="mirStart">🪞 거울 켜기</button>
     <button class="tk-btn gh" id="mirShot">📸 사진 저장</button>
+    <button class="tk-btn gh" id="mirGridBtn">⊞ 격자</button>
     <button class="tk-btn gh" id="mirFlip">좌우 반전</button>
     <button class="tk-btn gh" id="mirSwitch">전/후면 전환</button>
     <button class="tk-btn gh" id="mirFull">전체화면</button>
@@ -104,6 +106,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
   function css(){ v.style.transform='scaleX('+(flip?-1:1)+') scale('+((+$('mirZoom').value)/100)+')'; v.style.filter='brightness('+((+$('mirBri').value)/100)+')'; }
   $('mirStart').addEventListener('click',start);
   $('mirShot').addEventListener('click',shot);
+  $('mirGridBtn').addEventListener('click',function(){var g=$('mirGrid');g.style.display=g.style.display==='none'?'block':'none';this.classList.toggle('gh')});
   $('mirFlip').addEventListener('click',function(){flip=!flip;css()});
   $('mirSwitch').addEventListener('click',function(){facing=facing==='user'?'environment':'user';flip=(facing==='user');start();css()});
   $('mirZoom').addEventListener('input',css); $('mirBri').addEventListener('input',css);
