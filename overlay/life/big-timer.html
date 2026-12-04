@@ -55,6 +55,14 @@
     <input class="tk-in tk-mono" id="tmMin" type="number" min="0" max="999" value="5" style="width:80px;text-align:center"> 분
     <input class="tk-in tk-mono" id="tmSec" type="number" min="0" max="59" value="0" style="width:80px;text-align:center"> 초
   </div>
+  <div id="tmChips" class="tk-row" style="justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px">
+    <button class="tk-btn gh tmPre" data-m="1" style="padding:7px 12px">1분</button>
+    <button class="tk-btn gh tmPre" data-m="3" style="padding:7px 12px">3분(라면)</button>
+    <button class="tk-btn gh tmPre" data-m="5" style="padding:7px 12px">5분</button>
+    <button class="tk-btn gh tmPre" data-m="10" style="padding:7px 12px">10분</button>
+    <button class="tk-btn gh tmPre" data-m="25" style="padding:7px 12px">25분(집중)</button>
+    <button class="tk-btn gh tmPre" data-m="30" style="padding:7px 12px">30분</button>
+  </div>
   <div class="tk-row" style="justify-content:center;margin-top:18px">
     <button class="tk-btn" id="tmStart">시작</button>
     <button class="tk-btn gh" id="tmReset">초기화</button>
@@ -82,13 +90,15 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var mode='timer', running=false, t0=0, acc=0, raf=null, targetMs=0, laps=[], done=false;
+  var mode='timer', running=false, t0=0, acc=0, raf=null, targetMs=0, laps=[], done=false, wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&running)wake(true)});
   function pad(n){n=String(n);return n.length<2?'0'+n:n}
   function fmt(ms,showMs){ms=Math.max(0,ms);var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),c=Math.floor(ms%1000/10);return pad(m)+':'+pad(s)+(showMs?'<span style="font-size:.4em">.'+pad(c)+'</span>':'')}
   function beep(){try{var c=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(d){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start(c.currentTime+d);g.gain.setValueAtTime(.3,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.2);o.stop(c.currentTime+d+.2)})}catch(e){}}
   function render(){
     if(mode==='timer'){ var left=targetMs-(performance.now()-t0+acc); $('tmDisp').innerHTML=fmt(left,false);
-      if(left<=0&&running&&!done){done=true;running=false;$('tmStart').textContent='시작';$('tmDisp').style.filter='none';beep();flash();}
+      if(left<=0&&running&&!done){done=true;running=false;wake(false);$('tmStart').textContent='시작';$('tmDisp').style.filter='none';beep();flash();}
     } else { $('tmDisp').innerHTML=fmt(performance.now()-t0+acc,true); }
     if(running)raf=requestAnimationFrame(render);
   }
@@ -100,16 +110,19 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
   }
   $('tmTabT').addEventListener('click',function(){setMode('timer')});
   $('tmTabS').addEventListener('click',function(){setMode('stopwatch')});
+  Array.prototype.forEach.call(document.querySelectorAll('.tmPre'),function(b){
+    b.addEventListener('click',function(){ if(mode!=='timer')setMode('timer'); $('tmMin').value=b.getAttribute('data-m'); $('tmSec').value=0; running=false;done=false;acc=0; if(raf)cancelAnimationFrame(raf); $('tmStart').textContent='시작'; $('tmDisp').innerHTML=pad(b.getAttribute('data-m'))+':00'; });
+  });
   $('tmStart').addEventListener('click',function(){
     if(mode==='timer'){
-      if(!running){ if(done||acc===0){targetMs=((+$('tmMin').value)*60+(+$('tmSec').value))*1000; acc=0; done=false;} t0=performance.now(); running=true; $('tmStart').textContent='일시정지'; render(); }
-      else { running=false; acc+=performance.now()-t0; $('tmStart').textContent='계속'; if(raf)cancelAnimationFrame(raf); }
+      if(!running){ if(done||acc===0){targetMs=((+$('tmMin').value)*60+(+$('tmSec').value))*1000; acc=0; done=false;} t0=performance.now(); running=true; wake(true); $('tmStart').textContent='일시정지'; render(); }
+      else { running=false; wake(false); acc+=performance.now()-t0; $('tmStart').textContent='계속'; if(raf)cancelAnimationFrame(raf); }
     } else {
-      if(!running){ t0=performance.now(); running=true; $('tmStart').textContent='랩/정지'; render(); }
+      if(!running){ t0=performance.now(); running=true; wake(true); $('tmStart').textContent='랩/정지'; render(); }
       else { laps.push(performance.now()-t0+acc); $('tmLaps').innerHTML=laps.map(function(l,i){return '랩 '+(i+1)+' · '+fmt(l,true)}).reverse().join('<br>'); }
     }
   });
-  $('tmReset').addEventListener('click',function(){running=false;acc=0;done=false;laps=[];if(raf)cancelAnimationFrame(raf);setMode(mode)});
+  $('tmReset').addEventListener('click',function(){running=false;wake(false);acc=0;done=false;laps=[];if(raf)cancelAnimationFrame(raf);setMode(mode)});
   $('tmFull').addEventListener('click',function(){var el=$('tmStage');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
 })();
 </script>

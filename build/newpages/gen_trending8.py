@@ -30,6 +30,7 @@ st_html = BASE + """<div class="tk tk-wrap">
   <div class="tk-lab" id="stStatus" style="justify-content:center;margin-bottom:6px">서버 시간 동기화 중…</div>
   <div id="stClock" class="tk-mono" style="font-size:clamp(40px,13vw,86px);font-weight:800;letter-spacing:-.02em;line-height:1;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">--:--:--<span style="font-size:.42em;color:#7C3AED;-webkit-text-fill-color:#7C3AED">.000</span></div>
   <div id="stDate" style="color:#5B6475;font-size:14px;margin-top:8px"></div>
+  <div id="stDiff" style="display:none;font-size:13px;margin-top:8px;font-weight:700"></div>
   <div class="tk-row" style="justify-content:center;margin-top:14px">
     <button class="tk-btn gh" id="stResync">다시 동기화</button>
     <button class="tk-btn gh" id="stFull">전체화면</button>
@@ -66,6 +67,10 @@ st_js = r"""<script>
       offset=server-(Date.now());
       synced=true;
       $('stStatus').innerHTML='✅ 서버 시간 동기화됨 (내 폰 시계와 무관하게 정확)';
+      var sec=offset/1000, a=Math.abs(sec);
+      var d=$('stDiff'); d.style.display='block';
+      if(a<0.3){ d.textContent='⌚ 내 기기 시계 오차: 거의 정확 (±'+a.toFixed(1)+'초)'; d.style.color='#1F9D55'; }
+      else { d.textContent='⌚ 내 기기 시계가 서버보다 '+a.toFixed(1)+'초 '+(sec>0?'느림':'빠름'); d.style.color=a>2?'#E03131':'#F76707'; }
     }catch(e){ synced=false; $('stStatus').textContent='⚠️ 동기화 실패 — 내 기기 시계로 표시'; }
   }
   var WD=['일','월','화','수','목','금','토'];
@@ -90,14 +95,18 @@ st_js = r"""<script>
   }
   function beep(){var c=new(window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start();g.gain.setValueAtTime(.3,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.stop(c.currentTime+.6)}
   function toast(m){var t=$('stToast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2500)}
+  var wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&(document.fullscreenElement||targetMs!=null))wake(true)});
+  document.addEventListener('fullscreenchange',function(){wake(!!document.fullscreenElement||targetMs!=null)});
   $('stResync').addEventListener('click',sync);
   $('stFull').addEventListener('click',function(){var el=document.querySelector('.tk');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
   $('stSet').addEventListener('click',function(){
     var v=$('stTarget').value; if(!v){toast('목표 시각을 입력하세요');return}
     var p=v.split(':'); var n=now(); var t=new Date(n); t.setHours(+p[0],+p[1],+(p[2]||0),0);
     if(t.getTime()<(Date.now()+offset)) t.setDate(t.getDate()+1); // 이미 지났으면 내일
-    targetMs=t.getTime(); beeped=false; $('stCount').style.display='block';
-    toast('⏳ '+v+' 까지 카운트다운 시작');
+    targetMs=t.getTime(); beeped=false; $('stCount').style.display='block'; wake(true);
+    toast('⏳ '+v+' 까지 카운트다운 시작 · 화면 꺼짐 방지됨');
   });
   sync(); requestAnimationFrame(tick);
   setInterval(function(){ if(document.visibilityState==='visible') sync(); }, 60000);
@@ -125,6 +134,7 @@ led_html = BASE + """<div class="tk tk-wrap">
     <label class="tk-lab">색 <input id="ledColor" type="color" value="#FF2D55" style="width:40px;height:30px;border:0;background:none"></label>
     <label class="tk-lab">배경 <input id="ledBg" type="color" value="#000000" style="width:40px;height:30px;border:0;background:none"></label>
     <label class="tk-lab">속도 <input id="ledSpeed" type="range" min="2" max="30" value="12"></label>
+    <label class="tk-lab">크기 <input id="ledSize" type="range" min="40" max="140" value="84"></label>
     <label class="tk-lab"><input type="checkbox" id="ledBlink"> 깜빡임</label>
   </div>
   <div class="tk-row" style="margin-top:10px">
@@ -142,26 +152,27 @@ led_js = r"""<script>
 (function(){
   var $=function(i){return document.getElementById(i)};
   var marq=$('ledMarq'),stage=$('ledStage');
+  var wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&document.fullscreenElement)wake(true)});
   function apply(){
     marq.textContent=$('ledText').value||' ';
     marq.style.color=$('ledColor').value;
+    marq.style.fontSize=(document.fullscreenElement?Math.round($('ledSize').value*1.5):(+$('ledSize').value))+'px';
     stage.style.background=$('ledBg').value;
     var dur=(32-($('ledSpeed').value))/1.2;
     marq.style.animation='none'; void marq.offsetWidth;
-    marq.style.animation='ledmove '+dur+'s linear infinite';
-    marq.style.animationName='ledmove';
+    marq.style.animation='ledmove '+dur+'s linear infinite'+($('ledBlink').checked?', ledblink .6s steps(1) infinite':'');
     marq.style.opacity=1;
   }
   if(!document.getElementById('ledkeyframes')){var s=document.createElement('style');s.id='ledkeyframes';s.textContent='@keyframes ledmove{from{transform:translateX(0)}to{transform:translateX(-100%)}}@keyframes ledblink{50%{opacity:.15}}';document.head.appendChild(s)}
-  ['ledText','ledColor','ledBg','ledSpeed'].forEach(function(id){$(id).addEventListener('input',apply)});
-  $('ledBlink').addEventListener('change',function(){
-    if(this.checked){marq.style.animation='ledmove '+((32-$('ledSpeed').value)/1.2)+'s linear infinite, ledblink .6s steps(1) infinite'}else{apply()}
-  });
+  ['ledText','ledColor','ledBg','ledSpeed','ledSize'].forEach(function(id){$(id).addEventListener('input',apply)});
+  $('ledBlink').addEventListener('change',apply);
   $('ledPlay').addEventListener('click',function(){
     var el=stage; el.style.height='100vh';
-    if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}
-    document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement) el.style.height='120px'; },{once:true});
+    if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}
   });
+  document.addEventListener('fullscreenchange',function(){ var fs=!!document.fullscreenElement; if(!fs)stage.style.height='120px'; wake(fs); apply(); });
   apply();
 })();
 </script>"""
@@ -195,9 +206,10 @@ kb_html = BASE + """<div class="tk tk-wrap">
   </div>
   <p style="color:#5B6475;font-size:14px;margin:12px 0 0">아래 칸에 타이핑하면 타건음이 나요. 키보드 없이 버튼만 눌러도 돼요.</p>
   <textarea id="kbArea" rows="3" style="width:100%;margin-top:10px;border:1px solid #E4E7EE;border-radius:12px;padding:12px;font-size:15px;font-family:inherit" placeholder="여기에 타이핑…"></textarea>
-  <div class="tk-row" style="margin-top:10px">
+  <div class="tk-row" style="margin-top:10px;align-items:center">
     <button class="tk-btn" id="kbTap">🔊 한 번 쳐보기</button>
     <button class="tk-btn gh" id="kbSpace">스페이스바 소리</button>
+    <span class="tk-mono" style="margin-left:auto;font-size:14px;color:#5B6475">타수 <b id="kbCount" style="color:#2563EB;font-size:18px">0</b></span>
   </div>
 </div>
 </div>"""
@@ -222,9 +234,18 @@ kb_js = r"""<script>
     og.gain.setValueAtTime(.0001,c.currentTime);og.gain.exponentialRampToValueAtTime(.5*v,c.currentTime+.004);og.gain.exponentialRampToValueAtTime(.0001,c.currentTime+p.dur*1.4);
     o.connect(og);og.connect(c.destination);o.start();o.stop(c.currentTime+p.dur*1.5);
   }
-  $('kbArea').addEventListener('keydown',function(e){ if(e.key==='Backspace'||e.key.length===1||e.key===' ') hit(e.key===' ') });
-  $('kbTap').addEventListener('click',function(){hit(false)});
-  $('kbSpace').addEventListener('click',function(){hit(true)});
+  var cnt=0;
+  function bump(){ cnt++; $('kbCount').textContent=cnt; }
+  $('kbArea').addEventListener('keydown',function(e){ if(e.key==='Backspace'||e.key.length===1||e.key===' '){ hit(e.key===' '); bump(); } });
+  // 전역: 다른 입력칸이 아니면 어디서 타이핑해도 소리
+  document.addEventListener('keydown',function(e){
+    if(e.target===$('kbArea'))return;
+    var t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Backspace'||e.key.length===1||e.key===' '){ hit(e.key===' '); bump(); }
+  });
+  $('kbTap').addEventListener('click',function(){hit(false);bump()});
+  $('kbSpace').addEventListener('click',function(){hit(true);bump()});
 })();
 </script>"""
 
@@ -262,7 +283,9 @@ nm_html = BASE + """<div class="tk tk-wrap">
 nm_js = r"""<script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var running=false, stream=null, raf=null, maxV=0, sum=0, cnt=0;
+  var running=false, stream=null, raf=null, maxV=0, sum=0, cnt=0, wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&running)wake(true)});
   function lab(db){ if(db<35)return['매우 조용','#1F9D55']; if(db<50)return['조용함','#1F9D55']; if(db<65)return['보통 대화','#2563EB']; if(db<80)return['다소 시끄러움','#FBBF24']; if(db<95)return['시끄러움','#F76707']; return['매우 큼·위험','#E03131'] }
   async function start(){
     if(running){ stop(); return }
@@ -271,7 +294,7 @@ nm_js = r"""<script>
     var c=new(window.AudioContext||window.webkitAudioContext)();
     var src=c.createMediaStreamSource(stream), an=c.createAnalyser(); an.fftSize=2048; src.connect(an);
     var buf=new Float32Array(an.fftSize);
-    running=true; $('nmStart').textContent='⏹ 멈추기';
+    running=true; wake(true); $('nmStart').textContent='⏹ 멈추기';
     (function loop(){
       an.getFloatTimeDomainData(buf);
       var s=0; for(var i=0;i<buf.length;i++) s+=buf[i]*buf[i];
@@ -286,7 +309,7 @@ nm_js = r"""<script>
       raf=requestAnimationFrame(loop);
     })();
   }
-  function stop(){ running=false; if(raf)cancelAnimationFrame(raf); if(stream)stream.getTracks().forEach(function(t){t.stop()}); $('nmStart').textContent='🎙️ 측정 시작'; }
+  function stop(){ running=false; wake(false); if(raf)cancelAnimationFrame(raf); if(stream)stream.getTracks().forEach(function(t){t.stop()}); $('nmStart').textContent='🎙️ 측정 시작'; }
   $('nmStart').addEventListener('click',start);
   $('nmReset').addEventListener('click',function(){maxV=0;sum=0;cnt=0;$('nmMax').textContent='--';$('nmAvg').textContent='--'});
 })();
@@ -310,7 +333,7 @@ PAGES.append(dict(slug='noise-meter', url='/life/noise-meter.html', sec=('생활
 ocr_html = BASE + """<div class="tk tk-wrap">
 <div class="tk-card">
   <label id="ocrDrop" style="display:block;border:2px dashed #C6CDE6;border-radius:14px;padding:26px;text-align:center;cursor:pointer;color:#5B6475">
-    📷 <b>사진을 올리거나 여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지</span>
+    📷 <b>사진을 올리거나 여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지 · 캡처는 <b>Ctrl+V</b>로 바로 붙여넣기</span>
     <input id="ocrFile" type="file" accept="image/*" hidden>
   </label>
   <img id="ocrPrev" style="display:none;max-width:100%;border-radius:12px;margin-top:12px">
@@ -340,10 +363,14 @@ ocr_js = r"""<script>
   var imgData=null, T=null;
   function toast(m){var t=$('ocrToast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1500)}
   function loadTess(cb){ if(window.Tesseract)return cb(); var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload=cb; s.onerror=function(){$('ocrProg').textContent='인식 엔진을 불러오지 못했어요. 잠시 후 다시 시도하세요.'}; document.head.appendChild(s) }
-  $('ocrFile').addEventListener('change',function(e){
-    var f=e.target.files[0]; if(!f)return; var r=new FileReader();
-    r.onload=function(){ imgData=r.result; $('ocrPrev').src=imgData; $('ocrPrev').style.display='block'; $('ocrRun').disabled=false; };
+  function loadFile(f){ if(!f)return; var r=new FileReader();
+    r.onload=function(){ imgData=r.result; $('ocrPrev').src=imgData; $('ocrPrev').style.display='block'; $('ocrRun').disabled=false; toast('사진을 불러왔어요'); };
     r.readAsDataURL(f);
+  }
+  $('ocrFile').addEventListener('change',function(e){ loadFile(e.target.files[0]); });
+  window.addEventListener('paste',function(e){
+    var items=(e.clipboardData||{}).items||[];
+    for(var i=0;i<items.length;i++){ if(items[i].type&&items[i].type.indexOf('image')===0){ loadFile(items[i].getAsFile()); e.preventDefault(); return; } }
   });
   $('ocrRun').addEventListener('click',function(){
     if(!imgData)return;
@@ -396,6 +423,7 @@ mir_html = BASE + """<div class="tk tk-wrap">
 <div class="tk-card">
   <div class="tk-row">
     <button class="tk-btn" id="mirStart">🪞 거울 켜기</button>
+    <button class="tk-btn gh" id="mirShot">📸 사진 저장</button>
     <button class="tk-btn gh" id="mirFlip">좌우 반전</button>
     <button class="tk-btn gh" id="mirSwitch">전/후면 전환</button>
     <button class="tk-btn gh" id="mirFull">전체화면</button>
@@ -412,15 +440,26 @@ mir_html = BASE + """<div class="tk tk-wrap">
 mir_js = r"""<script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var v=$('mirVid'), stream=null, facing='user', flip=true;
+  var v=$('mirVid'), stream=null, facing='user', flip=true, wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&stream)wake(true)});
   async function start(){
     try{ if(stream)stream.getTracks().forEach(function(t){t.stop()});
       stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
-      v.srcObject=stream; $('mirHint').style.display='none';
+      v.srcObject=stream; $('mirHint').style.display='none'; wake(true);
     }catch(e){ $('mirHint').textContent='카메라 권한이 필요해요. 브라우저에서 허용해 주세요.'; }
+  }
+  function shot(){
+    if(!stream){return}
+    var cv=document.createElement('canvas'); cv.width=v.videoWidth||720; cv.height=v.videoHeight||1280;
+    var x=cv.getContext('2d');
+    if(flip){x.translate(cv.width,0);x.scale(-1,1);}
+    x.drawImage(v,0,0,cv.width,cv.height);
+    var a=document.createElement('a'); a.download='mirror-'+Date.now()+'.png'; a.href=cv.toDataURL('image/png'); a.click();
   }
   function css(){ v.style.transform='scaleX('+(flip?-1:1)+') scale('+((+$('mirZoom').value)/100)+')'; v.style.filter='brightness('+((+$('mirBri').value)/100)+')'; }
   $('mirStart').addEventListener('click',start);
+  $('mirShot').addEventListener('click',shot);
   $('mirFlip').addEventListener('click',function(){flip=!flip;css()});
   $('mirSwitch').addEventListener('click',function(){facing=facing==='user'?'environment':'user';flip=(facing==='user');start();css()});
   $('mirZoom').addEventListener('input',css); $('mirBri').addEventListener('input',css);
@@ -457,6 +496,14 @@ tm_html = BASE + """<div class="tk tk-wrap">
     <input class="tk-in tk-mono" id="tmMin" type="number" min="0" max="999" value="5" style="width:80px;text-align:center"> 분
     <input class="tk-in tk-mono" id="tmSec" type="number" min="0" max="59" value="0" style="width:80px;text-align:center"> 초
   </div>
+  <div id="tmChips" class="tk-row" style="justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px">
+    <button class="tk-btn gh tmPre" data-m="1" style="padding:7px 12px">1분</button>
+    <button class="tk-btn gh tmPre" data-m="3" style="padding:7px 12px">3분(라면)</button>
+    <button class="tk-btn gh tmPre" data-m="5" style="padding:7px 12px">5분</button>
+    <button class="tk-btn gh tmPre" data-m="10" style="padding:7px 12px">10분</button>
+    <button class="tk-btn gh tmPre" data-m="25" style="padding:7px 12px">25분(집중)</button>
+    <button class="tk-btn gh tmPre" data-m="30" style="padding:7px 12px">30분</button>
+  </div>
   <div class="tk-row" style="justify-content:center;margin-top:18px">
     <button class="tk-btn" id="tmStart">시작</button>
     <button class="tk-btn gh" id="tmReset">초기화</button>
@@ -469,13 +516,15 @@ tm_html = BASE + """<div class="tk tk-wrap">
 tm_js = r"""<script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var mode='timer', running=false, t0=0, acc=0, raf=null, targetMs=0, laps=[], done=false;
+  var mode='timer', running=false, t0=0, acc=0, raf=null, targetMs=0, laps=[], done=false, wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&running)wake(true)});
   function pad(n){n=String(n);return n.length<2?'0'+n:n}
   function fmt(ms,showMs){ms=Math.max(0,ms);var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),c=Math.floor(ms%1000/10);return pad(m)+':'+pad(s)+(showMs?'<span style="font-size:.4em">.'+pad(c)+'</span>':'')}
   function beep(){try{var c=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(d){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start(c.currentTime+d);g.gain.setValueAtTime(.3,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.2);o.stop(c.currentTime+d+.2)})}catch(e){}}
   function render(){
     if(mode==='timer'){ var left=targetMs-(performance.now()-t0+acc); $('tmDisp').innerHTML=fmt(left,false);
-      if(left<=0&&running&&!done){done=true;running=false;$('tmStart').textContent='시작';$('tmDisp').style.filter='none';beep();flash();}
+      if(left<=0&&running&&!done){done=true;running=false;wake(false);$('tmStart').textContent='시작';$('tmDisp').style.filter='none';beep();flash();}
     } else { $('tmDisp').innerHTML=fmt(performance.now()-t0+acc,true); }
     if(running)raf=requestAnimationFrame(render);
   }
@@ -487,16 +536,19 @@ tm_js = r"""<script>
   }
   $('tmTabT').addEventListener('click',function(){setMode('timer')});
   $('tmTabS').addEventListener('click',function(){setMode('stopwatch')});
+  Array.prototype.forEach.call(document.querySelectorAll('.tmPre'),function(b){
+    b.addEventListener('click',function(){ if(mode!=='timer')setMode('timer'); $('tmMin').value=b.getAttribute('data-m'); $('tmSec').value=0; running=false;done=false;acc=0; if(raf)cancelAnimationFrame(raf); $('tmStart').textContent='시작'; $('tmDisp').innerHTML=pad(b.getAttribute('data-m'))+':00'; });
+  });
   $('tmStart').addEventListener('click',function(){
     if(mode==='timer'){
-      if(!running){ if(done||acc===0){targetMs=((+$('tmMin').value)*60+(+$('tmSec').value))*1000; acc=0; done=false;} t0=performance.now(); running=true; $('tmStart').textContent='일시정지'; render(); }
-      else { running=false; acc+=performance.now()-t0; $('tmStart').textContent='계속'; if(raf)cancelAnimationFrame(raf); }
+      if(!running){ if(done||acc===0){targetMs=((+$('tmMin').value)*60+(+$('tmSec').value))*1000; acc=0; done=false;} t0=performance.now(); running=true; wake(true); $('tmStart').textContent='일시정지'; render(); }
+      else { running=false; wake(false); acc+=performance.now()-t0; $('tmStart').textContent='계속'; if(raf)cancelAnimationFrame(raf); }
     } else {
-      if(!running){ t0=performance.now(); running=true; $('tmStart').textContent='랩/정지'; render(); }
+      if(!running){ t0=performance.now(); running=true; wake(true); $('tmStart').textContent='랩/정지'; render(); }
       else { laps.push(performance.now()-t0+acc); $('tmLaps').innerHTML=laps.map(function(l,i){return '랩 '+(i+1)+' · '+fmt(l,true)}).reverse().join('<br>'); }
     }
   });
-  $('tmReset').addEventListener('click',function(){running=false;acc=0;done=false;laps=[];if(raf)cancelAnimationFrame(raf);setMode(mode)});
+  $('tmReset').addEventListener('click',function(){running=false;wake(false);acc=0;done=false;laps=[];if(raf)cancelAnimationFrame(raf);setMode(mode)});
   $('tmFull').addEventListener('click',function(){var el=$('tmStage');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
 })();
 </script>"""
@@ -543,6 +595,7 @@ ne_html = BASE + """<div class="tk tk-wrap">
     <label class="tk-lab">속도 <input id="neSpeed" type="range" min="1" max="5" value="3" step="1" style="width:90px"></label>
   </div>
   <div class="tk-row" style="margin-top:10px">
+    <label class="tk-lab"><input type="checkbox" id="neRainbow"> 🌈 무지개 순환</label>
     <label class="tk-lab"><input type="checkbox" id="neFlick"> 깜빡임</label>
     <label class="tk-lab"><input type="checkbox" id="neVert"> 세로쓰기</label>
     <span id="neWake" style="font-size:12px;color:#1F9D55"></span>
@@ -572,11 +625,13 @@ ne_js = r"""<script>
     else if(mv==='sway') anims.push('nesway '+sp+'s ease-in-out infinite');
     else if(mv==='beat') anims.push('nebeat '+(sp*0.5+0.4).toFixed(2)+'s ease-in-out infinite');
     if($('neFlick').checked) anims.push('neflick 1.6s infinite');
+    if($('neRainbow').checked) anims.push('nehue '+(sp*1.1).toFixed(1)+'s linear infinite');
     el.style.animation=anims.length?anims.join(','):'none';
+    $('neColor').style.opacity=$('neRainbow').checked?.4:1;
   }
-  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}@keyframes nesway{0%,100%{transform:translateX(-7%) rotate(-2deg)}50%{transform:translateX(7%) rotate(2deg)}}@keyframes nebeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes neflow{0%{transform:translateX(70%)}100%{transform:translateX(-70%)}}#neStage{overflow:hidden}#neStage:fullscreen{min-height:100vh;border-radius:0}';document.head.appendChild(s)}
+  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}@keyframes nesway{0%,100%{transform:translateX(-7%) rotate(-2deg)}50%{transform:translateX(7%) rotate(2deg)}}@keyframes nebeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes neflow{0%{transform:translateX(70%)}100%{transform:translateX(-70%)}}@keyframes nehue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}#neStage{overflow:hidden}#neStage:fullscreen{min-height:100vh;border-radius:0}';document.head.appendChild(s)}
   ['neIn','neColor','neBg','neFont','neSize','neGlow','neSpeed'].forEach(function(id){$(id).addEventListener('input',apply)});
-  ['neFlick','neVert','neMove'].forEach(function(id){$(id).addEventListener('change',apply)});
+  ['neFlick','neVert','neMove','neRainbow'].forEach(function(id){$(id).addEventListener('change',apply)});
   async function keepAwake(on){ try{ if(on){ if('wakeLock' in navigator){wl=await navigator.wakeLock.request('screen'); $('neWake').textContent='🔆 화면 유지 켜짐';} } else { if(wl){wl.release();wl=null;} $('neWake').textContent=''; } }catch(e){} }
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&document.fullscreenElement) keepAwake(true); });
   document.addEventListener('fullscreenchange',function(){

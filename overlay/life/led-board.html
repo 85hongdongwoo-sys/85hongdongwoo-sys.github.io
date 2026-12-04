@@ -49,6 +49,7 @@
     <label class="tk-lab">색 <input id="ledColor" type="color" value="#FF2D55" style="width:40px;height:30px;border:0;background:none"></label>
     <label class="tk-lab">배경 <input id="ledBg" type="color" value="#000000" style="width:40px;height:30px;border:0;background:none"></label>
     <label class="tk-lab">속도 <input id="ledSpeed" type="range" min="2" max="30" value="12"></label>
+    <label class="tk-lab">크기 <input id="ledSize" type="range" min="40" max="140" value="84"></label>
     <label class="tk-lab"><input type="checkbox" id="ledBlink"> 깜빡임</label>
   </div>
   <div class="tk-row" style="margin-top:10px">
@@ -81,26 +82,27 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 (function(){
   var $=function(i){return document.getElementById(i)};
   var marq=$('ledMarq'),stage=$('ledStage');
+  var wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&document.fullscreenElement)wake(true)});
   function apply(){
     marq.textContent=$('ledText').value||' ';
     marq.style.color=$('ledColor').value;
+    marq.style.fontSize=(document.fullscreenElement?Math.round($('ledSize').value*1.5):(+$('ledSize').value))+'px';
     stage.style.background=$('ledBg').value;
     var dur=(32-($('ledSpeed').value))/1.2;
     marq.style.animation='none'; void marq.offsetWidth;
-    marq.style.animation='ledmove '+dur+'s linear infinite';
-    marq.style.animationName='ledmove';
+    marq.style.animation='ledmove '+dur+'s linear infinite'+($('ledBlink').checked?', ledblink .6s steps(1) infinite':'');
     marq.style.opacity=1;
   }
   if(!document.getElementById('ledkeyframes')){var s=document.createElement('style');s.id='ledkeyframes';s.textContent='@keyframes ledmove{from{transform:translateX(0)}to{transform:translateX(-100%)}}@keyframes ledblink{50%{opacity:.15}}';document.head.appendChild(s)}
-  ['ledText','ledColor','ledBg','ledSpeed'].forEach(function(id){$(id).addEventListener('input',apply)});
-  $('ledBlink').addEventListener('change',function(){
-    if(this.checked){marq.style.animation='ledmove '+((32-$('ledSpeed').value)/1.2)+'s linear infinite, ledblink .6s steps(1) infinite'}else{apply()}
-  });
+  ['ledText','ledColor','ledBg','ledSpeed','ledSize'].forEach(function(id){$(id).addEventListener('input',apply)});
+  $('ledBlink').addEventListener('change',apply);
   $('ledPlay').addEventListener('click',function(){
     var el=stage; el.style.height='100vh';
-    if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}
-    document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement) el.style.height='120px'; },{once:true});
+    if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}
   });
+  document.addEventListener('fullscreenchange',function(){ var fs=!!document.fullscreenElement; if(!fs)stage.style.height='120px'; wake(fs); apply(); });
   apply();
 })();
 </script>

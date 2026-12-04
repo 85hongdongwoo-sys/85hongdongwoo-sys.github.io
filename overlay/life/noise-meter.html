@@ -77,7 +77,9 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var running=false, stream=null, raf=null, maxV=0, sum=0, cnt=0;
+  var running=false, stream=null, raf=null, maxV=0, sum=0, cnt=0, wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&running)wake(true)});
   function lab(db){ if(db<35)return['매우 조용','#1F9D55']; if(db<50)return['조용함','#1F9D55']; if(db<65)return['보통 대화','#2563EB']; if(db<80)return['다소 시끄러움','#FBBF24']; if(db<95)return['시끄러움','#F76707']; return['매우 큼·위험','#E03131'] }
   async function start(){
     if(running){ stop(); return }
@@ -86,7 +88,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
     var c=new(window.AudioContext||window.webkitAudioContext)();
     var src=c.createMediaStreamSource(stream), an=c.createAnalyser(); an.fftSize=2048; src.connect(an);
     var buf=new Float32Array(an.fftSize);
-    running=true; $('nmStart').textContent='⏹ 멈추기';
+    running=true; wake(true); $('nmStart').textContent='⏹ 멈추기';
     (function loop(){
       an.getFloatTimeDomainData(buf);
       var s=0; for(var i=0;i<buf.length;i++) s+=buf[i]*buf[i];
@@ -101,7 +103,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
       raf=requestAnimationFrame(loop);
     })();
   }
-  function stop(){ running=false; if(raf)cancelAnimationFrame(raf); if(stream)stream.getTracks().forEach(function(t){t.stop()}); $('nmStart').textContent='🎙️ 측정 시작'; }
+  function stop(){ running=false; wake(false); if(raf)cancelAnimationFrame(raf); if(stream)stream.getTracks().forEach(function(t){t.stop()}); $('nmStart').textContent='🎙️ 측정 시작'; }
   $('nmStart').addEventListener('click',start);
   $('nmReset').addEventListener('click',function(){maxV=0;sum=0;cnt=0;$('nmMax').textContent='--';$('nmAvg').textContent='--'});
 })();

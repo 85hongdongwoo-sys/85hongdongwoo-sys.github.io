@@ -47,6 +47,7 @@
   <div class="tk-lab" id="stStatus" style="justify-content:center;margin-bottom:6px">서버 시간 동기화 중…</div>
   <div id="stClock" class="tk-mono" style="font-size:clamp(40px,13vw,86px);font-weight:800;letter-spacing:-.02em;line-height:1;background:linear-gradient(135deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent">--:--:--<span style="font-size:.42em;color:#7C3AED;-webkit-text-fill-color:#7C3AED">.000</span></div>
   <div id="stDate" style="color:#5B6475;font-size:14px;margin-top:8px"></div>
+  <div id="stDiff" style="display:none;font-size:13px;margin-top:8px;font-weight:700"></div>
   <div class="tk-row" style="justify-content:center;margin-top:14px">
     <button class="tk-btn gh" id="stResync">다시 동기화</button>
     <button class="tk-btn gh" id="stFull">전체화면</button>
@@ -98,6 +99,10 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
       offset=server-(Date.now());
       synced=true;
       $('stStatus').innerHTML='✅ 서버 시간 동기화됨 (내 폰 시계와 무관하게 정확)';
+      var sec=offset/1000, a=Math.abs(sec);
+      var d=$('stDiff'); d.style.display='block';
+      if(a<0.3){ d.textContent='⌚ 내 기기 시계 오차: 거의 정확 (±'+a.toFixed(1)+'초)'; d.style.color='#1F9D55'; }
+      else { d.textContent='⌚ 내 기기 시계가 서버보다 '+a.toFixed(1)+'초 '+(sec>0?'느림':'빠름'); d.style.color=a>2?'#E03131':'#F76707'; }
     }catch(e){ synced=false; $('stStatus').textContent='⚠️ 동기화 실패 — 내 기기 시계로 표시'; }
   }
   var WD=['일','월','화','수','목','금','토'];
@@ -122,14 +127,18 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
   }
   function beep(){var c=new(window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start();g.gain.setValueAtTime(.3,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.stop(c.currentTime+.6)}
   function toast(m){var t=$('stToast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2500)}
+  var wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&(document.fullscreenElement||targetMs!=null))wake(true)});
+  document.addEventListener('fullscreenchange',function(){wake(!!document.fullscreenElement||targetMs!=null)});
   $('stResync').addEventListener('click',sync);
   $('stFull').addEventListener('click',function(){var el=document.querySelector('.tk');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
   $('stSet').addEventListener('click',function(){
     var v=$('stTarget').value; if(!v){toast('목표 시각을 입력하세요');return}
     var p=v.split(':'); var n=now(); var t=new Date(n); t.setHours(+p[0],+p[1],+(p[2]||0),0);
     if(t.getTime()<(Date.now()+offset)) t.setDate(t.getDate()+1); // 이미 지났으면 내일
-    targetMs=t.getTime(); beeped=false; $('stCount').style.display='block';
-    toast('⏳ '+v+' 까지 카운트다운 시작');
+    targetMs=t.getTime(); beeped=false; $('stCount').style.display='block'; wake(true);
+    toast('⏳ '+v+' 까지 카운트다운 시작 · 화면 꺼짐 방지됨');
   });
   sync(); requestAnimationFrame(tick);
   setInterval(function(){ if(document.visibilityState==='visible') sync(); }, 60000);

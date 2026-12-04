@@ -70,6 +70,7 @@
     <label class="tk-lab">속도 <input id="neSpeed" type="range" min="1" max="5" value="3" step="1" style="width:90px"></label>
   </div>
   <div class="tk-row" style="margin-top:10px">
+    <label class="tk-lab"><input type="checkbox" id="neRainbow"> 🌈 무지개 순환</label>
     <label class="tk-lab"><input type="checkbox" id="neFlick"> 깜빡임</label>
     <label class="tk-lab"><input type="checkbox" id="neVert"> 세로쓰기</label>
     <span id="neWake" style="font-size:12px;color:#1F9D55"></span>
@@ -114,11 +115,13 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
     else if(mv==='sway') anims.push('nesway '+sp+'s ease-in-out infinite');
     else if(mv==='beat') anims.push('nebeat '+(sp*0.5+0.4).toFixed(2)+'s ease-in-out infinite');
     if($('neFlick').checked) anims.push('neflick 1.6s infinite');
+    if($('neRainbow').checked) anims.push('nehue '+(sp*1.1).toFixed(1)+'s linear infinite');
     el.style.animation=anims.length?anims.join(','):'none';
+    $('neColor').style.opacity=$('neRainbow').checked?.4:1;
   }
-  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}@keyframes nesway{0%,100%{transform:translateX(-7%) rotate(-2deg)}50%{transform:translateX(7%) rotate(2deg)}}@keyframes nebeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes neflow{0%{transform:translateX(70%)}100%{transform:translateX(-70%)}}#neStage{overflow:hidden}#neStage:fullscreen{min-height:100vh;border-radius:0}';document.head.appendChild(s)}
+  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}@keyframes nesway{0%,100%{transform:translateX(-7%) rotate(-2deg)}50%{transform:translateX(7%) rotate(2deg)}}@keyframes nebeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes neflow{0%{transform:translateX(70%)}100%{transform:translateX(-70%)}}@keyframes nehue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}#neStage{overflow:hidden}#neStage:fullscreen{min-height:100vh;border-radius:0}';document.head.appendChild(s)}
   ['neIn','neColor','neBg','neFont','neSize','neGlow','neSpeed'].forEach(function(id){$(id).addEventListener('input',apply)});
-  ['neFlick','neVert','neMove'].forEach(function(id){$(id).addEventListener('change',apply)});
+  ['neFlick','neVert','neMove','neRainbow'].forEach(function(id){$(id).addEventListener('change',apply)});
   async function keepAwake(on){ try{ if(on){ if('wakeLock' in navigator){wl=await navigator.wakeLock.request('screen'); $('neWake').textContent='🔆 화면 유지 켜짐';} } else { if(wl){wl.release();wl=null;} $('neWake').textContent=''; } }catch(e){} }
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&document.fullscreenElement) keepAwake(true); });
   document.addEventListener('fullscreenchange',function(){

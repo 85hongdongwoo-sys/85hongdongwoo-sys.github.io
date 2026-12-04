@@ -52,6 +52,7 @@
 <div class="tk-card">
   <div class="tk-row">
     <button class="tk-btn" id="mirStart">🪞 거울 켜기</button>
+    <button class="tk-btn gh" id="mirShot">📸 사진 저장</button>
     <button class="tk-btn gh" id="mirFlip">좌우 반전</button>
     <button class="tk-btn gh" id="mirSwitch">전/후면 전환</button>
     <button class="tk-btn gh" id="mirFull">전체화면</button>
@@ -83,15 +84,26 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var v=$('mirVid'), stream=null, facing='user', flip=true;
+  var v=$('mirVid'), stream=null, facing='user', flip=true, wl=null;
+  async function wake(on){try{if(on){if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}else{if(wl){wl.release();wl=null;}}}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&stream)wake(true)});
   async function start(){
     try{ if(stream)stream.getTracks().forEach(function(t){t.stop()});
       stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
-      v.srcObject=stream; $('mirHint').style.display='none';
+      v.srcObject=stream; $('mirHint').style.display='none'; wake(true);
     }catch(e){ $('mirHint').textContent='카메라 권한이 필요해요. 브라우저에서 허용해 주세요.'; }
+  }
+  function shot(){
+    if(!stream){return}
+    var cv=document.createElement('canvas'); cv.width=v.videoWidth||720; cv.height=v.videoHeight||1280;
+    var x=cv.getContext('2d');
+    if(flip){x.translate(cv.width,0);x.scale(-1,1);}
+    x.drawImage(v,0,0,cv.width,cv.height);
+    var a=document.createElement('a'); a.download='mirror-'+Date.now()+'.png'; a.href=cv.toDataURL('image/png'); a.click();
   }
   function css(){ v.style.transform='scaleX('+(flip?-1:1)+') scale('+((+$('mirZoom').value)/100)+')'; v.style.filter='brightness('+((+$('mirBri').value)/100)+')'; }
   $('mirStart').addEventListener('click',start);
+  $('mirShot').addEventListener('click',shot);
   $('mirFlip').addEventListener('click',function(){flip=!flip;css()});
   $('mirSwitch').addEventListener('click',function(){facing=facing==='user'?'environment':'user';flip=(facing==='user');start();css()});
   $('mirZoom').addEventListener('input',css); $('mirBri').addEventListener('input',css);

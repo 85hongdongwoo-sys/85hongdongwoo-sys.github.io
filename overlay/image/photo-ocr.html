@@ -45,7 +45,7 @@
 </style><div class="tk tk-wrap">
 <div class="tk-card">
   <label id="ocrDrop" style="display:block;border:2px dashed #C6CDE6;border-radius:14px;padding:26px;text-align:center;cursor:pointer;color:#5B6475">
-    📷 <b>사진을 올리거나 여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지</span>
+    📷 <b>사진을 올리거나 여기를 누르세요</b><br><span style="font-size:13px">사진 속 글자를 뽑아내고, 원하면 번역까지 · 캡처는 <b>Ctrl+V</b>로 바로 붙여넣기</span>
     <input id="ocrFile" type="file" accept="image/*" hidden>
   </label>
   <img id="ocrPrev" style="display:none;max-width:100%;border-radius:12px;margin-top:12px">
@@ -90,10 +90,14 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
   var imgData=null, T=null;
   function toast(m){var t=$('ocrToast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1500)}
   function loadTess(cb){ if(window.Tesseract)return cb(); var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload=cb; s.onerror=function(){$('ocrProg').textContent='인식 엔진을 불러오지 못했어요. 잠시 후 다시 시도하세요.'}; document.head.appendChild(s) }
-  $('ocrFile').addEventListener('change',function(e){
-    var f=e.target.files[0]; if(!f)return; var r=new FileReader();
-    r.onload=function(){ imgData=r.result; $('ocrPrev').src=imgData; $('ocrPrev').style.display='block'; $('ocrRun').disabled=false; };
+  function loadFile(f){ if(!f)return; var r=new FileReader();
+    r.onload=function(){ imgData=r.result; $('ocrPrev').src=imgData; $('ocrPrev').style.display='block'; $('ocrRun').disabled=false; toast('사진을 불러왔어요'); };
     r.readAsDataURL(f);
+  }
+  $('ocrFile').addEventListener('change',function(e){ loadFile(e.target.files[0]); });
+  window.addEventListener('paste',function(e){
+    var items=(e.clipboardData||{}).items||[];
+    for(var i=0;i<items.length;i++){ if(items[i].type&&items[i].type.indexOf('image')===0){ loadFile(items[i].getAsFile()); e.preventDefault(); return; } }
   });
   $('ocrRun').addEventListener('click',function(){
     if(!imgData)return;

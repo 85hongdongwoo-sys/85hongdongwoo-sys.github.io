@@ -57,9 +57,10 @@
   </div>
   <p style="color:#5B6475;font-size:14px;margin:12px 0 0">아래 칸에 타이핑하면 타건음이 나요. 키보드 없이 버튼만 눌러도 돼요.</p>
   <textarea id="kbArea" rows="3" style="width:100%;margin-top:10px;border:1px solid #E4E7EE;border-radius:12px;padding:12px;font-size:15px;font-family:inherit" placeholder="여기에 타이핑…"></textarea>
-  <div class="tk-row" style="margin-top:10px">
+  <div class="tk-row" style="margin-top:10px;align-items:center">
     <button class="tk-btn" id="kbTap">🔊 한 번 쳐보기</button>
     <button class="tk-btn gh" id="kbSpace">스페이스바 소리</button>
+    <span class="tk-mono" style="margin-left:auto;font-size:14px;color:#5B6475">타수 <b id="kbCount" style="color:#2563EB;font-size:18px">0</b></span>
   </div>
 </div>
 </div>
@@ -99,9 +100,18 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
     og.gain.setValueAtTime(.0001,c.currentTime);og.gain.exponentialRampToValueAtTime(.5*v,c.currentTime+.004);og.gain.exponentialRampToValueAtTime(.0001,c.currentTime+p.dur*1.4);
     o.connect(og);og.connect(c.destination);o.start();o.stop(c.currentTime+p.dur*1.5);
   }
-  $('kbArea').addEventListener('keydown',function(e){ if(e.key==='Backspace'||e.key.length===1||e.key===' ') hit(e.key===' ') });
-  $('kbTap').addEventListener('click',function(){hit(false)});
-  $('kbSpace').addEventListener('click',function(){hit(true)});
+  var cnt=0;
+  function bump(){ cnt++; $('kbCount').textContent=cnt; }
+  $('kbArea').addEventListener('keydown',function(e){ if(e.key==='Backspace'||e.key.length===1||e.key===' '){ hit(e.key===' '); bump(); } });
+  // 전역: 다른 입력칸이 아니면 어디서 타이핑해도 소리
+  document.addEventListener('keydown',function(e){
+    if(e.target===$('kbArea'))return;
+    var t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Backspace'||e.key.length===1||e.key===' '){ hit(e.key===' '); bump(); }
+  });
+  $('kbTap').addEventListener('click',function(){hit(false);bump()});
+  $('kbSpace').addEventListener('click',function(){hit(true);bump()});
 })();
 </script>
 
