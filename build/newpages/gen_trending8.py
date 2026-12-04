@@ -517,50 +517,82 @@ PAGES.append(dict(slug='big-timer', url='/life/big-timer.html', sec=('생활·�
 # ───────────────────────── 8. 네온사인 간판
 ne_html = BASE + """<div class="tk tk-wrap">
 <div class="tk-card" style="padding:0">
-  <div id="neStage" style="background:#0a0a12;border-radius:18px;padding:40px 20px;text-align:center;min-height:160px;display:flex;align-items:center;justify-content:center">
-    <span id="neText" style="font-size:clamp(34px,10vw,70px);font-weight:800;color:#FF4DA6;font-family:'Noto Sans KR',sans-serif">OPEN</span>
+  <div id="neStage" style="background:#07070d;border-radius:18px;padding:44px 20px;text-align:center;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative">
+    <span id="neText" style="font-size:64px;font-weight:800;color:#FF4DA6;font-family:'Noto Sans KR',sans-serif;line-height:1.15;word-break:keep-all">OPEN</span>
+    <button id="neExit" style="display:none;position:absolute;top:14px;right:14px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer">✕ 닫기</button>
   </div>
 </div>
+<button class="tk-btn" id="neFull" style="width:100%;margin:12px 0;font-size:16px;padding:15px">📱 전체화면 네온 켜기 (폰을 들어 간판처럼)</button>
 <div class="tk-card">
   <div class="tk-row"><input class="tk-in" id="neIn" style="flex:1;min-width:160px" value="OPEN" placeholder="네온 글자 (예: 홍라이프)"></div>
   <div class="tk-row" style="margin-top:10px">
-    <label class="tk-lab">색 <input id="neColor" type="color" value="#FF4DA6" style="width:40px;height:30px;border:0;background:none"></label>
-    <label class="tk-lab">배경 <input id="neBg" type="color" value="#0a0a12" style="width:40px;height:30px;border:0;background:none"></label>
+    <label class="tk-lab">색 <input id="neColor" type="color" value="#FF4DA6" style="width:38px;height:30px;border:0;background:none"></label>
+    <label class="tk-lab">바탕 <input id="neBg" type="color" value="#07070d" style="width:38px;height:30px;border:0;background:none"></label>
     <label class="tk-lab">글꼴
       <select class="tk-sel" id="neFont"><option value="'Noto Sans KR',sans-serif">기본</option><option value="cursive">필기체</option><option value="'Pretendard',sans-serif">프리텐다드</option><option value="monospace">고정폭</option></select>
     </label>
+  </div>
+  <div class="tk-row" style="margin-top:10px">
+    <label class="tk-lab" style="flex:1;min-width:130px">크기 <input id="neSize" type="range" min="28" max="140" value="64" style="flex:1"></label>
+    <label class="tk-lab" style="flex:1;min-width:130px">광량 <input id="neGlow" type="range" min="1" max="5" value="3" step="1" style="flex:1"></label>
+  </div>
+  <div class="tk-row" style="margin-top:10px">
+    <label class="tk-lab">움직임
+      <select class="tk-sel" id="neMove"><option value="flow">흐르기 →</option><option value="sway" selected>흔들기 ↔</option><option value="beat">두근두근</option><option value="none">없음</option></select>
+    </label>
+    <label class="tk-lab">속도 <input id="neSpeed" type="range" min="1" max="5" value="3" step="1" style="width:90px"></label>
+  </div>
+  <div class="tk-row" style="margin-top:10px">
     <label class="tk-lab"><input type="checkbox" id="neFlick"> 깜빡임</label>
+    <label class="tk-lab"><input type="checkbox" id="neVert"> 세로쓰기</label>
+    <span id="neWake" style="font-size:12px;color:#1F9D55"></span>
   </div>
   <div class="tk-row" style="margin-top:12px">
-    <button class="tk-btn" id="neSave">🖼️ 이미지로 저장</button>
-    <button class="tk-btn gh" id="neFull">전체화면</button>
+    <button class="tk-btn gh" id="neSave">🖼️ 정사각 이미지로 저장</button>
   </div>
+  <p style="font-size:12.5px;color:#8A90A0;margin:10px 0 0">💡 전체화면에서 화면이 안 꺼지게 유지돼요(지원 기기). 응원·가게·파티 때 폰을 들어 간판처럼 쓰세요.</p>
 </div>
 </div>"""
 
 ne_js = r"""<script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var el=$('neText');
-  function glow(c){return '0 0 4px #fff,0 0 8px '+c+',0 0 18px '+c+',0 0 32px '+c+',0 0 48px '+c}
+  var el=$('neText'),stage=$('neStage'),wl=null;
+  function glow(c){var n=+$('neGlow').value,p='0 0 4px #fff';for(var i=1;i<=n;i++)p+=','+(i*8)+'px '.replace(' ','')+'0 0 '+(i*8)+'px '+c;return '0 0 4px #fff,0 0 '+(6*n)+'px '+c+',0 0 '+(12*n)+'px '+c+',0 0 '+(20*n)+'px '+c}
   function apply(){
     el.textContent=$('neIn').value||' ';
     el.style.color=$('neColor').value; el.style.textShadow=glow($('neColor').value);
     el.style.fontFamily=$('neFont').value;
-    $('neStage').style.background=$('neBg').value;
-    el.style.animation=$('neFlick').checked?'neflick 1.6s infinite':'none';
+    el.style.fontSize=(document.fullscreenElement?Math.round($('neSize').value*1.9):(+$('neSize').value))+'px';
+    el.style.writingMode=$('neVert').checked?'vertical-rl':'horizontal-tb';
+    stage.style.background=$('neBg').value;
+    var sp=(7-(+$('neSpeed').value)); // 속도 1~5 → 6~2초
+    var mv=$('neMove').value, anims=[];
+    if(mv==='flow') anims.push('neflow '+(sp+1)+'s linear infinite');
+    else if(mv==='sway') anims.push('nesway '+sp+'s ease-in-out infinite');
+    else if(mv==='beat') anims.push('nebeat '+(sp*0.5+0.4).toFixed(2)+'s ease-in-out infinite');
+    if($('neFlick').checked) anims.push('neflick 1.6s infinite');
+    el.style.animation=anims.length?anims.join(','):'none';
   }
-  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}';document.head.appendChild(s)}
-  ['neIn','neColor','neBg','neFont'].forEach(function(id){$(id).addEventListener('input',apply)});
-  $('neFlick').addEventListener('change',apply);
-  $('neFull').addEventListener('click',function(){var s=$('neStage');if(!document.fullscreenElement){(s.requestFullscreen||s.webkitRequestFullscreen).call(s)}else{document.exitFullscreen()}});
+  if(!document.getElementById('nekf')){var s=document.createElement('style');s.id='nekf';s.textContent='@keyframes neflick{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%,82%{opacity:.35}}@keyframes nesway{0%,100%{transform:translateX(-7%) rotate(-2deg)}50%{transform:translateX(7%) rotate(2deg)}}@keyframes nebeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes neflow{0%{transform:translateX(70%)}100%{transform:translateX(-70%)}}#neStage{overflow:hidden}#neStage:fullscreen{min-height:100vh;border-radius:0}';document.head.appendChild(s)}
+  ['neIn','neColor','neBg','neFont','neSize','neGlow','neSpeed'].forEach(function(id){$(id).addEventListener('input',apply)});
+  ['neFlick','neVert','neMove'].forEach(function(id){$(id).addEventListener('change',apply)});
+  async function keepAwake(on){ try{ if(on){ if('wakeLock' in navigator){wl=await navigator.wakeLock.request('screen'); $('neWake').textContent='🔆 화면 유지 켜짐';} } else { if(wl){wl.release();wl=null;} $('neWake').textContent=''; } }catch(e){} }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&document.fullscreenElement) keepAwake(true); });
+  document.addEventListener('fullscreenchange',function(){
+    var fs=!!document.fullscreenElement;
+    $('neExit').style.display=fs?'block':'none';
+    keepAwake(fs); apply();
+  });
+  $('neFull').addEventListener('click',function(){ if(!document.fullscreenElement){(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage)} else {document.exitFullscreen()} });
+  $('neExit').addEventListener('click',function(e){e.stopPropagation();document.exitFullscreen()});
   $('neSave').addEventListener('click',function(){
-    var txt=$('neIn').value||' ', col=$('neColor').value, bg=$('neBg').value;
+    var txt=$('neIn').value||' ', col=$('neColor').value, bg=$('neBg').value, n=+$('neGlow').value;
     var W=1200,H=1200,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
     x.fillStyle=bg;x.fillRect(0,0,W,H);
-    var fs=Math.min(260, W*1.6/Math.max(txt.length,1)); x.font='800 '+fs+"px 'Noto Sans KR',sans-serif";
+    var fs=Math.min(300, W*1.5/Math.max(txt.length,1)); x.font='800 '+fs+"px 'Noto Sans KR',sans-serif";
     x.textAlign='center';x.textBaseline='middle';
-    for(var i=4;i>=1;i--){x.shadowColor=col;x.shadowBlur=i*22;x.fillStyle=col;x.fillText(txt,W/2,H/2);}
+    for(var i=n+2;i>=1;i--){x.shadowColor=col;x.shadowBlur=i*18;x.fillStyle=col;x.fillText(txt,W/2,H/2);}
     x.shadowBlur=6;x.fillStyle='#fff';x.fillText(txt,W/2,H/2);
     var a=document.createElement('a');a.download='neon-'+Date.now()+'.png';a.href=cv.toDataURL('image/png');a.click();
   });
