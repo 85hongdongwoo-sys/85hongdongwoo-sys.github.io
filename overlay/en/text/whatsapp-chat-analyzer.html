@@ -73,7 +73,7 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WhatsApp Chat Analyzer","url":"https://honglife.co.kr/en/text/whatsapp-chat-analyzer.html","description":"Analyze an exported WhatsApp chat in your browser: who texts most, active hours and days, top words and fun awards. Free and private.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Modern browser with JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://honglife.co.kr/en/"},{"@type":"ListItem","position":2,"name":"Text","item":"https://honglife.co.kr/en/text/"},{"@type":"ListItem","position":3,"name":"WhatsApp Chat Analyzer","item":"https://honglife.co.kr/en/text/whatsapp-chat-analyzer.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my chat uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and analyzed entirely in your browser. Nothing is sent to a server, and refreshing the page clears everything."}},{"@type":"Question","name":"How do I export a WhatsApp chat?","acceptedAnswer":{"@type":"Answer","text":"Open the chat, tap the name at the top, choose Export Chat, then Without Media. Save the .txt and upload it here."}},{"@type":"Question","name":"Does it work on iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. Exports from both iPhone and Android are supported, and the tool runs in any modern mobile or desktop browser."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my chat uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and analyzed entirely in your browser. Nothing is sent to a server, nothing is stored, and refreshing the page clears everything from memory."}},{"@type":"Question","name":"How do I export a WhatsApp chat to a .txt file?","acceptedAnswer":{"@type":"Answer","text":"Open the chat, tap the name at the top (iPhone) or the three-dot menu (Android), choose Export Chat then Without Media, and upload the saved .txt file here."}},{"@type":"Question","name":"Can I analyze a WhatsApp group chat?","acceptedAnswer":{"@type":"Answer","text":"Yes. Group chats work the same as one-to-one chats, showing per-person message counts, awards and activity for every participant."}},{"@type":"Question","name":"Does it work on both iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. Exports from both iPhone and Android are supported, and the analyzer runs in any modern mobile or desktop browser."}},{"@type":"Question","name":"Why are photos counted but not shown?","acceptedAnswer":{"@type":"Answer","text":"When you export Without Media, WhatsApp replaces each image or video with a short placeholder line. The tool counts those so you still get an accurate photo and video total without the large files."}},{"@type":"Question","name":"How many messages can it handle?","acceptedAnswer":{"@type":"Answer","text":"Tens of thousands of messages are no problem on a typical phone or computer. Very large multi-year group exports may take a few seconds to parse."}},{"@type":"Question","name":"Why do some names look like phone numbers?","acceptedAnswer":{"@type":"Answer","text":"Names come from your export. Anyone who was not saved as a contact when you exported appears as their phone number instead of a name."}}]}</script>
 </head>
 <body>
 <div class="brandbar"><div class="in"><a class="logo" href="/en/"><img class="mark" src="/assets/brand/symbol-small.svg" width="28" height="28" alt=""><span>HongLife Tools</span></a><nav aria-label="Main categories"><a href="/en/pdf/">PDF</a><a href="/en/image/">Images</a><a href="/en/convert/">Convert</a><a href="/en/text/">Text</a><a href="/en/dev/">Dev</a><a class="srch" href="/en/#search">Find a tool</a></nav></div></div>
@@ -112,31 +112,59 @@
   <div class="wa-toast" id="waToast">Done</div>
 </div>
 
-<section class="card"><h2>What you'll discover</h2>
+<section class="card"><h2>What a WhatsApp chat analyzer actually tells you</h2>
+<p>A chat is thousands of tiny moments, and the numbers behind them say a surprising amount about a friendship, a family group or a work channel. When you upload your exported conversation, this analyzer reads every line locally and turns it into a clear picture of how your group really talks. Here is what it measures and why it's interesting:</p>
 <ul>
-<li><b>Who texts the most</b> — message share per person, at a glance.</li>
-<li><b>When your chat is alive</b> — most active hours of the day and days of the week.</li>
-<li><b>Your group's vocabulary</b> — the words you all use again and again.</li>
-<li><b>Fun awards</b> — Chatterbox 👑, Conversation Starter 🌅, Fast Replier ⚡, Night Owl 🌙, Ghost 🫥.</li>
-<li>Photos, links and the full date range of the conversation.</li>
+<li><b>Messages per person</b> — the single most requested WhatsApp statistic. See exactly who sends the most texts and what share of the conversation each person carries. In couples it settles the “you never text first” debate; in groups it reveals the one or two people holding the whole thing together.</li>
+<li><b>Most active hours and days</b> — a 24‑hour and day‑of‑week breakdown of when your chat comes alive. Late‑night crews, lunchtime office banter and Sunday family check‑ins all have a signature shape.</li>
+<li><b>Most‑used words</b> — the vocabulary that defines your group: inside jokes, nicknames, the emoji‑words and filler everyone leans on. Common stop‑words are filtered out so the list stays meaningful.</li>
+<li><b>Conversation personality awards</b> — lighthearted titles based on real behaviour: <b>Chatterbox</b> (most messages), <b>Conversation Starter</b> (breaks the silence after a long gap most often), <b>Fast Replier</b> (shortest typical reply time), <b>Night Owl</b> (most after‑midnight messages) and <b>Ghost</b> (quietest member).</li>
+<li><b>Reply speed</b> — how quickly each person usually answers, measured from the previous message by someone else, so you can see who keeps the conversation moving.</li>
+<li><b>Photos, media and links</b> — how many images, stickers and links were shared, and the full date range of the conversation from the first message to the last.</li>
 </ul></section>
 
-<section class="card"><h2>Private by design</h2>
-<p>Your messages are personal, so this tool never sends them anywhere. The <b>.txt</b> file is parsed and charted entirely inside your browser using JavaScript — there is no upload, no account, and no tracking of the content. Close or refresh the tab and the data is gone. That also means it works offline once the page has loaded.</p></section>
+<section class="card"><h2>How to export a WhatsApp chat (iPhone and Android)</h2>
+<p>WhatsApp has a built‑in <b>Export Chat</b> feature that saves a conversation as a plain <b>.txt</b> file. You only need the text — choosing “Without Media” keeps the file small while still counting how many photos and videos were sent. Here is the exact path on each platform.</p>
+<h3>On iPhone (iOS)</h3>
+<ol>
+<li>Open the individual or group chat you want to analyze.</li>
+<li>Tap the <b>contact or group name</b> at the top of the screen.</li>
+<li>Scroll down and tap <b>Export Chat</b>.</li>
+<li>Choose <b>Without Media</b>.</li>
+<li>Save the <b>.txt</b> file (to Files, Mail, or anywhere you can reach it) and upload it above.</li>
+</ol>
+<h3>On Android</h3>
+<ol>
+<li>Open the chat, then tap the <b>⋮ (three‑dot) menu</b> in the top‑right.</li>
+<li>Tap <b>More → Export chat</b>.</li>
+<li>Choose <b>Without media</b>.</li>
+<li>Save or share the <b>.txt</b> file to your device and upload it here.</li>
+</ol>
+<p>Very long chats are sometimes split into several .txt files. That's fine — select all of them at once and the analyzer merges them in date order automatically. Everything from this point runs on your device; the files never leave your browser.</p></section>
 
-<section class="card"><h2>Why it's free (and works everywhere)</h2>
-<p>Most chat‑stats apps are paid and locked to one phone platform. This one runs on the open web, so it works the same on <b>iPhone, Android, Windows and Mac</b> — no install, no sign‑up. The page is ad‑supported, which keeps every feature free.</p></section>
+<section class="card"><h2>Group chats, couples and work channels</h2>
+<p>The tool works the same for a two‑person conversation and a 200‑person group. In a <b>couple's chat</b>, the most telling numbers are message balance and reply speed — who texts first and who answers fastest. In a <b>friend or family group</b>, the awards and active‑hours chart are the fun part; you'll quickly spot the ringleader and the night owls. In a <b>work or community group</b>, the per‑person share and most‑used words help you see who drives discussion and what topics dominate. Because names come straight from your export, everyone shows up exactly as they were saved in your contacts at the time.</p></section>
 
-<section class="card"><h2>FAQ</h2>
+<section class="card"><h2>Is it safe? How your privacy is protected</h2>
+<p>Chat history is some of the most personal data you have, so this analyzer is built to never see it. When you select a file, your browser reads it with the standard <b>FileReader</b> API and all parsing, counting and charting happen in JavaScript on your own device. <b>Nothing is uploaded</b>, there is no account, no server receives your messages, and the content is never logged or stored. Close or refresh the tab and the data is gone from memory. Because the work is local, the tool even keeps running if you lose your connection after the page has loaded. If you're still cautious, you can disconnect from the internet before uploading and watch it work offline.</p></section>
+
+<section class="card"><h2>Free, no sign‑up, and works on every device</h2>
+<p>Many chat‑statistics tools are paid apps locked to a single phone platform, or they ask you to upload your conversation to their servers. This one is the opposite: it's <b>completely free</b>, needs <b>no download or sign‑up</b>, and runs in any modern browser — <b>iPhone, Android, Windows, Mac, Linux and tablets</b>. The page is supported by unobtrusive display ads so every feature stays free forever. Bookmark it and it's ready whenever you want to revisit your group's story, like a chat “year in review”.</p></section>
+
+<section class="card"><h2>Frequently asked questions</h2>
 <dl class="pe-faq">
-<dt>Is my chat uploaded anywhere?</dt><dd>No. Everything is analyzed in your browser. Nothing is sent to a server, and refreshing clears it all.</dd>
-<dt>How do I export a WhatsApp chat?</dt><dd>Open the chat, tap the name at the top (iPhone) or the ⋮ menu (Android), choose <b>Export Chat → Without Media</b>, and upload the saved .txt.</dd>
-<dt>Does it work on iPhone and Android?</dt><dd>Yes — exports from both are supported, and the tool runs in any modern browser.</dd>
-<dt>Why are some names odd?</dt><dd>Names come straight from your export (saved contact name or number at the time you exported).</dd>
+<dt>Is my chat uploaded anywhere?</dt><dd>No. The file is read and analyzed entirely in your browser. Nothing is sent to a server, nothing is stored, and refreshing the page clears everything from memory.</dd>
+<dt>How do I export a WhatsApp chat to a .txt file?</dt><dd>Open the chat, tap the name at the top (iPhone) or the ⋮ menu (Android), choose <b>Export Chat → Without Media</b>, then upload the saved .txt here.</dd>
+<dt>Can I analyze a WhatsApp group chat?</dt><dd>Yes. Group chats work the same as one‑to‑one chats — you'll see per‑person message counts, awards and activity for every participant.</dd>
+<dt>Does it work on both iPhone and Android?</dt><dd>Yes. Exports from both iPhone and Android are supported, and the analyzer runs in any modern mobile or desktop browser.</dd>
+<dt>Why are photos counted but not shown?</dt><dd>When you export “Without Media”, WhatsApp replaces each image or video with a short placeholder line. The tool counts those as media so you still get an accurate photo/video total, without the large files.</dd>
+<dt>How many messages can it handle?</dt><dd>Tens of thousands of messages are no problem on a typical phone or computer. Extremely large multi‑year group exports may take a few seconds to parse.</dd>
+<dt>Does it work with languages other than English?</dt><dd>Yes. Message counts, times, awards and charts work in any language. The “most‑used words” list is tuned for English stop‑words but still works elsewhere.</dd>
+<dt>Why do some names look like phone numbers?</dt><dd>Names come from your export. Anyone who wasn't saved as a contact when you exported appears as their phone number instead of a name.</dd>
 </dl></section>
 
 <section class="card"><h2>Sources</h2>
-<p class="cu-src">Parsing is based on WhatsApp's standard “Export chat → Without media” text format for iPhone and Android. HongLife Tools does not receive or store your chat. Results are for fun and reference.</p></section>
+<p class="cu-src">Parsing follows WhatsApp's standard “Export chat → Without media” text format for iPhone and Android, including both the bracketed (iOS) and dash (Android) timestamp styles. HongLife Tools does not receive, transmit or store your chat; all analysis runs locally in your browser. Results are for fun and personal insight.</p></section>
 </main>
 <footer class="site"><div class="in"><div class="fl"><a href="/en/">Home</a><a href="/en/about.html">About</a><a href="/en/privacy.html">Privacy</a><a href="https://honglifecalc.com/en/">HongLife Calculators</a></div>
 <div>HongLife Tools is a free collection of browser-based tools — no sign-up, nothing to install. Files and text you enter are processed in your browser and never uploaded to a server. Results are for reference only, so double-check anything important.</div>
