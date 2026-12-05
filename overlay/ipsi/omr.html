@@ -90,7 +90,7 @@ html.omr-embed .card.tool{border:0;box-shadow:none;padding:0}
 <div class="f"><label for="omr-t">제한 시간(분)</label><input id="omr-t" type="number" inputmode="numeric" min="0" max="600" value="25"></div>
 <button class="btn dl" id="omr-start" style="height:44px">시험 시작 ▶</button>
 </div>
-<div class="omr-pdfbar"><b>문제지</b><label class="btn" for="omr-file">📄 PDF 열기</label><input id="omr-file" type="file" accept="application/pdf" hidden><a class="btn" id="omr-newtab" target="_blank" rel="noopener" hidden>새 탭에서 열기</a><span class="note" id="omr-pdfhint">기출 PDF를 열면 <b>왼쪽에 문제지</b>, <b>오른쪽에 OMR</b>이 같이 떠요. (문제 창이 안 열리면 ‘새 탭에서 열기’)</span></div>
+<div class="omr-pdfbar"><b>문제지</b><label class="btn" for="omr-file">📄 PDF 열기</label><input id="omr-file" type="file" accept="application/pdf" hidden><a class="btn" id="omr-newtab" target="_blank" rel="noopener" hidden>새 탭에서 열기</a><span class="note" id="omr-pdfhint"><b>시험 시작</b>을 누르면 왼쪽에 문제지, 오른쪽에 OMR이 같이 떠요. 기출 PDF만 열면 바로 풀 수 있어요. (문제 창이 안 열리면 ‘새 탭에서 열기’)</span></div>
 <div class="omr-split" id="omr-split">
 <div class="omr-pdf" id="omr-pdfwrap" hidden><div id="omr-canvas" class="omr-canvas"></div><iframe id="omr-frame" title="문제지 PDF" hidden></iframe></div>
 <div id="omr-panel">
@@ -126,7 +126,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script>
 (function(){var $=HL.$;
 var N=20,C=4,timeLeft=0,timer=null,running=false;var CH=['①','②','③','④','⑤'];
-var ans=[];
+var ans=[];var pdfLoaded=false;
 function buildGrid(){N=Math.max(1,Math.min(200,parseInt($('#omr-n').value,10)||20));C=parseInt($('#omr-c').value,10)||4;
  if(ans.length!==N)ans=new Array(N).fill(0);
  var h='';for(var i=1;i<=N;i++){h+='<div class="omr-row" id="orow'+i+'"><span class="qn">'+i+'</span>';
@@ -145,7 +145,13 @@ function start(){buildGrid();var mins=parseInt($('#omr-t').value,10)||0;
   running=true;$('#omr-pause').textContent='일시정지';$('#omr-pause').style.display='';clearInterval(timer);timer=setInterval(tick,1000);}
  else{$('#omr-clock').textContent='시간 제한 없음';$('#omr-clock').style.fontSize='18px';$('#omr-pause').style.display='none';}
  $('#omr-start').textContent='다시 시작 ▶';
- var g=$('#omr-grid');if(g)window.scrollTo({top:g.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});}
+ // 시작하면 문제지 칸도 OMR 옆에 같이 띄운다. 문제가 없으면 기출 PDF 선택창을 바로 연다.
+ openWrap();
+ if(!pdfLoaded){var cv=$('#omr-canvas');cv.hidden=false;$('#omr-frame').hidden=true;
+  cv.innerHTML='<div class="omr-loading" style="text-align:center;line-height:1.7">기출 문제 PDF를 열면 <b>여기에 문제</b>가 떠요.<br>오른쪽 OMR로 바로 풀고 채점하면 돼요.<br><button class="btn" id="omr-pick" style="margin-top:12px;height:42px">📄 기출 PDF 열기</button></div>';
+  var pk=document.getElementById('omr-pick');if(pk)pk.addEventListener('click',function(){$('#omr-file').click();});
+  try{$('#omr-file').click();}catch(e){}}
+ var sp=$('#omr-split')||$('#omr-grid');if(sp)window.scrollTo({top:sp.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});}
 function stop(){running=false;clearInterval(timer);}
 function parseKey(){var toks=$('#omr-key').value.trim().split(/[^0-9]+/).filter(Boolean);var key;
  if(toks.length===N)key=toks.map(Number);
@@ -207,7 +213,7 @@ var PJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';var _pjs=null;
 function loadPjs(){if(_pjs)return _pjs;_pjs=new Promise(function(res,rej){var s=document.createElement('script');s.src=PJS+'pdf.min.js';s.onload=function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PJS+'pdf.worker.min.js';}catch(e){}res(window.pdfjsLib);};s.onerror=rej;document.head.appendChild(s);});return _pjs;}
 function openWrap(){$('#omr-pdfwrap').hidden=false;$('#omr-split').classList.add('has-pdf');}
 function iframeFallback(url){var f=$('#omr-frame');$('#omr-canvas').hidden=true;if(url){f.src=url;f.hidden=false;}$('#omr-pdfhint').textContent='문제 창이 비면 ‘새 탭에서 열기’로 보면서 OMR로 푸세요.';}
-function renderPdf(src,fallbackUrl){openWrap();var wrap=$('#omr-canvas');wrap.hidden=false;$('#omr-frame').hidden=true;wrap.innerHTML='<div class="omr-loading">문제지 불러오는 중…</div>';
+function renderPdf(src,fallbackUrl){pdfLoaded=true;openWrap();var wrap=$('#omr-canvas');wrap.hidden=false;$('#omr-frame').hidden=true;wrap.innerHTML='<div class="omr-loading">문제지 불러오는 중…</div>';
  loadPjs().then(function(lib){return lib.getDocument(src).promise;}).then(function(pdf){wrap.innerHTML='';var chain=Promise.resolve();
   for(var i=1;i<=pdf.numPages;i++){(function(p){chain=chain.then(function(){return pdf.getPage(p).then(function(page){
     var w=(wrap.clientWidth-20)||600;var vp=page.getViewport({scale:1});var sc=Math.min(2,w/vp.width);var v2=page.getViewport({scale:sc});
