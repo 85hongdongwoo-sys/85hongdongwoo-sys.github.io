@@ -352,8 +352,11 @@ def frame(t):
     if t < TA and FIVE and os.environ.get('HOOK') == '1':
         HK = float(os.environ.get('HOOKT', 7.0))
         if t < HK:  # cold open: whole painting appears in a fast time-lapse, with a big hook line
-            u = ease(min(1, t / (HK - 1.2)))
-            pic = painting(T_PAINT0 - 0.5 + (TE - T_PAINT0 + 1) * u, 1 - ease(max(0, (t - (HK - 1.2)) / 1.0)))
+            u = min(1, t / (HK - 0.8))
+            if REAL is not None and u > 0.72:   # finish with our freehand highlights & details, exactly like the end
+                pic = finished_at(ease((u - 0.72) / 0.28)) if u > 0.8 else painting(1e9, 1 - ease((u - 0.72) / 0.08))
+            else:
+                pic = painting(T_PAINT0 - 0.5 + (TE - T_PAINT0 + 1) * ease(min(1, u / 0.72)), 1.0)
             im = base_bg(); im.paste(pic, (0, (H - DH) // 2))
             ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
             od.rectangle((0, H - 230, DW, H), fill=(12, 12, 16, 150))
@@ -557,7 +560,7 @@ def main():
             if FIVE and TC <= t < TF: fr = camlook(fr, t)
             fr.convert('RGB').save(f'p_t{i}.jpg', quality=95)
         return
-    w = writer(os.environ.get('OUT', 'pbn_noaudio.mp4')); N = int(TOTAL * FPS); prev = None
+    w = writer(os.environ.get('OUT', 'pbn_noaudio.mp4')); N = int(float(os.environ.get('UPTO', TOTAL)) * FPS); prev = None
     cuts = [TA, TB, TC, TD, TE, TF] if not (FIVE and os.environ.get('NOAD') == '1') else [TA, TB, TC]
     for n in range(N):
         t = n / FPS; fr = frame(t)
