@@ -10,20 +10,34 @@ import numpy as np
 SITE, OUT = sys.argv[1], sys.argv[2]
 BASE = os.environ.get('SIM_BASE', 'https://honglife.co.kr')
 SKIP_TAGS = {'script', 'style', 'noscript', 'svg', 'nav', 'header', 'footer', 'template', 'button', 'select', 'option'}
+VOID = {'img','br','input','meta','link','hr','source','col','area','base','wbr','embed','track','path','rect','circle','line','polygon','polyline','ellipse','use','stop','g','text','tspan','title','desc','defs','filter','marker','feturbulence','fecolormatrix','feflood','fecomposite','femerge','femergenode'}
+SKIPCLASS = re.compile(r'(catbar|\brel\b|xnav|crumb|breadcrumb|sitemap|related)')  # 메뉴·이동경로·관련도구 등 내비게이션은 내용 아님
 
 
 class Txt(HTMLParser):
     def __init__(self):
-        super().__init__(); self.skip = 0; self.parts = []; self.title = ''; self._t = False
+        super().__init__(); self.tagskip = 0; self.stack = []; self.skipat = None; self.parts = []; self.title = ''; self._t = False
     def handle_starttag(self, tag, a):
-        if tag in SKIP_TAGS: self.skip += 1
         if tag == 'title': self._t = True
+        if tag in SKIP_TAGS: self.tagskip += 1
+        if tag in VOID: return
+        self.stack.append(tag)
+        if self.skipat is None:
+            cls = dict(a).get('class', '') or ''
+            if SKIPCLASS.search(cls): self.skipat = len(self.stack)
+    def handle_startendtag(self, tag, a):
+        pass
     def handle_endtag(self, tag):
-        if tag in SKIP_TAGS and self.skip: self.skip -= 1
         if tag == 'title': self._t = False
+        if tag in SKIP_TAGS and self.tagskip: self.tagskip -= 1
+        if tag in VOID: return
+        if tag in self.stack:
+            while self.stack:
+                if self.stack.pop() == tag: break
+        if self.skipat is not None and len(self.stack) < self.skipat: self.skipat = None
     def handle_data(self, d):
         if self._t: self.title += d
-        elif not self.skip: self.parts.append(d)
+        elif self.tagskip == 0 and self.skipat is None: self.parts.append(d)
 
 
 def page_text(path):
