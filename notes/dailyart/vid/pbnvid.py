@@ -19,7 +19,7 @@ def RECIPE(parts, brand):
 SH, SW = LB.shape
 # ---------- display layer ----------
 FIVE = os.environ.get('FIVE') == '1'
-s = (min((1920 - int(os.environ.get('PANEL', 270))) / SW, 1080 / SH) if os.environ.get('FILL') == '1' else max(min(int(os.environ.get('PANW', 1660)) / SW, 1.12 * 1080 / SH), min(1080 / SH, 1600 / SW))) if FIVE else min(1000 / SH, 1356 / SW); DH = int(round(SH * s)); DW = int(round(SW * s))
+s = (max((1920 - int(os.environ.get('PANEL', 220))) / SW, 1080 / SH) if os.environ.get('FILL') == '1' else max(min(int(os.environ.get('PANW', 1660)) / SW, 1.12 * 1080 / SH), min(1080 / SH, 1600 / SW))) if FIVE else min(1000 / SH, 1356 / SW); DH = int(round(SH * s)); DW = int(round(SW * s))
 yy = (np.arange(DH) / s).astype(int).clip(0, SH - 1); xx = (np.arange(DW) / s).astype(int).clip(0, SW - 1)
 L = LB[yy][:, xx]
 edge = np.zeros_like(L, bool); edge[1:, :] |= L[1:, :] != L[:-1, :]; edge[:, 1:] |= L[:, 1:] != L[:, :-1]
@@ -264,6 +264,35 @@ def side_text(img, lines, x0=None):
     d = ImageDraw.Draw(img)
     for (txt, f, col, y) in lines: d.text((x0 or 0, y), txt, font=f, fill=col)
 
+
+_BLOBS = {}
+def paint_blob(col, w, h, seed=0):
+    """A squeezed-out dollop of acrylic paint: irregular glossy blob with a curl, shadow and highlight."""
+    key = (tuple(col), w, h, seed)
+    if key in _BLOBS: return _BLOBS[key]
+    S = 3; W2, H2 = w * S, h * S
+    rng = np.random.default_rng(seed + 7)
+    yy, xx = np.mgrid[0:H2, 0:W2].astype(np.float32)
+    cx, cy = W2 * 0.5, H2 * 0.54
+    ang = np.arctan2((yy - cy) / (H2 * 0.40), (xx - cx) / (W2 * 0.46)); rr = np.hypot((yy - cy) / (H2 * 0.40), (xx - cx) / (W2 * 0.46))
+    rad = 0.86 + sum(rng.uniform(0.03, 0.08) * np.sin(k * ang + rng.uniform(0, 6.28)) for k in (2, 3, 5))
+    m = np.clip((rad - rr) * 18, 0, 1)
+    # little peak / curl on top (where the tube was lifted)
+    px, py = cx + W2 * rng.uniform(-0.12, 0.12), cy - H2 * 0.30
+    m = np.maximum(m, np.clip((1 - np.hypot((xx - px) / (W2 * 0.12), (yy - py) / (H2 * 0.16))) * 6, 0, 1))
+    hgt = ndimage.gaussian_filter(m, S * 3)
+    gy, gx = np.gradient(hgt); shade = np.clip(-(gx * 0.8 + gy) * 60, -1, 1)
+    c = np.array(col, np.float32)
+    img = c * (1 + 0.22 * shade[..., None]) 
+    spec = np.clip((shade - 0.55) * 3, 0, 1) * (hgt > 0.5)
+    img = img * (1 - spec[..., None] * 0.7) + 255 * spec[..., None] * 0.7
+    a = m * 255
+    rgba = np.dstack([img.clip(0, 255), a]).astype(np.uint8)
+    im = Image.fromarray(rgba, 'RGBA').resize((w, h), Image.LANCZOS)
+    sh = Image.fromarray((ndimage.gaussian_filter(m, S * 2.5) * 70).astype(np.uint8)).resize((w, h), Image.LANCZOS)
+    out = Image.new('RGBA', (w + 6, h + 8), (0, 0, 0, 0)); out.paste(Image.new('RGBA', (w, h), (60, 45, 30, 255)), (4, 6), sh)
+    out.alpha_composite(im, (0, 0)); _BLOBS[key] = out; return out
+
 SKETCH = None
 def frame(t):
     if t < TA and FIVE and os.environ.get('HOOK') == '1':
@@ -352,7 +381,7 @@ def frame(t):
             if a <= 0: continue
             x = x0 + (i // rows) * cw; y = 160 + (i % rows) * rh
             dr.text((x + 34, y + rh * 0.4), str(i + 1), font=BOLD(26), fill=INK, anchor='rm')
-            dr.rounded_rectangle((x + 44, y + 4, x + cw - 14, y + rh - 14), 8, fill=tuple(int(v) for v in PAL[i]))
+            im.alpha_composite(paint_blob(tuple(int(v) for v in PAL[i]), int(cw - 52), int(rh - 10), i), (int(x + 40), int(y)))
         return im
     if t < TD:  # colour key
         lt = t - TC; im = base_bg(); dr = ImageDraw.Draw(im)
@@ -396,12 +425,15 @@ def frame(t):
         else: dr.text((x0, 185), ('Light first' if cur is None or ORDER.index(cur) < NC / 3 else 'Mid tones' if ORDER.index(cur) < NC * 2 / 3 else 'Dark last'), font=SER(38), fill=INK)
         if cur is not None:
             k = ORDER.index(cur) + 1; col = tuple(int(v) for v in PAL[cur])
-            dr.rounded_rectangle((x0, 300, x0 + min(360, PW), 470), 16, fill=col)
+            im.alpha_composite(paint_blob(col, min(360, PW), 170, cur), (x0, 300))
             dr.text((x0, 500), f'Colour {cur + 1}', font=BOLD(46 if not FIVE else 38), fill=INK)
-            f1 = fit_text(dr, NAMES[cur][0], BOLD, 28, PW, 14); dr.text((x0, 565), 'Liquitex BASICS', font=REG(22), fill=(110, 110, 120)); dr.text((x0, 593), NAMES[cur][0], font=f1, fill=INK)
-            f2 = fit_text(dr, NAMES[cur][1], BOLD, 28, PW, 14); dr.text((x0, 645), 'W&N Galeria', font=REG(22), fill=(110, 110, 120)); dr.text((x0, 673), NAMES[cur][1], font=f2, fill=INK)
-            dr.text((x0, 760), f'{k} / {NC}', font=BOLD(36), fill=(176, 110, 40))
-            _bw = min(360, PW); _py = 815; dr.rounded_rectangle((x0, _py, x0 + _bw, _py + 14), 7, fill=(210, 204, 194))
+            _y = 565
+            for _lab, _nm in (('Liquitex BASICS', NAMES[cur][0]), ('W&N Galeria', NAMES[cur][1])):
+                dr.text((x0, _y), _lab, font=REG(22), fill=(110, 110, 120)); _y += 28
+                for _l in wrap(dr, _nm, BOLD(24), PW)[:3]: dr.text((x0, _y), _l, font=BOLD(24), fill=INK); _y += 30
+                _y += 14
+            _ky = max(760, _y + 16); dr.text((x0, _ky), f'{k} / {NC}', font=BOLD(36), fill=(176, 110, 40))
+            _bw = min(360, PW); _py = _ky + 55; dr.rounded_rectangle((x0, _py, x0 + _bw, _py + 14), 7, fill=(210, 204, 194))
             dr.rounded_rectangle((x0, _py, x0 + int(_bw * k / NC), _py + 14), 7, fill=(176, 110, 40))
         return im
     if t < TF:  # lines fade, finished
