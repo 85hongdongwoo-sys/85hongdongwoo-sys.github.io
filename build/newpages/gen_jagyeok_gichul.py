@@ -34,14 +34,21 @@ def _jong_section(j):
         for rlabel, subs in rounds.items():
             chips = []
             for sub, info in subs.items():
-                arr = info['a'] if isinstance(info, dict) else info
-                t = info.get('t', 60) if isinstance(info, dict) else 60
+                d = info if isinstance(info, dict) else {'a': info}
+                arr = d.get('a') or []
+                t = d.get('t', 60)
+                pdf = d.get('pdf', '')
                 key = ''.join(str(x) for x in arr)
-                n = len(arr)
-                chips.append(
-                    '<a class="btn omr-solve" data-n="%d" data-c="%d" data-t="%d" data-key="%s" '
-                    'data-name="%s %s %s" title="공식 정답 세팅됨 · 풀고 마킹하면 바로 채점">%s<i>%d문항</i></a>'
-                    % (n, c, t, key, name, rlabel, sub, sub, n))
+                n = len(arr) if arr else int(d.get('n', 0))
+                # 정답이 세팅된 과목 → 입력 없이 바로 채점 / 아직이면 → 시험지 자동으로 띄우고 직접 채점
+                graded = bool(arr)
+                attrs = 'data-n="%d" data-c="%d" data-t="%d" data-name="%s %s %s"' % (n, c, t, name, rlabel, sub)
+                if key:
+                    attrs += ' data-key="%s"' % key
+                if pdf:
+                    attrs += ' data-pdf="%s"' % pdf
+                tip = '공식 정답 세팅됨 · 풀고 마킹하면 바로 채점' if graded else '시험지가 바로 떠요 · 정답 입력해 채점'
+                chips.append('<a class="btn omr-solve" %s title="%s">%s<i>%d문항</i></a>' % (attrs, tip, sub, n))
             blocks.append('<div class="gm-rd"><h4>%s</h4><div class="gm-chips">%s</div></div>' % (rlabel, ''.join(chips)))
         rd_html = ''.join(blocks)
     else:
@@ -83,7 +90,7 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 </section>""", """<script>
 (function(){var d=document.getElementById('omr-dock');if(!d)return;var fr=document.getElementById('omr-dock-frame');
 document.querySelectorAll('.omr-solve').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
-var p=new URLSearchParams();p.set('embed','1');['n','c','t','key','name'].forEach(function(k){if(a.dataset[k])p.set(k,a.dataset[k]);});
+var p=new URLSearchParams();p.set('embed','1');['n','c','t','key','name','pdf'].forEach(function(k){if(a.dataset[k])p.set(k,a.dataset[k]);});
 fr.src='/ipsi/omr.html?'+p.toString();d.hidden=false;d.scrollIntoView({behavior:'smooth',block:'start'});});});
 var x=document.getElementById('omr-dock-x');if(x)x.addEventListener('click',function(){d.hidden=true;fr.src='about:blank';});})();
 </script>""")
