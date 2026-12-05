@@ -341,7 +341,7 @@ ${rel.length ? `<div class="sh"><h2>${t.related}</h2></div><div class="masonry">
 
 function productCard(p, lang) {
   const c = p[lang];
-  return `<a class="pcard" href="${L(lang, '/shop/' + p.slug)}"><div class="pimg"><img src="${(lang === 'ko' && p.imgKo) || p.img}" alt="${esc(c.name)}" loading="lazy"></div><b>${esc(c.name)}</b><span>${esc(c.short)}</span><em>$${p.price}</em></a>`;
+  return `<a class="pcard" href="${L(lang, '/shop/' + p.slug)}"><div class="pimg"><img src="${p.card ? ((lang === 'ko' && p.cardKo) || p.card) : ((lang === 'ko' && p.imgKo) || p.img)}" alt="${esc(c.name)}" loading="lazy"></div><b>${esc(c.name)}</b><span>${esc(c.short)}</span><em>$${p.price}</em></a>`;
 }
 
 // ---------- artist stories ----------
@@ -684,9 +684,9 @@ function product(lang, env, slug) {
 <figure class="big"><img src="${(lang === 'ko' && p.imgKo) || p.img}" alt="${esc(c.name)}"></figure><div class="meta"><span class="lbl">${t.instant}</span><h1>${esc(c.name)}</h1>
 ${c.body.map((x) => `<p>${esc(x)}</p>`).join('')}<h2 class="h3">${t.whatYouGet}</h2><ul class="ul">${c.get.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <div class="buy">${buy}</div>${edUrl ? `<a class="pill ghost tryed" href="${edUrl}">${lang === 'ko' ? '편집기에서 미리 꾸며 보기 →' : 'Try it in the editor →'}</a><p class="small">${lang === 'ko' ? '구매 전에도 무료로 꾸며 볼 수 있어요. 구매하면 워터마크 없는 300dpi 파일로 받아요.' : 'Design for free before you buy. After purchase, download watermark-free 300 dpi files.'}</p>` : ''}</div></div>${(p.gallery || []).length ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px">${p.gallery.map((g, i) => `<img src="${g}" alt="${esc(c.name)} ${i + 2}" loading="lazy" style="width:100%;height:auto;border-radius:6px;background:var(--soft)">`).join('')}</div>` : ''}${(c.faq || []).length ? `<div class="narrow" style="margin:40px auto 0"><h2 class="h3">${lang === 'ko' ? '자주 묻는 질문' : 'Frequently asked questions'}</h2>${c.faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}</section>`;
-  const prod = { '@context': 'https://schema.org', '@type': 'Product', name: c.name, image: [p.img, ...(p.gallery || [])].map((x) => 'https://arttripstudio.com' + x), description: c.short, brand: { '@type': 'Brand', name: 'Arttrip Studio' }, offers: { '@type': 'Offer', price: p.price, priceCurrency: 'USD', url: 'https://arttripstudio.com' + L(lang, '/shop/' + p.slug), availability: link ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
+  const prod = { '@context': 'https://schema.org', '@type': 'Product', name: c.name, image: [(lang === 'ko' && p.imgKo) || p.img, ...(p.gallery || [])].map((x) => 'https://arttripstudio.com' + x), description: c.short, brand: { '@type': 'Brand', name: 'Arttrip Studio' }, offers: { '@type': 'Offer', price: p.price, priceCurrency: 'USD', url: 'https://arttripstudio.com' + L(lang, '/shop/' + p.slug), availability: link ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
   const jsonld = (c.faq || []).length ? [prod, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : prod;
-  return html(layout(lang, { title: `${c.name} — ${t.site}`, desc: c.short, path: '/shop/' + p.slug, body, img: p.img, jsonld }));
+  return html(layout(lang, { title: `${c.name} — ${t.site}`, desc: c.short, path: '/shop/' + p.slug, body, img: (lang === 'ko' && p.imgKo) || p.img, jsonld }));
 }
 function pricing(lang, env) {
   const t = T[lang];
