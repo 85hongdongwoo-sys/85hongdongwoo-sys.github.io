@@ -720,7 +720,7 @@ export async function pkPage(lang, env, slug, h) {
   const FAQ = XQ.concat(P.faq.filter(([q]) => !XQ.some((x) => x[0] === q)));
   const tabs = [['pd-about', tx('Details', '상품 설명', '商品説明')], [inside || pbnKey ? 'pd-inside' : '', tx('What’s inside', '구성', '内容')], ['pd-use', tx('How to use', '사용 방법', '使い方')], [(P.tips || []).length ? 'pd-print' : '', tx('Printing', '인쇄', '印刷')], ['pd-faq', tx('FAQ', '자주 묻는 질문', 'よくある質問')], [more.length ? 'pd-more' : '', tx('More products', '다른 상품', '他の商品')]].filter((x) => x[0]);
   const detail = `<nav class="pdtabs" aria-label="${esc(tx('Product sections', '상품 정보', '商品情報'))}">${tabs.map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join('')}</nav>
-<div class="pdd"><section class="pdh" id="pd-about"><span class="lbl">${esc(k[lang])}</span><h2>${esc(P.tag || c.name)}</h2><p class="nm">${esc(c.name)}</p><div class="chp">${P.chips.map((x) => `<span>${esc(x)}</span>`).join('')}</div></section>
+<div class="pdd"><section class="pdh" id="pd-about"><span class="lbl">${esc(k[lang])}</span><h2>${esc(P.tag || c.name)}</h2><p class="nm">${esc(c.name)}</p><div class="chp">${P.chips.map((x) => `<span>${esc(x)}</span>`).join('')}</div></section>${promoVid(it.s, it.k, lang)}
 <section class="lead">${about.map((x) => /^## /.test(x) ? `<h3>${esc(x.slice(3))}</h3>` : `<p>${esc(x)}</p>`).join('')}</section>
 ${bigHtml}
 ${inside || pbnKey ? `<section id="pd-inside"><h3>${esc(insideTitle)}</h3>${inside}${pbnKey}</section>` : ''}
@@ -850,4 +850,13 @@ export async function pkSeason(lang, env, kind, h) {
   const title = xmas ? tx('Christmas Printables — Kids Activities, Party Games, Gift Tags & Wall Art', '크리스마스 인쇄물 — 아이 활동지·파티 게임·선물 태그·벽걸이 그림', 'クリスマスのプリント — こどものアクティビティ・パーティーゲーム・ギフトタグ・ウォールアート')
     : tx('New Year 2027 Printables — Goal Planners, Party Games, Kids Activities & Calendars', '2027 새해 인쇄물 — 목표 플래너·파티 게임·아이 활동지·달력', '2027年 新年のプリント — 目標プランナー・パーティーゲーム・こどもの活動・カレンダー');
   return html(layout(lang, { title: `${title} — ${t.site}`, desc: intro.slice(0, 155), path: xmas ? '/christmas' : '/new-year', body, jaReady: true }));
+}
+
+// Short animated promo clip shown on coloring-book / large-print product pages (no ad end card; files in public/v/).
+export function promoVid(slug, kind, lang) {
+  const s = String(slug || '');
+  const v = /large-print/.test(s) ? 'seniors' : (kind === 'kids' || /coloring-book-for-kids|christmas-story-coloring/.test(s)) ? 'kids' : '';
+  if (!v) return '';
+  const h = lang === 'ko' ? '영상으로 미리 보기' : lang === 'ja' ? '動画で見る' : 'See it in action';
+  return `<section class="pvid" style="margin:28px auto 8px;text-align:center"><h3 style="margin:0 0 12px">${h}</h3><video src="/v/promo-${v}.mp4?v=1" poster="/v/promo-${v}.jpg?v=1" controls playsinline muted loop autoplay preload="metadata" style="display:block;margin:0 auto;width:100%;max-width:340px;aspect-ratio:9/16;height:auto;border-radius:18px;background:#111;box-shadow:0 10px 30px rgba(40,40,110,.18)"></video></section>`;
 }
