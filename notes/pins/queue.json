@@ -1,78 +1,6 @@
 {
   "queue": [
     {
-      "book": "unicorn",
-      "id": "u16",
-      "title": "Magic Forest",
-      "fact": "Some mushrooms glow in the dark.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m16",
-      "title": "Big Wave Jump",
-      "fact": "Most ocean waves are made by the wind.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w16",
-      "title": "Snowplow",
-      "fact": "Snowplows push snow off the road so cars can drive safely.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s16",
-      "title": "Shooting Star",
-      "fact": "Shooting stars are tiny space rocks burning up high in the air.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u17",
-      "title": "Carousel Ride",
-      "fact": "Carousels have been around for more than 300 years.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m17",
-      "title": "Seashell Harp",
-      "fact": "Sound travels about four times faster in water than in air.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
       "book": "winter",
       "id": "w17",
       "title": "Snow Angels",
@@ -1041,6 +969,36 @@
       "book": "space",
       "id": "s15",
       "date": "2026-12-04"
+    },
+    {
+      "book": "unicorn",
+      "id": "u16",
+      "date": "2026-12-05"
+    },
+    {
+      "book": "mermaid",
+      "id": "m16",
+      "date": "2026-12-05"
+    },
+    {
+      "book": "winter",
+      "id": "w16",
+      "date": "2026-12-05"
+    },
+    {
+      "book": "space",
+      "id": "s16",
+      "date": "2026-12-05"
+    },
+    {
+      "book": "unicorn",
+      "id": "u17",
+      "date": "2026-12-05"
+    },
+    {
+      "book": "mermaid",
+      "id": "m17",
+      "date": "2026-12-05"
     }
   ]
 }
