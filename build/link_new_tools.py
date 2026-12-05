@@ -30,6 +30,7 @@ TOOLS = {
     'bigtimer':  ('/life/big-timer.html', '큰 타이머·스톱워치', '전체화면 카운트다운·알림음'),
     'neon':      ('/image/neon-sign.html', '네온사인 간판 만들기', '네온 글자 → 정사각 이미지 저장'),
     'kakao':     ('/life/kakao-chat-analysis.html', '카톡 대화 분석기', '단톡방 통계·수다왕, 무료·전 기기'),
+    'notepad':   ('/life/online-notepad.html', '온라인 메모장', '자동저장·여러 메모·찾기바꾸기, 무료'),
 }
 
 # 유입 많은 기존 도구(주제 적합) → 걸어 줄 새 도구들
@@ -69,6 +70,8 @@ TARGETS = {
     'test/love-style.html':        ['kakao'],
     'test/attachment.html':        ['kakao'],
     'test/conflict.html':          ['kakao'],
+    'life/big-timer.html':         ['notepad'],
+    'life/keyboard-asmr.html':     ['notepad'],
 }
 
 H2 = '함께 쓰면 좋은 기록·집중 도구'

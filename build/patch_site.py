@@ -566,6 +566,7 @@ MOVED = [('driver', '/driver/', '드라이버 다운로드 모음', '프린터·
          ('life', '/life/big-timer.html', '전체화면 큰 타이머·스톱워치', '크게 보이는 카운트다운·스톱워치, 알림음', '타이머 스톱워치 큰 타이머 전체화면 타이머 온라인 타이머 요리 타이머 카운트다운 스톱워치 온라인 3분 타이머 인터벌 타이머', '생활·행정'),
          ('image', '/image/neon-sign.html', '네온사인 간판 만들기', '네온 글자 생성, 색·글꼴·깜빡임, 정사각 이미지 저장', '네온사인 네온 글자 네온사인 만들기 네온 간판 네온 효과 글자 네온사인 제작 가게 네온 네온 이미지 네온 텍스트', '이미지·디자인'),
          ('life', '/life/kakao-chat-analysis.html', '카톡 대화 분석기', '단톡방 통계 — 사람별·시간대·키워드·수다왕, 무료', '카톡 대화 분석 카톡 분석기 단톡방 분석 카카오톡 대화 분석 오픈채팅 분석 대화 내보내기 분석 카톡 통계 채팅 분석기 단톡방 통계 수다왕 누가 말 많이', '생활·행정'),
+         ('life', '/life/online-notepad.html', '온라인 메모장', '자동저장 웹 메모장 — 여러 메모·찾기바꾸기·다크모드, 무료', '온라인 메모장 웹 메모장 간단 메모 메모장 자동저장 인터넷 메모장 노트패드 메모 사이트 임시 메모 글자수 메모 다크모드 메모장', '생활·행정'),
          ('driver', '/driver/hp.html', 'HP 프린터 드라이버 다운로드 (삼성 프린터 포함)', '공식 사이트에서 받기 + 설치 6단계 그림', 'HP 프린터 드라이버 HP 드라이버 다운로드 삼성 프린터 드라이버 HP 복합기 드라이버 HP Smart', '드라이버'),
          ('driver', '/driver/nvidia.html', '엔비디아 그래픽 드라이버 다운로드', 'Game Ready·Studio, NVIDIA App 자동 업데이트', '엔비디아 드라이버 NVIDIA 드라이버 지포스 드라이버 그래픽 드라이버 RTX 드라이버 Game Ready Studio NVIDIA App', '드라이버'),
          ('driver', '/driver/amd.html', 'AMD 라데온·라이젠 칩셋 드라이버 다운로드', 'Auto-Detect 자동 감지 설치, 제품별 바로가기', 'AMD 드라이버 라데온 드라이버 Radeon 드라이버 라이젠 칩셋 드라이버 Adrenalin', '드라이버'),
@@ -754,7 +755,7 @@ if _en:
 
 # ── 영어 글로벌 도구(/en/) 사이트맵 (overlay, 2026-12-05) ──
 p = os.path.join(root, 'sitemap.xml'); s = open(p, encoding='utf-8').read()
-_eng = [u for u in ('/en/text/whatsapp-chat-analyzer.html', '/en/wheel-of-names.html', '/en/typing-speed-test.html', '/en/reaction-time-test.html')
+_eng = [u for u in ('/en/text/whatsapp-chat-analyzer.html', '/en/wheel-of-names.html', '/en/typing-speed-test.html', '/en/reaction-time-test.html', '/en/online-notepad.html')
         if os.path.exists(os.path.join(root, u.lstrip('/'))) and f'honglife.co.kr{u}<' not in s]
 if _eng:
     open(p, 'w', encoding='utf-8').write(s.replace('</urlset>', ''.join(f'<url><loc>https://honglife.co.kr{u}</loc><lastmod>2026-12-05</lastmod></url>\n' for u in _eng) + '</urlset>', 1)); print('sitemap + en global', len(_eng))
