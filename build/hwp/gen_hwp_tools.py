@@ -599,8 +599,8 @@ def page(p):
     sec.append('<h3>참고한 자료</h3><ul class="src">' + (p.get('src') or '<li><a href="https://www.hancom.com/support/downloadCenter/hwpOwpml" rel="noopener" target="_blank">한글과컴퓨터 — 한글 문서 파일 형식 공개</a> — HWP 5.0·HWPX(OWPML) 형식 문서</li>'
                '<li><a href="https://github.com/edwardkim/rhwp" rel="noopener" target="_blank">rhwp (MIT)</a> — 브라우저용 한글 문서 엔진, 0.8.7 사용</li>') + '</ul></section>')
     faq = '<section class="card faq"><h2>자주 묻는 질문</h2>' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in p['faq']) + '</section>'
-    rel = p.get('rel') or ('<section class="card rel"><h2>다른 한글(HWP) 도구</h2><ul>' + ''.join(
-        f'<li><a href="{u}"><b>{t}</b><span>{d}</span></a></li>' for u, t, d in HWP_TOOLS if u != url) + '</ul></section>')
+    rel = p.get('rel') or ('<nav class="card rel" aria-label="다른 도구 바로가기"><h2>다른 한글(HWP) 도구</h2><ul>' + ''.join(
+        f'<li><a href="{u}"><b>{t}</b><span>{d}</span></a></li>' for u, t, d in HWP_TOOLS if u != url) + '</ul></nav>')
     warn = f'<div class="warn">{p["warn"]}</div>' if p['warn'] else ''
     main = (f'<main class="wrap wide">\n<header class="top"><p class="crumb"><a href="/">홈</a> › <a href="{securl}">{secname}</a>{p.get("crumb3", " › 한글(HWP)")}</p>'
             f'<h1>{p["h1"]}</h1><p class="lead">{p["lead"]}</p>{"" if p.get("nosafe") else SAFE}</header>\n{warn}{tool_html}\n' + ''.join(sec) + faq + rel + '\n</main>')
