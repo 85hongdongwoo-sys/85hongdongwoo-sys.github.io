@@ -19,7 +19,7 @@ def RECIPE(parts, brand):
 SH, SW = LB.shape
 # ---------- display layer ----------
 FIVE = os.environ.get('FIVE') == '1'
-s = max(min(int(os.environ.get('PANW', 1660)) / SW, 1.12 * 1080 / SH), min(1080 / SH, 1600 / SW)) if FIVE else min(1000 / SH, 1356 / SW); DH = int(round(SH * s)); DW = int(round(SW * s))
+s = (min((1920 - int(os.environ.get('PANEL', 270))) / SW, 1080 / SH) if os.environ.get('FILL') == '1' else max(min(int(os.environ.get('PANW', 1660)) / SW, 1.12 * 1080 / SH), min(1080 / SH, 1600 / SW))) if FIVE else min(1000 / SH, 1356 / SW); DH = int(round(SH * s)); DW = int(round(SW * s))
 yy = (np.arange(DH) / s).astype(int).clip(0, SH - 1); xx = (np.arange(DW) / s).astype(int).clip(0, SW - 1)
 L = LB[yy][:, xx]
 edge = np.zeros_like(L, bool); edge[1:, :] |= L[1:, :] != L[:-1, :]; edge[:, 1:] |= L[:, 1:] != L[:, :-1]
@@ -88,14 +88,27 @@ mn = np.nan_to_num(np.array(mn, np.float32)); mx = np.nan_to_num(np.array(mx, np
 REL = (RELS - mn[RID]) / np.maximum(1, (mx - mn)[RID])
 _pm = ndimage.gaussian_filter(np.random.default_rng(21).random((DH, DW)).astype(np.float32), 22); _pm = (_pm - _pm.mean()) / _pm.std()
 PATCH = np.clip(_pm * 1.2 - 0.8, 0, 1)   # irregular patches where brush texture shows
+TEXK = float(os.environ.get('TEXK', 1))
+if TEXK > 1: PATCH = np.clip(PATCH + 0.55, 0, 1)
 SHADE = SHADE * PATCH
-TEXT = TARGET * (1 + 0.012 * SHADE[..., None] + 0.025 * np.minimum(SHADE, 0)[..., None])
+TEXT = TARGET * (1 + 0.012 * TEXK * SHADE[..., None] + 0.025 * TEXK * np.minimum(SHADE, 0)[..., None])
 # raised paint edges: each patch casts a soft shadow down-right onto its neighbour, light rim up-left
 _e = EDGEW.astype(np.float32)
 _sh = ndimage.gaussian_filter(np.roll(np.roll(_e, 2, 0), 2, 1), 1.2); _hl = ndimage.gaussian_filter(np.roll(np.roll(_e, -1, 0), -1, 1), 0.8)
 _em = np.clip(_pm * 1.2 - 0.6, 0, 1)
 TEXT = TEXT * (1 - 0.08 * min(1, 0.8 / SOFT) * (np.clip(_sh * 2.2, 0, 1) * _em)[..., None]) + 5 * np.clip(_hl * 1.5, 0, 1)[..., None]
 
+CANV = float(os.environ.get('CANVAS', 0))
+if CANV > 0:  # linen canvas weave showing through the paint (like a real stretched canvas)
+    _P = 4.0
+    _jx = xxg + 0.8 * np.sin(yyg / 53.0); _jy = yyg + 0.8 * np.sin(xxg / 47.0)
+    _thr_v = np.abs(np.sin(np.pi * _jx / _P)); _thr_h = np.abs(np.sin(np.pi * _jy / _P))   # vertical / horizontal threads
+    _over = ((np.floor(_jx / _P) + np.floor(_jy / _P)) % 2).astype(np.float32)           # which thread is on top
+    _wv = _over * _thr_v + (1 - _over) * _thr_h - 0.64
+    _wv = _wv + 0.25 * ndimage.gaussian_filter(np.random.default_rng(5).normal(0, 1, _wv.shape).astype(np.float32), 0.8)
+    _wv = ndimage.gaussian_filter(_wv, 0.5).astype(np.float32)
+    WEAVE = (1 + CANV * 0.10 * _wv)[..., None]
+    TEXT = TEXT * WEAVE; WHITE = WHITE * WEAVE
 CENT = ndimage.center_of_mass(np.ones_like(RID), RID, range(nr))
 DURS = 0.55
 
@@ -253,6 +266,37 @@ def side_text(img, lines, x0=None):
 
 SKETCH = None
 def frame(t):
+    if t < TA and FIVE and os.environ.get('HOOK') == '1':
+        HK = float(os.environ.get('HOOKT', 7.0))
+        if t < HK:  # cold open: whole painting appears in a fast time-lapse, with a big hook line
+            u = ease(min(1, t / (HK - 1.2)))
+            pic = painting(T_PAINT0 - 0.5 + (TE - T_PAINT0 + 1) * u, 1 - ease(max(0, (t - (HK - 1.2)) / 1.0)))
+            im = base_bg(); im.paste(pic, (0, (H - DH) // 2))
+            ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+            od.rectangle((0, H - 230, DW, H), fill=(12, 12, 16, 150))
+            hk = os.environ.get('HOOKTXT', ''); fz = fit_text(od, hk, BOLD, 72, DW - 120, 40)
+            od.text((60, H - 175), hk, font=fz, fill=(255, 255, 255))
+            od.text((62, H - 85), os.environ.get('HOOKSUB', 'Paint it with me in 5 minutes'), font=MED(36), fill=(240, 196, 92))
+            a = ease(min(1, t / 0.6)); ov.putalpha(ov.getchannel('A').point(lambda v: int(v * a)))
+            im.alpha_composite(ov); dr = ImageDraw.Draw(im); x0 = DW + 24
+            dr.text((x0, 380), 'DAILY ART', font=BOLD(24), fill=(176, 110, 40))
+            for i, l in enumerate(wrap(dr, TITLE, SER(36), W - x0 - 20)): dr.text((x0, 420 + i * 44), l, font=SER(36), fill=INK)
+            return im
+        if t < TA - 5:  # finished painting slowly zooming while the story starts
+            z = 1.0 + 0.06 * ease((t - HK) / (TA - 5 - HK))
+            im = base_bg(); im.paste(zoom_img(FIN, z, size=(DW, DH)), (0, (H - DH) // 2))
+        else:  # dissolve back to the blank numbered sketch
+            a2 = ease((t - (TA - 5)) / 4.0)
+            im = base_bg(); im.paste(Image.blend(zoom_img(FIN, 1.06, size=(DW, DH)), SKETCH.convert('RGB'), a2), (0, (H - DH) // 2))
+        dr = ImageDraw.Draw(im); x0 = DW + 24; PW = W - x0 - 20; y = 300
+        for l in wrap(dr, HEAD, BOLD(20), PW): dr.text((x0, y), l, font=BOLD(20), fill=(176, 110, 40)); y += 28
+        y += 18
+        for l in wrap(dr, TITLE, SER(40), PW): dr.text((x0, y), l, font=SER(40), fill=INK); y += 48
+        y += 18
+        for l in wrap(dr, ARTIST, MED(24), PW): dr.text((x0, y), l, font=MED(24), fill=(90, 90, 100)); y += 32
+        y += 24
+        for l in ['Acrylic', 'paint by numbers', f'{NC} colours']: dr.text((x0, y), l, font=REG(22), fill=(110, 110, 120)); y += 30
+        return im
     if t < TA and FIVE and os.environ.get('NOAD') == '1':  # title: sketch big on the left, words in the side panel
         im = base_bg(); im.paste(SKETCH, (0, (H - DH) // 2)); dr = ImageDraw.Draw(im); x0 = DW + 24; PW = W - x0 - 20
         y = 300
@@ -411,7 +455,7 @@ def main():
         for i, t in enumerate([float(x) for x in os.environ.get('TT', '3,8,13,20,30,50,58,63').split(',')]):
             fr = frame(t)
             if FIVE and TC <= t < TF: fr = camlook(fr, t)
-            fr.convert('RGB').save(f'p_t{i}.jpg')
+            fr.convert('RGB').save(f'p_t{i}.jpg', quality=95)
         return
     w = writer(os.environ.get('OUT', 'pbn_noaudio.mp4')); N = int(TOTAL * FPS); prev = None
     cuts = [TA, TB, TC, TD, TE, TF] if not (FIVE and os.environ.get('NOAD') == '1') else [TA, TB, TC]
