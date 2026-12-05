@@ -2,6 +2,7 @@ import json, os, math
 import numpy as np
 from scipy import ndimage
 from common import *
+from PIL import ImageFilter
 
 PV = os.environ.get('PV', 'pv'); d = json.load(open(PV + '.json')); LB = np.load(PV + '_lbl.npy')
 PAL = np.array([p['rgb'] for p in d['paints']], np.float32)
@@ -98,6 +99,10 @@ _sh = ndimage.gaussian_filter(np.roll(np.roll(_e, 2, 0), 2, 1), 1.2); _hl = ndim
 _em = np.clip(_pm * 1.2 - 0.6, 0, 1)
 TEXT = TEXT * (1 - 0.08 * min(1, 0.8 / SOFT) * (np.clip(_sh * 2.2, 0, 1) * _em)[..., None]) + 5 * np.clip(_hl * 1.5, 0, 1)[..., None]
 
+DEEP = float(os.environ.get('DEEP', 0))
+if DEEP > 0:  # wider value range: darker darks, slightly brighter lights
+    _v = (TEXT / 255.0).clip(0, 1)
+    TEXT = 255 * np.clip((_v ** (1 + 0.22 * DEEP)) * (1 + 0.05 * DEEP), 0, 1)
 CANV = float(os.environ.get('CANVAS', 0))
 if CANV > 0:  # linen canvas weave showing through the paint (like a real stretched canvas)
     _P = 4.0
@@ -110,6 +115,37 @@ if CANV > 0:  # linen canvas weave showing through the paint (like a real stretc
     WEAVE = (1 + CANV * 0.10 * _wv)[..., None]
     TEXT = TEXT * WEAVE; WHITE = WHITE * WEAVE
 CENT = ndimage.center_of_mass(np.ones_like(RID), RID, range(nr))
+# order in which the outline 'draws itself': region by region, each traced around its centre
+_cen = np.array([c if np.all(np.isfinite(c)) else (0, 0) for c in CENT], np.float32)
+_rord = np.random.default_rng(17).random(nr).astype(np.float32)
+_cy = _cen[RID, 0]; _cx = _cen[RID, 1]
+_ang = (np.arctan2(yyg - _cy, xxg - _cx) / (2 * np.pi) + 0.5).astype(np.float32)
+DRAWT = (_rord[RID] * 0.86 + _ang * 0.12).astype(np.float32)
+REAL = None
+if os.environ.get('SRCIMG'):
+    _src = Image.open(os.environ['SRCIMG']).convert('RGB').resize((SW, SH), Image.LANCZOS)
+    SRCD = np.asarray(_src, np.float32)[yy][:, xx]
+    _lv = (SRCD / 255.0).clip(0, 1); SRCC = 255 * np.clip((_lv ** (1 + 0.25 * max(1, DEEP))) * 1.06, 0, 1)   # deeper, crisper values
+    _det = SRCD - ndimage.gaussian_filter(SRCD, (2.5, 2.5, 0))                                       # fine detail (sharpness)
+    _lum = SRCD.mean(2); _hi = np.clip((_lum - np.percentile(_lum, 88)) / 25.0, 0, 1)                 # highlights
+    REAL = 0.45 * TEXT + 0.55 * SRCC + 1.1 * _det
+    REAL = REAL * (1 + 0.010 * TEXK * SHADE[..., None]) + 40 * _hi[..., None]
+    if CANV > 0: REAL = REAL * (1 + 0.5 * (WEAVE - 1))
+    REAL = REAL.clip(0, 255)
+    _fz = ndimage.gaussian_filter(np.random.default_rng(23).random((DH, DW)).astype(np.float32), 9); _fz = (_fz - _fz.min()) / (_fz.max() - _fz.min())
+    FINT = (0.7 * _fz + 0.3 * (yyg / DH)).astype(np.float32)   # order in which finishing strokes go on
+def finished_at(p):
+    if REAL is None: return Image.fromarray(TEXT.clip(0, 255).astype(np.uint8))
+    a = np.clip((p * 1.25 - FINT) * 6, 0, 1)[..., None]
+    return Image.fromarray((TEXT * (1 - a) + REAL * a).clip(0, 255).astype(np.uint8))
+def sketch_at(p, num_a=1.0):
+    on = (DRAWT < p).astype(np.float32)
+    e = edge.astype(np.float32) * on
+    img = WHITE * (1 - e[..., None]) + 55 * e[..., None]
+    nm = (NUM * np.clip((p - DRAWT - 0.08) * 8, 0, 1) * num_a)[..., None]
+    img = img * (1 - nm) + 70 * nm
+    return Image.fromarray(img.clip(0, 255).astype(np.uint8))
+
 DURS = 0.55
 
 HANDS = []
@@ -267,31 +303,49 @@ def side_text(img, lines, x0=None):
 
 _BLOBS = {}
 def paint_blob(col, w, h, seed=0):
-    """A squeezed-out dollop of acrylic paint: irregular glossy blob with a curl, shadow and highlight."""
+    """A fresh dollop of acrylic squeezed from the tube: round, glossy, with a little tip on top."""
     key = (tuple(col), w, h, seed)
     if key in _BLOBS: return _BLOBS[key]
-    S = 3; W2, H2 = w * S, h * S
+    S = 4; W2, H2 = w * S, h * S
     rng = np.random.default_rng(seed + 7)
     yy, xx = np.mgrid[0:H2, 0:W2].astype(np.float32)
-    cx, cy = W2 * 0.5, H2 * 0.54
-    ang = np.arctan2((yy - cy) / (H2 * 0.40), (xx - cx) / (W2 * 0.46)); rr = np.hypot((yy - cy) / (H2 * 0.40), (xx - cx) / (W2 * 0.46))
-    rad = 0.86 + sum(rng.uniform(0.03, 0.08) * np.sin(k * ang + rng.uniform(0, 6.28)) for k in (2, 3, 5))
-    m = np.clip((rad - rr) * 18, 0, 1)
-    # little peak / curl on top (where the tube was lifted)
-    px, py = cx + W2 * rng.uniform(-0.12, 0.12), cy - H2 * 0.30
-    m = np.maximum(m, np.clip((1 - np.hypot((xx - px) / (W2 * 0.12), (yy - py) / (H2 * 0.16))) * 6, 0, 1))
-    hgt = ndimage.gaussian_filter(m, S * 3)
-    gy, gx = np.gradient(hgt); shade = np.clip(-(gx * 0.8 + gy) * 60, -1, 1)
+    cx, cy = W2 * 0.5, H2 * 0.58; rx, ry = W2 * 0.40, H2 * 0.36
+    ang = np.arctan2((yy - cy) / ry, (xx - cx) / rx); rr = np.hypot((yy - cy) / ry, (xx - cx) / rx)
+    rad = 1 + 0.035 * np.sin(3 * ang + rng.uniform(0, 6.3)) + 0.02 * np.sin(5 * ang + rng.uniform(0, 6.3))
+    m = np.clip((rad - rr) * 14, 0, 1)
+    tx = cx + rx * rng.uniform(-0.25, 0.25); ty = cy - ry * 0.95          # the little tip where the tube lifted
+    tip = np.clip((1 - np.hypot((xx - tx) / (rx * 0.30), (yy - ty) / (ry * 0.55))) * 5, 0, 1) * (yy < cy)
+    m = np.maximum(m, tip)
+    hgt = ndimage.gaussian_filter(m, S * 2.2) ** 0.8
+    hgt = hgt + 0.035 * np.sin(rr * 16 + ang * 1.5 + rng.uniform(0, 6.3)) * np.clip(m - 0.3, 0, 1) * (rr < 0.85)   # squeeze ridges
+    gy, gx = np.gradient(hgt); shade = np.clip(-(gx * 0.7 + gy) * 55, -1, 1)
     c = np.array(col, np.float32)
-    img = c * (1 + 0.22 * shade[..., None]) 
-    spec = np.clip((shade - 0.55) * 3, 0, 1) * (hgt > 0.5)
-    img = img * (1 - spec[..., None] * 0.7) + 255 * spec[..., None] * 0.7
-    a = m * 255
-    rgba = np.dstack([img.clip(0, 255), a]).astype(np.uint8)
+    img = c * (1 + 0.28 * shade[..., None]) * (0.9 + 0.1 * hgt[..., None])
+    hx, hy = cx - rx * 0.35, cy - ry * 0.35                                  # glossy highlight
+    spec = np.clip(1 - np.hypot((xx - hx) / (rx * 0.28), (yy - hy) / (ry * 0.18)), 0, 1) ** 1.5 * (m > 0.9)
+    spec = np.maximum(spec, np.clip((shade - 0.6) * 2.5, 0, 1) * 0.6 * (m > 0.9))
+    img = img * (1 - spec[..., None] * 0.8) + 255 * spec[..., None] * 0.8
+    rgba = np.dstack([img.clip(0, 255), m * 255]).astype(np.uint8)
     im = Image.fromarray(rgba, 'RGBA').resize((w, h), Image.LANCZOS)
-    sh = Image.fromarray((ndimage.gaussian_filter(m, S * 2.5) * 70).astype(np.uint8)).resize((w, h), Image.LANCZOS)
-    out = Image.new('RGBA', (w + 6, h + 8), (0, 0, 0, 0)); out.paste(Image.new('RGBA', (w, h), (60, 45, 30, 255)), (4, 6), sh)
+    sh = Image.fromarray((ndimage.gaussian_filter(m, S * 3) * 80).astype(np.uint8)).resize((w, h), Image.LANCZOS)
+    out = Image.new('RGBA', (w + 8, h + 10), (0, 0, 0, 0)); out.paste(Image.new('RGBA', (w, h), (40, 40, 50, 255)), (5, 8), sh)
     out.alpha_composite(im, (0, 0)); _BLOBS[key] = out; return out
+
+_PAL_IMG = {}
+def palette_bg(im):
+    """White plastic palette in the side panel, like a real paint palette."""
+    x0 = DW + 10; w = W - x0 - 10
+    if w not in _PAL_IMG:
+        h = H - 20; rng = np.random.default_rng(3)
+        a = np.full((h, w), 246, np.float32)
+        st = ndimage.gaussian_filter(rng.normal(0, 1, (h, w)).astype(np.float32), (1.2, 14))   # faint smeared streaks
+        a += st / (np.abs(st).max() + 1e-6) * 7
+        a += np.linspace(4, -6, w)[None, :]
+        p = Image.fromarray(np.stack([a, a, a + 2], 2).clip(0, 255).astype(np.uint8)).convert('RGBA')
+        mk = Image.new('L', (w, h), 0); ImageDraw.Draw(mk).rounded_rectangle((0, 0, w - 1, h - 1), 18, fill=255); p.putalpha(mk)
+        sh = Image.new('RGBA', (w + 16, h + 16), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((8, 10, w + 6, h + 8), 18, fill=(0, 0, 0, 45))
+        sh = sh.filter(ImageFilter.GaussianBlur(6)); sh.alpha_composite(p, (2, 0)); _PAL_IMG[w] = sh
+    im.alpha_composite(_PAL_IMG[w], (x0 - 2, 6))
 
 SKETCH = None
 def frame(t):
@@ -309,22 +363,18 @@ def frame(t):
             a = ease(min(1, t / 0.6)); ov.putalpha(ov.getchannel('A').point(lambda v: int(v * a)))
             im.alpha_composite(ov); dr = ImageDraw.Draw(im); x0 = DW + 24
             dr.text((x0, 380), 'DAILY ART', font=BOLD(24), fill=(176, 110, 40))
-            for i, l in enumerate(wrap(dr, TITLE, SER(36), W - x0 - 20)): dr.text((x0, 420 + i * 44), l, font=SER(36), fill=INK)
+            for i, l in enumerate(wrap(dr, TITLE, SER(30), W - x0 - 20)): dr.text((x0, 420 + i * 38), l, font=SER(30), fill=INK)
             return im
-        if t < TA - 5:  # finished painting slowly zooming while the story starts
-            z = 1.0 + 0.06 * ease((t - HK) / (TA - 5 - HK))
-            im = base_bg(); im.paste(zoom_img(FIN, z, size=(DW, DH)), (0, (H - DH) // 2))
-        else:  # dissolve back to the blank numbered sketch
-            a2 = ease((t - (TA - 5)) / 4.0)
-            im = base_bg(); im.paste(Image.blend(zoom_img(FIN, 1.06, size=(DW, DH)), SKETCH.convert('RGB'), a2), (0, (H - DH) // 2))
+        p = ease(min(1, (t - HK) / max(1, TA - HK - 1.0)))
+        im = base_bg(); im.paste(sketch_at(p * 1.12), (0, (H - DH) // 2))
         dr = ImageDraw.Draw(im); x0 = DW + 24; PW = W - x0 - 20; y = 300
-        for l in wrap(dr, HEAD, BOLD(20), PW): dr.text((x0, y), l, font=BOLD(20), fill=(176, 110, 40)); y += 28
+        for l in wrap(dr, HEAD, BOLD(17), PW): dr.text((x0, y), l, font=BOLD(17), fill=(176, 110, 40)); y += 24
         y += 18
-        for l in wrap(dr, TITLE, SER(40), PW): dr.text((x0, y), l, font=SER(40), fill=INK); y += 48
+        for l in wrap(dr, TITLE, SER(30), PW): dr.text((x0, y), l, font=SER(30), fill=INK); y += 38
         y += 18
-        for l in wrap(dr, ARTIST, MED(24), PW): dr.text((x0, y), l, font=MED(24), fill=(90, 90, 100)); y += 32
+        for l in wrap(dr, ARTIST, MED(20), PW): dr.text((x0, y), l, font=MED(20), fill=(90, 90, 100)); y += 27
         y += 24
-        for l in ['Acrylic', 'paint by numbers', f'{NC} colours']: dr.text((x0, y), l, font=REG(22), fill=(110, 110, 120)); y += 30
+        for l in ['Acrylic', 'paint by numbers', f'{NC} colours']: dr.text((x0, y), l, font=REG(19), fill=(110, 110, 120)); y += 26
         return im
     if t < TA and FIVE and os.environ.get('NOAD') == '1':  # title: sketch big on the left, words in the side panel
         im = base_bg(); im.paste(SKETCH, (0, (H - DH) // 2)); dr = ImageDraw.Draw(im); x0 = DW + 24; PW = W - x0 - 20
@@ -347,6 +397,14 @@ def frame(t):
         od.text((90, H - 150), f'{ARTIST} · acrylic paint-by-number pattern · {NC} colours', font=MED(34), fill=(220, 220, 225))
         a = ease(min(1, t / 0.8)); ov.putalpha(ov.getchannel('A').point(lambda v: int(v * a)))
         im.alpha_composite(ov); return im
+    if t < TC and FIVE and os.environ.get('HOOK') == '1':  # big numbered outline, slow zoom into the numbers
+        lt = t - TA; z = 1.0 + 0.9 * ease(lt / (TC - TA))
+        im = base_bg(); im.paste(zoom_img(SKETCH, z, 0.42, 0.5, size=(DW, DH)), (0, (H - DH) // 2))
+        dr = ImageDraw.Draw(im); x0 = DW + 24; PW = W - x0 - 20
+        dr.text((x0, 300), 'STEP 1', font=BOLD(22), fill=(176, 110, 40))
+        for i, l in enumerate(['Print the', 'numbered', 'outline']): dr.text((x0, 334 + i * 38), l, font=SER(30), fill=INK)
+        for i, l in enumerate(['A4 · US Letter', 'A3 · A2', '', 'Every area has', 'a colour number']): dr.text((x0, 470 + i * 28), l, font=MED(19), fill=(100, 100, 110))
+        return im
     if t < TB:  # printed sheet
         lt = t - TA; im = base_bg(); z = 1.0 + 0.04 * ease(lt / (TB - TA))
         sh = zoom_img(SHEET, z) if z > 1 else SHEET
@@ -371,17 +429,17 @@ def frame(t):
         dr.text((x0, 300), 'STEP 2', font=BOLD(30), fill=(176, 110, 40))
         for i, l in enumerate(['Every area', 'has a colour', 'number']): dr.text((x0, 345 + i * 64), l, font=SER(58), fill=INK)
         return im
-    if t < TD and FIVE:  # colour key beside the big outline
-        lt = t - TC; im = base_bg(); im.paste(painting(-1), (0, (H - DH) // 2)); dr = ImageDraw.Draw(im)
-        x0 = DW + 24; PW = W - x0 - 20
-        dr.text((x0, 60), 'STEP 3', font=BOLD(26), fill=(176, 110, 40)); dr.text((x0, 92), 'Colour key', font=SER(40), fill=INK)
-        rows = (NC + 1) // 2; rh = min(78, (H - 200) / rows); cw = PW / 2
+    if t < TD and FIVE:  # colour key: paint squeezed onto a palette
+        lt = t - TC; im = base_bg(); im.paste(painting(-1), (0, (H - DH) // 2)); palette_bg(im); dr = ImageDraw.Draw(im)
+        x0 = DW + 30; PW = W - x0 - 24
+        dr.text((x0, 40), 'STEP 3', font=BOLD(22), fill=(176, 110, 40)); dr.text((x0, 68), 'Colour key', font=SER(32), fill=INK)
+        ncl = 2; rows = (NC + ncl - 1) // ncl; rh = min(118, (H - 140) / rows); cw = PW / ncl; bs = int(min(cw * 0.72, rh * 0.68))
         for i in range(NC):
             a = ease((lt - i * 0.35) / 0.4)
             if a <= 0: continue
-            x = x0 + (i // rows) * cw; y = 160 + (i % rows) * rh
-            dr.text((x + 34, y + rh * 0.4), str(i + 1), font=BOLD(26), fill=INK, anchor='rm')
-            im.alpha_composite(paint_blob(tuple(int(v) for v in PAL[i]), int(cw - 52), int(rh - 10), i), (int(x + 40), int(y)))
+            x = x0 + (i // rows) * cw; y = 125 + (i % rows) * rh
+            dr.text((x + cw / 2, y + 2), str(i + 1), font=BOLD(20), fill=INK, anchor='mt')
+            im.alpha_composite(paint_blob(tuple(int(v) for v in PAL[i]), bs, bs, i), (int(x + cw / 2 - bs / 2), int(y + 26)))
         return im
     if t < TD:  # colour key
         lt = t - TC; im = base_bg(); dr = ImageDraw.Draw(im)
@@ -403,6 +461,7 @@ def frame(t):
     if t < TE:  # painting
         hs = hand_at(t); tq = t if os.environ.get('TL', '0') != '1' else TD + math.floor((t - TD) / 0.2) * 0.2
         im = base_bg()
+        if FIVE: palette_bg(im)
         if hs: pic, hl = hand_frame(hs, t)
         else: pic = painting(tq)
         if FIVE: im.paste(pic, (0, (H - DH) // 2))
@@ -425,7 +484,7 @@ def frame(t):
         else: dr.text((x0, 185), ('Light first' if cur is None or ORDER.index(cur) < NC / 3 else 'Mid tones' if ORDER.index(cur) < NC * 2 / 3 else 'Dark last'), font=SER(38), fill=INK)
         if cur is not None:
             k = ORDER.index(cur) + 1; col = tuple(int(v) for v in PAL[cur])
-            im.alpha_composite(paint_blob(col, min(360, PW), 170, cur), (x0, 300))
+            _bs = min(150, PW - 20); im.alpha_composite(paint_blob(col, _bs, _bs, cur), (x0 + (PW - _bs) // 2, 290))
             dr.text((x0, 500), f'Colour {cur + 1}', font=BOLD(46 if not FIVE else 38), fill=INK)
             _y = 565
             for _lab, _nm in (('Liquitex BASICS', NAMES[cur][0]), ('W&N Galeria', NAMES[cur][1])):
@@ -436,22 +495,31 @@ def frame(t):
             _bw = min(360, PW); _py = _ky + 55; dr.rounded_rectangle((x0, _py, x0 + _bw, _py + 14), 7, fill=(210, 204, 194))
             dr.rounded_rectangle((x0, _py, x0 + int(_bw * k / NC), _py + 14), 7, fill=(176, 110, 40))
         return im
+    if t < TF and REAL is not None and FIVE:  # finishing touches: highlights & sharp details (not in the pattern)
+        lt = t - TE; la = 1 - ease(lt / 1.5)
+        pic = painting(1e9, la) if lt < 1.5 else finished_at(ease((lt - 1.5) / (TF - TE - 2.5)))
+        im = base_bg(); im.paste(pic, (0, (H - DH) // 2))
+        dr = ImageDraw.Draw(im); x0 = DW + 24
+        dr.text((x0, 360), 'STEP 5', font=BOLD(22), fill=(176, 110, 40))
+        for i, l in enumerate(['Finishing', 'touches']): dr.text((x0, 394 + i * 38), l, font=SER(30), fill=INK)
+        for i, l in enumerate(['Highlights and', 'sharp details,', 'freehand —', 'not in the', 'pattern']): dr.text((x0, 490 + i * 27), l, font=MED(19), fill=(100, 100, 110))
+        return im
     if t < TF:  # lines fade, finished
         lt = t - TE; im = base_bg(); la = 1 - ease(lt / 2.0)
         pic = painting(1e9, la)
         if FIVE: im.paste(pic, (0, (H - DH) // 2))
         else: shadow_paste(im, pic, 60, (H - DH) // 2)
         dr = ImageDraw.Draw(im); x0 = DW + (24 if FIVE else 130)
-        dr.text((x0, 380), 'FINISHED', font=BOLD(30), fill=(176, 110, 40))
-        for i, l in enumerate(['Same colours', 'as the colour key'] if not FIVE else ['Same', 'colours as', 'the key']): dr.text((x0, 425 + i * 58), l, font=SER(50 if not FIVE else 38), fill=INK)
+        dr.text((x0, 380), 'FINISHED', font=BOLD(30 if not FIVE else 24), fill=(176, 110, 40))
+        for i, l in enumerate(['Same colours', 'as the colour key'] if not FIVE else ['Same', 'colours as', 'the key']): dr.text((x0, 425 + i * (58 if not FIVE else 44)), l, font=SER(50 if not FIVE else 30), fill=INK)
         return im
     # end card
     if FIVE and os.environ.get('NOAD') == '1':
-        im = base_bg(); im.paste(painting(1e9, 0.0), (0, (H - DH) // 2))
+        im = base_bg(); im.paste(finished_at(9) if REAL is not None else painting(1e9, 0.0), (0, (H - DH) // 2))
         dr = ImageDraw.Draw(im); x0 = DW + 24
         dr.text((x0, 380), 'THANK YOU', font=BOLD(26), fill=(176, 110, 40))
-        for i, l in enumerate(['for painting', 'with me']): dr.text((x0, 425 + i * 52), l, font=SER(38), fill=INK)
-        for i, l in enumerate(['See you next', 'time on', 'Daily art']): dr.text((x0, 560 + i * 40), l, font=MED(26), fill=(110, 110, 120))
+        for i, l in enumerate(['for painting', 'with me']): dr.text((x0, 425 + i * 44), l, font=SER(30), fill=INK)
+        for i, l in enumerate(['See you next', 'time on', 'Daily art']): dr.text((x0, 540 + i * 34), l, font=MED(22), fill=(110, 110, 120))
         return im
     lt = t - TF; im = base_bg()
     _fs = min(0.92, 1120 / DW, 860 / DH) if FIVE else 0.92; fin = FIN.resize((int(DW * _fs), int(DH * _fs)), Image.LANCZOS)

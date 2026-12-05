@@ -4,10 +4,12 @@ from scipy.signal import resample_poly
 SR=44100; TOTAL=309
 d={k:sf.read(f'{P}_{k}.wav') for k in ['intro','about','sheet','key','life1','light1','colour1','love','colour2','life4','colour3','finish','outro']}
 dur={k:len(a)/sr for k,(a,sr) in d.items()}
-T={'intro':0.9}; T['about']=T['intro']+dur['intro']+0.7
-T['sheet']=max(40.5,T['about']+dur['about']+0.6); T['key']=max(64.5,T['sheet']+dur['sheet']+0.6)
+import os
+TA,TB,TC,TD,TE,TF,TT=(float(x) for x in os.environ.get('T5','36,58,66,86,282,292,308').split(','))
+T={'intro':0.4 if TA<30 else 0.9}; T['about']=T['intro']+dur['intro']+(0.3 if TA<30 else 0.7)
+T['sheet']=max(TA+(0.8 if TA<30 else 4.5),T['about']+dur['about']+0.6); T['key']=max(TC-1.5,T['sheet']+dur['sheet']+0.6)
 paint=['life1','light1','colour1','love','colour2','life4','colour3']
-t0,t1=84.0,276.5; gap=(t1-t0-sum(dur[k] for k in paint))/(len(paint)-1)
+t0,t1=max(TD-2,T['key']+dur['key']+0.8),TE-5.5; gap=(t1-t0-sum(dur[k] for k in paint))/(len(paint)-1)
 t=t0
 for k in paint: T[k]=t; t+=dur[k]+gap
 T['finish']=280.6; T['outro']=292.8
