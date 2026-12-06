@@ -18,22 +18,35 @@ const esc0 = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 
 // ---------- products ----------
 // set true once every product has its sample images (then pages are indexed and listed in the sitemap)
-export const CUSTOM_READY = false;
+export const CUSTOM_READY = true; // products are indexed once they have sample images (c.imgs)
 export const CUSTOM = [
   {
     s: 'custom-paint-by-numbers-from-photo', p: 8.9, days: 1, rev: 2, photos: [1, 3], ic: '🎨',
+    imgs: [['/custom/pbn-photo-1.jpg', 'Your photo turned into a numbered paint-by-numbers pattern'], ['/custom/pbn-photo-2.jpg', 'Easy 12, medium 24 or detailed 36 colours from the same photo'], ['/custom/pbn-photo-3.jpg', 'Numbered outline, colour key with mixing notes and finished-look preview']],
     name: 'Custom Paint by Numbers from Your Photo',
     short: 'Send a photo of your pet, family or favourite place — get a printable paint-by-numbers pattern made from it.',
     kw: 'custom paint by numbers from photo, personalized paint by numbers, pet portrait paint by numbers, photo to paint by numbers printable',
     opts: [['level', 'Difficulty', ['Easy — 12 colours, big areas', 'Medium — 24 colours', 'Detailed — 36 colours']], ['paper', 'Paper size', ['US Letter', 'A4', 'A3 / 11×17 poster']]],
     inc: ['Numbered outline page (print and paint on paper or trace onto canvas)', 'Colour key with mixing notes for each number', 'Finished-look preview to paint against', 'Two difficulty versions if you are unsure — just ask', 'Print-ready PDF + PNG files'],
     better: ['Every pattern is checked by hand: tiny specks merged, faces and eyes kept clear', 'Free preview before the final files, and 2 revisions included', 'US Letter, A4 and A3 in one order'],
+
+    seo: [
+      ['Pet portrait paint by numbers', 'Dogs, cats, horses, rabbits — pets are the most popular custom paint-by-numbers subject. We keep the eyes, nose and fur direction readable so the finished painting still looks like your pet, not a blur of shapes. Close-up photos where the face fills the frame give the best result.'],
+      ['Family, couple and wedding photos', 'Faces need more care than landscapes, so we merge tiny shadow specks on skin and keep clear outlines around eyes and smiles. Pick “Detailed — 36 colours” for adult portraits and “Medium” for group photos.'],
+      ['Houses, travel and landscape photos', 'A photo of your home, a favourite beach or a holiday street turns into a relaxing pattern with large sky and water areas. These work well even at “Easy — 12 colours”.'],
+      ['Printable pattern vs. a boxed kit', 'Boxed custom kits ship a pre-printed canvas and paint pots and usually cost $25–$40 plus shipping. Our printable pattern is a digital file: you print it at home or at a print shop, trace it onto canvas if you like, and use paints you already own — and you can print it again as often as you like for your family.'],
+      ['What you need to paint it', 'Acrylic or gouache paints (a basic 12–24 tube set is enough — the colour key tells you what to mix), a few small brushes, and paper or canvas. Coloured pencils and markers also work on the paper print.'],
+    ],
     faq: [
       ['What photo works best?', 'A sharp, well-lit photo where the subject fills most of the frame. Phone photos are fine. Avoid heavy filters, very dark photos or tiny faces in a crowd.'],
       ['Do I get paint or a canvas?', 'No — this is a digital, printable pattern. Print it at home or at a print shop, or trace it onto canvas. Any acrylic, gouache or even coloured pencils work.'],
       ['How long does it take?', 'You get a preview within 1 business day after payment. Final files follow as soon as you approve.'],
       ['Can I change the colours or detail?', 'Yes. Two revisions are included — for example fewer colours, a brighter background or a different crop.'],
       ['Who owns the finished pattern?', 'It is for your personal use and gifts. You keep all rights to your photo; we only use it to make your pattern.'],
+      ['Can I paint it on canvas?', 'Yes. Print the outline at the size you want and trace it onto canvas with a light box or window, or have a print shop print the outline directly onto canvas.'],
+      ['Can I get a Procreate or iPad version?', 'Yes — ask in your order chat and we add a transparent PNG line layer you can import into Procreate or any drawing app.'],
+      ['Can you remove a background or combine two pets?', 'Simple background clean-ups are included. Combining several photos into one scene counts as one revision; just describe it in the notes.'],
+      ['Is my photo kept private?', 'Yes. Only you and the designer see your order page. Uploaded photos are deleted automatically 60 days after upload.'],
     ],
   },
   {
@@ -89,6 +102,7 @@ const CSS = `<style>
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:24px}
 .ccard{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid #e6e8f2;border-radius:18px;color:#1b1b3a;text-decoration:none;transition:transform .2s,box-shadow .2s}.ccard:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(27,27,58,.08)}
 .ccard .ic{font-size:34px}.ccard b{font-size:18px;line-height:1.3}.ccard span{color:#4a4a66;font-size:15px}.ccard em{font-style:normal;font-weight:700;color:#3730a3;margin-top:auto}
+.gal{margin:18px 0 6px}.gal .main{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid #e6e8f2;display:block}.gal .th{display:flex;gap:10px;margin-top:10px}.gal .th button{padding:0;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer;width:86px;height:86px;overflow:hidden}.gal .th button.on{border-color:#4f46e5}.gal .th img{width:100%;height:100%;object-fit:cover;display:block}
 .cpd{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start;margin-top:18px}
 .cbox{position:sticky;top:90px;border:1px solid #e6e8f2;border-radius:18px;padding:22px;background:#fff}
 .cbox .pr{font:700 30px Inter,sans-serif}.cbox .meta{display:flex;gap:14px;flex-wrap:wrap;color:#4a4a66;font-size:14px;margin:6px 0 14px}
@@ -116,7 +130,7 @@ export function customHub(lang, h) {
   const { layout, html, L } = h;
   const body = `${CSS}<div class="cu"><p class="crumb"><a href="${L(lang, '/')}">Home</a> › Made for you</p>
 <h1>Made for you — custom printables</h1><p class="lede">Personal designs made from your photos, names and event details. Order in a minute, see a preview in your private order page, ask for changes in the chat, then download print-ready files. No calls, no app to install.</p>
-<div class="cgrid">${CUSTOM.map((c) => `<a class="ccard" href="${L(lang, '/custom/' + c.s)}"><span class="ic" aria-hidden="true">${c.ic}</span><b>${esc0(c.name)}</b><span>${esc0(c.short)}</span><em>From $${c.p.toFixed(2)} · preview in ${c.days} business day${c.days > 1 ? 's' : ''}</em></a>`).join('')}</div>
+<div class="cgrid">${CUSTOM.map((c) => `<a class="ccard" href="${L(lang, '/custom/' + c.s)}">${c.imgs ? `<img src="${c.imgs[0][0]}" alt="" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px">` : `<span class="ic" aria-hidden="true">${c.ic}</span>`}<b>${esc0(c.name)}</b><span>${esc0(c.short)}</span><em>From $${c.p.toFixed(2)} · preview in ${c.days} business day${c.days > 1 ? 's' : ''}</em></a>`).join('')}</div>
 <section class="csec"><h2>How custom orders work</h2><div class="steps">${STEPS.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div></section></div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Custom printables made for you', url: 'https://arttripstudio.com/custom', hasPart: CUSTOM.map((c) => ({ '@type': 'Service', name: c.name, url: 'https://arttripstudio.com/custom/' + c.s })) };
   return html(layout(lang, { title: 'Custom Printables Made for You — Photo Paint by Numbers, Name Coloring Books, Logos, Invitations', desc: 'Order custom printables: paint by numbers from your photo, personalized coloring books, logo + business card bundles and printable invitations. Preview first, revisions included.', path: '/custom', body, jsonld: ld, noindex: !CUSTOM_READY }));
@@ -135,15 +149,16 @@ ${opts}${ph}<label for="nt">${c.s.includes('coloring') ? 'Name, age and favourit
 <label class="chk"><input type="checkbox" name="terms" required> I understand this is a custom digital item: no refunds once the preview is sent, except if we cannot deliver.</label>
 <button class="cbtn" type="submit">Continue to secure checkout</button><p class="note" style="margin-top:10px">Pay with card, Apple Pay or Google Pay. Your order page and chat open right after payment.</p></form>`;
   const body = `${CSS}<div class="cu"><p class="crumb"><a href="${L(lang, '/')}">Home</a> › <a href="${L(lang, '/custom')}">Made for you</a> › ${esc0(c.name)}</p>
-<div class="cpd"><div><h1>${esc0(c.name)}</h1><p class="lede">${esc0(c.short)}</p>
+<div class="cpd"><div><h1>${esc0(c.name)}</h1><p class="lede">${esc0(c.short)}</p>${c.imgs ? `<div class="gal"><img class="main" src="${c.imgs[0][0]}" alt="${esc0(c.imgs[0][1])}" width="1600" height="1600"><div class="th">${c.imgs.map(([u, a], i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${esc0(a)}" onclick="var g=this.closest('.gal');g.querySelector('.main').src='${u}';g.querySelector('.main').alt=this.getAttribute('aria-label');g.querySelectorAll('.th button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div></div>` : ''}
 <section class="csec"><h2>What you get</h2><ul>${c.inc.map((x) => `<li>${esc0(x)}</li>`).join('')}</ul></section>
 <section class="csec"><h2>Why order here</h2><ul>${c.better.map((x) => `<li>${esc0(x)}</li>`).join('')}</ul></section>
+${(c.seo || []).map(([h, t]) => `<section class="csec"><h2>${esc0(h)}</h2><p class="lede" style="font-size:16px">${esc0(t)}</p></section>`).join('')}
 <section class="csec"><h2>How it works</h2><div class="steps">${STEPS.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div></section>
 <section class="csec faq"><h2>Questions</h2>${c.faq.map(([q, a]) => `<details><summary>${esc0(q)}</summary><p>${esc0(a)}</p></details>`).join('')}</section>
 <section class="csec"><h2>Privacy</h2><p class="lede" style="font-size:16px">Your photos are used only to make your order. They are stored privately and deleted automatically 60 days after upload. Only you and the designer can see your order page.</p></section></div>${box}</div></div>`;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.short, serviceType: c.name, provider: { '@type': 'Organization', name: 'Arttrip Studio', url: 'https://arttripstudio.com' }, areaServed: 'Worldwide', offers: { '@type': 'Offer', price: c.p.toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://arttripstudio.com/custom/' + c.s } },
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.name, description: c.short, serviceType: c.name, provider: { '@type': 'Organization', name: 'Arttrip Studio', url: 'https://arttripstudio.com' }, areaServed: 'Worldwide', ...(c.imgs ? { image: c.imgs.map((x) => 'https://arttripstudio.com' + x[0]) } : {}), offers: { '@type': 'Offer', price: c.p.toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://arttripstudio.com/custom/' + c.s } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
-  return html(layout(lang, { title: `${c.name} — Preview First, ${c.rev} Revisions | Arttrip Studio`, desc: `${c.short} $${c.p.toFixed(2)}, preview in ${c.days} business day${c.days > 1 ? 's' : ''}, ${c.rev} revisions included.`, path: '/custom/' + c.s, body, jsonld: ld, noindex: !CUSTOM_READY, head: `<meta name="keywords" content="${esc0(c.kw)}">` }));
+  return html(layout(lang, { title: `${c.name} — Preview First, ${c.rev} Revisions | Arttrip Studio`, desc: `${c.short} $${c.p.toFixed(2)}, preview in ${c.days} business day${c.days > 1 ? 's' : ''}, ${c.rev} revisions included.`, path: '/custom/' + c.s, body, jsonld: ld, img: c.imgs ? c.imgs[0][0] : undefined, noindex: !c.imgs, head: `<meta name="keywords" content="${esc0(c.kw)}">` }));
 }
 
 // ---------- storage ----------

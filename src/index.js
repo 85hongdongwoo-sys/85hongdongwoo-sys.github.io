@@ -774,7 +774,7 @@ async function sitemapPart(url, env, kind, lg, n) {
   else if (kind === 'pages') {
     paths = ['/', '/christmas', '/new-year', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', TOOL_PBN_PATH, ...AI_PATHS, '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/contact', '/terms', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];
     paths.push(...(await pkPaths(env)));
-    if (lg === 'en' && CUSTOM_READY) paths.push('/custom', ...CUSTOM.map((c) => '/custom/' + c.s));
+    if (lg === 'en' && CUSTOM_READY) paths.push('/custom', ...CUSTOM.filter((c) => c.imgs).map((c) => '/custom/' + c.s));
     const artists = await all(env, 'SELECT artist_slug s, COUNT(*) c FROM artworks GROUP BY artist_slug HAVING c >= 2');
     paths.push(...artists.map((a) => '/artist/' + a.s));
   } else {
