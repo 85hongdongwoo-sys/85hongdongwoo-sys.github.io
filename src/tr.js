@@ -3,8 +3,8 @@
 // Workers AI and cached for good in D1 (table `tr`). Pages that are not fully
 // translated yet are served with noindex and are not cached, so each visit
 // (or crawl) fills in more until the page is complete.
-export const TR_LANGS = { de: 'German', fr: 'French', es: 'Spanish', zh: 'Simplified Chinese' };
-export const TR_NAMES = { de: 'Deutsch', fr: 'Français', es: 'Español', zh: '中文' };
+export const TR_LANGS = { de: 'German', fr: 'French', es: 'Spanish', zh: 'Simplified Chinese', hi: 'Hindi', id: 'Indonesian', vi: 'Vietnamese' };
+export const TR_NAMES = { de: 'Deutsch', fr: 'Français', es: 'Español', zh: '中文', hi: 'हिन्दी', id: 'Bahasa Indonesia', vi: 'Tiếng Việt' };
 export const TR_PAGES = /^\/($|christmas$|new-year$|tools\/photo-paint-by-number$|tools\/ai-(coloring|art)$|shop(\/c(\/[a-z0-9-]+)?)?$|pricing$|about$|license$|privacy$|terms$)/;
 
 // known machine-translation mistakes, corrected after translation
@@ -12,7 +12,7 @@ const FIX = { zh: [['李钟瑞', '李仲燮'], ['张承晖', '张承业'], ['何
 const MODEL = '@cf/meta/llama-3.1-8b-instruct-fast';
 const MAX_NEW = 160; // strings translated per request
 const CHUNK = 20;    // strings per AI call
-const SKIP = new Set(['Arttrip', 'Arttrip Studio', 'Studio', 'English', '한국어', '日本語', 'Deutsch', 'Français', 'Español', '中文', 'PDF', 'A4', 'Letter', 'US Letter', 'A3', 'A2']);
+const SKIP = new Set(['Arttrip', 'Arttrip Studio', 'Studio', 'English', '한국어', '日本語', 'Deutsch', 'Français', 'Español', '中文', 'हिन्दी', 'Bahasa Indonesia', 'Tiếng Việt', 'PDF', 'A4', 'Letter', 'US Letter', 'A3', 'A2']);
 
 const dec = (s) => s.replace(/&(amp|lt|gt|quot|#39|#x27|nbsp);|&#(\d+);/g, (m, n, d) => d ? String.fromCharCode(+d) : ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", nbsp: ' ' }[n]));
 const enc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -101,7 +101,7 @@ export async function translatePage(env, lang, page, origin, preset) {
   s = s.replace(/(<link rel="canonical" href=")([^"]*)"/, (m, a, v) => { const u = new URL(v); return a + origin + '/' + lang + (u.pathname === '/' ? '' : u.pathname) + '"'; });
   s = s.replace(/\s(href|action)="(\/[^"#?]*)([^"]*)"/g, (m, a, p, q) => {
     const pp = p.replace(/\/+$/, '') || '/';
-    if (/^\/(ko|ja|de|fr|es|zh)(\/|$)/.test(pp) || !TR_PAGES.test(pp)) return m;
+    if (/^\/(ko|ja|de|fr|es|zh|hi|id|vi)(\/|$)/.test(pp) || !TR_PAGES.test(pp)) return m;
     return ` ${a}="/${lang}${pp === '/' ? '' : pp}${q}"`;
   });
   for (const [a, b] of (FIX[lang] || [])) s = s.split(a).join(b);
