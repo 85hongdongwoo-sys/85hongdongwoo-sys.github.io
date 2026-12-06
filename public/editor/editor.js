@@ -5,7 +5,10 @@
   var app = document.getElementById('ed');
   var ko = (app.dataset.lang || 'en') === 'ko';
   var T = function (en, k) { return ko ? k : en; };
-  var SIZES = { A4: [210, 297], Letter: [215.9, 279.4], A5: [148, 210], '5x7': [127, 177.8], Square: [203.2, 203.2], 'A4 landscape': [297, 210], 'Letter landscape': [279.4, 215.9], 'A3 poster': [297, 420], 'A2 poster': [420, 594], '11x14 poster': [279.4, 355.6], '16x20 poster': [406.4, 508], '18x24 poster': [457.2, 609.6], '24x36 poster': [609.6, 914.4] };
+  var SIZES = { A4: [210, 297], Letter: [215.9, 279.4], A5: [148, 210], '5x7': [127, 177.8], Square: [203.2, 203.2], 'A4 landscape': [297, 210], 'Letter landscape': [279.4, 215.9], 'A3 poster': [297, 420], 'A2 poster': [420, 594], '11x14 poster': [279.4, 355.6], '16x20 poster': [406.4, 508], '18x24 poster': [457.2, 609.6], '24x36 poster': [609.6, 914.4], 'Instagram post 1080×1080': [108, 108], 'Instagram portrait 1080×1350': [108, 135], 'Story / Reels 1080×1920': [108, 192], 'Pinterest pin 1000×1500': [100, 150] };
+  // social sizes: 10 px per mm, so exports land on exact pixel sizes
+  function isSns(k) { return /×/.test(k || doc.size); }
+  function snsPx() { return [Math.round(doc.w * 10), Math.round(doc.h * 10)]; }
   // Big posters: browsers cap canvas area (~16.7 MP on Safari), and wall prints read fine at 150-200 dpi.
   function fullDpi() { var a = (doc.w / 25.4) * (doc.h / 25.4); return Math.max(100, Math.min(300, Math.floor(Math.sqrt(16e6 / a) / 10) * 10)); }
   var FONTS = [
@@ -174,7 +177,7 @@
     '<a class="ebrand" href="' + (ko ? '/ko' : '') + '/studio">Arttrip <b>Editor</b></a>' +
     '<input class="etitle" id="eTitle" aria-label="' + T('Title', '제목') + '">' +
     '<div class="egroup"><button id="bUndo" title="' + T('Undo', '되돌리기') + ' (Ctrl+Z)">↶</button><button id="bRedo" title="' + T('Redo', '다시하기') + ' (Ctrl+Y)">↷</button></div>' +
-    '<select id="eSize" title="' + T('Page size', '종이 크기') + '">' + Object.keys(SIZES).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select>' +
+    '<select id="eSize" title="' + T('Page size', '종이 크기') + '">' + '<optgroup label="' + T('Print', '인쇄') + '">' + Object.keys(SIZES).filter(function (k) { return !isSns(k); }).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</optgroup><optgroup label="' + T('Social media (pixels)', 'SNS (픽셀)') + '">' + Object.keys(SIZES).filter(isSns).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</optgroup>' + '</select>' +
     '<div class="egroup"><button id="bZo">−</button><span id="eZoom">100%</span><button id="bZi">+</button></div>' +
     '<span class="espace"></span><span id="eLock" class="elock"></span>' +
     '<button class="ebtn ghost" id="bSave">' + T('Save', '저장') + '</button><button class="ebtn" id="bExport">' + T('Download', '다운로드') + '</button>' +
@@ -772,16 +775,17 @@
   function exportDialog() {
     var M = $('eModal'); M.hidden = false;
     M.innerHTML = '<div class="ebox"><h2>' + T('Download', '다운로드') + '</h2>' +
-      '<div class="eopts"><label><input type="radio" name="ef" value="pdf" checked> <b>PDF</b> — ' + T('all pages, ready to print', '모든 페이지, 바로 인쇄') + '</label><label><input type="radio" name="ef" value="png"> <b>PNG</b> — ' + T('this page as an image', '이 페이지를 이미지로') + '</label><label><input type="radio" name="ef" value="pngall"> <b>PNG</b> — ' + T('every page', '모든 페이지') + '</label></div>' +
-      '<label class="echk"><input type="checkbox" id="eBleed"> ' + T('Add 3 mm bleed and crop marks (for print shops)', '인쇄소용 여백 3mm와 재단선 넣기') + '</label>' +
-      (unlocked ? '<p class="eok">✓ ' + T('Full quality ' + fullDpi() + ' dpi, no watermark', fullDpi() + 'dpi 고화질, 워터마크 없음') + (fullDpi() < 300 ? ' — ' + T('ideal for a wall poster', '벽에 거는 포스터에 알맞은 선명도예요') : '') + '</p>' : '<div class="elockbox"><p>' + T('Free preview: 100 dpi with a watermark. Buyers and members get full 300 dpi files.', '무료 미리보기는 100dpi에 워터마크가 들어가요. 구매자와 회원은 워터마크 없는 300dpi로 받아요.') + '</p><div class="erow"><input id="eKey" placeholder="' + T('License key from your receipt', '구매 영수증의 라이선스 키') + '"><button class="ebtn" id="eUnlock">' + T('Unlock', '잠금 해제') + '</button></div><p class="esmall">' + T('Find the key in your purchase email or receipt page.', '키는 구매 확인 이메일이나 영수증 화면에 있어요.') + '</p></div>') +
+      '<div class="eopts"><label><input type="radio" name="ef" value="pdf"' + (isSns() ? '' : ' checked') + '> <b>PDF</b> — ' + T('all pages, ready to print', '모든 페이지, 바로 인쇄') + '</label><label><input type="radio" name="ef" value="png"' + (isSns() ? ' checked' : '') + '> <b>PNG</b> — ' + T('this page as an image', '이 페이지를 이미지로') + '</label><label><input type="radio" name="ef" value="pngall"> <b>PNG</b> — ' + T('every page', '모든 페이지') + '</label></div>' +
+      '<label class="echk"' + (isSns() ? ' style="display:none"' : '') + '><input type="checkbox" id="eBleed"> ' + T('Add 3 mm bleed and crop marks (for print shops)', '인쇄소용 여백 3mm와 재단선 넣기') + '</label>' +
+      (unlocked && isSns() ? '<p class="eok">✓ ' + T('Exact size ' + snsPx().join('×') + ' px, no watermark — ready to post', '정확히 ' + snsPx().join('×') + 'px, 워터마크 없음 — 바로 올릴 수 있어요') + '</p>' : unlocked ? '<p class="eok">✓ ' + T('Full quality ' + fullDpi() + ' dpi, no watermark', fullDpi() + 'dpi 고화질, 워터마크 없음') + (fullDpi() < 300 ? ' — ' + T('ideal for a wall poster', '벽에 거는 포스터에 알맞은 선명도예요') : '') + '</p>' : '<div class="elockbox"><p>' + (isSns() ? T('Free preview: half size with a watermark. Buyers and members get the exact ' + snsPx().join('×') + ' px file.', '무료 미리보기는 절반 크기에 워터마크가 들어가요. 구매자와 회원은 정확한 ' + snsPx().join('×') + 'px로 받아요.') : T('Free preview: 100 dpi with a watermark. Buyers and members get full 300 dpi files.', '무료 미리보기는 100dpi에 워터마크가 들어가요. 구매자와 회원은 워터마크 없는 300dpi로 받아요.')) + '</p><div class="erow"><input id="eKey" placeholder="' + T('License key from your receipt', '구매 영수증의 라이선스 키') + '"><button class="ebtn" id="eUnlock">' + T('Unlock', '잠금 해제') + '</button></div><p class="esmall">' + T('Find the key in your purchase email or receipt page.', '키는 구매 확인 이메일이나 영수증 화면에 있어요.') + '</p></div>') +
       '<div class="erow end"><button class="ebtn ghost" id="eCancel">' + T('Cancel', '취소') + '</button><button class="ebtn" id="eGo">' + T('Download', '다운로드') + '</button></div><div class="eprog" id="eProg"></div></div>';
     $('eCancel').onclick = function () { M.hidden = true; };
     if ($('eUnlock')) $('eUnlock').onclick = function () { checkKey($('eKey').value.trim()).then(function (ok) { if (ok) exportDialog(); }); };
     $('eGo').onclick = function () { var f = M.querySelector('input[name=ef]:checked').value; doExport(f, $('eBleed').checked).then(function () { M.hidden = true; }); };
   }
   function pageCanvas(pg, dpi, bleed) {
-    var s = dpi / 25.4, b = bleed ? 3 : 0, c = document.createElement('canvas'); c.width = Math.round((doc.w + b * 2) * s); c.height = Math.round((doc.h + b * 2) * s);
+    if (isSns()) bleed = false;
+    var s = isSns() ? (unlocked ? 10 : 5) : dpi / 25.4, b = bleed ? 3 : 0, c = document.createElement('canvas'); c.width = Math.round((doc.w + b * 2) * s); c.height = Math.round((doc.h + b * 2) * s);
     var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
     if (b) { x.save(); x.translate(b * s, b * s); var sx = (doc.w + 2 * b) / doc.w; x.translate(-b * s, -b * s); x.scale(sx, (doc.h + 2 * b) / doc.h); renderPage(x, pg, s, true); x.restore(); marks(x, s, b); } else renderPage(x, pg, s, true);
     if (!unlocked) wm(x, c.width, c.height, 0.16);
