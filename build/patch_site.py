@@ -1410,6 +1410,61 @@ if 'hl-needs-css' not in s and '<h2 class="sec-h">분류별로 찾기</h2>' in s
     open(p, 'w', encoding='utf-8').write(s)
     print('home: 용도별로 찾기 섹션 추가')
 
+# 홈(홈페이지만): 왼쪽 '전체 카테고리' 드로어 — 열기 버튼 + 슬라이드 메뉴 + 배경/ESC 닫기
+#      링크는 전부 실제 카테고리 허브, 보이는 텍스트만 (색인 안전) (2026-12-07)
+p = os.path.join(root, 'index.html')
+s = open(p, encoding='utf-8').read()
+if 'hl-draw-css' not in s and '<div class="in"><a class="logo" href="/">' in s:
+    DRAW_CSS = ('<style id="hl-draw-css">'
+        '.hl-dbtn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#5b21b6;'
+        'background:#eef0fe;border:1px solid #ddd8f5;border-radius:10px;padding:7px 12px;cursor:pointer;margin-right:6px}'
+        '.hl-dbd{position:fixed;inset:0;background:rgba(14,18,40,.42);z-index:60;opacity:0;visibility:hidden;transition:opacity .25s}'
+        '.hl-dbd.on{opacity:1;visibility:visible}'
+        '.hl-draw{position:fixed;left:0;top:0;bottom:0;width:320px;max-width:86vw;background:#fff;z-index:61;'
+        'box-shadow:8px 0 40px rgba(16,24,48,.22);display:flex;flex-direction:column;transform:translateX(-100%);'
+        'transition:transform .28s cubic-bezier(.4,0,.2,1)}'
+        '.hl-draw.on{transform:translateX(0)}'
+        '.hl-draw .hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e9ebf2}'
+        '.hl-draw .hd b{font-size:16px;color:#161b2e}'
+        '.hl-draw .x{width:32px;height:32px;border:0;background:#f6f7fb;border-radius:9px;font-size:19px;color:#5b6478;cursor:pointer;line-height:1}'
+        '.hl-draw .dl{overflow:auto;padding:6px 0 22px}'
+        '.hl-draw .g{padding:12px 20px 2px}'
+        '.hl-draw .g+.g{border-top:1px solid #e9ebf2;margin-top:4px;padding-top:12px}'
+        '.hl-draw .g h4{font-size:12px;font-weight:800;color:#6d28d9;margin-bottom:4px}'
+        '.hl-draw .g a{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:10px;'
+        'font-size:14.5px;font-weight:600;color:#161b2e;text-decoration:none}'
+        '.hl-draw .g a:hover{background:#eef0fe}'
+        '.hl-draw .g a em{font-style:normal;font-size:12px;font-weight:700;color:#6d28d9;background:#eef0fe;border-radius:999px;padding:2px 9px}'
+        '@media(prefers-reduced-motion:reduce){.hl-draw,.hl-dbd{transition:none}}'
+        '</style>')
+    DRAW_BTN = ('<button type="button" class="hl-dbtn" aria-controls="hl-draw" aria-expanded="false">'
+                '☰ 전체</button>')
+    _DG = [('업무·문서', [('/excel/', '엑셀', '126'), ('/pdf/', '한글·PDF', '78'), ('/doc/', '문서·양식', '107'), ('/convert/', '파일 변환', '165')]),
+           ('이미지·AI', [('/image/', '이미지·디자인', '140'), ('/ai/', 'AI', '39')]),
+           ('공부·시험', [('/ipsi/', '시험·공부', '90')]),
+           ('생활·자동차·건강', [('/life/', '생활', '120'), ('/drive/', '자동차·내비', '10'), ('/medical/', '건강', '10')]),
+           ('개발·인터넷', [('/dev/', '인터넷·드라이버', '135')])]
+    _groups = ''.join('<div class="g"><h4>' + _gt + '</h4>'
+                      + ''.join(f'<a href="{_u}">{_n}<em>{_c}</em></a>' for _u, _n, _c in _items)
+                      + '</div>' for _gt, _items in _DG)
+    DRAW_HTML = ('<div class="hl-dbd" id="hl-dbd"></div>'
+                 '<aside class="hl-draw" id="hl-draw" aria-label="전체 카테고리" aria-hidden="true">'
+                 '<div class="hd"><b>전체 카테고리</b><button type="button" class="x" id="hl-dx" aria-label="닫기">×</button></div>'
+                 '<nav class="dl">' + _groups + '</nav></aside>')
+    DRAW_JS = ('<script>(function(){var b=document.querySelector(".hl-dbtn"),d=document.getElementById("hl-draw"),'
+               'bd=document.getElementById("hl-dbd"),x=document.getElementById("hl-dx");if(!b||!d)return;'
+               'function op(){d.classList.add("on");bd.classList.add("on");d.setAttribute("aria-hidden","false");'
+               'b.setAttribute("aria-expanded","true");document.body.style.overflow="hidden"}'
+               'function cl(){d.classList.remove("on");bd.classList.remove("on");d.setAttribute("aria-hidden","true");'
+               'b.setAttribute("aria-expanded","false");document.body.style.overflow=""}'
+               'b.addEventListener("click",op);bd.addEventListener("click",cl);x.addEventListener("click",cl);'
+               'document.addEventListener("keydown",function(e){if(e.key==="Escape")cl()})})();</script>')
+    s = s.replace('</head>', DRAW_CSS + '</head>', 1)
+    s = s.replace('<div class="in"><a class="logo" href="/">', '<div class="in">' + DRAW_BTN + '<a class="logo" href="/">', 1)
+    s = s.replace('</body>', DRAW_HTML + DRAW_JS + '</body>', 1)
+    open(p, 'w', encoding='utf-8').write(s)
+    print('home: 왼쪽 전체 카테고리 드로어 추가')
+
 # 홈 '분류별로 찾기'를 정확히 12개(CATBAR)로 유지 — 다른 블록이 추가한 카드(드라이버·테스트·게임 등) 제거 (2026-11-28)
 _KEEP12 = ['/' + _c + '/' for _c, _ in CATBAR]
 for _rel in ('index.html', os.path.join('en', 'index.html')):
