@@ -993,6 +993,31 @@ if os.path.exists(_pp):
                 open(fp, 'w', encoding='utf-8').write(s3.replace(OLD2, NEWF + '<a href="https://honglifecalc.com/ko/">')); _k += 1
     print('terms page + footer links:', _k)
 
+# ── 도구·계산기 완전 별개: 계산기 사이트(honglifecalc.com) 크로스링크 제거 (본문 문장 + 푸터 링크, 전 페이지) (2026-12-07)
+_CALC_A = '<a href="https://honglifecalc.com/ko/">홍라이프 계산기</a>'
+_CALC_SENT = ' 금액·날짜 계산이 필요하면 <a href="https://honglifecalc.com/ko/">홍라이프 계산기</a>도 함께 써 보세요.'
+_rc = 0
+for _dp, _dn, _fn in os.walk(root):
+    if '/.git' in _dp:
+        continue
+    for _f in _fn:
+        if not _f.endswith('.html'):
+            continue
+        _fp = os.path.join(_dp, _f)
+        try:
+            _s = open(_fp, encoding='utf-8').read()
+        except Exception:
+            continue
+        if 'honglifecalc.com/ko/' not in _s:
+            continue
+        _o = _s
+        _s = _s.replace(_CALC_SENT, '')
+        _s = _s.replace(_CALC_A, '')
+        if _s != _o:
+            open(_fp, 'w', encoding='utf-8').write(_s)
+            _rc += 1
+print('calc cross-links removed from pages:', _rc)
+
 # ── 옛 계산기 주소(예전에 이 도메인에서 운영) → honglifecalc.com 이동 페이지. 없는 파일만 만든다 (2026-11-20)
 import gzip as _gz
 _cp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'com_paths.txt.gz')
