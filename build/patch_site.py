@@ -1343,6 +1343,44 @@ if os.path.exists(_p):
     if s2 != s:
         open(_h, 'w', encoding='utf-8').write(s2); print('home 한글·PDF count', _cnt)
 
+# 홈: '용도별로 찾기'(Shop by need) 섹션을 히어로 바로 뒤(분류별로 찾기 앞)에 추가
+#      — 링크는 전부 실제 카테고리 허브로만, 보이는 텍스트만 사용 (색인 안전) (2026-12-07)
+p = os.path.join(root, 'index.html')
+s = open(p, encoding='utf-8').read()
+if 'hl-needs-css' not in s and '<h2 class="sec-h">분류별로 찾기</h2>' in s:
+    NEEDS_CSS = ('<style id="hl-needs-css">'
+                 '.hl-needs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 30px}'
+                 '.hl-needs .nd{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(20,30,60,.08);'
+                 'border-radius:16px;padding:16px 15px;box-shadow:0 8px 20px -12px rgba(16,24,48,.16),0 1px 4px rgba(16,24,48,.04);'
+                 'transition:transform .2s,box-shadow .2s;text-decoration:none}'
+                 '.hl-needs .nd:hover{transform:translateY(-3px);box-shadow:0 12px 26px -12px rgba(16,24,48,.22),0 1px 4px rgba(16,24,48,.05)}'
+                 '.hl-needs .ic{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#eef0fe,#f3effd);'
+                 'display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:10px}'
+                 '.hl-needs .nd b{font-size:15.5px;color:#111;line-height:1.3}'
+                 '.hl-needs .nd em{font-style:normal;font-size:12.5px;color:#5b6478;margin-top:5px;line-height:1.45}'
+                 '@media(max-width:600px){.hl-needs{grid-template-columns:repeat(2,1fr);gap:9px}'
+                 '.hl-needs .nd{padding:13px 12px;border-radius:13px}'
+                 '.hl-needs .ic{width:34px;height:34px;font-size:18px;margin-bottom:7px}'
+                 '.hl-needs .nd b{font-size:13.5px}.hl-needs .nd em{font-size:11px}}'
+                 '</style>')
+    _NEEDS = [('/excel/', '\U0001F4BC', '직장인·사무', '엑셀 수식·문서·PDF 변환'),
+              ('/ipsi/', '\U0001F393', '학생·수험생', '정시·편입·자격증 기출 채점'),
+              ('/doc/', '\U0001F3EA', '자영업·사장님', '견적서·근로계약서·가계부'),
+              ('/drive/', '\U0001F697', '운전자', '자동차세·유지비·경유지 내비'),
+              ('/life/', '\U0001F3E0', '집·생활', '공휴일·약국·응급실 지도'),
+              ('/image/', '\U0001F3A8', '디자인·이미지', '증명사진·QR·이미지 변환'),
+              ('/ai/', '\U0001F916', 'AI 활용', '말로 쓰면 수식·문서 초안'),
+              ('/dev/', '\U0001F4BB', '개발·인터넷', '드라이버·인코딩·변환')]
+    _cards = ''.join(
+        f'<a href="{_u}" class="nd"><span class="ic">{_e}</span><b>{_t}</b><em>{_d}</em></a>'
+        for _u, _e, _t, _d in _NEEDS)
+    NEEDS_HTML = ('<h2 class="sec-h">용도별로 찾기 <span class="tg">내 상황에 맞는 도구부터</span></h2>'
+                  '<div class="hl-needs">' + _cards + '</div>')
+    s = s.replace('</head>', NEEDS_CSS + '</head>', 1)
+    s = s.replace('<h2 class="sec-h">분류별로 찾기</h2>', NEEDS_HTML + '<h2 class="sec-h">분류별로 찾기</h2>', 1)
+    open(p, 'w', encoding='utf-8').write(s)
+    print('home: 용도별로 찾기 섹션 추가')
+
 # 홈 '분류별로 찾기'를 정확히 12개(CATBAR)로 유지 — 다른 블록이 추가한 카드(드라이버·테스트·게임 등) 제거 (2026-11-28)
 _KEEP12 = ['/' + _c + '/' for _c, _ in CATBAR]
 for _rel in ('index.html', os.path.join('en', 'index.html')):
