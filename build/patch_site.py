@@ -1013,6 +1013,10 @@ for _dp, _dn, _fn in os.walk(root):
         _o = _s
         _s = _s.replace(_CALC_SENT, '')
         _s = _s.replace(_CALC_A, '')
+        # rel_calc '함께 쓰면 좋은 계산기' 섹션 통째 제거 (독립 섹션 → 문장 안 깨짐)
+        _s = re.sub(r'<section class="card"><h2>함께 쓰면 좋은 계산기</h2>.*?</section>', '', _s, flags=re.S)
+        # 허브의 '홍라이프 계산기 열기' CTA 버튼 제거
+        _s = re.sub(r'<a\b[^>]*href="https://honglifecalc\.com/ko/"[^>]*>[^<]*계산기 열기[^<]*</a>', '', _s)
         if _s != _o:
             open(_fp, 'w', encoding='utf-8').write(_s)
             _rc += 1
