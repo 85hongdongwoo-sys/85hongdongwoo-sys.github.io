@@ -855,7 +855,7 @@ export async function pkSeason(lang, env, kind, h) {
 // Short animated promo clip shown on coloring-book / large-print product pages (no ad end card; files in public/v/).
 export function promoVid(slug, kind, lang) {
   const s = String(slug || '');
-  const v = /large-print/.test(s) ? 'seniors' : (kind === 'kids' || /coloring-book-for-kids|christmas-story-coloring/.test(s)) ? 'kids' : '';
+  const v = /large-print/.test(s) ? 'seniors' : (kind === 'pbn' || /paint-by-numbers/.test(s)) ? 'pbn' : (kind === 'kids' || /coloring-book-for-kids|christmas-story-coloring/.test(s)) ? 'kids' : '';
   if (!v) return '';
   const h = lang === 'ko' ? '영상으로 미리 보기' : lang === 'ja' ? '動画で見る' : 'See it in action';
   return `<section class="pvid" style="margin:28px auto 8px;text-align:center"><h3 style="margin:0 0 12px">${h}</h3><video src="/v/promo-${v}.mp4?v=1" poster="/v/promo-${v}.jpg?v=1" controls playsinline muted loop autoplay preload="metadata" style="display:block;margin:0 auto;width:100%;max-width:340px;aspect-ratio:9/16;height:auto;border-radius:18px;background:#111;box-shadow:0 10px 30px rgba(40,40,110,.18)"></video></section>`;
