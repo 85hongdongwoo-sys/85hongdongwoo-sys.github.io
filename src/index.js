@@ -9,7 +9,7 @@ const fillJa = (o, d = 0) => { if (!o || typeof o !== 'object' || d > 6) return;
 import { api, currentUser, membersReady } from './auth.js';
 import { aiApi, aiPage, aiBanner, AI_PATHS } from './tools_ai.js';
 export { AiQuota } from './tools_ai.js';
-import { TR_LANGS, TR_NAMES, TR_PAGES, translatePage } from './tr.js';
+import { TR_LANGS, TR_NAMES, TR_PAGES, TR_LITE, trHas, translatePage } from './tr.js';
 import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows, pkCartBuy, pkCartDone, REQ as PKREQ, pkItem, pkSeason, promoVid, pkSlides } from './catalog.js';
 import { NAV_CSS, needButton, needDrawer, catBar, homeTop } from './shopnav.js';
 import { toolPbn, TOOL_PBN_PATH } from './tools_pbn.js';
@@ -97,6 +97,7 @@ export default {
     const isKo = !!pre0;
     const lang = pre || 'en';
     const rest = pre0 ? (path.slice(3) || '/') : path;
+    if (trl && TR_LITE.has(trl) && TR_PAGES.test(rest) && !trHas(trl, rest)) return new Response(null, { status: 301, headers: { location: rest + url.search } });
     { const mm = rest.match(/^\/shop\/2027-([a-z0-9-]+)-wall-calendar$/); if (mm && CAL_MOVED[mm[1]]) return new Response(null, { status: 301, headers: { location: (pre0 ? '/' + pre0 : '') + '/shop/c/' + CAL_MOVED[mm[1]] } }); }
     if (trl && !TR_PAGES.test(rest)) return Response.redirect(url.origin + rest + url.search, 302);
     if (lang === 'ja' && !JA_PAGES.test(rest)) return Response.redirect(url.origin + rest + url.search, 302);
@@ -200,7 +201,7 @@ function layout(lang, { title, desc, path, body, img, jsonld, head = '', noindex
   return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="naver-site-verification" content="a74a8b4192ac3a91a0f6ae4348f92390c8987c8e"><meta name="p:domain_verify" content="70c0cad26607126f64df6e33ef73e8ce"/><meta name="viewport" content="width=device-width,initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7XNEVZZ06X"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7XNEVZZ06X');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${lang === 'ko' ? koUrl : lang === 'ja' ? jaUrl : enUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="ko" href="${koUrl}">${jaOk ? `<link rel="alternate" hreflang="ja" href="${jaUrl}">` : ''}${TR_PAGES.test(path) ? Object.keys(TR_LANGS).map((c) => `<link rel="alternate" hreflang="${c}" href="${ORIGIN}/${c}${path === '/' ? '' : path}">`).join('') : ''}<link rel="alternate" hreflang="x-default" href="${enUrl}">
+<link rel="canonical" href="${lang === 'ko' ? koUrl : lang === 'ja' ? jaUrl : enUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="ko" href="${koUrl}">${jaOk ? `<link rel="alternate" hreflang="ja" href="${jaUrl}">` : ''}${TR_PAGES.test(path) ? Object.keys(TR_LANGS).filter((c) => trHas(c, path)).map((c) => `<link rel="alternate" hreflang="${c}" href="${ORIGIN}/${c}${path === '/' ? '' : path}">`).join('') : ''}<link rel="alternate" hreflang="x-default" href="${enUrl}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${img ? `<meta property="og:image" content="${esc(ORIGIN + img)}">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700${lang === 'ja' ? '&family=Noto+Sans+JP:wght@400;500;700' : ''}&display=swap" rel="stylesheet">
@@ -754,9 +755,9 @@ async function sitemapIndex(url, env) {
 }
 async function sitemapPart(url, env, kind, lg, n) {
   const pre = url.origin + (lg === 'en' ? '' : '/' + lg);
-  const alt = (p) => `<xhtml:link rel="alternate" hreflang="en" href="${url.origin}${p}"/><xhtml:link rel="alternate" hreflang="ko" href="${url.origin}/ko${p === '/' ? '' : p}"/>${p.startsWith('/shop/c') || p === TOOL_PBN_PATH ? `<xhtml:link rel="alternate" hreflang="ja" href="${url.origin}/ja${p}"/>` : ''}${TR_PAGES.test(p) ? Object.keys(TR_LANGS).map((c) => `<xhtml:link rel="alternate" hreflang="${c}" href="${url.origin}/${c}${p === '/' ? '' : p}"/>`).join('') : ''}`;
+  const alt = (p) => `<xhtml:link rel="alternate" hreflang="en" href="${url.origin}${p}"/><xhtml:link rel="alternate" hreflang="ko" href="${url.origin}/ko${p === '/' ? '' : p}"/>${p.startsWith('/shop/c') || p === TOOL_PBN_PATH ? `<xhtml:link rel="alternate" hreflang="ja" href="${url.origin}/ja${p}"/>` : ''}${TR_PAGES.test(p) ? Object.keys(TR_LANGS).filter((c) => trHas(c, p)).map((c) => `<xhtml:link rel="alternate" hreflang="${c}" href="${url.origin}/${c}${p === '/' ? '' : p}"/>`).join('') : ''}`;
   let paths = [];
-  if (kind === 'pages' && TR_LANGS[lg]) { paths = ['/', '/christmas', '/new-year', '/shop', '/shop/c', '/pricing', '/about', '/contact', '/license', '/privacy', '/terms', TOOL_PBN_PATH, ...AI_PATHS, ...(await pkPaths(env))]; }
+  if (kind === 'pages' && TR_LANGS[lg]) { paths = ['/', '/christmas', '/new-year', '/shop', '/shop/c', '/pricing', '/about', '/contact', '/license', '/privacy', '/terms', TOOL_PBN_PATH, ...AI_PATHS, ...(await pkPaths(env))];  paths = paths.filter((x) => trHas(lg, x));}
   else if (kind === 'pages' && lg === 'ja') { paths = [...(await pkPaths(env)), TOOL_PBN_PATH, '/christmas', '/new-year']; }
   else if (kind === 'pages') {
     paths = ['/', '/christmas', '/new-year', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', TOOL_PBN_PATH, ...AI_PATHS, '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/contact', '/terms', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];

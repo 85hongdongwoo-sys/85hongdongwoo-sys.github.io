@@ -5,6 +5,10 @@
 // (or crawl) fills in more until the page is complete.
 export const TR_LANGS = { de: 'German', fr: 'French', es: 'Spanish', zh: 'Simplified Chinese', hi: 'Hindi', id: 'Indonesian', vi: 'Vietnamese' };
 export const TR_NAMES = { de: 'Deutsch', fr: 'Français', es: 'Español', zh: '中文', hi: 'हिन्दी', id: 'Bahasa Indonesia', vi: 'Tiếng Việt' };
+// newer editions: only the home, shop list and info pages (keeps crawl volume down)
+export const TR_LITE = new Set(['hi', 'id', 'vi']);
+export const TR_LITE_PAGES = /^\/($|christmas$|new-year$|shop(\/c)?$|pricing$|about$|license$|privacy$|terms$)/;
+export const trHas = (c, p) => !!TR_LANGS[c] && TR_PAGES.test(p) && (!TR_LITE.has(c) || TR_LITE_PAGES.test(p));
 export const TR_PAGES = /^\/($|christmas$|new-year$|tools\/photo-paint-by-number$|tools\/ai-(coloring|art)$|shop(\/c(\/[a-z0-9-]+)?)?$|pricing$|about$|license$|privacy$|terms$)/;
 
 // known machine-translation mistakes, corrected after translation
