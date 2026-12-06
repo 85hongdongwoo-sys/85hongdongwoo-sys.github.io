@@ -1,0 +1,160 @@
+<!--meta {"title": "jpg pdf 변환 무료 — 사진 여러 장 합치기, 고화질로 한 파일 만드는 법", "desc": "jpg pdf 변환은 사진을 순서대로 골라 A4 쪽에 맞춰 넣으면 끝나요. 설치 없이 브라우저에서 여러 장을 한 PDF로 합치고, 고화질과 용량 중 무엇을 챙길지 상황별로 정리했어요.", "h1": "jpg pdf 변환, <b>사진 여러 장을 한 파일</b>로", "lead": "휴대폰으로 찍은 서류 사진을 ‘PDF로 보내 주세요’라는 말을 들으면 잠깐 막막해져요. 사실 할 일은 세 가지뿐이에요. 순서를 정하고, 쪽 크기를 고르고, 화질을 정하는 것. 이 글에서는 프로그램 설치 없이 jpg를 pdf로 바꾸는 방법을 처음부터 차근차근 알려 드릴게요.", "tool": "/pdf/jpg-to-pdf.html", "tool_label": "JPG를 PDF로 변환 (사진 여러 장 한 파일)", "kw": "jpg pdf 변환"} -->
+<section class="card guide">
+<h2>jpg pdf 변환, 이 화면에서 바로 해 보기</h2>
+<p>아래 ‘사진 고르기’를 눌러 사진을 고르면 고른 순서대로 목록이 생겨요. ▲▼로 순서를 바꾼 다음 ‘PDF 만들기’를 누르면 한 파일로 묶여 내려받을 수 있어요. JPG는 다시 압축하지 않고 원본 그대로 넣어서 화질이 떨어지지 않아요. 다만 옆으로 누운 채 저장된 휴대폰 사진과 PNG는 바로 세우거나 JPG로 바꾸느라 한 번 다시 저장해요.</p>
+<div class="td-mini">
+<div class="f" style="position:relative"><span class="note" style="display:block;margin-bottom:6px">JPG·PNG 사진, 여러 장 한 번에</span><input id="jpFiles" type="file" accept="image/jpeg,image/png" multiple style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden"><label for="jpFiles" class="btn ghost" style="cursor:pointer">사진 고르기</label> <span id="jpCnt" style="margin-left:6px">아직 고른 사진이 없어요</span></div>
+<div class="grid g2" style="margin-top:10px">
+<div class="f"><label for="jpPage">쪽 크기</label><select id="jpPage"><option value="a4" selected>A4 (방향 자동)</option><option value="a4p">A4 세로 통일</option><option value="img">사진 크기 그대로</option></select></div>
+<div class="f"><label for="jpName">파일 이름</label><input id="jpName" type="text" value="사진모음"></div>
+</div>
+<ol id="jpList" style="margin:12px 0 0;padding-left:20px"></ol>
+<p style="margin:12px 0 0"><button class="btn" id="jpGo" type="button" disabled>PDF 만들기</button></p>
+<div id="jpOut" class="out" style="margin-top:12px">사진을 고르면 여기에 쪽 수와 예상 용량이 나와요.</div>
+</div>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-06-jpg-pdf-convert/1.webp" width="816" height="1041" loading="lazy" alt="영수증 사진 세 장을 골라 A4로 PDF를 만든 미니 도구 결과 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 예시 사진 세 장을 넣어 만든 결과 — 세로 사진 두 장은 A4 세로, 가로 사진 한 장은 A4 가로 쪽이 됐어요.</figcaption></figure>
+<p class="note">고른 사진은 이 화면 안에서만 PDF로 묶고, 어디에도 올리지 않아요. A4 크기는 ISO 216 국제 규격(210×297mm)을 따랐고, 여백은 12mm로 두었어요.</p>
+</section>
+
+<section class="card guide">
+<h2>왜 사진 대신 PDF로 내라고 할까요</h2>
+<p>학교 과제, 회사 경비 정산, 원서 서류처럼 ‘제출’하는 곳에서는 사진 파일보다 PDF를 반기는 경우가 많아요. 이유는 단순해요.</p>
+<ul>
+<li><b>순서가 흐트러지지 않아요.</b> 사진 다섯 장을 따로 보내면 받는 쪽 화면에서 이름순이나 시간순으로 섞이기 쉬워요. PDF는 1쪽, 2쪽 순서가 파일 안에 고정돼요.</li>
+<li><b>파일이 하나라서 놓치는 게 없어요.</b> 첨부 하나만 확인하면 되니, 한 장 빠뜨리고 보내는 실수가 줄어요.</li>
+<li><b>인쇄할 때 크기가 맞아요.</b> A4 쪽에 맞춰 넣어 두면 받는 사람이 그냥 인쇄해도 종이에 딱 들어가요. 사진을 바로 인쇄하면 잘리거나 너무 작게 나오곤 해요.</li>
+<li><b>어느 기기에서나 똑같이 열려요.</b> PDF는 ISO 32000으로 정해진 국제 표준 문서 형식이라 휴대폰, 컴퓨터 어디서 열어도 모양이 같아요.</li>
+</ul>
+<p>그럼 사진은 쪽에 어떻게 들어갈까요? 방법은 크게 세 가지예요. 서류라면 ‘맞추기’가 가장 안전해요. 사진 전체가 보이고, 남는 자리는 흰 여백이 돼요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-06-jpg-pdf-convert/2.webp" width="816" height="391" loading="lazy" alt="같은 가로 사진을 A4 세로 쪽에 맞추기, 채우기, 사진 크기 그대로 넣었을 때를 나란히 비교한 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. 맞추기는 사진이 다 보이고, 채우기는 가장자리가 잘리며, 사진 크기 그대로는 쪽 크기가 사진을 따라가요.</figcaption></figure>
+</section>
+
+<section class="card guide">
+<h2>상황별로 고르는 용지·화질</h2>
+<p>같은 jpg pdf 변환이라도 어디에 내느냐에 따라 맞는 설정이 달라요. 아래 표에서 내 상황과 가까운 줄을 찾아보세요.</p>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>이럴 때</th><th>용지</th><th>화질</th><th>한마디</th></tr></thead><tbody>
+<tr><td>영수증·증빙 사진을 경비 정산에 낼 때</td><td>A4, 방향 자동</td><td>선명하게</td><td>작은 숫자가 뭉개지지 않는 게 먼저예요</td></tr>
+<tr><td>이메일·업로드 용량 제한이 빡빡할 때</td><td>A4, 방향 자동</td><td>보통 또는 가장 작게</td><td>그래도 크면 PDF 압축을 한 번 더 해요</td></tr>
+<tr><td>출력해서 철해 둘 서류</td><td>A4 세로로 통일</td><td>보통</td><td>쪽 방향이 같아 넘기기 편해요</td></tr>
+<tr><td>아이 그림·여행 사진을 앨범처럼 볼 때</td><td>사진 크기 그대로</td><td>선명하게</td><td>흰 여백 없이 사진만 꽉 차요</td></tr>
+<tr><td>가로로 찍은 발표 자료·화이트보드</td><td>A4 가로</td><td>보통</td><td>세로 쪽에 넣으면 위아래 여백이 너무 커요</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:16px">고화질로 하고 싶다면 ‘dpi’만 기억하세요</h3>
+<p>dpi는 종이 1인치(약 2.54cm)에 점이 몇 개 찍히는지를 뜻해요. 숫자가 클수록 확대하거나 인쇄했을 때 글씨가 또렷해요. 휴대폰 사진(4032×3024)을 A4 가로 쪽에 여백 12mm로 넣는다고 하면, 홍라이프 도구의 화질 설정별로 이렇게 달라져요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-06-jpg-pdf-convert/3.webp" width="816" height="304" loading="lazy" alt="선명하게 약 254dpi, 보통 약 164dpi, 가장 작게 약 123dpi를 막대로 비교한 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. 같은 사진도 화질 설정에 따라 A4에 찍히는 촘촘함이 두 배 넘게 차이 나요.</figcaption></figure>
+<p>보통 인쇄물은 150dpi만 넘어도 읽는 데 불편이 없어요. 숫자를 꼼꼼히 확인해야 하는 서류라면 ‘보통’ 이상, 화면으로만 훑어볼 자료라면 ‘가장 작게’도 충분해요.</p>
+</section>
+
+<section class="card guide">
+<h2>JPG를 PDF로 변환 도구로 하는 순서</h2>
+<p>글 안 미니 도구는 원본을 그대로 묶는 간단한 버전이에요. 사진을 돌리거나, 화질을 골라 용량을 줄이거나, 아이폰 HEIC 사진까지 한꺼번에 넣고 싶다면 ‘JPG를 PDF로 변환’ 도구가 편해요.</p>
+<ol>
+<li class="td-step"><b>사진을 한꺼번에 넣어요.</b> 점선 칸에 사진을 끌어다 놓거나 눌러서 골라요. JPG·PNG·WEBP와 아이폰의 HEIC도 받아요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-06-jpg-pdf-convert/4.webp" width="816" height="296" loading="lazy" alt="JPG를 PDF로 변환 도구의 사진 놓는 칸에 1번 표시가 붙은 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. ① 사진을 놓거나 눌러서 고르는 칸 — 여러 장을 한 번에 골라도 돼요.</figcaption></figure>
+<ol start="2">
+<li class="td-step"><b>순서와 방향을 맞춰요.</b> 정렬에서 이름순이나 찍은 날짜순을 고를 수 있고, ▲▼로 한 장씩 옮길 수도 있어요. 누운 사진은 ↻ 버튼으로 90°씩 돌려요. 목록 썸네일 모양이 그대로 PDF에 들어가요.</li>
+<li class="td-step"><b>용지와 넣는 방식을 골라요.</b> 용지는 ‘사진 방향 자동’이 무난하고, 용지 크기는 A4·A5·B5·A3·레터 중에서 골라요. 사진 넣는 방식은 서류라면 ‘맞추기’, 여백은 ‘보통(12mm)’이면 대부분 괜찮아요.</li>
+<li class="td-step"><b>화질을 정해요.</b> ‘선명하게’, ‘보통(용량 작게)’, ‘가장 작게’ 중에서 골라요. 위 표처럼 제출처에 맞추면 돼요.</li>
+<li class="td-step"><b>파일 이름을 적고 받아요.</b> ‘PDF로 받기’를 누르면 아래 줄에 파일 이름, 쪽 수, 용량이 나와요. 사진마다 PDF를 따로 만들고 싶다면 ‘사진마다 PDF 따로 만들기 (ZIP)’를 켜 두세요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-06-jpg-pdf-convert/5.webp" width="816" height="472" loading="lazy" alt="PDF로 받기 버튼 아래에 사진모음.pdf, 2쪽, 142KB 결과 줄이 나온 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. ⑤ 영수증 사진 두 장을 ‘보통’ 화질로 묶었더니 142KB짜리 PDF가 됐어요.</figcaption></figure>
+<p>사진이 비스듬하게 찍혔다면 이 도구는 돌리기만 하고 기울기는 펴 주지 않아요. 그럴 땐 ‘스캔 문서 반듯하게’로 먼저 편 다음 넣으면 훨씬 깔끔해요.</p>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>jpg pdf 변환 무료로 할 수 있나요? 프로그램을 깔아야 하나요?</summary><p>무료이고 설치도 필요 없어요. 이 글의 미니 도구와 ‘JPG를 PDF로 변환’ 도구 모두 브라우저 안에서 PDF를 만들기 때문에 사진이 서버로 올라가지 않아요. 휴대폰 브라우저에서도 똑같이 돼요.</p></details>
+<details><summary>jpg 여러 장을 pdf 하나로 합치기 할 때 순서가 뒤죽박죽이에요.</summary><p>파일 이름이 ‘IMG_1’, ‘IMG_10’, ‘IMG_2’처럼 되어 있으면 앱마다 정렬이 달라질 수 있어요. 받기 전에 목록 번호를 한 번 훑어보고, 어긋난 사진만 ▲▼로 옮기면 돼요. 이미 만든 PDF 여러 개를 이어 붙이는 거라면 ‘PDF 합치기’를 쓰세요.</p></details>
+<details><summary>고화질로 바꾸면 용량이 너무 커져요. 어떻게 줄이나요?</summary><p>처음부터 화질을 ‘보통’으로 고르는 게 가장 간단해요. 이미 만든 PDF가 크다면 ‘PDF 압축’ 도구로 한 번 더 줄일 수 있어요. 사진 한 장 한 장이 크다면 ‘사진 용량 줄이기’로 먼저 줄인 뒤 묶어도 돼요.</p></details>
+<details><summary>아이폰 사진(HEIC)도 pdf로 바꿀 수 있나요?</summary><p>‘JPG를 PDF로 변환’ 도구는 HEIC 사진을 바로 받아요. 글 안 미니 도구는 JPG와 PNG만 받으니, HEIC는 큰 도구를 쓰거나 ‘HEIC를 JPG로 변환’으로 먼저 바꿔 주세요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/pdf/merge.html"><b>PDF 합치기</b><span>이미 만든 PDF 여러 개를 한 파일로 이을 때</span></a></li>
+<li><a href="/pdf/compress.html"><b>PDF 압축</b><span>만든 PDF가 업로드 제한보다 클 때</span></a></li>
+<li><a href="/pdf/scan-straighten.html"><b>스캔 문서 반듯하게</b><span>비스듬히 찍힌 서류 사진을 먼저 펼 때</span></a></li>
+<li><a href="/image/heic-jpg.html"><b>HEIC를 JPG로 변환</b><span>아이폰 사진을 JPG로 바꿔 둘 때</span></a></li>
+<li><a href="/pdf/pdf-to-jpg.html"><b>PDF를 JPG로 변환</b><span>반대로 PDF 쪽을 사진으로 꺼낼 때</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},F=$("jpFiles"),L=$("jpList"),G=$("jpGo"),O=$("jpOut"),items=[],url=null;
+var A4W=595.28,A4H=841.89,MG=12*72/25.4;
+function kb(n){return n<1048576?Math.max(1,Math.round(n/1024)).toLocaleString("ko-KR")+"KB":(n/1048576).toFixed(1)+"MB"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function jinfo(u){
+ if(u.length<4||u[0]!==255||u[1]!==216)return null;
+ var i=2,r={o:1};
+ while(i+4<u.length){
+  if(u[i]!==255){i++;continue}
+  var m=u[i+1];if(m===216||m===1||(m>=208&&m<=215)){i+=2;continue}
+  var len=(u[i+2]<<8)|u[i+3];
+  if(m===225&&u[i+4]===69&&u[i+5]===120&&u[i+6]===105&&u[i+7]===102){
+   var t=i+10,le=u[t]===73,g=function(p,n){return n===2?(le?u[p]|(u[p+1]<<8):(u[p]<<8)|u[p+1]):(le?(u[p]|(u[p+1]<<8)|(u[p+2]<<16))+u[p+3]*16777216:u[p]*16777216+((u[p+1]<<16)|(u[p+2]<<8)|u[p+3]))};
+   try{var ifd=t+g(t+4,4),n=g(ifd,2);for(var k=0;k<n;k++){var e=ifd+2+k*12;if(g(e,2)===274){r.o=g(e+8,2);break}}}catch(x){}
+  }
+  if(m>=192&&m<=207&&m!==196&&m!==200&&m!==204){r.h=(u[i+5]<<8)|u[i+6];r.w=(u[i+7]<<8)|u[i+8];r.c=u[i+9];return r.w&&r.h?r:null}
+  if(m===218)break;
+  i+=2+len;
+ }
+ return null;
+}
+function viaCanvas(file){return new Promise(function(ok,no){
+ var im=new Image(),src=URL.createObjectURL(file);
+ im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,4000/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
+  var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(src);
+  c.toBlob(function(b){if(!b){no(new Error("변환 실패"));return}b.arrayBuffer().then(function(a){ok({data:new Uint8Array(a),w:w,h:h,c:3})})},"image/jpeg",0.92)};
+ im.onerror=function(){URL.revokeObjectURL(src);no(new Error("열 수 없는 사진"))};im.src=src})}
+function prep(file){return file.arrayBuffer().then(function(a){var u=new Uint8Array(a),j=jinfo(u);
+ if(j&&j.o===1&&(j.c===1||j.c===3))return{data:u,w:j.w,h:j.h,c:j.c};return viaCanvas(file)})}
+function pageBox(it,mode){
+ if(mode==="img")return{pw:it.w*0.75,ph:it.h*0.75,x:0,y:0,dw:it.w*0.75,dh:it.h*0.75};
+ var land=mode==="a4"&&it.w>it.h,pw=land?A4H:A4W,ph=land?A4W:A4H,aw=pw-2*MG,ah=ph-2*MG,s=Math.min(aw/it.w,ah/it.h),dw=it.w*s,dh=it.h*s;
+ return{pw:pw,ph:ph,x:(pw-dw)/2,y:(ph-dh)/2,dw:dw,dh:dh};
+}
+function build(imgs,mode){
+ var enc=new TextEncoder(),parts=[],off=0,xref=[],n=imgs.length,kids=[];
+ function put(x){var b=typeof x==="string"?enc.encode(x):x;parts.push(b);off+=b.length}
+ function obj(id,body){xref[id]=off;put(id+" 0 obj\n");body();put("\nendobj\n")}
+ put("%PDF-1.4\n");put(new Uint8Array([37,226,227,207,211,10]));
+ for(var k=0;k<n;k++)kids.push((3+k*3)+" 0 R");
+ obj(1,function(){put("<< /Type /Catalog /Pages 2 0 R >>")});
+ obj(2,function(){put("<< /Type /Pages /Count "+n+" /Kids ["+kids.join(" ")+"] >>")});
+ imgs.forEach(function(it,k){
+  var p=3+k*3,b=pageBox(it,mode),f=function(v){return v.toFixed(2)};
+  var cs="q "+f(b.dw)+" 0 0 "+f(b.dh)+" "+f(b.x)+" "+f(b.y)+" cm /Im0 Do Q";
+  obj(p,function(){put("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+f(b.pw)+" "+f(b.ph)+"] /Resources << /XObject << /Im0 "+(p+2)+" 0 R >> >> /Contents "+(p+1)+" 0 R >>")});
+  obj(p+1,function(){put("<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream")});
+  obj(p+2,function(){put("<< /Type /XObject /Subtype /Image /Width "+it.w+" /Height "+it.h+" /ColorSpace /"+(it.c===1?"DeviceGray":"DeviceRGB")+" /BitsPerComponent 8 /Filter /DCTDecode /Length "+it.data.length+" >>\nstream\n");put(it.data);put("\nendstream")});
+ });
+ var total=3+n*3,xo=off,s="xref\n0 "+total+"\n0000000000 65535 f \n";
+ for(var i=1;i<total;i++)s+=String(xref[i]).padStart(10,"0")+" 00000 n \n";
+ put(s+"trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xo+"\n%%EOF\n");
+ return new Blob(parts,{type:"application/pdf"});
+}
+function draw(){
+ L.innerHTML="";G.disabled=!items.length;$("jpCnt").textContent=items.length?items.length+"장 골랐어요":"아직 고른 사진이 없어요";
+ if(!items.length){O.textContent="사진을 고르면 여기에 쪽 수와 예상 용량이 나와요.";return}
+ var sum=0;
+ items.forEach(function(f,k){sum+=f.size;var li=document.createElement("li");li.style.margin="4px 0";
+  li.innerHTML=esc(f.name)+' <span class="note">('+kb(f.size)+')</span> <button type="button" class="btn ghost sm" data-k="'+k+'" data-d="-1" aria-label="위로"'+(k?"":" disabled")+'>▲</button> <button type="button" class="btn ghost sm" data-k="'+k+'" data-d="1" aria-label="아래로"'+(k<items.length-1?"":" disabled")+'>▼</button>';L.appendChild(li)});
+ O.innerHTML="<b>"+items.length+"장</b>을 고른 순서대로 "+items.length+"쪽 PDF로 묶어요. 사진 합계는 "+kb(sum)+"이고, PDF도 이와 비슷한 크기가 돼요.";
+}
+L.addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;var k=+b.dataset.k,j=k+(+b.dataset.d);if(j<0||j>=items.length)return;var t=items[k];items[k]=items[j];items[j]=t;draw()});
+F.addEventListener("change",function(){items=Array.prototype.slice.call(F.files||[]).filter(function(f){return /^image\/(jpeg|png)$/.test(f.type)||/\.(jpe?g|png)$/i.test(f.name)});draw()});
+G.addEventListener("click",function(){
+ if(!items.length)return;G.disabled=true;O.textContent="PDF를 만드는 중이에요…";
+ var mode=$("jpPage").value,nm=($("jpName").value.trim()||"사진모음").replace(/[\\\/:*?"<>|]/g,"_")+".pdf";
+ Promise.all(items.map(prep)).then(function(imgs){
+  var blob=build(imgs,mode);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+  var land=0;if(mode==="a4")imgs.forEach(function(it){if(it.w>it.h)land++});
+  var note=mode==="img"?"쪽 크기는 사진 크기를 따랐어요.":mode==="a4p"?"모든 쪽이 A4 세로예요.":"A4 세로 "+(imgs.length-land)+"쪽, A4 가로 "+land+"쪽이에요.";
+  O.innerHTML='<p style="margin:0 0 8px"><b>'+esc(nm)+'</b> · '+imgs.length+'쪽 · '+kb(blob.size)+'</p><p style="margin:0 0 8px">'+note+'</p><a class="btn" href="'+url+'" download="'+esc(nm)+'">PDF 내려받기</a>';
+  G.disabled=false;
+ }).catch(function(e){O.textContent="만들지 못했어요: "+(e&&e.message?e.message:"알 수 없는 오류")+". 다른 사진으로 다시 해 보세요.";G.disabled=false});
+});
+draw();
+})();
+</script>
