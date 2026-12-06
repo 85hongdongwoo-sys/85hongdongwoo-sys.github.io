@@ -762,7 +762,7 @@ export async function pkHomeRows(lang, env, h) {
   const row = (id, title, sub, list, href) => !list.length ? '' : `<section class="wrap hsec" id="${id}"><div class="sh"><h2>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h2>${href ? `<a href="${href}">${esc(tx('See all', '모두 보기', 'すべて見る'))} →</a>` : ''}</div><div class="hrow">${list.map((x) => card(x, lang, L, esc)).join('')}</div></section>`;
   const K = (k) => all.filter((x) => k.includes(x.k));
   const cats = [['pbn', '🎨', tx('Paint by numbers', '숫자 색칠 도안', '数字ぬりえ')], ['kids', '🖍', tx('Kids', '어린이', 'こども')], ['wb', '📘', tx('Workbooks', '워크북', 'ワークブック')], ['cal', '📅', tx('Calendars', '달력', 'カレンダー')], ['planner', '📒', tx('Planners', '플래너', 'プランナー')], ['color', '🌿', tx('Coloring', '컬러링북', 'ぬりえ')], ['puz', '🧩', tx('Puzzles', '퍼즐북', 'パズル')], ['prints', '🖼', tx('Art prints', '포스터', 'ポスター')], ['cards', '✉', tx('Postcards', '엽서', 'ポストカード')]].filter(([k]) => all.some((x) => x.k === k));
-  return `${MOCK_CSS}${HOME_CSS}<section class="wrap mban"><a href="${L(lang, '/pricing')}"><span><small>${esc(tx('Arttrip membership', '아트트립 회원 구독', 'Arttrip会員プラン'))}</small><b>${esc(tx('Every pattern, unlimited — $9/month', '월 $9로 모든 도안 무제한 다운로드', '月$9ですべての図案が使い放題'))}</b></span><i>${esc(tx('See plans', '구독 보기', 'プランを見る'))}</i></a></section><section class="wrap hsec hcats"><nav class="hcat" aria-label="${esc(tx('Shop by category', '카테고리', 'カテゴリー'))}">${cats.map(([k, i, n]) => `<a href="${L(lang, '/shop/c?k=' + k)}"><i aria-hidden="true">${i}</i>${esc(n)}</a>`).join('')}</nav></section>
+  return `${MOCK_CSS}${HOME_CSS}<section class="wrap mban"><a href="${L(lang, '/pricing')}"><span><small>${esc(tx('Arttrip membership', '아트트립 회원 구독', 'Arttrip会員プラン'))}</small><b>${esc(tx('Every pattern, unlimited — $9/month', '월 $9로 모든 도안 무제한 다운로드', '月$9ですべての図案が使い放題'))}</b></span><i>${esc(tx('See plans', '구독 보기', 'プランを見る'))}</i></a></section>
 ${row('h-picks', tx("Editor's picks", '추천 상품', 'おすすめ商品'), tx('A few favourites from every shelf', '분야별로 골라 본 상품', '各ジャンルから選んだ商品'), capF(picks, 12), L(lang, '/shop/c'))}
 ${row('h-new', tx('New arrivals', '신상품', '新着商品'), tx('Just added to the shop', '새로 들어온 상품', '新しく追加された商品'), newest, L(lang, '/shop/c'))}
 ${row('h-value', tx('Best value', '알뜰 상품', 'お手頃価格'), tx('Our lowest-priced picks', '가격이 가장 낮은 상품', 'お求めやすい価格の商品'), cheap, null)}
@@ -859,4 +859,19 @@ export function promoVid(slug, kind, lang) {
   if (!v) return '';
   const h = lang === 'ko' ? '영상으로 미리 보기' : lang === 'ja' ? '動画で見る' : 'See it in action';
   return `<section class="pvid" style="margin:28px auto 8px;text-align:center"><h3 style="margin:0 0 12px">${h}</h3><video src="/v/promo-${v}.mp4?v=${v === 'pbn' ? 2 : 1}" poster="/v/promo-${v}.jpg?v=${v === 'pbn' ? 2 : 1}" controls playsinline muted loop autoplay preload="metadata" style="display:block;margin:0 auto;width:100%;max-width:340px;aspect-ratio:9/16;height:auto;border-radius:18px;background:#111;box-shadow:0 10px 30px rgba(40,40,110,.18)"></video></section>`;
+}
+
+// three banner slides for the home top block, from live products
+export async function pkSlides(lang, env) {
+  const tx = (e, k, j) => (lang === 'ko' ? k : lang === 'ja' ? j : e);
+  const all = (await pkIndex(env)).filter((x) => !x.h);
+  const img = (x) => pi(x.gv && x.k !== 'wb' ? x.gv : x.v);
+  const xmas = all.find((x) => x.k === 'kids' && /christmas/.test(x.s)) || all.find((x) => x.k === 'kids');
+  const pbn = all.find((x) => x.k === 'pbn');
+  const stk = all.find((x) => x.ch === 'stk1');
+  return [
+    xmas && { href: '/christmas', img: img(xmas), bg: '#EEF0FF', kicker: tx('Holiday picks', '연말 추천', '季節のおすすめ'), title: tx('Christmas coloring books for kids', '아이들을 위한 크리스마스 컬러링북', '子ども向けクリスマスぬりえ') },
+    pbn && { href: '/shop/c?k=pbn', img: img(pbn), bg: '#FFF4E5', kicker: tx('For painters', '그림 그리는 분께', '絵を描く方へ'), title: tx('Acrylic paint-by-number patterns', '아크릴 숫자 색칠 도안', 'アクリル数字ぬりえ図案') },
+    stk && { href: '/shop/c?q=sticker', img: img(stk), bg: '#E8F7F6', kicker: tx('Cricut ready', '크리컷 바로 사용', 'Cricut対応'), title: tx('Print-then-cut sticker sheets', '프린트 후 커팅 스티커', 'プリント＆カット ステッカー') },
+  ].filter(Boolean);
 }

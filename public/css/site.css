@@ -1,4 +1,4 @@
-:root{--bg:#f8f9fd;--ink:#1d1d1f;--mute:#6e6e73;--line:#e1e4f0;--soft:#eef0fa;--acc:#5b4bdb;--r:18px}
+:root{--bg:#ffffff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e1e4f0;--soft:#eef0fa;--acc:#5b4bdb;--r:18px}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 body.ko{font-family:"Noto Sans KR",Inter,system-ui,sans-serif;word-break:keep-all}
