@@ -51,7 +51,8 @@ const GROUPS = [
 const pick = (lang, a) => a[lang === 'ko' ? 1 : lang === 'ja' ? 2 : 0];
 
 export const NAV_CSS = `<style>
-.top{background:#fff}
+.top{background:#fff}.top .bar nav a{white-space:nowrap}
+@media(min-width:761px) and (max-width:1060px){.top .bar nav{gap:14px;font-size:14px}.need{padding:0 10px;font-size:14px}}
 .need{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid #d5d8ec;border-radius:10px;background:#fff;color:#1b1b3a;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s}
 .need:hover{border-color:#1b1b3a}.need[aria-expanded=true]{background:#eef0ff;border-color:#4f46e5;color:#3730a3}
 .cyc{width:20px;height:20px;overflow:hidden;display:inline-block;color:#4f46e5}.cyc-in{display:flex;flex-direction:column;animation:cyc 6s ease-in-out infinite}.cyc-in svg{flex:none;width:20px;height:20px}
