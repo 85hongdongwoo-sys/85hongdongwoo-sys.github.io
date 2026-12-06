@@ -117,7 +117,11 @@ export async function pkImg(url, ctx) {
   ctx && ctx.waitUntil && ctx.waitUntil(caches.default.put(key, res.clone()));
   return res;
 }
-const pi = (u) => (u && u[0] === '/') ? (u.startsWith('/pk/svg/') ? u + '?c=2' : u) : '/pi?u=' + encodeURIComponent(u || '');
+// museum CDNs that serve images to browsers directly: link them as-is so each picture is not a Worker request
+const DIRECT_IMG = /^https:\/\/(openaccess-cdn\.clevelandart\.org|upload\.wikimedia\.org|images\.metmuseum\.org|media\.nga\.gov)\//;
+// always through the Worker (same-origin, so pages can draw them on a canvas)
+const piP = (u) => (u && u[0] === '/') ? (u.startsWith('/pk/svg/') ? u + '?c=2' : u) : '/pi?u=' + encodeURIComponent(u || '');
+const pi = (u) => (u && u[0] === '/') ? (u.startsWith('/pk/svg/') ? u + '?c=2' : u) : DIRECT_IMG.test(u || '') ? u : '/pi?u=' + encodeURIComponent(u || '');
 
 // ---------- unlock: (1) signed download pass, (2) Polar checkout id after payment, (3) licence key from the receipt ----------
 const enc = new TextEncoder();
@@ -196,11 +200,11 @@ export async function pkUnlock(req, env) {
   if (!ok) { const u = await currentUser(req, env).catch(() => null); ok = !!(u && u.plan === 'member'); }
   if (!ok) return J({ ok: false });
   const out = { ok: true, k: it.k, title: it.en.name, pass: await passFor(env, slug) };
-  if (it.one) { const w = it.w[0]; return J({ ...out, one: 1, works: [{ t: w.t, a: w.a, d: w.d, b: w.b, W: w.W, H: w.H, fy: w.fy, fx: w.fx, u: w.u ? pi(w.u) : undefined, um: w.um ? pi(w.um) : undefined, mu: w.mu && w.mu.en }] }); }
+  if (it.one) { const w = it.w[0]; return J({ ...out, one: 1, works: [{ t: w.t, a: w.a, d: w.d, b: w.b, W: w.W, H: w.H, fy: w.fy, fx: w.fx, u: w.u ? piP(w.u) : undefined, um: w.um ? piP(w.um) : undefined, mu: w.mu && w.mu.en }] }); }
   if (it.k === 'puz') return J({ ...out, pz: it.pz });
   if (it.k === 'wb') return J({ ...out, enc: it.enc, fn: it.fn || it.s + '.pdf', ...(it.enc2 && it.enc2.u ? { enc2: it.enc2 } : {}) });
   if (it.k === 'pbn') { const ch = await env.VIDS.get('pk:pbnd:' + it.d, { type: 'json' }); const d = ch && ch[it.s]; if (!d) return J({ ok: false }); return J({ ...out, title: it.w[0].t, artist: it.w[0].a, pbn: d }); }
-  return J({ ...out, works: it.w.map((w) => ({ t: w.t, a: w.a, d: w.d, f: w.f, u: pi(w.u || w.v), W: w.W, H: w.H })) });
+  return J({ ...out, works: it.w.map((w) => ({ t: w.t, a: w.a, d: w.d, f: w.f, u: piP(w.u || w.v), W: w.W, H: w.H })) });
 }
 
 // ---------- copy ----------
