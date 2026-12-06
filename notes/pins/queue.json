@@ -1,78 +1,6 @@
 {
   "queue": [
     {
-      "book": "winter",
-      "id": "w17",
-      "title": "Snow Angels",
-      "fact": "Fresh, fluffy snow can be made of up to 90 percent air.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s17",
-      "title": "Phases of the Moon",
-      "fact": "The Moon does not make its own light; it reflects light from the Sun.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u18",
-      "title": "Kitten Play",
-      "fact": "Cats spend about two thirds of their day sleeping.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m18",
-      "title": "Jellyfish Float",
-      "fact": "Jellyfish have no brain, heart or bones.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w18",
-      "title": "Ice Floe Friends",
-      "fact": "Seals can hold their breath underwater for a long time.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s18",
-      "title": "Coming Home",
-      "fact": "Space shuttles landed on runways like big airplanes.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
       "book": "unicorn",
       "id": "u19",
       "title": "Sandcastle Day",
@@ -999,6 +927,36 @@
       "book": "mermaid",
       "id": "m17",
       "date": "2026-12-05"
+    },
+    {
+      "book": "winter",
+      "id": "w17",
+      "date": "2026-12-06"
+    },
+    {
+      "book": "space",
+      "id": "s17",
+      "date": "2026-12-06"
+    },
+    {
+      "book": "unicorn",
+      "id": "u18",
+      "date": "2026-12-06"
+    },
+    {
+      "book": "mermaid",
+      "id": "m18",
+      "date": "2026-12-06"
+    },
+    {
+      "book": "winter",
+      "id": "w18",
+      "date": "2026-12-06"
+    },
+    {
+      "book": "space",
+      "id": "s18",
+      "date": "2026-12-06"
     }
   ]
 }
