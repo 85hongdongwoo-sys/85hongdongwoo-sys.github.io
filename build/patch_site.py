@@ -1418,6 +1418,7 @@ if 'hl-draw-css' not in s and '<div class="in"><a class="logo" href="/">' in s:
     DRAW_CSS = ('<style id="hl-draw-css">'
         '.hl-dbtn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#5b21b6;'
         'background:#eef0fe;border:1px solid #ddd8f5;border-radius:10px;padding:7px 12px;cursor:pointer;margin-right:6px}'
+        '@media(max-width:600px){.hl-dbtn{display:none}}'
         '.hl-dbd{position:fixed;inset:0;background:rgba(14,18,40,.42);z-index:60;opacity:0;visibility:hidden;transition:opacity .25s}'
         '.hl-dbd.on{opacity:1;visibility:visible}'
         '.hl-draw{position:fixed;left:0;top:0;bottom:0;width:320px;max-width:86vw;background:#fff;z-index:61;'
@@ -1464,6 +1465,94 @@ if 'hl-draw-css' not in s and '<div class="in"><a class="logo" href="/">' in s:
     s = s.replace('</body>', DRAW_HTML + DRAW_JS + '</body>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     print('home: 왼쪽 전체 카테고리 드로어 추가')
+
+# 영어 홈(en/index.html): 'Browse by need' 섹션 + 'All categories' 왼쪽 드로어 — 영문, 실제 /en/ 허브 링크 (2026-12-07)
+_enp = os.path.join(root, 'en', 'index.html')
+if os.path.exists(_enp):
+    _es = open(_enp, encoding='utf-8').read()
+    # 공통 CSS (한글 홈과 동일 클래스)
+    _ENCSS = ('<style id="hl-needs-css">'
+              '.hl-needs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 30px}'
+              '.hl-needs .nd{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(20,30,60,.08);'
+              'border-radius:16px;padding:16px 15px;box-shadow:0 8px 20px -12px rgba(16,24,48,.16),0 1px 4px rgba(16,24,48,.04);'
+              'transition:transform .2s,box-shadow .2s;text-decoration:none}'
+              '.hl-needs .nd:hover{transform:translateY(-3px);box-shadow:0 12px 26px -12px rgba(16,24,48,.22),0 1px 4px rgba(16,24,48,.05)}'
+              '.hl-needs .ic{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#eef0fe,#f3effd);'
+              'display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:10px}'
+              '.hl-needs .nd b{font-size:15.5px;color:#111;line-height:1.3}'
+              '.hl-needs .nd em{font-style:normal;font-size:12.5px;color:#5b6478;margin-top:5px;line-height:1.45}'
+              '@media(max-width:600px){.hl-needs{grid-template-columns:repeat(2,1fr);gap:9px}'
+              '.hl-needs .nd{padding:13px 12px;border-radius:13px}'
+              '.hl-needs .ic{width:34px;height:34px;font-size:18px;margin-bottom:7px}'
+              '.hl-needs .nd b{font-size:13.5px}.hl-needs .nd em{font-size:11px}}'
+              '</style>'
+              '<style id="hl-draw-css">'
+              '.hl-dbtn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#5b21b6;'
+              'background:#eef0fe;border:1px solid #ddd8f5;border-radius:10px;padding:7px 12px;cursor:pointer;margin-right:6px}'
+        '@media(max-width:600px){.hl-dbtn{display:none}}'
+              '.hl-dbd{position:fixed;inset:0;background:rgba(14,18,40,.42);z-index:60;opacity:0;visibility:hidden;transition:opacity .25s}'
+              '.hl-dbd.on{opacity:1;visibility:visible}'
+              '.hl-draw{position:fixed;left:0;top:0;bottom:0;width:320px;max-width:86vw;background:#fff;z-index:61;'
+              'box-shadow:8px 0 40px rgba(16,24,48,.22);display:flex;flex-direction:column;transform:translateX(-100%);'
+              'transition:transform .28s cubic-bezier(.4,0,.2,1)}'
+              '.hl-draw.on{transform:translateX(0)}'
+              '.hl-draw .hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e9ebf2}'
+              '.hl-draw .hd b{font-size:16px;color:#161b2e}'
+              '.hl-draw .x{width:32px;height:32px;border:0;background:#f6f7fb;border-radius:9px;font-size:19px;color:#5b6478;cursor:pointer;line-height:1}'
+              '.hl-draw .dl{overflow:auto;padding:6px 0 22px}'
+              '.hl-draw .g{padding:12px 20px 2px}'
+              '.hl-draw .g+.g{border-top:1px solid #e9ebf2;margin-top:4px;padding-top:12px}'
+              '.hl-draw .g h4{font-size:12px;font-weight:800;color:#6d28d9;margin-bottom:4px}'
+              '.hl-draw .g a{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:10px;'
+              'font-size:14.5px;font-weight:600;color:#161b2e;text-decoration:none}'
+              '.hl-draw .g a:hover{background:#eef0fe}'
+              '.hl-draw .g a em{font-style:normal;font-size:12px;font-weight:700;color:#6d28d9;background:#eef0fe;border-radius:999px;padding:2px 9px}'
+              '@media(prefers-reduced-motion:reduce){.hl-draw,.hl-dbd{transition:none}}'
+              '</style>')
+    # Browse by need (대상·용도 묶음, category 타일과 중복 안 되게 프레이밍)
+    _EN_NEEDS = [('/en/pdf/', '\U0001F4C4', 'Office &amp; documents', 'PDF, converters, text tools'),
+                 ('/en/image/', '\U0001F3A8', 'Creators &amp; design', 'Image tools, QR &amp; barcodes'),
+                 ('/en/dev/', '\U0001F4BB', 'Developers', 'Dev tools, internet &amp; network'),
+                 ('/en/calendar/', '\U0001F4C5', 'Everyday', 'Date &amp; time, QR codes')]
+    _en_cards = ''.join(f'<a href="{_u}" class="nd"><span class="ic">{_e}</span><b>{_t}</b><em>{_d}</em></a>'
+                        for _u, _e, _t, _d in _EN_NEEDS)
+    _EN_NEEDS_HTML = ('<h2 class="sec-h">Browse by need <span class="tg">Start with what you need</span></h2>'
+                      '<div class="hl-needs">' + _en_cards + '</div>')
+    # All categories 드로어
+    _EN_DG = [('Documents', [('/en/pdf/', 'PDF Tools', '21'), ('/en/convert/', 'File Converters', '24')]),
+              ('Images &amp; codes', [('/en/image/', 'Image Tools', '18'), ('/en/qr/', 'QR &amp; Barcodes', '6')]),
+              ('Text &amp; date', [('/en/text/', 'Text Tools', '11'), ('/en/calendar/', 'Date &amp; Time', '2')]),
+              ('Developer', [('/en/dev/', 'Developer Tools', '11'), ('/en/net/', 'Internet &amp; Network', '2')])]
+    _en_groups = ''.join('<div class="g"><h4>' + _gt + '</h4>'
+                         + ''.join(f'<a href="{_u}">{_n}<em>{_c}</em></a>' for _u, _n, _c in _items)
+                         + '</div>' for _gt, _items in _EN_DG)
+    _EN_DRAW_BTN = '<button type="button" class="hl-dbtn" aria-controls="hl-draw" aria-expanded="false">☰ All</button>'
+    _EN_DRAW_HTML = ('<div class="hl-dbd" id="hl-dbd"></div>'
+                     '<aside class="hl-draw" id="hl-draw" aria-label="All categories" aria-hidden="true">'
+                     '<div class="hd"><b>All categories</b><button type="button" class="x" id="hl-dx" aria-label="Close">×</button></div>'
+                     '<nav class="dl">' + _en_groups + '</nav></aside>')
+    _EN_DRAW_JS = ('<script>(function(){var b=document.querySelector(".hl-dbtn"),d=document.getElementById("hl-draw"),'
+                   'bd=document.getElementById("hl-dbd"),x=document.getElementById("hl-dx");if(!b||!d)return;'
+                   'function op(){d.classList.add("on");bd.classList.add("on");d.setAttribute("aria-hidden","false");'
+                   'b.setAttribute("aria-expanded","true");document.body.style.overflow="hidden"}'
+                   'function cl(){d.classList.remove("on");bd.classList.remove("on");d.setAttribute("aria-hidden","true");'
+                   'b.setAttribute("aria-expanded","false");document.body.style.overflow=""}'
+                   'b.addEventListener("click",op);bd.addEventListener("click",cl);x.addEventListener("click",cl);'
+                   'document.addEventListener("keydown",function(e){if(e.key==="Escape")cl()})})();</script>')
+    _changed = False
+    if 'hl-needs-css' not in _es and '<h2 class="sec-h">Browse by category</h2>' in _es:
+        _es = _es.replace('</head>', _ENCSS + '</head>', 1)
+        _es = _es.replace('<h2 class="sec-h">Browse by category</h2>', _EN_NEEDS_HTML + '<h2 class="sec-h">Browse by category</h2>', 1)
+        _changed = True
+    if 'id="hl-draw"' not in _es and '<div class="in"><a class="logo" href="/en/">' in _es:
+        if 'hl-draw-css' not in _es:
+            _es = _es.replace('</head>', _ENCSS + '</head>', 1)
+        _es = _es.replace('<div class="in"><a class="logo" href="/en/">', '<div class="in">' + _EN_DRAW_BTN + '<a class="logo" href="/en/">', 1)
+        _es = _es.replace('</body>', _EN_DRAW_HTML + _EN_DRAW_JS + '</body>', 1)
+        _changed = True
+    if _changed:
+        open(_enp, 'w', encoding='utf-8').write(_es)
+        print('en home: Browse by need + All categories 드로어 추가')
 
 # 홈 '분류별로 찾기'를 정확히 12개(CATBAR)로 유지 — 다른 블록이 추가한 카드(드라이버·테스트·게임 등) 제거 (2026-11-28)
 _KEEP12 = ['/' + _c + '/' for _c, _ in CATBAR]
