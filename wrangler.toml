@@ -95,3 +95,8 @@ class_name = "AiQuota"
 [[migrations]]
 tag = "ai-quota-v1"
 new_sqlite_classes = ["AiQuota"]
+
+# owner notifications for custom orders (Email Routing destination, verified)
+[[send_email]]
+name = "MAIL"
+destination_address = "85hongdongwoo@gmail.com"

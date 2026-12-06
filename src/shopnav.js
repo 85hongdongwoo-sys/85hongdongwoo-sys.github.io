@@ -18,6 +18,11 @@ export const CATS = [
 ];
 
 const GROUPS = [
+  [['Made for you (custom)', '맞춤 제작', 'オーダーメイド'], [
+    [['Paint by numbers from your photo', '내 사진으로 숫자 색칠 도안', '写真から数字ぬりえ'], '/custom/custom-paint-by-numbers-from-photo'],
+    [['Coloring book with your child’s name', '아이 이름 컬러링북', '名前入りぬりえ本'], '/custom/personalized-name-coloring-book'],
+    [['Logo + business card + stickers', '로고·명함·스티커', 'ロゴ・名刺・ステッカー'], '/custom/logo-business-card-sticker-design'],
+    [['Custom invitations', '맞춤 초대장', 'オーダー招待状'], '/custom/custom-printable-invitation']]],
   [['Parents & kids', '부모·아이', '親子'], [
     [['Kids coloring books', '어린이 컬러링북', '子どものぬりえ'], '/shop/c?k=kids'],
     [['Worksheets (ABC, numbers)', '학습지 (ABC·숫자)', 'ワーク（ABC・数字）'], '/shop/c?k=wb'],
@@ -78,7 +83,7 @@ export function needButton(lang) {
 
 export function catBar(lang, L) {
   const tx = tx3(lang);
-  return `<nav class="wrap cnav" aria-label="${tx('Categories', '카테고리', 'カテゴリー')}">${CATS.map((c) => c.soon
+  return `<nav class="wrap cnav" aria-label="${tx('Categories', '카테고리', 'カテゴリー')}"><a href="/custom" style="color:#4f46e5;font-weight:700">✦ ${tx('Made for you', '맞춤 제작', 'オーダーメイド')}</a>${CATS.map((c) => c.soon
     ? `<span title="${tx('Coming soon', '준비 중', '準備中')}">${pick(lang, c.n)}<sup>${tx('SOON', '준비 중', '準備中')}</sup></span>`
     : `<a href="${L(lang, c.href)}">${pick(lang, c.n)}${c.isNew ? `<sup>NEW</sup>` : ''}</a>`).join('')}</nav>`;
 }

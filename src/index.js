@@ -11,6 +11,7 @@ import { aiApi, aiPage, aiBanner, AI_PATHS } from './tools_ai.js';
 export { AiQuota } from './tools_ai.js';
 import { TR_LANGS, TR_NAMES, TR_PAGES, TR_LITE, trHas, translatePage } from './tr.js';
 import { pkPut, pkImg, pkUnlock, pkList, pkPage, pkDownload, pkPaths, pkCover, pkBuy, pkParis, pkShopTop, pkKidsCards, pkIndex, pkWorks, pkHomeRows, pkCartBuy, pkCartDone, REQ as PKREQ, pkItem, pkSeason, promoVid, pkSlides } from './catalog.js';
+import { CUSTOM, CUSTOM_READY, customItem, customHub, customPage, customOrder, orderPage, orderFile, ownerList, tgSetup, tgHook } from './custom.js';
 import { NAV_CSS, needButton, needDrawer, catBar, homeTop } from './shopnav.js';
 import { toolPbn, TOOL_PBN_PATH } from './tools_pbn.js';
 
@@ -47,6 +48,14 @@ export default {
     let path = url.pathname.replace(/\/+$/, '') || '/';
 
     if (url.pathname === '/pi') return pkImg(url, ctx);
+    { let cm;
+      const H = { layout, html, esc, L };
+      if ((cm = url.pathname.match(/^\/(?:(?:ko|ja)\/)?custom\/([a-z0-9-]+)\/order$/)) && req.method === 'POST') { const c = customItem(cm[1]); if (c) { const r = await customOrder(req, env, url, c); if (r && r.go) return Response.redirect(r.go, 303); return customPage('en', c, H, (r && r.err) || 'Something went wrong. Please try again.'); } }
+      if ((cm = url.pathname.match(/^\/order\/([A-Z0-9]{6,10})\/file\/([a-z0-9]{4,20})$/))) return orderFile(env, url, cm[1], cm[2]);
+      if ((cm = url.pathname.match(/^\/order\/([A-Z0-9]{6,10})$/))) { const r = await orderPage(req, env, url, cm[1], H); if (r) return r; }
+      if (url.pathname === '/orders') return ownerList(env, url, H);
+      if (url.pathname === '/tg/setup') return tgSetup(env, url);
+      if ((cm = url.pathname.match(/^\/tg\/hook\/([a-f0-9]{24})$/))) return tgHook(req, env, url, cm[1]); }
     if (url.pathname === '/api/pk/works.json') return pkWorks(env, ctx);
     if (url.pathname === '/cart/buy' && (BOT.test(req.headers.get('user-agent') || '') || !req.headers.get('user-agent'))) return Response.redirect(url.origin + '/cart', 302);
     if (url.pathname === '/cart/buy') { const g = buyGate(req, url); if (g) return g; }
@@ -143,7 +152,7 @@ export default {
 
 async function route(p, url, lang, env, REQ) {
   let m;
-  if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /pi\nDisallow: /api/\nDisallow: /dl/\nDisallow: /buy/\nDisallow: /cart\nDisallow: /pk/svg/\nCrawl-delay: 5\n\nUser-agent: ClaudeBot\nUser-agent: GPTBot\nUser-agent: CCBot\nUser-agent: Bytespider\nUser-agent: meta-externalagent\nDisallow: /\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain', 'cache-control': 'public, max-age=3600' } });
+  if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /pi\nDisallow: /api/\nDisallow: /order/\nDisallow: /orders\nDisallow: /tg/\nDisallow: /dl/\nDisallow: /buy/\nDisallow: /cart\nDisallow: /pk/svg/\nCrawl-delay: 5\n\nUser-agent: ClaudeBot\nUser-agent: GPTBot\nUser-agent: CCBot\nUser-agent: Bytespider\nUser-agent: meta-externalagent\nDisallow: /\n\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain', 'cache-control': 'public, max-age=3600' } });
   if (p === '/sitemap.xml') return sitemapIndex(url, env);
   if (p === '/feeds/products.xml') return productFeed(url, env);
   if ((m = p.match(/^\/sitemaps\/(art|pages)-(en|ko|ja|de|fr|es|zh|hi|id|vi)-(\d+)\.xml$/))) return sitemapPart(url, env, m[1], m[2], +m[3]);
@@ -178,6 +187,9 @@ async function route(p, url, lang, env, REQ) {
   if (p === '/shop') return shop(lang, await pkShopTop(lang, env, { L, esc }), await pkKidsCards(lang, env, { L, esc }));
   if (p === '/cart') return cartPage(lang);
   if (p === '/cart/done') return pkCartDone(lang, env, url, { layout, html, esc, L });
+  if ((p === '/custom' || p.startsWith('/custom/')) && lang !== 'en') return new Response(null, { status: 301, headers: { location: p } });
+  if (p === '/custom') return customHub(lang, { layout, html, esc, L });
+  if ((m = p.match(/^\/custom\/([a-z0-9-]+)$/)) && customItem(m[1])) return customPage(lang, customItem(m[1]), { layout, html, esc, L });
   if (p === '/shop/c') return pkList(lang, env, url, { layout, html, esc, L, T });
   if ((m = p.match(/^\/shop\/c\/([a-z0-9-]+)$/))) return pkPage(lang, env, m[1], { layout, html, esc, L, T });
   if ((m = p.match(/^\/dl\/([a-z0-9-]+)$/))) { const u = await currentUser(REQ, env).catch(() => null); return pkDownload(lang, env, m[1], { layout, html, esc, L, T, member: !!(u && u.plan === 'member') }); }
@@ -762,6 +774,7 @@ async function sitemapPart(url, env, kind, lg, n) {
   else if (kind === 'pages') {
     paths = ['/', '/christmas', '/new-year', '/stories', ...STORIES.map((x) => '/stories/' + x.slug), '/collections', '/collections/architecture', '/collections/landscape', '/art', '/studio', TOOL_PBN_PATH, ...AI_PATHS, '/originals', '/illustrations', ...Object.keys(IL_CATS).map((k) => '/illustrations/' + k), '/shop', '/pricing', '/about', '/contact', '/terms', '/license', ...Object.keys(THEMES).map((k) => '/art/theme/' + k), ...PRODUCTS.map((p) => '/shop/' + p.slug)];
     paths.push(...(await pkPaths(env)));
+    if (lg === 'en' && CUSTOM_READY) paths.push('/custom', ...CUSTOM.map((c) => '/custom/' + c.s));
     const artists = await all(env, 'SELECT artist_slug s, COUNT(*) c FROM artworks GROUP BY artist_slug HAVING c >= 2');
     paths.push(...artists.map((a) => '/artist/' + a.s));
   } else {
