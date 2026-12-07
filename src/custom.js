@@ -77,32 +77,53 @@ export const CUSTOM = [
     ],
   },
   {
-    s: 'logo-business-card-sticker-design', p: 39, days: 3, rev: 2, photos: [0, 3], ic: '✳️',
+    s: 'logo-business-card-sticker-design', title: 'Custom Logo + Business Card + Sticker Design | Arttrip', desc: 'A clean small-business logo with 3 concepts, a matching business card and a Cricut-ready sticker sheet. 2 revisions, SVG/PNG/PDF files. $39.', p: 39, days: 3, rev: 2, photos: [0, 3], ic: '✳️',
+    imgs: [['/custom/logo-bundle-1.jpg', 'Three logo concepts: wordmark, symbol with name, and badge'], ['/custom/logo-bundle-2.jpg', 'Matching business card front and back and a print-then-cut sticker sheet'], ['/custom/logo-bundle-3.jpg', 'Final logo files in color, black, reversed and icon versions with brand colors and fonts']],
     name: 'Logo + Business Card + Sticker Design Bundle',
-    short: 'A simple, clean logo for your small business with a matching business card and print-then-cut sticker sheet.',
-    kw: 'custom logo design small business, logo and business card design, logo sticker design, minimalist logo design',
-    opts: [['style', 'Logo style', ['Wordmark (name in a styled font)', 'Symbol + name', 'Badge / emblem']], ['vibe', 'Feel', ['Clean & modern', 'Warm & handmade', 'Bold & playful', 'Elegant & premium']]],
-    inc: ['3 logo concepts, then your favorite refined', 'Final logo: SVG, PNG (transparent), PDF; color, black and white versions', 'Business card front + back (print-ready PDF with bleed)', 'Sticker sheet ready for Cricut Print Then Cut and Silhouette', 'Color codes and font names'],
-    better: ['Logo, card and stickers made together so they match', '3 concepts to choose from + 2 revisions', 'Commercial-use fonts only'],
+    short: 'A simple, clean logo for your small business, with a matching business card and a print-then-cut sticker sheet.',
+    kw: 'custom logo design small business, logo and business card design, logo sticker design, minimalist logo design, bakery logo, etsy shop logo',
+    opts: [['style', 'Logo style you lean toward', ['Not sure — show me all three', 'Wordmark (name in a styled font)', 'Symbol + name', 'Badge / emblem']], ['vibe', 'Feel', ['Clean & modern', 'Warm & handmade', 'Bold & playful', 'Elegant & premium']], ['card', 'Business card size', ['US 3.5 × 2 in', 'EU 85 × 55 mm']]],
+    inc: ['3 logo concepts (wordmark, symbol + name, badge), then your favorite refined', 'Final logo files: SVG, PNG with transparent background, PDF and JPG', 'Color, black and reversed (for dark backgrounds) versions, plus an icon-only version for profile pictures', 'Business card front and back, print-ready PDF with bleed and crop marks', 'Sticker sheet with your logo and a thank-you sticker, as a PNG for Cricut Print Then Cut and a Silhouette PDF with registration marks', 'Mini brand guide: color codes (HEX) and font names'],
+    better: ['Logo, card and stickers designed together, so everything matches', '3 concepts to choose from, plus 2 revisions that cover the logo, card and stickers', 'Free commercial-use fonts only, so you can use your logo anywhere'],
+    seo: [
+      ['A logo for a small business, Etsy shop or side hustle', 'Bakeries, cafés, candle and soap makers, salons, cleaners, photographers and Etsy shops — simple logos that read clearly on a sign, a sticker or a phone screen. Tell us what you sell and who buys it, and we design around that.'],
+      ['Wordmark, symbol or badge?', 'A wordmark is your name in a distinctive font — clean and easy to read. A symbol + name adds a small icon you can also use alone as a social profile picture. A badge puts your name in a round or shield shape, which looks great on stickers, packaging and stamps. Not sure? We show all three.'],
+      ['Business cards and stickers that match', 'Your card uses the same colors and fonts as the logo, laid out front and back with your contact details. The sticker sheet comes as a transparent PNG for Cricut Print Then Cut plus a Silhouette-ready PDF with registration marks, so you can print and cut packaging stickers at home.'],
+      ['Files you can use anywhere', 'SVG and PDF scale to any size for signs and printing; transparent PNGs drop onto your website, Etsy banner, Instagram and product photos. You own the final logo and can use it commercially.'],
+    ],
     faq: [
-      ['Will my logo be unique?', 'It is designed for you from scratch and checked against look-alikes, but we cannot guarantee trademark registration — please check with your local trademark office if you plan to register it.'],
-      ['What do you need?', 'Business name, what you sell, who your customers are, colors you like or dislike, and any logos you admire (for direction only).'],
-      ['How long?', 'Concepts within 3 business days; final files 1–2 days after your choice.'],
-      ['Can I print the cards myself?', 'Yes — the PDF has bleed and crop marks for any print shop or online printer.'],
+      ['Will my logo be unique?', 'It is designed for your business from scratch and never copied from existing logos, but we cannot guarantee trademark registration — please check with your local trademark office if you plan to register it.'],
+      ['What do you need from me?', 'Your business name, what you sell, who your customers are, colors you like or dislike, and any logos you admire (for direction only). Upload an existing sketch or old logo if you have one.'],
+      ['How long does it take?', 'Concepts arrive on your order page within 3 business days. Final files follow 1–2 business days after you choose and approve.'],
+      ['Can I print the business cards myself?', 'Yes — the PDF has bleed and crop marks for any local print shop or online printer (Vistaprint, Moo and others). Choose US or EU size in the order form.'],
+      ['What if I don’t love any of the concepts?', 'Use a revision to tell us what to change; we can push one concept in a new direction or mix elements from two.'],
+      ['Do I get the rights to the logo?', 'Yes. Once the order is complete you own the final design and can use it for your business, including commercial use.'],
+      ['Can you design a mascot or detailed illustration?', 'This bundle covers clean, simple logos. Detailed mascots and illustrated characters are not included.'],
     ],
   },
   {
-    s: 'custom-printable-invitation', p: 13.5, days: 1, rev: 2, photos: [0, 2], ic: '💌',
+    s: 'custom-printable-invitation', title: 'Custom Printable Invitation — Birthday, Shower, Wedding | Arttrip', desc: 'Your event details designed into a 5×7 printable and a phone version to text, plus a matching thank-you card. Preview in 1 business day. $13.50.', p: 13.5, days: 1, rev: 2, photos: [0, 2], ic: '💌',
+    imgs: [['/custom/invitation-1.jpg', 'Sample custom invitations: kids birthday, baby shower and save the date'], ['/custom/invitation-2.jpg', '5×7 printable invitation next to the phone version for texting'], ['/custom/invitation-3.jpg', 'Matching thank-you card and the details we need for your order']],
     name: 'Custom Printable Invitation (Birthday, Baby Shower, Wedding)',
-    short: 'Your event details designed into a printable and phone-friendly invitation — matching thank-you card included.',
-    kw: 'custom printable invitation, personalized birthday invitation, baby shower invitation printable, digital invitation for text message',
-    opts: [['event', 'Event', ['Kids birthday', 'Adult birthday', 'Baby shower', 'Bridal shower / Wedding', 'Other']], ['style', 'Style', ['Watercolor floral', 'Modern minimal', 'Cute & colorful', 'Classic elegant']]],
-    inc: ['5×7 printable invitation (PDF, with bleed)', 'Phone version to text or post (1080×1350 PNG)', 'Matching thank-you card', 'Up to 2 photos placed in the design if you like'],
-    better: ['Phone and print versions in one order', 'Matching thank-you card included', '2 revisions included, preview within 1 business day'],
+    short: 'Your event details designed into a printable 5×7 invitation and a phone-friendly version — matching thank-you card included.',
+    kw: 'custom printable invitation, personalized birthday invitation, baby shower invitation printable, save the date printable, digital invitation for text message, editable invitation alternative',
+    opts: [['event', 'Event', ['Kids birthday', 'Adult birthday', 'Baby shower', 'Bridal shower', 'Wedding / Save the date', 'Graduation', 'Other']], ['style', 'Style', ['Cute & colorful', 'Botanical / greenery', 'Modern minimal', 'Classic elegant', 'Not sure — surprise me']], ['size', 'Print size', ['5×7 in (US)', 'A5 148 × 210 mm (EU)']]],
+    inc: ['Printable invitation in your size (5×7 in or A5): PDF with bleed plus a high-resolution JPG', '2-per-sheet letter (or A4) PDF for printing at home', 'Phone version to text, email or post (1080×1350 PNG)', 'Matching thank-you card (landscape, same style)', 'Up to 2 of your photos placed in the design, if you like', 'Print release for photo counters and print shops', 'Preview on your order page within 1 business day, then 2 rounds of changes'],
+    better: ['Print and phone versions in one order — no extra fee for the digital invite', 'Matching thank-you card included', 'Typed and proofread for you — no template editor to learn, and you approve before final files'],
+    seo: [
+      ['A custom invitation without the template editor', 'Most printable invitations are templates you edit yourself, fighting with fonts and alignment. Here you send the details and we lay them out: names, date, time, address and RSVP, spaced and checked for you.'],
+      ['Birthday, baby shower, bridal shower and wedding', 'Cute and colorful for kids’ birthdays, soft greenery for baby and bridal showers, and clean, elegant layouts for save the dates and weddings. Tell us your theme or party colors and we match them.'],
+      ['Print at home or at a photo counter', 'Print at home on card stock — a 2-per-sheet letter (or A4) PDF is included — or order photo prints at Walmart, CVS, Walgreens or Staples. A print release is included, the PDF has bleed for print shops, and the JPG is ready for photo kiosks.'],
+      ['A phone version to text and share', 'Many guests RSVP from their phone, so every order includes a 1080×1350 image sized for texts, WhatsApp, email, Facebook events and Instagram.'],
+    ],
     faq: [
-      ['What do you need?', 'Event type, names, date, time, address, RSVP details and the style you like. Photos are optional.'],
-      ['Can I print at Walmart, Costco or Staples?', 'Yes — order 5×7 prints from the PDF or JPG. We include both.'],
-      ['How fast?', 'Preview within 1 business day after payment.'],
+      ['What do you need from me?', 'The event type, names, date, time, address and RSVP details (who to contact and by when), plus the style you like. Photos are optional — up to 2.'],
+      ['How fast will I see it?', 'A preview appears on your order page within 1 business day after payment. Final files follow as soon as you approve.'],
+      ['Can I print it at Walmart, CVS or Staples?', 'Yes. Order 5×7 photo prints from the JPG, or bring the PDF to a print shop. A print release is included in case the store asks for one. At home, use the 2-per-sheet letter or A4 PDF on card stock.'],
+      ['Can I change the wording after I see the preview?', 'Yes — 2 rounds of changes are included, such as wording, colors or layout. Please double-check names, dates and addresses before you approve.'],
+      ['Do you mail printed invitations?', 'No. This is a digital order: you receive files to print or share yourself.'],
+      ['Can you use a character or team logo?', 'We cannot use trademarked characters, brands or team logos. We can design an original theme with similar colors and feel.'],
+      ['Is the thank-you card included?', 'Yes, a matching thank-you card in the same style comes with every order.'],
     ],
   },
 ];
@@ -115,7 +136,7 @@ const CSS = `<style>
 .ccard{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid #e6e8f2;border-radius:18px;color:#1b1b3a;text-decoration:none;transition:transform .2s,box-shadow .2s}.ccard:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(27,27,58,.08)}
 .ccard .ic{font-size:34px}.ccard b{font-size:18px;line-height:1.3}.ccard span{color:#4a4a66;font-size:15px}.ccard em{font-style:normal;font-weight:700;color:#3730a3;margin-top:auto}
 .gal{margin:18px 0 6px}.gal .main{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid #e6e8f2;display:block}.gal .th{display:flex;gap:10px;margin-top:10px}.gal .th button{padding:0;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer;width:86px;height:86px;overflow:hidden}.gal .th button.on{border-color:#4f46e5}.gal .th img{width:100%;height:100%;object-fit:cover;display:block}
-.mjump{display:none;font-size:17px;color:#1b1b3a}.mjump a{color:#4f46e5;font-weight:700}
+.mjump{display:none;font-size:17px;color:#1b1b3a}.mjump a{color:#4f46e5;font-weight:700;white-space:nowrap}
 .cpd{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start;margin-top:18px}
 .cbox{position:sticky;top:90px;border:1px solid #e6e8f2;border-radius:18px;padding:22px;background:#fff}
 .cbox .pr{font:700 30px Inter,sans-serif}.cbox .meta{display:flex;gap:14px;flex-wrap:wrap;color:#4a4a66;font-size:14px;margin:6px 0 14px}
@@ -123,7 +144,7 @@ const CSS = `<style>
 .cbox textarea{min-height:90px}.cbox .chk{display:flex;gap:8px;font-weight:400;font-size:13px;color:#4a4a66;align-items:flex-start}.cbox .chk input{appearance:auto;-webkit-appearance:checkbox;width:16px;height:16px;flex:none;margin-top:2px;padding:0}
 .cbtn{display:flex;justify-content:center;align-items:center;width:100%;height:50px;border:0;border-radius:12px;background:#4f46e5;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer;margin-top:14px;transition:filter .2s}.cbtn:hover{filter:brightness(.92)}.cbtn:disabled{background:#b9bce0;cursor:default}
 .csec{margin-top:34px}.csec h2{font:700 24px Inter,'Noto Sans KR',sans-serif;margin:0 0 12px}.csec ul{padding-left:20px;line-height:1.7}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s}.steps div{border:1px solid #e6e8f2;border-radius:14px;padding:14px;font-size:14px;color:#4a4a66}.steps div b{display:block;color:#1b1b3a;font-size:15px;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:s}.steps div{border:1px solid #e6e8f2;border-radius:14px;padding:14px;font-size:14px;color:#4a4a66}.steps div b{display:block;color:#1b1b3a;font-size:15px;margin-bottom:4px}
 .steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#eef0ff;color:#3730a3;font-weight:700;margin-bottom:6px}
 .faq details{border-bottom:1px solid #e6e8f2;padding:14px 0}.faq summary{font-weight:600;cursor:pointer}.faq p{color:#4a4a66;margin:8px 0 0}
 .oc{max-width:860px;margin:0 auto;padding:28px 20px 60px}.ost{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}.ost span{padding:6px 12px;border-radius:999px;background:#f1f2f7;color:#6e6e8a;font-size:13px;font-weight:600}.ost span.on{background:#4f46e5;color:#fff}.ost span.done{background:#eef0ff;color:#3730a3}
@@ -152,17 +173,17 @@ export function customHub(lang, h) {
 export function customPage(lang, c, h, err) {
   const { layout, html, L } = h;
   const opts = c.opts.map(([k, lab, vals]) => `<label for="o_${k}">${lab}</label><select id="o_${k}" name="o_${k}">${vals.map((v) => `<option>${esc0(v)}</option>`).join('')}</select>`).join('');
-  const ph = c.photos[1] ? `<label for="ph">Photos ${c.photos[0] ? `(${c.photos[0]}–${c.photos[1]})` : `(optional, up to ${c.photos[1]})`}</label><input id="ph" name="ph" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple ${c.photos[0] ? 'required' : ''}>` : '';
+  const ph = c.photos[1] ? `<label for="ph">Photos ${c.photos[0] ? `(${c.photos[0]}–${c.photos[1]})` : `(optional, up to ${c.photos[1]})`}</label><input id="ph" name="ph" type="file" onchange="if(this.form.rights)this.form.rights.required=this.files.length>0" accept="image/jpeg,image/png,image/webp,image/heic" multiple ${c.photos[0] ? 'required' : ''}>` : '';
   const box = `<form class="cbox" id="order" method="post" action="${L(lang, '/custom/' + c.s + '/order')}" enctype="multipart/form-data">
 <div class="pr">$${c.p.toFixed(2)}</div><div class="meta"><span>⏱ Preview in ${c.days} business day${c.days > 1 ? 's' : ''}</span><span>✎ ${c.rev} revisions</span><span>⬇ Digital files</span></div>
 ${err ? `<div class="note" role="alert" style="color:#b42318">${esc0(err)}</div>` : ''}
 ${opts}${ph}<label for="nt">${c.s.includes('coloring') ? 'Name, age and favorite things' : c.s.includes('invitation') ? 'Event details (names, date, time, place, RSVP)' : c.s.includes('logo') ? 'Business name and what you sell' : 'Anything we should know'}</label><textarea id="nt" name="notes" required maxlength="3000"></textarea>
 <label for="em">Email (for order updates)</label><input id="em" name="email" type="email" required autocomplete="email">
-${c.photos[1] ? `<label class="chk"><input type="checkbox" name="rights" required> I own these photos or have permission to use them.</label>` : ''}
+${c.photos[1] ? `<label class="chk"><input type="checkbox" name="rights"${c.photos[0] ? ' required' : ''}> Any files I upload are mine or I have permission to use them (reference images are for inspiration only).</label>` : ''}
 <label class="chk"><input type="checkbox" name="terms" required> I understand this is a custom digital item: no refunds once the preview is sent, except if we cannot deliver.</label>
 <button class="cbtn" type="submit">Continue to secure checkout</button><p class="note" style="margin-top:10px">Pay with card, Apple Pay or Google Pay. Your order page and chat open right after payment.</p></form>`;
   const body = `${CSS}<div class="cu"><p class="crumb"><a href="${L(lang, '/')}">Home</a> › <a href="${L(lang, '/custom')}">Made for you</a> › ${esc0(c.name)}</p>
-<div class="cpd"><div><h1>${esc0(c.name)}</h1><p class="lede">${esc0(c.short)}</p><p class="mjump"><b>$${c.p.toFixed(2)}</b> · preview in ${c.days} business day${c.days > 1 ? 's' : ''} · <a href="#order">Order now ↓</a></p>${c.imgs ? `<div class="gal"><img class="main" src="${c.imgs[0][0]}" alt="${esc0(c.imgs[0][1])}" width="1600" height="1600"><div class="th">${c.imgs.map(([u, a], i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${esc0(a)}" onclick="var g=this.closest('.gal');g.querySelector('.main').src='${u}';g.querySelector('.main').alt=this.getAttribute('aria-label');g.querySelectorAll('.th button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div></div>` : ''}
+<div class="cpd"><div><h1>${esc0(c.name)}</h1><p class="lede">${esc0(c.short)}</p><p class="mjump"><b>$${c.p.toFixed(2)}</b> · preview in ${c.days} business day${c.days > 1 ? 's' : ''} · <a href="#order">Order now ↓</a></p>${c.imgs ? `<div class="gal"><img class="main" src="${c.imgs[0][0]}" alt="${esc0(c.imgs[0][1])}" width="1200" height="1200"><div class="th">${c.imgs.map(([u, a], i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${esc0(a)}" onclick="var g=this.closest('.gal');g.querySelector('.main').src='${u}';g.querySelector('.main').alt=this.getAttribute('aria-label');g.querySelectorAll('.th button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="${u}" alt="${esc0(a)}" loading="lazy"></button>`).join('')}</div></div>` : ''}
 <section class="csec"><h2>What you get</h2><ul>${c.inc.map((x) => `<li>${esc0(x)}</li>`).join('')}</ul></section>
 <section class="csec"><h2>Why order here</h2><ul>${c.better.map((x) => `<li>${esc0(x)}</li>`).join('')}</ul></section>
 ${(c.seo || []).map(([h, t]) => `<section class="csec"><h2>${esc0(h)}</h2><p class="lede" style="font-size:16px">${esc0(t)}</p></section>`).join('')}
@@ -208,8 +229,9 @@ async function notify(env, origin, o, text) {
 export async function customOrder(req, env, url, c) {
   let fd; try { fd = await req.formData(); } catch { return null; }
   const email = String(fd.get('email') || '').trim().slice(0, 200), notes = String(fd.get('notes') || '').trim().slice(0, 3000);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !notes || (c.photos[1] && !fd.get('rights')) || !fd.get('terms')) return { err: 'Please fill in your email and details, and tick both boxes.' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !notes || !fd.get('terms')) return { err: 'Please fill in your email and details, and tick the agreement box.' };
   const files = fd.getAll('ph').filter((f) => f && typeof f === 'object' && f.size > 0);
+  if (files.length && !fd.get('rights')) return { err: 'Please confirm you may use the files you uploaded.' };
   if (files.length < c.photos[0]) return { err: `Please add at least ${c.photos[0]} photo${c.photos[0] > 1 ? 's' : ''}.` };
   if (files.length > c.photos[1]) return { err: `Please add at most ${c.photos[1]} photos.` };
   if (files.some((f) => f.size > MAX_IMG || !/^image\//.test(f.type || 'image/'))) return { err: 'Photos must be images under 10 MB each.' };
