@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><body>sending…<script>
+(async()=>{const q=new URLSearchParams(location.search);const r=await fetch(q.get('f'));const b=await r.blob();
+const t=window.parent!==window?window.parent:window.opener;t.postMessage({kind:'upl',blob:b,name:q.get('n'),type:q.get('t'),want:q.get('w')},'https://polar.sh');document.body.textContent='sent '+b.size;})();
+</script>
