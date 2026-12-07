@@ -1,0 +1,130 @@
+<!--meta {"title": "사진 글자 추출 무료 사이트 — 이미지 텍스트 추출, 아이폰·갤럭시·컴퓨터 방법과 오타 고치기", "desc": "사진 글자 추출은 무료 사이트에 사진을 놓고 ‘글자 읽기’만 누르면 돼요. 아이폰 라이브 텍스트, 갤럭시 갤러리, 윈도우 캡처 도구 방법과 0·O, 1·l 오타를 한 번에 고치는 정리기도 함께 담았어요.", "h1": "사진 글자 추출, <b>다시 치지 말고</b> 꺼내 쓰세요", "lead": "안내문 사진, 강의 슬라이드, 메신저로 받은 공지 캡처. 그 안의 글자를 한 자씩 옮겨 적고 있다면 이제 멈춰도 돼요. 사진에서 글자를 꺼내는 방법은 휴대폰에도, 컴퓨터에도 이미 있어요. 다만 꺼낸 글자에는 꼭 몇 군데 실수가 섞여요. 그걸 빠르게 찾아 고치는 법까지 차례로 알려 드릴게요.", "tool": "/image/ocr.html", "tool_label": "이미지 글자 추출 OCR (한글 사진 글자 읽기)", "kw": "사진 글자 추출"} -->
+<section class="card guide">
+<h2>꺼낸 글자, 붙여 넣고 바로 다듬어 보기</h2>
+<p>사진에서 글자를 꺼내면 대개 두 가지 문제가 남아요. 사진 속 줄 끝마다 문장이 뚝뚝 끊기고, 숫자 사이에 영어 O나 소문자 l이 끼어들어요. 아래 칸에 꺼낸 글자를 붙여 넣으면 끊긴 줄을 잇고, 숫자 속에 섞인 헷갈리는 글자를 숫자로 바꿔 드려요. 지금은 예시 글이 들어 있어요.</p>
+<div class="td-mini">
+<div class="f"><label for="pteIn">사진에서 꺼낸 글자</label><textarea id="pteIn" rows="9" style="width:100%;box-sizing:border-box;font:inherit">2O27년 1월 승강기 정기 점검 안내
+
+1월 l5일(금) 오전 1O시부터
+오후 2시까지 점검이
+있습니다.
+
+점검 시간에는 계단을
+이용해 주세요.
+문의 O2-l234-5678</textarea></div>
+<p style="margin:6px 0 0"><label class="chk"><input type="checkbox" id="pteJoin" checked> 문단 안에서 끊긴 줄 잇기</label><label class="chk"><input type="checkbox" id="pteNum" checked> 숫자 속 O·l·I를 0·1로</label></p>
+<div id="pteOut" class="out" style="margin-top:10px">글자를 붙여 넣으면 여기에 다듬은 결과가 나와요.</div>
+<p style="margin:8px 0 0"><button type="button" class="btn sm" id="pteCopy">결과 복사</button> <button type="button" class="btn sm ghost" id="pteClr">비우기</button></p>
+</div>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-07-photo-text-extract/1.webp" width="804" height="1478" loading="lazy" alt="예시 점검 안내문 글자를 넣고 끊긴 줄 3곳을 잇고 숫자 오타 5곳을 고친 결과 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 예시 글을 다듬은 결과 — 끊긴 줄 3곳을 잇고, 2O27·l5·1O·O2·l234 다섯 곳을 숫자로 고쳤어요.</figcaption></figure>
+<p class="note">붙여 넣은 글은 이 화면 안에서만 바꾸고 어디에도 보내지 않아요. 앞뒤가 영어 글자인 단어(예: Hello2)는 영어 단어로 보고 건드리지 않아요.</p>
+</section>
+
+<section class="card guide">
+<h2>사진 속 글자는 어떻게 ‘글’이 될까</h2>
+<p>사진은 사람 눈에는 글자로 보여도 컴퓨터에는 작은 색 점의 모음일 뿐이에요. 그래서 점들의 모양을 보고 “이건 ‘가’, 이건 ‘7’” 하고 맞혀 보는 과정이 필요한데, 이걸 OCR(광학 문자 인식)이라고 불러요. 이름은 어렵지만 하는 일은 단순해요.</p>
+<ul>
+<li><b>먼저 사진을 정리해요.</b> 색을 빼서 흑백으로 만들고, 글자가 너무 작으면 키워요. 획이 또렷할수록 잘 맞혀요.</li>
+<li><b>글자 한 덩어리씩 맞혀요.</b> 미리 배운 글자 모양과 비교해서 가장 비슷한 글자를 골라요.</li>
+<li><b>줄 단위로 이어 붙여요.</b> 사진 속 줄이 바뀌는 곳에서 결과도 줄이 바뀌어요. 그래서 문장 중간에 줄바꿈이 생겨요.</li>
+</ul>
+<p>모양으로 맞히다 보니 생김새가 비슷한 글자끼리 자주 바뀌어요. 숫자 0과 영어 O, 숫자 1과 소문자 l·대문자 I가 대표적이에요. 날짜·금액·전화번호처럼 틀리면 곤란한 숫자는 꼭 원본과 한 번 대조하세요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-07-photo-text-extract/2.webp" width="816" height="330" loading="lazy" alt="잘 읽히는 사진 조건과 잘 안 읽히는 사진 조건을 나란히 비교한 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. 정면에서 밝게, 글자를 크게 찍을수록 인식이 잘 돼요.</figcaption></figure>
+</section>
+
+<section class="card guide">
+<h2>아이폰·갤럭시·컴퓨터, 기기별 사진 글자 추출 방법</h2>
+<p>휴대폰과 윈도우에는 사진 글자를 복사하는 기능이 이미 들어 있어요. 사진 한두 장이면 이걸로 충분하고, 여러 장을 한꺼번에 읽거나 결과를 TXT 파일로 받고 싶을 때는 웹 도구가 편해요.</p>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>쓰는 기기</th><th>방법</th><th>알아 둘 점</th></tr></thead><tbody>
+<tr><td>아이폰</td><td>사진 앱에서 사진을 열고 글자를 길게 눌러 범위를 맞춘 뒤 ‘복사’</td><td>라이브 텍스트 기능이에요. iPhone XS·XR 이후 모델, iOS 15 이상에서 되고 한국어를 지원해요.</td></tr>
+<tr><td>갤럭시</td><td>갤러리에서 사진을 열고 오른쪽 아래 노란 T 아이콘을 누른 뒤 필요한 부분을 복사</td><td>아이콘이 안 보이면 휴대폰 소프트웨어를 최신으로 업데이트해 보세요.</td></tr>
+<tr><td>윈도우 컴퓨터</td><td>캡처 도구로 화면을 캡처한 뒤 ‘텍스트 작업’ → ‘모든 텍스트 복사’</td><td>윈도우 10·11의 캡처 도구 기능이고, 인식은 컴퓨터 안에서 해요.</td></tr>
+<tr><td>어떤 기기든 (웹)</td><td>이미지 글자 추출 도구에 사진을 놓고 ‘글자 읽기’</td><td>여러 장을 한 번에 읽고, 고친 결과를 복사하거나 TXT로 받을 수 있어요.</td></tr>
+<tr><td>스캔한 PDF</td><td>PDF OCR 도구로 검색되는 PDF로 바꾸기</td><td>사진처럼 생긴 PDF 문서는 이쪽이 편해요.</td></tr>
+<tr><td>표가 찍힌 사진</td><td>표 사진을 엑셀로 도구 사용</td><td>일반 글자 추출은 칸이 섞여서 나와요.</td></tr>
+</tbody></table></div>
+<p class="note">기기별 방법 출처: Apple 지원 ‘iPhone 또는 iPad에서 사진 속 텍스트 복사하기’·iOS 기능 사용 가능 여부, 삼성전자 지원 ‘사진에서 텍스트를 추출하는 방법’, Microsoft 지원 ‘캡처 도구를 사용하여 스크린샷 캡처’ (2026년 12월 확인). 메뉴 이름은 기기 소프트웨어 버전에 따라 조금 다를 수 있어요.</p>
+</section>
+
+<section class="card guide">
+<h2>무료 사이트로 사진 글자 추출하는 순서</h2>
+<p>홍라이프의 이미지 글자 추출 도구는 사진을 서버로 올리지 않고 브라우저 안에서 읽어요. 처음 한 번만 한국어·영어 인식 자료를 받느라 시간이 조금 걸려요.</p>
+<ol>
+<li class="td-step"><b>사진을 놓아요.</b> 글자가 찍힌 사진을 칸에 끌어다 놓거나 눌러서 골라요. JPG·PNG·WEBP·HEIC를 넣을 수 있고, 화면 캡처는 페이지에서 Ctrl+V로 붙여 넣어도 돼요. 여러 장을 한꺼번에 골라도 돼요.</li>
+<li class="td-step"><b>언어와 다듬기를 골라요.</b> 한글만 있는 안내문이면 언어를 ‘한국어만’으로 두면 헷갈리는 후보가 줄어요. 이미지 다듬기는 처음엔 ‘흑백으로 (권장)’, 흐리거나 얼룩진 사진은 ‘흑백 고대비’를 써 보세요.</li>
+<li class="td-step"><b>줄 잇기를 정해요.</b> ‘문단 안 줄바꿈 합치기’를 켜 두면 줄 끝에서 끊긴 문장을 한 줄로 이어 줘요. 주소나 시처럼 줄이 중요한 글이면 꺼 주세요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-07-photo-text-extract/3.webp" width="816" height="728" loading="lazy" alt="이미지 글자 추출 도구의 사진 놓는 칸, 언어 선택, 이미지 다듬기, 문단 안 줄바꿈 합치기 체크 상자" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. ① 사진 놓는 칸, ② 언어, ③ 이미지 다듬기, ④ 문단 안 줄바꿈 합치기</figcaption></figure>
+<ol start="4">
+<li class="td-step"><b>‘글자 읽기’를 누르고 결과를 고쳐요.</b> 읽은 글자 칸에서 바로 고칠 수 있어요. 아래에 인식 신뢰도가 나오는데, 60%보다 낮으면 사진이 흐리거나 기울었다는 안내가 붙어요.</li>
+<li class="td-step"><b>복사하거나 TXT로 받아요.</b> ‘복사’를 누르면 고친 내용이 그대로 복사되고, ‘TXT 받기’를 누르면 ‘글자추출_날짜시각.txt’ 파일로 저장돼요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-07-photo-text-extract/4.webp" width="816" height="880" loading="lazy" alt="예시 엘리베이터 점검 안내문 사진을 읽은 결과가 읽은 글자 칸에 나온 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. ⑤ 읽은 글자 칸 — 제목과 첫 줄이 한 줄로 붙었다면 여기서 줄만 나눠 주면 돼요.</figcaption></figure>
+</section>
+
+<section class="card guide">
+<h2>결과가 엉뚱하게 나올 때 확인할 것</h2>
+<div class="scroll"><table style="min-width:520px"><thead><tr><th>이렇게 나오면</th><th>원인일 가능성</th><th>해 볼 것</th></tr></thead><tbody>
+<tr><td>한글이 영어 알파벳으로 나와요</td><td>영어 후보까지 같이 맞히는 중</td><td>언어를 ‘한국어만’으로 바꾸고 다시 읽기</td></tr>
+<tr><td>이상한 기호가 섞여요</td><td>배경 무늬·얼룩을 글자로 착각</td><td>‘흑백 고대비’로 바꾸기</td></tr>
+<tr><td>연한 회색 글자가 빠져요</td><td>고대비에서 흰색으로 날아감</td><td>‘흑백으로’나 ‘그대로’로 바꾸기</td></tr>
+<tr><td>줄 순서가 뒤죽박죽이에요</td><td>두 단으로 나뉜 글</td><td>단마다 잘라서 따로 읽기</td></tr>
+<tr><td>손글씨가 거의 안 읽혀요</td><td>인쇄된 가로 글자에 맞춘 엔진</td><td>또박또박 쓴 부분만 쓰고 나머지는 직접 입력</td></tr>
+</tbody></table></div>
+<p>설정을 바꾼 다음에는 ‘글자 읽기’를 다시 눌러야 새 결과가 나와요. 그래도 숫자 몇 개가 틀린다면 결과를 맨 위 다듬기 칸에 붙여 넣어 보세요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-07-photo-text-extract/5.webp" width="816" height="340" loading="lazy" alt="숫자 0과 영어 O, 숫자 1과 소문자 l과 대문자 I처럼 사진 글자 추출에서 자주 바뀌는 글자 짝" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. 자주 바뀌는 글자 짝 — 숫자가 많은 줄은 이 짝부터 살펴보세요.</figcaption></figure>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>사진 글자 추출 사이트, 정말 무료인가요? 사진이 저장되진 않나요?</summary><p>이미지 글자 추출 도구는 회원가입 없이 무료로 쓸 수 있어요. 사진은 기기 밖으로 나가지 않고 브라우저 안에서 읽어요. 처음 한 번 받는 건 사진이 아니라 한국어·영어 인식 자료예요.</p></details>
+<details><summary>아이폰·갤럭시 기능이 있는데 웹 도구를 따로 써야 하나요?</summary><p>사진 한두 장에서 몇 줄만 복사할 거라면 휴대폰 기능이 가장 빨라요. 사진 여러 장을 한 번에 읽어 사진별로 정리하거나, 결과를 TXT 파일로 남기고 싶을 때 웹 도구가 편해요.</p></details>
+<details><summary>컴퓨터에서 사진 글자 추출은 어떻게 하나요?</summary><p>윈도우라면 캡처 도구에서 화면을 캡처한 뒤 ‘텍스트 작업’을 눌러 글자를 복사할 수 있어요. 이미 저장된 사진 파일이라면 이미지 글자 추출 도구에 끌어다 놓는 쪽이 간단해요.</p></details>
+<details><summary>PDF 안의 사진 글자도 뽑을 수 있나요?</summary><p>스캔해서 사진처럼 된 PDF라면 PDF OCR 도구로 글자를 검색·복사할 수 있는 PDF로 바꿀 수 있어요. 한 쪽만 필요하면 그 쪽을 캡처해서 이미지 글자 추출 도구에 붙여 넣어도 돼요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/image/table-ocr.html"><b>표 사진을 엑셀로</b><span>칸이 있는 표 사진을 칸 그대로 옮길 때</span></a></li>
+<li><a href="/pdf/ocr.html"><b>PDF OCR</b><span>스캔한 PDF를 검색되는 PDF로 바꿀 때</span></a></li>
+<li><a href="/image/crop.html"><b>사진 자르기</b><span>두 단으로 나뉜 글을 단마다 잘라 따로 읽을 때</span></a></li>
+<li><a href="/text/char-count.html"><b>글자 수 세기</b><span>꺼낸 글을 제출용 글자 수에 맞출 때</span></a></li>
+<li><a href="/text/spell-helper.html"><b>맞춤법·띄어쓰기 검사 도우미</b><span>옮긴 문장을 마지막으로 다듬을 때</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},I=$("pteIn"),O=$("pteOut"),J=$("pteJoin"),N=$("pteNum"),last="";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fixNum(t,list){
+ return t.replace(/(^|[^A-Za-z])([0-9OolI|]{2,})(?![A-Za-z])/g,function(m,pre,run){
+  if(!/[0-9]/.test(run)||!/[OolI|]/.test(run))return m;
+  var f=run.replace(/[Oo]/g,"0").replace(/[lI|]/g,"1");list.push([run,f]);return pre+f});
+}
+function join(t){
+ var n=0,paras=t.split(/\n[ \t]*\n/);
+ paras=paras.map(function(p){var ls=p.split("\n"),out=[];
+  ls.forEach(function(l){l=l.replace(/\s+$/,"");if(out.length&&/[가-힣A-Za-z0-9,]$/.test(out[out.length-1])&&/^\s*[가-힣A-Za-z]/.test(l)){out[out.length-1]+=" "+l.replace(/^\s+/,"");n++}else out.push(l)});
+  return out.join("\n")});
+ return{t:paras.join("\n\n"),n:n};
+}
+function run(){
+ var t=I.value.replace(/\r\n?/g,"\n");
+ if(!t.trim()){last="";O.textContent="글자를 붙여 넣으면 여기에 다듬은 결과가 나와요.";return}
+ var list=[],j=0;
+ if(N.checked)t=fixNum(t,list);
+ if(J.checked){var r=join(t);t=r.t;j=r.n}
+ t=t.split("\n").map(function(l){return l.replace(/[ \t]{2,}/g," ").replace(/\s+$/,"")}).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+ last=t;
+ var all=t.replace(/\n/g,"").length,nos=t.replace(/\s/g,"").length;
+ var fx=list.length?'<p style="margin:8px 0 0">고친 숫자: '+list.map(function(p){return esc(p[0])+' → <b>'+esc(p[1])+'</b>'}).join(", ")+'</p>':'<p style="margin:8px 0 0">숫자 속에 섞인 헷갈리는 글자는 없었어요.</p>';
+ O.innerHTML='<p style="margin:0 0 8px">끊긴 줄 <b>'+j+'곳</b>을 잇고, 숫자 오타 <b>'+list.length+'곳</b>을 고쳤어요. 글자 수는 공백 포함 <b>'+all.toLocaleString("ko-KR")+'자</b>, 공백 제외 <b>'+nos.toLocaleString("ko-KR")+'자</b>예요.</p>'+
+ '<pre style="white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0;padding:10px 12px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;font:inherit">'+esc(t)+'</pre>'+fx;
+}
+I.addEventListener("input",run);J.addEventListener("change",run);N.addEventListener("change",run);
+$("pteClr").addEventListener("click",function(){I.value="";run();I.focus()});
+$("pteCopy").addEventListener("click",function(){if(!last)return;var b=this;function ok(){b.textContent="복사했어요";setTimeout(function(){b.textContent="결과 복사"},1500)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(last).then(ok,fb)}else fb();
+ function fb(){var x=document.createElement("textarea");x.value=last;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(e){}x.remove();ok()}});
+run();
+})();
+</script>
