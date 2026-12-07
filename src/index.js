@@ -658,6 +658,7 @@ function shop(lang, top = {}, kids = '') {
     const s = p.slug;
     if (p.cat === 'puzzles' || s === 'easy-large-print-coloring-book') return 'seniors';
     if (p.cat === 'party') return 'party';
+    if (p.cat === 'music') return 'music';
     if (p.cat === 'coloring') return 'kids';
     if (p.cat === 'paint-by-numbers') return 'art';
     if (s === 'masterpiece-junk-journal-art-paper-kit' || ['patterns', 'illustrations'].includes(p.cat) && s !== 'cozy-days-2027-calendar' || s === 'arttrip-original-seamless-patterns') return 'craft';
@@ -668,6 +669,7 @@ function shop(lang, top = {}, kids = '') {
   const groups = [
     G('kids', 'Coloring & activity books', '컬러링북·활동지', 'ぬりえ・ワーク'),
     G('party', 'Birthday party printables', '생일파티 인쇄물', '誕生日パーティー'),
+    G('music', 'Easy piano sheet music', '쉬운 피아노 악보', 'やさしいピアノ楽譜'),
     G('seniors', 'Brain-game books for seniors', '어르신 두뇌활동 책', 'シニアの脳トレ本'),
     G('planners', 'Calendars, planners & posters', '달력·플래너·포스터', 'カレンダー・プランナー・ポスター'),
     G('art', 'Paint a masterpiece (numbered acrylic patterns)', '명화 그리기 (아크릴 번호 도안)', '名画を描く（アクリル番号図案）'),

@@ -14,7 +14,7 @@ export const CATS = [
   { id: 'cards', ic: 6, href: '/shop/c?k=cards', n: ['Cards & Invitations', '카드·초대장', 'カード・招待状'], isNew: 1 },
   { id: 'templates', ic: 7, href: '/editor?new=1&size=' + encodeURIComponent('Instagram post 1080×1080'), n: ['Templates', '템플릿', 'テンプレート'], isNew: 1 },
   { id: 'planners', ic: 8, href: '/shop/c?k=planner', n: ['Planners & Sheets', '플래너·시트', 'プランナー・シート'], isNew: 1 },
-  { id: 'music', ic: 9, soon: 1, n: ['Sheet Music', '악보', '楽譜'], isNew: 1 },
+  { id: 'music', ic: 9, href: '/shop/easy-christmas-carols-piano-sheet-music', n: ['Sheet Music', '악보', '楽譜'], isNew: 1 },
 ];
 
 const GROUPS = [
@@ -28,7 +28,7 @@ const GROUPS = [
     [['Worksheets (ABC, numbers)', '학습지 (ABC·숫자)', 'ワーク（ABC・数字）'], '/shop/c?k=wb'],
     [['Mazes & dot-to-dot', '미로·점잇기', '迷路・点つなぎ'], '/shop/c?q=maze'],
     [['Baby milestone stickers', '아기 성장 스티커', 'ベビー記念ステッカー'], '/shop/c?q=milestone'],
-    [['Birthday invitations', '생일 초대장', '誕生日の招待状'], null]]],
+    [['Birthday invitations', '생일 초대장', '誕生日の招待状'], '/shop/woodland-birthday-party-set']]],
   [['Seniors & caregivers', '어르신·보호자', 'シニア・介護'], [
     [['Large-print puzzle books', '큰 글씨 퍼즐북', '大きな文字のパズル本'], '/shop/c?k=puz'],
     [['Large-print coloring', '큰 그림 컬러링', '大きな絵のぬりえ'], '/shop/c?k=color'],
@@ -50,7 +50,7 @@ const GROUPS = [
   [['Home, gifts & holidays', '집·선물·명절', '暮らし・ギフト・季節'], [
     [['Christmas printables', '크리스마스 인쇄물', 'クリスマスのプリント'], '/christmas'],
     [['New Year 2027', '2027 새해', '2027年 新年'], '/new-year'],
-    [['Christmas carols (easy piano)', '캐럴 쉬운 피아노 악보', 'キャロル（やさしいピアノ）'], null]]],
+    [['Christmas carols (easy piano)', '캐럴 쉬운 피아노 악보', 'キャロル（やさしいピアノ）'], '/shop/easy-christmas-carols-piano-sheet-music']]],
 ];
 
 const pick = (lang, a) => a[lang === 'ko' ? 1 : lang === 'ja' ? 2 : 0];
