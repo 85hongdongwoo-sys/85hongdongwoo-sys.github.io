@@ -675,6 +675,7 @@ function shop(lang, top = {}, kids = '') {
     if (p.cat === 'party') return 'party';
     if (p.cat === 'music') return 'music';
     if (p.cat === 'svg') return 'svg';
+    if (p.cat === 'holiday') return 'holiday';
     if (p.cat === 'coloring') return 'kids';
     if (p.cat === 'paint-by-numbers') return 'art';
     if (s === 'masterpiece-junk-journal-art-paper-kit' || ['patterns', 'illustrations'].includes(p.cat) && s !== 'cozy-days-2027-calendar' || s === 'arttrip-original-seamless-patterns') return 'craft';
@@ -686,6 +687,7 @@ function shop(lang, top = {}, kids = '') {
     G('kids', 'Coloring & activity books', '컬러링북·활동지', 'ぬりえ・ワーク'),
     G('party', 'Birthday party printables', '생일파티 인쇄물', '誕生日パーティー'),
     G('music', 'Easy piano sheet music', '쉬운 피아노 악보', 'やさしいピアノ楽譜'),
+    G('holiday', 'Holiday party games', '연말 파티 게임', 'ホリデーパーティーゲーム'),
     G('svg', 'SVG cut files for Cricut & Silhouette', 'SVG 커팅 파일 (크리컷·실루엣)', 'SVGカットファイル'),
     G('seniors', 'Brain-game books for seniors', '어르신 두뇌활동 책', 'シニアの脳トレ本'),
     G('planners', 'Calendars, planners & posters', '달력·플래너·포스터', 'カレンダー・プランナー・ポスター'),

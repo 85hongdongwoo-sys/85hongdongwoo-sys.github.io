@@ -36,7 +36,7 @@ const GROUPS = [
   [['Crafters (Cricut · Silhouette)', '크리컷·실루엣 사용자', 'Cricut・シルエット'], [
     [['Print-then-cut stickers', '프린트 후 커팅 스티커', 'プリント＆カット ステッカー'], '/shop/c?q=sticker'],
     [['SVG cut files', 'SVG 커팅 파일', 'SVGカットファイル'], '/shop/winter-christmas-svg-bundle'],
-    [['Seasonal kits', '시즌 키트', '季節のキット'], null]]],
+    [['New Year’s Eve party games', '새해 전야 파티 게임', '大晦日のパーティーゲーム'], '/shop/new-years-eve-party-games-printable']]],
   [['Art lovers & painters', '그림 애호가', 'アート好き'], [
     [['Acrylic paint by numbers', '아크릴 숫자 색칠 도안', 'アクリル数字ぬりえ'], '/shop/c?k=pbn'],
     [['Art prints', '명화 포스터', 'アートプリント'], '/shop/c?k=prints'],
@@ -50,6 +50,7 @@ const GROUPS = [
   [['Home, gifts & holidays', '집·선물·명절', '暮らし・ギフト・季節'], [
     [['Christmas printables', '크리스마스 인쇄물', 'クリスマスのプリント'], '/christmas'],
     [['New Year 2027', '2027 새해', '2027年 新年'], '/new-year'],
+    [['New Year’s Eve party games', '새해 전야 파티 게임', '大晦日のパーティーゲーム'], '/shop/new-years-eve-party-games-printable'],
     [['Christmas carols (easy piano)', '캐럴 쉬운 피아노 악보', 'キャロル（やさしいピアノ）'], '/shop/easy-christmas-carols-piano-sheet-music']]],
 ];
 
