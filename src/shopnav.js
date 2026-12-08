@@ -12,7 +12,7 @@ export const CATS = [
   { id: 'stickers', ic: 4, href: '/shop/c?q=sticker', n: ['Stickers', '스티커', 'ステッカー'] },
   { id: 'wallart', ic: 5, href: '/shop/c?k=cal', n: ['Wall Art & Calendars', '명화 포스터·달력', 'アート・カレンダー'] },
   { id: 'cards', ic: 6, href: '/shop/c?k=cards', n: ['Cards & Invitations', '카드·초대장', 'カード・招待状'], isNew: 1 },
-  { id: 'templates', ic: 7, href: '/editor?new=1&size=' + encodeURIComponent('Instagram post 1080×1080'), n: ['Templates', '템플릿', 'テンプレート'], isNew: 1 },
+  { id: 'templates', ic: 7, href: '/shop#ppt', n: ['Templates', '템플릿', 'テンプレート'], isNew: 1 },
   { id: 'planners', ic: 8, href: '/shop/c?k=planner', n: ['Planners & Sheets', '플래너·시트', 'プランナー・シート'], isNew: 1 },
   { id: 'music', ic: 9, href: '/shop/easy-christmas-carols-piano-sheet-music', n: ['Sheet Music', '악보', '楽譜'], isNew: 1 },
 ];
@@ -43,10 +43,10 @@ const GROUPS = [
     [['Postcards', '엽서', 'ポストカード'], '/shop/c?k=cards'],
     [['2027 calendars', '2027 달력', '2027カレンダー'], '/shop/c?k=cal']]],
   [['Small business & creators', '소상공인·크리에이터', '個人事業・クリエイター'], [
-    [['Social media templates (edit online)', 'SNS 템플릿 (온라인 편집)', 'SNSテンプレート（オンライン編集）'], CATS[7].href],
+    [['Social media templates (edit online)', 'SNS 템플릿 (온라인 편집)', 'SNSテンプレート（オンライン編集）'], '/editor?new=1&size=' + encodeURIComponent('Instagram post 1080×1080')],
     [['Budget & spreadsheets', '가계부·스프레드시트', '家計簿・スプレッドシート'], '/shop/c?k=budget'],
     [['Planners', '플래너', 'プランナー'], '/shop/c?k=planner'],
-    [['Presentation templates', '발표 템플릿', 'プレゼンテンプレート'], '/shop/year-in-review-2026-business-plan-powerpoint-template']]],
+    [['Presentation templates (PowerPoint)', '발표 템플릿 (파워포인트)', 'プレゼンテンプレート'], '/shop#ppt']]],
   [['Home, gifts & holidays', '집·선물·명절', '暮らし・ギフト・季節'], [
     [['Christmas printables', '크리스마스 인쇄물', 'クリスマスのプリント'], '/christmas'],
     [['New Year 2027', '2027 새해', '2027年 新年'], '/new-year'],
