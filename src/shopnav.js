@@ -8,7 +8,7 @@ export const CATS = [
   { id: 'coloring', ic: 0, href: '/shop/c?k=kids', n: ['Coloring & Activity', '컬러링·놀이북', 'ぬりえ・あそび'] },
   { id: 'worksheets', ic: 1, href: '/shop/c?k=wb', n: ['Worksheets', '학습지', 'ワークシート'], isNew: 1 },
   { id: 'pbn', ic: 2, href: '/shop/c?k=pbn', n: ['Paint by Numbers', '숫자 색칠 도안', '数字ぬりえ'] },
-  { id: 'svg', ic: 3, soon: 1, n: ['SVG Cut Files', 'SVG 커팅 파일', 'SVGカットファイル'], isNew: 1 },
+  { id: 'svg', ic: 3, href: '/shop/winter-christmas-svg-bundle', n: ['SVG Cut Files', 'SVG 커팅 파일', 'SVGカットファイル'], isNew: 1 },
   { id: 'stickers', ic: 4, href: '/shop/c?q=sticker', n: ['Stickers', '스티커', 'ステッカー'] },
   { id: 'wallart', ic: 5, href: '/shop/c?k=cal', n: ['Wall Art & Calendars', '명화 포스터·달력', 'アート・カレンダー'] },
   { id: 'cards', ic: 6, href: '/shop/c?k=cards', n: ['Cards & Invitations', '카드·초대장', 'カード・招待状'], isNew: 1 },
@@ -35,7 +35,7 @@ const GROUPS = [
     [['Easy paint by numbers', '쉬운 숫자 색칠', 'やさしい数字ぬりえ'], '/shop/c?k=pbn']]],
   [['Crafters (Cricut · Silhouette)', '크리컷·실루엣 사용자', 'Cricut・シルエット'], [
     [['Print-then-cut stickers', '프린트 후 커팅 스티커', 'プリント＆カット ステッカー'], '/shop/c?q=sticker'],
-    [['SVG cut files', 'SVG 커팅 파일', 'SVGカットファイル'], null],
+    [['SVG cut files', 'SVG 커팅 파일', 'SVGカットファイル'], '/shop/winter-christmas-svg-bundle'],
     [['Seasonal kits', '시즌 키트', '季節のキット'], null]]],
   [['Art lovers & painters', '그림 애호가', 'アート好き'], [
     [['Acrylic paint by numbers', '아크릴 숫자 색칠 도안', 'アクリル数字ぬりえ'], '/shop/c?k=pbn'],

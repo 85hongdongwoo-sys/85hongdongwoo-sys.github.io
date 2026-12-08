@@ -16,6 +16,16 @@ import { NAV_CSS, needButton, needDrawer, catBar, homeTop } from './shopnav.js';
 import { toolPbn, TOOL_PBN_PATH } from './tools_pbn.js';
 
 const PER_PAGE = 48;
+// A product with `was` + `saleEnd` (YYYY-MM-DD) shows a real, time-limited sale: until the end of that day
+// (Hawaii time, so every US customer still sees it), price = sale price; afterwards the regular price `was` applies.
+const saleOn = (p) => !!(p && p.was && p.saleEnd && Date.now() < Date.parse(p.saleEnd + 'T23:59:59-10:00'));
+const priceOf = (p) => (p.was && p.saleEnd && !saleOn(p) ? p.was : p.price);
+const pctOff = (p) => Math.round((1 - p.price / p.was) * 100);
+const saleEndText = (lang, p) => { const [y, m, d] = p.saleEnd.split('-').map(Number); return lang === 'ko' ? `${m}월 ${d}일까지` : lang === 'ja' ? `${m}月${d}日まで` : 'ends ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + d; };
+const priceHtml = (lang, p) => saleOn(p)
+  ? `<div class="price" data-usd="${p.price}"><s style="color:#8a8fa8;font-weight:500;font-size:.62em;margin-right:8px">$${p.was}</s>$${p.price} <span style="display:inline-block;vertical-align:middle;font:700 13px Inter,system-ui,sans-serif;color:#fff;background:#e5376b;border-radius:6px;padding:3px 8px;margin-left:6px">-${pctOff(p)}% · ${saleEndText(lang, p)}</span></div>`
+  : `<div class="price">$${priceOf(p)}</div>`;
+
 let FXR = null; // today's approximate KRW/JPY per USD for ko/ja pages
 let ORIGIN = '';
 const SITEMAP_SIZE = 45000;
@@ -358,7 +368,7 @@ ${rel.length ? `<div class="sh"><h2>${t.related}</h2></div><div class="masonry">
 
 function productCard(p, lang) {
   const c = p[lang];
-  return `<a class="pcard" href="${L(lang, '/shop/' + p.slug)}"><div class="pimg"><img src="${p.card ? ((lang === 'ko' && p.cardKo) || p.card) : ((lang === 'ko' && p.imgKo) || p.img)}" alt="${esc(c.name)}" loading="lazy"></div><b>${esc(c.name)}</b><span>${esc(c.short)}</span><em>$${p.price}</em></a>`;
+  return `<a class="pcard" href="${L(lang, '/shop/' + p.slug)}"><div class="pimg"><img src="${p.card ? ((lang === 'ko' && p.cardKo) || p.card) : ((lang === 'ko' && p.imgKo) || p.img)}" alt="${esc(c.name)}" loading="lazy"></div><b>${esc(c.name)}</b><span>${esc(c.short)}</span><em>${saleOn(p) ? `<s style="color:#8a8fa8;font-weight:500;margin-right:4px">$${p.was}</s>$${p.price} <i style="font-style:normal;color:#e5376b;font-size:.85em">-${pctOff(p)}%</i>` : '$' + priceOf(p)}</em></a>`;
 }
 
 // ---------- artist stories ----------
@@ -664,6 +674,7 @@ function shop(lang, top = {}, kids = '') {
     if (p.cat === 'puzzles' || s === 'easy-large-print-coloring-book') return 'seniors';
     if (p.cat === 'party') return 'party';
     if (p.cat === 'music') return 'music';
+    if (p.cat === 'svg') return 'svg';
     if (p.cat === 'coloring') return 'kids';
     if (p.cat === 'paint-by-numbers') return 'art';
     if (s === 'masterpiece-junk-journal-art-paper-kit' || ['patterns', 'illustrations'].includes(p.cat) && s !== 'cozy-days-2027-calendar' || s === 'arttrip-original-seamless-patterns') return 'craft';
@@ -675,6 +686,7 @@ function shop(lang, top = {}, kids = '') {
     G('kids', 'Coloring & activity books', '컬러링북·활동지', 'ぬりえ・ワーク'),
     G('party', 'Birthday party printables', '생일파티 인쇄물', '誕生日パーティー'),
     G('music', 'Easy piano sheet music', '쉬운 피아노 악보', 'やさしいピアノ楽譜'),
+    G('svg', 'SVG cut files for Cricut & Silhouette', 'SVG 커팅 파일 (크리컷·실루엣)', 'SVGカットファイル'),
     G('seniors', 'Brain-game books for seniors', '어르신 두뇌활동 책', 'シニアの脳トレ本'),
     G('planners', 'Calendars, planners & posters', '달력·플래너·포스터', 'カレンダー・プランナー・ポスター'),
     G('art', 'Paint a masterpiece (numbered acrylic patterns)', '명화 그리기 (아크릴 번호 도안)', '名画を描く（アクリル番号図案）'),
@@ -697,13 +709,13 @@ function product(lang, env, slug) {
   const edUrl = p.editor ? L(lang, '/editor') + '?tpl=' + p.editor + '&new=1' : p.artist_slug ? L(lang, '/editor') + '?cal=' + p.artist_slug + '&new=1' : '';
   const btn = (href, label, note, cls) => href ? `<a class="paybtn ${cls}" href="${esc(href)}" rel="noopener"><b>${label}</b><span>${note}</span></a>` : `<span class="paybtn off" aria-disabled="true"><b>${label}</b><span>${t.soon}</span></span>`;
   const buy = lang === 'ko'
-    ? `<div class="price">$${p.price}</div><div class="paybtns">${kr ? btn(kr, t.payKr, t.payKrNote, 'kr') : ''}${btn(link, t.payGlobal, t.payGlobalNote, 'gl')}</div><p class="small">✓ ${t.guest}</p>`
-    : `<div class="price">$${p.price}</div><div class="paybtns">${btn(link, t.buy, 'Card · Apple Pay · Google Pay', 'gl')}</div><p class="small">✓ ${t.guest}</p>`;
+    ? `${priceHtml(lang, p)}<div class="paybtns">${kr ? btn(kr, t.payKr, t.payKrNote, 'kr') : ''}${btn(link, t.payGlobal, t.payGlobalNote, 'gl')}</div><p class="small">✓ ${t.guest}</p>`
+    : `${priceHtml(lang, p)}<div class="paybtns">${btn(link, t.buy, 'Card · Apple Pay · Google Pay', 'gl')}</div><p class="small">✓ ${t.guest}</p>`;
   const body = `<section class="wrap sec"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a></nav><div class="agrid">
 <figure class="big"><img src="${(lang === 'ko' && p.imgKo) || p.img}" alt="${esc(c.name)}"></figure><div class="meta"><span class="lbl">${t.instant}</span><h1>${esc(c.name)}</h1>
 ${c.body.map((x) => `<p>${esc(x)}</p>`).join('')}<h2 class="h3">${t.whatYouGet}</h2><ul class="ul">${c.get.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <div class="buy">${buy}</div>${edUrl ? `<a class="pill ghost tryed" href="${edUrl}">${lang === 'ko' ? '편집기에서 미리 꾸며 보기 →' : 'Try it in the editor →'}</a><p class="small">${lang === 'ko' ? '구매 전에도 무료로 꾸며 볼 수 있어요. 구매하면 워터마크 없는 300dpi 파일로 받아요.' : 'Design for free before you buy. After purchase, download watermark-free 300 dpi files.'}</p>` : ''}</div></div>${promoVid(p.slug, '', lang)}${(p.gallery || []).length ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px">${p.gallery.map((g, i) => `<img src="${g}" alt="${esc(c.name)} ${i + 2}" loading="lazy" style="width:100%;height:auto;border-radius:6px;background:var(--soft)">`).join('')}</div>` : ''}${(c.faq || []).length ? `<div class="narrow" style="margin:40px auto 0"><h2 class="h3">${lang === 'ko' ? '자주 묻는 질문' : 'Frequently asked questions'}</h2>${c.faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}</section>`;
-  const prod = { '@context': 'https://schema.org', '@type': 'Product', name: c.name, image: [(lang === 'ko' && p.imgKo) || p.img, ...(p.gallery || [])].map((x) => 'https://arttripstudio.com' + x), description: c.short, brand: { '@type': 'Brand', name: 'Arttrip Studio' }, offers: { '@type': 'Offer', price: p.price, priceCurrency: 'USD', url: 'https://arttripstudio.com' + L(lang, '/shop/' + p.slug), availability: link ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
+  const prod = { '@context': 'https://schema.org', '@type': 'Product', name: c.name, image: [(lang === 'ko' && p.imgKo) || p.img, ...(p.gallery || [])].map((x) => 'https://arttripstudio.com' + x), description: c.short, brand: { '@type': 'Brand', name: 'Arttrip Studio' }, offers: { '@type': 'Offer', price: priceOf(p), priceCurrency: 'USD', ...(saleOn(p) ? { priceValidUntil: p.saleEnd } : {}), url: 'https://arttripstudio.com' + L(lang, '/shop/' + p.slug), availability: link ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
   const jsonld = (c.faq || []).length ? [prod, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : prod;
   return html(layout(lang, { title: `${c.name} — ${t.site}`, desc: c.short, path: '/shop/' + p.slug, body, img: (lang === 'ko' && p.imgKo) || p.img, jsonld }));
 }
@@ -719,7 +731,7 @@ function pricing(lang, env) {
 }
 const INFO = {
   about: { en: ['About Arttrip Studio', ['Arttrip Studio is an independent digital design studio based in Incheon, South Korea. We make printable and digital products: planners, calendars, wall art, coloring books, puzzle books, classroom worksheets and paint-by-number patterns.', 'Many of our designs start from public-domain masterpieces in museum open-access collections, which we restore and turn into new layouts. Everything else is drawn and written in our studio.', 'Every product is a downloadable file delivered instantly after payment, so there is nothing to ship. Each product page lists what is inside: page count, sizes and the language of the printed pages.', 'Questions? Email hello@arttripstudio.com or see our Contact page.']], ko: ['아트트립 스튜디오 소개', ['아트트립 스튜디오는 대한민국 인천에 있는 독립 디지털 디자인 스튜디오예요. 플래너, 달력, 벽걸이 그림, 컬러링북, 퍼즐북, 교실 학습지, 번호 그림 도안 같은 인쇄용·디지털 상품을 만들어요.', '많은 디자인은 미술관이 공개한 퍼블릭 도메인 명화를 손질해 새롭게 구성한 것이고, 나머지는 스튜디오에서 직접 그리고 써요.', '모든 상품은 결제 즉시 내려받는 파일이라 배송이 없어요. 상품마다 페이지 수, 크기, 인쇄 페이지의 언어를 안내해요.', '문의: hello@arttripstudio.com 또는 문의하기 페이지를 이용해 주세요.']] },
-  license: { en: ['License', 'The artworks themselves are in the public domain. Our designs, layouts and restored files may be used for personal projects and small-shop products (up to 500 physical units per design). Reselling or sharing the files themselves is not allowed.'], ko: ['이용 범위', '작품 자체는 퍼블릭 도메인이에요. 우리가 만든 디자인·레이아웃·보정 파일은 개인 용도와 소규모 상품 제작(디자인당 실물 500개까지)에 쓸 수 있어요. 파일 자체를 재판매하거나 공유하는 것은 안 돼요.'] },
+  license: { en: ['License', 'The artworks themselves are in the public domain. Our designs, layouts and restored files may be used for personal projects and small-shop products (up to 500 physical units per design). Reselling or sharing the files themselves, or uploading them to print-on-demand stores, is not allowed.'], ko: ['이용 범위', '작품 자체는 퍼블릭 도메인이에요. 우리가 만든 디자인·레이아웃·보정 파일은 개인 용도와 소규모 상품 제작(디자인당 실물 500개까지)에 쓸 수 있어요. 파일 자체를 재판매·공유하거나 주문형 인쇄(POD) 사이트에 올리는 것은 안 돼요.'] },
   privacy: { en: ['Privacy', 'We only keep what we need to deliver your purchase. Payments are handled by our payment partner; we never see your card details.'], ko: ['개인정보', '구매한 파일을 전달하는 데 필요한 정보만 보관해요. 결제는 결제 대행사가 처리하며, 카드 정보는 저희가 볼 수 없어요.'] },
   contact: { en: ['Contact Us', ['Arttrip Studio — independent digital design studio, Incheon, Republic of Korea.', 'Email: hello@arttripstudio.com', 'We answer within 1–2 business days (Korea Standard Time). For order help, include the email you paid with and the product name.', 'Payments are processed by our payment partner Polar. Downloads appear on the product page and in your account right after payment.', 'Policies: see Terms & Refund Policy, Privacy and License in the footer.']], ko: ['문의하기', ['아트트립 스튜디오 — 대한민국 인천의 독립 디지털 디자인 스튜디오', '이메일: hello@arttripstudio.com', '영업일 기준 1~2일 안에 답변드려요(한국 시간). 주문 문의는 결제한 이메일과 상품 이름을 함께 적어 주세요.', '결제는 결제 대행사 Polar가 처리해요. 결제 직후 상품 페이지와 내 계정에서 바로 내려받을 수 있어요.', '정책: 아래쪽의 약관 및 환불 정책, 개인정보, 이용 범위를 확인해 주세요.']] },
   terms: { en: ['Terms & Refund Policy', 'Digital products are delivered instantly as downloadable files. Because files cannot be returned once downloaded, all sales are final and we do not offer returns, exchanges or refunds. If a file is damaged or does not open, contact us and we will fix it or send a working replacement.'], ko: ['약관 및 환불 정책', '디지털 상품은 결제 즉시 다운로드 파일로 전달돼요. 내려받은 파일은 돌려받을 수 없어서 반품·교환·환불은 되지 않아요. 파일이 깨졌거나 열리지 않으면 연락 주세요. 고치거나 정상 파일로 다시 보내 드려요.'] },
