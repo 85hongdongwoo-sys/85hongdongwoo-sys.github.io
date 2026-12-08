@@ -123,18 +123,69 @@ _ang = (np.arctan2(yyg - _cy, xxg - _cx) / (2 * np.pi) + 0.5).astype(np.float32)
 DRAWT = (_rord[RID] * 0.86 + _ang * 0.12).astype(np.float32)
 REAL = None
 if os.environ.get('SRCIMG'):
-    _src = Image.open(os.environ['SRCIMG']).convert('RGB').resize((SW, SH), Image.LANCZOS)
+    _src = Image.open(os.environ['SRCIMG']).convert('RGB'); _iw, _ih = _src.size; _src = _src.crop((int(_iw * 0.012), int(_ih * 0.012), _iw - int(_iw * 0.012), _ih - int(_ih * 0.012))).resize((SW, SH), Image.LANCZOS)   # inset: scans often have a dark frame edge
     SRCD = np.asarray(_src, np.float32)[yy][:, xx]
     _lv = (SRCD / 255.0).clip(0, 1); SRCC = 255 * np.clip((_lv ** (1 + 0.25 * max(1, DEEP))) * 1.06, 0, 1)   # deeper, crisper values
     _det = SRCD - ndimage.gaussian_filter(SRCD, (2.5, 2.5, 0))                                       # fine detail (sharpness)
     _lum = SRCD.mean(2); _hi = np.clip((_lum - np.percentile(_lum, 88)) / 25.0, 0, 1)                 # highlights
-    REAL = 0.45 * TEXT + 0.55 * SRCC + 1.1 * _det
-    REAL = REAL * (1 + 0.010 * TEXK * SHADE[..., None]) + 40 * _hi[..., None]
-    if CANV > 0: REAL = REAL * (1 + 0.5 * (WEAVE - 1))
-    REAL = REAL.clip(0, 255)
+    REALD = 0.45 * TEXT + 0.55 * SRCC + 1.1 * _det
+    REALD = REALD * (1 + 0.010 * TEXK * SHADE[..., None])
+    if CANV > 0: REALD = REALD * (1 + 0.5 * (WEAVE - 1))
+    REAL = (REALD + 40 * _hi[..., None] * (1 + 0.5 * (WEAVE - 1) if CANV > 0 else 1)).clip(0, 255); REALD = REALD.clip(0, 255)
     _fz = ndimage.gaussian_filter(np.random.default_rng(23).random((DH, DW)).astype(np.float32), 9); _fz = (_fz - _fz.min()) / (_fz.max() - _fz.min())
     FINT = (0.7 * _fz + 0.3 * (yyg / DH)).astype(np.float32)   # order in which finishing strokes go on
+
+NEWEND = os.environ.get('NEWEND') == '1' and REAL is not None
+if NEWEND:
+    TDET0, THL0 = [float(x) for x in os.environ.get('NE', '180,250').split(',')]
+    _rngd = np.random.default_rng(77)
+    _lumS = ndimage.gaussian_filter(SRCD.mean(2), 1.5)
+    _gy, _gx = np.gradient(_lumS)
+    _jxx = ndimage.gaussian_filter(_gx * _gx, 6); _jyy = ndimage.gaussian_filter(_gy * _gy, 6); _jxy = ndimage.gaussian_filter(_gx * _gy, 6)
+    _theta = 0.5 * np.arctan2(2 * _jxy, _jxx - _jyy) + np.pi / 2          # stroke direction: along edges
+    def _dabs(weight, n, lmin, lmax, rmin, rmax, t0, t1, key):
+        w = weight.ravel().astype(np.float64); w = w / w.sum()
+        idx = _rngd.choice(w.size, n, replace=False, p=w); ys, xs = np.unravel_index(idx, weight.shape)
+        k = key(ys, xs); order = np.argsort(k); ys, xs = ys[order], xs[order]
+        times = np.linspace(t0, t1, n)
+        T1 = np.full(weight.shape, np.inf, np.float32); A1 = np.zeros(weight.shape, np.float32); T2 = np.full(weight.shape, np.inf, np.float32)
+        for y, x, tk in zip(ys, xs, times):
+            Lh = _rngd.uniform(lmin, lmax) / 2; Wh = Lh * _rngd.uniform(rmin, rmax); th = _theta[y, x] + _rngd.normal(0, 0.25)
+            R = int(Lh + 3); y0, y1, x0, x1 = max(0, y - R), min(DH, y + R + 1), max(0, x - R), min(DW, x + R + 1)
+            gy_, gx_ = np.mgrid[y0:y1, x0:x1].astype(np.float32); dx = gx_ - x; dy = gy_ - y
+            u = dx * np.cos(th) + dy * np.sin(th); v = -dx * np.sin(th) + dy * np.cos(th)
+            rr = (u / Lh) ** 2 + (v / Wh) ** 2
+            a = np.clip((1 - rr) * 3, 0, 1)
+            streak = 0.75 + 0.25 * np.sin(v / max(1.0, Wh) * 9 + _rngd.uniform(0, 6.3))   # bristle marks
+            a = a * np.clip(streak + (1 - np.abs(u / Lh)) * 0.3, 0, 1)
+            sl = (slice(y0, y1), slice(x0, x1))
+            first = (a > 0.05) & ~np.isfinite(T1[sl]); T1[sl][first] = tk; A1[sl][first] = a[first]
+            full = (a > 0.85) & ~np.isfinite(T2[sl]); T2[sl][full] = tk
+        return T1, A1, T2
+    _diff = ndimage.gaussian_filter(np.abs(REALD - TEXT).mean(2), 2)
+    _wd = (_diff / _diff.max()) ** 1.3 + 0.01
+    _nd = int(os.environ.get('NDAB', 6500))
+    DT1, DA1, DT2 = _dabs(_wd, _nd, 18, 54, 0.22, 0.42, TDET0 + 1.6, THL0 - 1.0, lambda ys, xs: FINT[ys, xs] + _rngd.random(len(ys)) * 0.12)
+    _hiw = ndimage.gaussian_filter(_hi, 1.0); _hiw = _hiw / (_hiw.max() + 1e-6); _hiw = np.where(_hiw > 0.08, _hiw, 0) + 1e-7
+    _nh = int(os.environ.get('NHL', 650))
+    HT1, HA1, HT2 = _dabs(_hiw, min(_nh, int((_hiw > 1e-6).sum() // 4)), 5, 16, 0.45, 0.9, THL0 + 0.6, TF - 1.2, lambda ys, xs: _lumS[ys, xs] + _rngd.random(len(ys)) * 6)
+    print('dab coverage detail', round(float(np.isfinite(DT1).mean()), 3), 'of high-diff', round(float(np.isfinite(DT1)[_diff > np.percentile(_diff, 70)].mean()), 3), 'hl', round(float(np.isfinite(HT1).mean()), 4))
+    def _cov(T1, A1, T2, t, ramp=0.22):
+        r1 = np.clip((t - T1) / ramp, 0, 1); r2 = np.clip((t - T2) / ramp, 0, 1)
+        return np.clip(A1 * r1 + (1 - A1) * r2, 0, 1)[..., None]
+    def newend_at(t):
+        la = 1 - ease((t - TDET0) / 1.5) if t < TDET0 + 1.5 else 0.0
+        base = np.asarray(painting(1e9, la), np.float32)
+        cd = _cov(DT1, DA1, DT2, t); img = base * (1 - cd) + REALD * cd
+        ch = _cov(HT1, HA1, HT2, t, 0.15); img = img * (1 - ch) + REAL * ch
+        return Image.fromarray(img.clip(0, 255).astype(np.uint8))
+_FINAL = None
 def finished_at(p):
+    global _FINAL
+    if NEWEND:
+        if _FINAL is None: _FINAL = np.asarray(newend_at(1e6), np.float32)
+        a = np.clip((p * 1.25 - FINT) * 6, 0, 1)[..., None]
+        return Image.fromarray((TEXT * (1 - a) + _FINAL * a).clip(0, 255).astype(np.uint8))
     if REAL is None: return Image.fromarray(TEXT.clip(0, 255).astype(np.uint8))
     a = np.clip((p * 1.25 - FINT) * 6, 0, 1)[..., None]
     return Image.fromarray((TEXT * (1 - a) + REAL * a).clip(0, 255).astype(np.uint8))
@@ -498,6 +549,22 @@ def frame(t):
             _bw = min(360, PW); _py = _ky + 55; dr.rounded_rectangle((x0, _py, x0 + _bw, _py + 14), 7, fill=(210, 204, 194))
             dr.rounded_rectangle((x0, _py, x0 + int(_bw * k / NC), _py + 14), 7, fill=(176, 110, 40))
         return im
+    if t < TF and NEWEND:  # small detail strokes, then highlights dabbed on brightest last
+        pic = newend_at(t); im = base_bg(); palette_bg(im); im.paste(pic, (0, (H - DH) // 2))
+        dr = ImageDraw.Draw(im); x0 = DW + 30; PW = W - x0 - 24
+        if t < THL0:
+            dr.text((x0, 300), 'STEP 5', font=BOLD(22), fill=(176, 110, 40))
+            for i, l in enumerate(['Small', 'details']): dr.text((x0, 334 + i * 38), l, font=SER(32), fill=INK)
+            for i, l in enumerate(['Tidy the edges,', 'then add the', 'little strokes', 'with a fine brush', '', 'Freehand —', 'not in the pattern']): dr.text((x0, 440 + i * 28), l, font=MED(19), fill=(100, 100, 110))
+            pr = (t - TDET0) / (THL0 - TDET0)
+        else:
+            dr.text((x0, 300), 'STEP 6', font=BOLD(22), fill=(176, 110, 40))
+            for i, l in enumerate(['Highlights']): dr.text((x0, 334 + i * 38), l, font=SER(32), fill=INK)
+            for i, l in enumerate(['The brightest', 'touches go on', 'last, dab by dab', '', 'Freehand —', 'not in the pattern']): dr.text((x0, 400 + i * 28), l, font=MED(19), fill=(100, 100, 110))
+            pr = (t - THL0) / (TF - THL0)
+        _bw = min(220, PW - 10); _py = 680; dr.rounded_rectangle((x0, _py, x0 + _bw, _py + 12), 6, fill=(210, 204, 194))
+        dr.rounded_rectangle((x0, _py, x0 + int(_bw * min(1, max(0, pr))), _py + 12), 6, fill=(176, 110, 40))
+        return im
     if t < TF and REAL is not None and FIVE:  # finishing touches: highlights & sharp details (not in the pattern)
         lt = t - TE; la = 1 - ease(lt / 1.5)
         pic = painting(1e9, la) if lt < 1.5 else finished_at(ease((lt - 1.5) / (TF - TE - 2.5)))
@@ -518,7 +585,19 @@ def frame(t):
         return im
     # end card
     if FIVE and os.environ.get('NOAD') == '1':
-        im = base_bg(); im.paste(finished_at(9) if REAL is not None else painting(1e9, 0.0), (0, (H - DH) // 2))
+        if NEWEND:
+            global _FIN2
+            if '_FIN2' not in globals() or _FIN2 is None: globals()['_FIN2'] = newend_at(1e6)
+            sc = 1 - 0.16 * ease((t - TF) / (TOTAL - TF - 0.8))
+            pw, ph = int(DW * sc), int(DH * sc); pic = _FIN2.resize((pw, ph), Image.LANCZOS)
+            im = base_bg(); px, py = (DW - pw) // 2, (H - ph) // 2
+            if sc < 0.999:
+                shd = Image.new('RGBA', (pw + 60, ph + 60), (0, 0, 0, 0)); ImageDraw.Draw(shd).rectangle((30, 36, pw + 30, ph + 36), fill=(0, 0, 0, int(34 * (1 - sc) / 0.16)))
+                im.alpha_composite(shd.filter(ImageFilter.GaussianBlur(20)), (px - 30, py - 30))
+            im.paste(pic, (px, py))
+        else:
+            pic = finished_at(9) if REAL is not None else painting(1e9, 0.0)
+            im = base_bg(); im.paste(pic, (0, (H - DH) // 2))
         dr = ImageDraw.Draw(im); x0 = DW + 24
         dr.text((x0, 380), 'THANK YOU', font=BOLD(26), fill=(176, 110, 40))
         for i, l in enumerate(['for painting', 'with me']): dr.text((x0, 425 + i * 44), l, font=SER(30), fill=INK)
