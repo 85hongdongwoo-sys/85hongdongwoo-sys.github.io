@@ -46,7 +46,7 @@ const GROUPS = [
     [['Social media templates (edit online)', 'SNS 템플릿 (온라인 편집)', 'SNSテンプレート（オンライン編集）'], CATS[7].href],
     [['Budget & spreadsheets', '가계부·스프레드시트', '家計簿・スプレッドシート'], '/shop/c?k=budget'],
     [['Planners', '플래너', 'プランナー'], '/shop/c?k=planner'],
-    [['Presentation templates', '발표 템플릿', 'プレゼンテンプレート'], null]]],
+    [['Presentation templates', '발표 템플릿', 'プレゼンテンプレート'], '/shop/year-in-review-2026-business-plan-powerpoint-template']]],
   [['Home, gifts & holidays', '집·선물·명절', '暮らし・ギフト・季節'], [
     [['Christmas printables', '크리스마스 인쇄물', 'クリスマスのプリント'], '/christmas'],
     [['New Year 2027', '2027 새해', '2027年 新年'], '/new-year'],
