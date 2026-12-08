@@ -140,25 +140,84 @@ export async function pkBuy(env, slug, url) {
   const it = await pkItem(env, slug); if (!it) return null;
   if (it.c) return Response.redirect(it.c, 302);
   const tid = tierFor(env, it); if (!tid || !env.POLAR_TOKEN) return null;
-  if (customPrice(it) && env.POLAR_CART_PID) return Response.redirect(url.origin + '/cart/buy?s=' + encodeURIComponent(it.s) + (url.searchParams.get('go') ? '&go=' + encodeURIComponent(url.searchParams.get('go')) : ''), 302);
-  const r = await fetch('https://api.polar.sh/v1/checkouts/', { method: 'POST', headers: { authorization: 'Bearer ' + env.POLAR_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify({ products: [tid], metadata: { slug }, success_url: url.origin + '/dl/' + slug + '?checkout_id={CHECKOUT_ID}', allow_discount_codes: true }) }).catch(() => null);
-  const j = r && r.ok ? await r.json().catch(() => null) : null;
+  if (customPrice(it) && env.POLAR_CART_PID) return Response.redirect(url.origin + '/cart/buy?s=' + encodeURIComponent(it.s) + (url.searchParams.get('lang') ? '&lang=' + encodeURIComponent(url.searchParams.get('lang')) : '') + (url.searchParams.get('go') ? '&go=' + encodeURIComponent(url.searchParams.get('go')) : ''), 302);
+  const lg = url.searchParams.get('lang'), pre = lg === 'ko' || lg === 'ja' ? '/' + lg : '';
+  const j = await polarCheckout(env, { products: [tid], metadata: { slug }, success_url: url.origin + pre + '/dl/' + slug + '?checkout_id={CHECKOUT_ID}', allow_discount_codes: true }, lg);
   return j && j.url ? Response.redirect(j.url, 303) : new Response('Checkout is temporarily unavailable. Please try again in a minute or write to hello@arttripstudio.com.', { status: 503 });
+}
+
+// ---- approximate local currency (display only; checkout is charged in USD) ----
+let FXC = null;
+export async function fxRates(env, ctx) {
+  if (FXC && Date.now() - FXC.t < 6 * 3600e3) return FXC.r;
+  let r = null;
+  try { const v = env.VIDS && await env.VIDS.get('fx:usd', { type: 'json' }); if (v && Date.now() - v.t < 24 * 3600e3) r = v.r; } catch (e) {}
+  if (!r) {
+    try {
+      const j = await fetch('https://api.frankfurter.app/latest?from=USD&to=KRW,JPY', { cf: { cacheTtl: 21600 }, signal: AbortSignal.timeout(1500) }).then((x) => x.ok ? x.json() : null);
+      if (j && j.rates && j.rates.KRW > 500 && j.rates.JPY > 50) { r = { KRW: j.rates.KRW, JPY: j.rates.JPY }; if (env.VIDS) { const p = env.VIDS.put('fx:usd', JSON.stringify({ t: Date.now(), r })); ctx && ctx.waitUntil ? ctx.waitUntil(p) : await p; } }
+    } catch (e) {}
+  }
+  r = r || { KRW: 1470, JPY: 156 };
+  FXC = { t: Date.now(), r };
+  return r;
+}
+export const fxText = (lang, usd, r) => {
+  if (lang === 'ko') return '약 ' + (Math.round(usd * r.KRW / 100) * 100).toLocaleString('ko-KR') + '원';
+  if (lang === 'ja') return '約' + (Math.round(usd * r.JPY / 10) * 10).toLocaleString('ja-JP') + '円';
+  return '';
+};
+// script for ko/ja pages: adds "약 ○○원" / "約○○円" next to every .price and [data-usd]
+export const fxScript = (lang, r) => (lang === 'ko' || lang === 'ja') ? `<style>.fx{display:block;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;color:#6b6f86;margin-top:2px}.price .fx{font-size:14px}</style><script>(function(){var L=${JSON.stringify(lang)},R=${JSON.stringify(r)};function f(u){return L==='ko'?'약 '+(Math.round(u*R.KRW/100)*100).toLocaleString('ko-KR')+'원':'約'+(Math.round(u*R.JPY/10)*10).toLocaleString('ja-JP')+'円'}function run(root){(root||document).querySelectorAll('.price,[data-usd]').forEach(function(el){if(el.querySelector('.fx'))return;var u=parseFloat(el.getAttribute('data-usd')||(el.textContent.match(/\\$\\s*([\\d.]+)/)||[])[1]);if(!(u>0))return;var s=document.createElement('span');s.className='fx';s.textContent=f(u);el.appendChild(s)})}window.atFx=run;if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',function(){run()})})();</script>` : '';
+
+const CK_LOC = { ko: 'ko', ja: 'ja' };
+export async function polarCheckout(env, body, lang) {
+  const post = (b) => fetch('https://api.polar.sh/v1/checkouts/', { method: 'POST', headers: { authorization: 'Bearer ' + env.POLAR_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify(b) }).catch(() => null);
+  let r = CK_LOC[lang] ? await post({ ...body, locale: CK_LOC[lang] }) : null;
+  if (!r || !r.ok) r = await post(body); // locale is optional: never let it block a sale
+  return r && r.ok ? await r.json().catch(() => null) : null;
+}
+
+// ---- order review page: photo, name, price and total before the secure payment page ----
+export async function pkCheckout(lang, env, url, h, ctx) {
+  const { layout, html, esc, L } = h; const ko = lang === 'ko', ja = lang === 'ja', tx = (e, k, j) => (ko ? k : ja ? j : e);
+  const ss = [...new Set(String(url.searchParams.get('s') || '').split(',').filter((x) => /^[a-z0-9-]{1,120}$/.test(x)))].slice(0, 30);
+  let its = (await Promise.all(ss.map((x) => pkItem(env, x)))).filter((it) => it && (it.c || tierFor(env, it)));
+  if (its.length > 1) its = its.filter((it) => !it.c);
+  if (!its.length) return Response.redirect(url.origin + L(lang, '/cart'), 302);
+  if (its.length === 1 && its[0].c) return Response.redirect(its[0].c, 302);
+  const r = await fxRates(env, ctx);
+  const cents = its.reduce((a, it) => a + Math.round(it.p * 100), 0), tot = cents / 100;
+  const single = its.length === 1;
+  const go = single ? '/buy/' + its[0].s + '?lang=' + lang : '/cart/buy?lang=' + lang + '&s=' + its.map((it) => it.s).join(',');
+  const fx = fxText(lang, tot, r);
+  const rows = its.map((it) => { const c = it[lang] || it.en; const img = pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''); return `<div class="oi"><img src="${esc(img)}" alt="" loading="lazy"><div><a href="${L(lang, '/shop/c/' + it.s)}">${esc(c.name)}</a><span>${esc(tx('Instant PDF download', 'PDF 바로 다운로드', 'PDFをすぐにダウンロード'))}</span></div><b>$${(Math.round(it.p * 100) / 100).toFixed(2)}${fxText(lang, it.p, r) ? `<i>${esc(fxText(lang, it.p, r))}</i>` : ''}</b></div>`; }).join('');
+  const body = `<style>.ock{max-width:760px}.oi{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.oi img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:var(--soft);flex:none}.oi div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.oi a{font-weight:600;line-height:1.35}.oi span{font-size:13px;color:#6b6f86}.oi b{white-space:nowrap;text-align:right;display:flex;flex-direction:column}.oi i,.otot i{font-style:normal;font-weight:500;font-size:12.5px;color:#6b6f86}.otot{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0 6px;font-size:18px;font-weight:600}.otot b{font-size:26px;color:#e5376b;display:flex;flex-direction:column;align-items:flex-end}.opay{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:18px;margin-top:14px;padding:8px 14px;text-align:center}.opay small{font-weight:500;font-size:13px;opacity:.9}.onote{margin-top:16px;padding:14px 16px 14px 34px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.55}.onote li{margin:2px 0}</style>
+<section class="wrap sec ock"><span class="lbl">${esc(tx('Order review', '주문 확인', 'ご注文内容の確認'))}</span><h1>${esc(tx('Check your order', '주문 내용을 확인해 주세요', 'ご注文内容をご確認ください'))}</h1>
+${rows}
+<div class="otot"><span>${esc(tx('Total', '합계', '合計'))} (${its.length}${esc(tx(its.length > 1 ? ' items' : ' item', '개', '点'))})</span><b>$${tot.toFixed(2)}${fx ? `<i>${esc(fx)}</i>` : ''}</b></div>
+<a class="opay" rel="nofollow" href="${esc(go)}" id="opay">${esc(tx('Pay $' + tot.toFixed(2) + ' securely', '$' + tot.toFixed(2) + ' 안전하게 결제하기', '$' + tot.toFixed(2) + ' を安全に支払う'))}<small>${esc(tx('Card · Apple Pay · Google Pay', '카드 · Apple Pay · Google Pay (미국 달러 결제)', 'カード · Apple Pay · Google Pay（米ドル決済）'))}</small></a>
+<ul class="onote">
+<li>${esc(single ? tx('Payment is handled by Polar, our secure checkout partner. The payment page shows a short collection name instead of this exact title — the file you get is exactly the one listed above.', '결제는 안전한 결제 대행사 Polar에서 진행돼요. 결제 화면에는 이 상품 제목 대신 짧은 묶음 이름이 보이지만, 받으시는 파일은 위에 적힌 상품 그대로예요.', 'お支払いは安全な決済代行サービスPolarで行います。決済画面には商品名の代わりに短いグループ名が表示されますが、お届けするファイルは上記の商品です。') : tx('Payment is handled by Polar, our secure checkout partner. The payment page shows “Arttrip Studio Cart Order” with the total above — your files are exactly the ones listed here.', '결제는 안전한 결제 대행사 Polar에서 진행돼요. 결제 화면에는 “Arttrip Studio Cart Order”와 위 합계 금액이 보이고, 받으시는 파일은 여기 적힌 상품 그대로예요.', 'お支払いは安全な決済代行サービスPolarで行います。決済画面には「Arttrip Studio Cart Order」と上記の合計金額が表示され、お届けするファイルはここに記載の商品です。'))}</li>
+<li>${esc(single ? tx('The download page opens right after payment. The license key in your Polar receipt email lets you download again later. No account needed.', '결제가 끝나면 바로 다운로드 페이지가 열려요. Polar 영수증 메일의 라이선스 키로 나중에 다시 받을 수 있어요. 회원가입은 필요 없어요.', 'お支払い後すぐにダウンロードページが開きます。Polarの領収書メールにあるライセンスキーで後から再ダウンロードできます。会員登録は不要です。') : tx('Right after payment you get a page with a download link for every item. Bookmark it to download again later. No account needed.', '결제가 끝나면 상품마다 다운로드 링크가 있는 페이지가 바로 열려요. 그 페이지를 저장해 두면 나중에 다시 받을 수 있어요. 회원가입은 필요 없어요.', 'お支払い後すぐに、すべての商品のダウンロードリンクがあるページが開きます。ブックマークすると後で再ダウンロードできます。会員登録は不要です。'))}</li>
+${ko || ja ? `<li>${esc(tx('', '금액은 미국 달러로 결제되고, 원화 금액은 오늘 환율로 계산한 대략적인 금액이에요. 카드사 환율과 수수료에 따라 조금 달라질 수 있어요.', 'お支払いは米ドルです。円の金額は本日のレートによる目安で、カード会社のレートや手数料により多少異なります。'))}</li>` : ''}
+</ul>
+<p class="small" style="margin-top:14px"><a href="${single ? L(lang, '/shop/c/' + its[0].s) : L(lang, '/cart')}">← ${esc(single ? tx('Back to the product', '상품으로 돌아가기', '商品に戻る') : tx('Back to cart', '장바구니로 돌아가기', 'カートに戻る'))}</a></p></section>`;
+  return html(layout(lang, { title: tx('Check your order', '주문 확인', 'ご注文内容の確認') + ' — Arttrip Studio', desc: '', path: '/checkout', body, noindex: true }));
 }
 const cartSlugs = (m) => Object.keys(m || {}).filter((k) => /^cart\d+$/.test(k)).sort((a, b) => +a.slice(4) - +b.slice(4)).map((k) => String(m[k])).join(',').split(',').filter(Boolean);
 export async function pkCartBuy(env, url) {
   const ss = [...new Set(String(url.searchParams.get('s') || '').split(',').filter((x) => /^[a-z0-9-]{1,120}$/.test(x)))].slice(0, 30);
   const its = (await Promise.all(ss.map((x) => pkItem(env, x)))).filter((it) => it && !it.c && tierFor(env, it));
   if (!its.length) return null;
-  if (its.length === 1 && !customPrice(its[0])) return Response.redirect(url.origin + '/buy/' + its[0].s, 302);
+  if (its.length === 1 && !customPrice(its[0])) return Response.redirect(url.origin + '/buy/' + its[0].s + (url.searchParams.get('lang') ? '?lang=' + encodeURIComponent(url.searchParams.get('lang')) : ''), 302);
   const pid = env.POLAR_CART_PID; if (!pid || !env.POLAR_TOKEN) return null;
   const cents = its.reduce((a, it) => a + Math.round(it.p * 100), 0);
   const meta = {}; let cur = '', n = 0;
   for (const it of its) { if ((cur + ',' + it.s).length > 480) { meta['cart' + n++] = cur; cur = ''; } cur = cur ? cur + ',' + it.s : it.s; }
   if (cur) meta['cart' + n] = cur;
   const lg = url.searchParams.get('lang'), pre = lg === 'ko' || lg === 'ja' ? '/' + lg : '';
-  const r = await fetch('https://api.polar.sh/v1/checkouts/', { method: 'POST', headers: { authorization: 'Bearer ' + env.POLAR_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify({ products: [pid], prices: { [pid]: [{ amount_type: 'fixed', price_amount: cents, price_currency: 'usd' }] }, metadata: meta, success_url: url.origin + pre + '/cart/done?checkout_id={CHECKOUT_ID}', allow_discount_codes: true }) }).catch(() => null);
-  const j = r && r.ok ? await r.json().catch(() => null) : null;
+  const j = await polarCheckout(env, { products: [pid], prices: { [pid]: [{ amount_type: 'fixed', price_amount: cents, price_currency: 'usd' }] }, metadata: meta, success_url: url.origin + pre + '/cart/done?checkout_id={CHECKOUT_ID}', allow_discount_codes: true }, lg);
   return j && j.url ? Response.redirect(j.url, 303) : new Response('Checkout is temporarily unavailable. Please try again in a minute or write to hello@arttripstudio.com.', { status: 503 });
 }
 export async function pkCartDone(lang, env, url, h) {
@@ -690,7 +749,7 @@ export async function pkPage(lang, env, slug, h) {
   const gallery = `<div class="pdg"><div class="pdm">${sl.map((s, i) => `<div class="sl${i ? '' : ' on'}">${s[0]}${s[2] ? `<span class="cap">${esc(s[2])}</span>` : ''}</div>`).join('')}</div>${sl.length > 1 ? `<div class="pdt" role="tablist" aria-label="${esc(tx('Product images', '상품 이미지', '商品画像'))}">${sl.map((s, i) => `<button type="button" aria-current="${i ? 'false' : 'true'}" aria-label="${esc(s[2] || tx('Image', '이미지', '画像') + ' ' + (i + 1))}">${s[1]}</button>`).join('')}</div>` : ''}</div>`;
 
   const CARTOK = (!it.c && tierFor(env, it) && env.POLAR_CART_PID);
-  const btn = (it.c || tierFor(env, it)) ? `<a class="paybtn gl" href="/buy/${esc(it.s)}" rel="nofollow noopener"><b>${ko ? '해외결제' : t.buy}</b><span>${ko ? '카드 · Apple Pay · Google Pay' : ja ? 'カード · Apple Pay · Google Pay（米ドル）' : 'Card · Apple Pay · Google Pay'}</span></a>` : `<span class="paybtn off"><b>${t.buy}</b><span>${t.soon}</span></span>`;
+  const btn = (it.c || tierFor(env, it)) ? `<a class="paybtn gl" href="${it.c ? '/buy/' + esc(it.s) : L(lang, '/checkout') + '?s=' + esc(it.s)}" rel="nofollow noopener"><b>${ko ? '해외결제' : t.buy}</b><span>${ko ? '카드 · Apple Pay · Google Pay' : ja ? 'カード · Apple Pay · Google Pay（米ドル）' : 'Card · Apple Pay · Google Pay'}</span></a>` : `<span class="paybtn off"><b>${t.buy}</b><span>${t.soon}</span></span>`;
   const box = `<div class="pbx"><span class="lbl">${t.instant} · ${esc(k[lang])}</span><h1>${esc(c.name)}</h1><p class="sum">${esc(sumShort)}</p>
 <div class="price">$${it.p}</div><p class="vat">${esc(tx('Price in US dollars · digital download', '미국 달러 가격 · 디지털 다운로드', '米ドル価格・デジタルダウンロード'))}</p>${contentLang(it, tx) ? `<p class="vat clang">🔤 ${esc(contentLang(it, tx))}</p>` : ''}<div class="paybtns">${btn}${CARTOK ? `<button type="button" class="addcart" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했거나 구독 회원이에요 → 바로 받기' : ja ? '購入済み・会員の方 → ダウンロード' : 'Already bought or a member? Download here →'}</a></p>
 <table class="kf">${P.facts.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}${a === tx('License', '이용 범위', 'ご利用範囲') ? ` <a href="${L(lang, '/license')}" style="text-decoration:underline">${esc(tx('Details', '자세히', '詳細'))}</a>` : ''}</td></tr>`).join('')}</table></div>`;
@@ -735,7 +794,7 @@ ${(P.terms || []).length ? `<section id="pd-terms"><h3>${esc(tx('Good to know', 
 ${more.length ? `<section id="pd-more" style="scroll-margin-top:130px;padding-top:40px"><div class="sh"><h2>${esc(tx('More products you may like', '함께 보면 좋은 상품', 'あわせて見たい商品'))}</h2><a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(tx('See all', '모두 보기', 'すべて見る'))} →</a></div><div class="pdmore">${more.map((x) => card(x, lang, L, esc)).join('')}</div></section>` : ''}`;
 
   const body = `${MOCK_CSS}${PD_CSS}<section class="wrap sec" style="padding-top:28px"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a> › <a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(k[lang])}</a></nav>
-<div class="pd">${gallery}${box}</div>${detail}</section>${(it.c || tierFor(env, it)) ? `<div class="mbuy"><div><b>$${it.p}</b><a href="${L(lang, '/dl/' + it.s)}">${esc(tx('Subscriber? Download', '구독 회원은 무료로 받기', '会員は無料'))} ›</a></div>${CARTOK ? `<button type="button" class="addcart mbc" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}<a class="mbb" href="/buy/${esc(it.s)}" rel="nofollow noopener">${esc(tx('Buy now', '바로 구매', '今すぐ購入'))}</a></div>` : ''}${PD_JS}`;
+<div class="pd">${gallery}${box}</div>${detail}</section>${(it.c || tierFor(env, it)) ? `<div class="mbuy"><div><b>$${it.p}</b><a href="${L(lang, '/dl/' + it.s)}">${esc(tx('Subscriber? Download', '구독 회원은 무료로 받기', '会員は無料'))} ›</a></div>${CARTOK ? `<button type="button" class="addcart mbc" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}<a class="mbb" href="${it.c ? '/buy/' + esc(it.s) : L(lang, '/checkout') + '?s=' + esc(it.s)}" rel="nofollow noopener">${esc(tx('Buy now', '바로 구매', '今すぐ購入'))}</a></div>` : ''}${PD_JS}`;
   const img0 = pi((it.k !== 'wb' && it.gv) || it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || '');
   const enX = it.x && Array.isArray(it.x.en) && it.x.en[0];
   const prodUrl = 'https://arttripstudio.com' + L(lang, '/shop/c/' + it.s);
