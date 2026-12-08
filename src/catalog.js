@@ -154,7 +154,7 @@ export async function fxRates(env, ctx) {
   try { const v = env.VIDS && await env.VIDS.get('fx:usd', { type: 'json' }); if (v && Date.now() - v.t < 24 * 3600e3) r = v.r; } catch (e) {}
   if (!r) {
     try {
-      const j = await fetch('https://api.frankfurter.app/latest?from=USD&to=KRW,JPY', { cf: { cacheTtl: 21600 }, signal: AbortSignal.timeout(1500) }).then((x) => x.ok ? x.json() : null);
+      const j = await fetch('https://api.frankfurter.dev/v1/latest?from=USD&to=KRW,JPY', { cf: { cacheTtl: 21600 }, signal: AbortSignal.timeout(1500) }).then((x) => x.ok ? x.json() : null);
       if (j && j.rates && j.rates.KRW > 500 && j.rates.JPY > 50) { r = { KRW: j.rates.KRW, JPY: j.rates.JPY }; if (env.VIDS) { const p = env.VIDS.put('fx:usd', JSON.stringify({ t: Date.now(), r })); ctx && ctx.waitUntil ? ctx.waitUntil(p) : await p; } }
     } catch (e) {}
   }
