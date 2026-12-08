@@ -60,7 +60,7 @@ export const NAV_CSS = `<style>
 @media(min-width:761px) and (max-width:1060px){.top .bar nav{gap:14px;font-size:14px}.need{padding:0 10px;font-size:14px}}
 .need{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid #d5d8ec;border-radius:10px;background:#fff;color:#1b1b3a;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s}
 .need:hover{border-color:#1b1b3a}.need[aria-expanded=true]{background:#eef0ff;border-color:#4f46e5;color:#3730a3}
-.cyc{width:20px;height:20px;overflow:hidden;display:inline-block;color:#4f46e5}.cyc-in{display:flex;flex-direction:column;animation:cyc 6s ease-in-out infinite}.cyc-in svg{flex:none;width:20px;height:20px}
+.cyc{width:20px;height:20px;min-width:20px;flex:none;overflow:hidden;display:inline-block;color:#4f46e5}.cyc-in{display:flex;flex-direction:column;animation:cyc 6s ease-in-out infinite}.cyc-in svg{flex:none;width:20px;height:20px}
 @keyframes cyc{0%,21%{transform:translateY(0)}25%,46%{transform:translateY(-20%)}50%,71%{transform:translateY(-40%)}75%,96%{transform:translateY(-60%)}100%{transform:translateY(-80%)}}
 .ndw{position:fixed;inset:0;z-index:90;display:none}.ndw.on{display:block}.ndw .bk{position:absolute;inset:0;background:rgba(27,27,58,.35);animation:nfade .2s}
 .ndw .pn{position:absolute;left:0;top:0;bottom:0;width:min(360px,88vw);background:#fff;overflow-y:auto;padding:20px 20px 40px;box-shadow:8px 0 30px rgba(27,27,58,.15);animation:nslide .25s ease-out}
