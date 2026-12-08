@@ -1,78 +1,6 @@
 {
   "queue": [
     {
-      "book": "unicorn",
-      "id": "u19",
-      "title": "Sandcastle Day",
-      "fact": "The ocean covers about 70 percent of Earth.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m19",
-      "title": "Lighthouse Night",
-      "fact": "Lighthouses help ships find their way safely at night.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w19",
-      "title": "Bird Feeder",
-      "fact": "Birds fluff up their feathers to stay warm in winter.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s19",
-      "title": "Cardboard Rocket",
-      "fact": "The first person to go into space was Yuri Gagarin, in 1961.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u20",
-      "title": "Shooting Stars",
-      "fact": "Shooting stars are tiny space rocks burning up in the air.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m20",
-      "title": "Sea Otter Nap",
-      "fact": "Sea otters hold hands while they sleep so they do not drift apart.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
       "book": "winter",
       "id": "w20",
       "title": "Sled Dogs",
@@ -957,6 +885,36 @@
       "book": "space",
       "id": "s18",
       "date": "2026-12-06"
+    },
+    {
+      "book": "unicorn",
+      "id": "u19",
+      "date": "2026-12-08"
+    },
+    {
+      "book": "mermaid",
+      "id": "m19",
+      "date": "2026-12-08"
+    },
+    {
+      "book": "winter",
+      "id": "w19",
+      "date": "2026-12-08"
+    },
+    {
+      "book": "space",
+      "id": "s19",
+      "date": "2026-12-08"
+    },
+    {
+      "book": "unicorn",
+      "id": "u20",
+      "date": "2026-12-08"
+    },
+    {
+      "book": "mermaid",
+      "id": "m20",
+      "date": "2026-12-08"
     }
   ]
 }
