@@ -1,78 +1,6 @@
 {
   "queue": [
     {
-      "book": "winter",
-      "id": "w20",
-      "title": "Sled Dogs",
-      "fact": "Husky dogs have two layers of fur to keep them warm.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s20",
-      "title": "Floating Water",
-      "fact": "In space, water floats in round balls instead of pouring.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u21",
-      "title": "Balloon Ride",
-      "fact": "The first hot air balloon passengers were a sheep, a duck and a rooster.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m21",
-      "title": "Shell Necklace",
-      "fact": "People have made shell necklaces for many thousands of years.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w21",
-      "title": "Icicles",
-      "fact": "Icicles grow when melting snow drips and freezes again.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s21",
-      "title": "Satellite",
-      "fact": "Satellites help us with weather forecasts, maps and TV.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
       "book": "unicorn",
       "id": "u22",
       "title": "Duck Parade",
@@ -915,6 +843,36 @@
       "book": "mermaid",
       "id": "m20",
       "date": "2026-12-08"
+    },
+    {
+      "book": "winter",
+      "id": "w20",
+      "date": "2026-12-09"
+    },
+    {
+      "book": "space",
+      "id": "s20",
+      "date": "2026-12-09"
+    },
+    {
+      "book": "unicorn",
+      "id": "u21",
+      "date": "2026-12-09"
+    },
+    {
+      "book": "mermaid",
+      "id": "m21",
+      "date": "2026-12-09"
+    },
+    {
+      "book": "winter",
+      "id": "w21",
+      "date": "2026-12-09"
+    },
+    {
+      "book": "space",
+      "id": "s21",
+      "date": "2026-12-09"
     }
   ]
 }
