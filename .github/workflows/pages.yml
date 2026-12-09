@@ -79,6 +79,8 @@ jobs:
         run: python3 build/today/gen_today.py _site
       - name: 저장·공유 바 (블로그·즐겨찾기·X·스레드 등, 스크롤하면 따라다님)
         run: python3 build/patch_dock.py _site
+      - name: 도구 공통 설정 UI (설정 창·설정 기억·기본값으로·내 설정·설정 링크·결과 복사)
+        run: python3 build/patch_ux.py _site
       - name: 유사도 5% 미만 페이지만 검색에 남기기 (data-sim keep 목록)
         run: |
           git fetch -q --depth 1 origin data-sim && git show FETCH_HEAD:sim.json > /tmp/sim.json || echo "no sim data"
