@@ -5,7 +5,7 @@
   var app = document.getElementById('ed');
   var ko = (app.dataset.lang || 'en') === 'ko';
   var T = function (en, k) { return ko ? k : en; };
-  var SIZES = { A4: [210, 297], Letter: [215.9, 279.4], A5: [148, 210], '5x7': [127, 177.8], Square: [203.2, 203.2], 'A4 landscape': [297, 210], 'Letter landscape': [279.4, 215.9], 'A3 poster': [297, 420], 'A2 poster': [420, 594], '11x14 poster': [279.4, 355.6], '16x20 poster': [406.4, 508], '18x24 poster': [457.2, 609.6], '24x36 poster': [609.6, 914.4], 'Instagram post 1080×1080': [108, 108], 'Instagram portrait 1080×1350': [108, 135], 'Story / Reels 1080×1920': [108, 192], 'Pinterest pin 1000×1500': [100, 150] };
+  var SIZES = { A4: [210, 297], Letter: [215.9, 279.4], A5: [148, 210], '5x7': [127, 177.8], '4x6': [101.6, 152.4], Square: [203.2, 203.2], 'A4 landscape': [297, 210], 'Letter landscape': [279.4, 215.9], 'A3 poster': [297, 420], 'A2 poster': [420, 594], '11x14 poster': [279.4, 355.6], '16x20 poster': [406.4, 508], '18x24 poster': [457.2, 609.6], '24x36 poster': [609.6, 914.4], 'Instagram post 1080×1080': [108, 108], 'Instagram portrait 1080×1350': [108, 135], 'Story / Reels 1080×1920': [108, 192], 'Pinterest pin 1000×1500': [100, 150] };
   // social sizes: 10 px per mm, so exports land on exact pixel sizes
   function isSns(k) { return /×/.test(k || doc.size); }
   function snsPx() { return [Math.round(doc.w * 10), Math.round(doc.h * 10)]; }
@@ -13,8 +13,8 @@
   function fullDpi() { var a = (doc.w / 25.4) * (doc.h / 25.4); return Math.max(100, Math.min(300, Math.floor(Math.sqrt(16e6 / a) / 10) * 10)); }
   var FONTS = [
     ['Lora', 'serif'], ['Playfair Display', 'serif'], ['Cormorant Garamond', 'serif'], ['DM Serif Display', 'serif'], ['Libre Baskerville', 'serif'],
-    ['Special Elite', 'monospace'], ['Courier Prime', 'monospace'], ['Caveat', 'cursive'], ['Dancing Script', 'cursive'], ['Homemade Apple', 'cursive'],
-    ['Amatic SC', 'cursive'], ['Josefin Sans', 'sans-serif'], ['Inter', 'sans-serif'], ['Bebas Neue', 'sans-serif'],
+    ['Special Elite', 'monospace'], ['Courier Prime', 'monospace'], ['Caveat', 'cursive'], ['Dancing Script', 'cursive'], ['Pinyon Script', 'cursive'], ['Homemade Apple', 'cursive'],
+    ['Amatic SC', 'cursive'], ['Fredoka', 'sans-serif'], ['Josefin Sans', 'sans-serif'], ['Inter', 'sans-serif'], ['Bebas Neue', 'sans-serif'],
     ['Noto Serif KR', 'serif'], ['Gowun Batang', 'serif'], ['Noto Sans KR', 'sans-serif'], ['Nanum Pen Script', 'cursive'], ['Gaegu', 'cursive']
   ];
   var MONTHS = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], ko: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'] };
@@ -202,14 +202,14 @@
     wrapEl.style.width = w + 'px'; wrapEl.style.height = h + 'px'; $('eZoom').textContent = Math.round(zoom * 100) + '%';
     draw();
   }
-  var raf = 0; function draw() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); renderPage(cx, page(), S * DPR, false); if (!unlocked) wm(cx, cv.width, cv.height, 0.10); overlay(); }); }
+  var raf = 0; function draw() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; if (!doc) return; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); renderPage(cx, page(), S * DPR, false); if (!unlocked) wm(cx, cv.width, cv.height, 0.10); overlay(); }); }
   function wm(x, w, h, a) { x.save(); x.globalAlpha = a; x.fillStyle = '#5a4a3a'; x.font = '600 ' + Math.round(w / 26) + 'px "Josefin Sans", sans-serif'; x.translate(w / 2, h / 2); x.rotate(-0.5); for (var i = -3; i <= 3; i++) { var t = 'ARTTRIP STUDIO · PREVIEW'; x.fillText(t, -x.measureText(t).width / 2, i * w / 5); } x.restore(); }
 
   // ---------- geometry ----------
   function toMM(e) { var r = ov.getBoundingClientRect(); return { x: (e.clientX - r.left) / S, y: (e.clientY - r.top) / S }; }
   function local(it, p) { var a = -(it.rot || 0) * Math.PI / 180, cx0 = it.x + it.w / 2, cy0 = it.y + it.h / 2, dx = p.x - cx0, dy = p.y - cy0; return { x: dx * Math.cos(a) - dy * Math.sin(a) + it.w / 2, y: dx * Math.sin(a) + dy * Math.cos(a) + it.h / 2 }; }
   function world(it, lx, ly) { var a = (it.rot || 0) * Math.PI / 180, dx = lx - it.w / 2, dy = ly - it.h / 2; return { x: it.x + it.w / 2 + dx * Math.cos(a) - dy * Math.sin(a), y: it.y + it.h / 2 + dx * Math.sin(a) + dy * Math.cos(a) }; }
-  function hit(p) { var a = page().items; for (var i = a.length - 1; i >= 0; i--) { var it = a[i]; if (it.hidden) continue; var l = local(it, p); if (l.x >= -1 && l.y >= -1 && l.x <= it.w + 1 && l.y <= it.h + 1) return it; } return null; }
+  function hit(p) { var a = page().items; for (var i = a.length - 1; i >= 0; i--) { var it = a[i]; if (it.hidden || it.nohit) continue; var l = local(it, p); if (l.x >= -1 && l.y >= -1 && l.x <= it.w + 1 && l.y <= it.h + 1) return it; } return null; }
   function handles(it) { var hs = [['nw', 0, 0], ['n', it.w / 2, 0], ['ne', it.w, 0], ['e', it.w, it.h / 2], ['se', it.w, it.h], ['s', it.w / 2, it.h], ['sw', 0, it.h], ['w', 0, it.h / 2], ['rot', it.w / 2, -9 / S]]; if (it.type === 'text' || it.type === 'line') hs = hs.filter(function (h) { return it.type === 'line' ? ['e', 'w', 'rot'].indexOf(h[0]) >= 0 : ['n', 's'].indexOf(h[0]) < 0; }); return hs.map(function (h) { var w = world(it, h[1], h[2]); return { k: h[0], x: w.x, y: w.y }; }); }
   var guides = [];
   function overlay() {
@@ -503,6 +503,11 @@
   }
 
   // ---------- adding ----------
+  function addQr() {
+    var u = ($('eQrUrl').value || '').trim(); if (!u) { $('eQrUrl').focus(); return; }
+    var go = function () { var q = qrcode(0, 'M'); q.addData(u); q.make(); var n = q.getModuleCount(), px = 12, c = document.createElement('canvas'); c.width = c.height = (n + 8) * px; var g = c.getContext('2d'); g.fillStyle = '#111'; for (var r = 0; r < n; r++) for (var cc = 0; cc < n; cc++) if (q.isDark(r, cc)) g.fillRect((cc + 4) * px, (r + 4) * px, px, px); var w = Math.min(doc.w, doc.h) * 0.28; add({ type: 'image', src: c.toDataURL('image/png'), upload: true, qr: u, x: (doc.w - w) / 2, y: doc.h - w - doc.h * 0.05, w: w, h: w, crop: { z: 1, ox: 0, oy: 0 } }); };
+    if (window.qrcode) return go(); var sc = document.createElement('script'); sc.src = '/editor/qr.js'; sc.onload = go; document.head.appendChild(sc);
+  }
   function add(o, noSel) { o.id = uid(); if (o.rot == null) o.rot = 0; page().items.push(o); if (!noSel) sel = o.id; commit(); refresh(); return o; }
   function addText(kind) {
     var P = { title: { text: T('A day in the museum', '미술관에서의 하루'), size: 34, font: 'Playfair Display', weight: 500 }, sub: { text: T('Notes from a quiet afternoon', '조용한 오후의 기록'), size: 14, font: 'Cormorant Garamond', italic: true }, body: { text: T('Write your story here. Double-click to edit.', '여기에 이야기를 적으세요. 두 번 눌러 고쳐요.'), size: 10, font: 'Lora' }, type: { text: 'NO. 1907 — ADMIT ONE', size: 11, font: 'Special Elite', ls: 0.08 }, hand: { text: T('with love', '사랑을 담아'), size: 24, font: ko ? 'Nanum Pen Script' : 'Caveat' } }[kind] || {};
@@ -589,6 +594,383 @@
   function img_(a, mask, x, y, w, h, o) { if (!a) return null; return Object.assign({ id: uid(), type: 'image', src: '/img/' + a.id + '.jpg', hi: '/hi/' + a.id + '.jpg', mask: mask, x: x, y: y, w: w, h: h, rot: 0, crop: { z: 1, ox: 0, oy: 0 }, credit: a.t + ' — ' + a.a }, o || {}); }
   function txt_(t, f, sz, x, y, w, al, col, o) { var it = Object.assign({ id: uid(), type: 'text', text: t, font: f, size: sz, x: x, y: y, w: w, align: al, color: col, rot: 0, lh: 1.25 }, o || {}); it.h = textHeight(cx, it); return it; }
   function shp_(m, x, y, w, h, fill, o) { return Object.assign({ id: uid(), type: 'shape', mask: m === 'rect' ? null : m, fill: fill, x: x, y: y, w: w, h: h, rot: 0 }, o || {}); }
+  // ---------- party kits (invitations etc.) — opened with ?kit=dino&piece=invite ----------
+  var KIT_IMG = { 'dino-bronto': [610, 756], 'dino-egg': [619, 589], 'dino-ptero': [691, 608], 'dino-stego': [580, 544], 'dino-trex': [491, 800], 'dino-trike': [482, 800], 'fly-bf1': [624, 453], 'fly-bf2': [655, 543], 'fly-bf3': [425, 432], 'fly-bouquet': [524, 765], 'fly-cake': [525, 800], 'fly-wreath': [731, 716], 'wed-arch': [789, 914], 'wed-corner': [909, 990], 'wed-corner2': [909, 990], 'wed-sprig': [821, 231], 'bloom-wreath': [906, 879], 'bloom-carriage': [897, 902], 'bloom-bouquet': [718, 811], 'bear-balloons': [702, 919], 'bear-moon': [823, 832], 'bear-basket': [695, 849], 'bear-bottle': [531, 803] };
+  function kimg(n, cx, cy, w, o) { var d = KIT_IMG[n], h = w * d[1] / d[0]; return Object.assign({ id: uid(), type: 'image', src: '/p/kit/' + n + '.webp', x: cx - w / 2, y: cy - h / 2, w: w, h: h, rot: 0, crop: { z: 1, ox: 0, oy: 0 } }, o || {}); }
+  function ktx(t, f, sz, y, col, o) { var W = W_(), m = (o && o.m) || W * 0.08; var it = txt_(t, f, sz, m, y, W - 2 * m, 'center', col, o); delete it.m; return it; }
+  var KIT_PIECES = { invite: '5x7', evite: 'Story / Reels 1080×1920', thanks: '5x7', sign: 'Letter' };
+  var KIT_LBL = { books: ['Books for baby card 4×6', '책 선물 안내 카드 4×6', 'Books for Baby Card'], raffle: ['Diaper raffle card 4×6', '기저귀 추첨 카드 4×6', 'Diaper Raffle Card'], invite: ['Invitation 5×7 (print)', '초대장 5×7 (인쇄)', 'Invitation 5x7'], details: ['Details card 5×7', '안내 카드 5×7', 'Details Card'], rsvp: ['RSVP card 4×6', '참석 회신 카드 4×6', 'RSVP Card'], evite: ['Phone invitation (text it)', '휴대폰 초대장 (문자로 보내기)', 'Phone Invitation'], thanks: ['Thank-you card 5×7', '감사 카드 5×7', 'Thank You Card'], sign: ['Welcome sign (Letter)', '환영 사인 (레터)', 'Welcome Sign'] };
+  function kitPieces(kit) { return KITS[kit].pieces || ['invite', 'evite', 'thanks', 'sign']; }
+  function kitSize(kit, piece) { var z = KITS[kit].sizes; return (z && z[piece]) || KIT_PIECES[piece] || '5x7'; }
+  function kitLbl(kit, piece) { var l = KIT_LBL[piece], z = kitSize(kit, piece); if (piece === 'sign' && /poster/.test(z)) return [T('Welcome sign ' + z.replace('x', '×').replace(' poster', '') + ' (poster)', '환영 사인 ' + z.replace(' poster', '') + ' (포스터)'), l[2]]; return [T(l[0], l[1]), l[2]]; }
+  var KITS = {
+    bloom: {
+      n: 'Baby in Bloom Shower', bg: '#FFFCF8',
+      pieces: ['invite', 'books', 'raffle', 'evite', 'thanks', 'sign'],
+      sizes: { books: '4x6', raffle: '4x6', sign: '18x24 poster' },
+      invite: function (p, W, H) {
+        var k = W / 127, ink = '#5B5348', ac = '#B07A82', sg = '#7E8C6A', ww = W * 0.88, wh = ww * 879 / 906;
+        return [
+          kimg('bloom-wreath', W / 2, H * 0.05 + wh / 2, ww),
+          ktx('Please join us for a', 'Josefin Sans', 6 * k, H * 0.17, sg, { upper: true, ls: 0.18, m: W * 0.28 }),
+          ktx('Baby', 'Pinyon Script', 46 * k, H * 0.2, ink, { lh: 1 }),
+          ktx('in Bloom', 'Pinyon Script', 30 * k, H * 0.31, ac, { lh: 1, m: W * 0.2 }),
+          ktx('shower honoring', 'Josefin Sans', 6.5 * k, H * 0.42, sg, { upper: true, ls: 0.22, m: W * 0.25 }),
+          ktx('Sophia Bennett', 'Playfair Display', 12 * k, H * 0.45, ink, { italic: true, m: W * 0.22 }),
+          ktx('Saturday, April 17 · 11 AM', 'Josefin Sans', 8 * k, H * 0.66, ink, { upper: true, ls: 0.16 }),
+          ktx('The Garden Room', 'Playfair Display', 12 * k, H * 0.71, ink, { italic: true }),
+          ktx('125 Magnolia Lane, Charleston, SC', 'Josefin Sans', 7 * k, H * 0.76, sg, { upper: true, ls: 0.12 }),
+          ln_(W * 0.44, H * 0.82, W * 0.12, ac, { sw: 0.3 * k }),
+          ktx('RSVP to Grace · 555-123-4567', 'Josefin Sans', 7 * k, H * 0.85, ink, { upper: true, ls: 0.14 }),
+          ktx('Registered at Target & Amazon', 'Playfair Display', 9.5 * k, H * 0.9, ac, { italic: true })
+        ];
+      },
+      books: function (p, W, H) {
+        var k = W / 101.6, ink = '#5B5348', ac = '#B07A82', sg = '#7E8C6A', bw = W * 0.3;
+        return [
+          kimg('bloom-bouquet', W / 2, H * 0.06 + bw * 811 / 718 / 2, bw),
+          ktx('Books for Baby', 'Pinyon Script', 26 * k, H * 0.4, ink, { lh: 1 }),
+          ktx('Instead of a card, please bring a favorite children’s book signed with a special message for baby', 'Playfair Display', 10 * k, H * 0.55, ink, { italic: true, lh: 1.45, m: W * 0.12 }),
+          ktx('Help us build baby’s library', 'Josefin Sans', 6.5 * k, H * 0.86, sg, { upper: true, ls: 0.2 })
+        ];
+      },
+      raffle: function (p, W, H) {
+        var k = W / 101.6, ink = '#5B5348', ac = '#B07A82', sg = '#7E8C6A', cw = W * 0.5, m = W * 0.14;
+        return [
+          kimg('bloom-carriage', W / 2, H * 0.04 + cw * 902 / 897 / 2, cw),
+          ktx('Diaper Raffle', 'Pinyon Script', 26 * k, H * 0.4, ink, { lh: 1 }),
+          ktx('Bring a pack of diapers in any size and be entered to win a special prize at the shower!', 'Playfair Display', 10 * k, H * 0.55, ink, { italic: true, lh: 1.45, m: W * 0.12 }),
+          txt_('Name', 'Josefin Sans', 7 * k, m, H * 0.8, W * 0.3, 'left', sg, { upper: true, ls: 0.15 }),
+          ln_(m + W * 0.15, H * 0.83, W - 2 * m - W * 0.15, sg, { sw: 0.3 * k })
+        ];
+      },
+      thanks: function (p, W, H) {
+        var k = W / 127, ink = '#5B5348', ac = '#B07A82', sg = '#7E8C6A', ww = W * 0.9, wh = ww * 879 / 906;
+        return [
+          kimg('bloom-wreath', W / 2, H / 2 - H * 0.04, ww),
+          ktx('Thank', 'Pinyon Script', 40 * k, H * 0.33, ink, { lh: 1 }),
+          ktx('you', 'Pinyon Script', 40 * k, H * 0.43, ink, { lh: 1 }),
+          ktx('with love, Sophia', 'Playfair Display', 11 * k, H * 0.57, ac, { italic: true, m: W * 0.24 }),
+          ktx('for showering baby with love', 'Josefin Sans', 7 * k, H * 0.86, sg, { upper: true, ls: 0.2 })
+        ];
+      },
+      sign: function (p, W, H) {
+        var k = W / 127, ink = '#5B5348', ac = '#B07A82', sg = '#7E8C6A', ww = W * 0.9, wh = ww * 879 / 906;
+        return [
+          kimg('bloom-wreath', W / 2, H * 0.06 + wh / 2, ww),
+          ktx('Welcome to', 'Josefin Sans', 8 * k, H * 0.18, sg, { upper: true, ls: 0.3 }),
+          ktx('Baby', 'Pinyon Script', 50 * k, H * 0.21, ink, { lh: 1 }),
+          ktx('in Bloom', 'Pinyon Script', 32 * k, H * 0.33, ac, { lh: 1, m: W * 0.2 }),
+          ktx('a baby shower for', 'Josefin Sans', 7.5 * k, H * 0.73, sg, { upper: true, ls: 0.25 }),
+          ktx('Sophia', 'Playfair Display', 26 * k, H * 0.77, ink, { italic: true, lh: 1 }),
+          ktx('April 17, 2027', 'Josefin Sans', 8 * k, H * 0.88, ink, { upper: true, ls: 0.3 })
+        ];
+      }
+    },
+    bear: {
+      n: 'We Can Bearly Wait Shower', bg: '#FCF8F2',
+      pieces: ['invite', 'books', 'raffle', 'evite', 'thanks', 'sign'],
+      sizes: { books: '4x6', raffle: '4x6', sign: '18x24 poster' },
+      invite: function (p, W, H) {
+        var k = W / 127, ink = '#6B4E37', ac = '#8C9C7E', bw = W * 0.42;
+        return [
+          kimg('bear-balloons', W / 2, H * 0.04 + bw * 919 / 702 / 2, bw),
+          ktx('We can', 'Playfair Display', 15 * k, H * 0.435, ink, { italic: true }),
+          ktx('bearly wait!', 'Dancing Script', 34 * k, H * 0.468, ink, { lh: 1, weight: 700 }),
+          ktx('A baby shower honoring', 'Josefin Sans', 6.5 * k, H * 0.585, ac, { upper: true, ls: 0.22 }),
+          ktx('Emily Carter', 'Playfair Display', 15 * k, H * 0.615, ink, { italic: true }),
+          ktx('Sunday, May 9 · 2 PM', 'Josefin Sans', 8 * k, H * 0.71, ink, { upper: true, ls: 0.16 }),
+          ktx('The Carter Home · 48 Oak Street, Austin, TX', 'Josefin Sans', 6.5 * k, H * 0.755, ac, { upper: true, ls: 0.12, m: W * 0.1 }),
+          ln_(W * 0.44, H * 0.81, W * 0.12, ac, { sw: 0.3 * k }),
+          ktx('RSVP to Anna · 555-987-6543', 'Josefin Sans', 7 * k, H * 0.84, ink, { upper: true, ls: 0.14 }),
+          ktx('Registered at Babylist', 'Playfair Display', 9.5 * k, H * 0.89, ac, { italic: true })
+        ];
+      },
+      books: function (p, W, H) {
+        var k = W / 101.6, ink = '#6B4E37', ac = '#8C9C7E', bw = W * 0.34;
+        return [
+          kimg('bear-basket', W / 2, H * 0.05 + bw * 849 / 695 / 2, bw),
+          ktx('Books for Baby', 'Dancing Script', 24 * k, H * 0.4, ink, { lh: 1, weight: 700 }),
+          ktx('Instead of a card, please bring a favorite children’s book signed with a special message for baby', 'Playfair Display', 10 * k, H * 0.55, ink, { italic: true, lh: 1.45, m: W * 0.12 }),
+          ktx('Help us build baby’s library', 'Josefin Sans', 6.5 * k, H * 0.86, ac, { upper: true, ls: 0.2 })
+        ];
+      },
+      raffle: function (p, W, H) {
+        var k = W / 101.6, ink = '#6B4E37', ac = '#8C9C7E', bw = W * 0.27, m = W * 0.14;
+        return [
+          kimg('bear-bottle', W / 2, H * 0.05 + bw * 803 / 531 / 2, bw),
+          ktx('Diaper Raffle', 'Dancing Script', 24 * k, H * 0.4, ink, { lh: 1, weight: 700 }),
+          ktx('Bring a pack of diapers in any size and be entered to win a special prize at the shower!', 'Playfair Display', 10 * k, H * 0.55, ink, { italic: true, lh: 1.45, m: W * 0.12 }),
+          txt_('Name', 'Josefin Sans', 7 * k, m, H * 0.8, W * 0.3, 'left', ac, { upper: true, ls: 0.15 }),
+          ln_(m + W * 0.15, H * 0.83, W - 2 * m - W * 0.15, ac, { sw: 0.3 * k })
+        ];
+      },
+      thanks: function (p, W, H) {
+        var k = W / 127, ink = '#6B4E37', ac = '#8C9C7E', bw = W * 0.6;
+        return [
+          kimg('bear-moon', W / 2, H * 0.07 + bw * 832 / 823 / 2, bw),
+          ktx('Thank you', 'Dancing Script', 36 * k, H * 0.56, ink, { lh: 1, weight: 700 }),
+          ktx('for showering baby with love', 'Josefin Sans', 7 * k, H * 0.7, ac, { upper: true, ls: 0.2 }),
+          ktx('Emily', 'Playfair Display', 13 * k, H * 0.76, ink, { italic: true })
+        ];
+      },
+      sign: function (p, W, H) {
+        var k = W / 127, ink = '#6B4E37', ac = '#8C9C7E', bw = W * 0.46;
+        return [
+          ktx('Welcome', 'Josefin Sans', 9 * k, H * 0.06, ac, { upper: true, ls: 0.35 }),
+          kimg('bear-balloons', W / 2, H * 0.1 + bw * 919 / 702 / 2, bw),
+          ktx('We can', 'Playfair Display', 16 * k, H * 0.55, ink, { italic: true }),
+          ktx('bearly wait!', 'Dancing Script', 38 * k, H * 0.59, ink, { lh: 1, weight: 700 }),
+          ktx('a baby shower for', 'Josefin Sans', 7.5 * k, H * 0.76, ac, { upper: true, ls: 0.25 }),
+          ktx('Emily', 'Playfair Display', 24 * k, H * 0.8, ink, { italic: true, lh: 1 }),
+          ktx('May 9, 2027', 'Josefin Sans', 8 * k, H * 0.91, ink, { upper: true, ls: 0.3 })
+        ];
+      }
+    },
+    wed: {
+      n: 'Minimal Script Wedding', bg: '#FAF8F3', paper: '/p/kit/wed-paper.jpg',
+      pieces: ['invite', 'details', 'rsvp', 'evite', 'thanks', 'sign'],
+      sizes: { rsvp: '4x6', sign: '18x24 poster' },
+      invite: function (p, W, H) {
+        var k = W / 127, ink = '#2A2A2A', ac = '#6F675C', cap = { upper: true, ls: 0.22, m: W * 0.12 };
+        return [
+          kimg('wed-corner', W * 0.24, W * 0.24 * 990 / 909, W * 0.48),
+          kimg('wed-corner2', W - W * 0.19, H - W * 0.19 * 990 / 909, W * 0.38),
+          ktx('Together with their families', 'Cormorant Garamond', 8 * k, H * 0.2, ac, cap),
+          ktx('Olivia', 'Pinyon Script', 42 * k, H * 0.255, ink, { lh: 1 }),
+          ktx('and', 'Cormorant Garamond', 13 * k, H * 0.37, ac, { italic: true }),
+          ktx('James', 'Pinyon Script', 42 * k, H * 0.405, ink, { lh: 1 }),
+          ktx('request the pleasure of your company at the celebration of their marriage', 'Cormorant Garamond', 8 * k, H * 0.545, ink, { upper: true, ls: 0.18, lh: 1.6, m: W * 0.15 }),
+          ln_(W * 0.12, H * 0.665, W * 0.25, ac, { sw: 0.25 * k }), ln_(W * 0.12, H * 0.72, W * 0.25, ac, { sw: 0.25 * k }),
+          txt_('SATURDAY', 'Cormorant Garamond', 8.5 * k, W * 0.12, H * 0.68, W * 0.25, 'center', ink, { ls: 0.2 }),
+          txt_('12', 'Cormorant Garamond', 32 * k, W * 0.37, H * 0.648, W * 0.26, 'center', ink, { weight: 400, lh: 1 }),
+          ln_(W * 0.63, H * 0.665, W * 0.25, ac, { sw: 0.25 * k }), ln_(W * 0.63, H * 0.72, W * 0.25, ac, { sw: 0.25 * k }),
+          txt_('AT 4 PM', 'Cormorant Garamond', 8.5 * k, W * 0.63, H * 0.68, W * 0.25, 'center', ink, { ls: 0.2 }),
+          ktx('June 2027', 'Cormorant Garamond', 9.5 * k, H * 0.742, ac, { upper: true, ls: 0.3 }),
+          ktx('The Glasshouse Estate', 'Cormorant Garamond', 9.5 * k, H * 0.795, ink, { upper: true, ls: 0.22, weight: 600 }),
+          ktx('Napa Valley, California', 'Cormorant Garamond', 11.5 * k, H * 0.832, ac, { italic: true, m: W * 0.2 })
+        ];
+      },
+      details: function (p, W, H) {
+        var k = W / 127, ink = '#2A2A2A', ac = '#6F675C', o = [kimg('wed-sprig', W / 2, H * 0.075, W * 0.42), ktx('The details', 'Pinyon Script', 32 * k, H * 0.11, ink, { lh: 1 })];
+        [['Ceremony', '4 PM · The Garden Lawn'], ['Reception', '6 PM · The Glasshouse'], ['Accommodations', 'A room block is held at\nThe Vintner Inn until May 1'], ['Registry', 'oliviaandjames.com/registry']].forEach(function (r, i) {
+          var y = H * (0.255 + i * 0.155);
+          o.push(ktx(r[0], 'Cormorant Garamond', 9 * k, y, ink, { upper: true, ls: 0.25, weight: 600 }));
+          o.push(ktx(r[1], 'Cormorant Garamond', 12 * k, y + H * 0.035, ac, { italic: true, lh: 1.3 }));
+        });
+        o.push(ktx('Kindly RSVP online by May 1', 'Cormorant Garamond', 8.5 * k, H * 0.9, ink, { upper: true, ls: 0.2 }));
+        return o;
+      },
+      rsvp: function (p, W, H) {
+        var k = W / 101.6, ink = '#2A2A2A', ac = '#6F675C', m = W * 0.13;
+        return [
+          kimg('wed-sprig', W / 2, H * 0.06, W * 0.44),
+          ktx('Kindly reply', 'Pinyon Script', 28 * k, H * 0.1, ink, { lh: 1 }),
+          ktx('by May 1', 'Cormorant Garamond', 8 * k, H * 0.23, ac, { upper: true, ls: 0.25 }),
+          txt_('M', 'Cormorant Garamond', 12 * k, m, H * 0.34, W * 0.08, 'left', ink, { italic: true }),
+          ln_(m + W * 0.07, H * 0.375, W - 2 * m - W * 0.07, ac, { sw: 0.25 * k }),
+          shp_('ellipse', m, H * 0.48, 3.2 * k, 3.2 * k, 'none', { stroke: ink, sw: 0.3 * k }),
+          txt_('Joyfully accepts', 'Cormorant Garamond', 11 * k, m + 6 * k, H * 0.472, W * 0.6, 'left', ink, { italic: true }),
+          shp_('ellipse', m, H * 0.57, 3.2 * k, 3.2 * k, 'none', { stroke: ink, sw: 0.3 * k }),
+          txt_('Regretfully declines', 'Cormorant Garamond', 11 * k, m + 6 * k, H * 0.562, W * 0.6, 'left', ink, { italic: true }),
+          txt_('Number attending', 'Cormorant Garamond', 8 * k, m, H * 0.69, W * 0.5, 'left', ink, { upper: true, ls: 0.2 }),
+          ln_(m + W * 0.44, H * 0.715, W - 2 * m - W * 0.44, ac, { sw: 0.25 * k }),
+          ktx('We have reserved __ seats in your honor', 'Cormorant Garamond', 10 * k, H * 0.83, ac, { italic: true })
+        ];
+      },
+      thanks: function (p, W, H) {
+        var k = W / 127, ink = '#2A2A2A', ac = '#6F675C';
+        return [
+          kimg('wed-corner', W * 0.24, W * 0.24 * 990 / 909, W * 0.48),
+          kimg('wed-corner2', W - W * 0.24, H - W * 0.24 * 990 / 909, W * 0.48),
+          ktx('Thank you', 'Pinyon Script', 48 * k, H * 0.38, ink, { lh: 1 }),
+          ln_(W * 0.42, H * 0.555, W * 0.16, ac, { sw: 0.25 * k }),
+          ktx('Olivia & James', 'Cormorant Garamond', 10 * k, H * 0.59, ink, { upper: true, ls: 0.3 }),
+          ktx('June 12, 2027', 'Cormorant Garamond', 12 * k, H * 0.635, ac, { italic: true })
+        ];
+      },
+      sign: function (p, W, H) {
+        var k = W / 127, ink = '#2A2A2A', ac = '#6F675C';
+        return [
+          kimg('wed-corner', W * 0.22, W * 0.22 * 990 / 909, W * 0.44),
+          kimg('wed-corner2', W - W * 0.22, H - W * 0.22 * 990 / 909, W * 0.44),
+          ktx('Welcome', 'Cormorant Garamond', 13 * k, H * 0.22, ink, { upper: true, ls: 0.4 }),
+          ktx('to the wedding of', 'Cormorant Garamond', 12 * k, H * 0.28, ac, { italic: true }),
+          ktx('Olivia', 'Pinyon Script', 44 * k, H * 0.35, ink, { lh: 1 }),
+          ktx('&', 'Cormorant Garamond', 18 * k, H * 0.485, ac, { italic: true }),
+          ktx('James', 'Pinyon Script', 44 * k, H * 0.54, ink, { lh: 1 }),
+          ln_(W * 0.42, H * 0.72, W * 0.16, ac, { sw: 0.3 * k }),
+          ktx('06 . 12 . 2027', 'Cormorant Garamond', 13 * k, H * 0.75, ink, { ls: 0.3 })
+        ];
+      }
+    },
+    arch: {
+      n: 'Eucalyptus Arch Wedding', bg: '#FAF8F3', paper: '/p/kit/wed-paper.jpg',
+      pieces: ['invite', 'details', 'rsvp', 'evite', 'thanks', 'sign'],
+      sizes: { rsvp: '4x6', sign: '18x24 poster' },
+      invite: function (p, W, H) {
+        var k = W / 127, ink = '#3D4A38', ac = '#7C8A72', aw = W * 0.8;
+        return [
+          kimg('wed-arch', W / 2, H * 0.06 + aw * 914 / 789 / 2, aw),
+          ktx('Join us for the wedding of', 'Josefin Sans', 5.5 * k, H * 0.21, ac, { upper: true, ls: 0.16, m: W * 0.27 }),
+          ktx('Emma', 'Playfair Display', 30 * k, H * 0.29, ink, { italic: true, lh: 1 }),
+          ktx('&', 'Playfair Display', 15 * k, H * 0.39, ac, { italic: true }),
+          ktx('Noah', 'Playfair Display', 30 * k, H * 0.44, ink, { italic: true, lh: 1 }),
+          ktx('Saturday, September 18, 2027', 'Josefin Sans', 7.5 * k, H * 0.57, ink, { upper: true, ls: 0.18, m: W * 0.24 }),
+          ktx('at half past four', 'Playfair Display', 10 * k, H * 0.615, ac, { italic: true, m: W * 0.26 }),
+          ktx('Willow Creek Farm', 'Josefin Sans', 8.5 * k, H * 0.79, ink, { upper: true, ls: 0.22, weight: 600 }),
+          ktx('Asheville, North Carolina', 'Playfair Display', 10.5 * k, H * 0.83, ac, { italic: true }),
+          ktx('Reception to follow', 'Josefin Sans', 6.5 * k, H * 0.89, ac, { upper: true, ls: 0.25 })
+        ];
+      },
+      details: function (p, W, H) {
+        var k = W / 127, ink = '#3D4A38', ac = '#7C8A72', o = [kimg('wed-sprig', W / 2, H * 0.045, W * 0.42), ktx('Details', 'Playfair Display', 24 * k, H * 0.11, ink, { italic: true, lh: 1 })];
+        [['Ceremony', '4:30 PM · The Meadow'], ['Reception', '6:00 PM · The Barn'], ['Stay', 'Rooms are held at The Grove Inn\nuntil August 1'], ['Gifts', 'Your presence is our gift.\nA registry is at emmaandnoah.com']].forEach(function (r, i) {
+          var y = H * (0.25 + i * 0.16);
+          o.push(ktx(r[0], 'Josefin Sans', 8 * k, y, ac, { upper: true, ls: 0.25, weight: 600 }));
+          o.push(ktx(r[1], 'Playfair Display', 10.5 * k, y + H * 0.032, ink, { italic: true, lh: 1.35 }));
+        });
+        o.push(ktx('RSVP by August 1 · emmaandnoah.com', 'Josefin Sans', 7 * k, H * 0.91, ink, { upper: true, ls: 0.18 }));
+        return o;
+      },
+      rsvp: function (p, W, H) {
+        var k = W / 101.6, ink = '#3D4A38', ac = '#7C8A72', m = W * 0.13;
+        return [
+          kimg('wed-sprig', W / 2, H * 0.045, W * 0.46),
+          ktx('RSVP', 'Playfair Display', 24 * k, H * 0.11, ink, { italic: true, lh: 1 }),
+          ktx('Kindly reply by August 1', 'Josefin Sans', 7 * k, H * 0.25, ac, { upper: true, ls: 0.2 }),
+          txt_('Name(s)', 'Josefin Sans', 7 * k, m, H * 0.35, W * 0.3, 'left', ink, { upper: true, ls: 0.15 }),
+          ln_(m, H * 0.42, W - 2 * m, ac, { sw: 0.3 * k }),
+          shp_('rect', m, H * 0.5, 3 * k, 3 * k, 'none', { stroke: ink, sw: 0.3 * k }),
+          txt_('Happily attending', 'Playfair Display', 10 * k, m + 6 * k, H * 0.492, W * 0.6, 'left', ink, { italic: true }),
+          shp_('rect', m, H * 0.58, 3 * k, 3 * k, 'none', { stroke: ink, sw: 0.3 * k }),
+          txt_('Celebrating from afar', 'Playfair Display', 10 * k, m + 6 * k, H * 0.572, W * 0.6, 'left', ink, { italic: true }),
+          txt_('Song request', 'Josefin Sans', 7 * k, m, H * 0.69, W * 0.4, 'left', ink, { upper: true, ls: 0.15 }),
+          ln_(m, H * 0.76, W - 2 * m, ac, { sw: 0.3 * k })
+        ];
+      },
+      thanks: function (p, W, H) {
+        var k = W / 127, ink = '#3D4A38', ac = '#7C8A72', aw = W * 0.74;
+        return [
+          kimg('wed-arch', W / 2, H * 0.1 + aw * 914 / 789 / 2, aw),
+          ktx('Thank you', 'Playfair Display', 28 * k, H * 0.38, ink, { italic: true, lh: 1, m: W * 0.22 }),
+          ln_(W * 0.44, H * 0.48, W * 0.12, ac, { sw: 0.3 * k }),
+          ktx('Emma & Noah', 'Josefin Sans', 8 * k, H * 0.51, ink, { upper: true, ls: 0.3, m: W * 0.22 }),
+          ktx('September 18, 2027', 'Playfair Display', 10.5 * k, H * 0.56, ac, { italic: true, m: W * 0.22 })
+        ];
+      },
+      sign: function (p, W, H) {
+        var k = W / 127, ink = '#3D4A38', ac = '#7C8A72', aw = W * 0.84;
+        return [
+          kimg('wed-arch', W / 2, H * 0.06 + aw * 914 / 789 / 2, aw),
+          ktx('Welcome', 'Playfair Display', 30 * k, H * 0.26, ink, { italic: true, lh: 1 }),
+          ktx('to the wedding of', 'Josefin Sans', 8 * k, H * 0.37, ac, { upper: true, ls: 0.25, m: W * 0.24 }),
+          ktx('Emma', 'Playfair Display', 26 * k, H * 0.43, ink, { italic: true, lh: 1 }),
+          ktx('&', 'Playfair Display', 14 * k, H * 0.52, ac, { italic: true }),
+          ktx('Noah', 'Playfair Display', 26 * k, H * 0.56, ink, { italic: true, lh: 1 }),
+          ktx('09 . 18 . 2027', 'Josefin Sans', 10 * k, H * 0.86, ink, { ls: 0.3 })
+        ];
+      }
+    },
+    dino: {
+      n: 'Dinosaur Birthday', bg: '#FBF7EE',
+      invite: function (p, W, H, k) {
+        return [
+          shp_('ellipse', W * 0.16, H * 0.655, W * 0.68, H * 0.05, 'rgba(122,154,91,0.16)'),
+          kimg('dino-ptero', W * 0.86, H * 0.075, W * 0.22, { rot: 8 }),
+          ktx("ROAR! LET'S PARTY", 'Josefin Sans', 9 * k, H * 0.07, '#7A9A5B', { ls: 0.28, weight: 600, m: W * 0.2 }),
+          ktx("Leo's", 'Fredoka', 40 * k, H * 0.115, '#3F6B3A', { weight: 700, lh: 1.05 }),
+          ktx('Dino-mite 4th Birthday', 'Fredoka', 17 * k, H * 0.235, '#E07B39', { weight: 600 }),
+          kimg('dino-stego', W * 0.21, H * 0.6, W * 0.26),
+          kimg('dino-trex', W * 0.5, H * 0.48, W * 0.33),
+          kimg('dino-egg', W * 0.8, H * 0.61, W * 0.2),
+          ktx('SATURDAY, MAY 16  ·  2:00 PM', 'Josefin Sans', 10.5 * k, H * 0.725, '#3F4B3A', { weight: 600, ls: 0.08 }),
+          ktx('Dino Park · 123 Main Street, Springfield', 'Lora', 9.5 * k, H * 0.775, '#5B5B4E'),
+          ktx('Come stomp, chomp and roar with us!', 'Caveat', 14 * k, H * 0.83, '#7A9A5B'),
+          ktx('RSVP to Mom · (555) 123-4567', 'Josefin Sans', 9 * k, H * 0.9, '#E07B39', { weight: 600, ls: 0.06 })
+        ];
+      },
+      thanks: function (p, W, H, k) {
+        return [
+          kimg('dino-ptero', W * 0.13, H * 0.05, W * 0.18, { rot: -8 }),
+          ktx('THANK YOU', 'Fredoka', 32 * k, H * 0.085, '#3F6B3A', { weight: 700, m: W * 0.06 }),
+          ktx('for stomping by!', 'Caveat', 22 * k, H * 0.17, '#E07B39'),
+          kimg('dino-trike', W * 0.5, H * 0.52, W * 0.42),
+          ktx('Your gift made my birthday roar-some.', 'Lora', 10 * k, H * 0.8, '#5B5B4E', { m: W * 0.14 }),
+          ktx('Love, Leo', 'Caveat', 20 * k, H * 0.87, '#3F6B3A')
+        ];
+      },
+      sign: function (p, W, H, k) {
+        return [
+          shp_('ellipse', W * 0.1, H * 0.79, W * 0.8, H * 0.045, 'rgba(122,154,91,0.16)'),
+          kimg('dino-ptero', W * 0.8, H * 0.09, W * 0.24, { rot: 8 }),
+          ktx('WELCOME TO', 'Josefin Sans', 14, H * 0.08, '#7A9A5B', { ls: 0.3, weight: 600, m: W * 0.2 }),
+          ktx("Leo's", 'Fredoka', 64, H * 0.12, '#3F6B3A', { weight: 700, lh: 1.05 }),
+          ktx('Dino-mite 4th Birthday', 'Fredoka', 30, H * 0.235, '#E07B39', { weight: 600 }),
+          ktx('Stomp · Chomp · Roar', 'Caveat', 26, H * 0.31, '#7A9A5B'),
+          kimg('dino-bronto', W * 0.24, H * 0.62, W * 0.3),
+          kimg('dino-trex', W * 0.53, H * 0.59, W * 0.27),
+          kimg('dino-stego', W * 0.8, H * 0.71, W * 0.24),
+          ktx('Saturday, May 16', 'Josefin Sans', 16, H * 0.87, '#3F4B3A', { weight: 600, ls: 0.12 })
+        ];
+      }
+    },
+    fly: {
+      n: 'Butterfly Garden Birthday', bg: '#FFFDF9',
+      invite: function (p, W, H, k) {
+        return [
+          kimg('fly-wreath', W * 0.5, H * 0.3, W * 0.78),
+          kimg('fly-bf2', W * 0.15, H * 0.62, W * 0.16, { rot: -14 }),
+          kimg('fly-bf3', W * 0.86, H * 0.08, W * 0.13, { rot: 12 }),
+          ktx('please join us for', 'Playfair Display', 9.5 * k, H * 0.205, '#9A7B8F', { italic: true, m: W * 0.26 }),
+          ktx('Leah', 'Dancing Script', 44 * k, H * 0.235, '#C25E86', { weight: 700, m: W * 0.2, lh: 1.05 }),
+          ktx("IS TURNING FIVE", 'Josefin Sans', 9 * k, H * 0.355, '#7D6A8E', { ls: 0.3, weight: 600, m: W * 0.26 }),
+          ktx('a butterfly garden party', 'Playfair Display', 14 * k, H * 0.585, '#7D6A8E', { italic: true }),
+          ktx('SATURDAY, JUNE 6  ·  11:00 AM', 'Josefin Sans', 10 * k, H * 0.66, '#4E4553', { weight: 600, ls: 0.08 }),
+          ktx('Rose Garden Park · 45 Bloom Lane, Springfield', 'Lora', 9.5 * k, H * 0.71, '#5E5560'),
+          ktx('Come flutter by and celebrate!', 'Dancing Script', 15 * k, H * 0.775, '#C25E86'),
+          ktx('RSVP to Anna · (555) 987-6543', 'Josefin Sans', 9 * k, H * 0.86, '#9A7B8F', { weight: 600, ls: 0.06 }),
+          kimg('fly-bf1', W * 0.84, H * 0.93, W * 0.15, { rot: 10 })
+        ];
+      },
+      thanks: function (p, W, H, k) {
+        return [
+          kimg('fly-bf3', W * 0.18, H * 0.09, W * 0.14, { rot: -12 }),
+          ktx('Thank you', 'Dancing Script', 46 * k, H * 0.07, '#C25E86', { weight: 700, lh: 1.05 }),
+          ktx('FOR MAKING MY DAY SO SWEET', 'Josefin Sans', 8.5 * k, H * 0.2, '#7D6A8E', { ls: 0.25, weight: 600, m: W * 0.12 }),
+          kimg('fly-bouquet', W * 0.5, H * 0.51, W * 0.46),
+          ktx('I love my gift — thank you for celebrating with me.', 'Playfair Display', 10 * k, H * 0.8, '#5E5560', { italic: true, m: W * 0.14 }),
+          ktx('xoxo, Leah', 'Dancing Script', 20 * k, H * 0.88, '#C25E86')
+        ];
+      },
+      sign: function (p, W, H, k) {
+        return [
+          kimg('fly-wreath', W * 0.5, H * 0.27, W * 0.7),
+          kimg('fly-bf2', W * 0.12, H * 0.62, W * 0.14, { rot: -14 }),
+          kimg('fly-bf1', W * 0.88, H * 0.56, W * 0.14, { rot: 12 }),
+          ktx('WELCOME TO', 'Josefin Sans', 12, H * 0.17, '#7D6A8E', { ls: 0.3, weight: 600, m: W * 0.3 }),
+          ktx("Leah's", 'Dancing Script', 60, H * 0.2, '#C25E86', { weight: 700, m: W * 0.22, lh: 1.05 }),
+          ktx('5th Birthday', 'Playfair Display', 22, H * 0.315, '#7D6A8E', { italic: true, m: W * 0.24 }),
+          kimg('fly-cake', W * 0.5, H * 0.69, W * 0.3),
+          ktx('a butterfly garden party', 'Playfair Display', 18, H * 0.895, '#7D6A8E', { italic: true })
+        ];
+      }
+    }
+  };
+  function kitPage(kit, piece) {
+    var K = KITS[kit], p = blankPage(); p.bg = K.paper ? { kind: 'image', src: K.paper, color: K.bg } : { kind: 'color', color: K.bg };
+    var W = W_(), H = H_(), f = piece === 'evite' ? 'invite' : piece;
+    // evite: same layout as the 5x7 invite, scaled to the phone canvas
+    var k = piece === 'evite' ? 1 : 1;
+    p.items = K[f](p, W, H, k).filter(Boolean);
+    if (piece === 'evite') p.items.forEach(function (it) { if (it.type === 'image') { var cx = it.x + it.w / 2, cy = it.y + it.h / 2; it.w *= 1.15; it.h *= 1.15; it.x = cx - it.w / 2; it.y = cy - it.h / 2; } });
+    return p;
+  }
+  function kitDoc(kit, piece) {
+    var d = newDoc(kitSize(kit, piece)); doc = d; d.kit = kit; d.piece = piece;
+    d.title = KITS[kit].n + ' ' + kitLbl(kit, piece)[1];
+    d.pages = [kitPage(kit, piece)]; return d;
+  }
   function paperPage(t) { var p = blankPage(); p.items = t.f(p).filter(Boolean); return p; }
 
   // ---------- panels ----------
@@ -597,6 +979,7 @@
     var P = $('ePanel'), h = '';
     if (tab === 'add') h = '<h3>' + T('Text', '글자') + '</h3><div class="egrid1">' + [['title', T('Add a heading', '제목 넣기'), 'Playfair Display', 20], ['sub', T('Add a subheading', '부제 넣기'), 'Cormorant Garamond', 16], ['body', T('Add body text', '본문 넣기'), 'Lora', 13], ['type', T('Typewriter label', '타자기 글씨'), 'Special Elite', 13], ['hand', T('Handwriting', '손글씨'), ko ? 'Nanum Pen Script' : 'Caveat', 20]].map(function (b) { return '<button class="etextbtn" data-text="' + b[0] + '" style="font-family:\'' + b[2] + '\';font-size:' + b[3] + 'px">' + b[1] + '</button>'; }).join('') + '</div>' +
       '<h3>' + T('Your photo', '내 사진') + '</h3><label class="eup"><input type="file" accept="image/*" id="eFile" multiple>' + T('Upload photos', '사진 올리기') + '<small>' + T('Stays on this device', '사진은 이 기기에만 저장돼요') + '</small></label>' +
+      '<h3>' + T('QR code', 'QR 코드') + '</h3><div class="erow"><input id="eQrUrl" type="url" placeholder="https://your-rsvp-link" style="flex:1;min-width:0"><button class="ebtn" id="eQrAdd">' + T('Add', '넣기') + '</button></div><p class="esmall">' + T('For RSVP links, wedding websites or registries.', 'RSVP·청첩장 사이트 링크용') + '</p>' +
       '<h3>' + T('Calendar grid', '달력') + '</h3><div class="egrid3">' + MONTHS[ko ? 'ko' : 'en'].map(function (m, i) { return '<button data-cal="' + i + '">' + (ko ? m : m.slice(0, 3)) + '</button>'; }).join('') + '</div>' +
       '<h3>' + T('Lines & shapes', '선과 도형') + '</h3><div class="egrid3">' + [['rule', T('Line', '선')], ['dashed', T('Dashed', '점선')], ['circle', T('Circle', '원')], ['rect', T('Block', '사각형')], ['label', T('Label', '라벨')], ['tag', T('Tag', '꼬리표')]].map(function (b) { return '<button data-el="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div>';
     if (tab === 'word') h = '<div class="eseg esrc" id="eWsrc"><button data-s="bible"' + (WSRC === 'bible' ? ' class="on"' : '') + '>' + T('Bible', '성경') + '</button><button data-s="sutra"' + (WSRC === 'sutra' ? ' class="on"' : '') + '>' + T('Buddhist sutras', '불경') + '</button></div><div id="eWbody"' + (WSRC === 'sutra' ? ' hidden' : '') + '>' + '<h3>' + T('Find a verse with AI', 'AI로 말씀 찾기') + '</h3><div class="ewq"><input class="esearch" id="eWq" placeholder="' + T('e.g. comfort for a hard week, wedding, thanks', '예: 힘든 친구를 위로하는 말씀, 결혼, 감사') + '"><button id="eWgo">' + T('Find', '찾기') + '</button></div>' +
@@ -611,8 +994,8 @@
     if (tab === 'photo') h = '<h3>' + T('Photos', '사진') + '</h3><div class="echips" id="ePcats"></div><div class="eart" id="ePh"></div><p class="esmall">' + T('Real photographs shared by photographers under free licences. When you add one, a small credit line is added too: keep it when you print or share.', '사진가들이 자유 이용을 허락한 실제 사진이에요. 사진을 넣으면 작은 출처 표기도 함께 들어가요. 인쇄하거나 공유할 때 지우지 말고 함께 두세요.') + '</p>';
     if (tab === 'art') h = '<h3>' + T('Masterpieces', '명화') + '</h3><input class="esearch" id="eQ" placeholder="' + T('Search artist, title, theme', '화가·작품·주제 검색') + '"><div class="echips" id="eThemes"></div><div class="eart" id="eArt"></div><p class="esmall">' + T('All works are public domain (CC0). Click to add, then Alt+drag inside a picture to move it within its frame.', '모든 작품은 저작권이 끝난 퍼블릭 도메인이에요. 눌러서 넣고, 그림 안에서 Alt를 누른 채 끌면 틀 안에서 위치를 옮겨요.') + '</p>';
     if (tab === 'kit') h = '<h3>' + T('Journal elements', '저널 꾸미기') + '</h3><div class="ekit">' + [['stamp', T('Postage stamp', '우표')], ['ticket', T('Ticket', '티켓')], ['tape', T('Washi tape', '마스킹 테이프')], ['frame', T('Arch frame', '아치 액자')], ['oval', T('Oval cameo', '타원 액자')], ['torn', T('Torn scrap', '찢은 종이')], ['polaroid', T('Polaroid', '폴라로이드')], ['tag', T('Gift tag', '선물 꼬리표')], ['label', T('Specimen label', '표본 라벨')]].map(function (b) { return '<button data-el="' + b[0] + '"><span class="ek ek-' + b[0] + '"></span>' + b[1] + '</button>'; }).join('') + '</div><p class="esmall">' + T('Each element picks a random masterpiece. Change it in the panel on the right.', '꾸미기 요소는 명화를 하나 골라 채워요. 오른쪽 설정에서 다른 그림으로 바꿀 수 있어요.') + '</p>';
-    if (tab === 'tpl') h = '<h3>' + T('Art papers', '아트페이퍼') + '</h3><div class="etpl">' + PAPER_TPL.map(function (t) { return '<button data-tpl="' + t.id + '"><canvas width="120" height="160" data-prev="' + t.id + '"></canvas><span>' + t.n + '</span></button>'; }).join('') + '</div><p class="esmall">' + T('Adds a new page with the design.', '디자인이 새 페이지로 추가돼요.') + '</p>' +
-      '<h3>' + T('Calendars 2027', '2027 달력') + '</h3><div class="egrid1" id="eCalList"></div>';
+    if (tab === 'tpl') h = (doc && doc.kit && KITS[doc.kit] ? '<h3>' + (KITS[doc.kit].pieces ? (/^(bloom|bear)$/.test(doc.kit) ? T('This shower set', '이 베이비샤워 세트') : T('This wedding suite', '이 웨딩 세트')) : T('This party set', '이 파티 세트')) + '</h3><div class="egrid1">' + kitPieces(doc.kit).map(function (pc) { return [pc, kitLbl(doc.kit, pc)[0]]; }).map(function (r) { return '<a class="ebtn ghost" style="display:block;text-align:left;margin-bottom:6px" href="?kit=' + doc.kit + '&piece=' + r[0] + '">' + (doc.piece === r[0] ? '● ' : '') + r[1] + '</a>'; }).join('') + '</div><p class="esmall">' + T('Each piece keeps its own edits on this device.', '각 디자인은 이 기기에 따로 저장돼요.') + '</p>' : '') + (doc && doc.kit && KITS[doc.kit] && KITS[doc.kit].pieces ? '' : '<h3>' + T('Art papers', '아트페이퍼') + '</h3><div class="etpl">' + PAPER_TPL.map(function (t) { return '<button data-tpl="' + t.id + '"><canvas width="120" height="160" data-prev="' + t.id + '"></canvas><span>' + t.n + '</span></button>'; }).join('') + '</div><p class="esmall">' + T('Adds a new page with the design.', '디자인이 새 페이지로 추가돼요.') + '</p>' +
+      '<h3>' + T('Calendars 2027', '2027 달력') + '</h3><div class="egrid1" id="eCalList"></div>');
     if (tab === 'bg') { var bg = page().bg || {}; h = '<h3>' + T('Paper colour', '종이 색') + '</h3><div class="eswatch">' + Object.keys(PAPERS).map(function (k) { return '<button data-paper="' + k + '" style="background:' + PAPERS[k] + '" title="' + k + '"></button>'; }).join('') + '<input type="color" id="eBgC" value="' + (bg.color || '#ffffff') + '"></div>' +
       '<h3>' + T('Vintage effect', '빈티지 효과') + '</h3>' + rng('bgGrain', T('Grain', '종이 결'), bg.grain || 0) + rng('bgStain', T('Stains', '얼룩'), bg.stain || 0) + rng('bgVig', T('Burnt edges', '가장자리 그을림'), bg.vignette || 0) +
       '<h3>' + T('Ruling', '줄무늬') + '</h3><div class="egrid3">' + [['none', T('None', '없음')], ['lines', T('Lines', '줄')], ['grid', T('Grid', '모눈')], ['dots', T('Dots', '점')]].map(function (b) { return '<button data-pat="' + b[0] + '"' + ((bg.pattern || 'none') === b[0] ? ' class="on"' : '') + '>' + b[1] + '</button>'; }).join('') + '</div>' +
@@ -635,7 +1018,7 @@
     var keepDoc = doc; PAPER_TPL.forEach(function (t) { var c = document.querySelector('[data-prev="' + t.id + '"]'); if (!c) return; var pg = paperPage(t), x = c.getContext('2d'); x.clearRect(0, 0, 120, 160); renderPage(x, pg, Math.min(120 / doc.w, 160 / doc.h), false); });
     doc = keepDoc;
     var artists = {}; LIB.forEach(function (r) { if (r.as) artists[r.as] = artists[r.as] || { n: r.a, c: 0 }; if (r.as) artists[r.as].c++; });
-    $('eCalList').innerHTML = Object.keys(artists).filter(function (k) { return artists[k].c >= 4; }).sort(function (a, b) { return artists[b].c - artists[a].c; }).slice(0, 24).map(function (k) { return '<button data-calart="' + k + '">' + esc(artists[k].n) + ' <small>(' + artists[k].c + ')</small></button>'; }).join('');
+    if ($('eCalList')) $('eCalList').innerHTML = Object.keys(artists).filter(function (k) { return artists[k].c >= 4; }).sort(function (a, b) { return artists[b].c - artists[a].c; }).slice(0, 24).map(function (k) { return '<button data-calart="' + k + '">' + esc(artists[k].n) + ' <small>(' + artists[k].c + ')</small></button>'; }).join('');
   }
   function layersPanel() {
     var L = $('eLayers'); if (!L) return; var a = page().items.slice().reverse();
@@ -693,6 +1076,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var d = b.dataset, it = sel && item(sel);
     if (d.tab) { tab = d.tab; document.querySelectorAll('.erail button').forEach(function (x) { x.classList.toggle('on', x === b); }); document.body.classList.add('epanel-open'); panel(); return; }
+    if (b.id === 'eQrAdd') return addQr();
     if (d.text) return addText(d.text);
     if (d.cal != null) return addCal(+d.cal);
     if (d.el) return element(d.el);
@@ -812,8 +1196,8 @@
   // ---------- unlock ----------
   function checkKey(k) {
     if (!k) return Promise.resolve(false);
-    return fetch('/api/license', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: k }) }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j.ok) { unlocked = true; try { localStorage.setItem('at_key', k); } catch (e) { } lockUI(); draw(); toast(T('Unlocked — thank you!', '잠금이 풀렸어요. 고마워요!')); return true; }
+    return fetch('/api/license', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: k, kit: KITQ || '' }) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.ok) { unlocked = true; try { localStorage.setItem(KITQ ? 'at_kit_' + KITQ : 'at_key', k); } catch (e) { } lockUI(); draw(); toast(T('Unlocked — thank you!', '잠금이 풀렸어요. 고마워요!')); return true; }
       toast(T('That key did not work', '키가 맞지 않아요')); return false;
     }).catch(function () { toast(T('Could not check the key', '키를 확인하지 못했어요')); return false; });
   }
@@ -834,8 +1218,8 @@
   }
 
   // ---------- boot ----------
-  var q = new URLSearchParams(location.search), docKey = 'doc:' + (q.get('tpl') || q.get('cal') || 'free');
-  try { var k0 = localStorage.getItem('at_key'); if (k0) checkKey(k0); } catch (e) { }
+  var q = new URLSearchParams(location.search), KITQ = KITS[q.get('kit')] ? q.get('kit') : null, KITP = KITQ && kitPieces(KITQ).indexOf(q.get('piece')) >= 0 ? q.get('piece') : 'invite', docKey = 'doc:' + (KITQ ? 'kit-' + KITQ + '-' + KITP : (q.get('tpl') || q.get('cal') || 'free'));
+  try { var k0 = localStorage.getItem(KITQ ? 'at_kit_' + KITQ : 'at_key'); if (k0) checkKey(k0); } catch (e) { }
   lockUI();
   fetch('/api/me').then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { if (m && m.user && m.user.plan === 'member') { unlocked = true; lockUI(); } }).catch(function () { });
   fetch('/api/art.json?all=1').then(function (r) { return r.json(); }).then(function (rows) {
@@ -844,6 +1228,7 @@
   }).then(function (saved) {
     doc = newDoc(q.get('size') || (ko ? 'A4' : 'Letter'));
     if (saved && !q.get('new')) doc = saved;
+    else if (KITQ) kitDoc(KITQ, KITP);
     else if (q.get('cal')) calendarDoc(q.get('cal'), doc.size);
     else if (q.get('tpl')) { var t = PAPER_TPL.find(function (x) { return x.id === q.get('tpl'); }); if (t) doc.pages = [paperPage(t)]; }
     else if (q.get('photo')) { var bp = blankPage(); bp.bg = { kind: 'color', color: '#ffffff' }; doc.pages = [bp]; doc.title = T('My photo poster', '나의 사진 포스터'); }

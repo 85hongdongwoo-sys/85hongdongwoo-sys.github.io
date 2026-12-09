@@ -11,7 +11,7 @@ export const CATS = [
   { id: 'svg', ic: 3, href: '/shop/winter-christmas-svg-bundle', n: ['SVG Cut Files', 'SVG 커팅 파일', 'SVGカットファイル'], isNew: 1 },
   { id: 'stickers', ic: 4, href: '/shop/c?q=sticker', n: ['Stickers', '스티커', 'ステッカー'] },
   { id: 'wallart', ic: 5, href: '/shop/c?k=cal', n: ['Wall Art & Calendars', '명화 포스터·달력', 'アート・カレンダー'] },
-  { id: 'cards', ic: 6, href: '/shop/c?k=cards', n: ['Cards & Invitations', '카드·초대장', 'カード・招待状'], isNew: 1 },
+  { id: 'cards', ic: 6, href: '/shop#party', n: ['Cards & Invitations', '카드·초대장', 'カード・招待状'], isNew: 1 },
   { id: 'templates', ic: 7, href: '/shop#ppt', n: ['Templates', '템플릿', 'テンプレート'], isNew: 1 },
   { id: 'planners', ic: 8, href: '/shop/c?k=planner', n: ['Planners & Sheets', '플래너·시트', 'プランナー・シート'], isNew: 1 },
   { id: 'music', ic: 9, href: '/shop/easy-christmas-carols-piano-sheet-music', n: ['Sheet Music', '악보', '楽譜'], isNew: 1 },
@@ -28,7 +28,7 @@ const GROUPS = [
     [['Worksheets (ABC, numbers)', '학습지 (ABC·숫자)', 'ワーク（ABC・数字）'], '/shop/c?k=wb'],
     [['Mazes & dot-to-dot', '미로·점잇기', '迷路・点つなぎ'], '/shop/c?q=maze'],
     [['Baby milestone stickers', '아기 성장 스티커', 'ベビー記念ステッカー'], '/shop/c?q=milestone'],
-    [['Birthday invitations', '생일 초대장', '誕生日の招待状'], '/shop/woodland-birthday-party-set']]],
+    [['Birthday invitations', '생일 초대장', '誕生日の招待状'], '/shop#party'], [['Classroom valentines', '교실용 발렌타인', 'クラスのバレンタイン'], '/shop#cards']]],
   [['Seniors & caregivers', '어르신·보호자', 'シニア・介護'], [
     [['Large-print puzzle books', '큰 글씨 퍼즐북', '大きな文字のパズル本'], '/shop/c?k=puz'],
     [['Large-print coloring', '큰 그림 컬러링', '大きな絵のぬりえ'], '/shop/c?k=color'],
@@ -48,6 +48,8 @@ const GROUPS = [
     [['Planners', '플래너', 'プランナー'], '/shop/c?k=planner'],
     [['Presentation templates (PowerPoint)', '발표 템플릿 (파워포인트)', 'プレゼンテンプレート'], '/shop#ppt']]],
   [['Home, gifts & holidays', '집·선물·명절', '暮らし・ギフト・季節'], [
+    [['Wedding invitations & signs', '웨딩 청첩장·사인', 'ウェディング招待状・サイン'], '/shop#wedding'],
+    [['Baby shower kits', '베이비샤워 세트', 'ベビーシャワーキット'], '/shop#babyshower'],
     [['Christmas printables', '크리스마스 인쇄물', 'クリスマスのプリント'], '/christmas'],
     [['New Year 2027', '2027 새해', '2027年 新年'], '/new-year'],
     [['New Year’s Eve party games', '새해 전야 파티 게임', '大晦日のパーティーゲーム'], '/shop/new-years-eve-party-games-printable'],

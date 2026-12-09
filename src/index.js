@@ -449,7 +449,7 @@ function thanks(lang, url) {
     ? (ko ? '결제가 확인되면 결제할 때 남긴 연락처(문자 또는 이메일)로 24시간 안에 다운로드 링크를 보내 드려요.' : 'Once your payment is confirmed we will send the download link to the contact you gave within 24 hours.')
     : (ko ? '결제 확인 메일에 다운로드 링크가 들어 있어요. 메일이 안 보이면 스팸함도 확인해 주세요.' : 'Your download link is in the receipt email from our payment partner. Please check your spam folder if you cannot see it.');
   const body = `<section class="wrap sec narrow center"><span class="lbl">${ko ? '결제 완료' : 'Thank you'}</span><h1>${ko ? '구매해 주셔서 고마워요' : 'Thank you for your order'}</h1>${name ? `<p class="by">${esc(name)}</p>` : ''}<p class="sub">${msg}</p>
-${p && p.cat === 'party' ? `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '이렇게 시작하세요' : 'How to start'}</b><p>${ko ? '영수증 메일의 다운로드 링크에서 Woodland_Birthday_Personalizer.html을 받아 크롬·사파리·엣지로 여세요. 이름·나이·날짜를 한 번 입력하면 모든 디자인에 들어가요. 손글씨용 빈칸 PDF와 안내문(README)도 같은 곳에 있어요.' : 'Use the download link in your receipt email to save Woodland_Birthday_Personalizer.html, then open it in Chrome, Safari or Edge. Type the name, age and date once and every design fills in. The fill-in PDFs and README are in the same place.'}</p></div>` : `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '편집기로 꾸미기' : 'Edit it in the Arttrip Editor'}</b><p>${ko ? '영수증에 있는 라이선스 키(ARTTRIP-로 시작)를 편집기의 [다운로드] 창에 한 번 넣으면, 워터마크 없는 300dpi 파일로 받을 수 있어요. 그림을 바꾸고 내 사진과 글도 넣을 수 있어요.' : 'Enter the license key from your receipt (it starts with ARTTRIP-) once in the editor’s Download window to get watermark-free 300 dpi files. Swap paintings and add your own photos and words.'}</p><a class="pill" href="${L(lang, '/editor')}${p && p.editor ? '?tpl=' + p.editor + '&new=1' : p && p.artist_slug ? '?cal=' + p.artist_slug + '&new=1' : ''}">${ko ? '편집기 열기' : 'Open the editor'}</a></div>`}
+${p && p.kit ? `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '이렇게 시작하세요' : 'How to start'}</b><p>${ko ? '영수증에서 인쇄물 PDF를 받고 라이선스 키를 확인하세요. 아래 버튼으로 편집기를 열어 초대장을 고친 뒤 [다운로드] 창에 키를 한 번 넣으면 워터마크 없이 받을 수 있어요. ' + (/^(bloom|bear)$/.test(p.kit) ? '책 선물·기저귀 추첨 안내 카드, 휴대폰 초대장, 감사 카드, 18×24 웰컴 사인은 편집기의 [템플릿] 탭에 있어요.' : p.cat === 'wedding' ? '안내 카드·RSVP 카드·휴대폰 초대장·감사 카드·18×24 웰컴 사인은 편집기의 [템플릿] 탭에 있어요. [추가] 탭에서 RSVP 링크 QR 코드도 넣을 수 있어요.' : '감사 카드·웰컴 사인·휴대폰 초대장은 편집기의 [템플릿] 탭에 있어요.') : 'Download the printables PDF from your receipt and copy your license key. Open the editor below, edit the invitation, then enter the key once in the Download window to save watermark-free files. ' + (/^(bloom|bear)$/.test(p.kit) ? 'The Books for Baby and Diaper Raffle inserts, phone invitation, thank-you card and 18×24 welcome sign are in the editor’s Templates tab.' : p.cat === 'wedding' ? 'The details card, RSVP card, phone invitation, thank-you card and 18×24 welcome sign are in the editor’s Templates tab; add a QR code for your RSVP link from the Add tab.' : 'The phone invitation, thank-you card and welcome sign are in the editor’s Templates tab.')}</p><a class="pill" href="${L(lang, '/editor')}?kit=${p.kit}&piece=invite">${ko ? '편집기 열기' : 'Open the editor'}</a></div>` : p && p.cat === 'cards' ? `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '이렇게 시작하세요' : 'How to start'}</b><p>${ko ? '영수증의 다운로드 링크에서 PDF를 받아 무료 어도비 리더로 여세요. From 칸에 이름을 한 번 쓰면 모든 카드에 들어가요. 실제 크기(100%)로 인쇄하세요.' : 'Download the PDF from your receipt and open it in free Adobe Acrobat Reader. Type the name on one From line and it fills every card. Print at Actual size (100%).'}</p></div>` : p && p.cat === 'party' ? `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '이렇게 시작하세요' : 'How to start'}</b><p>${ko ? '영수증 메일의 다운로드 링크에서 Woodland_Birthday_Personalizer.html을 받아 크롬·사파리·엣지로 여세요. 이름·나이·날짜를 한 번 입력하면 모든 디자인에 들어가요. 손글씨용 빈칸 PDF와 안내문(README)도 같은 곳에 있어요.' : 'Use the download link in your receipt email to save Woodland_Birthday_Personalizer.html, then open it in Chrome, Safari or Edge. Type the name, age and date once and every design fills in. The fill-in PDFs and README are in the same place.'}</p></div>` : `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '편집기로 꾸미기' : 'Edit it in the Arttrip Editor'}</b><p>${ko ? '영수증에 있는 라이선스 키(ARTTRIP-로 시작)를 편집기의 [다운로드] 창에 한 번 넣으면, 워터마크 없는 300dpi 파일로 받을 수 있어요. 그림을 바꾸고 내 사진과 글도 넣을 수 있어요.' : 'Enter the license key from your receipt (it starts with ARTTRIP-) once in the editor’s Download window to get watermark-free 300 dpi files. Swap paintings and add your own photos and words.'}</p><a class="pill" href="${L(lang, '/editor')}${p && p.editor ? '?tpl=' + p.editor + '&new=1' : p && p.artist_slug ? '?cal=' + p.artist_slug + '&new=1' : ''}">${ko ? '편집기 열기' : 'Open the editor'}</a></div>`}
 <p class="small">${ko ? '문제가 있으면 hello@arttripstudio.com 으로 연락 주세요.' : 'Any problem? Write to hello@arttripstudio.com.'}</p><div class="row" style="justify-content:center;margin-top:20px"><a class="pill" href="${L(lang, '/studio')}">${t.nav.studio}</a><a class="pill ghost" href="${L(lang, '/shop')}">${t.nav.shop}</a></div></section>`;
   return html(layout(lang, { title: `${ko ? '결제 완료' : 'Thank you'} — ${t.site}`, desc: '', path: '/thanks', body, noindex: true }));
 }
@@ -673,6 +673,9 @@ function shop(lang, top = {}, kids = '') {
     const s = p.slug;
     if (p.cat === 'puzzles' || s === 'easy-large-print-coloring-book') return 'seniors';
     if (p.cat === 'party') return 'party';
+    if (p.cat === 'cards') return 'cards';
+    if (p.cat === 'wedding') return 'wedding';
+    if (p.cat === 'babyshower') return 'babyshower';
     if (p.cat === 'music') return 'music';
     if (p.cat === 'svg') return 'svg';
     if (p.cat === 'holiday') return 'holiday';
@@ -686,7 +689,10 @@ function shop(lang, top = {}, kids = '') {
   const G = (id, en, k, j) => [id, ko ? k : ja ? j : en, PRODUCTS.filter((p) => SEC(p) === id)];
   const groups = [
     G('kids', 'Coloring & activity books', '컬러링북·활동지', 'ぬりえ・ワーク'),
-    G('party', 'Birthday party printables', '생일파티 인쇄물', '誕生日パーティー'),
+    G('party', 'Birthday party kits & invitations', '생일파티 세트·초대장', '誕生日パーティー・招待状'),
+    G('cards', 'Cards & classroom valentines', '카드·교실용 발렌타인', 'カード・バレンタイン'),
+    G('wedding', 'Wedding invitation suites & signs', '웨딩 청첩장 세트·사인', 'ウェディング招待状セット・サイン'),
+    G('babyshower', 'Baby shower invitations, games & decor', '베이비샤워 초대장·게임·장식', 'ベビーシャワー招待状・ゲーム'),
     G('music', 'Easy piano sheet music', '쉬운 피아노 악보', 'やさしいピアノ楽譜'),
     G('holiday', 'Holiday party games', '연말 파티 게임', 'ホリデーパーティーゲーム'),
     G('ppt', 'Presentation templates (PowerPoint)', '발표 템플릿 (파워포인트)', 'プレゼンテンプレート'),
@@ -709,8 +715,8 @@ ${groups.map(([id, h, list]) => `<div class="sh" id="${id}" style="margin-top:34
 }
 function product(lang, env, slug) {
   const t = T[lang]; const p = PRODUCTS.find((x) => x.slug === slug); if (!p) return null; const c = p[lang];
-  const link = env[p.checkout], kr = p.payapp && env[p.payapp];
-  const edUrl = p.editor ? L(lang, '/editor') + '?tpl=' + p.editor + '&new=1' : p.artist_slug ? L(lang, '/editor') + '?cal=' + p.artist_slug + '&new=1' : '';
+  const link = /^https:\/\/buy\.polar\.sh\//.test(p.checkout || '') ? p.checkout : env[p.checkout], kr = p.payapp && env[p.payapp];
+  const edUrl = p.kit ? L(lang, '/editor') + '?kit=' + p.kit + '&piece=invite&new=1' : p.editor ? L(lang, '/editor') + '?tpl=' + p.editor + '&new=1' : p.artist_slug ? L(lang, '/editor') + '?cal=' + p.artist_slug + '&new=1' : '';
   const btn = (href, label, note, cls) => href ? `<a class="paybtn ${cls}" href="${esc(href)}" rel="noopener"><b>${label}</b><span>${note}</span></a>` : `<span class="paybtn off" aria-disabled="true"><b>${label}</b><span>${t.soon}</span></span>`;
   const buy = lang === 'ko'
     ? `${priceHtml(lang, p)}<div class="paybtns">${kr ? btn(kr, t.payKr, t.payKrNote, 'kr') : ''}${btn(link, t.payGlobal, t.payGlobalNote, 'gl')}</div><p class="small">✓ ${t.guest}</p>`
@@ -813,10 +819,11 @@ async function libData(env) {
   const rows = await all(env, 'SELECT id, title t, title_ko tk, artist a, artist_ko ak, artist_slug "as", w, h, theme FROM artworks ORDER BY rowid');
   return new Response(JSON.stringify(rows), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=600' } });
 }
+const KIT_BENEFITS = { dino: '8d69c3a1-0fb3-4f95-9075-900263e32507', fly: '27543cd9-6650-415f-8ec0-92f0e1428c2d', wed: '181cba44-ef9f-4629-8e54-164a0873bd4c', arch: 'ff131b91-e392-4103-a2fc-251e642fd700', bloom: 'f4ef4d4a-73db-4436-922d-14619a39153e', bear: 'db9268b3-bad6-4c83-b7d0-61413ce31eed' };
 // License keys from Polar purchases unlock full-quality editor exports.
 async function license(req, env) {
-  let key = '';
-  try { key = String((await req.json()).key || '').trim().slice(0, 100); } catch { }
+  let key = '', kit = '';
+  try { const b = await req.json(); key = String(b.key || '').trim().slice(0, 100); kit = String(b.kit || '').slice(0, 20); } catch { }
   const J = (o) => new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
   if (!key) return J({ ok: false });
   if (env.EDITOR_MASTER_KEY && key === env.EDITOR_MASTER_KEY) return J({ ok: true });
@@ -824,12 +831,15 @@ async function license(req, env) {
   try {
     const r = await fetch('https://api.polar.sh/v1/customer-portal/license-keys/validate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, organization_id: env.POLAR_ORG_ID }) });
     const j = await r.json().catch(() => ({}));
-    return J({ ok: r.ok && (j.status === 'granted' || j.status === undefined) && !!j.id });
+    const valid = r.ok && (j.status === 'granted' || j.status === undefined) && !!j.id;
+    // party-kit keys unlock only their own kit; editor keys never unlock a kit
+    const kitOf = Object.keys(KIT_BENEFITS).find((k) => KIT_BENEFITS[k] === j.benefit_id) || '';
+    return J({ ok: valid && kitOf === kit });
   } catch { return J({ ok: false }); }
 }
 function editor(lang, url) {
   const ko = lang === 'ko', ja = lang === 'ja';
-  const fams = ['Lora:ital,wght@0,400;0,600;1,400', 'Playfair+Display:ital,wght@0,400;0,600;1,400', 'Cormorant+Garamond:ital,wght@0,400;0,600;1,400', 'DM+Serif+Display', 'Libre+Baskerville:ital,wght@0,400;0,700;1,400', 'Special+Elite', 'Courier+Prime', 'Caveat:wght@400;700', 'Dancing+Script:wght@400;700', 'Homemade+Apple', 'Amatic+SC:wght@400;700', 'Josefin+Sans:wght@400;600', 'Inter:wght@400;600;700', 'Bebas+Neue', 'Noto+Serif+KR:wght@400;700', 'Gowun+Batang:wght@400;700', 'Noto+Sans+KR:wght@400;700', 'Nanum+Pen+Script', 'Gaegu:wght@400;700'];
+  const fams = ['Lora:ital,wght@0,400;0,600;1,400', 'Playfair+Display:ital,wght@0,400;0,600;1,400', 'Cormorant+Garamond:ital,wght@0,400;0,600;1,400', 'DM+Serif+Display', 'Libre+Baskerville:ital,wght@0,400;0,700;1,400', 'Special+Elite', 'Courier+Prime', 'Caveat:wght@400;700', 'Dancing+Script:wght@400;700', 'Homemade+Apple', 'Amatic+SC:wght@400;700', 'Fredoka:wght@500;600;700', 'Pinyon+Script', 'Josefin+Sans:wght@400;600', 'Inter:wght@400;600;700', 'Bebas+Neue', 'Noto+Serif+KR:wght@400;700', 'Gowun+Batang:wght@400;700', 'Noto+Sans+KR:wght@400;700', 'Nanum+Pen+Script', 'Gaegu:wght@400;700'];
   const title = ko ? '아트트립 에디터 — 명화 달력·아트페이퍼 편집' : 'Arttrip Editor — Edit Masterpiece Calendars and Art Papers';
   return new Response(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title}</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?${fams.map((f) => 'family=' + f).join('&')}&display=swap" rel="stylesheet"><link rel="stylesheet" href="/editor/editor.css"></head><body><div id="ed" data-lang="${lang}"></div><script src="/editor/editor.js?v=sns1"></script></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
