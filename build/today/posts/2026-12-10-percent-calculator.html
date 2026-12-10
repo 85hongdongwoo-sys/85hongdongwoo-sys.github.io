@@ -1,0 +1,118 @@
+<!--meta {"title": "퍼센트 계산기, 몇 %인지 공식 몰라도 바로 계산", "desc": "몇 %인지, 몇 % 올랐는지, 할인하면 얼마인지 헷갈릴 때가 많아요. 기준을 무엇으로 두는지와 엑셀 수식까지 쉬운 예로 정리했어요. 글 안 퍼센트 계산기에 숫자만 넣어 바로 해 볼 수 있어요.", "h1": "퍼센트 계산기, <b>무엇으로 나누는지</b>만 알면 끝나요", "lead": "할인가, 월급 인상률, 시험 정답률, 지난달보다 늘어난 매출까지. 퍼센트는 매일 쓰는데 막상 계산하려면 무엇을 무엇으로 나눠야 하는지 멈칫하게 돼요. 아래 계산기에 숫자부터 넣어 보고, 왜 그렇게 나오는지는 천천히 읽어 보세요.", "tool": "/excel/ratio.html", "tool_label": "비율·증감률 수식 만들기", "kw": "퍼센트 계산기"} -->
+<section class="card guide">
+<h2>퍼센트 계산기 — 숫자 두 개만 넣어 보세요</h2>
+<p>알고 싶은 것을 먼저 고르면 칸 이름이 바뀌어요. 답과 함께 어떤 식으로 계산했는지, 엑셀에서는 어떤 수식을 쓰면 되는지도 같이 보여 드려요.</p>
+<div class="td-mini">
+<div class="f" style="margin-bottom:10px"><label for="pcMode">무엇을 알고 싶나요?</label><select id="pcMode">
+<option value="of">A의 B%는 얼마?</option>
+<option value="ratio">A는 B의 몇 %?</option>
+<option value="chg" selected>A에서 B로 몇 % 바뀌었나? (증감률)</option>
+<option value="disc">A를 B% 깎거나 올리면? (할인가·인상가)</option>
+<option value="pp">A%에서 B%로 바뀐 차이는? (%p)</option>
+</select></div>
+<div class="grid g2">
+<div class="f"><label for="pcA" id="pcLa">이전 값</label><input id="pcA" type="text" inputmode="decimal" value="1,200"></div>
+<div class="f"><label for="pcB" id="pcLb">지금 값</label><input id="pcB" type="text" inputmode="decimal" value="1,500"></div>
+</div>
+<div id="pcOut" class="out" style="margin-top:12px;word-break:keep-all">숫자를 넣으면 여기에 결과가 나와요.</div>
+</div>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-percent-calculator/1.webp" width="704" height="840" loading="lazy" alt="증감률 계산에서 이전 값 1,200, 지금 값 1,500을 넣어 25% 늘었다는 결과와 엑셀 수식이 나온 계산기 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 1,200에서 1,500이 되면 300이 늘어난 것이고, 300은 처음 1,200의 25%예요.</figcaption></figure>
+<p class="note">넣은 숫자는 이 화면 안에서만 계산하고 어디에도 보내지 않아요. 결과는 소수 둘째 자리에서 반올림해 보여 줘요.</p>
+</section>
+
+<section class="card guide">
+<h2>퍼센트 계산법은 사실 공식 하나예요</h2>
+<p>퍼센트는 ‘100으로 나눴을 때 몇 개인가’라는 뜻이에요. 그래서 모든 퍼센트 계산은 <b>부분 ÷ 기준 × 100</b> 한 줄로 끝나요. 헷갈리는 이유는 공식이 어려워서가 아니라, <b>무엇을 기준(나누는 수)으로 삼느냐</b>가 상황마다 달라서예요.</p>
+<ul>
+<li><b>몇 %인지 구할 때</b> — 기준은 ‘전체’예요. 20문제 중 17문제를 맞혔다면 17 ÷ 20 × 100 = 85%예요.</li>
+<li><b>몇 % 늘었는지·줄었는지 구할 때</b> — 기준은 ‘바뀌기 전 값’이에요. 지금 값이 아니라 처음 값으로 나눠요.</li>
+<li><b>몇 %를 깎은 값을 구할 때</b> — 기준은 ‘원래 가격’이에요. 25% 할인이면 원래 가격의 75%만 내면 돼요.</li>
+</ul>
+<p>기준이 바뀌면 같은 금액 차이도 다른 퍼센트가 돼요. 8만 원짜리 운동화가 6만 원이 됐다면 2만 원이 내린 거예요. 이걸 원래 가격 8만 원으로 나누면 25% 할인이지만, 6만 원에서 다시 8만 원으로 돌아가려면 2만 원 ÷ 6만 원, 약 33.3%가 올라야 해요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-percent-calculator/2.webp" width="816" height="330" loading="lazy" alt="8만 원에서 6만 원으로 내리면 25% 할인, 6만 원에서 8만 원으로 오르면 33.3% 인상이라는 비교 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. 차이는 똑같이 2만 원이지만 나누는 수가 달라서 25%와 33.3%로 갈려요.</figcaption></figure>
+<p>그래서 ‘25% 내렸다가 25% 오르면 제자리’가 아니에요. 8만 원이 25% 내려 6만 원이 되고, 다시 25% 오르면 7만 5천 원에서 멈춰요.</p>
+</section>
+
+<section class="card guide">
+<h2>상황별 퍼센트 계산기 공식 한눈에 보기</h2>
+<p>자주 만나는 경우를 모았어요. 엑셀 수식은 A1에 첫 번째 숫자, B1에 두 번째 숫자가 있다고 보고 적었어요.</p>
+<div class="scroll"><table style="min-width:600px"><thead><tr><th>이럴 때</th><th>계산</th><th>예시</th><th>엑셀 수식</th></tr></thead><tbody>
+<tr><td>전체 중 몇 %인지</td><td>부분 ÷ 전체 × 100</td><td>17 ÷ 20 → 85%</td><td>=A1/B1</td></tr>
+<tr><td>얼마의 몇 %가 얼마인지</td><td>전체 × 퍼센트 ÷ 100</td><td>250,000원의 12% → 30,000원</td><td>=A1*B1/100</td></tr>
+<tr><td>몇 % 올랐는지(인상률)</td><td>(지금 − 이전) ÷ 이전 × 100</td><td>월급 280만 → 294만 원, 5%</td><td>=(B1-A1)/A1</td></tr>
+<tr><td>할인가</td><td>정가 × (1 − 할인율)</td><td>39,000원 25% 할인 → 29,250원</td><td>=A1*(1-B1/100)</td></tr>
+<tr><td>몇 % 할인한 건지(할인율)</td><td>(정가 − 판매가) ÷ 정가 × 100</td><td>39,000 → 29,250원, 25%</td><td>=(A1-B1)/A1</td></tr>
+<tr><td>부가세 포함 가격</td><td>공급가액 × 1.1</td><td>50,000원 → 55,000원</td><td>=A1*1.1</td></tr>
+<tr><td>비율끼리의 차이</td><td>지금 % − 이전 %</td><td>12.5% → 15%, +2.5%p</td><td>=B1-A1</td></tr>
+</tbody></table></div>
+<p>엑셀 수식 중 ‘/B1’이나 ‘/A1’로 끝나는 것은 결과가 0.85처럼 소수로 나와요. 결과 칸을 고른 뒤 Ctrl+Shift+5를 누르면 85%로 바뀌어요. 수식에 ×100을 직접 넣고 % 서식까지 걸면 8500%가 되니 둘 중 하나만 하세요.</p>
+<p class="note">부가세 10%는 부가가치세법 제30조(세율)를 따랐어요. 이 글은 세무 상담을 대신하지 않아요.</p>
+</section>
+
+<section class="card guide">
+<h2>엑셀에 넣을 퍼센트 수식을 도구로 만드는 순서</h2>
+<p>보고서처럼 칸이 많은 표라면 계산기로 하나씩 구하는 것보다 수식을 한 번 만들어 아래로 끌어 채우는 게 빨라요. 홍라이프 ‘비율·증감률 수식’ 도구는 증감률·구성비·달성률·%p 차이·연평균 성장률 다섯 가지 탭이 있어요.</p>
+<ol>
+<li class="td-step"><b>알고 싶은 비율 탭을 골라요.</b> 지난달보다 얼마나 늘었는지는 ‘증감률’, 전체에서 차지하는 몫은 ‘구성비’, 목표를 얼마나 채웠는지는 ‘달성률’이에요. 탭을 바꾸면 칸 이름과 예시 숫자도 바뀌어요.</li>
+<li class="td-step"><b>두 숫자를 넣고 결과를 확인해요.</b> 증감률 탭에 1200과 1500을 넣으면 ‘+25.0% (+300)’처럼 늘어난 양까지 함께 보여 줘요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-percent-calculator/3.webp" width="816" height="750" loading="lazy" alt="비율·증감률 수식 도구에서 증감률 탭을 고르고 1200과 1500을 넣어 결과가 나온 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. ① 비율 종류 탭, ② 기준이 되는 이전 값, ③ 바로 계산된 결과</figcaption></figure>
+<ol start="3">
+<li class="td-step"><b>내 표의 칸 주소를 적어요.</b> 이전 값이 B2, 지금 값이 C2에 있다면 ‘기준 칸’에 B2, ‘비교 칸’에 C2를 적어요. 수식 카드가 그 주소로 바뀌어요.</li>
+<li class="td-step"><b>수식을 복사해 붙여 넣어요.</b> ‘복사’를 눌러 엑셀 결과 칸에 붙여 넣고, 아래 줄로 끌어 채운 다음 Ctrl+Shift+5로 % 서식을 걸어요. 수식이 IFERROR로 감싸져 있어서 기준 값이 0인 줄은 오류 대신 빈칸이 돼요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-percent-calculator/4.webp" width="816" height="810" loading="lazy" alt="기준 칸 B2, 비교 칸 C2를 넣자 증감률 수식 =IFERROR((C2-B2)/B2,&quot;&quot;)과 복사 버튼이 나온 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. ④ 칸 주소를 적으면 ⑤ 그대로 붙여 넣을 수 있는 수식이 나와요.</figcaption></figure>
+<p class="note">도구 기능은 홍라이프 비율·증감률 수식 화면과 설명을 직접 확인해서 적었어요.</p>
+</section>
+
+<section class="card guide">
+<h2>이렇게 만든 표, 전체 증감률은 따로 구해요</h2>
+<p>지점별 매출처럼 여러 줄이 있을 때 자주 하는 실수가 있어요. 맨 아래 ‘합계’ 줄의 증감률을 각 줄 증감률의 평균으로 적는 거예요. 아래 표에서 세 지점 증감률을 평균 내면 (25 − 10 + 8) ÷ 3 ≈ 7.7%지만, 실제 합계는 2,750에서 2,994로 8.9% 늘었어요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-percent-calculator/5.webp" width="816" height="420" loading="lazy" alt="세 지점의 작년·올해 매출과 증감률, 구성비를 계산한 엑셀 표 예시" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. 합계 줄도 같은 증감률 수식을 써야 맞아요. 구성비는 올해 합계 2,994를 기준으로 나눴어요.</figcaption></figure>
+<p>매출이 큰 지점과 작은 지점이 같은 무게로 섞이면 평균이 어긋나요. 합계 줄은 합계끼리 비교하는 수식을 그대로 한 번 더 쓰면 돼요.</p>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>퍼센트 계산기 사용법이 어려워요. 몇 %인지만 알고 싶어요.</summary><p>위 계산기에서 ‘A는 B의 몇 %?’를 고르고, 앞 칸에 부분, 뒤 칸에 전체를 넣으면 돼요. 휴대폰 계산기라면 부분 ÷ 전체를 누른 뒤 × 100을 하면 같아요.</p></details>
+<details><summary>퍼센트와 퍼센트포인트(%p)는 뭐가 달라요?</summary><p>비율끼리 뺀 차이가 퍼센트포인트예요. 합격률이 12.5%에서 15%가 되면 2.5%p 올랐다고 해요. 같은 변화를 ‘처음 비율 대비 몇 % 늘었나’로 보면 2.5 ÷ 12.5 = 20% 오른 거라서, 둘을 섞어 쓰면 숫자가 크게 달라 보여요.</p></details>
+<details><summary>30% 할인에 20% 추가 할인이면 50% 할인인가요?</summary><p>아니에요. 추가 할인은 이미 깎인 가격에서 다시 깎는 경우가 많아서, 남는 값은 0.7 × 0.8 = 0.56, 즉 원래 가격의 56%예요. 그래서 실제 할인은 44%예요. 다만 매장마다 계산 방식이 다를 수 있으니 안내 문구를 확인하세요.</p></details>
+<details><summary>퍼센트 계산기 엑셀 수식에 %를 붙이려면요?</summary><p>=A1/B1처럼 나눈 결과 칸을 고르고 Ctrl+Shift+5를 누르거나, 홈 메뉴의 % 버튼을 눌러요. 소수 자릿수는 그 옆 ‘자릿수 늘림·줄임’ 버튼으로 맞추면 돼요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/excel/ratio.html"><b>비율·증감률 수식</b><span>증감률·구성비·달성률 수식을 칸 주소에 맞춰 만들 때</span></a></li>
+<li><a href="/excel/vat.html"><b>부가세 포함·제외 수식</b><span>공급가액과 부가세를 엑셀로 나눌 때</span></a></li>
+<li><a href="/excel/round.html"><b>반올림·올림·내림 수식</b><span>퍼센트 결과를 소수 자리에 맞춰 자를 때</span></a></li>
+<li><a href="/excel/waterfall-chart.html"><b>워터폴 차트 만들기</b><span>무엇 때문에 늘고 줄었는지 그래프로 보여 줄 때</span></a></li>
+<li><a href="/calendar/year-progress.html"><b>올해 진행률</b><span>올해가 몇 % 지났는지 남은 날과 함께 볼 때</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},M=$("pcMode"),A=$("pcA"),B=$("pcB"),O=$("pcOut");
+var L={of:["전체 (A)","퍼센트 (B, %)",250000,12],ratio:["부분 (A)","전체 (B)",17,20],chg:["이전 값","지금 값",1200,1500],disc:["원래 가격","할인·인상 퍼센트 (%)",39000,25],pp:["이전 비율 (%)","지금 비율 (%)",12.5,15]};
+function num(v){var s=String(v||"").replace(/[^0-9.\-]/g,"");if(s===""||s==="-"||s===".")return null;var n=parseFloat(s);return isFinite(n)?n:null}
+function f(n){var r=Math.round(n*100)/100;if(Object.is(r,-0))r=0;return r.toLocaleString("ko-KR",{maximumFractionDigits:2})}
+function sg(n){return (n>0?"+":"")+f(n)}
+function setMode(fill){var k=M.value;$("pcLa").textContent=L[k][0];$("pcLb").textContent=L[k][1];if(fill){A.value=L[k][2].toLocaleString("ko-KR");B.value=L[k][3].toLocaleString("ko-KR")}run()}
+function box(main,how,xl){return '<div style="word-break:keep-all;overflow-wrap:anywhere"><p style="margin:0 0 6px;font-size:1.15em">'+main+'</p><p style="margin:0 0 4px">계산: '+how+'</p><p style="margin:0">엑셀 수식 (A1, B1에 숫자가 있을 때)<br>'+xl.split(" · ").map(function(x){var i=x.indexOf(" (");return i<0?"<code>"+x+"</code>":"<code>"+x.slice(0,i)+"</code>"+x.slice(i)}).join(" · ")+'</p></div>'}
+function run(){
+ var k=M.value,a=num(A.value),b=num(B.value);
+ if(a===null||b===null){O.textContent="두 칸에 숫자를 모두 넣으면 결과가 나와요.";return}
+ if(k==="of"){O.innerHTML=box(f(a)+"의 "+f(b)+"%는 <b>"+f(a*b/100)+"</b>이에요.",f(a)+" × "+f(b)+" ÷ 100","=A1*B1/100");return}
+ if(k==="ratio"){if(b===0){O.textContent="전체(B)가 0이면 나눌 수 없어요. 0이 아닌 숫자를 넣어 주세요.";return}
+  O.innerHTML=box(f(a)+"은(는) "+f(b)+"의 <b>"+f(a/b*100)+"%</b>예요.",f(a)+" ÷ "+f(b)+" × 100","=A1/B1 (결과 칸에 % 서식)");return}
+ if(k==="chg"){if(a===0){O.textContent="이전 값이 0이면 몇 % 바뀌었는지 계산할 수 없어요. 늘어난 양은 "+sg(b)+"이에요.";return}
+  var r=(b-a)/Math.abs(a)*100,w=r>0?"늘었어요":(r<0?"줄었어요":"그대로예요");
+  O.innerHTML=box(f(a)+" → "+f(b)+", <b>"+sg(r)+"%</b> "+w+" (차이 "+sg(b-a)+")","("+f(b)+" − "+f(a)+") ÷ "+f(Math.abs(a))+" × 100 · 이전의 "+f(b/a*100)+"%에 해당해요","=(B1-A1)/ABS(A1) (결과 칸에 % 서식)");return}
+ if(k==="disc"){var d=a*(1-b/100),u=a*(1+b/100);
+  O.innerHTML=box(f(b)+"% 깎으면 <b>"+f(d)+"</b>, "+f(b)+"% 올리면 <b>"+f(u)+"</b>이에요.","깎을 때 "+f(a)+" × (1 − "+f(b)+" ÷ 100), 깎이는 금액 "+f(a-d),"=A1*(1-B1/100) (깎을 때) · =A1*(1+B1/100) (올릴 때)");return}
+ if(k==="pp"){var p=b-a,t=a===0?"이전 비율이 0이라 변화율은 계산할 수 없어요.":"이전 비율 대비 변화율로는 "+sg(p/a*100)+"%예요.";
+  O.innerHTML=box(f(a)+"% → "+f(b)+"%, 차이는 <b>"+sg(p)+"%p</b>예요.",f(b)+" − "+f(a)+" · "+t,"=B1-A1 (A1, B1에 숫자로 적었을 때)");return}
+}
+function fmt(el){var n=num(el.value);if(n!==null&&!/\.$/.test(el.value))el.value=n.toLocaleString("ko-KR",{maximumFractionDigits:6})}
+[A,B].forEach(function(el){el.addEventListener("input",run);el.addEventListener("blur",function(){fmt(el);run()})});
+M.addEventListener("change",function(){setMode(true)});setMode(false);
+})();
+</script>
