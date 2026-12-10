@@ -50,3 +50,31 @@ for hub, cur in (('excel', 'a'), ('sheet', 'b')):
     t = TABS.format(a=' aria-current="page"' if cur == 'a' else '', b=' aria-current="page"' if cur == 'b' else '')
     s = s[:k + 9] + t + s[k + 9:]
     open(p, 'w', encoding='utf-8').write(s); print('tabs +', hub)
+
+# '☰ 전체' 카테고리 드로어를 홈뿐 아니라 모든 한국어 페이지(분류 줄 있는 곳)에도 (2026-12-10)
+hp = os.path.join(root, 'index.html')
+H = open(hp, encoding='utf-8').read() if os.path.exists(hp) else ''
+mc = re.search(r'<style id="hl-draw-css">.*?</style>', H, re.S)
+mb = re.search(r'<button type="button" class="hl-dbtn".*?</button>', H, re.S)
+mh = re.search(r'<div class="hl-dbd" id="hl-dbd"></div><aside class="hl-draw".*?</aside><script>\(function\(\)\{var b=document\.querySelector\("\.hl-dbtn"\).*?</script>', H, re.S)
+if mc and mb and mh:
+    css = mc.group(0).replace('</style>', '.brandbar .in{justify-content:flex-start!important;gap:10px}.brandbar .in nav{margin-left:auto}</style>')
+    d = 0
+    for dp, _, fs in os.walk(root):
+        for f in fs:
+            if not f.endswith('.html'):
+                continue
+            p = os.path.join(dp, f)
+            if p == hp:
+                continue
+            s = open(p, encoding='utf-8', errors='ignore').read()
+            if 'class="catbar"' not in s or 'hl-draw-css' in s or '<div class="in"><a class="logo" href="/">' not in s:
+                continue
+            s = s.replace('</head>', css + '</head>', 1)
+            s = s.replace('<div class="in"><a class="logo" href="/">', '<div class="in">' + mb.group(0) + '<a class="logo" href="/">', 1)
+            k = s.rfind('</body>')
+            s = s[:k] + mh.group(0) + s[k:]
+            open(p, 'w', encoding='utf-8').write(s); d += 1
+    print('drawer pages:', d)
+else:
+    print('drawer: home parts not found', bool(mc), bool(mb), bool(mh))
