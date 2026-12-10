@@ -7,7 +7,7 @@
   var ua = navigator.userAgent, deferred = null;
   var am = document.querySelector('meta[name="hl-app"]'), at = document.querySelector('meta[name="apple-mobile-web-app-title"]');
   var APP = am ? am.content.split('|') : null;
-  var AN = APP ? APP[0] : (at && at.content !== '홍라이프' ? at.content : '홍라이프'), AI = APP ? APP[1] : '/assets/brand/icon-192.png';
+  var AN = APP ? APP[0] : (at && at.content !== '홍라이프' ? at.content : '홍라이프'), AI = APP ? APP[1] : '/assets/brand/symbol-small.svg';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua), kakao = /KAKAOTALK/i.test(ua), inapp = /NAVER\(|KAKAOTALK|Instagram|FBAN|FBAV|DaumApps|everytimeApp|Line\//i.test(ua);
   var iosSafari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Whale/.test(ua) && !inapp;
