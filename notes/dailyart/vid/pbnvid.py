@@ -126,15 +126,26 @@ if os.environ.get('SRCIMG'):
     _src = Image.open(os.environ['SRCIMG']).convert('RGB'); _iw, _ih = _src.size; _src = _src.crop((int(_iw * 0.012), int(_ih * 0.012), _iw - int(_iw * 0.012), _ih - int(_ih * 0.012))).resize((SW, SH), Image.LANCZOS)   # inset: scans often have a dark frame edge
     SRCD = np.asarray(_src, np.float32)[yy][:, xx]
     _lv = (SRCD / 255.0).clip(0, 1); SRCC = 255 * np.clip((_lv ** (1 + 0.25 * max(1, DEEP))) * 1.06, 0, 1)   # deeper, crisper values
+    _sm = float(os.environ.get('SRCSMOOTH', 0))
+    if _sm > 0:  # calmer matiere: edge-preserving smoothing of the reference
+        import cv2 as _cv2; SRCD = _cv2.bilateralFilter(SRCD.astype(np.float32), 0, 18 * _sm, 3 * _sm); SRCC = 255 * np.clip((((SRCD / 255.0).clip(0, 1)) ** (1 + 0.25 * max(1, DEEP))) * 1.06, 0, 1)
+    _tm = float(os.environ.get('TEXMIX', 0))
+    if _tm > 0:  # base fills already carry the painting's own brush texture, so the finish does not jump
+        TEXT = (1 - _tm) * TEXT + _tm * ndimage.gaussian_filter(SRCC, (1.2, 1.2, 0))
     _det = SRCD - ndimage.gaussian_filter(SRCD, (2.5, 2.5, 0))                                       # fine detail (sharpness)
     _lum = SRCD.mean(2); _hi = np.clip((_lum - np.percentile(_lum, 88)) / 25.0, 0, 1)                 # highlights
-    REALD = 0.45 * TEXT + 0.55 * SRCC + 1.1 * _det
+    REALD = 0.45 * TEXT + 0.55 * SRCC + float(os.environ.get('DETK', 1.1)) * _det
     REALD = REALD * (1 + 0.010 * TEXK * SHADE[..., None])
     if CANV > 0: REALD = REALD * (1 + 0.5 * (WEAVE - 1))
     REAL = (REALD + 40 * _hi[..., None] * (1 + 0.5 * (WEAVE - 1) if CANV > 0 else 1)).clip(0, 255); REALD = REALD.clip(0, 255)
     _fz = ndimage.gaussian_filter(np.random.default_rng(23).random((DH, DW)).astype(np.float32), 9); _fz = (_fz - _fz.min()) / (_fz.max() - _fz.min())
     FINT = (0.7 * _fz + 0.3 * (yyg / DH)).astype(np.float32)   # order in which finishing strokes go on
 
+_SAT = float(os.environ.get('SAT', 1))
+if _SAT != 1:  # softer, less saturated colour overall (closer to a real hand-painted canvas)
+    def _desat(a): l = (a * np.array([0.299, 0.587, 0.114], np.float32)).sum(-1, keepdims=True); return (l + (a - l) * _SAT).clip(0, 255)
+    TEXT = _desat(TEXT)
+    if REAL is not None: REALD = _desat(REALD); REAL = _desat(REAL)
 NEWEND = os.environ.get('NEWEND') == '1' and REAL is not None
 if NEWEND:
     TDET0, THL0 = [float(x) for x in os.environ.get('NE', '180,250').split(',')]
