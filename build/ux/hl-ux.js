@@ -46,7 +46,71 @@
   }
   var list = ctrls();
   var outEl = document.getElementById('out');
-  if (!list.length && !outEl) return;
+
+  /* ===== 엔진별 전용 설정 (엑셀 수식 · 사진 · PDF · 문서) ===== */
+  function cget(k, def) { var v = ls('hluxc:' + k); return v ? Object.assign({}, def, v) : Object.assign({}, def); }
+  function cset(k, v) { ls('hluxc:' + k, v); }
+  function rerender() { var e = list[0]; if (e) { e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); } }
+  function outsideQuotes(f, fn) { return f.split(/("(?:[^"]|"")*")/).map(function (part, i) { return i % 2 ? part : fn(part); }).join(''); }
+  var CATS = [];
+  /* 엑셀 수식 */
+  if (window.HLFXUI && HLFXUI.card && !HLFXUI.card._hlux) {
+    var XD = { sep: ',', err: 'none', abs: 'keep', big: false }, X = cget('excel', XD);
+    var tx = function (f) {
+      if (typeof f !== 'string' || f.charAt(0) !== '=') return f;
+      if (X.abs === 'ranges') f = outsideQuotes(f, function (t) { return t.replace(/\$?([A-Z]{1,3})\$?(\d+):\$?([A-Z]{1,3})\$?(\d+)/g, '$$$1$$$2:$$$3$$$4'); });
+      if (X.err !== 'none' && !/^=IFERROR\(/i.test(f)) f = '=IFERROR(' + f.slice(1) + ',' + ({ blank: '""', zero: '0', dash: '"-"' }[X.err]) + ')';
+      if (X.sep === ';') f = outsideQuotes(f, function (t) { return t.replace(/,/g, ';'); });
+      return f;
+    };
+    var oc = HLFXUI.card;
+    HLFXUI.card = function (c, p) { var c2 = {}; for (var k in c) c2[k] = c[k]; c2.f = tx(c.f); return oc.call(this, c2, p); };
+    HLFXUI.card._hlux = 1;
+    var bigCss = document.createElement('style'); document.head.appendChild(bigCss);
+    var setBig = function () { bigCss.textContent = X.big ? '#tool .formula{font-size:1.25em!important;line-height:1.5!important}' : ''; };
+    setBig();
+    if (JSON.stringify(X) !== JSON.stringify(XD)) setTimeout(function () { rerender(); }, 350);
+    CATS.push({ id: 'excel', title: '엑셀 수식',
+      html: '<label class="s">함수 구분 기호<select data-c="sep"><option value=",">쉼표 , (한국·미국)</option><option value=";">세미콜론 ; (유럽식)</option></select></label>' +
+        '<label class="s">오류가 나면<select data-c="err"><option value="none">그대로 두기</option><option value="blank">빈칸으로 (IFERROR)</option><option value="zero">0으로 (IFERROR)</option><option value="dash">- 로 (IFERROR)</option></select></label>' +
+        '<label class="s">범위 고정 ($, 아래로 채워도 범위가 안 밀리게)<select data-c="abs"><option value="keep">그대로</option><option value="ranges">범위 모두 $ 고정</option></select></label>' +
+        '<label class="c"><input type="checkbox" data-c="big">수식 글자 크게 보기</label>',
+      get: function () { return X; }, set: function (v) { X = v; cset('excel', X); setBig(); rerender(); }, def: XD });
+  }
+  /* 파일 이름 · 받는 방법 (사진 · PDF 공통) */
+  var fileEng = window.HLI ? 'image' : (window.HLPDF ? 'pdf' : '');
+  if (fileEng && window.HL && HL.download && !HL.download._hlux) {
+    var FD = { name: 'tool', pre: '', many: 'zip' }, F = cget('file:' + fileEng, FD);
+    var stamp = function () { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '_' + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()); };
+    var seq = 0;
+    var rename = function (n) {
+      n = String(n || 'file'); var ext = (n.match(/\.[^.]+$/) || [''])[0], base = n.slice(0, n.length - ext.length);
+      if (/\.zip$/i.test(n)) return (F.pre ? F.pre + '_' : '') + n;
+      if (F.name === 'date') base = stamp() + (++seq > 1 ? '_' + seq : '');
+      return (F.pre ? F.pre.replace(/[\\/:*?"<>|]/g, '') + '_' : '') + base + ext;
+    };
+    var od = HL.download; HL.download = function (blob, name) { return od.call(this, blob, rename(name)); }; HL.download._hlux = 1;
+    if (window.HLI && HLI.outName) { var on2 = HLI.outName; HLI.outName = function (name, suffix, type) { return on2.call(this, name, F.name === 'orig' ? '' : suffix, type); }; }
+    var each = async function (items) { for (var i = 0; i < items.length; i++) { od.call(HL, items[i].blob, rename(items[i].name)); await new Promise(function (r) { setTimeout(r, 450); }); } };
+    if (window.HLI && HLI.save) { var os = HLI.save; HLI.save = function (l, z) { return (F.many === 'each' && l && l.length > 1) ? each(l) : os.call(this, l, z); }; }
+    if (window.HLPDF && HLPDF.zip) { var oz = HLPDF.zip; HLPDF.zip = function (en, z) { if (F.many === 'each' && en && en.length > 1) return each(en.map(function (e) { return { blob: e.blob || new Blob([e.data]), name: e.name }; })); return oz.apply(this, arguments); }; }
+    CATS.push({ id: 'file', title: fileEng === 'image' ? '사진 저장' : 'PDF 저장',
+      html: '<label class="s">파일 이름<select data-c="name"><option value="tool">원래 이름 + 도구 표시</option>' + (window.HLI ? '<option value="orig">원래 이름 그대로</option>' : '') + '<option value="date">날짜_시간</option></select></label>' +
+        '<label class="s">이름 앞에 붙일 말<input class="t" data-c="pre" maxlength="20" placeholder="예: 견적서, 블로그"></label>' +
+        '<label class="s">여러 개를 받을 때 (따로 받으면 브라우저가 허용을 물어볼 수 있어요)<select data-c="many"><option value="zip">ZIP 파일 하나로</option><option value="each">하나씩 따로</option></select></label>',
+      get: function () { return F; }, set: function (v) { F = v; cset('file:' + fileEng, F); }, def: FD });
+  }
+  /* 문서 날짜 표기 */
+  if (window.DocUI && DocUI.kdate && !DocUI.kdate._hlux && window.HL && HL.parseYmd) {
+    var DD = { date: 'kor' }, DS = cget('doc', DD), ok = DocUI.kdate;
+    DocUI.kdate = function (s) { var d = HL.parseYmd(s); if (!d || DS.date === 'kor' || HL.EN) return ok.call(this, s); var y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return DS.date === 'dot' ? y + '. ' + m + '. ' + dd + '.' : y + '-' + z(m) + '-' + z(dd); };
+    DocUI.kdate._hlux = 1;
+    CATS.push({ id: 'doc', title: '문서 표기',
+      html: '<label class="s">날짜 쓰는 방식<select data-c="date"><option value="kor">2026년 12월 10일</option><option value="dot">2026. 12. 10. (공문서)</option><option value="dash">2026-12-10</option></select></label>',
+      get: function () { return DS; }, set: function (v) { DS = v; cset('doc', DS); rerender(); }, def: DD });
+  }
+
+  if (!list.length && !outEl && !CATS.length) return;
   var DEF = snap();
 
   /* 화면 */
@@ -76,7 +140,7 @@
   var hasCopy = !!tool.querySelector('button[id*=copy i],button[class*=copy i],[data-copy]') || /복사/.test([].map.call(tool.querySelectorAll('button'), function (b) { return b.textContent; }).join(' '));
   bar.innerHTML = '<span class="pcs"></span><span class="sp"></span>' +
     (outEl && !hasCopy && !tool.querySelector('input[type=file]') ? '<button type="button" class="hb" data-a="copy">결과 복사</button>' : '') +
-    (list.length ? '<button type="button" class="hb" data-a="set" aria-haspopup="dialog">' + gear + '설정</button>' : '') +
+    ((list.length || CATS.length) ? '<button type="button" class="hb" data-a="set" aria-haspopup="dialog">' + gear + '설정</button>' : '') +
     '<div class="msg" hidden></div>';
   var h1 = tool.querySelector('h2,h3'); if (h1 && h1.parentNode === tool) h1.after(bar); else tool.prepend(bar);
   var msg = bar.querySelector('.msg');
@@ -109,7 +173,7 @@
   /* 설정 창 */
   var d = document.createElement('dialog'); d.className = 'hluxd'; d.setAttribute('aria-label', '도구 설정');
   d.innerHTML = '<div class="h"><b>도구 설정</b><button type="button" class="x" data-a="close" aria-label="닫기">✕</button></div>' +
-    '<div class="b">' +
+    '<div class="b">' + CATS.map(function (c) { return '<div class="g" data-cat="' + c.id + '"><b>' + c.title + '</b>' + c.html + '</div>'; }).join('') +
     '<div class="g"><b>설정 기억</b><label class="c"><input type="checkbox" class="on">이 도구에서 고른 설정을 다음에도 그대로 쓰기</label></div>' +
     '<div class="g"><b>내 설정 (빠른 선택)</b><p class="n">지금 고른 설정에 이름을 붙여 두면, 도구 위에 버튼으로 나와서 한 번에 불러올 수 있어요.</p>' +
     '<div class="row"><input class="t pn" maxlength="20" placeholder="예: 블로그용, 제출용"><button type="button" class="bt p" data-a="padd">저장</button></div><ul class="pl"></ul></div>' +
@@ -117,7 +181,12 @@
     '<p class="n">설정은 이 브라우저에만 저장돼요. 올린 파일과 입력한 글은 저장하지 않아요.</p>' +
     '</div><div class="f"><button type="button" class="lk" data-a="def">기본값으로 되돌리기</button><button type="button" class="bt p" data-a="close">닫기</button></div>';
   document.body.appendChild(d);
+  function drawCats() {
+    CATS.forEach(function (c) { var v = c.get(), g = d.querySelector('[data-cat="' + c.id + '"]'); [].forEach.call(g.querySelectorAll('[data-c]'), function (e) { var k = e.dataset.c; if (e.type === 'checkbox') e.checked = !!v[k]; else e.value = v[k]; }); });
+  }
+  function readCat(c) { var v = {}, g = d.querySelector('[data-cat="' + c.id + '"]'); [].forEach.call(g.querySelectorAll('[data-c]'), function (e) { v[e.dataset.c] = e.type === 'checkbox' ? e.checked : e.value; }); c.set(v); }
   function drawList() {
+    drawCats();
     d.querySelector('.on').checked = on;
     d.querySelector('.pl').innerHTML = presets().map(function (x, i) { return '<li><span>' + esc(x.n) + '</span><button type="button" class="bt" data-a="pload" data-i="' + i + '">불러오기</button><button type="button" class="bt" data-a="pdel" data-i="' + i + '" aria-label="' + esc(x.n) + ' 지우기">지우기</button></li>'; }).join('');
   }
@@ -128,7 +197,7 @@
   function act(a, el) {
     if (a === 'set') { drawList(); d.showModal(); }
     else if (a === 'close') d.close();
-    else if (a === 'def') { apply(DEF); ls(KEY, null); history.replaceState(null, '', location.pathname + location.search); say('기본값으로 되돌렸어요.', 3000); if (d.open) d.close(); }
+    else if (a === 'def') { CATS.forEach(function (c) { c.set(Object.assign({}, c.def)); }); drawCats(); apply(DEF); ls(KEY, null); history.replaceState(null, '', location.pathname + location.search); say('기본값으로 되돌렸어요.', 3000); if (d.open) d.close(); }
     else if (a === 'copy') { if (outEl) copy(outEl.innerText.trim(), '결과를 복사했어요.'); }
     else if (a === 'padd') { var n = d.querySelector('.pn').value.trim() || ('내 설정 ' + (presets().length + 1)); var p = presets(); p.unshift({ n: n, v: snap() }); ls(PKEY, p.slice(0, 6)); d.querySelector('.pn').value = ''; drawList(); drawChips(); }
     else if (a === 'pload') { var x = presets()[+el.dataset.i]; if (x) { apply(x.v); save(); say('"' + esc(x.n) + '" 설정을 불러왔어요.', 3000); d.close(); } }
@@ -141,5 +210,6 @@
     act(b.dataset.a, b);
   }
   bar.addEventListener('click', click); d.addEventListener('click', click);
+  CATS.forEach(function (c) { d.querySelector('[data-cat="' + c.id + '"]').addEventListener('change', function () { readCat(c); say('설정을 바꿨어요.', 2000); }); });
   d.querySelector('.on').addEventListener('change', function (e) { on = e.target.checked; ls(OKEY, on); if (!on) ls(KEY, null); else save(); });
 })();
