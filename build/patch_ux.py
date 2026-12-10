@@ -5,7 +5,8 @@ site = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(site, "assets"), exist_ok=True)
 shutil.copy(os.path.join(here, "ux", "hl-ux.js"), os.path.join(site, "assets", "hl-ux.js"))
-TAG = '<script src="/assets/hl-ux.js?v=2" defer></script>'
+shutil.copy(os.path.join(here, "ux", "hl-rate.js"), os.path.join(site, "assets", "hl-rate.js"))
+TAG = '<script src="/assets/hl-ux.js?v=2" defer></script><script src="/assets/hl-rate.js?v=1" defer></script>'  # + 별점·의견 (2026-12-10)
 n = 0
 for dp, _, fs in os.walk(site):
     for f in fs:
