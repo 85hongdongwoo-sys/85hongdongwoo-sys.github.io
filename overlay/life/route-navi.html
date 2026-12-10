@@ -81,7 +81,7 @@
 .rn-rate{display:grid;grid-template-columns:52px 1fr 40px;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--head)}.rn-rate input{width:100%;accent-color:#1B64DA}.rn-rate output{font-size:13px;color:var(--muted);text-align:right}
 .rn-opt-n{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
 @media(max-width:380px){.rn-chk{grid-template-columns:1fr}}
-.nv{position:fixed;inset:0;z-index:10000;background:#111;display:flex;flex-direction:column}
+.nv{position:fixed;inset:0;z-index:10000;background:#111;display:flex;flex-direction:column} .nv-mw{position:relative;flex:1;min-height:0;display:flex}.nv-mw #nvmap{flex:1;min-width:0}.nv-follow{position:absolute;right:12px;bottom:16px;z-index:10001;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#3182F6;color:#fff;font:800 15px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}
 @media(min-width:560px){.nv{left:50%;right:auto;width:440px;transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(17,17,17,.82)}}
 @media(orientation:landscape) and (max-height:500px){.nv-top{min-height:64px;padding-top:8px;padding-bottom:8px}.nv-d{font-size:24px}.nv-ic{width:46px;height:46px}}
 .nv-top{display:flex;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;background:#1B64DA;color:#fff;min-height:84px}
@@ -210,7 +210,7 @@
 <div class="nv-bot"><div class="nv-st"><p class="nv-k" id="pvb-k"></p><p class="nv-s" id="pvb-s"></p></div><div class="nv-bt"><button type="button" id="pvb-re">다시 그리기</button><button type="button" id="pvb-x">닫기</button></div></div></div>
 <div id="nav" class="nv" hidden role="dialog" aria-label="노선 길 안내">
  <div class="nv-top"><div class="nv-ic" id="nv-ic" aria-hidden="true"></div><div class="nv-tx"><p class="nv-d" id="nv-d">경로 준비 중…</p><p class="nv-r" id="nv-r"></p></div></div>
- <div id="nvmap"></div>
+ <div class="nv-mw"><div id="nvmap"></div><button type="button" class="nv-follow" id="nv-follow" hidden>◎ 현재 위치로 돌아가기</button></div>
  <div class="nv-bot"><div class="nv-st"><p class="nv-k" id="nv-k"></p><p class="nv-s" id="nv-s"></p></div>
   <div class="nv-bt"><button type="button" id="nv-mute" aria-pressed="false">음성 켜짐</button><button type="button" id="nv-end">안내 끝</button></div></div>
  <p class="nv-sim" id="nv-simtag" hidden>모의 주행 중</p>
@@ -527,7 +527,7 @@ function atS(r,s){var i=0;while(i<r.cum.length-2&&r.cum[i+1]<s)i++;var f=(s-r.cu
 function start(sim){var st=stops();if(st.length<1){alert('먼저 정류장을 찍어 주세요');return}
  $('nav').hidden=false;document.documentElement.style.overflow='hidden';
  try{if(!sim&&screen.orientation&&screen.orientation.lock&&document.documentElement.requestFullscreen&&/Android/i.test(navigator.userAgent)){document.documentElement.requestFullscreen().then(function(){return screen.orientation.lock('portrait')}).catch(function(){})}}catch(e){}$('nv-simtag').hidden=!sim;
- if(!N||!N.map){N={map:HM.make(document.getElementById('nvmap'),st[0].lat,st[0].lng,16)}}
+ if(!N||!N.map){N={map:HM.make(document.getElementById('nvmap'),st[0].lat,st[0].lng,16)}}if(!N.__fl){N.__fl=1;(function(){var el=document.getElementById('nvmap'),fb=document.getElementById('nv-follow');['pointerdown','touchstart','wheel'].forEach(function(ev){el.addEventListener(ev,function(){N.free=Date.now();fb.hidden=false},{passive:true})});fb.onclick=function(){N.free=0;fb.hidden=true;if(N.lastShow)N.map.view(N.lastShow[0],N.lastShow[1],17)}})()}N.free=0;
  setTimeout(function(){N.map.relayout()},60);
  N.stops=st;N.si=0;N.k=0;N.ci=0;N.off=0;N.said={};N.sim=sim;N.busy=false;
  (N.objs||[]).forEach(function(o){o.remove()});N.objs=st.map(function(s){return N.map.pin(s.lat,s.lng,{label:s.no})});
@@ -556,7 +556,7 @@ function onPos(p,hd,acc,spd,dr){if(!N||!N.r||N.busy)return;var r=N.r,now=Date.no
  if(spd!=null&&!isNaN(spd)&&spd>=0)N.v=N.v*.4+spd*.6;else if(N.pt)N.v=N.v*.6+Math.max(0,(ns0-N.s)/dt)*.4;N.pt=now;
  N.s=ns0;var at=atS(r,N.s);N.ci=at.i;var show=pr.d<30||dr?at.q:p;
  var h=brg(r.co[Math.max(0,at.i)],r.co[Math.min(at.i+1,r.co.length-1)]);if(pr.d>=30&&hd!=null&&!isNaN(hd)&&N.v>2)h=hd;
- N.car.set(show[0],show[1],h);N.map.view(show[0],show[1],N.map.zoom()<15?17:null);
+ N.car.set(show[0],show[1],h);N.lastShow=show;if(N.free&&Date.now()-N.free<20000){}else{if(N.free){N.free=0;var fb=document.getElementById('nv-follow');if(fb)fb.hidden=true}N.map.view(show[0],show[1],N.map.zoom()<15?17:null)}
  N.done.set(r.co.slice(0,at.i+1).concat([at.q]));
  // 정류장 도착: 진행 거리 기준(가까이 오거나 지나치면)
  var j=N.si-N.base,sst=N.stops[N.si];
