@@ -50,6 +50,8 @@ const GROUPS = [
   [['Home, gifts & holidays', '집·선물·명절', '暮らし・ギフト・季節'], [
     [['Wedding invitations & signs', '웨딩 청첩장·사인', 'ウェディング招待状・サイン'], '/shop#wedding'],
     [['Baby shower kits', '베이비샤워 세트', 'ベビーシャワーキット'], '/shop#babyshower'],
+    [['Baby shower games', '베이비샤워 게임', 'ベビーシャワーゲーム'], '/shop/sage-greenery-baby-shower-games-bundle-printable'],
+    [['Christmas party games', '크리스마스 파티 게임', 'クリスマスパーティーゲーム'], '/shop/christmas-party-games-bundle-printable'],
     [['Christmas printables', '크리스마스 인쇄물', 'クリスマスのプリント'], '/christmas'],
     [['New Year 2027', '2027 새해', '2027年 新年'], '/new-year'],
     [['New Year’s Eve party games', '새해 전야 파티 게임', '大晦日のパーティーゲーム'], '/shop/new-years-eve-party-games-printable'],
