@@ -9,7 +9,7 @@ for d, dt in DIST.items():
     for m, mt in MAN.items():
         P[f'd{d}-{key(m)}'] = f'{dt} 앞에서 {mt}입니다.'
 for m, mt in MAN.items():
-    P[f'now-{key(m)}'] = f'{mt}하세요.' if m not in ('round', 'straight') else (f'{mt}입니다.')
+    P[f'now-{key(m)}'] = f'잠시 후 {mt}입니다.'  # 2026-12-11: 300m 전 안내 다음, 바로 앞에서는 '잠시 후' (사용자 요청)
 def sk(n):
     D = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구']
     t, o = n // 10, n % 10

@@ -81,7 +81,7 @@
 .rn-rate{display:grid;grid-template-columns:52px 1fr 40px;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--head)}.rn-rate input{width:100%;accent-color:#1B64DA}.rn-rate output{font-size:13px;color:var(--muted);text-align:right}
 .rn-opt-n{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
 @media(max-width:380px){.rn-chk{grid-template-columns:1fr}}
-.nv{position:fixed;inset:0;z-index:10000;background:#111;display:flex;flex-direction:column} .nv-mw{position:relative;flex:1;min-height:0;display:flex}.nv-jv{position:absolute;right:10px;top:10px;width:min(46vw,210px);border-radius:16px;overflow:hidden;z-index:900;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#1E2738}.nv-jv svg{display:block;width:100%;height:auto}.nv-jv .jv-t{margin:0;padding:8px 10px;background:#14286A;color:#fff;font-size:15px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nv-mw #nvmap{flex:1;min-width:0}.nv-follow{position:absolute;right:12px;bottom:16px;z-index:10001;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#3182F6;color:#fff;font:800 15px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}
+.nv{position:fixed;inset:0;z-index:10000;background:#111;display:flex;flex-direction:column} .nv-sub{background:#14286A;color:#fff;padding:0 14px 8px}.nv-pb{height:5px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}.nv-pb i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .6s linear}.nv-chips{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}.nv-chips span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.14);white-space:nowrap}.nv-chips svg{width:18px;height:18px}.nv-lane{background:#FFD43B!important;color:#14286A}.nv-mw .nv-sim{top:10px;left:10px;transform:none}.nv-mw .nv-cam{top:44px;left:10px;right:auto;max-width:calc(100% - min(46vw,210px) - 32px)}.nv-mw{position:relative;flex:1;min-height:0;display:flex}.nv-jv{position:absolute;right:10px;top:10px;width:min(46vw,210px);border-radius:16px;overflow:hidden;z-index:900;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#1E2738}.nv-jv svg{display:block;width:100%;height:auto}.nv-jv .jv-t{margin:0;padding:8px 10px;background:#14286A;color:#fff;font-size:15px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nv-mw #nvmap{flex:1;min-width:0}.nv-follow{position:absolute;right:12px;bottom:16px;z-index:10001;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#3182F6;color:#fff;font:800 15px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}
 @media(min-width:560px){.nv{left:50%;right:auto;width:440px;transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(17,17,17,.82)}}
 @media(orientation:landscape) and (max-height:500px){.nv-top{min-height:64px;padding-top:8px;padding-bottom:8px}.nv-d{font-size:24px}.nv-ic{width:46px;height:46px}}
 .nv-top{display:flex;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;background:#1B64DA;color:#fff;min-height:84px}
@@ -210,12 +210,13 @@
 <div class="nv-bot"><div class="nv-st"><p class="nv-k" id="pvb-k"></p><p class="nv-s" id="pvb-s"></p></div><div class="nv-bt"><button type="button" id="pvb-re">다시 그리기</button><button type="button" id="pvb-x">닫기</button></div></div></div>
 <div id="nav" class="nv" hidden role="dialog" aria-label="노선 길 안내">
  <div class="nv-top"><div class="nv-ic" id="nv-ic" aria-hidden="true"></div><div class="nv-tx"><p class="nv-d" id="nv-d">경로 준비 중…</p><p class="nv-r" id="nv-r"></p></div></div>
- <div class="nv-mw"><div id="nvmap"></div><div class="nv-jv" id="nv-jv" hidden></div><button type="button" class="nv-follow" id="nv-follow" hidden>◎ 현재 위치로 돌아가기</button></div>
+ <div class="nv-sub" id="nv-sub" hidden><div class="nv-pb"><i id="nv-pbi"></i></div><div class="nv-chips"><span class="nv-lane" id="nv-lane" hidden></span><span class="nv-nx" id="nv-nx" hidden></span></div></div>
+ <div class="nv-mw"><div id="nvmap"></div><p class="nv-sim" id="nv-simtag" hidden>모의 주행 중</p><p class="nv-cam" id="nv-cam" hidden></p><div class="nv-jv" id="nv-jv" hidden></div><button type="button" class="nv-follow" id="nv-follow" hidden>◎ 현재 위치로 돌아가기</button></div>
  <div class="nv-bot"><div class="nv-st"><p class="nv-k" id="nv-k"></p><p class="nv-s" id="nv-s"></p></div>
   <div class="nv-bt"><button type="button" id="nv-mute" aria-pressed="false">음성 켜짐</button><button type="button" id="nv-end">안내 끝</button></div></div>
- <p class="nv-sim" id="nv-simtag" hidden>모의 주행 중</p>
+ 
  <div class="nv-meter"><div class="nv-lim" id="nv-lim" hidden><b id="nv-limv">50</b></div><div class="nv-spd" id="nv-spd"><b id="nv-v">0</b><small>km/h</small></div></div>
- <p class="nv-cam" id="nv-cam" hidden></p>
+ 
 </div><script src="/assets/vendor/leaflet/leaflet.js"></script>
 <script>
 window.HM=(function(){
@@ -585,10 +586,13 @@ function onPos(p,hd,acc,spd,dr){if(!N||!N.r||N.busy)return;var r=N.r,now=Date.no
  $('nv-lim').hidden=!lim;if(lim)$('nv-limv').textContent=lim;$('nv-v').textContent=vk;$('nv-spd').className='nv-spd'+(lim&&vk>lim?' over':'');
  // 다음 회전: 속도에 맞춰 미리 안내
  while(N.k<r.steps.length&&r.cum[r.steps[N.k].ci]<=N.s+5)N.k++;
- var nx=r.steps[N.k],ns=N.stops[N.si],v=Math.max(N.v||0,5),far=Math.min(800,Math.max(250,v*18)),near=Math.min(150,Math.max(40,v*5));
+ var nx=r.steps[N.k],ns=N.stops[N.si],v=Math.max(N.v||0,5),far=Math.min(700,Math.max(300,v*12)),near=Math.min(150,Math.max(40,v*5));
  if(nx){var dm=r.cum[nx.ci]-N.s;$('nv-ic').innerHTML=icon(nx);$('nv-d').textContent=fmt(dm);$('nv-r').textContent=say(nx)+(nx.name&&say(nx).indexOf(nx.name)<0?' · '+nx.name:'');
   var key=N.k;if(dm<far&&dm>near*1.8&&!N.said[key+'a']){N.said[key+'a']=1;say2(['d'+dk(dm)+'-'+mk(nx.mod)],fmt(Math.round(dm/50)*50).replace('km','킬로미터').replace('m','미터')+' 앞에서 '+say(nx)+(/다$|요$/.test(say(nx))?'':'입니다'))}
-  if(dm<=near&&!N.said[key+'b']){N.said[key+'b']=1;say2(['now-'+mk(nx.mod)],say(nx),true)}}
+  if(dm<=near&&!N.said[key+'b']){N.said[key+'b']=1;say2(['now-'+mk(nx.mod)],'잠시 후 '+say(nx)+(/다$|요$/.test(say(nx))?'':'입니다'),true)}}
+ var sub=document.getElementById('nv-sub');if(sub){if(nx){var far2=Math.max(far,300),pc=Math.max(0,Math.min(1,1-dm/far2));sub.hidden=dm>far2;document.getElementById('nv-pbi').style.width=(pc*100).toFixed(1)+'%';
+  var ln=document.getElementById('nv-lane'),side=/right/.test(nx.mod)?'오른쪽':/left/.test(nx.mod)?'왼쪽':'';ln.hidden=!(side&&dm<500&&dm>20);if(side)ln.textContent=side+' 차로로 미리 이동';
+  var n2=r.steps[N.k+1],gap=n2?r.cum[n2.ci]-r.cum[nx.ci]:1e9,nxe=document.getElementById('nv-nx');nxe.hidden=!(n2&&gap<350);if(n2&&gap<350)nxe.innerHTML='그다음 '+icon(n2)+' '+say(n2)+' · '+fmt(gap)}else sub.hidden=true}
  var jv=document.getElementById('nv-jv');if(jv){if(nx&&nx.ci!=null&&dm<300&&dm>-5&&['straight','round','uturn'].indexOf(nx.mod)<0){if(jv.dataset.k!=String(N.k)){jv.innerHTML=jvSvg(r,nx)+'<p class="jv-t"></p>';jv.dataset.k=N.k}jv.hidden=false;jv.querySelector('.jv-t').textContent=say(nx)+' · '+fmt(Math.max(0,dm))}else jv.hidden=true}
  else{$('nv-ic').innerHTML=icon(null);$('nv-d').textContent=ns?fmt(Math.max(0,(r.ss[j]||0)-N.s)):'';$('nv-r').textContent='도로를 따라 직진'}
  if(ns&&r.ss[j]!=null){var sd=Math.max(0,r.ss[j]-N.s);$('nv-k').textContent='다음 정류장 '+ns.no+'번 · 남은 '+(N.stops.length-N.si)+'곳';$('nv-s').textContent=ns.n+' · '+fmt(sd)+' · 약 '+Math.max(1,Math.round(sd/Math.max(r.spd,1)/60))+'분';
