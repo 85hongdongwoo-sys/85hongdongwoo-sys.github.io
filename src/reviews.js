@@ -8,6 +8,7 @@ async function ensure(db) {
   if (ready) return;
   await db.prepare('CREATE TABLE IF NOT EXISTS reviews (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL, rating INTEGER NOT NULL, name TEXT, body TEXT, lang TEXT, cust TEXT, created INTEGER, hidden INTEGER DEFAULT 0, UNIQUE(slug, cust))').run();
   await db.prepare('CREATE INDEX IF NOT EXISTS reviews_slug ON reviews(slug, hidden, created)').run();
+  try { await db.prepare('ALTER TABLE reviews ADD COLUMN free INTEGER DEFAULT 0').run(); } catch { }
   ready = true;
 }
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -18,7 +19,7 @@ export async function getReviews(env, slug) {
   try {
     await ensure(env.UDB);
     const s = await env.UDB.prepare('SELECT COUNT(*) n, AVG(rating) a FROM reviews WHERE slug = ? AND hidden = 0').bind(slug).first();
-    const list = s && s.n ? ((await env.UDB.prepare('SELECT rating, name, body, created FROM reviews WHERE slug = ? AND hidden = 0 ORDER BY created DESC LIMIT 30').bind(slug).all()).results || []) : [];
+    const list = s && s.n ? ((await env.UDB.prepare('SELECT rating, name, body, created, free FROM reviews WHERE slug = ? AND hidden = 0 ORDER BY created DESC LIMIT 30').bind(slug).all()).results || []) : [];
     return { n: (s && s.n) || 0, avg: s && s.n ? Math.round(s.a * 10) / 10 : 0, list };
   } catch { return { n: 0, avg: 0, list: [] }; }
 }
@@ -28,7 +29,7 @@ export function reviewLd(r, name) {
   if (!r || !r.n) return {};
   return {
     aggregateRating: { '@type': 'AggregateRating', ratingValue: r.avg, reviewCount: r.n, bestRating: 5, worstRating: 1 },
-    review: r.list.slice(0, 5).map((x) => ({ '@type': 'Review', reviewRating: { '@type': 'Rating', ratingValue: x.rating, bestRating: 5 }, author: { '@type': 'Person', name: x.name || 'Verified buyer' }, datePublished: new Date(x.created).toISOString().slice(0, 10), reviewBody: x.body || '' })),
+    review: r.list.slice(0, 5).map((x) => ({ '@type': 'Review', reviewRating: { '@type': 'Rating', ratingValue: x.rating, bestRating: 5 }, author: { '@type': 'Person', name: x.name || 'Verified buyer' }, datePublished: new Date(x.created).toISOString().slice(0, 10), reviewBody: (x.free ? '[Received a free copy for review] ' : '') + (x.body || '') })),
   };
 }
 
@@ -53,7 +54,7 @@ export function reviewHtml(lang, slug, r) {
   const sum = r.n
     ? `<div class="rvsum"><span class="big">${r.avg.toFixed(1)}</span>${STAR(r.avg, 22)}<span>${esc(tx(`${r.n} verified review${r.n > 1 ? 's' : ''}`, `구매 인증 리뷰 ${r.n}개`, `購入者レビュー ${r.n}件`))}</span></div>`
     : `<p class="small">${esc(tx('No reviews yet. Bought this? Your review helps other shoppers.', '아직 리뷰가 없어요. 구매하셨다면 첫 리뷰를 남겨 주세요.', 'まだレビューはありません。ご購入の方はぜひレビューをお寄せください。'))}</p>`;
-  const list = r.n ? `<ul class="rvl">${r.list.map((x) => `<li>${STAR(x.rating)}${x.body ? `<p>${esc(x.body)}</p>` : ''}<div class="who">${esc(x.name || tx('Customer', '구매자', '購入者'))} · <span class="vb">✓ ${esc(tx('Verified purchase', '구매 인증', '購入確認済み'))}</span> · ${d(x.created)}</div></li>`).join('')}</ul>` : '';
+  const list = r.n ? `<ul class="rvl">${r.list.map((x) => `<li>${STAR(x.rating)}${x.body ? `<p>${esc(x.body)}</p>` : ''}<div class="who">${esc(x.name || tx('Customer', '구매자', '購入者'))} · ${x.free ? `<span class="vb" style="color:#7a5bd0">✓ ${esc(tx('Received a free copy for an honest review', '솔직한 후기 조건으로 무료 제공받음', 'レビュー用に無料提供'))}</span>` : `<span class="vb">✓ ${esc(tx('Verified purchase', '구매 인증', '購入確認済み'))}</span>`} · ${d(x.created)}</div></li>`).join('')}</ul>` : '';
   const radios = [5, 4, 3, 2, 1].map((v) => `<input type="radio" name="rating" id="rv${v}" value="${v}"${v === 5 ? ' checked' : ''}><label for="rv${v}" title="${v}"></label>`).join('');
   const form = `<details class="rvf"${r.n ? '' : ' open'}><summary>${esc(tx('Write a review', '리뷰 쓰기', 'レビューを書く'))}</summary><form id="rvform" novalidate>
 <div><label>${esc(tx('Your rating', '별점', '評価'))}</label><div class="rvpick">${radios}</div></div>
@@ -92,13 +93,14 @@ async function boughtProduct(env, slug, key) {
   const v = await fetch('https://api.polar.sh/v1/customer-portal/license-keys/validate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, organization_id: env.POLAR_ORG_ID }) }).catch(() => null);
   const j = v && v.ok ? await v.json().catch(() => ({})) : {};
   if (j.status !== 'granted' || !j.customer_id) return null;
-  if (it) return (await paidByKey(env, it, key)) ? j.customer_id : '';
+  if (it) return (await paidByKey(env, it, key)) ? { cust: j.customer_id, free: 0 } : '';
   const p = PRODUCTS.find((x) => x.slug === slug); if (!p) return '';
   const link = /^https:\/\/buy\.polar\.sh\//.test(p.checkout || '') ? p.checkout : env[p.checkout];
   const pids = await linkProducts(env, link || '');
   for (const pid of pids) {
     const o = await polarApi(env, '/orders/?customer_id=' + encodeURIComponent(j.customer_id) + '&product_id=' + encodeURIComponent(pid) + '&limit=20');
-    if (o && (o.items || []).some((x) => x.paid !== false && x.status !== 'refunded')) return j.customer_id;
+    const ok = o && (o.items || []).filter((x) => x.paid !== false && x.status !== 'refunded');
+    if (ok && ok.length) return { cust: j.customer_id, free: ok.every((x) => !(x.net_amount > 0)) ? 1 : 0 };
   }
   return '';
 }
@@ -122,12 +124,12 @@ export async function reviewApi(req, env, purge) {
   if (!/^[a-z0-9-]+$/.test(slug) || !key || !(rating >= 1 && rating <= 5)) return J({ ok: false, msg: tx('Please choose a rating and enter your license key.', '별점을 고르고 라이선스 키를 넣어 주세요.', '評価とキーを入力してください。') });
   if (!env.UDB || !env.POLAR_ORG_ID) return J({ ok: false, msg: 'Reviews are not available right now.' });
   if (/(https?:\/\/|www\.)/i.test(body)) return J({ ok: false, msg: tx('Please remove links from your review.', '후기에서 링크를 빼 주세요.', 'リンクを削除してください。') });
-  const cust = await boughtProduct(env, slug, key);
-  if (cust === null) return J({ ok: false, msg: tx('That license key was not found. Please copy it from your purchase email.', '라이선스 키를 찾을 수 없어요. 구매 메일에서 다시 복사해 주세요.', 'キーが見つかりません。') });
+  const got = await boughtProduct(env, slug, key), cust = got && got.cust;
+  if (got === null) return J({ ok: false, msg: tx('That license key was not found. Please copy it from your purchase email.', '라이선스 키를 찾을 수 없어요. 구매 메일에서 다시 복사해 주세요.', 'キーが見つかりません。') });
   if (!cust) return J({ ok: false, msg: tx('This key is from a different product. Please use the key from this product\'s purchase.', '다른 상품의 키예요. 이 상품을 구매할 때 받은 키를 넣어 주세요.', '別の商品のキーです。') });
   await ensure(env.UDB);
-  await env.UDB.prepare('INSERT INTO reviews (slug, rating, name, body, lang, cust, created) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(slug, cust) DO UPDATE SET rating = excluded.rating, name = excluded.name, body = excluded.body, lang = excluded.lang, created = excluded.created')
-    .bind(slug, rating, name, body, lang, cust, Date.now()).run();
+  await env.UDB.prepare('INSERT INTO reviews (slug, rating, name, body, lang, cust, created, free) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(slug, cust) DO UPDATE SET rating = excluded.rating, name = excluded.name, body = excluded.body, lang = excluded.lang, created = excluded.created, free = excluded.free')
+    .bind(slug, rating, name, body, lang, cust, Date.now(), got.free || 0).run();
   if (purge) await purge(['', '/ko', '/ja'].flatMap((l) => [l + '/shop/' + slug, l + '/shop/c/' + slug]));
   return J({ ok: true, msg: tx('Thank you! Your review is posted.', '감사합니다! 리뷰가 등록됐어요.', 'ありがとうございます！') });
 }
