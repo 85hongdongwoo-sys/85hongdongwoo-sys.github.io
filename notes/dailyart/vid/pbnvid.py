@@ -121,7 +121,7 @@ _rord = np.random.default_rng(17).random(nr).astype(np.float32)
 _cy = _cen[RID, 0]; _cx = _cen[RID, 1]
 _ang = (np.arctan2(yyg - _cy, xxg - _cx) / (2 * np.pi) + 0.5).astype(np.float32)
 DRAWT = (_rord[RID] * 0.86 + _ang * 0.12).astype(np.float32)
-REAL = None
+REAL = None; STIP = False
 if os.environ.get('SRCIMG'):
     _src = Image.open(os.environ['SRCIMG']).convert('RGB'); _iw, _ih = _src.size; _src = _src.crop((int(_iw * 0.012), int(_ih * 0.012), _iw - int(_iw * 0.012), _ih - int(_ih * 0.012))).resize((SW, SH), Image.LANCZOS)   # inset: scans often have a dark frame edge
     SRCD = np.asarray(_src, np.float32)[yy][:, xx]
@@ -132,6 +132,34 @@ if os.environ.get('SRCIMG'):
     _tm = float(os.environ.get('TEXMIX', 0))
     if _tm > 0:  # base fills already carry the painting's own brush texture, so the finish does not jump
         TEXT = (1 - _tm) * TEXT + _tm * ndimage.gaussian_filter(SRCC, (1.2, 1.2, 0))
+    STIP = os.environ.get('STIP') == '1'
+    if STIP:  # foliage / blossom regions are dabbed with a stencil brush (stippling), not flat-filled (user request 2026-12-11)
+        _rs = np.random.default_rng(31)
+        _lumD = SRCD.mean(2); _lap = np.abs(ndimage.laplace(ndimage.gaussian_filter(_lumD, 1.0)))
+        _en = ndimage.gaussian_filter(_lap, 5)
+        _reg = np.array(ndimage.mean(_en, RID, range(nr))); _reg = np.nan_to_num(_reg)
+        _thr = np.percentile(_en, float(os.environ.get('STIPPCT', 80)))
+        _sat = SRCD.max(2) - SRCD.min(2); _rsat = np.nan_to_num(np.array(ndimage.mean(_sat, RID, range(nr))))
+        _rlum = np.nan_to_num(np.array(ndimage.mean(_lumD, RID, range(nr))))
+        _satp = ndimage.gaussian_filter(_sat, 3)
+        SM = (_en > _thr) & (_satp > np.percentile(_satp, float(os.environ.get('STIPSAT', 55)))) & (ndimage.gaussian_filter(_lumD, 3) > float(os.environ.get('STIPMINL', 25)))
+        SM = ndimage.binary_opening(SM, iterations=2); SM = ndimage.binary_dilation(SM, iterations=3)
+        SMR = np.zeros(nr, bool); SMf = ndimage.gaussian_filter(SM.astype(np.float32), 1.5)
+        STX = np.zeros((DH, DW), np.float32); SPK = np.ones((DH, DW), np.float32) * 2
+        _nz = ndimage.gaussian_filter(_rs.random((64, 64)).astype(np.float32), 0.7); _nz = (_nz - _nz.min()) / (_nz.max() - _nz.min())
+        ys_, xs_ = np.nonzero(SM); _ns = int(len(ys_) / (np.pi * 36) * 2.2)
+        pick = _rs.choice(len(ys_), min(_ns, len(ys_)), replace=False)
+        for y, x in zip(ys_[pick], xs_[pick]):
+            r = _rs.uniform(4, 9); R = int(r + 1); y0, y1, x0, x1 = max(0, y - R), min(DH, y + R + 1), max(0, x - R), min(DW, x + R + 1)
+            gy_, gx_ = np.mgrid[y0:y1, x0:x1]; d2 = ((gy_ - y) ** 2 + (gx_ - x) ** 2) / r ** 2
+            ox, oy = _rs.integers(0, 40, 2); dots = _nz[(gy_ - y0 + oy) % 64, (gx_ - x0 + ox) % 64]
+            a = (d2 < 1) * (dots > 0.42)
+            sl = (slice(y0, y1), slice(x0, x1)); STX[sl] = np.where(a, _rs.uniform(-1, 1), STX[sl]); SPK[sl] = np.where(a, np.minimum(SPK[sl], _rs.random()), SPK[sl])
+        SPK = np.where(SPK > 1.5, _rs.random((DH, DW)).astype(np.float32), SPK)
+        STX = ndimage.gaussian_filter(STX, 0.6)
+        _src_bl = ndimage.gaussian_filter(SRCC, (0.8, 0.8, 0))
+        TEXT = np.where(SM[..., None], (0.4 * TEXT + 0.6 * _src_bl) * (1 + 0.28 * STX[..., None]), TEXT)
+        print('stipple area', round(float(SM.mean()),3), 'stamps', len(pick))
     _det = SRCD - ndimage.gaussian_filter(SRCD, (2.5, 2.5, 0))                                       # fine detail (sharpness)
     _lum = SRCD.mean(2); _hi = np.clip((_lum - np.percentile(_lum, 88)) / 25.0, 0, 1)                 # highlights
     REALD = 0.45 * TEXT + 0.55 * SRCC + float(os.environ.get('DETK', 1.1)) * _det
@@ -154,7 +182,7 @@ if NEWEND:
     _gy, _gx = np.gradient(_lumS)
     _jxx = ndimage.gaussian_filter(_gx * _gx, 6); _jyy = ndimage.gaussian_filter(_gy * _gy, 6); _jxy = ndimage.gaussian_filter(_gx * _gy, 6)
     _theta = 0.5 * np.arctan2(2 * _jxy, _jxx - _jyy) + np.pi / 2          # stroke direction: along edges
-    def _dabs(weight, n, lmin, lmax, rmin, rmax, t0, t1, key):
+    def _dabs(weight, n, lmin, lmax, rmin, rmax, t0, t1, key, stip=False):
         w = weight.ravel().astype(np.float64); w = w / w.sum()
         idx = _rngd.choice(w.size, n, replace=False, p=w); ys, xs = np.unravel_index(idx, weight.shape)
         k = key(ys, xs); order = np.argsort(k); ys, xs = ys[order], xs[order]
@@ -167,8 +195,12 @@ if NEWEND:
             u = dx * np.cos(th) + dy * np.sin(th); v = -dx * np.sin(th) + dy * np.cos(th)
             rr = (u / Lh) ** 2 + (v / Wh) ** 2
             a = np.clip((1 - rr) * 3, 0, 1)
-            streak = 0.75 + 0.25 * np.sin(v / max(1.0, Wh) * 9 + _rngd.uniform(0, 6.3))   # bristle marks
-            a = a * np.clip(streak + (1 - np.abs(u / Lh)) * 0.3, 0, 1)
+            if stip:   # stencil-brush dab: round cluster of speckled dots
+                ox, oy = _rngd.integers(0, 40, 2); dots = _nz[(gy_.astype(int) - y0 + oy) % 64, (gx_.astype(int) - x0 + ox) % 64]
+                a = a * (dots > 0.45)
+            else:
+                streak = 0.75 + 0.25 * np.sin(v / max(1.0, Wh) * 9 + _rngd.uniform(0, 6.3))   # bristle marks
+                a = a * np.clip(streak + (1 - np.abs(u / Lh)) * 0.3, 0, 1)
             sl = (slice(y0, y1), slice(x0, x1))
             first = (a > 0.05) & ~np.isfinite(T1[sl]); T1[sl][first] = tk; A1[sl][first] = a[first]
             full = (a > 0.85) & ~np.isfinite(T2[sl]); T2[sl][full] = tk
@@ -176,7 +208,11 @@ if NEWEND:
     _diff = ndimage.gaussian_filter(np.abs(REALD - TEXT).mean(2), 2)
     _wd = (_diff / _diff.max()) ** 1.3 + 0.01
     _nd = int(os.environ.get('NDAB', 6500))
+    if STIP: _wd = _wd * (1 - 0.9 * SMf) + 1e-4
     DT1, DA1, DT2 = _dabs(_wd, _nd, 18, 54, 0.22, 0.42, TDET0 + 1.6, THL0 - 1.0, lambda ys, xs: FINT[ys, xs] + _rngd.random(len(ys)) * 0.12)
+    if STIP:
+        _ws = SMf * (0.3 + (_diff / _diff.max())) + 1e-7; _ws = np.where(SMf > 0.2, _ws, 1e-9)
+        ST1, SA1, ST2 = _dabs(_ws, int(os.environ.get('NSTIP', 5000)), 9, 20, 0.9, 1.0, TDET0 + 1.0, THL0 - 1.0, lambda ys, xs: FINT[ys, xs] + _rngd.random(len(ys)) * 0.3, stip=True)
     _hiw = ndimage.gaussian_filter(_hi, 1.0); _hiw = _hiw / (_hiw.max() + 1e-6); _hiw = np.where(_hiw > 0.08, _hiw, 0) + 1e-7
     _nh = int(os.environ.get('NHL', 650))
     HT1, HA1, HT2 = _dabs(_hiw, min(_nh, int((_hiw > 1e-6).sum() // 4)), 5, 16, 0.45, 0.9, THL0 + 0.6, TF - 1.2, lambda ys, xs: _lumS[ys, xs] + _rngd.random(len(ys)) * 6)
@@ -187,7 +223,9 @@ if NEWEND:
     def newend_at(t):
         la = 1 - ease((t - TDET0) / 1.5) if t < TDET0 + 1.5 else 0.0
         base = np.asarray(painting(1e9, la), np.float32)
-        cd = _cov(DT1, DA1, DT2, t); img = base * (1 - cd) + REALD * cd
+        cd = _cov(DT1, DA1, DT2, t)
+        if STIP: cd = np.maximum(cd, _cov(ST1, SA1, ST2, t, 0.12))
+        img = base * (1 - cd) + REALD * cd
         ch = _cov(HT1, HA1, HT2, t, 0.15); img = img * (1 - ch) + REAL * ch
         return Image.fromarray(img.clip(0, 255).astype(np.uint8))
 _FINAL = None
@@ -300,7 +338,9 @@ if HAND is not None and os.environ.get('HT'):
 def painting(t, line_a=1.0, hold=None):
     p = (t - START[RID]) / DURS
     if hold is not None: p = np.where(RID == hold[0], hold[1], (hold[2] - START[RID]) / DURS)
-    a = np.clip((p * 1.3 - REL) * 5, 0, 1)[..., None]
+    a = np.clip((p * 1.3 - REL) * 5, 0, 1)
+    if REAL is not None and STIP: a = np.where(SM, np.clip((p * 1.25 - SPK) * 7, 0, 1), a)
+    a = a[..., None]
     img = WHITE * (1 - a) + TEXT * a
     la = np.where(a[..., 0] > 0.5, 0.12, 1.0) * line_a
     e = edge[..., None] * la[..., None]
