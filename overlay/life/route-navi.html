@@ -130,7 +130,17 @@
 .nv-mw .nv-cam{top:44px!important;right:12px!important;left:auto!important;max-width:36vw!important;z-index:950!important;border-radius:12px!important;padding:6px 10px!important;font-size:13px!important;box-sizing:border-box}
 .nv-follow{min-height:42px!important;padding:0 14px!important;font-size:14px!important}
 </style>
-</head>
+<style id="nv-v4">
+.nv-card .nv-jv{display:none!important}
+.nv-card .nv-jv{background:#fff!important;border:1px solid #DCE3EE!important}
+.nv-nx{background:#1D6BF3!important;color:#fff!important}
+.nv-lane{background:#fff!important;color:#1D6BF3!important;border:1px solid #DCE3EE}.nv-lane i b{background:#EEF2F8!important;color:#9AA6B8!important}.nv-lane i b.on{background:#1D6BF3!important;color:#fff!important}
+.nv-spd{background:#fff!important;color:#0F172A!important;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.nv-mw .nv-sim{background:#fff!important;color:#1D6BF3!important;border:1px solid #DCE3EE}
+.nv-mw .nv-cam{background:#fff!important;color:#E03131!important;border:1px solid #F3C4C4}
+.nv-follow{background:#fff!important;color:#1D6BF3!important;border:1px solid #DCE3EE!important}
+#nv-end{background:#1D6BF3!important;border-color:#1D6BF3!important;color:#fff!important}#nv-mute{background:#fff!important;color:#1D6BF3!important;border-color:#C9D8F5!important}.nv-bot{background:#fff!important}
+</style></head>
 <body>
 
 <div class="brandbar"><div class="in"><a class="logo" href="/"><img class="mark" src="/assets/brand/symbol-small.svg" width="28" height="28" alt=""><span>홍라이프 도구</span></a><nav aria-label="주요 분류"><a href="/excel/">엑셀 수식</a><a href="/sheet/">엑셀 양식</a><a href="/doc/">문서</a><a href="/pdf/">PDF</a><a href="/image/">이미지</a><a href="/design/">디자인</a><a class="srch" href="/#search">도구 찾기</a></nav></div></div>
@@ -572,12 +582,12 @@ function jvSvg(r,st){var c=r.cum[st.ci],P=r.co[st.ci];if(!P||c==null)return '';v
  var d=function(a){return 'M'+a.map(function(q){return q.join(' ')}).join('L')},stub=br.map(function(a){var t=a*R;return 'M'+cx+' '+cy+'L'+(cx+120*Math.sin(t)).toFixed(1)+' '+(cy-120*Math.cos(t)).toFixed(1)}).join('');
  var e=outP[outP.length-1],f=outP[Math.max(0,outP.length-2)],ang=Math.atan2(e[1]-f[1],e[0]-f[0]),L=20,W=13,ax=+e[0]+Math.cos(ang)*6,ay=+e[1]+Math.sin(ang)*6;
  var tri=ax.toFixed(1)+','+ay.toFixed(1)+' '+(ax-L*Math.cos(ang)+W*Math.sin(ang)).toFixed(1)+','+(ay-L*Math.sin(ang)-W*Math.cos(ang)).toFixed(1)+' '+(ax-L*Math.cos(ang)-W*Math.sin(ang)).toFixed(1)+','+(ay-L*Math.sin(ang)+W*Math.cos(ang)).toFixed(1);
- return '<svg viewBox="-110 48 460 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-300" y="-300" width="900" height="900" fill="#1A2233"/>'
-  +'<path d="'+stub+'" stroke="#5B6678" stroke-width="30" stroke-linecap="round" fill="none"/>'
-  +'<path d="'+d(all)+'" stroke="#5B6678" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
-  +'<path d="'+stub+'" stroke="#8792A4" stroke-width="2" stroke-dasharray="8 10" fill="none"/>'
-  +'<path d="'+d(all)+'" stroke="#3182F6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
-  +'<polygon points="'+tri+'" fill="#3182F6"/><circle cx="'+cx+'" cy="'+(cy+52)+'" r="8" fill="#fff" stroke="#3182F6" stroke-width="4"/></svg>'}
+ return '<svg viewBox="-110 48 460 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-300" y="-300" width="900" height="900" fill="#FFFFFF"/>'
+  +'<path d="'+stub+'" stroke="#D5DAE2" stroke-width="30" stroke-linecap="round" fill="none"/>'
+  +'<path d="'+d(all)+'" stroke="#D5DAE2" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+  +'<path d="'+stub+'" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 10" fill="none"/>'
+  +'<path d="'+d(all)+'" stroke="#1D6BF3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+  +'<polygon points="'+tri+'" fill="#1D6BF3"/><circle cx="'+cx+'" cy="'+(cy+52)+'" r="8" fill="#1D6BF3" stroke="#fff" stroke-width="4"/></svg>'}
 function onPos(p,hd,acc,spd,dr){if(!N||!N.r||N.busy)return;var r=N.r,now=Date.now();
  if(!dr){if(acc&&acc>60){N.weak=(N.weak||0)+1;if(N.weak>2)$('nv-k').textContent='GPS 신호가 약해요 · 오차 약 '+Math.round(acc)+'m';return}N.weak=0;N.lt=now;}
  var pr=proj(r,p,Math.max(0,N.ci-3),N.ci+400),lim=Math.max(45,Math.min(acc||10,60)*1.5);
