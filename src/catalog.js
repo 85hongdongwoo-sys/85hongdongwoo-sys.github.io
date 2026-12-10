@@ -1,3 +1,4 @@
+import { getReviews, reviewHtml, reviewLd, starsInline } from './reviews.js';
 import { currentUser } from './auth.js';
 import { PRODUCTS } from './i18n.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
@@ -131,6 +132,7 @@ async function hmac(env, msg) {
 }
 const passFor = async (env, slug) => { const exp = Date.now() + 365 * 864e5; return exp + '.' + (await hmac(env, slug + '|' + exp)); };
 async function passOk(env, slug, pass) { const [exp, sig] = String(pass || '').split('.'); return !!sig && +exp > Date.now() && sig === (await hmac(env, slug + '|' + exp)); }
+export const polarApi = (env, path) => polar(env, path);
 const polar = (env, path) => fetch('https://api.polar.sh/v1' + path, { headers: { authorization: 'Bearer ' + env.POLAR_TOKEN, accept: 'application/json' } }).then((r) => r.ok ? r.json() : null).catch(() => null);
 const tiers = (env) => { try { return JSON.parse(env.PK_TIERS || '{}'); } catch { return {}; } };
 export const tierFor = (env, it) => { const t = tiers(env); return it.k === 'puz' ? t['puz' + it.p] : it.k === 'budget' ? t.planner : it.k === 'kids' || it.k === 'wb' ? t.color : t[it.k]; };
@@ -236,7 +238,7 @@ async function paidByCheckout(env, it, cid) {
   if (it.pid && (c.product_id === it.pid || (c.products || []).some((p) => p.id === it.pid))) return true;
   return !!(c.metadata && c.metadata.slug === it.s && c.product_id === tierFor(env, it));
 }
-async function paidByKey(env, it, key) {
+export async function paidByKey(env, it, key) {
   if (!env.POLAR_ORG_ID) return false;
   const r = await fetch('https://api.polar.sh/v1/customer-portal/license-keys/validate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, organization_id: env.POLAR_ORG_ID }) }).catch(() => null);
   const j = r && r.ok ? await r.json().catch(() => ({})) : {};
@@ -723,6 +725,7 @@ export async function pkPage(lang, env, slug, h) {
   const { layout, html, esc, L, T } = h; const ko = lang === 'ko', ja = lang === 'ja', t = T[lang], tx = (e, k, j) => (ko ? k : ja ? j : e);
   const it = await pkItem(env, slug); if (!it) return pkRedir(env, slug, lang);
   const c = copy(it, lang), k = kindOf(it), P = pdInfo(it, lang, c);
+  const RV = await getReviews(env, it.s);
   const X = it.x && Array.isArray(it.x[lang]) && it.x[lang].filter((p) => typeof p === 'string' && p.trim()).length ? it.x[lang].filter((p) => typeof p === 'string' && p.trim()) : null;
   const about = X || c.body;
   const pick = (o) => (o && (o[lang] || (lang !== 'ko' && o.en))) || null; // ko never falls back to English copy
@@ -750,7 +753,7 @@ export async function pkPage(lang, env, slug, h) {
 
   const CARTOK = (!it.c && tierFor(env, it) && env.POLAR_CART_PID);
   const btn = (it.c || tierFor(env, it)) ? `<a class="paybtn gl" href="${it.c ? '/buy/' + esc(it.s) : L(lang, '/checkout') + '?s=' + esc(it.s)}" rel="nofollow noopener"><b>${ko ? '해외결제' : t.buy}</b><span>${ko ? '카드 · Apple Pay · Google Pay' : ja ? 'カード · Apple Pay · Google Pay（米ドル）' : 'Card · Apple Pay · Google Pay'}</span></a>` : `<span class="paybtn off"><b>${t.buy}</b><span>${t.soon}</span></span>`;
-  const box = `<div class="pbx"><span class="lbl">${t.instant} · ${esc(k[lang])}</span><h1>${esc(c.name)}</h1><p class="sum">${esc(sumShort)}</p>
+  const box = `<div class="pbx"><span class="lbl">${t.instant} · ${esc(k[lang])}</span><h1>${esc(c.name)}</h1>${starsInline(RV, lang)}<p class="sum">${esc(sumShort)}</p>
 <div class="price">$${it.p}</div><p class="vat">${esc(tx('Price in US dollars · digital download', '미국 달러 가격 · 디지털 다운로드', '米ドル価格・デジタルダウンロード'))}</p>${contentLang(it, tx) ? `<p class="vat clang">🔤 ${esc(contentLang(it, tx))}</p>` : ''}<div class="paybtns">${btn}${CARTOK ? `<button type="button" class="addcart" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}</div><p class="small">✓ ${t.guest}</p><p class="small"><a href="${L(lang, '/dl/' + it.s)}">${ko ? '이미 구매했거나 구독 회원이에요 → 바로 받기' : ja ? '購入済み・会員の方 → ダウンロード' : 'Already bought or a member? Download here →'}</a></p>
 <table class="kf">${P.facts.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}${a === tx('License', '이용 범위', 'ご利用範囲') ? ` <a href="${L(lang, '/license')}" style="text-decoration:underline">${esc(tx('Details', '자세히', '詳細'))}</a>` : ''}</td></tr>`).join('')}</table></div>`;
 
@@ -780,7 +783,7 @@ export async function pkPage(lang, env, slug, h) {
 
   const more = await moreProducts(env, it, lang);
   const FAQ = XQ.concat(P.faq.filter(([q]) => !XQ.some((x) => x[0] === q)));
-  const tabs = [['pd-about', tx('Details', '상품 설명', '商品説明')], [inside || pbnKey ? 'pd-inside' : '', tx('What’s inside', '구성', '内容')], ['pd-use', tx('How to use', '사용 방법', '使い方')], [(P.tips || []).length ? 'pd-print' : '', tx('Printing', '인쇄', '印刷')], ['pd-faq', tx('FAQ', '자주 묻는 질문', 'よくある質問')], [more.length ? 'pd-more' : '', tx('More products', '다른 상품', '他の商品')]].filter((x) => x[0]);
+  const tabs = [['pd-about', tx('Details', '상품 설명', '商品説明')], [inside || pbnKey ? 'pd-inside' : '', tx('What’s inside', '구성', '内容')], ['pd-use', tx('How to use', '사용 방법', '使い方')], [(P.tips || []).length ? 'pd-print' : '', tx('Printing', '인쇄', '印刷')], ['pd-faq', tx('FAQ', '자주 묻는 질문', 'よくある質問')], ['reviews', tx('Reviews', '리뷰', 'レビュー')], [more.length ? 'pd-more' : '', tx('More products', '다른 상품', '他の商品')]].filter((x) => x[0]);
   const detail = `<nav class="pdtabs" aria-label="${esc(tx('Product sections', '상품 정보', '商品情報'))}">${tabs.map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join('')}</nav>
 <div class="pdd"><section class="pdh" id="pd-about"><span class="lbl">${esc(k[lang])}</span><h2>${esc(P.tag || c.name)}</h2><p class="nm">${esc(c.name)}</p><div class="chp">${P.chips.map((x) => `<span>${esc(x)}</span>`).join('')}</div></section>${promoVid(it.s, it.k, lang)}
 <section class="lead">${about.map((x) => /^## /.test(x) ? `<h3>${esc(x.slice(3))}</h3>` : `<p>${esc(x)}</p>`).join('')}</section>
@@ -794,12 +797,13 @@ ${(P.terms || []).length ? `<section id="pd-terms"><h3>${esc(tx('Good to know', 
 ${more.length ? `<section id="pd-more" style="scroll-margin-top:130px;padding-top:40px"><div class="sh"><h2>${esc(tx('More products you may like', '함께 보면 좋은 상품', 'あわせて見たい商品'))}</h2><a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(tx('See all', '모두 보기', 'すべて見る'))} →</a></div><div class="pdmore">${more.map((x) => card(x, lang, L, esc)).join('')}</div></section>` : ''}`;
 
   const body = `${MOCK_CSS}${PD_CSS}<section class="wrap sec" style="padding-top:28px"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a> › <a href="${L(lang, '/shop/c?k=' + it.k)}">${esc(k[lang])}</a></nav>
-<div class="pd">${gallery}${box}</div>${detail}</section>${(it.c || tierFor(env, it)) ? `<div class="mbuy"><div><b>$${it.p}</b><a href="${L(lang, '/dl/' + it.s)}">${esc(tx('Subscriber? Download', '구독 회원은 무료로 받기', '会員は無料'))} ›</a></div>${CARTOK ? `<button type="button" class="addcart mbc" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}<a class="mbb" href="${it.c ? '/buy/' + esc(it.s) : L(lang, '/checkout') + '?s=' + esc(it.s)}" rel="nofollow noopener">${esc(tx('Buy now', '바로 구매', '今すぐ購入'))}</a></div>` : ''}${PD_JS}`;
+<div class="pd">${gallery}${box}</div>${detail}${reviewHtml(lang, it.s, RV)}</section>${(it.c || tierFor(env, it)) ? `<div class="mbuy"><div><b>$${it.p}</b><a href="${L(lang, '/dl/' + it.s)}">${esc(tx('Subscriber? Download', '구독 회원은 무료로 받기', '会員は無料'))} ›</a></div>${CARTOK ? `<button type="button" class="addcart mbc" data-cart='${esc(JSON.stringify({ s: it.s, n: c.name, p: it.p, i: pi(it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || ''), h: L(lang, '/shop/c/' + it.s) }))}'>${esc(tx('Add to cart', '장바구니 담기', 'カートに入れる'))}</button>` : ''}<a class="mbb" href="${it.c ? '/buy/' + esc(it.s) : L(lang, '/checkout') + '?s=' + esc(it.s)}" rel="nofollow noopener">${esc(tx('Buy now', '바로 구매', '今すぐ購入'))}</a></div>` : ''}${PD_JS}`;
   const img0 = pi((it.k !== 'wb' && it.gv) || it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || '');
   const enX = it.x && Array.isArray(it.x.en) && it.x.en[0];
   const prodUrl = 'https://arttripstudio.com' + L(lang, '/shop/c/' + it.s);
   const jsonld0 = { '@context': 'https://schema.org', '@type': 'Product', sku: it.s, name: c.name, image: 'https://arttripstudio.com' + img0, description: XD || (X ? X.find((x) => !/^## /.test(x)) : '') || (lang === 'en' ? enX : '') || c.body[0], brand: { '@type': 'Brand', name: 'Arttrip Studio' }, offers: { '@type': 'Offer', price: it.p, priceCurrency: 'USD', url: prodUrl, hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'US', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' }, availability: (it.c || tierFor(env, it)) ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.shop, item: 'https://arttripstudio.com' + L(lang, '/shop') }, { '@type': 'ListItem', position: 2, name: k[lang], item: 'https://arttripstudio.com' + L(lang, '/shop/c?k=' + it.k) }, { '@type': 'ListItem', position: 3, name: c.name, item: prodUrl }] };
+  Object.assign(jsonld0, reviewLd(RV));
   const jsonld = [jsonld0, crumbs].concat(XQ.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: XQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []);
   const metaD = (XD || (X ? X.find((x) => !/^## /.test(x)) : '') || c.body[0] || '');
   return html(layout(lang, { title: `${XT || c.name} — ${t.site}`, desc: metaD.length > 158 ? metaD.slice(0, metaD.lastIndexOf(' ', 155) > 90 ? metaD.lastIndexOf(' ', 155) : 155) + '…' : metaD, path: '/shop/c/' + it.s, body, img: img0, jsonld }));

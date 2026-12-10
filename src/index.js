@@ -4,6 +4,7 @@ import { PHOTOS } from './photos.js';
 // Arttrip Studio — pages are generated on request from D1 data, in English and Korean.
 import { T, THEMES, PRODUCTS, IL_CATS, IL_STYLES, colorName, CAL_MOVED } from './i18n.js';
 import { memdb } from './memdb.js';
+import { getReviews, reviewHtml, reviewLd, starsInline, reviewApi } from './reviews.js';
 import { STORIES, STORY_BY } from './stories.js';
 const fillJa = (o, d = 0) => { if (!o || typeof o !== 'object' || d > 6) return; if (Array.isArray(o)) { o.forEach((x) => fillJa(x, d + 1)); return; } if ('en' in o && 'ko' in o && !('ja' in o)) o.ja = o.en; for (const k of Object.keys(o)) if (k !== 'ja') fillJa(o[k], d + 1); };
 import { api, currentUser, membersReady } from './auth.js';
@@ -50,6 +51,7 @@ function buyGate(req, url) {
 const BOT = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora|pinterest|whatsapp|telegram|lighthouse|headless/i;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const HCV = 'hv108';
 const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', ...extra } });
 const xml = (body) => new Response(body, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 
@@ -139,7 +141,7 @@ export default {
 
     // cached HTML
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=hv108', { method: 'GET' });
+    const cacheKey = new Request(url.origin + path + url.search + (url.search ? '&' : '?') + '__cv=' + HCV, { method: 'GET' });
     const noCache = /^\/(api|account|cart)/.test(rest);
     if (req.method === 'GET' && env.CACHE_HTML !== 'off' && !noCache) { const hit = await cache.match(cacheKey); if (hit) return hit; }
 
@@ -172,6 +174,7 @@ async function route(p, url, lang, env, REQ) {
   if ((m = p.match(/^\/sitemaps\/(art|pages)-(en|ko|ja|de|fr|es|zh|hi|id|vi)-(\d+)\.xml$/))) return sitemapPart(url, env, m[1], m[2], +m[3]);
   if (p === '/api/art.json') return url.searchParams.get('all') ? libData(env) : studioData(url, env);
   if (p === '/api/license' && REQ.method === 'POST') return license(REQ, env);
+  if (p === '/api/review') return reviewApi(REQ, env, (paths) => Promise.all(paths.map((pp) => caches.default.delete(new Request(url.origin + pp + '?__cv=' + HCV)))).catch(() => { }));
   if (p === '/api/verses') return verses(url, env);
   if (p === '/api/quotes') return quotesApi(url, env);
   if (p === '/api/lineart') return lineart(url, env);
@@ -450,6 +453,7 @@ function thanks(lang, url) {
     : (ko ? '결제 확인 메일에 다운로드 링크가 들어 있어요. 메일이 안 보이면 스팸함도 확인해 주세요.' : 'Your download link is in the receipt email from our payment partner. Please check your spam folder if you cannot see it.');
   const body = `<section class="wrap sec narrow center"><span class="lbl">${ko ? '결제 완료' : 'Thank you'}</span><h1>${ko ? '구매해 주셔서 고마워요' : 'Thank you for your order'}</h1>${name ? `<p class="by">${esc(name)}</p>` : ''}<p class="sub">${msg}</p>
 ${p && p.kit ? `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '이렇게 시작하세요' : 'How to start'}</b><p>${ko ? '영수증에서 인쇄물 PDF를 받고 라이선스 키를 확인하세요. 아래 버튼으로 편집기를 열어 초대장을 고친 뒤 [다운로드] 창에 키를 한 번 넣으면 워터마크 없이 받을 수 있어요. ' + (/^(bloom|bear)$/.test(p.kit) ? '책 선물·기저귀 추첨 안내 카드, 휴대폰 초대장, 감사 카드, 18×24 웰컴 사인은 편집기의 [템플릿] 탭에 있어요.' : p.cat === 'wedding' ? '안내 카드·RSVP 카드·휴대폰 초대장·감사 카드·18×24 웰컴 사인은 편집기의 [템플릿] 탭에 있어요. [추가] 탭에서 RSVP 링크 QR 코드도 넣을 수 있어요.' : '감사 카드·웰컴 사인·휴대폰 초대장은 편집기의 [템플릿] 탭에 있어요.') : 'Download the printables PDF from your receipt and copy your license key. Open the editor below, edit the invitation, then enter the key once in the Download window to save watermark-free files. ' + (/^(bloom|bear)$/.test(p.kit) ? 'The Books for Baby and Diaper Raffle inserts, phone invitation, thank-you card and 18×24 welcome sign are in the editor’s Templates tab.' : p.cat === 'wedding' ? 'The details card, RSVP card, phone invitation, thank-you card and 18×24 welcome sign are in the editor’s Templates tab; add a QR code for your RSVP link from the Add tab.' : 'The phone invitation, thank-you card and welcome sign are in the editor’s Templates tab.')}</p><a class="pill" href="${L(lang, '/editor')}?kit=${p.kit}&piece=invite">${ko ? '편집기 열기' : 'Open the editor'}</a></div>` : p && p.cat === 'cards' ? `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '이렇게 시작하세요' : 'How to start'}</b><p>${ko ? '영수증의 다운로드 링크에서 PDF를 받아 무료 어도비 리더로 여세요. From 칸에 이름을 한 번 쓰면 모든 카드에 들어가요. 실제 크기(100%)로 인쇄하세요.' : 'Download the PDF from your receipt and open it in free Adobe Acrobat Reader. Type the name on one From line and it fills every card. Print at Actual size (100%).'}</p></div>` : p && p.cat === 'party' ? `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '이렇게 시작하세요' : 'How to start'}</b><p>${ko ? '영수증 메일의 다운로드 링크에서 Woodland_Birthday_Personalizer.html을 받아 크롬·사파리·엣지로 여세요. 이름·나이·날짜를 한 번 입력하면 모든 디자인에 들어가요. 손글씨용 빈칸 PDF와 안내문(README)도 같은 곳에 있어요.' : 'Use the download link in your receipt email to save Woodland_Birthday_Personalizer.html, then open it in Chrome, Safari or Edge. Type the name, age and date once and every design fills in. The fill-in PDFs and README are in the same place.'}</p></div>` : `<div class="dl" style="text-align:left;margin:22px 0"><b>${ko ? '편집기로 꾸미기' : 'Edit it in the Arttrip Editor'}</b><p>${ko ? '영수증에 있는 라이선스 키(ARTTRIP-로 시작)를 편집기의 [다운로드] 창에 한 번 넣으면, 워터마크 없는 300dpi 파일로 받을 수 있어요. 그림을 바꾸고 내 사진과 글도 넣을 수 있어요.' : 'Enter the license key from your receipt (it starts with ARTTRIP-) once in the editor’s Download window to get watermark-free 300 dpi files. Swap paintings and add your own photos and words.'}</p><a class="pill" href="${L(lang, '/editor')}${p && p.editor ? '?tpl=' + p.editor + '&new=1' : p && p.artist_slug ? '?cal=' + p.artist_slug + '&new=1' : ''}">${ko ? '편집기 열기' : 'Open the editor'}</a></div>`}
+<p class="small">⭐ ${ko ? '써 보신 뒤 상품 페이지 아래 [리뷰 쓰기]에서 후기를 남겨 주세요. 영수증 메일의 라이선스 키로 구매 인증이 돼요.' : 'After you have tried it, please leave a review at the bottom of the product page. The license key in your receipt email verifies your purchase.'}${p ? ` <a href="${L(lang, '/shop/' + p.slug)}#reviews" style="text-decoration:underline">${ko ? '리뷰 쓰러 가기' : 'Write a review'}</a>` : ''}</p>
 <p class="small">${ko ? '문제가 있으면 hello@arttripstudio.com 으로 연락 주세요.' : 'Any problem? Write to hello@arttripstudio.com.'}</p><div class="row" style="justify-content:center;margin-top:20px"><a class="pill" href="${L(lang, '/studio')}">${t.nav.studio}</a><a class="pill ghost" href="${L(lang, '/shop')}">${t.nav.shop}</a></div></section>`;
   return html(layout(lang, { title: `${ko ? '결제 완료' : 'Thank you'} — ${t.site}`, desc: '', path: '/thanks', body, noindex: true }));
 }
@@ -713,8 +717,9 @@ ${top.css || ''}<div class="chips wrapc">${groups.map(([id, h]) => `<a href="#${
 ${groups.map(([id, h, list]) => `<div class="sh" id="${id}" style="margin-top:34px"><h2>${esc(h)}</h2>${['tools', 'sub', 'learn'].includes(id) ? '' : `<span class="small">${list.length + (id === 'kids' ? (kids.match(/class="pcard/g) || []).length : 0)}</span>`}</div><div class="pgrid">${list.map((p) => productCard(p, lang)).join('')}${id === 'kids' ? kids : ''}</div>${id === 'tools' ? `<a class="dl" href="${L(lang, '/studio')}" style="display:block;text-decoration:none"><b>${ko ? '스튜디오에서 무료로 만들기 →' : ja ? 'スタジオで無料でつくる →' : 'Make your own for free in the Studio →'}</b><p class="small" style="margin:6px 0 0">${ko ? '명화 6천여 점이나 내 사진으로 달력·포스터·카드를 꾸며 바로 내려받아요.' : ja ? '6,000点以上の名画や自分の写真で、カレンダー・ポスター・カードをつくってすぐダウンロード。' : 'Design calendars, posters and cards with 6,000+ masterpieces or your own photos, then download.'}</p></a><a class="dl" href="${L(lang, TOOL_PBN_PATH)}" style="display:block;text-decoration:none"><b>${ko ? '내 사진으로 아크릴 번호 도안 만들기 (무료) →' : ja ? '写真から数字ぬりえ図案をつくる（無料）→' : 'Turn your photo into a paint-by-number (free) →'}</b><p class="small" style="margin:6px 0 0">${ko ? '반려동물·가족·여행 사진으로 번호 도안과 실제 물감 이름이 담긴 색 번호표를 만들어요. 사진은 서버에 올라가지 않아요.' : ja ? 'ペット・家族・旅行の写真から番号入り図案と実際の絵の具名の色番号表をつくります。写真はアップロードされません。' : 'Pets, family or travel photos → numbered outline and a colour key with real acrylic tube names. Your photo is never uploaded.'}</p></a>` : ''}${(EXTRA[id] || []).map((x) => top[x] || '').join('')}${id === 'sub' ? `<a class="dl" href="${L(lang, '/pricing')}" style="display:block;text-decoration:none"><b>${ko ? '월 $9 · 연 $79 · 평생 $199 →' : ja ? '月$9・年$79・永久$199 →' : '$9/month · $79/year · $199 lifetime →'}</b><p class="small" style="margin:6px 0 0">${ko ? '모든 상품과 명화 고화질 원본을 한 번에. 곧 오픈해요.' : ja ? 'すべての商品と名画の高画質原本。近日公開。' : 'Every product plus full-resolution masterpieces. Opening soon.'}</p></a>` : ''}`).join('')}</section>`;
   return html(layout(lang, { title: `${ko ? '상품' : ja ? 'ショップ' : 'Shop'} — ${t.site}`, desc: t.heroSub, path: '/shop', body }));
 }
-function product(lang, env, slug) {
+async function product(lang, env, slug) {
   const t = T[lang]; const p = PRODUCTS.find((x) => x.slug === slug); if (!p) return null; const c = p[lang];
+  const RV = await getReviews(env, p.slug);
   const link = /^https:\/\/buy\.polar\.sh\//.test(p.checkout || '') ? p.checkout : env[p.checkout], kr = p.payapp && env[p.payapp];
   const edUrl = p.kit ? L(lang, '/editor') + '?kit=' + p.kit + '&piece=invite&new=1' : p.editor ? L(lang, '/editor') + '?tpl=' + p.editor + '&new=1' : p.artist_slug ? L(lang, '/editor') + '?cal=' + p.artist_slug + '&new=1' : '';
   const btn = (href, label, note, cls) => href ? `<a class="paybtn ${cls}" href="${esc(href)}" rel="noopener"><b>${label}</b><span>${note}</span></a>` : `<span class="paybtn off" aria-disabled="true"><b>${label}</b><span>${t.soon}</span></span>`;
@@ -722,12 +727,13 @@ function product(lang, env, slug) {
     ? `${priceHtml(lang, p)}<div class="paybtns">${kr ? btn(kr, t.payKr, t.payKrNote, 'kr') : ''}${btn(link, t.payGlobal, t.payGlobalNote, 'gl')}</div><p class="small">✓ ${t.guest}</p>`
     : `${priceHtml(lang, p)}<div class="paybtns">${btn(link, t.buy, 'Card · Apple Pay · Google Pay', 'gl')}</div><p class="small">✓ ${t.guest}</p>`;
   const body = `<section class="wrap sec"><nav class="crumb"><a href="${L(lang, '/shop')}">${t.nav.shop}</a></nav><div class="agrid">
-<figure class="big"><img src="${(lang === 'ko' && p.imgKo) || p.img}" alt="${esc(c.name)}"></figure><div class="meta"><span class="lbl">${t.instant}</span><h1>${esc(c.name)}</h1>
+<figure class="big"><img src="${(lang === 'ko' && p.imgKo) || p.img}" alt="${esc(c.name)}"></figure><div class="meta"><span class="lbl">${t.instant}</span><h1>${esc(c.name)}</h1>${starsInline(RV, lang)}
 ${c.body.map((x) => `<p>${esc(x)}</p>`).join('')}<h2 class="h3">${t.whatYouGet}</h2><ul class="ul">${c.get.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <div class="buy">${buy}</div>${edUrl ? `<a class="pill ghost tryed" href="${edUrl}">${lang === 'ko' ? '편집기에서 미리 꾸며 보기 →' : 'Try it in the editor →'}</a><p class="small">${lang === 'ko' ? '구매 전에도 무료로 꾸며 볼 수 있어요. 구매하면 워터마크 없는 300dpi 파일로 받아요.' : 'Design for free before you buy. After purchase, download watermark-free 300 dpi files.'}</p>` : ''}</div></div>${promoVid(p.slug, '', lang)}${(p.gallery || []).length ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px">${p.gallery.map((g, i) => `<img src="${g}" alt="${esc(c.name)} ${i + 2}" loading="lazy" style="width:100%;height:auto;border-radius:6px;background:var(--soft)">`).join('')}</div>` : ''}${(c.faq || []).length ? `<div class="narrow" style="margin:40px auto 0"><h2 class="h3">${lang === 'ko' ? '자주 묻는 질문' : 'Frequently asked questions'}</h2>${c.faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}</section>`;
   const prod = { '@context': 'https://schema.org', '@type': 'Product', name: c.name, image: [(lang === 'ko' && p.imgKo) || p.img, ...(p.gallery || [])].map((x) => 'https://arttripstudio.com' + x), description: c.short, brand: { '@type': 'Brand', name: 'Arttrip Studio' }, offers: { '@type': 'Offer', price: priceOf(p), priceCurrency: 'USD', ...(saleOn(p) ? { priceValidUntil: p.saleEnd } : {}), url: 'https://arttripstudio.com' + L(lang, '/shop/' + p.slug), availability: link ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' } };
+  Object.assign(prod, reviewLd(RV));
   const jsonld = (c.faq || []).length ? [prod, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : prod;
-  return html(layout(lang, { title: `${c.name} — ${t.site}`, desc: c.short, path: '/shop/' + p.slug, body, img: (lang === 'ko' && p.imgKo) || p.img, jsonld }));
+  return html(layout(lang, { title: `${c.name} — ${t.site}`, desc: c.short, path: '/shop/' + p.slug, body: body + `<section class="wrap" style="padding-bottom:30px">${reviewHtml(lang, p.slug, RV)}</section>`, img: (lang === 'ko' && p.imgKo) || p.img, jsonld }));
 }
 function pricing(lang, env) {
   const t = T[lang];
