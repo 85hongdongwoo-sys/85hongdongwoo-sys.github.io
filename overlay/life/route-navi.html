@@ -81,7 +81,7 @@
 .rn-rate{display:grid;grid-template-columns:52px 1fr 40px;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--head)}.rn-rate input{width:100%;accent-color:#1B64DA}.rn-rate output{font-size:13px;color:var(--muted);text-align:right}
 .rn-opt-n{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
 @media(max-width:380px){.rn-chk{grid-template-columns:1fr}}
-.nv{position:fixed;inset:0;z-index:10000;background:#111;display:flex;flex-direction:column} .nv-mw{position:relative;flex:1;min-height:0;display:flex}.nv-mw #nvmap{flex:1;min-width:0}.nv-follow{position:absolute;right:12px;bottom:16px;z-index:10001;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#3182F6;color:#fff;font:800 15px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}
+.nv{position:fixed;inset:0;z-index:10000;background:#111;display:flex;flex-direction:column} .nv-mw{position:relative;flex:1;min-height:0;display:flex}.nv-jv{position:absolute;right:10px;top:10px;width:min(46vw,210px);border-radius:16px;overflow:hidden;z-index:900;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#1E2738}.nv-jv svg{display:block;width:100%;height:auto}.nv-jv .jv-t{margin:0;padding:8px 10px;background:#14286A;color:#fff;font-size:15px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nv-mw #nvmap{flex:1;min-width:0}.nv-follow{position:absolute;right:12px;bottom:16px;z-index:10001;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#3182F6;color:#fff;font:800 15px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}
 @media(min-width:560px){.nv{left:50%;right:auto;width:440px;transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(17,17,17,.82)}}
 @media(orientation:landscape) and (max-height:500px){.nv-top{min-height:64px;padding-top:8px;padding-bottom:8px}.nv-d{font-size:24px}.nv-ic{width:46px;height:46px}}
 .nv-top{display:flex;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;background:#1B64DA;color:#fff;min-height:84px}
@@ -210,7 +210,7 @@
 <div class="nv-bot"><div class="nv-st"><p class="nv-k" id="pvb-k"></p><p class="nv-s" id="pvb-s"></p></div><div class="nv-bt"><button type="button" id="pvb-re">다시 그리기</button><button type="button" id="pvb-x">닫기</button></div></div></div>
 <div id="nav" class="nv" hidden role="dialog" aria-label="노선 길 안내">
  <div class="nv-top"><div class="nv-ic" id="nv-ic" aria-hidden="true"></div><div class="nv-tx"><p class="nv-d" id="nv-d">경로 준비 중…</p><p class="nv-r" id="nv-r"></p></div></div>
- <div class="nv-mw"><div id="nvmap"></div><button type="button" class="nv-follow" id="nv-follow" hidden>◎ 현재 위치로 돌아가기</button></div>
+ <div class="nv-mw"><div id="nvmap"></div><div class="nv-jv" id="nv-jv" hidden></div><button type="button" class="nv-follow" id="nv-follow" hidden>◎ 현재 위치로 돌아가기</button></div>
  <div class="nv-bot"><div class="nv-st"><p class="nv-k" id="nv-k"></p><p class="nv-s" id="nv-s"></p></div>
   <div class="nv-bt"><button type="button" id="nv-mute" aria-pressed="false">음성 켜짐</button><button type="button" id="nv-end">안내 끝</button></div></div>
  <p class="nv-sim" id="nv-simtag" hidden>모의 주행 중</p>
@@ -546,6 +546,21 @@ function start(sim){var st=stops();if(st.length<1){alert('먼저 정류장을 �
 }
 function reroute(p){if(N.busy||Date.now()-(N.lastRe||0)<10000)return;N.busy=true;$('nv-r').textContent='경로를 다시 찾는 중…';say2(['reroute'],'경로를 다시 탐색합니다');
  route(p,N.stops.slice(N.si)).then(function(r){N.base=N.si;N.r=prep(r);loadCams(N.r);N.ck=0;N.k=0;N.ci=0;N.s=0;N.off=0;N.said={};var sp=split(r);if(N.app)N.app.set(sp[0]);N.todo.set(sp[1]);N.done.set([]);N.busy=false;N.lastRe=Date.now()}).catch(function(e){N.busy=false;try{console.warn('reroute fail',e&&e.message)}catch(_){}})}
+function jvSvg(r,st){var c=r.cum[st.ci],P=r.co[st.ci];if(!P||c==null)return '';var R=Math.PI/180,k=Math.cos(P[0]*R),M=111320;
+ var hIn=brg(atS(r,Math.max(0,c-45)).q,P),hOut=brg(P,atS(r,c+45).q),h=hIn*R,cs=Math.cos(h),sn=Math.sin(h),S=0.9,cx=120,cy=150;
+ function pt(q){var x=(q[1]-P[1])*M*k,y=(q[0]-P[0])*M,X=x*cs-y*sn,Y=x*sn+y*cs;return [(cx+X*S).toFixed(1),(cy-Y*S).toFixed(1)]}
+ function seg(a,b){var o=[pt(atS(r,Math.max(0,a)).q)];for(var i=0;i<r.co.length;i++){if(r.cum[i]>a&&r.cum[i]<b)o.push(pt(r.co[i]))}o.push(pt(atS(r,b).q));return o}
+ var inP=seg(c-150,c),outP=seg(c,c+95),all=inP.concat(outP.slice(1)),rel=((hOut-hIn+540)%360)-180,br=[];
+ if(Math.abs(rel)>22)br.push(0);if(Math.abs(rel)>18&&Math.abs(rel)<160)br.push(-rel);if(Math.abs(rel)<=22){br.push(rel<0?60:-60)}
+ var d=function(a){return 'M'+a.map(function(q){return q.join(' ')}).join('L')},stub=br.map(function(a){var t=a*R;return 'M'+cx+' '+cy+'L'+(cx+120*Math.sin(t)).toFixed(1)+' '+(cy-120*Math.cos(t)).toFixed(1)}).join('');
+ var e=outP[outP.length-1],f=outP[Math.max(0,outP.length-2)],ang=Math.atan2(e[1]-f[1],e[0]-f[0]),L=20,W=13,ax=+e[0]+Math.cos(ang)*6,ay=+e[1]+Math.sin(ang)*6;
+ var tri=ax.toFixed(1)+','+ay.toFixed(1)+' '+(ax-L*Math.cos(ang)+W*Math.sin(ang)).toFixed(1)+','+(ay-L*Math.sin(ang)-W*Math.cos(ang)).toFixed(1)+' '+(ax-L*Math.cos(ang)-W*Math.sin(ang)).toFixed(1)+','+(ay-L*Math.sin(ang)+W*Math.cos(ang)).toFixed(1);
+ return '<svg viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" fill="#1E2738"/>'
+  +'<path d="'+stub+'" stroke="#5B6678" stroke-width="30" stroke-linecap="round" fill="none"/>'
+  +'<path d="'+d(all)+'" stroke="#5B6678" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+  +'<path d="'+stub+'" stroke="#8792A4" stroke-width="2" stroke-dasharray="8 10" fill="none"/>'
+  +'<path d="'+d(all)+'" stroke="#3182F6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+  +'<polygon points="'+tri+'" fill="#3182F6"/><circle cx="'+cx+'" cy="'+(cy+52)+'" r="8" fill="#fff" stroke="#3182F6" stroke-width="4"/></svg>'}
 function onPos(p,hd,acc,spd,dr){if(!N||!N.r||N.busy)return;var r=N.r,now=Date.now();
  if(!dr){if(acc&&acc>60){N.weak=(N.weak||0)+1;if(N.weak>2)$('nv-k').textContent='GPS 신호가 약해요 · 오차 약 '+Math.round(acc)+'m';return}N.weak=0;N.lt=now;}
  var pr=proj(r,p,Math.max(0,N.ci-3),N.ci+400),lim=Math.max(45,Math.min(acc||10,60)*1.5);
@@ -574,6 +589,7 @@ function onPos(p,hd,acc,spd,dr){if(!N||!N.r||N.busy)return;var r=N.r,now=Date.no
  if(nx){var dm=r.cum[nx.ci]-N.s;$('nv-ic').innerHTML=icon(nx);$('nv-d').textContent=fmt(dm);$('nv-r').textContent=say(nx)+(nx.name&&say(nx).indexOf(nx.name)<0?' · '+nx.name:'');
   var key=N.k;if(dm<far&&dm>near*1.8&&!N.said[key+'a']){N.said[key+'a']=1;say2(['d'+dk(dm)+'-'+mk(nx.mod)],fmt(Math.round(dm/50)*50).replace('km','킬로미터').replace('m','미터')+' 앞에서 '+say(nx)+(/다$|요$/.test(say(nx))?'':'입니다'))}
   if(dm<=near&&!N.said[key+'b']){N.said[key+'b']=1;say2(['now-'+mk(nx.mod)],say(nx),true)}}
+ var jv=document.getElementById('nv-jv');if(jv){if(nx&&nx.ci!=null&&dm<300&&dm>-5&&['straight','round','uturn'].indexOf(nx.mod)<0){if(jv.dataset.k!=String(N.k)){jv.innerHTML=jvSvg(r,nx)+'<p class="jv-t"></p>';jv.dataset.k=N.k}jv.hidden=false;jv.querySelector('.jv-t').textContent=say(nx)+' · '+fmt(Math.max(0,dm))}else jv.hidden=true}
  else{$('nv-ic').innerHTML=icon(null);$('nv-d').textContent=ns?fmt(Math.max(0,(r.ss[j]||0)-N.s)):'';$('nv-r').textContent='도로를 따라 직진'}
  if(ns&&r.ss[j]!=null){var sd=Math.max(0,r.ss[j]-N.s);$('nv-k').textContent='다음 정류장 '+ns.no+'번 · 남은 '+(N.stops.length-N.si)+'곳';$('nv-s').textContent=ns.n+' · '+fmt(sd)+' · 약 '+Math.max(1,Math.round(sd/Math.max(r.spd,1)/60))+'분';
   if(sd<Math.max(250,v*15)&&sd>Math.max(80,v*4)&&!N.said['s'+N.si]){N.said['s'+N.si]=1;say2(['soon-'+ns.no],'곧 '+wp(ns)+'입니다')}}}
