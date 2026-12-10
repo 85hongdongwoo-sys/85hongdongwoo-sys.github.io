@@ -22,6 +22,18 @@ for dp, _, fs in os.walk(root):
         if new != nav:
             open(p, 'w', encoding='utf-8').write(s[:i] + new + s[j:]); n += 1
 print('nav merged:', n)
+# 분류 줄(catbar)·전체 드로어·분류 카드·경로의 '시험·공부'도 '시험·자격증'으로 통일
+m = 0
+for dp, _, fs in os.walk(root):
+    for f in fs:
+        if f.endswith('.html'):
+            p = os.path.join(dp, f)
+            s = open(p, encoding='utf-8', errors='ignore').read()
+            if '시험·공부' in s:
+                s2 = re.sub(r'>(\s*)시험·공부', r'>\1시험·자격증', s)
+                if s2 != s:
+                    open(p, 'w', encoding='utf-8').write(s2); m += 1
+print('시험·자격증 rename:', m)
 TABS = ('<style>.hl-xtabs{{display:flex;gap:8px;margin:4px 0 18px}}.hl-xtabs a{{padding:9px 16px;border-radius:999px;border:1px solid #D9DEE7;background:#fff;color:#1F2937;font-weight:700;font-size:14px;text-decoration:none}}'
         '.hl-xtabs a[aria-current]{{background:#14286A;border-color:#14286A;color:#fff}}</style>'
         '<nav class="hl-xtabs" aria-label="엑셀 분류"><a href="/excel/"{a}>엑셀 수식·함수</a><a href="/sheet/"{b}>엑셀 양식 만들기</a></nav>')
