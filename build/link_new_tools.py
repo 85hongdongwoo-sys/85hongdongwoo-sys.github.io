@@ -30,6 +30,7 @@ TOOLS = {
     'bigtimer':  ('/life/big-timer.html', '큰 타이머·스톱워치', '전체화면 카운트다운·알림음'),
     'neon':      ('/image/neon-sign.html', '네온사인 간판 만들기', '네온 글자 → 정사각 이미지 저장'),
     'kakao':     ('/life/kakao-chat-analysis.html', '카톡 대화 분석기', '단톡방 통계·수다왕, 무료·전 기기'),
+    'moneyapps': ('/life/money-apps.html', '돈 버는 앱 추천·앱테크 계산기', '걷기·설문·퀴즈 앱 11개 비교, 한 달 수익 계산'),
     'notepad':   ('/life/online-notepad.html', '온라인 메모장', '자동저장·여러 메모·찾기바꾸기, 무료'),
 }
 
@@ -122,3 +123,22 @@ for rel in ['doc/resignation.html', 'sheet/payroll.html', 'life/min-wage-2027.ht
         continue
     open(p, 'w', encoding='utf-8').write(s[:i] + block + s[i:])
     print('pay link +', rel)
+
+# 돈 버는 앱(앱테크) 소개 페이지 연결 (2026-12-10): 돈·급여·가계부 유입 페이지에서
+MONEY = ('/life/money-apps.html', '돈 버는 앱 추천 · 앱테크 월 수익 계산기', '걷기·퀴즈·설문·챌린지 앱 11개 비교, 한 달 예상 수익 계산')
+for rel in ['life/sms-budget.html', 'life/subsidy.html', 'life/split-bill.html', 'life/min-wage-2027.html', 'calendar/payday.html', 'sheet/parttime-hours.html', 'sheet/payroll.html', 'life/subsidy/eitc.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('money link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-moneyapps"' in s or ('href="%s"' % MONEY[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-moneyapps"><h2>용돈 더 버는 방법</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % MONEY
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('money link +', rel)
