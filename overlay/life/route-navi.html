@@ -112,7 +112,24 @@
 
 @media(max-width:480px){.rn-tb .btn{font-size:13.5px;padding:8px 10px}.rn-nm{font-size:21px}}
 </style>
-<script>if(/NAVER|whale|KAKAOTALK|Instagram|FBAN|FBAV|DaumApps/i.test(navigator.userAgent))document.documentElement.classList.add("inapp");</script></head>
+<script>if(/NAVER|whale|KAKAOTALK|Instagram|FBAN|FBAV|DaumApps/i.test(navigator.userAgent))document.documentElement.classList.add("inapp");</script><style id="nv-v2">
+.nv-top{background:#0E1A3A!important;min-height:0!important;padding:calc(12px + env(safe-area-inset-top)) 16px 10px!important;gap:14px!important}
+.nv-ic{width:60px!important;height:60px!important;background:none!important;border-radius:0!important}.nv-ic svg{width:60px;height:60px}
+.nv-d{font-size:36px!important;font-weight:900!important;letter-spacing:-1px!important}
+.nv-r{font-size:16px!important;opacity:.85!important;margin-top:2px!important}
+.nv-sub{background:#0E1A3A!important;padding:0 16px 12px!important;display:flex;flex-direction:column;gap:9px}
+.nv-pb{height:3px!important;background:rgba(255,255,255,.14)!important}.nv-pb i{background:#5B9BFF!important}
+.nv-chips{margin:0!important;justify-content:space-between;align-items:center}
+.nv-chips span{background:none!important;padding:0!important;border-radius:0!important;font-size:14px!important;font-weight:700!important;color:rgba(255,255,255,.88)}
+.nv-lane{color:#FFD43B!important}.nv-lane i{font-style:normal;letter-spacing:1px;opacity:.55;margin-right:6px;font-weight:400}.nv-lane i b{opacity:1;color:#FFD43B;font-weight:900}
+.nv-nx{margin-left:auto;gap:4px!important;padding:4px 10px!important;border-radius:999px!important;background:rgba(255,255,255,.1)!important}.nv-nx small{font-size:12.5px;font-weight:700;opacity:.8}.nv-nx svg{width:20px!important;height:20px!important}
+.nv-jv{left:0!important;right:0!important;top:0!important;width:auto!important;border-radius:0 0 20px 20px!important;box-shadow:0 10px 24px rgba(0,0,0,.28)!important;background:#1A2233!important}
+.nv-jv svg{width:100%;height:clamp(150px,40vw,210px)!important}
+.nv-jv .jv-t{position:absolute;left:12px;bottom:12px;padding:6px 12px!important;border-radius:999px;background:rgba(14,26,58,.9)!important;font-size:15px!important}
+.nv-mw .nv-sim{top:12px!important;right:12px;left:auto!important;transform:none!important;font-size:12px;z-index:950}.nv-jv:not([hidden])~.nv-sim{top:calc(clamp(150px,40vw,210px) + 12px)!important}
+.nv-mw .nv-cam{top:12px!important;left:12px!important;max-width:calc(100% - 24px)!important;z-index:950!important;border-radius:999px!important;padding:7px 14px!important;font-size:14px!important}
+.nv-jv:not([hidden])~.nv-cam{top:calc(clamp(150px,40vw,210px) + 12px)!important}
+</style></head>
 <body>
 
 <div class="brandbar"><div class="in"><a class="logo" href="/"><img class="mark" src="/assets/brand/symbol-small.svg" width="28" height="28" alt=""><span>홍라이프 도구</span></a><nav aria-label="주요 분류"><a href="/excel/">엑셀 수식</a><a href="/sheet/">엑셀 양식</a><a href="/doc/">문서</a><a href="/pdf/">PDF</a><a href="/image/">이미지</a><a href="/design/">디자인</a><a class="srch" href="/#search">도구 찾기</a></nav></div></div>
@@ -211,7 +228,7 @@
 <div id="nav" class="nv" hidden role="dialog" aria-label="노선 길 안내">
  <div class="nv-top"><div class="nv-ic" id="nv-ic" aria-hidden="true"></div><div class="nv-tx"><p class="nv-d" id="nv-d">경로 준비 중…</p><p class="nv-r" id="nv-r"></p></div></div>
  <div class="nv-sub" id="nv-sub" hidden><div class="nv-pb"><i id="nv-pbi"></i></div><div class="nv-chips"><span class="nv-lane" id="nv-lane" hidden></span><span class="nv-nx" id="nv-nx" hidden></span></div></div>
- <div class="nv-mw"><div id="nvmap"></div><p class="nv-sim" id="nv-simtag" hidden>모의 주행 중</p><p class="nv-cam" id="nv-cam" hidden></p><div class="nv-jv" id="nv-jv" hidden></div><button type="button" class="nv-follow" id="nv-follow" hidden>◎ 현재 위치로 돌아가기</button></div>
+ <div class="nv-mw"><div id="nvmap"></div><div class="nv-jv" id="nv-jv" hidden></div><p class="nv-sim" id="nv-simtag" hidden>모의 주행 중</p><p class="nv-cam" id="nv-cam" hidden></p><button type="button" class="nv-follow" id="nv-follow" hidden>◎ 현재 위치로 돌아가기</button></div>
  <div class="nv-bot"><div class="nv-st"><p class="nv-k" id="nv-k"></p><p class="nv-s" id="nv-s"></p></div>
   <div class="nv-bt"><button type="button" id="nv-mute" aria-pressed="false">음성 켜짐</button><button type="button" id="nv-end">안내 끝</button></div></div>
  
@@ -556,7 +573,7 @@ function jvSvg(r,st){var c=r.cum[st.ci],P=r.co[st.ci];if(!P||c==null)return '';v
  var d=function(a){return 'M'+a.map(function(q){return q.join(' ')}).join('L')},stub=br.map(function(a){var t=a*R;return 'M'+cx+' '+cy+'L'+(cx+120*Math.sin(t)).toFixed(1)+' '+(cy-120*Math.cos(t)).toFixed(1)}).join('');
  var e=outP[outP.length-1],f=outP[Math.max(0,outP.length-2)],ang=Math.atan2(e[1]-f[1],e[0]-f[0]),L=20,W=13,ax=+e[0]+Math.cos(ang)*6,ay=+e[1]+Math.sin(ang)*6;
  var tri=ax.toFixed(1)+','+ay.toFixed(1)+' '+(ax-L*Math.cos(ang)+W*Math.sin(ang)).toFixed(1)+','+(ay-L*Math.sin(ang)-W*Math.cos(ang)).toFixed(1)+' '+(ax-L*Math.cos(ang)-W*Math.sin(ang)).toFixed(1)+','+(ay-L*Math.sin(ang)+W*Math.cos(ang)).toFixed(1);
- return '<svg viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" fill="#1E2738"/>'
+ return '<svg viewBox="-110 48 460 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-300" y="-300" width="900" height="900" fill="#1A2233"/>'
   +'<path d="'+stub+'" stroke="#5B6678" stroke-width="30" stroke-linecap="round" fill="none"/>'
   +'<path d="'+d(all)+'" stroke="#5B6678" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
   +'<path d="'+stub+'" stroke="#8792A4" stroke-width="2" stroke-dasharray="8 10" fill="none"/>'
@@ -591,8 +608,8 @@ function onPos(p,hd,acc,spd,dr){if(!N||!N.r||N.busy)return;var r=N.r,now=Date.no
   var key=N.k;if(dm<far&&dm>near*1.8&&!N.said[key+'a']){N.said[key+'a']=1;say2(['d'+dk(dm)+'-'+mk(nx.mod)],fmt(Math.round(dm/50)*50).replace('km','킬로미터').replace('m','미터')+' 앞에서 '+say(nx)+(/다$|요$/.test(say(nx))?'':'입니다'))}
   if(dm<=near&&!N.said[key+'b']){N.said[key+'b']=1;say2(['now-'+mk(nx.mod)],'잠시 후 '+say(nx)+(/다$|요$/.test(say(nx))?'':'입니다'),true)}}
  var sub=document.getElementById('nv-sub');if(sub){if(nx){var far2=Math.max(far,300),pc=Math.max(0,Math.min(1,1-dm/far2));sub.hidden=dm>far2;document.getElementById('nv-pbi').style.width=(pc*100).toFixed(1)+'%';
-  var ln=document.getElementById('nv-lane'),side=/right/.test(nx.mod)?'오른쪽':/left/.test(nx.mod)?'왼쪽':'';ln.hidden=!(side&&dm<500&&dm>20);if(side)ln.textContent=side+' 차로로 미리 이동';
-  var n2=r.steps[N.k+1],gap=n2?r.cum[n2.ci]-r.cum[nx.ci]:1e9,nxe=document.getElementById('nv-nx');nxe.hidden=!(n2&&gap<350);if(n2&&gap<350)nxe.innerHTML='그다음 '+icon(n2)+' '+say(n2)+' · '+fmt(gap)}else sub.hidden=true}
+  var ln=document.getElementById('nv-lane'),side=/right/.test(nx.mod)?'오른쪽':/left/.test(nx.mod)?'왼쪽':'';ln.hidden=!(side&&dm<500&&dm>20);if(side)ln.innerHTML=(side=='오른쪽'?'<i>│ │ <b>↱</b></i>':'<i><b>↰</b> │ │</i>')+side+' 차로로';
+  var n2=r.steps[N.k+1],gap=n2?r.cum[n2.ci]-r.cum[nx.ci]:1e9,nxe=document.getElementById('nv-nx');nxe.hidden=!(n2&&gap<350);if(n2&&gap<350)nxe.innerHTML='<small>그다음</small>'+icon(n2)+'<small>'+fmt(gap)+'</small>'}else sub.hidden=true}
  var jv=document.getElementById('nv-jv');if(jv){if(nx&&nx.ci!=null&&dm<300&&dm>-5&&['straight','round','uturn'].indexOf(nx.mod)<0){if(jv.dataset.k!=String(N.k)){jv.innerHTML=jvSvg(r,nx)+'<p class="jv-t"></p>';jv.dataset.k=N.k}jv.hidden=false;jv.querySelector('.jv-t').textContent=say(nx)+' · '+fmt(Math.max(0,dm))}else jv.hidden=true}
  else{$('nv-ic').innerHTML=icon(null);$('nv-d').textContent=ns?fmt(Math.max(0,(r.ss[j]||0)-N.s)):'';$('nv-r').textContent='도로를 따라 직진'}
  if(ns&&r.ss[j]!=null){var sd=Math.max(0,r.ss[j]-N.s);$('nv-k').textContent='다음 정류장 '+ns.no+'번 · 남은 '+(N.stops.length-N.si)+'곳';$('nv-s').textContent=ns.n+' · '+fmt(sd)+' · 약 '+Math.max(1,Math.round(sd/Math.max(r.spd,1)/60))+'분';
