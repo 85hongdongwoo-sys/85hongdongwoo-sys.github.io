@@ -112,24 +112,25 @@
 
 @media(max-width:480px){.rn-tb .btn{font-size:13.5px;padding:8px 10px}.rn-nm{font-size:21px}}
 </style>
-<script>if(/NAVER|whale|KAKAOTALK|Instagram|FBAN|FBAV|DaumApps/i.test(navigator.userAgent))document.documentElement.classList.add("inapp");</script><style id="nv-v2">
-.nv-top{background:#0E1A3A!important;min-height:0!important;padding:calc(12px + env(safe-area-inset-top)) 16px 10px!important;gap:14px!important}
-.nv-ic{width:60px!important;height:60px!important;background:none!important;border-radius:0!important}.nv-ic svg{width:60px;height:60px}
-.nv-d{font-size:36px!important;font-weight:900!important;letter-spacing:-1px!important}
-.nv-r{font-size:16px!important;opacity:.85!important;margin-top:2px!important}
-.nv-sub{background:#0E1A3A!important;padding:0 16px 12px!important;display:flex;flex-direction:column;gap:9px}
-.nv-pb{height:3px!important;background:rgba(255,255,255,.14)!important}.nv-pb i{background:#5B9BFF!important}
-.nv-chips{margin:0!important;justify-content:space-between;align-items:center}
-.nv-chips span{background:none!important;padding:0!important;border-radius:0!important;font-size:14px!important;font-weight:700!important;color:rgba(255,255,255,.88)}
-.nv-lane{color:#FFD43B!important}.nv-lane i{font-style:normal;letter-spacing:1px;opacity:.55;margin-right:6px;font-weight:400}.nv-lane i b{opacity:1;color:#FFD43B;font-weight:900}
-.nv-nx{margin-left:auto;gap:4px!important;padding:4px 10px!important;border-radius:999px!important;background:rgba(255,255,255,.1)!important}.nv-nx small{font-size:12.5px;font-weight:700;opacity:.8}.nv-nx svg{width:20px!important;height:20px!important}
-.nv-jv{left:0!important;right:0!important;top:0!important;width:auto!important;border-radius:0 0 20px 20px!important;box-shadow:0 10px 24px rgba(0,0,0,.28)!important;background:#1A2233!important}
-.nv-jv svg{width:100%;height:clamp(150px,40vw,210px)!important}
-.nv-jv .jv-t{position:absolute;left:12px;bottom:12px;padding:6px 12px!important;border-radius:999px;background:rgba(14,26,58,.9)!important;font-size:15px!important}
-.nv-mw .nv-sim{top:12px!important;right:12px;left:auto!important;transform:none!important;font-size:12px;z-index:950}.nv-jv:not([hidden])~.nv-sim{top:calc(clamp(150px,40vw,210px) + 12px)!important}
-.nv-mw .nv-cam{top:12px!important;left:12px!important;max-width:calc(100% - 24px)!important;z-index:950!important;border-radius:999px!important;padding:7px 14px!important;font-size:14px!important}
-.nv-jv:not([hidden])~.nv-cam{top:calc(clamp(150px,40vw,210px) + 12px)!important}
-</style></head>
+<script>if(/NAVER|whale|KAKAOTALK|Instagram|FBAN|FBAV|DaumApps/i.test(navigator.userAgent))document.documentElement.classList.add("inapp");</script><style id="nv-v3">
+.nv-mw{position:relative;flex:1;min-height:0;display:flex}
+.nv-card{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:960;max-width:min(60vw,250px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.nv-card .nv-top{background:#1D6BF3!important;min-height:0!important;padding:10px 14px 10px 10px!important;gap:8px!important;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);align-items:center}
+.nv-ic{width:44px!important;height:44px!important;background:none!important;border-radius:0!important}.nv-ic svg{width:44px;height:44px}
+.nv-d{font-size:30px!important;font-weight:900!important;letter-spacing:-.8px!important;line-height:1!important}
+.nv-r{font-size:14px!important;opacity:.95!important;margin-top:4px!important;max-width:min(42vw,170px)}
+.nv-card .nv-sub{background:none!important;padding:0!important;display:block}
+.nv-nx{display:inline-flex;align-items:center;gap:4px;background:#1450C4;color:#fff;font-size:15px;font-weight:800;padding:5px 10px 5px 6px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.2)}.nv-nx small{font-size:15px;font-weight:800}.nv-nx small:first-child{display:none}.nv-nx svg{width:22px;height:22px}
+.nv-card .nv-jv{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:min(60vw,250px)!important;border-radius:12px!important;box-shadow:0 4px 14px rgba(0,0,0,.25)!important;background:#1A2233!important;overflow:hidden}
+.nv-jv svg{width:100%;height:auto!important;aspect-ratio:2/1.15}
+.nv-jv .jv-t{display:none}
+.nv-lanebox{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:940}
+.nv-lane{display:inline-flex;align-items:center;gap:6px;background:#1F2633!important;color:#fff!important;font-size:13px;font-weight:800;padding:6px 10px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.25);white-space:nowrap}.nv-lane i{font-style:normal;display:inline-flex;gap:3px}.nv-lane i b{display:inline-grid;place-items:center;width:22px;height:26px;border-radius:5px;background:#3A4354;color:#AEB6C4;font-weight:900;font-size:17px}.nv-lane i b.on{background:#fff;color:#1D6BF3}
+.nv-mw .nv-sim{top:12px!important;right:12px;left:auto!important;transform:none!important;font-size:12px;z-index:950}
+.nv-mw .nv-cam{top:44px!important;right:12px!important;left:auto!important;max-width:36vw!important;z-index:950!important;border-radius:12px!important;padding:6px 10px!important;font-size:13px!important;box-sizing:border-box}
+.nv-follow{min-height:42px!important;padding:0 14px!important;font-size:14px!important}
+</style>
+</head>
 <body>
 
 <div class="brandbar"><div class="in"><a class="logo" href="/"><img class="mark" src="/assets/brand/symbol-small.svg" width="28" height="28" alt=""><span>홍라이프 도구</span></a><nav aria-label="주요 분류"><a href="/excel/">엑셀 수식</a><a href="/sheet/">엑셀 양식</a><a href="/doc/">문서</a><a href="/pdf/">PDF</a><a href="/image/">이미지</a><a href="/design/">디자인</a><a class="srch" href="/#search">도구 찾기</a></nav></div></div>
@@ -226,9 +227,7 @@
 <p class="upd">지도·경로 © Kakao, 카카오모빌리티 (연결이 안 될 때는 OpenStreetMap) · 내비 앱 안내는 각 앱이 제공해요 · 업데이트 2026년 11월 19일</p></main><div id="pvbox" class="nv" hidden role="dialog" aria-label="노선 확인"><div class="nv-top pv-top"><div class="nv-tx"><p class="nv-d" style="font-size:22px">노선 확인</p><p class="nv-r" id="pvb-r">실제 도로 경로를 찾는 중…</p></div></div><p class="pv-u" id="pvb-u" hidden></p><div id="pvmap"></div>
 <div class="nv-bot"><div class="nv-st"><p class="nv-k" id="pvb-k"></p><p class="nv-s" id="pvb-s"></p></div><div class="nv-bt"><button type="button" id="pvb-re">다시 그리기</button><button type="button" id="pvb-x">닫기</button></div></div></div>
 <div id="nav" class="nv" hidden role="dialog" aria-label="노선 길 안내">
- <div class="nv-top"><div class="nv-ic" id="nv-ic" aria-hidden="true"></div><div class="nv-tx"><p class="nv-d" id="nv-d">경로 준비 중…</p><p class="nv-r" id="nv-r"></p></div></div>
- <div class="nv-sub" id="nv-sub" hidden><div class="nv-pb"><i id="nv-pbi"></i></div><div class="nv-chips"><span class="nv-lane" id="nv-lane" hidden></span><span class="nv-nx" id="nv-nx" hidden></span></div></div>
- <div class="nv-mw"><div id="nvmap"></div><div class="nv-jv" id="nv-jv" hidden></div><p class="nv-sim" id="nv-simtag" hidden>모의 주행 중</p><p class="nv-cam" id="nv-cam" hidden></p><button type="button" class="nv-follow" id="nv-follow" hidden>◎ 현재 위치로 돌아가기</button></div>
+ <div class="nv-mw"><div id="nvmap"></div><div class="nv-card" id="nv-card"><div class="nv-top"><div class="nv-ic" id="nv-ic" aria-hidden="true"></div><div class="nv-tx"><p class="nv-d" id="nv-d">경로 준비 중…</p><p class="nv-r" id="nv-r"></p></div></div><div class="nv-sub" id="nv-sub" hidden><i id="nv-pbi" hidden></i><span class="nv-nx" id="nv-nx" hidden></span></div><div class="nv-jv" id="nv-jv" hidden></div></div><div class="nv-lanebox"><span class="nv-lane" id="nv-lane" hidden></span></div><p class="nv-sim" id="nv-simtag" hidden>모의 주행 중</p><p class="nv-cam" id="nv-cam" hidden></p><button type="button" class="nv-follow" id="nv-follow" hidden>◎ 현위치</button></div>
  <div class="nv-bot"><div class="nv-st"><p class="nv-k" id="nv-k"></p><p class="nv-s" id="nv-s"></p></div>
   <div class="nv-bt"><button type="button" id="nv-mute" aria-pressed="false">음성 켜짐</button><button type="button" id="nv-end">안내 끝</button></div></div>
  
@@ -608,7 +607,7 @@ function onPos(p,hd,acc,spd,dr){if(!N||!N.r||N.busy)return;var r=N.r,now=Date.no
   var key=N.k;if(dm<far&&dm>near*1.8&&!N.said[key+'a']){N.said[key+'a']=1;say2(['d'+dk(dm)+'-'+mk(nx.mod)],fmt(Math.round(dm/50)*50).replace('km','킬로미터').replace('m','미터')+' 앞에서 '+say(nx)+(/다$|요$/.test(say(nx))?'':'입니다'))}
   if(dm<=near&&!N.said[key+'b']){N.said[key+'b']=1;say2(['now-'+mk(nx.mod)],'잠시 후 '+say(nx)+(/다$|요$/.test(say(nx))?'':'입니다'),true)}}
  var sub=document.getElementById('nv-sub');if(sub){if(nx){var far2=Math.max(far,300),pc=Math.max(0,Math.min(1,1-dm/far2));sub.hidden=dm>far2;document.getElementById('nv-pbi').style.width=(pc*100).toFixed(1)+'%';
-  var ln=document.getElementById('nv-lane'),side=/right/.test(nx.mod)?'오른쪽':/left/.test(nx.mod)?'왼쪽':'';ln.hidden=!(side&&dm<500&&dm>20);if(side)ln.innerHTML=(side=='오른쪽'?'<i>│ │ <b>↱</b></i>':'<i><b>↰</b> │ │</i>')+side+' 차로로';
+  var ln=document.getElementById('nv-lane'),side=/right/.test(nx.mod)?'오른쪽':/left/.test(nx.mod)?'왼쪽':'';ln.hidden=!(side&&dm<500&&dm>20);if(side)ln.innerHTML=(side=='오른쪽'?'<i><b>↑</b><b>↑</b><b class="on">↱</b></i>':'<i><b class="on">↰</b><b>↑</b><b>↑</b></i>')+side+' 차로';
   var n2=r.steps[N.k+1],gap=n2?r.cum[n2.ci]-r.cum[nx.ci]:1e9,nxe=document.getElementById('nv-nx');nxe.hidden=!(n2&&gap<350);if(n2&&gap<350)nxe.innerHTML='<small>그다음</small>'+icon(n2)+'<small>'+fmt(gap)+'</small>'}else sub.hidden=true}
  var jv=document.getElementById('nv-jv');if(jv){if(nx&&nx.ci!=null&&dm<300&&dm>-5&&['straight','round','uturn'].indexOf(nx.mod)<0){if(jv.dataset.k!=String(N.k)){jv.innerHTML=jvSvg(r,nx)+'<p class="jv-t"></p>';jv.dataset.k=N.k}jv.hidden=false;jv.querySelector('.jv-t').textContent=say(nx)+' · '+fmt(Math.max(0,dm))}else jv.hidden=true}
  else{$('nv-ic').innerHTML=icon(null);$('nv-d').textContent=ns?fmt(Math.max(0,(r.ss[j]||0)-N.s)):'';$('nv-r').textContent='도로를 따라 직진'}
