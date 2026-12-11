@@ -142,3 +142,22 @@ for rel in ['life/sms-budget.html', 'life/subsidy.html', 'life/split-bill.html',
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('money link +', rel)
+
+# 칼퇴시계(퇴근 시간 계산기) 연결 (2026-12-11): 급여·근무시간·시계 유입 페이지에서
+LEAVE = ('/life/leave-timer.html', '퇴근 시간 계산기 · 퇴근까지 남은 시간 (칼퇴시계)', '출근 시각만 넣으면 퇴근 카운트다운, 야근 수당·주 52시간까지')
+for rel in ['sheet/parttime-hours.html', 'life/min-wage-2027.html', 'gw-overtime.html', 'clock.html', 'calendar/payday.html', 'calendar/timer.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('leave link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-leavetimer"' in s or ('href="%s"' % LEAVE[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-leavetimer"><h2>오늘 몇 시에 퇴근할까?</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % LEAVE
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        print('leave link: no anchor', rel); continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('leave link +', rel)
