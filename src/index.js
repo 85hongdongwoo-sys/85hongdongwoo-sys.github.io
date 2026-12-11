@@ -52,7 +52,7 @@ function buyGate(req, url) {
 const BOT = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora|pinterest|whatsapp|telegram|lighthouse|headless/i;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const HCV = 'hv110';
+const HCV = 'hv111';
 const SECH = { 'strict-transport-security': 'max-age=31536000; includeSubDomains', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-frame-options': 'SAMEORIGIN' };
 const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', ...SECH, ...extra } });
 const xml = (body) => new Response(body, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
@@ -64,7 +64,7 @@ export default {
     ORIGIN = env.SITE_ORIGIN || url.origin;
     let path = url.pathname.replace(/\/+$/, '') || '/';
 
-    if (url.pathname === '/pi') return pkImg(url, ctx);
+    if (url.pathname === '/pi') return pkImg(url, ctx, env);
     { let cm;
       const H = { layout, html, esc, L };
       if ((cm = url.pathname.match(/^\/(?:(?:ko|ja)\/)?custom\/([a-z0-9-]+)\/order$/)) && req.method === 'POST') { const c = customItem(cm[1]); if (c) { const r = await customOrder(req, env, url, c); if (r && r.go) return Response.redirect(r.go, 303); return customPage('en', c, H, (r && r.err) || 'Something went wrong. Please try again.'); } }

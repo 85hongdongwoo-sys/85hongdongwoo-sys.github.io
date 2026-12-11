@@ -107,12 +107,19 @@ export async function pkWorks(env, ctx) {
   ctx && ctx.waitUntil(caches.default.put(key, r.clone())); return r;
 }
 // ---------- image proxy (allow-listed museum hosts only) ----------
-export async function pkImg(url, ctx) {
+export async function pkImg(url, ctx, env) {
   const u = url.searchParams.get('u') || '';
   let t; try { t = new URL(u); } catch { return new Response('bad', { status: 400 }); }
   if (t.protocol !== 'https:' || !IMG_HOSTS.includes(t.hostname)) return new Response('host', { status: 403 });
   const key = new Request('https://arttripstudio.com/pi?u=' + encodeURIComponent(u));
   const hit = await caches.default.match(key); if (hit) return hit;
+  // the Paris museum server often answers 503 under load: keep a permanent copy of its pictures in KV once fetched
+  const paris = /parismuseescollections\.paris\.fr$/.test(t.hostname) && env && env.VIDS;
+  const kk = paris ? 'pimg:' + t.pathname.slice(-200) : '';
+  if (paris) {
+    const v = await env.VIDS.get(kk, { type: 'arrayBuffer', cacheTtl: 86400 });
+    if (v) { const res = new Response(v, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=2592000', 'access-control-allow-origin': '*' } }); ctx && ctx.waitUntil && ctx.waitUntil(caches.default.put(key, res.clone())); return res; }
+  }
   // museum servers sometimes refuse a burst of requests: retry 429/5xx/network errors, never cache errors
   let r = null;
   for (let i = 0; i < 3; i++) {
@@ -124,7 +131,9 @@ export async function pkImg(url, ctx) {
     if (!retry) break;
   }
   if (!r || !r.ok) return new Response('upstream ' + (r ? r.status : 'error'), { status: 502, headers: { 'cache-control': 'no-store' } });
-  const res = new Response(r.body, { headers: { 'content-type': (r.headers.get('content-type') || 'image/jpeg').replace('pjpeg', 'jpeg'), 'cache-control': 'public, max-age=2592000', 'access-control-allow-origin': '*' } });
+  let body = r.body;
+  if (paris) { const buf = await r.arrayBuffer(); body = buf; if (buf.byteLength > 1000 && buf.byteLength < 3000000) ctx && ctx.waitUntil && ctx.waitUntil(env.VIDS.put(kk, buf).catch(() => {})); }
+  const res = new Response(body, { headers: { 'content-type': (r.headers.get('content-type') || 'image/jpeg').replace('pjpeg', 'jpeg'), 'cache-control': 'public, max-age=2592000', 'access-control-allow-origin': '*' } });
   ctx && ctx.waitUntil && ctx.waitUntil(caches.default.put(key, res.clone()));
   return res;
 }
