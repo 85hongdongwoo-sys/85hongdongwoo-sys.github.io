@@ -113,12 +113,15 @@ export async function pkImg(url, ctx) {
   if (t.protocol !== 'https:' || !IMG_HOSTS.includes(t.hostname)) return new Response('host', { status: 403 });
   const key = new Request('https://arttripstudio.com/pi?u=' + encodeURIComponent(u));
   const hit = await caches.default.match(key); if (hit) return hit;
-  // museum servers sometimes refuse a burst of requests: try up to 3 times before giving up
+  // museum servers sometimes refuse a burst of requests: retry 429/5xx/network errors, never cache errors
   let r = null;
   for (let i = 0; i < 3; i++) {
     if (i) await new Promise((ok) => setTimeout(ok, 400 * i));
-    try { r = await fetch(u, { headers: { 'user-agent': 'ArttripStudio/1.0 (+https://arttripstudio.com)' }, cf: { cacheTtl: 2592000, cacheEverything: true } }); } catch { r = null; }
+    try { r = await fetch(u, { headers: { 'user-agent': 'ArttripStudio/1.0 (+https://arttripstudio.com)' }, cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 2592000, '404': 60, '400-499': 0, '500-599': 0 } } }); } catch { r = null; }
     if (r && r.ok) break;
+    const retry = !r || r.status === 429 || r.status >= 500;
+    if (r && r.body) { try { await r.body.cancel(); } catch {} }
+    if (!retry) break;
   }
   if (!r || !r.ok) return new Response('upstream ' + (r ? r.status : 'error'), { status: 502, headers: { 'cache-control': 'no-store' } });
   const res = new Response(r.body, { headers: { 'content-type': (r.headers.get('content-type') || 'image/jpeg').replace('pjpeg', 'jpeg'), 'cache-control': 'public, max-age=2592000', 'access-control-allow-origin': '*' } });
