@@ -55,6 +55,7 @@ const GROUPS = [
     [['Christmas printables', '크리스마스 인쇄물', 'クリスマスのプリント'], '/christmas'],
     [['New Year 2027', '2027 새해', '2027年 新年'], '/new-year'],
     [['New Year’s Eve party games', '새해 전야 파티 게임', '大晦日のパーティーゲーム'], '/shop/new-years-eve-party-games-printable'],
+    [['New Year’s Eve PowerPoint game show', '새해 파워포인트 게임쇼', '大晦日のパワポゲームショー'], '/shop/new-years-eve-powerpoint-game-show'],
     [['Christmas carols (easy piano)', '캐럴 쉬운 피아노 악보', 'キャロル（やさしいピアノ）'], '/shop/easy-christmas-carols-piano-sheet-music']]],
 ];
 
