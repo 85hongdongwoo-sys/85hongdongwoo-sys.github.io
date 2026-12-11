@@ -36,6 +36,7 @@ const GROUPS = [
   [['Crafters (Cricut · Silhouette)', '크리컷·실루엣 사용자', 'Cricut・シルエット'], [
     [['Print-then-cut stickers', '프린트 후 커팅 스티커', 'プリント＆カット ステッカー'], '/shop/c?q=sticker'],
     [['SVG cut files', 'SVG 커팅 파일', 'SVGカットファイル'], '/shop/winter-christmas-svg-bundle'],
+    [['Valentine clipart (PNG + SVG)', '발렌타인 클립아트 (PNG·SVG)', 'バレンタインのクリップアート（PNG・SVG）'], '/shop/kawaii-valentine-clipart-bundle'],
     [['New Year’s Eve party games', '새해 전야 파티 게임', '大晦日のパーティーゲーム'], '/shop/new-years-eve-party-games-printable']]],
   [['Art lovers & painters', '그림 애호가', 'アート好き'], [
     [['Acrylic paint by numbers', '아크릴 숫자 색칠 도안', 'アクリル数字ぬりえ'], '/shop/c?k=pbn'],
