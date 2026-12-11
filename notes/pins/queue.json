@@ -1,78 +1,6 @@
 {
   "queue": [
     {
-      "book": "winter",
-      "id": "w23",
-      "title": "Big Moose",
-      "fact": "Moose are the largest members of the deer family.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s23",
-      "title": "Astronaut School",
-      "fact": "Astronauts practise spacewalks in giant swimming pools.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u24",
-      "title": "Unicorn Ballet",
-      "fact": "Ballet began in Italy and France more than 400 years ago.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m24",
-      "title": "Hello, Sailboat",
-      "fact": "Sailboats move by catching the wind in their sails.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w24",
-      "title": "Ice Fishing",
-      "fact": "Fish can live under the ice because the water below stays above freezing.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s24",
-      "title": "Star Rider",
-      "fact": "The Sun is a star, and it is the closest star to Earth.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
       "book": "unicorn",
       "id": "u25",
       "title": "Cookie Baking",
@@ -831,6 +759,36 @@
       "book": "mermaid",
       "id": "m23",
       "date": "2026-12-10"
+    },
+    {
+      "book": "winter",
+      "id": "w23",
+      "date": "2026-12-11"
+    },
+    {
+      "book": "space",
+      "id": "s23",
+      "date": "2026-12-11"
+    },
+    {
+      "book": "unicorn",
+      "id": "u24",
+      "date": "2026-12-11"
+    },
+    {
+      "book": "mermaid",
+      "id": "m24",
+      "date": "2026-12-11"
+    },
+    {
+      "book": "winter",
+      "id": "w24",
+      "date": "2026-12-11"
+    },
+    {
+      "book": "space",
+      "id": "s24",
+      "date": "2026-12-11"
     }
   ]
 }
