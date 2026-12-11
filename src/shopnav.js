@@ -46,6 +46,7 @@ const GROUPS = [
     [['Social media templates (edit online)', 'SNS 템플릿 (온라인 편집)', 'SNSテンプレート（オンライン編集）'], '/editor?new=1&size=' + encodeURIComponent('Instagram post 1080×1080')],
     [['Budget & spreadsheets', '가계부·스프레드시트', '家計簿・スプレッドシート'], '/shop/c?k=budget'],
     [['Planners', '플래너', 'プランナー'], '/shop/c?k=planner'],
+    [['ADHD digital planner (GoodNotes)', 'ADHD 디지털 플래너 (굿노트)', 'ADHDデジタルプランナー'], '/shop/2027-adhd-digital-planner-goodnotes'],
     [['Presentation templates (PowerPoint)', '발표 템플릿 (파워포인트)', 'プレゼンテンプレート'], '/shop#ppt']]],
   [['Home, gifts & holidays', '집·선물·명절', '暮らし・ギフト・季節'], [
     [['Wedding invitations & signs', '웨딩 청첩장·사인', 'ウェディング招待状・サイン'], '/shop#wedding'],
