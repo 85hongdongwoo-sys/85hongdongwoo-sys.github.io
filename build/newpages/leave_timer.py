@@ -429,7 +429,7 @@ body = f'''<main class="wrap wide">
 <p class="lt-brand">{logo(30, 1)}칼퇴시계</p>
 <h1><b>퇴근 시간 계산기</b> · 퇴근까지 남은 시간</h1><p class="lead">출근 시각만 넣으면 오늘 몇 시에 퇴근하는지, 퇴근까지 얼마나 남았는지 초 단위로 보여 줘요. 점심시간은 알아서 빼고, 늦게까지 일하면 야근 수당이 얼마인지도 바로 계산해요. 모든 값은 이 기기 안에서만 계산·저장돼요.</p></header>
 <div class="lt">
-<div class="lt-app" id="app">
+<div class="lt-app" id="app" data-tool>
 <section class="lt-box" aria-label="근무 입력">
 <div class="lt-f"><div class="lt-l">빠른 선택 <small>누르면 바로 적용</small></div><div class="lt-pre" id="ltPre">{pre_html}</div></div>
 <div class="lt-f"><label class="lt-l" for="ltStart">출근 시각 <small>정시 출근이 아니어도 OK</small></label>
