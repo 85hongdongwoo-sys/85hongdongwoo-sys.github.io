@@ -1,0 +1,118 @@
+<!--meta {"title": "적금 이자 계산기, 월 30만 원 넣으면 실제 받는 돈", "desc": "적금 이자는 연 이율만 보고 계산하면 생각보다 적게 나와요. 세금 15.4%를 떼고 만기에 손에 쥐는 돈이 얼마인지, 예금과는 왜 다른지 알려 드려요. 글 안 계산기에 금액만 넣어 바로 해 볼 수 있어요.", "h1": "적금 이자 계산기, <b>만기에 손에 쥐는 돈</b>부터 확인하세요", "lead": "연 4% 적금에 2년 동안 매달 30만 원을 넣으면 이자가 얼마일까요? 720만 원의 4%씩 두 해니까 57만 원쯤이라고 생각하기 쉽지만, 실제로 붙는 이자는 30만 원이고 세금을 떼면 25만 원 남짓이에요. 계산기에 내 숫자를 넣어 보고, 왜 그렇게 되는지 함께 볼게요.", "tool": "/sheet/savings.html", "tool_label": "예적금 관리표 엑셀 만들기", "kw": "적금 이자 계산기"} -->
+<section class="card guide">
+<h2>적금 이자 계산기 — 매달 넣는 돈과 이율만 넣어 보세요</h2>
+<p>적금인지 예금인지 고르고 금액, 연 이율, 기간을 넣으면 세전 이자와 세금, 만기 수령액이 바로 나와요. 은행 앱의 ‘예상 이자’와 같은 방식인 단리로 계산해요.</p>
+<div class="td-mini">
+<div class="grid g2">
+<div class="f"><label for="svKind">상품 종류</label><select id="svKind"><option value="s" selected>적금 (매달 같은 돈 넣기)</option><option value="d">예금 (처음에 한 번에 넣기)</option></select></div>
+<div class="f"><label for="svAmt" id="svAmtL">매달 넣는 돈 (원)</label><input id="svAmt" type="text" inputmode="numeric" value="300,000"></div>
+<div class="f"><label for="svRate">연 이율 (%)</label><input id="svRate" type="text" inputmode="decimal" value="4"></div>
+<div class="f"><label for="svMon">기간 (개월)</label><input id="svMon" type="text" inputmode="numeric" value="24"></div>
+<div class="f"><label for="svTax">세금</label><select id="svTax"><option value="0.154" selected>일반과세 15.4%</option><option value="0">비과세 상품 0%</option></select></div>
+</div>
+<div id="svOut" class="out" style="margin-top:12px;word-break:keep-all">숫자를 넣으면 여기에 결과가 나와요.</div>
+</div>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-11-savings-interest-calculator/1.webp" width="672" height="570" loading="lazy" alt="적금 월 30만 원, 연 4%, 24개월을 넣어 세후 이자 253,800원, 만기 수령액 7,453,800원이 나온 계산기 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 원금 720만 원에 세전 이자 30만 원, 세금 46,200원을 빼면 만기에 7,453,800원을 받아요.</figcaption></figure>
+<p class="note">넣은 숫자는 이 화면 안에서만 계산하고 어디로도 보내지 않아요. 세금은 10원 미만을 버리고 계산했어요.</p>
+</section>
+
+<section class="card guide">
+<h2>적금 이자가 생각보다 적은 이유</h2>
+<p>결론부터 말하면, <b>적금은 넣은 돈마다 은행에 머무는 기간이 달라서</b> 그래요. 첫 달에 넣은 돈은 만기까지 꽉 채워 이자를 받지만, 마지막 달에 넣은 돈은 겨우 한 달 치 이자만 받아요.</p>
+<p>월 10만 원, 연 4%, 12개월 적금으로 보면 쉬워요. 10만 원을 한 달 맡기면 이자는 10만 원 × 4% ÷ 12 ≈ 333원이에요. 첫 달 돈은 12개월을 있으니 4,000원, 둘째 달 돈은 11개월이라 약 3,667원… 마지막 달 돈은 약 333원이에요. 이렇게 열두 번을 모두 더하면 26,000원이 돼요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-11-savings-interest-calculator/2.webp" width="816" height="460" loading="lazy" alt="월 10만 원 적금에서 1회차 돈은 12개월치 이자 4,000원, 12회차 돈은 1개월치 이자 333원을 받는다는 막대그래프" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. 막대가 점점 짧아져요. 열두 막대를 다 더한 세전 이자가 26,000원이에요.</figcaption></figure>
+<p>그래서 적금 이자는 한 줄 공식으로 이렇게 써요.</p>
+<ul>
+<li><b>적금 세전 이자</b> = 매달 넣는 돈 × 기간 × (기간 + 1) ÷ 2 × 연 이율 ÷ 12</li>
+<li><b>예금 세전 이자</b> = 맡긴 돈 × 연 이율 × 기간 ÷ 12</li>
+</ul>
+<p>적금 공식에서 ‘기간 × (기간 + 1) ÷ 2’는 1부터 기간까지 더한 값이에요. 12개월이면 78, 24개월이면 300이에요. 결국 같은 연 이율이라도 적금은 원금 전체에 대해 대략 절반 정도의 이자만 붙는다고 기억하면 돼요.</p>
+</section>
+
+<section class="card guide">
+<h2>예금 적금 이자 계산기로 같은 이율 비교해 보기</h2>
+<p>똑같이 연 4%, 24개월, 총 720만 원을 넣는다고 해 볼게요. 한 번에 넣는 예금과 나눠 넣는 적금의 차이는 이만큼이에요.</p>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>넣는 방법</th><th>원금</th><th>세전 이자</th><th>세금 15.4%</th><th>만기 수령액</th></tr></thead><tbody>
+<tr><td>예금 720만 원 한 번에</td><td>7,200,000</td><td>576,000</td><td>88,700</td><td>7,687,300</td></tr>
+<tr><td>적금 월 30만 원씩</td><td>7,200,000</td><td>300,000</td><td>46,200</td><td>7,453,800</td></tr>
+<tr><td>적금 월 30만 원, 연 6%</td><td>7,200,000</td><td>450,000</td><td>69,300</td><td>7,580,700</td></tr>
+</tbody></table></div>
+<p>연 6% 적금이라도 같은 기간 연 4% 예금보다 이자가 적어요. 적금 광고의 높은 금리는 ‘매달 넣은 돈 하나하나에 붙는 금리’라서, 목돈이 이미 있다면 예금이 유리할 때가 많아요. 반대로 목돈이 없고 월급에서 조금씩 모으는 중이라면 적금이 저축 습관을 만드는 데 좋아요.</p>
+<p class="note">세율은 소득세법 제129조(원천징수세율)의 이자소득 14%와 지방세법에 따른 지방소득세 1.4%를 더한 값이에요. 이 글은 세무 상담을 대신하지 않아요.</p>
+</section>
+
+<section class="card guide">
+<h2>계산기와 은행 금액이 조금 다를 때</h2>
+<p>몇십 원에서 몇천 원 차이는 흔해요. 아래 경우를 먼저 살펴보세요.</p>
+<div class="scroll"><table style="min-width:520px"><thead><tr><th>이럴 때</th><th>왜 달라요?</th><th>어떻게 맞춰요?</th></tr></thead><tbody>
+<tr><td>세금이 10~20원 달라요</td><td>은행은 소득세와 지방소득세를 따로 끝자리 정리해요</td><td>대부분 무시해도 되는 차이예요</td></tr>
+<tr><td>자유 적금이에요</td><td>넣은 날짜와 금액이 매번 달라서 공식이 맞지 않아요</td><td>입금 건마다 예금처럼 따로 계산해 더해요</td></tr>
+<tr><td>몇 달 빼먹었어요</td><td>빠진 달만큼 이자가 줄고, 만기가 늦춰지기도 해요</td><td>은행 앱의 예상 이자를 그대로 믿어요</td></tr>
+<tr><td>복리 상품이에요</td><td>이자에 다시 이자가 붙어요</td><td>이 계산기보다 조금 더 받아요</td></tr>
+<tr><td>우대 금리를 받았어요</td><td>조건을 채운 만큼 금리가 올라가요</td><td>최종 적용 금리를 이율 칸에 넣어요</td></tr>
+<tr><td>중도 해지했어요</td><td>약정 금리 대신 낮은 중도 해지 이율이 붙어요</td><td>상품 설명서의 중도 해지 이율을 확인해요</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card guide">
+<h2>여러 통장 이자를 엑셀로 한 번에 관리하는 순서</h2>
+<p>적금 하나, 예금 둘처럼 통장이 늘어나면 만기가 언제인지, 다 합치면 얼마를 받는지 헷갈려요. 홍라이프 ‘예적금 관리표’ 도구는 위 계산과 같은 방식으로 세후 이자와 만기 수령액을 계산하는 엑셀 파일을 만들어 줘요.</p>
+<ol>
+<li class="td-step"><b>관리표 이름과 줄 수를 정해요.</b> 이름은 시트 제목과 파일 이름에 들어가요. 상품 수는 5~300줄 사이로, 지금 통장 수보다 넉넉히 잡아요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-11-savings-interest-calculator/3.webp" width="816" height="222" loading="lazy" alt="예적금 관리표 도구에서 관리표 이름 칸과 상품 수 칸에 번호 표시가 붙은 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. ① 관리표 이름, ② 상품 줄 수를 적어요.</figcaption></figure>
+<ol start="2">
+<li class="td-step"><b>‘예적금 관리표 만들기’를 눌러 파일을 받아요.</b> ‘관리표이름_예적금관리.xlsx’로 저장돼요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-11-savings-interest-calculator/4.webp" width="816" height="412" loading="lazy" alt="만들어지는 파일에 들어가는 열 목록 안내와 예적금 관리표 만들기 버튼에 번호 표시가 붙은 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. ③ 파일에 들어가는 칸 안내, ④ 파일 만들기 버튼이에요.</figcaption></figure>
+<ol start="3">
+<li class="td-step"><b>통장마다 한 줄씩 적어요.</b> 은행, 상품명, 종류(예금·적금), 가입일, 기간(개월), 금액, 연 이율, 과세 여덟 칸만 채우면 돼요. 적금은 금액 칸에 매달 넣는 돈을 적어요.</li>
+<li class="td-step"><b>맨 위 합계와 다음 만기를 확인해요.</b> 총 원금, 총 예상 수령액, 가장 가까운 만기일이 위쪽에 보이고, 만기가 30일 안으로 다가온 줄은 노랗게 표시돼요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-11-savings-interest-calculator/5.webp" width="816" height="330" loading="lazy" alt="예금 1천만 원 연 3.5% 12개월과 적금 월 30만 원 연 4% 24개월을 적은 예적금 관리표 예시" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. 두 줄만 적어도 총 원금 1,720만 원, 총 예상 수령액 17,749,900원, 다음 만기일이 바로 계산돼요.</figcaption></figure>
+<p>관리표의 이자도 단리 기준 예상값이에요. 은행이 알려 준 이자가 따로 있다면 세전 이자 칸에 덮어써서 맞추면 그 줄의 세금과 만기 수령액이 다시 계산돼요.</p>
+<p class="note">도구 기능은 홍라이프 예적금 관리표 화면과 설명을 직접 확인해서 적었어요.</p>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>적금 이자 계산기 엑셀 수식은 어떻게 써요?</summary><p>A1에 매달 넣는 돈, B1에 기간(개월), C1에 연 이율(4%면 0.04)이 있다면 세전 이자는 <code>=A1*B1*(B1+1)/2*C1/12</code>예요. 세금은 <code>=ROUNDDOWN(D1*0.154,-1)</code>처럼 10원 미만을 버리면 은행 금액과 거의 같아요.</p></details>
+<details><summary>연 4% 적금이면 실제로 몇 % 받는 셈이에요?</summary><p>24개월 적금이라면 원금 720만 원에 세전 이자 30만 원이라서, 예금으로 치면 1년에 약 2.08%를 받은 것과 비슷해요. 기간이 길수록 이 비율은 광고 금리의 절반에 가까워져요. 위 계산기 결과에도 함께 보여 드려요.</p></details>
+<details><summary>자유 적금 이자 계산기로도 쓸 수 있나요?</summary><p>매달 금액이 다르면 위 공식이 맞지 않아요. 계산기를 ‘예금’으로 바꾸고, 입금한 돈마다 남은 개월 수를 넣어 따로 계산한 뒤 더하면 대략 맞출 수 있어요.</p></details>
+<details><summary>이자에서 떼는 15.4%는 꼭 내야 하나요?</summary><p>일반 예금·적금 이자에는 소득세 14%와 지방소득세 1.4%가 붙고 은행이 만기 때 미리 떼고 줘요. 법에서 정한 비과세 상품은 예외인데, 가입 조건이 상품마다 달라서 은행에 꼭 확인해야 해요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/sheet/savings.html"><b>예적금 관리표 엑셀</b><span>여러 통장의 세후 이자·만기 수령액·다음 만기를 한 파일로</span></a></li>
+<li><a href="/calendar/dday.html"><b>D-day 계산기</b><span>적금 만기까지 며칠 남았는지 셀 때</span></a></li>
+<li><a href="/calendar/date-add.html"><b>날짜 더하기·빼기</b><span>가입일에서 24개월 뒤 만기일을 구할 때</span></a></li>
+<li><a href="/sheet/household-year.html"><b>연간 가계부 엑셀</b><span>매달 적금으로 빠지는 돈까지 한 해 예산에 넣을 때</span></a></li>
+<li><a href="/sheet/loan-schedule.html"><b>대출 상환 스케줄표 엑셀</b><span>모으는 돈과 갚는 돈을 같이 비교할 때</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=$("svKind"),A=$("svAmt"),R=$("svRate"),M=$("svMon"),T=$("svTax"),O=$("svOut");
+function num(v){var s=String(v||"").replace(/[^0-9.]/g,"");if(s===""||s===".")return null;var n=parseFloat(s);return isFinite(n)?n:null}
+function w(n){return Math.round(n).toLocaleString("ko-KR")+"원"}
+function row(k,v,b){return '<tr><td style="padding:3px 10px 3px 0">'+k+'</td><td style="padding:3px 0;text-align:right'+(b?';font-weight:700':'')+'">'+v+'</td></tr>'}
+function run(){
+ var s=K.value==="s";$("svAmtL").textContent=s?"매달 넣는 돈 (원)":"맡기는 돈 (원)";
+ var a=num(A.value),r=num(R.value),m=num(M.value),t=parseFloat(T.value);
+ if(a===null||r===null||m===null){O.textContent="금액, 연 이율, 기간을 모두 넣으면 결과가 나와요.";return}
+ m=Math.floor(m);
+ if(a<=0||m<1){O.textContent="금액은 0보다 크게, 기간은 1개월 이상으로 넣어 주세요.";return}
+ if(m>600||r>100){O.textContent="기간은 600개월, 연 이율은 100% 안으로 넣어 주세요.";return}
+ var p=s?a*m:a,i=Math.floor(s?a*m*(m+1)/2*r/100/12:a*r/100*m/12),tx=Math.floor(i*t/10)*10,net=i-tx;
+ var eff=p>0?i/p/(m/12)*100:0;
+ var h='<table style="border-collapse:collapse;min-width:0;width:auto">'+row("원금",w(p))+row("세전 이자",w(i))+row("세금 ("+(t?"15.4%":"비과세")+")","− "+w(tx))+row("세후 이자",w(net))+row("만기 수령액",w(p+net),1)+'</table>';
+ if(s)h+='<p style="margin:8px 0 0">예금으로 치면 연 '+(Math.round(eff*100)/100).toLocaleString("ko-KR")+'%를 받는 셈이에요. 첫 달 돈은 '+m+'개월, 마지막 달 돈은 1개월 동안만 이자가 붙기 때문이에요.</p>';
+ else h+='<p style="margin:8px 0 0">'+m+'개월 동안 '+w(a)+'을 맡겨 두는 계산이에요.</p>';
+ O.innerHTML=h;
+}
+function fmt(){var n=num(A.value);if(n!==null)A.value=Math.round(n).toLocaleString("ko-KR")}
+[A,R,M].forEach(function(el){el.addEventListener("input",run)});A.addEventListener("blur",function(){fmt();run()});
+K.addEventListener("change",function(){if(K.value==="d"){A.value="7,200,000"}else{A.value="300,000"}run()});T.addEventListener("change",run);
+run();
+})();
+</script>
