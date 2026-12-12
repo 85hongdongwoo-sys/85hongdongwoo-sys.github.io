@@ -214,6 +214,9 @@ if NEWEND:
         _ws = SMf * (0.3 + (_diff / _diff.max())) + 1e-7; _ws = np.where(SMf > 0.2, _ws, 1e-9)
         ST1, SA1, ST2 = _dabs(_ws, int(os.environ.get('NSTIP', 5000)), 9, 20, 0.9, 1.0, TDET0 + 1.0, THL0 - 1.0, lambda ys, xs: FINT[ys, xs] + _rngd.random(len(ys)) * 0.3, stip=True)
     _hiw = ndimage.gaussian_filter(_hi, 1.0); _hiw = _hiw / (_hiw.max() + 1e-6); _hiw = np.where(_hiw > 0.08, _hiw, 0) + 1e-7
+    if os.environ.get('HLTEX') == '1':   # keep highlight dabs off smooth areas (e.g. a clear sky)
+        _m1 = ndimage.gaussian_filter(_lum, 3); _sd = np.sqrt(np.clip(ndimage.gaussian_filter(_lum ** 2, 3) - _m1 ** 2, 0, None)); _tx = np.clip(_sd / (np.percentile(_sd, 85) + 1e-6), 0, 1) ** 2
+        _hiw = np.where(_tx > 0.35, _hiw * _tx, 0) + 1e-7
     _nh = int(os.environ.get('NHL', 650))
     HT1, HA1, HT2 = _dabs(_hiw, min(_nh, int((_hiw > 1e-6).sum() // 4)), 5, 16, 0.45, 0.9, THL0 + 0.6, TF - 1.2, lambda ys, xs: _lumS[ys, xs] + _rngd.random(len(ys)) * 6)
     print('dab coverage detail', round(float(np.isfinite(DT1).mean()), 3), 'of high-diff', round(float(np.isfinite(DT1)[_diff > np.percentile(_diff, 70)].mean()), 3), 'hl', round(float(np.isfinite(HT1).mean()), 4))
