@@ -1,4 +1,4 @@
-import sys
+import sys, os
 from PIL import Image, ImageDraw, ImageFilter
 from common import BOLD, fit_text
 # usage: thumb_hook.py <sketch frame> <finished frame> <crop x0,y0,x1,y1> "HOOK TEXT" "small name" out.jpg
@@ -16,7 +16,7 @@ d = ImageDraw.Draw(im); d.line([(TW * 0.40, 0), (TW * 0.30, TH)], fill=(255, 255
 w = hook.split(); k = len(w) // 2 + len(w) % 2
 lines = [' '.join(w[:k]), ' '.join(w[k:])] if len(w) > 1 else [hook]
 f = BOLD(min(110, max(56, int(104 * (TW - 140) / max(d.textlength(l, font=BOLD(104)) for l in lines)))))
-y = 30
+y = int(os.environ.get("HOOKY", "30"))
 for i, l in enumerate(lines):
     d.text((60, y), l, font=f, fill=(0, 206, 196) if (i == len(lines) - 1 and len(lines) > 1) else (255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
     y += int(f.size * 1.12)
