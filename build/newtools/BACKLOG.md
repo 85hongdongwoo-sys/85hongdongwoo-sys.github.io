@@ -8,7 +8,7 @@ patch_site.py MOVED 등록(목록·검색·사이트맵), PC·휴대폰 잘림 �
 ## 1일차
 - [x] 칼퇴 타이머 — 출근 시각·근무시간 → 퇴근까지 남은 시간 초 단위, 점심 제외, 야근 수당 미리보기 (/life/leave-timer.html) — 2026-12-11 완료 "칼퇴시계" https://honglife.co.kr/life/leave-timer.html
 <!-- 2026-12-12 사용자 승인: 해외 사이트가 못 하는 '한국 전용' 도구를 먼저 (10곳 분석 실행 목록 7번, Kitshelf 참고). 이름은 '~계산기' 대신 실제 검색 표현으로. -->
-- [ ] 이름 궁합 (획수) — 두 사람 이름 한글 획수로 궁합 점수, 재미용 표시, 결과 카드 저장 (/test/name-match.html)
+- [x] 이름 궁합 (획수) — 두 사람 이름 한글 획수로 궁합 점수, 재미용 표시, 결과 카드 저장 (/test/name-match.html) — 2026-12-12 완료 "콩닥궁합" https://honglife.co.kr/test/name-match.html
 - [ ] 띠 궁합 — 두 사람 출생 연도 → 띠·삼합·원진 설명표, 재미용 표시 (/calendar/tti-match.html)
 - [ ] 예비군 몇 년차 확인 — 전역 연도 → 올해 예비군 년차·훈련 종류·민방위 전환 해 (/calendar/reserve-year.html)
 - [ ] 전세 등기부 위험 확인 — 집값·근저당·보증금 넣으면 깡통전세 위험 비율, 등기부 볼 곳 체크리스트 (법률 자문 아님) (/life/jeonse-risk.html)

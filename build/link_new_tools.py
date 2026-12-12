@@ -161,3 +161,24 @@ for rel in ['sheet/parttime-hours.html', 'life/min-wage-2027.html', 'sheet/payro
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('leave link +', rel)
+
+# 콩닥궁합(이름 궁합 테스트) 연결 (2026-12-12): 궁합·연애·커플·이름 관련 유입 페이지에서
+NAMEM = ('/test/name-match.html', '이름 궁합 테스트 · 획수 계산 과정까지 (콩닥궁합)', '두 이름 한글 획수로 궁합 점수, 숫자 삼각형과 여러 명 순위까지')
+for rel in ['mbti.html', 'test/love-style.html', 'couple-dday.html', 'saju.html', 'test/attachment.html', 'life/baby-name.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('namematch link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-namematch"' in s or ('href="%s"' % NAMEM[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-namematch"><h2>이름으로 보는 궁합도 있어요</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % NAMEM
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        i = s.find('<footer')
+    if i < 0:
+        print('namematch link: no anchor', rel); continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('namematch link +', rel)
