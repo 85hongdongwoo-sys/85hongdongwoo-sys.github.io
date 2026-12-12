@@ -978,18 +978,21 @@ export async function pkPinFeed(env, origin, fmt = 'json', feed = '') {
   const B = { cal: 'Printable Wall Calendars 2027', planner: 'Printable & Digital Planners', prints: 'Masterpiece Art Prints', cards: 'Vintage Art Postcards Printable', pbn: 'Paint by Number Patterns', color: 'Printable Coloring Pages for Kids', kids: 'Printable Coloring Pages for Kids', puz: 'Large Print Puzzles for Seniors', wb: 'Printable Worksheets & Activities', budget: 'Budget Spreadsheets & Planners' };
   const CB = { planners: B.planner, calendars: B.cal, party: 'Party Games & Printables', holiday: 'Party Games & Printables', babyshower: 'Party Games & Printables', wedding: 'Party Games & Printables', ppt: 'Party Games & Printables', svg: 'SVG & Clipart for Crafters', illustrations: 'SVG & Clipart for Crafters', cards: "Valentine's Day Printables", coloring: B.color, puzzles: B.puz, 'paint-by-numbers': B.pbn, originals: 'Printable Wall Art & Patterns', patterns: 'Printable Wall Art & Patterns', music: 'Printable Wall Art & Patterns' };
   const abs = (u) => (u && u[0] === '/' ? origin + u : u);
+  const GEN = (b) => ({ [B.cal]: 'Printable 2027 wall calendar with famous paintings. Instant PDF download in US Letter & A4 — print at home or at a print shop.', [B.planner]: 'Printable planner, instant PDF download. Print at home or use in GoodNotes and other PDF apps.', [B.prints]: 'Printable vintage art prints of famous paintings, one picture per page. Instant PDF download — print at home or at a print shop for affordable wall art.', [B.cards]: 'Printable vintage art postcards with famous paintings. Instant PDF download for journals, scrapbooks, gifts and frames.', [B.color]: 'Printable coloring pages, instant PDF download. Print as many copies as you like at home or in class.', [B.puz]: 'Large print puzzles, printable PDF. Big clear type for seniors and anyone who likes easy-to-read puzzles.', [B.wb]: 'Printable worksheets and activity pages, instant PDF download for home, classroom and homeschool.' }[b] || 'Instant digital download from Arttrip Studio.');
   const cut = (t, n) => (t.length > n ? t.slice(0, t.lastIndexOf(' ', n - 1) > n * 0.6 ? t.lastIndexOf(' ', n - 1) : n - 1) + '…' : t);
   const out = [];
   for (const p of PRODUCTS) {
     if (!p.en || !p.img || !p.slug) continue;
-    out.push({ s: p.slug, t: cut(p.en.name, 100), d: cut(p.en.short || '', 480), img: abs(p.img), link: origin + '/shop/' + p.slug, b: CB[p.cat] || 'Printable Wall Art & Patterns', c: 1 });
+    if (p.cat === 'ppt' && !/game|party|quiz|trivia|new-year|christmas/.test(p.slug)) continue;
+    out.push({ s: p.slug, t: cut(p.en.name, 100), d: cut(p.en.short || GEN(CB[p.cat]), 480), img: abs(p.img), link: origin + '/shop/' + p.slug, b: CB[p.cat] || 'Printable Wall Art & Patterns', c: 1 });
   }
   for (const it of await pkIndex(env)) {
     if (it.h || pkNoindex(it.s) || !it.en) continue;
     let c; try { c = copy(it, 'en'); } catch { continue; }
     const img = pi((it.k !== 'wb' && it.gv) || it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || '');
     if (!img || !c || !c.name) continue;
-    const d = (it.en.short || (Array.isArray(c.body) ? c.body[0] : '') || '').replace(/<[^>]+>/g, '');
+    let d = (it.en.short || (Array.isArray(c.body) ? c.body[0] : '') || '').replace(/<[^>]+>/g, '');
+    if (!d || /undefined|^0 /.test(d)) d = c.name + '. ' + GEN(B[it.k]);
     out.push({ s: it.s, t: cut(c.name, 100), d: cut(d, 480), img: abs(img), link: origin + '/shop/c/' + it.s, b: B[it.k] || 'Printable Wall Art & Patterns', k: it.k });
   }
   if (fmt !== 'rss') return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=600', 'x-robots-tag': 'noindex' } });
