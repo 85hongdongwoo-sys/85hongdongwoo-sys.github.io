@@ -20,6 +20,7 @@ G={
 }
 
 G["cal"]='<rect x="12" y="15" width="32" height="28" rx="4" fill="#fff"/><path d="M12 23h32" stroke="C1" stroke-width="3"/><path d="M20 11v8M36 11v8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><rect x="18" y="28" width="6" height="5" rx="1" fill="C1"/><rect x="25" y="28" width="6" height="5" rx="1" fill="C1"/><rect x="32" y="28" width="6" height="5" rx="1" fill="C1" opacity=".5"/><rect x="18" y="35" width="6" height="5" rx="1" fill="C1" opacity=".5"/>'
+G["pic"]='<rect x="11" y="15" width="34" height="26" rx="4" fill="#fff"/><path d="M14 37l9-10 6 6 5-5 8 9z" fill="C1" opacity=".55"/><circle cx="36" cy="22" r="3.4" fill="#FBBF24"/>'
 G["play"]='<rect x="11" y="15" width="34" height="26" rx="5" fill="#fff"/><path d="M25 22v12l10-6z" fill="C1"/>'
 G["store"]='<path d="M12 22l3-9h26l3 9z" fill="#fff"/><rect x="14" y="24" width="28" height="19" rx="2" fill="#fff"/><rect x="24" y="31" width="8" height="12" fill="C1"/>'
 G["clock"]='<circle cx="25" cy="29" r="15" fill="#fff"/><path d="M25 29V19.5" stroke="C1" stroke-width="3.2" stroke-linecap="round"/><path d="M25 29l6.5 4" stroke="C1" stroke-width="3.2" stroke-linecap="round"/><path d="M42 14l6 6-6 6M36 20h11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -43,11 +44,11 @@ TOOLS = [
  ("한장이력","이력서 한 장으로 깔끔하게","칸만 채우면 한 장짜리 이력서가 완성돼요. PDF·인쇄로 바로.",["알바·경력직 지원","급하게 낼 이력서"],"문서","/doc/resume.html","#8B5CF6","#6D28D9","doc"),
  ("일주노트","내 일주와 성향 풀이","생일을 넣으면 내 일주(日柱)와 성향 풀이를 쉽게 보여줘요.",["내 성향 가볍게 보기","친구와 비교"],"재미","/saju/ilju/","#EC4899","#9D174D","moon"),
 ]
-NEW = [("콩닥궁합","이름 획수로 궁합 점수·계산 과정","/test/name-match.html","#7C3AED","#14286A","heart"),
+NEW = [("픽편집","포토샵 없이 사진 자르기·보정·글자","/image/photo-editor.html","#4F46E5","#14286A","pic"),
+ ("콩닥궁합","이름 획수로 궁합 점수·계산 과정","/test/name-match.html","#7C3AED","#14286A","heart"),
  ("칼퇴시계","퇴근까지 남은 시간·야근 수당","/life/leave-timer.html","#4F46E5","#14286A","clock"),
  ("용돈캐치","돈 버는 앱 11개 비교·수익 계산","/life/money-apps.html","#F59E0B","#B45309","won"),
- ("문자가계부","카드 문자 붙여 넣으면 자동 정리","/life/sms-budget.html","#3182F6","#1D4ED8","doc"),
- ("톡분석기","카톡 단톡방 통계·수다왕","/life/kakao-chat-analysis.html","#FACC15","#CA8A04","text")]
+ ("문자가계부","카드 문자 붙여 넣으면 자동 정리","/life/sms-budget.html","#3182F6","#1D4ED8","doc")]
 
 def card(i, t):
     n, one, d, use, c, u, c1, c2, g = t

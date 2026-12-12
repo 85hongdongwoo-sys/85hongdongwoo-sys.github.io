@@ -182,3 +182,22 @@ for rel in ['test/love-style.html', 'test/attachment.html', 'life/baby-name.html
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('namematch link +', rel)
+
+# 사진 편집기 연결 (2026-12-13): 사진 작업 유입 페이지에서
+PHOTO = ('/image/photo-editor.html', '사진 편집기 — 포토샵 없이 무료로', '자르기·보정·필터·글자·모자이크를 한 화면에서, 워터마크 없이 저장')
+for rel in ['image/resize.html', 'image/compress.html', 'image/remove-bg.html', 'image/mosaic.html', 'image/id-photo.html', 'image/heic-jpg.html', 'image/annotate.html', 'image/psd-viewer.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('photo link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-photoed"' in s or ('href="%s"' % PHOTO[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-photoed"><h2>여러 가지를 한 번에 고치려면</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % PHOTO
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('photo link +', rel)
