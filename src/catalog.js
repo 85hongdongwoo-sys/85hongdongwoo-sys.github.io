@@ -974,7 +974,7 @@ export async function pkSlides(lang, env) {
 }
 
 // Pin feed for Pinterest bulk publishing: indexable products with title, description, image and board
-export async function pkPinFeed(env, origin) {
+export async function pkPinFeed(env, origin, fmt = 'json', feed = '') {
   const B = { cal: 'Printable Wall Calendars 2027', planner: 'Printable & Digital Planners', prints: 'Masterpiece Art Prints', cards: 'Vintage Art Postcards Printable', pbn: 'Paint by Number Patterns', color: 'Printable Coloring Pages for Kids', kids: 'Printable Coloring Pages for Kids', puz: 'Large Print Puzzles for Seniors', wb: 'Printable Worksheets & Activities', budget: 'Budget Spreadsheets & Planners' };
   const CB = { planners: B.planner, calendars: B.cal, party: 'Party Games & Printables', holiday: 'Party Games & Printables', babyshower: 'Party Games & Printables', wedding: 'Party Games & Printables', ppt: 'Party Games & Printables', svg: 'SVG & Clipart for Crafters', illustrations: 'SVG & Clipart for Crafters', cards: "Valentine's Day Printables", coloring: B.color, puzzles: B.puz, 'paint-by-numbers': B.pbn, originals: 'Printable Wall Art & Patterns', patterns: 'Printable Wall Art & Patterns', music: 'Printable Wall Art & Patterns' };
   const abs = (u) => (u && u[0] === '/' ? origin + u : u);
@@ -992,5 +992,13 @@ export async function pkPinFeed(env, origin) {
     const d = (it.en.short || (Array.isArray(c.body) ? c.body[0] : '') || '').replace(/<[^>]+>/g, '');
     out.push({ s: it.s, t: cut(c.name, 100), d: cut(d, 480), img: abs(img), link: origin + '/shop/c/' + it.s, b: B[it.k] || 'Printable Wall Art & Patterns', k: it.k });
   }
-  return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=600', 'x-robots-tag': 'noindex' } });
+  if (fmt !== 'rss') return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=600', 'x-robots-tag': 'noindex' } });
+  // RSS per board for Pinterest auto-publish (Settings > Bulk create Pins > Auto-publish)
+  const FB = { calendars: B.cal, planners: B.planner, prints: B.prints, postcards: B.cards, pbn: B.pbn, coloring: B.color, puzzles: B.puz, worksheets: B.wb, budget: B.budget, party: 'Party Games & Printables', clipart: 'SVG & Clipart for Crafters', valentine: "Valentine's Day Printables", wallart: 'Printable Wall Art & Patterns' };
+  const board = FB[feed]; if (!board) return new Response('not found', { status: 404 });
+  const x = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const list = out.filter((o) => o.b === board);
+  const t0 = Date.UTC(2026, 11, 12);
+  const items = list.map((o, i) => `<item><title>${x(o.t)}</title><link>${x(o.link + '?utm_source=pinterest&utm_medium=social&utm_campaign=autopin')}</link><guid isPermaLink="false">arttrip-${x(o.s)}</guid><pubDate>${new Date(t0 - i * 3600000).toUTCString()}</pubDate><description>${x(o.d)}</description><enclosure url="${x(o.img)}" type="image/jpeg" length="0"/><media:content url="${x(o.img)}" medium="image"/></item>`).join('');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Arttrip Studio — ${x(board)}</title><link>${origin}/shop</link><description>${x(board)} from Arttrip Studio</description>${items}</channel></rss>`, { headers: { 'content-type': 'application/rss+xml; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-robots-tag': 'noindex' } });
 }
