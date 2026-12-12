@@ -94,6 +94,8 @@ jobs:
         run: |
           git fetch -q --depth 1 origin data-sim && git show FETCH_HEAD:sim.json > /tmp/sim.json || echo "no sim data"
           python3 build/patch_simgate.py _site /tmp/sim.json
+      - name: RSS 새로 쓰기 (사이트맵 최근 수정 150쪽, 네이버 수집용)
+        run: python3 build/patch_rss.py _site || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
