@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'">
+<title>집중시계 — 기록·설정</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="settings.css"></head>
+<body>
+<header class="hd"><img src="icon.png" width="32" height="32" alt=""><div class="t"><b>집중시계</b><small id="now"></small></div></header>
+<main>
+<section class="stat"><div class="kv"><div><span>오늘 집중</span><b id="sN">0회</b></div><div><span>오늘 집중 시간</span><b id="sM">0분</b></div><div><span>목표</span><b id="sG">0%</b></div></div>
+<div class="goal"><i id="gBar"></i></div>
+<h3>최근 7일 <small id="wk"></small></h3><svg id="chart" viewBox="0 0 340 120" role="img" aria-label="최근 7일 집중 시간"></svg>
+<div id="tasks"></div></section>
+<section><h3>지금 하는 일 <small>오늘 기록에 일별로 모아 줘요</small></h3><input class="inp" id="task" maxlength="40" placeholder="예: 영어 단어, 보고서 쓰기"></section>
+<section><h3>시간 정하기</h3><div class="pre" id="pre"></div>
+<div class="row"><label class="num">집중<input class="inp" type="number" id="focus" min="1" max="180">분</label><label class="num">짧은 휴식<input class="inp" type="number" id="short" min="1" max="60">분</label></div>
+<div class="row"><label class="num">긴 휴식<input class="inp" type="number" id="long" min="1" max="90">분</label><label class="num">긴 휴식은 집중<input class="inp" type="number" id="every" min="2" max="10">번마다</label></div>
+<label class="sw">끝나면 다음 것 바로 시작<input type="checkbox" id="autoNext"></label>
+<label class="sw">하루 목표 (집중 횟수)<input class="inp" type="number" id="goal" min="1" max="30" style="width:70px"></label></section>
+<section><h3>소리·모양</h3>
+<label class="sw">끝날 때 소리<input type="checkbox" id="sound"></label>
+<label class="sw">소리 크기<span class="row" style="margin:0"><input type="range" id="volume" min="0" max="100" step="5"><button class="btn" id="test">들어 보기</button></span></label>
+<div class="seg" id="theme"><button data-v="navy">남색</button><button data-v="violet">보라</button><button data-v="white">흰색</button></div>
+<label class="sw">투명도<input type="range" id="opacity" min="40" max="100" step="5"></label>
+<label class="sw">항상 위에 두기<input type="checkbox" id="top"></label>
+<label class="sw"><span>단축키 Ctrl+Alt+P<small>어디서든 시작·멈춤</small></span><input type="checkbox" id="hotkeys"></label>
+<label class="sw">윈도우 시작할 때 실행<input type="checkbox" id="startup"></label>
+<div class="row"><button class="btn" id="pos">시계 위치 처음으로</button><button class="btn" id="resetAll">↺ 설정 기본값으로</button><button class="btn" id="clearLog">기록 지우기</button></div></section>
+<a class="tip" id="site">⏱ 브라우저에서 바로 쓰는 뽀모도로 타이머 → 홍라이프</a>
+<div class="upd" id="upd" hidden></div><a class="tip" id="tip" hidden></a>
+<p class="foot"><span id="ver"></span> · 기록은 이 PC에만 저장돼요.</p>
+</main>
+<script src="common.js"></script><script src="sound.js"></script><script src="settings.js"></script></body></html>

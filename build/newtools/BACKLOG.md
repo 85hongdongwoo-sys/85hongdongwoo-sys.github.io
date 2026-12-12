@@ -33,3 +33,5 @@ patch_site.py MOVED 등록(목록·검색·사이트맵), PC·휴대폰 잘림 �
 
 ## 사용자 요청
 - [x] 바탕화면 포스트잇 메모 프로그램(윈도우 설치 파일, 1.1.0: 비밀번호 잠금·체크 줄·자동 정렬·어두운 테마) — 2026-12-13 완료 "딱붙메모" https://honglife.co.kr/life/sticky-memo.html (앱 소스 build/apps/ddakbut-memo, 설치 파일 overlay/download)
+
+- [x] PC 프로그램 5종(사용자 요청) — 2026-12-13 칼퇴시계 PC /life/leave-widget.html · 디데이판 /calendar/dday-widget.html · 복사함 /text/clipboard-history.html · 집중시계 /calendar/focus-timer.html · 착캡처 /image/screen-capture.html, 홈에 "⬇ PC 프로그램" 칸

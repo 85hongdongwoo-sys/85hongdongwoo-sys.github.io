@@ -687,9 +687,16 @@ MOVED = [('driver', '/driver/', '드라이버 다운로드 모음', '프린터·
          ('image', '/image/photo-editor.html', '사진 편집기 (포토샵 없이 무료 사진 편집)', '자르기·보정·필터·글자·모자이크·그리기, 설치·로그인·워터마크 없이 저장', '사진 편집 사진 편집 사이트 사진 편집 프로그램 무료 포토샵 무료 포토샵 온라인 무료 사진 편집기 온라인 사진 보정 사진 자르기 사진에 글자 넣기 사진 필터 사진 밝기 조절 사진 모자이크 워터마크 없는 사진 편집 photo editor', '이미지·디자인'),
          ('life', '/life/money-apps.html', '돈 버는 앱 추천 · 앱테크 월 수익 계산기', '걷기·퀴즈·설문·챌린지 앱 11개 비교 + 한 달 예상 수익 계산', '돈 버는 앱 돈버는앱 앱테크 앱테크 추천 돈 버는 어플 현금 출금 앱 만보기 앱 캐시워크 토스 만보기 설문조사 앱 패널파워 챌린저스 마이비 리워드 앱 부업 앱 용돈 버는 앱 2026 앱테크 순위', '생활·행정'),
          ('life', '/life/leave-timer.html', '퇴근 시간 계산기 · 퇴근까지 남은 시간 (칼퇴시계)', '출근 시각만 넣으면 퇴근 시각·남은 시간 카운트다운 + 야근 수당·주 52시간 기록', '퇴근 시간 계산기 퇴근까지 남은 시간 퇴근 타이머 퇴근 카운트다운 칼퇴 칼퇴시계 퇴근 시간 계산 출퇴근 시간 계산기 근무시간 계산기 야근 수당 계산기 연장근로수당 계산기 야간수당 점심시간 제외 주 52시간 계산 반차 퇴근 시간', '생활·행정'),
+         ('image', '/image/screen-capture.html', '캡처 프로그램 무료 다운로드 (착캡처)', '단축키로 영역 캡처 → 화살표·번호·글자·모자이크 → 복사·저장, 윈도우용', '캡처 프로그램 캡쳐 프로그램 화면 캡처 화면 캡쳐 프로그램 무료 캡쳐 프로그램 스크린샷 프로그램 캡처 모자이크 캡처 화살표 영역 캡처 전체 화면 캡처 착캡처', '이미지·디자인'),
+         ('text', '/text/clipboard-history.html', '클립보드 히스토리 프로그램 (복사함)', '복사한 글을 모아 두었다가 단축키로 다시 붙여 넣기, 검색·★ 고정, 윈도우용', '클립보드 히스토리 클립보드 기록 클립보드 기록 보기 복사 기록 복사한 글 다시 붙여넣기 클립보드 관리 프로그램 복사함', '텍스트'),
+         ('life', '/life/leave-widget.html', '퇴근 시간 위젯 PC (칼퇴시계 PC)', '바탕화면 구석에 퇴근까지 남은 시간 카운트다운, 퇴근 전 알림, 윈도우용', '퇴근 시간 위젯 퇴근 위젯 퇴근 카운트다운 퇴근 시계 바탕화면 시계 위젯 칼퇴시계 PC 퇴근 알림', '생활·행정'),
+         ('calendar', '/calendar/dday-widget.html', '디데이 위젯 PC (디데이판)', '시험·여행·기념일 디데이 여러 개를 바탕화면에, 100일째·매년 생일, 윈도우용', '디데이 위젯 디데이 위젯 pc 바탕화면 디데이 윈도우 바탕화면 디데이 위젯 디데이 프로그램 디데이판', '날짜·달력'),
+         ('calendar', '/calendar/focus-timer.html', '뽀모도로 타이머 PC (집중시계)', '25분 집중·5분 휴식 바탕화면 미니 타이머, 하루·7일 집중 기록, 윈도우용', '뽀모도로 타이머 pc 뽀모도로 프로그램 뽀모도로 타이머 프로그램 집중 타이머 공부 타이머 pc 집중시계', '날짜·달력'),
          ('life', '/life/sticky-memo.html', '바탕화면 메모 프로그램 무료 다운로드 (딱붙메모)', '윈도우 바탕화면에 포스트잇처럼 붙이는 메모 · 자동 저장·항상 위·투명도·휴지통·백업', '메모 프로그램 포스트잇 프로그램 바탕화면 메모 바탕화면 메모장 바탕화면 포스트잇 스티커 메모 윈도우 메모장 컴퓨터 메모장 바탕화면 메모 프로그램 포스트잇 메모 메모장 다운로드 딱붙메모', '생활·행정'),
          ('test', '/test/name-match.html', '이름 궁합 테스트 · 획수 계산 과정까지 (콩닥궁합)', '두 이름 한글 획수로 궁합 점수 + 숫자 삼각형 계산 과정, 순서 바꾼 점수·여러 명 순위', '이름 궁합 이름궁합 이름 궁합 테스트 이름궁합 테스트 이름 궁합 계산기 이름 궁합 보기 이름 획수 궁합 이름 궁합 획수 이름 궁합 계산법 이름 궁합 하는 법 이름 궁합 100 커플 궁합 연애 궁합 친구 궁합 콩닥궁합 이름점', '심리 테스트'),
          ('life', '/life/apt-price.html', '서울 아파트 실거래가 지도', '서울 25개 구 아파트 매매 실거래가를 지도·단지별 목록으로 — 거래가·평형·층·거래내역', '아파트 실거래가 서울 아파트 실거래가 아파트 매매가 실거래가 조회 아파트 시세 아파트 거래가 국토부 실거래가 아파트 실거래가 지도 아파트값 부동산 실거래', '생활·행정')]
+# 윈도우용 설치 프로그램(⬇ PC 표시)
+PC_APPS = {'/life/sticky-memo.html', '/image/screen-capture.html', '/text/clipboard-history.html', '/life/leave-widget.html', '/calendar/dday-widget.html', '/calendar/focus-timer.html'}
 for cat, u, n, d, kw, cn in MOVED:
     p = os.path.join(root, cat, 'index.html')
     if os.path.exists(p):
@@ -698,8 +705,9 @@ for cat, u, n, d, kw, cn in MOVED:
             art = {'/design/room-3d.html': 'room3d', '/life/route-navi.html': 'bus', '/drive/bus-share.html': 'bus', '/life/toilet.html': 'life', '/life/air-quality.html': 'life'}.get(u)
             if not art:
                 art = next((k for k, rx in KW if re.search(rx, n) and os.path.exists(os.path.join(root, 'assets/art/hl', f'cs-{k}.svg'))), cat)
+            _pcb = ' <em style="font-style:normal;font-size:11px;font-weight:800;color:#3730A3;background:#EEF2FF;border-radius:6px;padding:1px 6px;vertical-align:2px">⬇ PC</em>' if u in PC_APPS else ''
             li = (f'<li><a href="{u}"><i class="th"><img src="/assets/art/hl/cs-{art}.svg" alt="" width="200" height="140" loading="lazy"></i>'
-                  f'<img class="pg" src="/assets/art/hl/pg-{cat}.svg" alt="" width="26" height="26" loading="lazy"><b>{n}</b><span>{d}</span></a></li>')
+                  f'<img class="pg" src="/assets/art/hl/pg-{cat}.svg" alt="" width="26" height="26" loading="lazy"><b>{n}{_pcb}</b><span>{d}</span></a></li>')
             s2 = re.sub(r'(<ul class="tlist[^"]*">)', lambda m: m.group(1) + li, s, count=1)
             if s2 != s:
                 open(p, 'w', encoding='utf-8').write(s2); print('hub +', u)

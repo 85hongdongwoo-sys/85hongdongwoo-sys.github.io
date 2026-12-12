@@ -241,3 +241,31 @@ for rel in ['life/online-notepad.html', 'life/leave-timer.html', 'life/focus-loc
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('sticky link +', rel)
+
+# 윈도우용 PC 프로그램 5종 연결 (2026-12-13): 같은 기능의 웹 도구 페이지에서 "PC에 설치해서 쓰기"
+PCLINK = [
+ ('/image/screen-capture.html', '캡처 프로그램 무료 다운로드 (착캡처) ⬇ PC', '단축키로 찍고 화살표·번호·모자이크 넣어 바로 복사', ['image/annotate.html', 'image/screenshot-beautify.html', 'image/scroll-stitch.html']),
+ ('/text/clipboard-history.html', '클립보드 히스토리 프로그램 (복사함) ⬇ PC', '복사한 글을 모아 두고 단축키로 다시 붙여 넣기', ['text/char-count.html', 'life/online-notepad.html']),
+ ('/life/leave-widget.html', '퇴근 시간 위젯 PC (칼퇴시계 PC) ⬇ PC', '바탕화면 구석에 퇴근 카운트다운', ['life/leave-timer.html']),
+ ('/calendar/dday-widget.html', '디데이 위젯 PC (디데이판) ⬇ PC', '디데이 여러 개를 바탕화면에 띄워 두기', ['calendar/dday.html', 'couple-dday.html', 'calendar/exam-dday.html']),
+ ('/calendar/focus-timer.html', '뽀모도로 타이머 PC (집중시계) ⬇ PC', '바탕화면 미니 타이머와 하루 집중 기록', ['calendar/pomodoro.html', 'life/focus-lock.html', 'calendar/timer.html']),
+]
+for url, title, line, rels in PCLINK:
+    for rel in rels:
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            print('pc link: missing', rel); continue
+        s = open(p, encoding='utf-8').read()
+        if ('href="%s"' % url) in s:
+            continue
+        block = '<section class="card rel" id="hl-pc-%s"><h2>PC에 설치해서 쓰기</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % (url.split('/')[-1].replace('.html', ''), url, title, line)
+        i = s.find('<section class="card rel"')
+        if i < 0:
+            i = s.rfind('</main>')
+        if i < 0:
+            i = s.find('<footer')
+        if i < 0:
+            print('pc link: no anchor', rel); continue
+        s = s[:i] + block + s[i:]
+        open(p, 'w', encoding='utf-8').write(s)
+        print('pc link +', rel)

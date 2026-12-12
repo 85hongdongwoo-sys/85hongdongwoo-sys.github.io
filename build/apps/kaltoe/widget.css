@@ -1,0 +1,19 @@
+html,body{background:transparent}
+.card{position:absolute;inset:6px;border-radius:18px;padding:12px 14px 10px;color:#fff;background:linear-gradient(140deg,#14286A,#2B4BC4 58%,#6D4AEF);box-shadow:0 6px 18px rgba(15,23,42,.35);display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.card.white{background:#fff;color:#0F172A;box-shadow:0 6px 18px rgba(15,23,42,.22),0 0 0 1px rgba(15,23,42,.08)}
+.card.violet{background:linear-gradient(140deg,#4F46E5,#7C3AED)}
+.card.over{background:linear-gradient(140deg,#312E81,#5B21B6 60%,#7C3AED)}
+.card.white.over{background:#F5F3FF}
+.top{display:flex;align-items:center;gap:6px;font-size:13px}.top b{font-weight:800}
+.top #badge{font-size:11px;background:rgba(255,255,255,.18);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.white .top #badge{background:#EEF2FF;color:#3730A3}
+.acts{margin-left:auto;display:flex;gap:2px;opacity:.45;transition:opacity .15s}
+.acts:hover{opacity:1}
+.acts button{width:24px;height:22px;border:0;border-radius:6px;background:rgba(255,255,255,.16);color:inherit;font-size:12px;cursor:pointer;padding:0}
+.white .acts button{background:#F1F4F9}
+.acts button.on{background:rgba(255,255,255,.38)}.white .acts button.on{background:#C7D2FE}
+.big{font-size:38px;font-weight:900;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:7px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}.white .track{background:#E8ECF4}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#93C5FD,#fff);transition:width .4s}
+.white .track i{background:linear-gradient(90deg,#3182F6,#4F46E5)}
+.bot{display:flex;justify-content:space-between;font-size:12px;opacity:.9;font-variant-numeric:tabular-nums}

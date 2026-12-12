@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'">
+<title>착캡처 — 설정</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="settings.css"></head>
+<body>
+<header class="hd"><img src="icon.png" width="32" height="32" alt=""><div class="t"><b>착캡처</b><small>단축키 한 번으로 찍고 바로 표시</small></div></header>
+<main>
+<section class="big"><button class="btn vi" id="cap">＋ 영역 캡처</button><button class="btn" id="full">전체 화면</button></section>
+<section><h3>단축키</h3>
+<label class="sw">영역 캡처<select id="hotkey" class="inp"><option value="CommandOrControl+Alt+S">Ctrl+Alt+S</option><option value="CommandOrControl+Shift+S">Ctrl+Shift+S (일부 프로그램의 다른 이름으로 저장과 겹쳐요)</option><option value="CommandOrControl+Shift+A">Ctrl+Shift+A</option><option value="PrintScreen">PrtSc (Print Screen)</option><option value="Alt+PrintScreen">Alt+PrtSc</option><option value="">쓰지 않기</option></select></label>
+<label class="sw">전체 화면 캡처<select id="hotkeyFull" class="inp"><option value="CommandOrControl+Alt+F">Ctrl+Alt+F</option><option value="CommandOrControl+Shift+F">Ctrl+Shift+F</option><option value="CommandOrControl+PrintScreen">Ctrl+PrtSc</option><option value="">쓰지 않기</option></select></label>
+<p class="note" id="hkNote">PrtSc를 고르면 윈도우 기본 캡처 도구 대신 착캡처가 떠요. 안 되면 윈도우 설정 › 접근성 › 키보드에서 "Print Screen 키로 화면 캡처 열기"를 꺼 주세요.</p></section>
+<section><h3>찍은 다음에</h3>
+<div class="seg" id="after"><button data-v="editor">표시 창 열기</button><button data-v="copy">복사만</button><button data-v="save">바로 저장</button></div>
+<label class="sw">찍자마자 클립보드에 복사<input type="checkbox" id="autoCopy"></label>
+<label class="sw">저장 형식<select id="format" class="inp"><option value="png">PNG (선명, 기본)</option><option value="jpg">JPG (용량 작게)</option></select></label>
+<label class="sw">찍기 전 기다리기<select id="delay" class="inp"><option value="0">바로</option><option value="3">3초</option><option value="5">5초</option><option value="10">10초</option></select></label></section>
+<section><h3>저장 폴더</h3><p class="dir" id="dir"></p><div class="row"><button class="btn" id="pick">폴더 바꾸기</button><button class="btn" id="open">폴더 열기</button><button class="btn" id="def">기본 폴더로</button></div></section>
+<section><h3>최근에 저장한 그림</h3><ul id="recent"></ul></section>
+<section><label class="sw">윈도우 시작할 때 실행<input type="checkbox" id="startup"></label></section>
+<a class="tip" id="site">🖼 캡처에 배경·창 틀 꾸미기, 긴 캡처 합치기 → 홍라이프 이미지 도구</a>
+<div class="upd" id="upd" hidden></div><a class="tip" id="tip" hidden></a>
+<p class="foot"><span id="ver"></span> · 찍은 화면은 이 PC에만 저장돼요. 인터넷으로 보내지 않아요.</p>
+</main>
+<script src="common.js"></script><script src="settings.js"></script></body></html>

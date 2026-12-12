@@ -98,6 +98,12 @@ CSS = r'''<style>
 .sm-ex{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:10px 0}.sm-ex table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
 .sm-ex th,.sm-ex td{padding:9px 10px;border-bottom:1px solid #EEF1F6;text-align:left}.sm-ex thead th{background:#F7F9FC;font-size:12.5px;color:var(--mut)}.sm-ex tr:last-child>*{border-bottom:0}
 .sm-sha{font-size:12px;color:var(--mut);overflow-wrap:anywhere;margin:8px 0 0}
+
+.sm-mob{display:none;grid-column:1/-1;background:rgba(255,255,255,.14);border-radius:14px;padding:14px;font-size:14px;line-height:1.6}
+.is-mobile .sm-mob{display:block}.is-mobile .sm-pc{display:none!important}
+.sm-mob b{display:block;font-size:15.5px;margin-bottom:4px}.sm-mob .sm-btns{margin-top:10px}
+.sm-copy{border:0;cursor:pointer;font:inherit}
+.sm-pcb{display:inline-block;font-size:11px;font-weight:800;color:#3730A3;background:#EEF2FF;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
 @media(max-width:900px){.sm-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-two{grid-template-columns:1fr}}
 @media(max-width:560px){.sm-dl{padding:18px;grid-template-columns:1fr}.sm-dl img{width:56px;height:56px}.sm-feat{grid-template-columns:1fr 1fr}.sm-steps{grid-template-columns:1fr}.sm-box{padding:16px}.sm-alt{flex:1 1 100%}}
 </style>'''
@@ -106,14 +112,17 @@ steps_html = ''.join(f'<li><b>{E(a)}</b>{E(b)}</li>' for a, b in STEPS)
 keys_html = ''.join(f'<tr><th scope="row"><kbd>{E(k)}</kbd></th><td>{E(v)}</td></tr>' for k, v in KEYS)
 ex_html = ''.join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td><td>{E(c)}</td></tr>' for a, b, c in EX)
 dl_attr = f'href="{EXE}" download onclick="try{{gtag(\'event\',\'file_download\',{{file_name:\'ddakbut-memo-setup-{VER}.exe\'}})}}catch(e){{}}"'
-body = f'''<main class="wrap wide">
+body = f'''<script>try{{if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))document.documentElement.classList.add('is-mobile')}}catch(e){{}}</script>
+<main class="wrap wide">
 <header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/life/">생활·행정</a> › 바탕화면 메모 프로그램</p>
-<p class="sm-brand">{LOGO.format(s=30, r=9)}딱붙메모</p>
+<p class="sm-brand">{LOGO.format(s=30, r=9)}딱붙메모<span class="sm-pcb">⬇ PC</span></p>
 <h1><b>바탕화면 메모 프로그램</b> · 포스트잇처럼 붙여 두기</h1><p class="lead">윈도우 바탕화면에 포스트잇을 붙이듯 메모를 띄워 두는 무료 프로그램이에요. 적으면 바로 저장되고, 색·투명도·항상 위·비밀번호 잠금을 메모마다 고를 수 있어요. 가입 없이 쓰고, 메모는 내 PC에만 남아요.</p></header>
 <div class="sm">
 <section class="sm-dl" id="download" aria-label="다운로드">
 {LOGO.format(s=72, r=18)}<div><h2>딱붙메모 {E(VER)} 무료 다운로드</h2><p>윈도우 10·11 (64비트) · 설치 파일 {MB} · 관리자 권한 없이 설치</p></div>
-<div class="sm-btns"><a class="sm-go" {dl_attr}>⬇ 윈도우용 무료 다운로드 <small>{MB}</small></a><a class="sm-alt" href="/life/online-notepad.html">맥·휴대폰은 웹 메모장으로 ›</a></div>
+<div class="sm-mob"><b>📱 휴대폰에서는 설치 파일을 쓸 수 없어요</b>설치 없이 쓰는 온라인 메모장을 열고, 브라우저 메뉴의 "홈 화면에 추가"를 누르면 앱처럼 열려요. PC에서 받으려면 이 페이지 링크를 PC로 보내세요.
+<div class="sm-btns"><a class="sm-go" href="/life/online-notepad.html">온라인 메모장 열기</a><button type="button" class="sm-alt sm-copy" onclick="try{{navigator.clipboard.writeText(location.href.split('#')[0]);this.textContent='링크를 복사했어요'}}catch(e){{}}">PC로 보낼 링크 복사</button></div></div>
+<div class="sm-btns sm-pc"><a class="sm-go" {dl_attr}>⬇ 윈도우용 무료 다운로드 <small>{MB}</small></a><a class="sm-alt" href="/life/online-notepad.html">맥·휴대폰은 웹 메모장으로 ›</a></div>
 <div class="sm-meta"><span>버전 {E(VER)}</span><span>{E(UPD)} 업데이트</span><span>가입·결제 없음</span><span>메모 위 광고 창 없음</span><span>메모는 내 PC에만 저장</span></div>
 </section>
 <figure class="sm-shot"><img src="/assets/app/sticky-memo/shot.png" width="1200" height="640" alt="윈도우 바탕화면에 노랑·하늘·분홍·남색 메모 네 개와 메모 목록 창을 띄운 딱붙메모 화면" loading="eager"><figcaption>바탕화면에 메모를 원하는 만큼 띄우고, 오른쪽 메모 목록에서 찾고 숨기고 정리해요. (실제 프로그램 화면)</figcaption></figure>

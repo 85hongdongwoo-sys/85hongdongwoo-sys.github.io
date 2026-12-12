@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'">
+<title>복사함</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header class="hd drag"><img src="icon.png" width="26" height="26" alt=""><div class="t"><b>복사함</b><small id="cnt"></small></div>
+<button class="x" id="bStay" title="창 고정 (다른 곳을 눌러도 안 닫혀요)" aria-label="창 고정">📌</button><button class="x" id="bSet" title="설정" aria-label="설정">⚙</button><button class="x" id="bX" title="닫기 (Esc)" aria-label="닫기">✕</button></header>
+<div class="bar"><input id="q" class="inp" type="search" placeholder="검색 (↑↓ 고르고 Enter)" aria-label="복사한 글 검색" autocomplete="off">
+<div class="tabs"><button data-f="all" class="on">전체</button><button data-f="pin">★ 고정</button></div></div>
+<div class="paused" id="paused" hidden></div>
+<ul id="list" role="listbox" aria-label="복사한 글"></ul>
+<footer><span id="hint">Enter 붙여 넣기 · Shift+Enter 복사만 · Alt+1~9 바로 고르기</span></footer>
+<div class="panel" id="panel" hidden><div class="pin">
+<h3>설정 <button class="btn" id="pClose">닫기</button></h3>
+<label class="sw">꺼내는 단축키<select id="hotkey" class="inp"><option value="CommandOrControl+Alt+V">Ctrl+Alt+V</option><option value="CommandOrControl+Shift+V">Ctrl+Shift+V (일부 프로그램의 '서식 없이 붙여 넣기'와 겹쳐요)</option><option value="CommandOrControl+Shift+Space">Ctrl+Shift+Space</option><option value="Alt+V">Alt+V</option></select></label>
+<label class="sw"><span>고르면 바로 붙여 넣기<small>단축키로 열었을 때만 동작해요. 끄면 복사만 해요</small></span><input type="checkbox" id="autoPaste"></label>
+<label class="sw">기록 개수<select id="max" class="inp"><option value="30">30개</option><option value="50">50개</option><option value="100">100개</option><option value="200">200개</option><option value="500">500개</option></select></label>
+<label class="sw"><span>컴퓨터를 꺼도 기록 남기기<small>끄면 프로그램을 끌 때 기록이 사라져요 (★ 고정 포함)</small></span><input type="checkbox" id="persist"></label>
+<label class="sw"><span>주민번호·카드번호는 기록 안 함<small>그런 모양의 숫자가 들어간 글은 건너뛰어요</small></span><input type="checkbox" id="privacy"></label>
+<label class="sw">윈도우 시작할 때 실행<input type="checkbox" id="startup"></label>
+<div class="row"><button class="btn" id="pause">⏸ 10분 멈추기</button><button class="btn" id="clear">기록 지우기 (★ 빼고)</button></div>
+<a class="tip" id="site">🔤 복사한 글 글자 수·바이트 세기 → 홍라이프 글자 수 세기</a>
+<div class="upd" id="upd" hidden></div><a class="tip" id="tip" hidden></a>
+<p class="foot"><span id="ver"></span> · 기록은 이 PC에만 저장돼요. 인터넷으로 보내지 않아요.</p></div></div>
+<div class="panel" id="editp" hidden><div class="pin"><h3>글 고치기</h3><textarea id="etext" class="inp"></textarea><div class="row"><button class="btn pri" id="eSave">저장</button><button class="btn" id="eCancel">취소</button></div></div></div>
+<script src="common.js"></script><script src="popup.js"></script></body></html>

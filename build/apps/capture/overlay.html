@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>착캡처 영역 고르기</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;cursor:crosshair;user-select:none;font-family:"Malgun Gothic",sans-serif;background:#000}
+#bg{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
+.dim{position:absolute;background:rgba(15,23,42,.45);pointer-events:none}
+#box{position:absolute;border:2px solid #7C9BFF;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none;display:none}
+#sz{position:absolute;background:#14286A;color:#fff;font-size:12px;font-weight:700;padding:3px 7px;border-radius:6px;pointer-events:none;display:none;white-space:nowrap}
+#help{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(20,40,106,.92);color:#fff;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:12px;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.vl,.hl{position:absolute;background:rgba(124,155,255,.7);pointer-events:none}.vl{width:1px;top:0;bottom:0}.hl{height:1px;left:0;right:0}</style></head>
+<body><div id="bg"></div><div class="dim" id="d1"></div><div class="dim" id="d2"></div><div class="dim" id="d3"></div><div class="dim" id="d4"></div>
+<div class="vl" id="vl"></div><div class="hl" id="hl"></div><div id="box"></div><div id="sz"></div>
+<div id="help">끌어서 영역 고르기 · Enter 화면 전체 · Esc·오른쪽 클릭 취소</div>
+<script src="overlay.js"></script></body></html>

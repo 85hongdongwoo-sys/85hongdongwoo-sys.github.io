@@ -17,3 +17,7 @@ npm run dist        # dist/win-unpacked → NSIS(makensis)로 dist/ddakbut-memo-
 
 ## 시험 실행
 `DDAKBUT_DATA=/tmp/x npx electron .` (데이터 폴더 따로), `DDAKBUT_SITE=http://localhost:8765` 로 업데이트 확인 주소 바꾸기.
+
+## 다른 PC 프로그램 (2026-12-13)
+build/apps/<kaltoe|dday|clip|focus|capture>/ — 공통 코드는 build/apps/shared (core.js·preload.js·common.js·base.css·installer.nsi·build.js·afterpack.js·icons.js).
+빌드: 앱 폴더에서 `node ../shared/build.js` (shared 파일을 복사하고 package.json 생성 → dist/<slug>-setup-<버전>.exe). 다운로드 페이지: build/newpages/pc_apps.py

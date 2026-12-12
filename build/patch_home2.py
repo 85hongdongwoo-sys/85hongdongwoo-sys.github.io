@@ -25,6 +25,9 @@ G["play"]='<rect x="11" y="15" width="34" height="26" rx="5" fill="#fff"/><path 
 G["store"]='<path d="M12 22l3-9h26l3 9z" fill="#fff"/><rect x="14" y="24" width="28" height="19" rx="2" fill="#fff"/><rect x="24" y="31" width="8" height="12" fill="C1"/>'
 G["clock"]='<circle cx="25" cy="29" r="15" fill="#fff"/><path d="M25 29V19.5" stroke="C1" stroke-width="3.2" stroke-linecap="round"/><path d="M25 29l6.5 4" stroke="C1" stroke-width="3.2" stroke-linecap="round"/><path d="M42 14l6 6-6 6M36 20h11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
 G["heart"]='<path d="M28 46S9 34.5 9 21.5A9.5 9.5 0 0 1 28 17a9.5 9.5 0 0 1 19 4.5C47 34.5 28 46 28 46z" fill="#fff"/><circle cx="20.5" cy="24" r="2.6" fill="C1"/><circle cx="28" cy="24" r="2.6" fill="C1"/><circle cx="35.5" cy="24" r="2.6" fill="C1"/><circle cx="24.2" cy="30.5" r="2.6" fill="C1" opacity=".75"/><circle cx="31.8" cy="30.5" r="2.6" fill="C1" opacity=".75"/><circle cx="28" cy="37" r="2.8" fill="C1" opacity=".55"/>'
+G["focus"]='<circle cx="28" cy="30" r="14" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5"/><path d="M28 16a14 14 0 1 1-13 8.8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="30" r="5" fill="#fff"/>'
+G["shot"]='<path d="M12 21v-6a3 3 0 0 1 3-3h6M35 12h6a3 3 0 0 1 3 3v6M44 35v6a3 3 0 0 1-3 3h-6M21 44h-6a3 3 0 0 1-3-3v-6" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M20 36l6-8 4 5 4-4 5 7z" fill="#fff"/>'
+G["clip"]='<rect x="15" y="14" width="26" height="31" rx="4" fill="#fff"/><rect x="22" y="10" width="12" height="8" rx="3" fill="C1" stroke="#fff" stroke-width="2"/><path d="M20 26h16M20 32h16M20 38h10" stroke="C1" stroke-width="2.8" stroke-linecap="round"/>'
 G["cap"]='<path d="M8 23l20-9 20 9-20 9z" fill="#fff"/><path d="M17 28v8c0 3 5 6 11 6s11-3 11-6v-8l-11 5z" fill="#fff" opacity=".85"/>'
 def logo(c1, c2, g, i, s=56):
     return (f'<svg width="{s}" height="{s}" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="h2g{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
@@ -50,6 +53,14 @@ NEW = [("딱붙메모","바탕화면 포스트잇 메모 프로그램","/life/st
  ("칼퇴시계","퇴근까지 남은 시간·야근 수당","/life/leave-timer.html","#4F46E5","#14286A","clock"),
  ("용돈캐치","돈 버는 앱 11개 비교·수익 계산","/life/money-apps.html","#F59E0B","#B45309","won")]
 
+# ⬇ PC 프로그램 (윈도우용 설치 파일) — 홈에 작게 따로 모아 보여 줘요 (2026-12-13)
+PCAPPS = [("딱붙메모","바탕화면 포스트잇 메모","/life/sticky-memo.html","#4F46E5","#14286A","doc"),
+ ("착캡처","캡처 후 화살표·모자이크","/image/screen-capture.html","#7C3AED","#4F46E5","shot"),
+ ("복사함","복사한 글 기록·다시 붙여넣기","/text/clipboard-history.html","#3182F6","#14286A","clip"),
+ ("칼퇴시계 PC","퇴근 카운트다운 위젯","/life/leave-widget.html","#4F46E5","#14286A","clock"),
+ ("디데이판","바탕화면 디데이 위젯","/calendar/dday-widget.html","#7C3AED","#14286A","cal"),
+ ("집중시계","뽀모도로 PC 타이머","/calendar/focus-timer.html","#3182F6","#4F46E5","focus")]
+PCSET = {t[2] for t in PCAPPS}
 def card(i, t):
     n, one, d, use, c, u, c1, c2, g = t
     return (f'<a class="h2c" href="{u}"><div class="h2lg">{logo(c1,c2,g,i)}</div><b class="h2n">{n}</b><p class="h2o">{one}</p>'
@@ -94,7 +105,8 @@ HTML = TRUST + SEASON_HTML + f'''<section class="h2" id="h2-feat" aria-label="�
 <div class="h2ph" aria-hidden="true"><div class="h2nt"></div><div class="h2sc"><div class="h2st"><b>경유왕</b><span>☰</span></div><div class="h2mp"><svg viewBox="0 0 220 120" width="100%" height="100%"><rect width="220" height="120" fill="#E8F1FB"/><path d="M0 80 C60 70 80 30 140 40 S200 90 220 70" stroke="#fff" stroke-width="10" fill="none"/><path d="M20 95 L60 60 L105 72 L140 38 L185 58" stroke="#3182F6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>{pins}</svg></div><div class="h2tl">{tl}</div><div class="h2go">▶ 길안내 시작</div></div></div></a>
 <div class="h2fs">{small("말로셀",0)}{small("누끼컷",1)}
 <a class="h2bx" href="/life/money-apps.html"><div class="h2bxh"><b>💰 이번 주 돈 버는 앱</b><span>11개 비교</span></div><div class="h2bxb"><small>걷기·퀴즈·설문으로 용돈</small><strong>한 달 얼마 버는지<br><em>바로 계산</em>해 보세요</strong><span class="h2bb">앱테크 계산기 열기 →</span></div><div class="h2bxf">만보기 · 퀴즈 · 설문 · 챌린지<i>보기 →</i></div></a></div></div></section>
-<section class="h2" id="h2-new" aria-label="새로 나온 도구"><div class="h2h"><div><h2>새로 나온 도구</h2><p>매일 새 도구가 올라와요</p></div></div><div class="h2nw">{"".join(f'<a href="{u}">{logo(a,b,g,400+k,44)}<div><b>{n}</b><span>{d}</span></div><em>NEW</em></a>' for k,(n,d,u,a,b,g) in enumerate(NEW))}</div></section>
+<section class="h2" id="h2-new" aria-label="새로 나온 도구"><div class="h2h"><div><h2>새로 나온 도구</h2><p>매일 새 도구가 올라와요</p></div></div><div class="h2nw">{"".join(f'<a href="{u}">{logo(a,b,g,400+k,44)}<div><b>{n}</b><span>{d}</span></div><em{' class="pc"' if u in PCSET else ''}>{'⬇ PC' if u in PCSET else 'NEW'}</em></a>' for k,(n,d,u,a,b,g) in enumerate(NEW))}</div></section>
+<section class="h2 h2pcs" id="h2-pc" aria-label="PC 프로그램"><div class="h2pch"><b>⬇ PC 프로그램</b><span>윈도우에 설치해서 바탕화면에서 쓰는 무료 프로그램 · 휴대폰은 같은 기능을 웹으로 써요</span></div><div class="h2pcg">{"".join(f'<a href="{u}">{logo(a,b,g,800+k,30)}<b>{n}</b><span>{d}</span></a>' for k,(n,d,u,a,b,g) in enumerate(PCAPPS))}</div></section>
 <section class="h2" id="h2-top" aria-label="가장 많이 쓰는 도구"><div class="h2h"><div><h2>가장 많이 쓰는 도구</h2><p>모두 무료이고, 파일은 내 기기 안에서만 처리돼요. 회원가입도 필요 없어요.</p></div></div><div class="h2g">{"".join(card(i,t) for i,t in enumerate(TOOLS))}</div></section>'''
 
 CSS = '''<style id="h2-css">
@@ -119,7 +131,10 @@ body main.wrap.wide{max-width:1320px}
 .h2bxb strong{font-size:21px;line-height:1.35}.h2bxb strong em{font-style:normal;color:#FDE68A}.h2bb{margin-top:auto;background:#fff;color:#312E81;align-self:flex-start;padding:8px 13px;border-radius:99px;font-weight:800;font-size:13px}
 .h2bxf{display:flex;justify-content:space-between;font-size:12.5px;color:#64748B}.h2bxf i{font-style:normal;color:#4F46E5;font-weight:800}
 .h2nw{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.h2nw a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E5E8EF;border-radius:16px;padding:12px;position:relative}.h2nw svg{flex:none}.h2nw div{min-width:0}.h2nw b{display:block;font-size:15px;color:#0F172A}.h2nw span{display:block;font-size:12.5px;color:#64748B;line-height:1.4}
-.h2nw em{position:absolute;right:8px;top:8px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#4F46E5;padding:2px 6px;border-radius:5px}
+.h2nw em{position:absolute;right:8px;top:8px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#4F46E5;padding:2px 6px;border-radius:5px}.h2nw em.pc{background:#EEF2FF;color:#3730A3}
+.h2pcs{margin:14px 0 8px;background:#F7F9FC;border:1px solid #E5E8EF;border-radius:16px;padding:10px 12px}.h2pch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 8px}.h2pch b{font-size:13.5px;color:#14286A}.h2pch span{font-size:12px;color:#64748B}
+.h2pcg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.h2pcg a{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;background:#fff;border:1px solid #E5E8EF;border-radius:12px;padding:7px 9px;min-height:44px}.h2pcg a:hover{border-color:#A5B4FC}.h2pcg svg{grid-row:1/3}.h2pcg b{font-size:13px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.h2pcg span{font-size:11px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px){.h2pcg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.h2pcg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .h2g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .h2c{background:#fff;border:1px solid #E5E8EF;border-radius:20px;padding:20px;display:flex;flex-direction:column;transition:.15s}.h2c:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,40,106,.1);border-color:#C7D2FE}
 .h2lg svg{display:block;filter:drop-shadow(0 4px 8px rgba(20,40,106,.15))}.h2n{font-size:19px;font-weight:800;margin:14px 0 4px;letter-spacing:-.3px;color:#0F172A}

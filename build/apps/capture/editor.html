@@ -1,0 +1,48 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:">
+<title>착캡처</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="editor.css"></head>
+<body>
+<header class="tb">
+  <button class="cap" id="newCap" title="새로 캡처 (영역)">＋ 새 캡처</button>
+  <span class="sep"></span>
+  <div class="tools" id="tools" role="toolbar" aria-label="그리기 도구">
+    <button data-t="arrow" title="화살표 (A)">➜<small>화살표</small></button>
+    <button data-t="rect" title="네모 (R)">▭<small>네모</small></button>
+    <button data-t="ellipse" title="동그라미 (E)">◯<small>동그라미</small></button>
+    <button data-t="num" title="번호 (N)">①<small>번호</small></button>
+    <button data-t="text" title="글자 (T)">T<small>글자</small></button>
+    <button data-t="pen" title="펜 (P)">✎<small>펜</small></button>
+    <button data-t="hl" title="형광펜 (H)">▬<small>형광펜</small></button>
+    <button data-t="blur" title="모자이크 (M)">▦<small>모자이크</small></button>
+    <button data-t="crop" title="자르기 (C)">⌗<small>자르기</small></button>
+  </div>
+  <span class="sep"></span>
+  <div class="cols" id="cols"></div>
+  <select id="size" class="inp" title="굵기·크기"><option value="2">얇게</option><option value="4" selected>보통</option><option value="7">굵게</option><option value="11">아주 굵게</option></select>
+  <span class="sep"></span>
+  <button class="ic" id="undo" title="되돌리기 (Ctrl+Z)">↶</button><button class="ic" id="redo" title="다시 하기 (Ctrl+Y)">↷</button><button class="ic" id="clr" title="표시 모두 지우기">🧹</button>
+  <span class="grow"></span>
+  <button class="ic" id="bSet" title="설정">⚙</button>
+</header>
+<div class="body">
+  <div class="stage" id="stage"><canvas id="cv"></canvas><textarea id="tx" hidden spellcheck="false"></textarea><div class="empty" id="empty">단축키 <b id="hk">Ctrl+Shift+S</b>로 캡처하거나 위의 "＋ 새 캡처"를 눌러요</div></div>
+  <aside class="side">
+    <h3>꾸미기</h3>
+    <div class="bgs" id="bgs"></div>
+    <label class="sw">여백<input type="range" id="pad" min="0" max="120" step="4"></label>
+    <label class="sw">둥근 모서리<input type="range" id="rad" min="0" max="32" step="2"></label>
+    <label class="sw">그림자<input type="checkbox" id="shadow"></label>
+    <div class="info" id="info"></div>
+    <div class="acts">
+      <button class="btn vi" id="copy">⧉ 복사 <small>Ctrl+C</small></button>
+      <button class="btn pri" id="save">⤓ 저장 <small>Ctrl+S</small></button>
+      <button class="btn" id="saveAs">다른 이름으로 저장</button>
+      <button class="btn" id="openDir">📁 저장 폴더 열기</button>
+    </div>
+    <p class="saved" id="saved"></p>
+    <a class="tip" id="more">🧩 긴 화면은 여러 장 찍어 홍라이프 '긴 캡처 이어 붙이기'로 합쳐요</a>
+    <div class="upd" id="upd" hidden></div><a class="tip" id="tip" hidden></a>
+    <p class="foot" id="ver"></p>
+  </aside>
+</div>
+<script src="common.js"></script><script src="editor.js"></script></body></html>

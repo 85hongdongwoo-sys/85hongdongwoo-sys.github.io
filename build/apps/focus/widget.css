@@ -1,0 +1,20 @@
+html,body{background:transparent}
+.card{position:absolute;inset:6px;border-radius:18px;padding:10px 12px 9px;color:#fff;background:linear-gradient(140deg,#14286A,#2B4BC4 58%,#6D4AEF);box-shadow:0 6px 18px rgba(15,23,42,.35);display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.card.white{background:#fff;color:#0F172A;box-shadow:0 6px 18px rgba(15,23,42,.22),0 0 0 1px rgba(15,23,42,.08)}
+.card.violet{background:linear-gradient(140deg,#4F46E5,#7C3AED)}
+.card.rest{background:linear-gradient(140deg,#0E7490,#3182F6)}.card.white.rest{background:#F0F9FF}
+.card.flash{animation:fl .5s ease 4}@keyframes fl{50%{filter:brightness(1.5)}}
+.top{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0}
+.chip{font-weight:800;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:999px;white-space:nowrap}.white .chip{background:#EEF2FF;color:#3730A3}
+.task{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.acts{display:flex;gap:2px;opacity:.45;transition:opacity .15s}.acts:hover{opacity:1}
+.acts button,.ctl button{border:0;border-radius:7px;background:rgba(255,255,255,.16);color:inherit;cursor:pointer;padding:0}
+.acts button{width:22px;height:20px;font-size:11px}
+.white .acts button,.white .ctl button{background:#F1F4F9}
+.mid{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.big{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:4px}.ctl button{width:30px;height:30px;font-size:13px}
+.ctl .run{width:38px;height:38px;border-radius:50%;background:#fff;color:#14286A;font-size:15px}.white .ctl .run{background:#14286A;color:#fff}
+.track{height:5px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}.white .track{background:#E8ECF4}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#93C5FD,#fff);border-radius:99px}.white .track i{background:linear-gradient(90deg,#3182F6,#4F46E5)}
+.bot{display:flex;justify-content:space-between;font-size:11px;opacity:.88}
