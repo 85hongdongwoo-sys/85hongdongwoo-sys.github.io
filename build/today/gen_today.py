@@ -3,7 +3,7 @@
   첫 줄: <!--meta {"title": "...", "desc": "...", "h1": "...", "tool": "/image/compress.html", "tool_label": "...", "kw": "검색어"} -->
   나머지: 본문(section.card.guide / section.card.faq 등). 사이트 공통 클래스를 그대로 쓴다.
 틀: 배포본 /calendar/print.html 의 머리·꼬리(디자인·분석 태그 동일). 메인 화면에는 걸지 않는다.
-결과: _site/today/<slug>.html, _site/today/index.html(목록), sitemap.xml 에 추가."""
+결과(2026-12-12부터): 글 내용은 도구 페이지 본문 끝에 붙고, /today/ 주소는 도구로 보내는 이동 페이지(noindex). 사이트맵에서 /today/ 제외."""
 import glob, html, json, os, re, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
 B = 'https://honglife.co.kr'
@@ -60,49 +60,69 @@ os.makedirs(os.path.join(root, 'today'), exist_ok=True)
 if os.path.isdir(os.path.join(HERE, 'img')):  # 글 사진: build/today/img/<slug>/N.webp -> /today/img/<slug>/N.webp
     import shutil
     shutil.copytree(os.path.join(HERE, 'img'), os.path.join(root, 'today', 'img'), dirs_exist_ok=True)
-for i, (m, body) in enumerate(posts):
-    y, mo, d = m['date'].split('-')
-    ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': '홈', 'item': f'{B}/'},
-            {'@type': 'ListItem', 'position': 2, 'name': '도구 가이드', 'item': f'{B}/today/'},
-            {'@type': 'ListItem', 'position': 3, 'name': m['title'], 'item': m['url']}]},
-          {'@context': 'https://schema.org', '@type': 'Article', 'headline': re.sub('<[^>]+>', '', m.get('h1', m['title']))[:110],
-           'description': m['desc'], 'inLanguage': 'ko-KR', 'mainEntityOfPage': m['url'],
-           'datePublished': m['date'], 'dateModified': m.get('modified', m['date']),
-           'author': {'@type': 'Organization', 'name': '홍라이프 도구', 'url': f'{B}/'},
-           'publisher': {'@type': 'Organization', 'name': '홍라이프 도구', 'url': f'{B}/'}}]
-    steps = re.findall(r'<li class="td-step"><b>(.*?)</b>(.*?)</li>', body, re.S)
-    if len(steps) >= 2:
-        ld.append({'@context': 'https://schema.org', '@type': 'HowTo', 'name': re.sub('<[^>]+>', '', m.get('h1', m['title'])),
-                   'step': [{'@type': 'HowToStep', 'position': k + 1, 'name': re.sub('<[^>]+>', '', a).strip(),
-                             'text': re.sub('<[^>]+>', '', b).strip()} for k, (a, b) in enumerate(steps)]})
-    faqs = re.findall(r'<details><summary>(.*?)</summary>\s*<p>(.*?)</p></details>', body, re.S)
-    if faqs:
-        ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
-            {'@type': 'Question', 'name': re.sub('<[^>]+>', '', q).strip(),
-             'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a).strip()}} for q, a in faqs]})
-    nav = []
-    if i + 1 < len(posts): nav.append(f'<a href="{posts[i+1][0]["slug"]}.html">← 이전 글: {esc(posts[i+1][0]["title"].split(" | ")[0])}</a>')
-    if i > 0: nav.append(f'<a href="{posts[i-1][0]["slug"]}.html">다음 글: {esc(posts[i-1][0]["title"].split(" | ")[0])} →</a>')
-    top = (f'<header class="top">{crumb([("홈", "/"), ("도구 가이드", "/today/"), (m["title"].split(" | ")[0], "")])}'
-           f'<h1>{m.get("h1", esc(m["title"]))}</h1><p class="lead">{m.get("lead", esc(m["desc"]))}</p>'
-           f'<p class="td-meta">{int(y)}년 {int(mo)}월 {int(d)}일 · 홍라이프 도구</p></header>')
-    cta = (f'<section class="card td-cta"><a class="btn" href="{m["tool"]}">{esc(m.get("tool_label", "도구 바로 쓰기"))} →</a>'
-           f'<span class="note">회원가입 없이 무료, 파일은 내 기기 안에서만 처리돼요.</span></section>') if m.get('tool') else ''
-    pn = f'<nav class="card td-nav" aria-label="다른 글">{"".join(nav)}</nav>' if nav else ''
-    page = make_head(m['title'], m['desc'], m['url'], ld) + body_open + top + '<article>' + body + '</article>' + cta + pn + tail
-    open(os.path.join(root, 'today', m['slug'] + '.html'), 'w', encoding='utf-8').write(page)
-items = ''.join(f'<li><a href="{m["slug"]}.html"><b>{esc(m["title"].split(" | ")[0])}</b></a><span>{m["date"]} · {esc(m["desc"][:70])}…</span></li>' for m, _ in posts)
-lurl = f'{B}/today/'
-lst = (make_head('도구 가이드 | 자주 찾는 문제를 무료 도구로 해결하는 방법', '사진 용량, PDF, 달력, 엑셀처럼 사람들이 많이 찾는 문제를 단계별로 설명하고 홍라이프 무료 도구로 바로 해결하는 글 모음이에요.', lurl,
-                 [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': '도구 가이드', 'url': lurl, 'inLanguage': 'ko-KR'}])
-       + body_open + '<header class="top">' + crumb([('홈', '/'), ('도구 가이드', '')])
-       + '<h1>도구 가이드</h1><p class="lead">많이 찾는 문제를 차근차근 설명하고, 무료 도구로 바로 해결하는 글이에요. 매일 새 글이 올라와요.</p></header>'
-       + f'<section class="card"><ol class="td-list">{items}</ol></section>' + tail)
-open(os.path.join(root, 'today', 'index.html'), 'w', encoding='utf-8').write(lst)
+# ── 2026-12-12 (사용자): /today/ 따로 페이지를 만들지 않고, 글 내용을 해당 도구 페이지에 붙인다 ──
+# 구글이 /today/ 글을 '크롤링됨-색인 안 됨'으로 두었다(도구와 내용이 겹침). 그래서
+#  1) 글의 설명 섹션(계산기 미니 위젯·스크립트가 든 섹션 제외)을 도구 페이지 본문 끝에 붙이고
+#  2) /today/<slug>.html 과 /today/ 는 도구 페이지로 보내는 이동 페이지(noindex)로 바꾸고
+#  3) 사이트맵에는 /today/ 주소를 넣지 않는다.
+def top_sections(b):
+    depth = 0; start = None; res = []
+    for mm in re.finditer(r'<(/?)section\b[^>]*>', b):
+        if not mm.group(1):
+            if depth == 0: start = mm.start()
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0 and start is not None: res.append(b[start:mm.end()])
+    return res
+
+def stub(url, title):
+    canon = url.split('#')[0]
+    return ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">'
+            f'<title>{esc(title)}</title><link rel="canonical" href="{canon}"><meta http-equiv="refresh" content="0; url={url}">'
+            f'<script>location.replace("{url}")</script></head><body><p><a href="{url}">{esc(title)}</a>(으)로 옮겼어요.</p></body></html>')
+
+TG_CSS = CSS.replace('id="td-css"', 'id="td-css-tool"')
+by_tool = {}
+for m, body in posts:
+    t = m.get('tool') or ''
+    tp = os.path.join(root, t.lstrip('/') + ('index.html' if t.endswith('/') else ''))
+    if t and os.path.isfile(tp):
+        by_tool.setdefault(t, []).append((m, body))
+    else:
+        print('today: tool page missing, post skipped:', m['slug'], t)
+added = 0
+for t, lst in by_tool.items():
+    tp = os.path.join(root, t.lstrip('/') + ('index.html' if t.endswith('/') else ''))
+    s = open(tp, encoding='utf-8').read()
+    if 'hl-tg-' in s or '</main>' not in s:
+        continue
+    html_add = ''
+    for m, body in sorted(lst, key=lambda x: x[0]['date']):
+        secs = [x for x in top_sections(body) if 'td-mini' not in x and '<script' not in x and '<input' not in x
+                and '함께 쓰면 좋은 도구' not in x]
+        if not secs:
+            continue
+        secs = [x.replace('src="img/', 'src="/today/img/').replace('>자주 묻는 질문<', '>자주 묻는 질문 더 보기<') for x in secs]
+        h = re.sub('<[^>]+>', '', m.get('h1', m['title'])).strip()
+        lead = m.get('lead', m['desc'])
+        intro = (f'<section class="card guide" id="hl-tg-{m["slug"][11:]}"><h2>{esc(h)}</h2><p>{lead}</p>'
+                 f'<p class="td-meta">{m.get("modified", m["date"])} 업데이트 · 홍라이프 도구</p></section>')
+        html_add += intro + ''.join(secs)
+    if not html_add:
+        continue
+    s = s.replace('</head>', TG_CSS + '</head>', 1) if 'td-css-tool' not in s else s
+    i = s.rfind('</main>')
+    s = s[:i] + '<div class="hl-tg">' + html_add + '</div>' + s[i:]
+    open(tp, 'w', encoding='utf-8').write(s); added += 1
+for m, body in posts:
+    t = m.get('tool') or '/'
+    url = B + t + (f'#hl-tg-{m["slug"][11:]}' if t in by_tool else '')
+    open(os.path.join(root, 'today', m['slug'] + '.html'), 'w', encoding='utf-8').write(stub(url, m['title'].split(' | ')[0]))
+open(os.path.join(root, 'today', 'index.html'), 'w', encoding='utf-8').write(stub(B + '/', '홍라이프 도구'))
 smf = os.path.join(root, 'sitemap.xml')
-if os.path.isfile(smf) and posts:
+if os.path.isfile(smf):
     sm = open(smf, encoding='utf-8').read()
-    add = ''.join(f'<url><loc>{u}</loc><lastmod>{d}</lastmod></url>' for u, d in [(lurl, posts[0][0]['date'])] + [(m['url'], m['date']) for m, _ in posts] if f'<loc>{u}</loc>' not in sm)
-    open(smf, 'w', encoding='utf-8').write(sm.replace('</urlset>', add + '</urlset>', 1))
-print('today guides:', len(posts))
+    sm2 = re.sub(r'<url>\s*<loc>https://honglife\.co\.kr/today/[^<]*</loc>.*?</url>\s*', '', sm, flags=re.S)
+    if sm2 != sm: open(smf, 'w', encoding='utf-8').write(sm2)
+print('today guides merged into tool pages:', added, 'tools,', len(posts), 'posts')

@@ -74,7 +74,7 @@ jobs:
         run: |
           python3 build/hide_sections.py _site
           python3 build/patch_track.py _site || true
-      - name: 도구 가이드 글 (매일 2개, /today/ — 메인에는 안 걸음)
+      - name: 도구 가이드 글을 해당 도구 페이지에 붙이기 (/today/ 주소는 도구로 이동)
         continue-on-error: true
         run: python3 build/today/gen_today.py _site
       - name: 저장·공유 바 (블로그·즐겨찾기·X·스레드 등, 스크롤하면 따라다님)
