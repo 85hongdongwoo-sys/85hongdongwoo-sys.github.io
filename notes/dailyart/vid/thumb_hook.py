@@ -12,19 +12,13 @@ A, B = cover(sk), cover(fin)
 m = Image.new('L', (TW, TH), 0); d = ImageDraw.Draw(m); d.polygon([(TW * 0.40, 0), (TW, 0), (TW, TH), (TW * 0.30, TH)], fill=255)
 im = A.copy(); im.paste(B, (0, 0), m)
 d = ImageDraw.Draw(im); d.line([(TW * 0.40, 0), (TW * 0.30, TH)], fill=(255, 255, 255), width=8)
-# hook text, big: white words + teal last word, black outline
-f = fit_text(d, hook, BOLD, 104, TW - 120, 50)
-lines = [hook]
-if d.textlength(hook, font=f) > TW - 120 or f.size < 80:
-    w = hook.split(); k = len(w) // 2 + len(w) % 2; lines = [' '.join(w[:k]), ' '.join(w[k:])]
-    f = BOLD(min(100, max(56, int(96 * (TW - 140) / max(d.textlength(l, font=BOLD(96)) for l in lines)))))
-y = 34
-for l in lines:
-    ws = l.split(); x = 60
-    for i, wd in enumerate(ws):
-        last = (l is lines[-1]) and i == len(ws) - 1
-        d.text((x, y), wd, font=f, fill=(0, 206, 196) if last else (255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
-        x += d.textlength(wd + ' ', font=f)
+# hook text: two lines like the Shorts titles - line 1 white, line 2 teal, black outline
+w = hook.split(); k = len(w) // 2 + len(w) % 2
+lines = [' '.join(w[:k]), ' '.join(w[k:])] if len(w) > 1 else [hook]
+f = BOLD(min(110, max(56, int(104 * (TW - 140) / max(d.textlength(l, font=BOLD(104)) for l in lines)))))
+y = 30
+for i, l in enumerate(lines):
+    d.text((60, y), l, font=f, fill=(0, 206, 196) if (i == len(lines) - 1 and len(lines) > 1) else (255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
     y += int(f.size * 1.12)
 # small labels
 d.rounded_rectangle((40, TH - 92, 40 + d.textlength('BEFORE', font=BOLD(34)) + 40, TH - 40), 12, fill=(20, 20, 24))
