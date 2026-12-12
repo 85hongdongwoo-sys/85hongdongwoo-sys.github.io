@@ -972,3 +972,25 @@ export async function pkSlides(lang, env) {
     stk && { href: '/shop/c?q=sticker', img: img(stk), bg: '#E8F7F6', kicker: tx('Cricut ready', '크리컷 바로 사용', 'Cricut対応'), title: tx('Print-then-cut sticker sheets', '프린트 후 커팅 스티커', 'プリント＆カット ステッカー') },
   ].filter(Boolean);
 }
+
+// Pin feed for Pinterest bulk publishing: indexable products with title, description, image and board
+export async function pkPinFeed(env, origin) {
+  const B = { cal: 'Printable Wall Calendars 2027', planner: 'Printable & Digital Planners', prints: 'Masterpiece Art Prints', cards: 'Vintage Art Postcards Printable', pbn: 'Paint by Number Patterns', color: 'Printable Coloring Pages for Kids', kids: 'Printable Coloring Pages for Kids', puz: 'Large Print Puzzles for Seniors', wb: 'Printable Worksheets & Activities', budget: 'Budget Spreadsheets & Planners' };
+  const CB = { planners: B.planner, calendars: B.cal, party: 'Party Games & Printables', holiday: 'Party Games & Printables', babyshower: 'Party Games & Printables', wedding: 'Party Games & Printables', ppt: 'Party Games & Printables', svg: 'SVG & Clipart for Crafters', illustrations: 'SVG & Clipart for Crafters', cards: "Valentine's Day Printables", coloring: B.color, puzzles: B.puz, 'paint-by-numbers': B.pbn, originals: 'Printable Wall Art & Patterns', patterns: 'Printable Wall Art & Patterns', music: 'Printable Wall Art & Patterns' };
+  const abs = (u) => (u && u[0] === '/' ? origin + u : u);
+  const cut = (t, n) => (t.length > n ? t.slice(0, t.lastIndexOf(' ', n - 1) > n * 0.6 ? t.lastIndexOf(' ', n - 1) : n - 1) + '…' : t);
+  const out = [];
+  for (const p of PRODUCTS) {
+    if (!p.en || !p.img || !p.slug) continue;
+    out.push({ s: p.slug, t: cut(p.en.name, 100), d: cut(p.en.short || '', 480), img: abs(p.img), link: origin + '/shop/' + p.slug, b: CB[p.cat] || 'Printable Wall Art & Patterns', c: 1 });
+  }
+  for (const it of await pkIndex(env)) {
+    if (it.h || pkNoindex(it.s) || !it.en) continue;
+    let c; try { c = copy(it, 'en'); } catch { continue; }
+    const img = pi((it.k !== 'wb' && it.gv) || it.v || (it.w && it.w[0] && (it.w[0].v || it.w[0].u)) || '');
+    if (!img || !c || !c.name) continue;
+    const d = (it.en.short || (Array.isArray(c.body) ? c.body[0] : '') || '').replace(/<[^>]+>/g, '');
+    out.push({ s: it.s, t: cut(c.name, 100), d: cut(d, 480), img: abs(img), link: origin + '/shop/c/' + it.s, b: B[it.k] || 'Printable Wall Art & Patterns', k: it.k });
+  }
+  return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=600', 'x-robots-tag': 'noindex' } });
+}
