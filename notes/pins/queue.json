@@ -1,118 +1,10 @@
 {
   "queue": [
     {
-      "book": "unicorn",
-      "id": "u25",
-      "title": "Cookie Baking",
-      "fact": "Chocolate chip cookies were invented in the United States in the 1930s.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m25",
-      "title": "Coral Castle",
-      "fact": "The Great Barrier Reef can be seen from space.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w25",
-      "title": "Snowy Village",
-      "fact": "Snow looks white because it reflects all colors of light.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s25",
-      "title": "Space Bedtime",
-      "fact": "Astronauts sleep in sleeping bags tied to the wall so they do not float away.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u26",
-      "title": "Spring Nest",
-      "fact": "Some birds build their nests with spider silk.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
       "book": "mermaid",
       "id": "m26",
       "title": "Penguin Visit",
       "fact": "Penguins cannot fly, but they are super swimmers.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w26",
-      "title": "Snow Hare",
-      "fact": "Arctic hares turn white in winter to hide in the snow.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s26",
-      "title": "Space Telescope",
-      "fact": "Space telescopes take clearer pictures because there is no air to blur the view.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
-      "book": "unicorn",
-      "id": "u27",
-      "title": "Snow Sledding",
-      "fact": "Polar bears have black skin under their white fur.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m27",
-      "title": "Anemone Garden",
-      "fact": "Clownfish live safely among sea anemones.",
       "board": "Unicorn and Mermaid Coloring Pages",
       "bg": "#dff1f3",
       "ink": "#1f4e6b",
@@ -3789,6 +3681,51 @@
       "book": "space",
       "id": "s24",
       "date": "2026-12-11"
+    },
+    {
+      "book": "unicorn",
+      "id": "u25",
+      "date": "2026-12-12"
+    },
+    {
+      "book": "mermaid",
+      "id": "m25",
+      "date": "2026-12-12"
+    },
+    {
+      "book": "winter",
+      "id": "w25",
+      "date": "2026-12-12"
+    },
+    {
+      "book": "space",
+      "id": "s25",
+      "date": "2026-12-12"
+    },
+    {
+      "book": "unicorn",
+      "id": "u26",
+      "date": "2026-12-12"
+    },
+    {
+      "book": "winter",
+      "id": "w26",
+      "date": "2026-12-12"
+    },
+    {
+      "book": "space",
+      "id": "s26",
+      "date": "2026-12-12"
+    },
+    {
+      "book": "unicorn",
+      "id": "u27",
+      "date": "2026-12-12"
+    },
+    {
+      "book": "mermaid",
+      "id": "m27",
+      "date": "2026-12-12"
     }
   ]
 }
