@@ -85,6 +85,8 @@ jobs:
         run: python3 build/patch_home2.py _site
       - name: 상단 메뉴 정리 (엑셀 하나로, 시험·자격증)
         run: python3 build/patch_nav.py _site
+      - name: 검색 결과 제목·설명 바꾸기 (사람들이 실제로 치는 말을 앞에)
+        run: python3 build/patch_titles_kr.py _site
       - name: 도구 페이지 목차 + 만든 곳·최근 수정 상자
         run: python3 build/patch_trust.py _site
       - name: 유사도 5% 미만 페이지만 검색에 남기기 (data-sim keep 목록)
