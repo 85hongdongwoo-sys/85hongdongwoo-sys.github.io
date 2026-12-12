@@ -19,6 +19,7 @@ G={
 "moon":'<path d="M33 12a15 15 0 1 0 11 24A12 12 0 0 1 33 12z" fill="#fff"/><circle cx="38" cy="16" r="2" fill="#fff"/><circle cx="44" cy="23" r="1.5" fill="#fff"/>',
 }
 
+G["cal"]='<rect x="12" y="15" width="32" height="28" rx="4" fill="#fff"/><path d="M12 23h32" stroke="C1" stroke-width="3"/><path d="M20 11v8M36 11v8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><rect x="18" y="28" width="6" height="5" rx="1" fill="C1"/><rect x="25" y="28" width="6" height="5" rx="1" fill="C1"/><rect x="32" y="28" width="6" height="5" rx="1" fill="C1" opacity=".5"/><rect x="18" y="35" width="6" height="5" rx="1" fill="C1" opacity=".5"/>'
 G["play"]='<rect x="11" y="15" width="34" height="26" rx="5" fill="#fff"/><path d="M25 22v12l10-6z" fill="C1"/>'
 G["store"]='<path d="M12 22l3-9h26l3 9z" fill="#fff"/><rect x="14" y="24" width="28" height="19" rx="2" fill="#fff"/><rect x="24" y="31" width="8" height="12" fill="C1"/>'
 G["clock"]='<circle cx="25" cy="29" r="15" fill="#fff"/><path d="M25 29V19.5" stroke="C1" stroke-width="3.2" stroke-linecap="round"/><path d="M25 29l6.5 4" stroke="C1" stroke-width="3.2" stroke-linecap="round"/><path d="M42 14l6 6-6 6M36 20h11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -59,7 +60,33 @@ def small(name, k):
 stops = [(20,95),(60,60),(105,72),(140,38),(185,58)]
 pins = ''.join(f'<circle cx="{x}" cy="{y}" r="9" fill="#14286A"/><text x="{x}" y="{y+4}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">{k+1}</text>' for k,(x,y) in enumerate(stops))
 tl = ''.join(f'<div><i>{k+1}</i><span>{a}</span><em>{b}</em></div>' for k,(a,b) in enumerate([("1공구 정문","출발"),("공원 앞","4분"),("복지관 정류장","7분")]))
-HTML = f'''<section class="h2" id="h2-feat" aria-label="지금 주목받는 도구"><div class="h2h"><div><h2>지금 주목받는 도구</h2><p>이번 주 먼저 소개하는 도구예요</p></div></div>
+# ── 시즌 묶음 + 신뢰 문구 (2026-12-12, 10곳 분석 실행 목록 4·10번: Printablee 시즌 묶음, 유틸함 '도구 N개') ──
+# 달(month)에 맞는 묶음만 홈 맨 위(검색창 바로 아래)에 보여요. 제목은 '계산기' 대신 실제 검색 표현(얼마·확인·2027).
+import datetime as _dt
+SEASONS = [
+ ((12, 1, 2), "새해 준비 · 연말정산 시즌", "지금 많이 찾는 것들을 모았어요", [
+   ("2027 달력 인쇄", "공휴일 표시 연간·월간 PDF", "/calendar/print.html", "#3182F6", "#1D4ED8", "cal"),
+   ("2027 연차 꿀조합", "연차 며칠로 가장 긴 연휴 만들기", "/calendar/vacation-planner.html", "#7C3AED", "#4F46E5", "moon"),
+   ("연말정산 환급 얼마?", "공제 항목 넣고 예상 환급액 보기", "https://honglifecalc.com/ko/yearend/", "#4F46E5", "#14286A", "won"),
+   ("2027 가계부 엑셀", "1년 수입·지출 한 파일로", "/sheet/household-year.html", "#6366F1", "#4338CA", "doc"),
+   ("새해 만 나이 확인", "생일 지났는지까지 바로", "/calendar/age.html", "#0EA5E9", "#0369A1", "cal"),
+   ("2027 토정비결", "띠·생년월일로 새해 운세", "https://honglifecalc.com/ko/fortune-2027.html", "#8B5CF6", "#6D28D9", "moon")]),
+]
+_m = _dt.date.today().month
+_cur = next((x for x in SEASONS if _m in x[0]), None)
+_hp = os.path.join(root, 'index.html')
+_ntools = 0
+if os.path.isfile(_hp):
+    import re as _re
+    _ntools = len(set(_re.findall(r'"u":"(/[^"]+)"', open(_hp, encoding='utf-8').read())))
+TRUST = (f'<div class="h2tr" role="note"><span><b>도구 {_ntools:,}개</b> 모두 무료</span><span><b>파일은 서버로 가지 않아요</b> · 내 기기 안에서 처리</span><span><b>회원가입 없이</b> 바로 사용</span></div>' if _ntools >= 100 else '')
+SEASON_HTML = ''
+if _cur:
+    SEASON_HTML = (f'<section class="h2" id="h2-season" aria-label="{_cur[1]}"><div class="h2h"><div><h2>{_cur[1]}</h2><p>{_cur[2]}</p></div></div><div class="h2tg">'
+                   + ''.join(f'<a href="{u}">{logo(a,b,g,700+k,44)}<div><b>{n}</b><span>{d}</span></div></a>' for k,(n,d,u,a,b,g) in enumerate(_cur[3]))
+                   + '</div></section>')
+
+HTML = TRUST + SEASON_HTML + f'''<section class="h2" id="h2-feat" aria-label="지금 주목받는 도구"><div class="h2h"><div><h2>지금 주목받는 도구</h2><p>이번 주 먼저 소개하는 도구예요</p></div></div>
 <div class="h2fg"><a class="h2fb" href="/life/route-navi.html"><span class="h2ep">에디터 픽</span>
 <div class="h2fl"><div class="h2fbl">{logo("#06B6D4","#0369A1","route",300,64)}</div><small>셔틀·통학·방문 동선</small><strong>정류장 30곳도<br><b>경유왕 하나로</b></strong><p>지도에서 찍기 · 순서대로 저장 · 한 번에 길안내</p><span class="h2cta">무료로 써 보기 →</span></div>
 <div class="h2ph" aria-hidden="true"><div class="h2nt"></div><div class="h2sc"><div class="h2st"><b>경유왕</b><span>☰</span></div><div class="h2mp"><svg viewBox="0 0 220 120" width="100%" height="100%"><rect width="220" height="120" fill="#E8F1FB"/><path d="M0 80 C60 70 80 30 140 40 S200 90 220 70" stroke="#fff" stroke-width="10" fill="none"/><path d="M20 95 L60 60 L105 72 L140 38 L185 58" stroke="#3182F6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>{pins}</svg></div><div class="h2tl">{tl}</div><div class="h2go">▶ 길안내 시작</div></div></div></a>
@@ -147,6 +174,7 @@ HTML += """<script>(function(){var r=document.getElementById('h2-theme');if(!r)r
 CSS = CSS.replace('</style>', """.brandbar .in{max-width:1320px;justify-content:flex-start!important;gap:10px}.brandbar .in nav{margin-left:auto}.catbar .in2{max-width:1320px!important;padding-left:4px!important;padding-right:4px!important}@media(max-width:1352px){.catbar .in2{padding-left:4px!important}}
 .h2tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}.h2tabs button{white-space:nowrap;border:1px solid #D9DEE7;background:#fff;color:#1F2937;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .h2tabs button[aria-selected=true]{background:#14286A;border-color:#14286A;color:#fff}.h2pd{margin:0 0 12px;color:#64748B;font-size:14px}
+.h2tr{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:18px 0 0;font-size:14px;color:#4E5968}.h2tr span{display:inline-flex;align-items:center;gap:6px}.h2tr span::before{content:"";width:6px;height:6px;border-radius:50%;background:#4F46E5}.h2tr b{color:#14286A}
 .h2tg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.h2tg a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #E5E8EF;border-radius:16px;padding:14px;transition:.15s}.h2tg a:hover{border-color:#C7D2FE;box-shadow:0 8px 20px rgba(20,40,106,.08)}
 .h2tg svg{flex:none}.h2tg div{min-width:0}.h2tg b{display:block;font-size:15.5px;color:#0F172A}.h2tg span{display:block;font-size:13px;color:#64748B;line-height:1.4}
 @media(max-width:760px){.h2tg{grid-template-columns:1fr 1fr}}@media(max-width:460px){.h2tg{grid-template-columns:1fr}}
