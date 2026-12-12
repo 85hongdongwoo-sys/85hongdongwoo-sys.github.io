@@ -164,7 +164,7 @@ for rel in ['sheet/parttime-hours.html', 'life/min-wage-2027.html', 'sheet/payro
 
 # 콩닥궁합(이름 궁합 테스트) 연결 (2026-12-12): 궁합·연애·커플·이름 관련 유입 페이지에서
 NAMEM = ('/test/name-match.html', '이름 궁합 테스트 · 획수 계산 과정까지 (콩닥궁합)', '두 이름 한글 획수로 궁합 점수, 숫자 삼각형과 여러 명 순위까지')
-for rel in ['mbti.html', 'test/love-style.html', 'couple-dday.html', 'saju.html', 'test/attachment.html', 'life/baby-name.html']:
+for rel in ['test/love-style.html', 'test/attachment.html', 'life/baby-name.html', 'test/conflict.html', 'test/r/love-style-er.html', 'test/r/love-style-ma.html']:
     p = os.path.join(root, rel)
     if not os.path.exists(p):
         print('namematch link: missing', rel); continue
