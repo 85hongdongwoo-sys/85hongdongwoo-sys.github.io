@@ -67,7 +67,7 @@ SEASONS = [
  ((12, 1, 2), "새해 준비 · 연말정산 시즌", "지금 많이 찾는 것들을 모았어요", [
    ("2027 달력 인쇄", "공휴일 표시 연간·월간 PDF", "/calendar/print.html", "#3182F6", "#1D4ED8", "cal"),
    ("2027 연차 꿀조합", "연차 며칠로 가장 긴 연휴 만들기", "/calendar/vacation-planner.html", "#7C3AED", "#4F46E5", "moon"),
-   ("연말정산 환급 얼마?", "공제 항목 넣고 예상 환급액 보기", "https://honglifecalc.com/ko/yearend/", "#4F46E5", "#14286A", "won"),
+   ("연말정산 공제 확인", "2026 공제 항목 한눈에 정리", "https://honglifecalc.com/ko/yearend/", "#4F46E5", "#14286A", "won"),
    ("2027 가계부 엑셀", "1년 수입·지출 한 파일로", "/sheet/household-year.html", "#6366F1", "#4338CA", "doc"),
    ("새해 만 나이 확인", "생일 지났는지까지 바로", "/calendar/age.html", "#0EA5E9", "#0369A1", "cal"),
    ("2027 토정비결", "띠·생년월일로 새해 운세", "https://honglifecalc.com/ko/fortune-2027.html", "#8B5CF6", "#6D28D9", "moon")]),
