@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>딱붙메모 — 메모 목록</title>
+<link rel="stylesheet" href="list.css">
+</head><body>
+<header class="hd">
+  <img src="icon.png" width="34" height="34" alt="">
+  <div class="ttl"><b>딱붙메모</b><span id="cnt">메모 0개</span></div>
+  <button id="new" class="pri">＋ 새 메모</button>
+</header>
+<div class="tools">
+  <input id="q" type="search" placeholder="메모 내용 검색" aria-label="메모 검색">
+  <select id="sort" aria-label="정렬"><option value="upd">최근 수정순</option><option value="new">최근 만든순</option><option value="old">오래된순</option><option value="abc">가나다순</option></select>
+</div>
+<nav class="tabs" role="tablist">
+  <button data-f="all" aria-selected="true">전체</button><button data-f="on">보이는 메모</button><button data-f="off">숨긴 메모</button><button data-f="trash">휴지통</button>
+</nav>
+<main id="list" aria-live="polite"></main>
+<div class="bulk" id="bulk">
+  <button id="allOn">모두 보이기</button><button id="allOff">모두 숨기기</button>
+</div>
+<div class="bulk" id="trashBar" hidden><span>휴지통 메모는 30일 뒤 저절로 지워져요.</span><button id="empty" class="danger">휴지통 비우기</button></div>
+<div class="upd" id="upd" hidden></div>
+<a href="#" class="tip" id="tip" hidden></a>
+<details class="set" id="set">
+  <summary>⚙ 설정 · 백업</summary>
+  <label class="sw">윈도우 시작할 때 실행<input type="checkbox" id="sStart"></label>
+  <label class="sw"><span>단축키 쓰기<small>Ctrl+Alt+N 새 메모 · Ctrl+Alt+M 모두 숨기기/보이기</small></span><input type="checkbox" id="sHot"></label>
+  <label class="sw">다른 메모·화면 가장자리에 자석처럼 붙기<input type="checkbox" id="sSnap"></label>
+  <label class="sw">새 메모 글자 크기<select id="sFont"></select></label>
+  <div class="row2"><button id="bk">💾 백업 파일로 저장</button><button id="rs">📂 백업 불러오기</button></div>
+  <p class="foot">메모는 이 PC 안에만 저장돼요. 인터넷으로 보내지 않아요.<br><span id="ver"></span> · <a href="#" id="site">홍라이프 도구</a></p>
+</details>
+<div id="toast" hidden></div>
+<script src="list.js"></script>
+</body></html>

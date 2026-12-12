@@ -222,3 +222,22 @@ for rel in ['study/whiteboard.html', 'image/annotate.html', 'image/photo-editor.
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('paint link +', rel)
+
+# 딱붙메모(윈도우 바탕화면 메모 프로그램) 연결 (2026-12-13): 메모·글쓰기·시간 관리 유입 페이지에서
+STICKY = ('/life/sticky-memo.html', '바탕화면 메모 프로그램 무료 다운로드 (딱붙메모)', '윈도우 바탕화면에 포스트잇처럼 붙여 두는 메모, 자동 저장·항상 위')
+for rel in ['life/online-notepad.html', 'life/leave-timer.html', 'life/focus-lock.html', 'life/gratitude-journal.html', 'life/mood-tracker.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('sticky link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-stickymemo"' in s or ('href="%s"' % STICKY[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-stickymemo"><h2>바탕화면에 붙여 두고 쓰려면</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % STICKY
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        print('sticky link: no anchor', rel); continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('sticky link +', rel)

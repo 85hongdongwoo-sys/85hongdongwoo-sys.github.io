@@ -1,0 +1,78 @@
+{
+  "name": "ddakbut-memo",
+  "version": "1.0.0",
+  "description": "바탕화면에 붙여 두는 포스트잇 메모 — 홍라이프 도구",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win dir --x64 && node make-installer.js"
+  },
+  "keywords": [],
+  "author": "홍라이프 도구 (honglife.co.kr)",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "resedit": "^2.0.3"
+  },
+  "productName": "딱붙메모",
+  "homepage": "https://honglife.co.kr/life/sticky-memo.html",
+  "build": {
+    "appId": "kr.co.honglife.ddakbutmemo",
+    "productName": "딱붙메모",
+    "executableName": "DdakbutMemo",
+    "copyright": "© 홍라이프 도구",
+    "files": [
+      "main.js",
+      "preload.js",
+      "note.html",
+      "note.css",
+      "note.js",
+      "list.html",
+      "list.css",
+      "list.js",
+      "icon.png",
+      "tray.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "ddakbut-memo-setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "딱붙메모",
+      "runAfterFinish": true,
+      "installerLanguages": [
+        "ko_KR"
+      ],
+      "language": "1042",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "compression": "maximum",
+    "asar": true,
+    "afterPack": "./afterpack.js",
+    "electronLanguages": [
+      "ko",
+      "en-US"
+    ]
+  }
+}

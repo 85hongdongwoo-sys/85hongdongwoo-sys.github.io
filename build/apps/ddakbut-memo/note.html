@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>딱붙메모</title>
+<link rel="stylesheet" href="note.css">
+</head><body>
+<header id="bar">
+  <button id="bNew" title="새 메모 (Ctrl+N)" aria-label="새 메모">＋</button>
+  <span class="grow"></span>
+  <button id="bColor" title="색 바꾸기" aria-label="색 바꾸기">🎨</button>
+  <button id="bTop" title="항상 위에 두기" aria-label="항상 위에 두기">📌</button>
+  <button id="bMenu" title="더 보기" aria-label="더 보기">⋯</button>
+  <button id="bHide" title="숨기기 (Ctrl+W) — 목록에서 다시 열 수 있어요" aria-label="숨기기">✕</button>
+</header>
+<textarea id="t" spellcheck="false" placeholder="여기에 바로 적으면 자동으로 저장돼요"></textarea>
+<div id="pal" class="pop" hidden></div>
+<div id="menu" class="pop" hidden>
+  <label class="row">투명도 <input type="range" id="op" min="30" max="100" step="5"><b id="opv"></b></label>
+  <div class="row">글자 크기 <span class="seg"><button id="fMinus" aria-label="글자 작게">가−</button><b id="fv"></b><button id="fPlus" aria-label="글자 크게">가＋</button></span></div>
+  <div class="grid"><button class="item" id="mCopy">📋 내용 복사</button><button class="item" id="mList">🗂 메모 목록</button>
+  <button class="item" id="mHide">🙈 숨기기</button><button class="item danger" id="mDel">🗑 휴지통</button></div>
+</div>
+<div id="ask" class="pop ask" hidden>
+  <p>이 메모를 휴지통으로 보낼까요?<br><small>30일 안에는 메모 목록 › 휴지통에서 되살릴 수 있어요.</small></p>
+  <div class="btns"><button id="askNo">취소</button><button id="askYes" class="danger">보내기</button></div>
+</div>
+<div id="toast" hidden></div>
+<script src="note.js"></script>
+</body></html>

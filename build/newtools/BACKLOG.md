@@ -30,3 +30,6 @@ patch_site.py MOVED 등록(목록·검색·사이트맵), PC·휴대폰 잘림 �
 - [ ] 내 링크 모음 페이지 만들기 — 링크트리처럼 링크 버튼 페이지 HTML 파일 생성 (/design/link-page.html)
 - [ ] 유튜브 썸네일 미리보기 — 내 썸네일·제목이 홈 화면·검색에서 어떻게 보이는지 (/image/thumbnail-preview.html)
 - [ ] 퀴즈 만들기 (방 코드 없이 링크 공유) — 객관식 퀴즈를 만들고 링크로 풀게 하기 (/study/quiz-maker.html)
+
+## 사용자 요청
+- [x] 바탕화면 포스트잇 메모 프로그램(윈도우 설치 파일) — 2026-12-13 완료 "딱붙메모" https://honglife.co.kr/life/sticky-memo.html (앱 소스 build/apps/ddakbut-memo, 설치 파일 overlay/download)
