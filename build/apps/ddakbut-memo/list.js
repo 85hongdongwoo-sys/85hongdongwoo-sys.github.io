@@ -15,7 +15,7 @@
     var q = $('q').value.trim(), s = $('sort').value, live = D.memos.filter(function (m) { return !m.deleted }), tr = D.memos.filter(function (m) { return m.deleted });
     $('cnt').textContent = '메모 ' + live.length + '개 · 보이는 메모 ' + live.filter(function (m) { return m.visible }).length + '개' + (tr.length ? ' · 휴지통 ' + tr.length + '개' : '');
     var L = F === 'trash' ? tr : live.filter(function (m) { return F === 'all' || (F === 'on' ? m.visible : !m.visible) });
-    if (q) L = L.filter(function (m) { return (m.text || '').toLowerCase().indexOf(q.toLowerCase()) >= 0 });
+    if (q) L = L.filter(function (m) { return !m.locked && (m.text || '').toLowerCase().indexOf(q.toLowerCase()) >= 0 });
     L = L.slice().sort(function (a, b) {
       if (s === 'new') return b.created - a.created; if (s === 'old') return a.created - b.created;
       if (s === 'abc') return (a.text || '').trim().localeCompare((b.text || '').trim(), 'ko'); return b.updated - a.updated;
@@ -26,7 +26,7 @@
       $('list').innerHTML = '<div class="empty">' + (q ? '"' + esc(q) + '"이(가) 들어간 메모가 없어요.' : F === 'trash' ? '휴지통이 비어 있어요.' : F === 'off' ? '숨긴 메모가 없어요.' : '아직 메모가 없어요.<br>＋ 새 메모를 눌러 시작해 보세요.') + '</div>'; return;
     }
     $('list').innerHTML = L.map(function (m) {
-      var txt = (m.text || '').trim(), first = txt.split('\n')[0] || '(빈 메모)', rest = txt.split('\n').slice(1).join(' ').trim();
+      var txt = (m.text || '').trim(), first = m.locked ? '🔒 잠긴 메모' : (txt.split('\n')[0] || '(빈 메모)'), rest = m.locked ? '비밀번호로 열 수 있어요' : txt.split('\n').slice(1).join(' ').trim();
       var act = F === 'trash' ? '<button data-a="restore">되살리기</button><button data-a="purge" class="danger">완전히 삭제</button>'
         : (m.visible ? '<button data-a="hide">숨기기</button>' : '<button data-a="show">보이기</button>') + '<button data-a="trash" class="danger">휴지통</button>';
       return '<div class="card' + (m.visible || F === 'trash' ? '' : ' off') + '" data-id="' + esc(m.id) + '" tabindex="0" role="button" aria-label="' + esc(first) + ' 열기"><span class="sw2" style="background:' + esc(m.color) + ';box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></span>' +
@@ -36,7 +36,8 @@
   }
   function reload() { window.memo.all().then(function (d) { D = d; syncSet(); render(); }); }
   function syncSet() {
-    var S = D.settings; $('sStart').checked = !!S.startup; $('sHot').checked = !!S.hotkeys; $('sSnap').checked = !!S.snap;
+    var S = D.settings; $('sTheme').value = S.theme || 'system';
+    var th = S.theme || 'system'; document.body.classList.toggle('dark', th === 'dark' || (th === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)); $('sStart').checked = !!S.startup; $('sHot').checked = !!S.hotkeys; $('sSnap').checked = !!S.snap;
     if (!$('sFont').options.length) $('sFont').innerHTML = [12, 13, 14, 15, 16, 18, 20, 24].map(function (n) { return '<option value="' + n + '">' + n + 'px</option>' }).join('');
     $('sFont').value = S.font; $('ver').textContent = '딱붙메모 ' + D.version;
     var T = D.tools || [], d = new Date(), k = (d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % (T.length || 1), t = T[k];
@@ -59,6 +60,8 @@
   $('new').onclick = function () { window.memo.create(); };
   $('allOn').onclick = function () { window.memo.showAll(true); };
   $('allOff').onclick = function () { window.memo.showAll(false); };
+  $('arr').onclick = function () { window.memo.arrange(); toast('보이는 메모를 화면 오른쪽 위부터 줄 세웠어요'); };
+  $('sTheme').onchange = function () { window.memo.setting('theme', this.value); };
   $('empty').onclick = function () { var n = D.memos.filter(function (m) { return m.deleted }).length; if (!n) { toast('휴지통이 비어 있어요'); return; } if (confirm('휴지통 메모 ' + n + '개를 완전히 지울까요? 되돌릴 수 없어요.')) window.memo.emptyTrash(); };
   $('sStart').onchange = function () { window.memo.setting('startup', this.checked); toast(this.checked ? '윈도우를 켜면 메모가 자동으로 떠요' : '자동 실행을 껐어요'); };
   $('sHot').onchange = function () { window.memo.setting('hotkeys', this.checked); };
@@ -71,5 +74,6 @@
   $('upd').onclick = function () { window.memo.openSite('/life/sticky-memo.html'); };
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); window.memo.create(); } if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); $('q').focus(); } });
   window.memo.onChanged(reload);
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (D) syncSet(); }); } catch (e) { }
   reload();
 })();

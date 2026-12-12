@@ -16,5 +16,10 @@ contextBridge.exposeInMainWorld('memo', {
   backup: () => ipcRenderer.invoke('backup'),
   restoreBackup: () => ipcRenderer.invoke('restoreBackup'),
   openSite: (u) => ipcRenderer.invoke('openSite', u),
+  lock: (id, pw) => ipcRenderer.invoke('lock', id, pw),
+  unlock: (id, pw) => ipcRenderer.invoke('unlock', id, pw),
+  relock: (id) => ipcRenderer.invoke('relock', id),
+  unlockForever: (id) => ipcRenderer.invoke('unlockForever', id),
+  arrange: () => ipcRenderer.invoke('arrange'),
   onChanged: (cb) => ipcRenderer.on('changed', () => cb())
 });

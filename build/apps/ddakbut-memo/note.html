@@ -7,22 +7,32 @@
 <header id="bar">
   <button id="bNew" title="새 메모 (Ctrl+N)" aria-label="새 메모">＋</button>
   <span class="grow"></span>
+  <button id="bRelock" title="다시 잠그기" aria-label="다시 잠그기" hidden>🔓</button>
   <button id="bColor" title="색 바꾸기" aria-label="색 바꾸기">🎨</button>
   <button id="bTop" title="항상 위에 두기" aria-label="항상 위에 두기">📌</button>
   <button id="bMenu" title="더 보기" aria-label="더 보기">⋯</button>
   <button id="bHide" title="숨기기 (Ctrl+W) — 목록에서 다시 열 수 있어요" aria-label="숨기기">✕</button>
 </header>
+<div id="lockv" hidden><div class="lk"><div class="ic">🔒</div><b>잠긴 메모</b><form id="unf"><input type="password" id="unpw" placeholder="비밀번호" autocomplete="off" maxlength="64" aria-label="비밀번호"><button type="submit">열기</button></form><p id="unmsg"></p></div></div>
 <textarea id="t" spellcheck="false" placeholder="여기에 바로 적으면 자동으로 저장돼요"></textarea>
 <div id="pal" class="pop" hidden></div>
 <div id="menu" class="pop" hidden>
   <label class="row">투명도 <input type="range" id="op" min="30" max="100" step="5"><b id="opv"></b></label>
   <div class="row">글자 크기 <span class="seg"><button id="fMinus" aria-label="글자 작게">가−</button><b id="fv"></b><button id="fPlus" aria-label="글자 크게">가＋</button></span></div>
-  <div class="grid"><button class="item" id="mCopy">📋 내용 복사</button><button class="item" id="mList">🗂 메모 목록</button>
+  <div class="grid"><button class="item" id="mCheck" title="Ctrl+L">☑ 체크 줄</button><button class="item" id="mLock">🔒 잠그기</button>
+  <button class="item" id="mCopy">📋 내용 복사</button><button class="item" id="mList">🗂 메모 목록</button>
   <button class="item" id="mHide">🙈 숨기기</button><button class="item danger" id="mDel">🗑 휴지통</button></div>
 </div>
 <div id="ask" class="pop ask" hidden>
   <p>이 메모를 휴지통으로 보낼까요?<br><small>30일 안에는 메모 목록 › 휴지통에서 되살릴 수 있어요.</small></p>
   <div class="btns"><button id="askNo">취소</button><button id="askYes" class="danger">보내기</button></div>
+</div>
+<div id="lockset" class="pop ask" hidden>
+  <form id="lsf"><p><b>🔒 비밀번호로 잠그기</b><br><small>내용을 암호화해요. <b>잊으면 되살릴 수 없어요.</b></small></p>
+  <input type="password" id="pw1" placeholder="비밀번호 (4자 이상)" autocomplete="new-password" maxlength="64" aria-label="비밀번호">
+  <input type="password" id="pw2" placeholder="한 번 더" autocomplete="new-password" maxlength="64" aria-label="비밀번호 확인">
+  <p id="lsmsg" class="err"></p>
+  <div class="btns"><button type="button" id="lsNo">취소</button><button type="submit" id="lsYes" class="pri">잠그기</button></div></form>
 </div>
 <div id="toast" hidden></div>
 <script src="note.js"></script>

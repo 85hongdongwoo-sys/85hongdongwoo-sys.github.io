@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overflow:hidden}
 body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#F7F9FC;color:#0F172A;display:flex;flex-direction:column;font-size:14px}
 button,input,select{font:inherit}
 .hd{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;background:linear-gradient(135deg,#14286A,#3B3FD8 60%,#7C3AED);color:#fff}
@@ -34,7 +34,7 @@ mark{background:#FDE68A;color:inherit;border-radius:3px}
 .bulk button:hover,.row2 button:hover{background:#F5F7FF;border-color:#A5B4FC}
 .bulk[hidden]{display:none}
 .danger{color:#B91C1C!important}
-.set{border-top:1px solid #E5E8EF;background:#fff;padding:0 12px;max-height:55vh;overflow:auto;flex:none}
+.set{border-top:1px solid #E5E8EF;background:#fff;padding:0 12px;max-height:48vh;overflow:auto;flex:none}
 .set summary{padding:11px 0;font-weight:800;cursor:pointer;color:#14286A}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-weight:700;font-size:13px;border-top:1px solid #F1F4F9}
 .sw small{display:block;font-weight:500;color:#64748B;font-size:11.5px}
@@ -47,3 +47,23 @@ mark{background:#FDE68A;color:inherit;border-radius:3px}
 .tip{display:flex;align-items:center;gap:8px;margin:2px 12px 8px;padding:8px 11px;border-radius:10px;background:#EEF2FF;color:#312E81;text-decoration:none;font-size:12.5px;line-height:1.4}
 .tip b{white-space:nowrap}.tip span{flex:1;min-width:0;color:#4338CA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tip em{font-style:normal;font-weight:800;white-space:nowrap}
 .tip:hover{background:#E0E7FF}
+body.dark{background:#0F172A;color:#E2E8F0}
+body.dark .tools input,body.dark .tools select,body.dark .sw select{background:#1E293B;border-color:#334155;color:#E2E8F0}
+body.dark .tabs{background:#1E293B}
+body.dark .tabs button{color:#94A3B8}
+body.dark .tabs button[aria-selected=true]{background:#334155;color:#fff}
+body.dark .card{background:#1E293B;border-color:#334155}
+body.dark .card .tx p{color:#94A3B8}
+body.dark .card .tx small{color:#64748B}
+body.dark .card .act button,body.dark .bulk button,body.dark .row2 button{background:#273449;border-color:#334155;color:#E2E8F0}
+body.dark .card .act button:hover,body.dark .bulk button:hover,body.dark .row2 button:hover{background:#334155}
+body.dark .set{background:#111A2E;border-color:#334155}
+body.dark .set summary{color:#C7D2FE}
+body.dark .sw{border-color:#1E293B}
+body.dark .sw small,body.dark .foot,body.dark .empty,body.dark .bulk{color:#94A3B8}
+body.dark .tip{background:#1E1B4B;color:#C7D2FE}
+body.dark .tip span{color:#A5B4FC}
+body.dark .tip:hover{background:#312E81}
+body.dark .danger{color:#FCA5A5!important}
+body.dark mark{background:#854D0E;color:#fff}
+body.dark{color-scheme:dark}

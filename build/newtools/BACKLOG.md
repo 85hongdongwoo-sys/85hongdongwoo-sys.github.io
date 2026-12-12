@@ -32,4 +32,4 @@ patch_site.py MOVED 등록(목록·검색·사이트맵), PC·휴대폰 잘림 �
 - [ ] 퀴즈 만들기 (방 코드 없이 링크 공유) — 객관식 퀴즈를 만들고 링크로 풀게 하기 (/study/quiz-maker.html)
 
 ## 사용자 요청
-- [x] 바탕화면 포스트잇 메모 프로그램(윈도우 설치 파일) — 2026-12-13 완료 "딱붙메모" https://honglife.co.kr/life/sticky-memo.html (앱 소스 build/apps/ddakbut-memo, 설치 파일 overlay/download)
+- [x] 바탕화면 포스트잇 메모 프로그램(윈도우 설치 파일, 1.1.0: 비밀번호 잠금·체크 줄·자동 정렬·어두운 테마) — 2026-12-13 완료 "딱붙메모" https://honglife.co.kr/life/sticky-memo.html (앱 소스 build/apps/ddakbut-memo, 설치 파일 overlay/download)

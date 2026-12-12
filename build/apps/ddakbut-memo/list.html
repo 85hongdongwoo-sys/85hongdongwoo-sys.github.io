@@ -18,13 +18,14 @@
 </nav>
 <main id="list" aria-live="polite"></main>
 <div class="bulk" id="bulk">
-  <button id="allOn">모두 보이기</button><button id="allOff">모두 숨기기</button>
+  <button id="allOn">모두 보이기</button><button id="allOff">모두 숨기기</button><button id="arr">자동 정렬</button>
 </div>
 <div class="bulk" id="trashBar" hidden><span>휴지통 메모는 30일 뒤 저절로 지워져요.</span><button id="empty" class="danger">휴지통 비우기</button></div>
 <div class="upd" id="upd" hidden></div>
 <a href="#" class="tip" id="tip" hidden></a>
 <details class="set" id="set">
   <summary>⚙ 설정 · 백업</summary>
+  <label class="sw">목록 창 테마<select id="sTheme"><option value="system">윈도우 설정 따라</option><option value="light">밝게</option><option value="dark">어둡게</option></select></label>
   <label class="sw">윈도우 시작할 때 실행<input type="checkbox" id="sStart"></label>
   <label class="sw"><span>단축키 쓰기<small>Ctrl+Alt+N 새 메모 · Ctrl+Alt+M 모두 숨기기/보이기</small></span><input type="checkbox" id="sHot"></label>
   <label class="sw">다른 메모·화면 가장자리에 자석처럼 붙기<input type="checkbox" id="sSnap"></label>

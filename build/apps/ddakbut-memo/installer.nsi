@@ -40,8 +40,9 @@ VIAddVersionKey /LANG=${LANG_KOREAN} "ProductVersion" "${VER}"
 VIAddVersionKey /LANG=${LANG_KOREAN} "LegalCopyright" "© 홍라이프 도구"
 
 Section "Install"
+  ; 메모는 적는 즉시(0.4초 안에) 저장되므로 바로 끝내도 안전해요
   nsExec::Exec 'taskkill /F /IM ${EXE}'
-  Sleep 400
+  Sleep 800
   SetOutPath "$INSTDIR"
   File /r "dist/win-unpacked/*.*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -62,14 +63,28 @@ Section "Install"
 SectionEnd
 
 Section "Uninstall"
+  ; 메모는 적는 즉시(0.4초 안에) 저장되므로 바로 끝내도 안전해요
   nsExec::Exec 'taskkill /F /IM ${EXE}'
-  Sleep 400
+  Sleep 800
   Delete "$DESKTOP\${APP}.lnk"
   Delete "$SMPROGRAMS\${APP}.lnk"
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${APP}"
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "kr.co.honglife.ddakbutmemo"
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "electron.app.${APP}"
-  RMDir /r "$INSTDIR"
+  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run" "kr.co.honglife.ddakbutmemo"
+  ; 설치한 파일만 골라 지워요 (다른 폴더에 설치했어도 남의 파일은 건드리지 않게)
+  Delete "$INSTDIR\${EXE}"
+  Delete "$INSTDIR\Uninstall.exe"
+  Delete "$INSTDIR\*.dll"
+  Delete "$INSTDIR\*.pak"
+  Delete "$INSTDIR\*.bin"
+  Delete "$INSTDIR\*.dat"
+  Delete "$INSTDIR\vk_swiftshader_icd.json"
+  Delete "$INSTDIR\LICENSE.electron.txt"
+  Delete "$INSTDIR\LICENSES.chromium.html"
+  RMDir /r "$INSTDIR\locales"
+  RMDir /r "$INSTDIR\resources"
+  RMDir "$INSTDIR"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${KEY}"
   DeleteRegKey HKCU "Software\${KEY}"
   ; 메모 데이터(%APPDATA%\딱붙메모)는 지우지 않아요. 다시 설치하면 메모가 그대로 돌아와요.

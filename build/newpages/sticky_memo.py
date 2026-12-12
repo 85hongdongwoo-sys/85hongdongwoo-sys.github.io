@@ -15,22 +15,24 @@ SHA = hashlib.sha256(open(_p, 'rb').read()).hexdigest()
 MB = f'{SIZE / 1048576:.0f}MB'
 URL = 'https://honglife.co.kr/life/sticky-memo.html'
 TITLE = '포스트잇 프로그램 무료 다운로드 · 바탕화면 메모 (딱붙메모)'
-DESC = '윈도우 바탕화면에 포스트잇처럼 붙여 두는 무료 메모 프로그램이에요. 자동 저장, 12가지 색, 항상 위, 투명도, 검색·휴지통·백업까지. 가입 없이 쓰고, 메모는 내 PC에만 저장돼요.'
+DESC = '윈도우 바탕화면에 포스트잇처럼 붙여 두는 무료 메모 프로그램이에요. 비밀번호 잠금, 자동 저장, 12가지 색, 항상 위, 체크 줄, 휴지통·백업까지. 메모는 내 PC에만 저장돼요.'
 UPD = APPJ.get('date', '2026-12-13')
 E = html.escape
 
-FEAT = [('📝', '적으면 바로 저장', '저장 버튼이 없어요. 적는 순간 자동으로 저장되고, 컴퓨터를 다시 켜도 그 자리에 그대로 있어요.'),
+FEAT = [('🔒', '비밀번호 잠금', '메모마다 비밀번호를 걸 수 있어요. 잠근 내용은 암호화(AES-256)돼서 파일을 열어 봐도 읽을 수 없어요.'),
+        ('📝', '적으면 바로 저장', '저장 버튼이 없어요. 적는 순간 자동으로 저장되고, 컴퓨터를 다시 켜도 그 자리에 그대로 있어요.'),
         ('🎨', '12가지 색', '노랑·분홍·하늘색 같은 밝은 색부터 어두운 남색까지. 일·집·약속처럼 색으로 나눠 보세요.'),
         ('📌', '항상 위에 두기', '다른 창을 띄워도 메모가 가려지지 않아요. 회의록 옆에 할 일을 띄워 둘 때 좋아요.'),
         ('🔍', '투명도·글자 크기', '메모를 반투명하게 만들어 뒤 화면을 보면서 쓸 수 있어요. 글자 크기도 메모마다 달라요.'),
         ('🧲', '자석처럼 착', '화면 가장자리나 다른 메모 가까이 가면 자석처럼 붙어서 줄을 맞추기 쉬워요.'),
         ('🗂', '목록·검색', '숨긴 메모까지 모두 모아 보고, 글자로 찾아요. 최근 수정순·가나다순 정렬도 돼요.'),
         ('🗑', '휴지통 30일', '실수로 지워도 30일 안에는 되살릴 수 있어요. 휴지통을 비울 때만 완전히 지워져요.'),
-        ('💾', '백업 파일', '메모 전체를 파일 하나로 저장했다가 새 컴퓨터에서 그대로 불러와요.')]
-KEYS = [('Ctrl + Alt + N', '어디서든 새 메모 만들기'), ('Ctrl + Alt + M', '모든 메모 숨기기 / 다시 보이기'), ('Ctrl + N', '메모 안에서 새 메모'),
+        ('☑', '체크 줄', 'Ctrl+L 한 번이면 줄 앞에 ☐가 붙고, 한 번 더 누르면 ☑로 바뀌어요. 할 일 목록에 딱 맞아요.'),
+        ('💾', '백업·자동 정렬', '메모 전체를 파일 하나로 백업하고, 흩어진 메모는 버튼 하나로 화면 오른쪽 위에 줄 세워요.')]
+KEYS = [('Ctrl + Alt + N', '어디서든 새 메모 만들기'), ('Ctrl + L', '줄 앞에 ☐ 체크 칸 넣기 / ☑ 체크하기'), ('Ctrl + Alt + M', '모든 메모 숨기기 / 다시 보이기'), ('Ctrl + N', '메모 안에서 새 메모'),
         ('Ctrl + W', '지금 메모 숨기기 (목록에 남아요)'), ('Ctrl + + / −', '글자 크게 / 작게'), ('Tab', '들여쓰기 (빈칸 4개)')]
 EX = [('오늘 할 일 체크', '노랑 · 항상 위 켜기', '일하는 내내 눈에 보이게'), ('회의하면서 받아 적기', '흰색 · 투명도 80%', '뒤 화면을 보면서 적기'),
-      ('자주 쓰는 번호·계좌', '하늘색 · 작게 접어 두기', '필요할 때만 목록에서 열기'), ('약속·기념일', '분홍 · 화면 오른쪽 위', '날짜를 잊지 않게'),
+      ('계좌·비밀번호 힌트', '⋯ › 🔒 잠그기', '열 때만 비밀번호로 보기'), ('약속·기념일', '분홍 · 화면 오른쪽 위', '날짜를 잊지 않게'),
       ('아이디어 모으기', '남색(어두운 색) · 글자 크게', '눈에 띄는 큰 글씨'), ('컴퓨터 바꿀 때', '설정 › 백업 파일로 저장', '새 PC에서 백업 불러오기')]
 STEPS = [('설치 파일 받기', f'위의 다운로드 버튼을 눌러 설치 파일({MB})을 받아요.'),
          ('"Windows의 PC 보호" 창이 뜨면', '"추가 정보"를 누른 뒤 "실행" 버튼을 눌러요. 새로 나온 프로그램이라 처음 몇 달은 이 창이 떠요.'),
@@ -41,6 +43,7 @@ FAQ = [
  ('메모는 어디에 저장되나요? 다른 사람이 볼 수 있나요?', '지금 쓰는 PC의 사용자 폴더(%APPDATA%\\딱붙메모)에만 저장돼요. 인터넷으로 보내지 않아요. 새 버전이 나왔는지만 하루 두 번 확인하고, 이때도 메모 내용은 보내지 않아요.'),
  ('설치할 때 "Windows의 PC 보호" 창이 떠요. 위험한가요?', '새로 나와서 다운로드 기록이 적은 프로그램이면 윈도우가 이 창을 띄워요. "추가 정보"를 누르고 "실행"을 누르면 설치돼요. 받은 파일이 이 페이지의 파일과 같은지는 아래 SHA-256 값으로 확인할 수 있어요.'),
  ('컴퓨터를 켤 때 메모가 저절로 뜨게 할 수 있나요?', '작업 표시줄 오른쪽 딱붙메모 아이콘을 오른쪽 클릭하고 "윈도우 시작할 때 실행"에 체크하세요. 메모 목록 › 설정에서도 바꿀 수 있어요.'),
+ ('메모에 비밀번호를 걸 수 있나요? 잊어버리면요?', '네. 메모의 ⋯ 메뉴에서 "🔒 잠그기"를 누르고 비밀번호를 두 번 넣으면 돼요. 내용은 암호화돼서 저장 파일을 열어 봐도 읽을 수 없어요. 대신 비밀번호를 잊으면 우리도 되살려 드릴 수 없으니 꼭 기억해 두세요. 열어 둔 메모는 🔓 버튼을 누르거나 프로그램을 다시 켜면 다시 잠겨요.'),
  ('메모를 다른 컴퓨터로 옮기고 싶어요.', '메모 목록 › 설정 · 백업에서 "백업 파일로 저장"을 누르고, 새 컴퓨터에서 "백업 불러오기"로 그 파일을 고르면 돼요. 불러온 메모는 "숨긴 메모" 탭에 들어가요.'),
  ('실수로 메모를 지웠어요. 되살릴 수 있나요?', '메모 목록 › 휴지통 탭에서 "되살리기"를 누르세요. 휴지통에 간 메모는 30일 동안 남아 있어요.'),
  ('프로그램을 지우면 메모도 지워지나요?', '아니요. 윈도우 설정 › 앱에서 딱붙메모를 제거해도 메모 파일은 남아요. 다시 설치하면 메모가 그대로 돌아와요. 메모까지 지우려면 %APPDATA%\\딱붙메모 폴더를 지우세요.'),
@@ -79,7 +82,7 @@ CSS = r'''<style>
 .sm-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.sm-meta span{font-size:12.5px;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
 .sm-shot{margin:0 0 16px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#14286A}
 .sm-shot img{display:block;width:100%;height:auto}.sm-shot figcaption{background:#fff;padding:10px 14px;font-size:13px;color:var(--mut)}
-.sm-feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.sm-feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 16px}
 .sm-feat div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.sm-feat i{font-style:normal;font-size:22px}.sm-feat b{display:block;font-size:15px;margin:6px 0 3px}.sm-feat span{font-size:13px;color:var(--sub);line-height:1.5}
 .sm-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 16px;scroll-margin-top:80px}
 .sm-box>h2{margin:0 0 12px;font-size:19px}
@@ -95,8 +98,8 @@ CSS = r'''<style>
 .sm-ex{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:10px 0}.sm-ex table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
 .sm-ex th,.sm-ex td{padding:9px 10px;border-bottom:1px solid #EEF1F6;text-align:left}.sm-ex thead th{background:#F7F9FC;font-size:12.5px;color:var(--mut)}.sm-ex tr:last-child>*{border-bottom:0}
 .sm-sha{font-size:12px;color:var(--mut);overflow-wrap:anywhere;margin:8px 0 0}
-@media(max-width:900px){.sm-feat{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-two{grid-template-columns:1fr}}
-@media(max-width:560px){.sm-dl{padding:18px;grid-template-columns:1fr}.sm-dl img{width:56px;height:56px}.sm-feat,.sm-steps{grid-template-columns:1fr}.sm-box{padding:16px}.sm-alt{flex:1 1 100%}}
+@media(max-width:900px){.sm-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-two{grid-template-columns:1fr}}
+@media(max-width:560px){.sm-dl{padding:18px;grid-template-columns:1fr}.sm-dl img{width:56px;height:56px}.sm-feat{grid-template-columns:1fr 1fr}.sm-steps{grid-template-columns:1fr}.sm-box{padding:16px}.sm-alt{flex:1 1 100%}}
 </style>'''
 feat_html = ''.join(f'<div><i aria-hidden="true">{a}</i><b>{E(b)}</b><span>{E(c)}</span></div>' for a, b, c in FEAT)
 steps_html = ''.join(f'<li><b>{E(a)}</b>{E(b)}</li>' for a, b in STEPS)
@@ -106,7 +109,7 @@ dl_attr = f'href="{EXE}" download onclick="try{{gtag(\'event\',\'file_download\'
 body = f'''<main class="wrap wide">
 <header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/life/">생활·행정</a> › 바탕화면 메모 프로그램</p>
 <p class="sm-brand">{LOGO.format(s=30, r=9)}딱붙메모</p>
-<h1><b>바탕화면 메모 프로그램</b> · 포스트잇처럼 붙여 두기</h1><p class="lead">윈도우 바탕화면에 포스트잇을 붙이듯 메모를 띄워 두는 무료 프로그램이에요. 적으면 바로 저장되고, 색·투명도·항상 위를 메모마다 고를 수 있어요. 가입 없이 쓰고, 메모는 내 PC에만 남아요.</p></header>
+<h1><b>바탕화면 메모 프로그램</b> · 포스트잇처럼 붙여 두기</h1><p class="lead">윈도우 바탕화면에 포스트잇을 붙이듯 메모를 띄워 두는 무료 프로그램이에요. 적으면 바로 저장되고, 색·투명도·항상 위·비밀번호 잠금을 메모마다 고를 수 있어요. 가입 없이 쓰고, 메모는 내 PC에만 남아요.</p></header>
 <div class="sm">
 <section class="sm-dl" id="download" aria-label="다운로드">
 {LOGO.format(s=72, r=18)}<div><h2>딱붙메모 {E(VER)} 무료 다운로드</h2><p>윈도우 10·11 (64비트) · 설치 파일 {MB} · 관리자 권한 없이 설치</p></div>
@@ -118,7 +121,7 @@ body = f'''<main class="wrap wide">
 <section class="sm-box" id="install"><h2>설치 방법 (1분)</h2><ol class="sm-steps">{steps_html}</ol>
 <p class="sm-sha">설치 파일 SHA-256: <code>{SHA}</code><br>받은 파일이 같은지 확인하려면 윈도우 PowerShell에서 <code>Get-FileHash 파일이름.exe</code>를 실행해 위 값과 비교하세요.</p></section>
 <section class="sm-box" id="keys"><h2>사용법과 단축키</h2><div class="sm-two"><div>
-<p style="margin:0 0 10px;color:#475569;font-size:14px;line-height:1.6">메모 위쪽 띠를 잡고 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요. 띠의 ＋는 새 메모, 🎨는 색, 📌는 항상 위, ⋯는 투명도·글자 크기·복사·휴지통이에요.</p>
+<p style="margin:0 0 10px;color:#475569;font-size:14px;line-height:1.6">메모 위쪽 띠를 잡고 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요. 띠의 ＋는 새 메모, 🎨는 색, 📌는 항상 위, ⋯는 투명도·글자 크기·체크 줄·잠그기·복사·휴지통이에요. 메모 목록 설정에서 목록 창을 어두운 테마로 바꿀 수도 있어요.</p>
 <table class="sm-keys"><tbody>{keys_html}</tbody></table></div>
 <figure class="sm-menu" style="margin:0"><img src="/assets/app/sticky-memo/menu.png" width="270" height="250" alt="메모의 ⋯ 메뉴: 투명도, 글자 크기, 내용 복사, 메모 목록, 숨기기, 휴지통" loading="lazy"></figure></div></section>
 </div>
@@ -128,7 +131,7 @@ body = f'''<main class="wrap wide">
 <h3 id="g-1">메모 프로그램 고르는 법</h3><p>컴퓨터 메모장 프로그램을 고를 때는 세 가지를 보면 돼요. 저장 버튼 없이 저절로 저장되는지, 메모를 지웠을 때 되살릴 수 있는지, 컴퓨터를 바꿔도 옮길 수 있는지예요. 딱붙메모는 자동 저장, 30일 휴지통, 백업 파일을 모두 갖췄어요.</p>
 <h3 id="g-2">바탕화면 포스트잇 고정하는 법</h3><p>메모 띠의 📌를 누르면 "항상 위"가 켜져서 다른 창 아래로 숨지 않아요. 거꾸로 바탕화면에만 두고 싶으면 📌를 끄면 돼요. 메모 위치와 크기는 저절로 기억되어서, 다음에 켜도 같은 자리에 붙어 있어요.</p>
 <h3 id="g-3">윈도우 스티커 메모 대신 써도 될까?</h3><p>윈도우에도 기본 스티커 메모 앱이 있어요. 간단히 적기엔 충분하지만, 메모마다 투명도를 다르게 하거나 자석처럼 줄을 맞추고 싶다면 딱붙메모가 편해요. 휴지통과 백업 파일도 있고, 로그인하지 않아도 모든 기능을 쓸 수 있어요. 두 앱을 같이 써도 서로 영향을 주지 않아요.</p>
-<h3 id="g-4">메모 백업하고 복구하기</h3><p>메모 목록 아래 "⚙ 설정 · 백업"을 열고 "백업 파일로 저장"을 누르면 메모가 파일 하나로 저장돼요. 새 컴퓨터에서 "백업 불러오기"를 누르면 메모가 "숨긴 메모" 탭에 들어오니, 필요한 것만 골라 띄우면 돼요. 저장 파일이 손상되면 바로 전 상태로 저절로 되살리는 기능도 있어요.</p>
+<h3 id="g-4">메모 백업하고 복구하기</h3><p>잠근 메모는 백업 파일에도 암호화된 채로 들어가서, 불러온 뒤에도 같은 비밀번호로 열어요. 메모 목록 아래 "⚙ 설정 · 백업"을 열고 "백업 파일로 저장"을 누르면 메모가 파일 하나로 저장돼요. 새 컴퓨터에서 "백업 불러오기"를 누르면 메모가 "숨긴 메모" 탭에 들어오니, 필요한 것만 골라 띄우면 돼요. 저장 파일이 손상되면 바로 전 상태로 저절로 되살리는 기능도 있어요.</p>
 <h3 id="g-5">컴퓨터 켤 때 메모 자동 실행</h3><p>작업 표시줄 오른쪽 딱붙메모 아이콘을 오른쪽 클릭하고 "윈도우 시작할 때 실행"을 켜세요. 다음부터는 컴퓨터를 켜면 메모가 바로 바탕화면에 떠요.</p>
 <h3 id="g-6">프로그램 지우는 법</h3><p>윈도우 설정 › 앱 › 설치된 앱에서 딱붙메모를 찾아 제거하면 돼요. 메모 파일은 지우지 않고 남겨 두니, 다시 설치하면 메모가 그대로 돌아와요.</p>
 <h3 id="g-ex">상황별 추천 설정</h3>

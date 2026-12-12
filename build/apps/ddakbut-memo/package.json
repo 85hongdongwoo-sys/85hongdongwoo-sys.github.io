@@ -1,6 +1,6 @@
 {
   "name": "ddakbut-memo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "바탕화면에 붙여 두는 포스트잇 메모 — 홍라이프 도구",
   "main": "main.js",
   "scripts": {
