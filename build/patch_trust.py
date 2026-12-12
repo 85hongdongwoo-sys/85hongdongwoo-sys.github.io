@@ -19,6 +19,7 @@ ANCH = re.compile(r'id="(tool|bw|sk|hl-steps|out)"')
 def kdate(d):
     y, m, dd = d.split('-'); return f'{int(y)}년 {int(m)}월 {int(dd)}일'
 n_toc = n_by = 0
+BUMP = {}
 for dp, dn, fn in os.walk(root):
     rel_dir = os.path.relpath(dp, root)
     if rel_dir.split(os.sep)[0] in ('assets', 'today', 'data', 'en') or '/.' in dp:
@@ -62,6 +63,9 @@ for dp, dn, fn in os.walk(root):
                 n_toc += 1
         # ── 만든 곳·마지막 확인 ──
         d = LM.get(url)
+        gd = re.findall(r'(\d{4}-\d{2}-\d{2}) 업데이트', s)  # 붙은 도움말 글 날짜가 더 새로우면 그 날짜
+        if gd and (not d or max(gd) > d):
+            d = max(gd); BUMP[url] = d
         when = f' · <b>최근 수정</b> {kdate(d)}' if d else ''
         box = (f'<footer class="card hl-by" aria-label="만든 곳"><p><b>만든 곳</b> 홍라이프 도구{when}</p>'
                '<p>계산 방식이나 설명에 틀린 곳이 있으면 위의 \'이 도구 어땠나요?\' 칸에 남겨 주세요. 확인해서 고쳐요.</p></footer>')
@@ -71,4 +75,10 @@ for dp, dn, fn in os.walk(root):
         s = s.replace('</head>', CSS + '</head>', 1)
         if s != o:
             open(p, 'w', encoding='utf-8').write(s)
+if BUMP and sm:
+    sp = os.path.join(root, 'sitemap.xml'); t = open(sp, encoding='utf-8').read()
+    for u, dd in BUMP.items():
+        t = re.sub(r'(<loc>https://honglife\.co\.kr' + re.escape(u) + r'</loc>\s*<lastmod>)\d{4}-\d{2}-\d{2}', lambda m: m.group(1) + dd, t)
+    open(sp, 'w', encoding='utf-8').write(t)
+print('trust: sitemap lastmod bumped', len(BUMP))
 print('trust: toc', n_toc, '/ maker box', n_by)
