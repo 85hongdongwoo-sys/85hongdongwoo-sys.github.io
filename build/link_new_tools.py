@@ -201,3 +201,24 @@ for rel in ['image/resize.html', 'image/compress.html', 'image/remove-bg.html', 
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('photo link +', rel)
+
+# 2026-12-13 그림판 (설치 없이 온라인 그림판) — 그리기·표시·이미지 도구에서 연결
+PAINT = ('/image/paint.html', '그림판 — 설치 없이 바로 그리기', '연필·붓·페인트통·도형·글자, 캡처에 표시하고 PNG·JPG로 저장')
+for rel in ['study/whiteboard.html', 'image/annotate.html', 'image/photo-editor.html', 'image/resize.html', 'image/compress.html', 'image/remove-bg.html', 'image/text-logo.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('paint link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-paint"' in s or ('href="%s"' % PAINT[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-paint"><h2>직접 그려서 표시하려면</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % PAINT
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.find('<nav class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('paint link +', rel)

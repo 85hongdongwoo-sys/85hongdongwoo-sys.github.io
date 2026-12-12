@@ -9,6 +9,13 @@ import html, pathlib, re, sys
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 
 T = {
+    # 2026-12-13: '알집 다운로드' 0.79 · '반디집' 0.72 검색을 받는 압축 풀기 2쪽
+    'convert/unzip.html': (
+        '압축 풀기, 알집 없이 ZIP 바로 열기',
+        '알집·반디집을 설치하지 않아도 ZIP 압축 파일을 브라우저에서 바로 풀어요. 안에 든 파일을 미리 보고 필요한 것만 꺼내고, 한글 파일 이름도 깨지지 않아요. 파일은 서버로 보내지 않아요.'),
+    'convert/unarchive.html': (
+        '7z·RAR 압축 풀기, 반디집 없이 바로',
+        '7z·RAR(RAR5)·TAR·GZ·ISO 파일을 프로그램 설치 없이 브라우저에서 열어요. 목록을 보고 필요한 파일만 꺼내거나 ZIP으로 받아요. 파일은 서버로 보내지 않아요.'),
     # 2026-12-12 batch
     'convert/srt-shift.html': (
         '자막 싱크 맞추기, SRT·VTT 시간 조정',

@@ -32,6 +32,10 @@ APPS = [
     ('/text/random-pick.html', '추첨', '🎲', '#F3F0FF'),
     ('/life/tally-counter.html', '카운터', '🔢', '#EEF4FF'),
     ('/calendar/world-clock.html', '세계 시계', '🌏', '#EEF4FF'),
+    ('/image/paint.html', '그림판', '🎨', '#F3F0FF'),
+    ('/image/photo-editor.html', '사진 편집', '🖼️', '#EEF4FF'),
+    ('/convert/unzip.html', '압축 풀기', '🗜️', '#FFF4E6'),
+    ('/convert/unarchive.html', '7z·RAR 풀기', '📦', '#FFF4E6'),
 ]
 
 
