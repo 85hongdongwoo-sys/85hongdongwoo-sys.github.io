@@ -1,0 +1,94 @@
+name: 자료 파일 받아오기 (입학처 입시결과 등)
+# 2026-12-13 사용자 승인: 대학 입학처 입시결과 PDF·HWP·XLSX를 받아 글자로 풀어(스캔 PDF는 한글 OCR) data-fetch 브랜치에 저장.
+# 작업 세션 셸은 외부 사이트에 못 나가서, 깃허브 서버가 대신 받아 온다. 사이트 본문(main)은 건드리지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "저장 폴더 이름 (예: khu)"
+        required: true
+      urls:
+        description: "받을 주소들 (공백으로 구분)"
+        required: true
+      referer:
+        description: "Referer 헤더 (선택)"
+        default: ""
+      ocr:
+        description: "auto = 글자 없는 PDF만 OCR, all = 모든 PDF OCR, no = 안 함"
+        default: auto
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 도구 설치
+        run: |
+          sudo apt-get -qq update >/dev/null
+          sudo apt-get -qq install -y poppler-utils tesseract-ocr tesseract-ocr-kor >/dev/null
+          pip -q install pyhwp openpyxl >/dev/null 2>&1 || true
+      - name: 받기·풀기
+        env:
+          TAG: ${{ github.event.inputs.tag }}
+          URLS: ${{ github.event.inputs.urls }}
+          REF: ${{ github.event.inputs.referer }}
+          OCR: ${{ github.event.inputs.ocr }}
+        run: |
+          set +e
+          mkdir -p "out/$TAG"; cd "out/$TAG"
+          i=0
+          for u in $URLS; do
+            i=$((i+1)); f="f$i"
+            H=(-A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" -L --max-time 120 -sS -g)
+            [ -n "$REF" ] && H+=(-e "$REF")
+            curl "${H[@]}" -o "$f.bin" "$u"
+            echo "$u" > "$f.url"
+            ty=$(file -b "$f.bin")
+            case "$ty" in
+              *PDF*)
+                pdftotext -layout "$f.bin" "$f.txt"
+                chars=$(tr -d '[:space:]' < "$f.txt" | wc -c)
+                if [ "$OCR" = "all" ] || { [ "$OCR" != "no" ] && [ "$chars" -lt 300 ]; }; then
+                  pdftoppm -r 300 -gray -png "$f.bin" "$f.p"
+                  : > "$f.ocr.txt"
+                  for pg in $(ls "$f".p-*.png | sort -V); do
+                    echo "=== $(basename "$pg")" >> "$f.ocr.txt"
+                    tesseract "$pg" - -l kor+eng --psm 6 2>/dev/null >> "$f.ocr.txt"
+                  done
+                  rm -f "$f".p-*.png
+                fi ;;
+              *Composite\ Document*|*CDFV2*|*Hangul*) hwp5txt "$f.bin" > "$f.txt" 2>/dev/null ;;
+              *Microsoft\ Excel*|*Zip*|*OOXML*)
+                python3 -c "
+          import sys,openpyxl
+          wb=openpyxl.load_workbook(sys.argv[1],data_only=True)
+          for ws in wb.worksheets:
+              print('### sheet',ws.title)
+              for row in ws.iter_rows(values_only=True):
+                  if any(v is not None for v in row): print('\t'.join('' if v is None else str(v) for v in row))
+          " "$f.bin" > "$f.txt" 2>&1 ;;
+              *HTML*|*text*) python3 -c "
+          import sys,re,html
+          s=open(sys.argv[1],'rb').read().decode('utf-8','ignore')
+          s=re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>','',s)
+          s=re.sub(r'(?i)<br\s*/?>|</(p|div|tr|li|h[1-6])>','\n',s)
+          s=re.sub(r'(?i)</t[dh]>','\t',s)
+          print(html.unescape(re.sub(r'<[^>]+>','',s)))
+          " "$f.bin" > "$f.txt" ;;
+            esac
+            echo "$i | $(stat -c%s "$f.bin") bytes | $ty | $u" >> index.txt
+            rm -f "$f.bin"
+          done
+          cat index.txt
+      - name: data-fetch 브랜치에 저장
+        env:
+          TAG: ${{ github.event.inputs.tag }}
+        run: |
+          mv "out/$TAG" "/tmp/new_$TAG"
+          mkdir w && cd w
+          git init -q && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin data-fetch; then git checkout -q FETCH_HEAD; else git checkout -q --orphan data-fetch; fi
+          rm -rf "$TAG"; mv "/tmp/new_$TAG" "$TAG"
+          git add -A "$TAG" && git commit -qm "fetch $TAG"
+          for n in 1 2 3; do git push -q origin HEAD:refs/heads/data-fetch && break; git fetch -q --depth 1 origin data-fetch && git rebase -q FETCH_HEAD; done
