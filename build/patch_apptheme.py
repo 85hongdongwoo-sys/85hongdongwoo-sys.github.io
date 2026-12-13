@@ -23,6 +23,25 @@ THEMES = {
 }
 ORDER = list(THEMES)
 
+JSCODE = r"""(function(){var R=document.querySelectorAll('.card.tool,.card.rn,.card.hl');if(!R.length)return;
+var SKIP='canvas,img,video,iframe,svg,.leaflet-container,[class*=map],[id*=map],[class*=ball]';
+function rgb(s){var m=s&&s.match(/[\d.]+/g);return m?m.map(Number):null}
+function lum(c){var a=c.slice(0,3).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function sat(c){var mx=Math.max(c[0],c[1],c[2]),mn=Math.min(c[0],c[1],c[2]);return mx?(mx-mn)/mx:0}
+function solid(c){return c&&!(c.length>3&&c[3]<.5)}
+function scan(root){root.querySelectorAll('*').forEach(function(el){if(el.closest(SKIP))return;
+el.classList.remove('ap-on','ap-dk');var cs=getComputedStyle(el),c=rgb(cs.backgroundColor),bi=cs.backgroundImage;
+if(!solid(c)&&bi&&bi.indexOf('gradient')>=0){var gm=bi.match(/rgba?\([^)]*\)/g)||[];for(var k=0;k<gm.length;k++){var g=rgb(gm[k]);if(solid(g)){c=g;break}}}
+if(solid(c)){var L=lum(c),S=sat(c);
+if(L<.06&&S<.45){var r=el.getBoundingClientRect();el.classList.add(r.height<64&&r.width<360?'ap-on':'ap-dk')}
+else if(L>.78&&L<.965&&S<.06)el.classList.add('ap-gr')}
+var bc=rgb(cs.borderTopColor);if(bc&&parseFloat(cs.borderTopWidth)>0){var bl=lum(bc);if(bl>.55&&bl<.9&&sat(bc)<.08)el.classList.add('ap-ln')}})}
+var obs=[],t;function run(){obs.forEach(function(o){o.disconnect()});R.forEach(scan);obs.forEach(function(o,i){o.observe(R[i],OPT)})}
+var OPT={subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-pressed','aria-selected','aria-checked','data-on','hidden']};
+function go(){clearTimeout(t);t=setTimeout(run,150)}
+R.forEach(function(r){obs.push(new MutationObserver(go))});run();
+})();"""
+
 FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">'
 
 
@@ -39,7 +58,7 @@ def css():
             out.append(f'html[data-app="{name}"] .card.tool{{background-image:repeating-linear-gradient(transparent 0,transparent 31px,color-mix(in srgb,{line} 55%,transparent) 31px,color-mix(in srgb,{line} 55%,transparent) 32px)}}')
         elif pat == "ticket":
             out.append(f'html[data-app="{name}"] .card.tool .res{{border-top:6px solid {acc};-webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}}')
-    T = "html[data-app] .card.tool"
+    T = "html[data-app] :is(.card.tool,.card.rn,.card.hl)"
     F = ("input[type=text],input[type=number],input[type=date],input[type=time],input[type=month],"
          "input[type=datetime-local],input[type=email],input[type=tel],input[type=url],input[type=search],"
          "input:not([type]),select,textarea")
@@ -71,6 +90,11 @@ def css():
         f"{T} .tile .v{{color:var(--ap-accd)}}",
         f"{T} .out{{border-color:var(--ap-line);background:#fff}}",
         f"{T} .seg input:checked+span{{border-color:var(--ap-acc);background:var(--ap-soft);color:var(--ap-accd)}}",
+        f"{T} .ap-on{{background:var(--ap-acc)!important;background-image:none!important;border-color:var(--ap-acc)!important;color:#fff!important}}",
+        f"{T} .ap-dk{{background:var(--ap-ink)!important;background-image:none!important;border-color:var(--ap-ink)!important}}",
+        f"{T} .ap-gr{{background-color:var(--ap-field)!important;background-image:none!important}}",
+        f"{T} .ap-ln{{border-color:var(--ap-line)!important}}",
+        f"{T} .jx-pair{{grid-template-columns:minmax(64px,.8fr) minmax(0,1.2fr)}}",
     ]
     return "\n".join(out) + "\n"
 
@@ -85,6 +109,9 @@ def main(site):
     os.makedirs(os.path.join(site, "assets/css"), exist_ok=True)
     with open(os.path.join(site, "assets/css/apptheme.css"), "w") as f:
         f.write(css())
+    os.makedirs(os.path.join(site, "assets/js"), exist_ok=True)
+    with open(os.path.join(site, "assets/js/apptheme.js"), "w") as f:
+        f.write(JSCODE)
     n = 0
     for root, _, files in os.walk(site):
         for fn in files:
@@ -95,14 +122,14 @@ def main(site):
                 s = open(p, encoding="utf-8").read()
             except Exception:
                 continue
-            if 'class="card tool' not in s or "apptheme.css" in s:
+            if not re.search(r'class="card (tool|rn|hl)\b', s) or "apptheme.css" in s:
                 continue
             rel = os.path.relpath(p, site).replace(os.sep, "/")
             t = theme_for(rel)
             s2, k = re.subn(r"<html\b", f'<html data-app="{t}"', s, count=1)
             if not k:
                 continue
-            link = FONT + '<link rel="stylesheet" href="/assets/css/apptheme.css?v=1">'
+            link = FONT + '<link rel="stylesheet" href="/assets/css/apptheme.css?v=2"><script defer src="/assets/js/apptheme.js?v=2"></script>'
             if "</head>" not in s2:
                 continue
             s2 = s2.replace("</head>", link + "</head>", 1)
