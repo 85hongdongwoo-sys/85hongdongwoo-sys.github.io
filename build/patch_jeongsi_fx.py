@@ -21,7 +21,7 @@ ALL = {**SOC, **SCI, **JOB}
 
 
 def opts():
-    o = '<option value="">구분·과목</option><option value="사탐">사탐(과목 미선택)</option><option value="과탐">과탐(과목 미선택)</option>'
+    o = '<option value="">구분·과목</option><option value="사탐">사탐</option><option value="과탐">과탐</option>'
     for lab, d, k in (('사회탐구', SOC, '사탐'), ('과학탐구', SCI, '과탐'), ('직업탐구', JOB, '직탐')):
         o += '<optgroup label="%s">' % lab + ''.join('<option value="%s|%s">%s</option>' % (k, n, n) for n in d) + '</optgroup>'
     return o
