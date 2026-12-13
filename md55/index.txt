@@ -1,0 +1,55 @@
+1 | 1149387 bytes | PDF document, version 1.5 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/국민대학교/국민대학교_2027학년도_정시모집요강.pdf
+2 | 9451707 bytes | PDF document, version 1.4 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/건국대학교/건국대학교_2027학년도_정시모집요강.pdf
+3 | 29645685 bytes | PDF document, version 1.6 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/중앙대학교/중앙대학교_2027학년도_정시모집요강.pdf
+4 | 2386752 bytes | PDF document, version 1.4, 28 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/성신여자대학교/성신여자대학교_2027학년도_정시모집요강.pdf
+5 | 688427 bytes | PDF document, version 1.4, 38 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/서울여자대학교/서울여자대학교_2027학년도_정시모집요강.pdf
+6 | 8716500 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/덕성여자대학교/덕성여자대학교_2027학년도_정시모집요강.pdf
+7 | 27192207 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한양대학교(ERICA)/한양대학교(ERICA)_2027학년도_정시모집요강.pdf
+8 | 3298384 bytes | PDF document, version 1.7 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/서울과학기술대학교/서울과학기술대학교_2027학년도_정시모집요강.pdf
+9 | 3402250 bytes | PDF document, version 1.4, 66 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/경기대학교/경기대학교_2027학년도_정시모집요강.pdf
+10 | 716595 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/명지대학교/명지대학교_2027학년도_정시모집요강.pdf
+11 | 6234799 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/서경대학교/서경대학교_2027학년도_정시모집요강.pdf
+12 | 472506 bytes | PDF document, version 1.4, 38 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/남서울대학교/남서울대학교_2027학년도_정시모집요강.pdf
+13 | 29009827 bytes | PDF document, version 1.4 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/단국대학교(죽전)/단국대학교(죽전)_2027학년도_정시모집요강.pdf
+14 | 29009827 bytes | PDF document, version 1.4 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/단국대학교(죽전)/단국대학교(죽전)_2027학년도_정시모집요강.pdf
+15 | 1369133 bytes | PDF document, version 1.4 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/부산대학교/부산대학교_2027학년도_정시모집요강.pdf
+16 | 2666254 bytes | PDF document, version 1.7, 71 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/세종대학교/세종대학교_2027학년도_정시모집요강.pdf
+17 | 1189365 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/상명대학교(천안)/상명대학교(천안)_2027학년도_정시모집요강.pdf
+18 | 767609 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/가천대학교/가천대학교_2027학년도_정시모집요강.pdf
+19 | 9398277 bytes | PDF document, version 1.4 | https://www.gokmu.ac.kr/bbs/filedown.php?bbsid=paper&file_seq=4181&save_file_nm=paper_20261007173549_6772.pdf
+20 | 865953 bytes | PDF document, version 1.6 (zip deflate encoded) | https://enter.yu.ac.kr/files/enter/menu/202609/98961bef9edda77dbbcbd079e02b678b.pdf
+21 | 1259 bytes | HTML document, ISO-8859 text, with CRLF line terminators | https://ibsi.hannam.ac.kr/upload/GUIDES/20260831111646001.pdf
+22 | 9684702 bytes | PDF document, version 1.7 | https://kscms.ks.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=Q29udGVudE1nciwyMTA4NzIsWQ==
+23 | 498268 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/청주대학교/청주대학교_2027학년도_정시모집요강.pdf
+24 | 34853923 bytes | PDF document, version 1.5 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/이화여자대학교/이화여자대학교_2027학년도_정시모집요강.pdf
+25 | 521328 bytes | PDF document, version 1.4, 25 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/동덕여자대학교/동덕여자대학교_2027학년도_정시모집요강.pdf
+26 | 1478872 bytes | PDF document, version 1.4, 501 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/충남대학교/충남대학교_2027학년도_정시모집요강.pdf
+27 | 653396 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/성균관대학교/성균관대학교_2027학년도_정시모집요강.pdf
+28 | 2377092 bytes | PDF document, version 1.4, 102 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/서울대학교/서울대학교_2027학년도_정시모집요강.pdf
+29 | 1910352 bytes | PDF document, version 1.4, 9 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/전북대학교/전북대학교_2027학년도_정시모집요강.pdf
+30 | 1225139 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/충북대학교/충북대학교_2027학년도_정시모집요강.pdf
+31 | 1324973 bytes | PDF document, version 1.4, 2 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/국립한국교통대학교/국립한국교통대학교_2027학년도_정시모집요강.pdf
+32 | 2351989 bytes | PDF document, version 1.4, 2 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한경국립대학교/한경국립대학교_2027학년도_정시모집요강.pdf
+33 | 509038 bytes | PDF document, version 1.4, 33 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/건국대학교(글로컬)/건국대학교(글로컬)_2027학년도_정시모집요강.pdf
+34 | 882521 bytes | PDF document, version 1.4, 40 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/선문대학교/선문대학교_2027학년도_정시모집요강.pdf
+35 | 503167 bytes | PDF document, version 1.7 | https://ipsi.wku.ac.kr/file/pdfDown.pdf?sfn=20260908045942834_2027%ED%95%99%EB%85%84%EB%8F%84+%EC%8B%A0%EC%9E%85%ED%95%99+%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf&ofn=2027%ED%95%99%EB%85%84%EB%8F%84+%EC%8B%A0%EC%9E%85%ED%95%99+%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf
+36 | 1992586 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/인천가톨릭대학교/인천가톨릭대학교_2027학년도_정시모집요강.pdf
+37 | 863510 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/평택대학교/평택대학교_2027학년도_정시모집요강.pdf
+38 | 657713 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한세대학교/한세대학교_2027학년도_정시모집요강.pdf
+39 | 413346 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/협성대학교/협성대학교_2027학년도_정시모집요강.pdf
+40 | 888948 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/경동대학교(메트로폴)/경동대학교(메트로폴)_2027학년도_정시모집요강.pdf
+41 | 583993 bytes | PDF document, version 1.7, 35 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/서울시립대학교/서울시립대학교_2027학년도_정시모집요강.pdf
+42 |  bytes | cannot open `f42.bin' (No such file or directory) | https://admission.jnu.ac.kr/Data/tmfiles/admission/doc/2027/2027-jung-260828.pdf
+43 | 92943 bytes | HTML document, Unicode text, UTF-8 text, with very long lines (3214) | https://www.kangwon.ac.kr/admission/extn/1468/ipsiGuide-usr/list.do?searchCl1=2
+44 | 30849 bytes | HTML document, Unicode text, UTF-8 text, with very long lines (661), with CRLF, LF line terminators | https://www.changwon.ac.kr/ipsi/cm/cntnts/cntntsView.do?mi=4171&cntntsId=7184
+45 | 1093 bytes | HTML document, Unicode text, UTF-8 text | https://ipsi.daegu.ac.kr/attach/image/044932d23535afbb2fd13336ae09c38f/b0623fcb38b34e2e861aead5430b9740
+46 | 520407 bytes | PDF document, version 1.4, 27 page(s) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000256703&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000087&searchSyr=2027
+47 |  bytes | cannot open `f47.bin' (No such file or directory) | https://ipsi.dongguk.ac.kr/resources/files/jungsi_2027.pdf
+48 | 869026 bytes | PDF document, version 1.7 (zip deflate encoded) | https://ipsi.dongseo.ac.kr/_Data/PDFData/08858517601a4dd3b60f13342d1d7e8e.pdf
+49 | 1513361 bytes | PDF document, version 1.6 (zip deflate encoded) | https://ent.donga.ac.kr/upload/BBS0021/2026090117275469BL7Y.PDF
+50 | 10829522 bytes | PDF document, version 1.5 | https://ipsi.dyu.ac.kr/wp-content/uploads/2026/11/2027학년도-동양대학교-정시모집-모집요강.pdf
+51 |  bytes | cannot open `f51.bin' (No such file or directory) | https://enter.mokwon.ac.kr/enter/html/sub03/0301.html
+52 | 38855900 bytes | PDF document, version 1.4 | https://www.sangji.ac.kr/thumbnail/pdf/CMS_202610011150520251.pdf
+53 | 5944 bytes | HTML document, Unicode text, UTF-8 text, with CRLF line terminators | https://www.adiga.kr/cmm/com/file/fileDown.do?menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000181&searchSyr=2027
+54 | 311223 bytes | PDF document, version 1.4, 18 page(s) | https://helper.hanseo.ac.kr/_prog/_board/common/download.php?code=notice&ntt_no=35275&atch_no=2
+55 | 425247 bytes | PDF document, version 1.6 | https://ipsi.jwu.ac.kr/boards/notice/posts/25/attachments/1341
