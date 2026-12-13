@@ -269,3 +269,26 @@ for url, title, line, rels in PCLINK:
         s = s[:i] + block + s[i:]
         open(p, 'w', encoding='utf-8').write(s)
         print('pc link +', rel)
+
+# 띠짝꿍(띠 궁합 테스트) 연결 (2026-12-13): 띠·궁합·결혼 날짜 관련 유입 페이지에서
+TTIM = ('/calendar/tti-match.html', '띠 궁합 테스트 · 띠별 궁합표 (띠짝꿍)', '두 사람 출생연도로 삼합·육합·충·원진, 12띠 궁합표까지')
+_tti_pages = ['calendar/zodiac.html', 'test/name-match.html', 'calendar/son-eomneun-nal.html', 'calendar/lunar.html', 'sheet/wedding-budget.html'] + \
+             ['calendar/tti/%s.html' % k for k in ('rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake', 'horse', 'sheep', 'monkey', 'rooster', 'dog', 'pig')]
+for rel in _tti_pages:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('ttimatch link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-ttimatch"' in s or ('href="%s"' % TTIM[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-ttimatch"><h2>띠로 보는 궁합도 있어요</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % TTIM
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        i = s.find('<footer')
+    if i < 0:
+        print('ttimatch link: no anchor', rel); continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('ttimatch link +', rel)

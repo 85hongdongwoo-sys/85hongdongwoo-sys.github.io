@@ -28,6 +28,7 @@ G["heart"]='<path d="M28 46S9 34.5 9 21.5A9.5 9.5 0 0 1 28 17a9.5 9.5 0 0 1 19 4
 G["focus"]='<circle cx="28" cy="30" r="14" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5"/><path d="M28 16a14 14 0 1 1-13 8.8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="30" r="5" fill="#fff"/>'
 G["shot"]='<path d="M12 21v-6a3 3 0 0 1 3-3h6M35 12h6a3 3 0 0 1 3 3v6M44 35v6a3 3 0 0 1-3 3h-6M21 44h-6a3 3 0 0 1-3-3v-6" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M20 36l6-8 4 5 4-4 5 7z" fill="#fff"/>'
 G["clip"]='<rect x="15" y="14" width="26" height="31" rx="4" fill="#fff"/><rect x="22" y="10" width="12" height="8" rx="3" fill="C1" stroke="#fff" stroke-width="2"/><path d="M20 26h16M20 32h16M20 38h10" stroke="C1" stroke-width="2.8" stroke-linecap="round"/>'
+G["tti"]='<circle cx="28" cy="28" r="16" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M28 12L41.9 36 14.1 36z" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="28" cy="12" r="4" fill="#fff"/><circle cx="41.9" cy="36" r="4" fill="#fff"/><circle cx="14.1" cy="36" r="4" fill="#fff"/><path d="M28 32.5s-4.4-2.7-4.4-5.6a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.9-4.4 5.6-4.4 5.6z" fill="C1"/>'
 G["cap"]='<path d="M8 23l20-9 20 9-20 9z" fill="#fff"/><path d="M17 28v8c0 3 5 6 11 6s11-3 11-6v-8l-11 5z" fill="#fff" opacity=".85"/>'
 def logo(c1, c2, g, i, s=56):
     return (f'<svg width="{s}" height="{s}" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="h2g{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
@@ -47,11 +48,11 @@ TOOLS = [
  ("한장이력","이력서 한 장으로 깔끔하게","칸만 채우면 한 장짜리 이력서가 완성돼요. PDF·인쇄로 바로.",["알바·경력직 지원","급하게 낼 이력서"],"문서","/doc/resume.html","#8B5CF6","#6D28D9","doc"),
  ("일주노트","내 일주와 성향 풀이","생일을 넣으면 내 일주(日柱)와 성향 풀이를 쉽게 보여줘요.",["내 성향 가볍게 보기","친구와 비교"],"재미","/saju/ilju/","#EC4899","#9D174D","moon"),
 ]
-NEW = [("딱붙메모","바탕화면 포스트잇 메모 프로그램","/life/sticky-memo.html","#4F46E5","#14286A","doc"),
+NEW = [("띠짝꿍","출생연도로 띠 궁합·12띠 궁합표","/calendar/tti-match.html","#7C3AED","#14286A","tti"),
+ ("딱붙메모","바탕화면 포스트잇 메모 프로그램","/life/sticky-memo.html","#4F46E5","#14286A","doc"),
  ("픽편집","포토샵 없이 사진 자르기·보정·글자","/image/photo-editor.html","#4F46E5","#14286A","pic"),
  ("콩닥궁합","이름 획수로 궁합 점수·계산 과정","/test/name-match.html","#7C3AED","#14286A","heart"),
- ("칼퇴시계","퇴근까지 남은 시간·야근 수당","/life/leave-timer.html","#4F46E5","#14286A","clock"),
- ("용돈캐치","돈 버는 앱 11개 비교·수익 계산","/life/money-apps.html","#F59E0B","#B45309","won")]
+ ("칼퇴시계","퇴근까지 남은 시간·야근 수당","/life/leave-timer.html","#4F46E5","#14286A","clock")]
 
 # ⬇ PC 프로그램 (윈도우용 설치 파일) — 홈에 작게 따로 모아 보여 줘요 (2026-12-13)
 PCAPPS = [("딱붙메모","바탕화면 포스트잇 메모","/life/sticky-memo.html","#4F46E5","#14286A","doc"),
