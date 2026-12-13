@@ -1,0 +1,32 @@
+1 | 11119353 bytes | PDF document, version 1.4 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/아주대학교/아주대학교_2027학년도_정시모집요강.pdf
+2 | 2636598 bytes | PDF document, version 1.5 (zip deflate encoded) | https://admission.ewha.ac.kr/upload/GUIDES/20260901162227VPFXS9.pdf
+3 | 1511213 bytes | PDF document, version 1.6 (zip deflate encoded) | https://go.hanyang.ac.kr/file/pdfDown.do?menu=mojib&file_no=521&type=pdf
+4 | 9412892 bytes | PDF document, version 1.7 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한국외국어대학교/한국외국어대학교_2027학년도_정시모집요강.pdf
+5 | 6722622 bytes | PDF document, version 1.7, 55 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/인하대학교/인하대학교_2027학년도_정시모집요강.pdf
+6 | 395501 bytes | PDF document, version 1.7 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2025/전남대학교/전남대학교_2027학년도_대학입학전형계획.pdf
+7 | 3298384 bytes | PDF document, version 1.7 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/서울과학기술대학교/서울과학기술대학교_2027학년도_정시모집요강.pdf
+8 | 653396 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/성균관대학교/성균관대학교_2027학년도_정시모집요강.pdf
+9 | 1027205 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/숙명여자대학교/숙명여자대학교_2027학년도_정시모집요강.pdf
+10 | 838857 bytes | PDF document, version 1.4, 2 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/숭실대학교/숭실대학교_2027학년도_정시모집요강.pdf
+11 | 1101344 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/경상국립대학교/경상국립대학교_2027학년도_정시모집요강.pdf
+12 | 395501 bytes | PDF document, version 1.7 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2025/전남대학교/전남대학교_2027학년도_대학입학전형계획.pdf
+13 | 1225139 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/충북대학교/충북대학교_2027학년도_정시모집요강.pdf
+14 | 1282392 bytes | PDF document, version 1.6 (zip deflate encoded) | https://www.knsu.ac.kr/cms/etcResourceDown.do?site=$cms$JYBwzsQ&key=$cms$NIOQygqgTADFDsArArgOwOYGcCWA6ADgCYBmQA
+15 | 509038 bytes | PDF document, version 1.4, 33 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/건국대학교(글로컬)/건국대학교(글로컬)_2027학년도_정시모집요강.pdf
+16 | 888948 bytes | PDF document, version 1.6 (zip deflate encoded) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000244952&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000060&searchSyr=2027
+17 | 672123 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/고려대학교(세종)/고려대학교(세종)_2027학년도_정시모집요강.pdf
+18 | 365605 bytes | PDF document, version 1.4, 17 page(s) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000247287&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000076&searchSyr=2027
+19 | 911615 bytes | PDF document, version 1.6 (zip deflate encoded) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000243208&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000088&searchSyr=2027
+20 | 375669 bytes | PDF document, version 1.6 (zip deflate encoded) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242923&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2027
+21 | 8567118 bytes | PDF document, version 1.6 (zip deflate encoded) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242985&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000098&searchSyr=2027
+22 | 318536 bytes | PDF document, version 1.4, 18 page(s) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000251957&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000108&searchSyr=2027
+23 | 983822 bytes | PDF document, version 1.6 (zip deflate encoded) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000256355&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000139&searchSyr=2027
+24 | 11751 bytes | HTML document, Unicode text, UTF-8 text, with very long lines (3316), with CRLF line terminators | https://iphak.ulsan.ac.kr
+25 | 633609 bytes | PDF document, version 1.7, 33 page(s) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242959&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000164&searchSyr=2027
+26 | 616441 bytes | PDF document, version 1.6 (zip deflate encoded) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000257516&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2027
+27 | 294852 bytes | PDF document, version 1.4, 18 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/차의과학대학교/차의과학대학교_2027학년도_정시모집요강.pdf
+28 | 27208658 bytes | PDF document, version 1.5 (zip deflate encoded) | https://nano.hallym.ac.kr/bbs/admission/957/232508/download.do
+29 | 27192207 bytes | PDF document, version 1.6 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한양대학교(ERICA)/한양대학교(ERICA)_2027학년도_정시모집요강.pdf
+30 | 149451 bytes | PDF document, version 1.7, 7 page(s) (zip deflate encoded) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000256613&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000238&searchSyr=2027
+31 | 277446 bytes | PDF document, version 1.6 (zip deflate encoded) | https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000255000&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000249&searchSyr=2027
+32 | 19425 bytes | HTML document, Unicode text, UTF-8 text, with CRLF line terminators | https://www.uos.ac.kr/admissionNew/noticeBoard/view.do?seq=1307&list_id=OB1
