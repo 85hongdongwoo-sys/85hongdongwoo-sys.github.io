@@ -1,0 +1,8 @@
+1 | 283 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한남대학교/한남대학교_2027학년도_정시모집요강.pdf
+2 | 283 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/대구대학교/대구대학교_2027학년도_정시모집요강.pdf
+3 | 291 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/국립창원대학교/국립창원대학교_2027학년도_정시모집요강.pdf
+4 | 14618058 bytes | PDF document, version 1.5 (zip deflate encoded) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/전남대학교/전남대학교_2027학년도_정시모집요강.pdf
+5 | 295 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/동국대학교(WISE)/동국대학교(WISE)_2027학년도_정시모집요강.pdf
+6 | 303 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/동국대학교WISE캠퍼스/동국대학교WISE캠퍼스_2027학년도_정시모집요강.pdf
+7 | 283 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/목원대학교/목원대학교_2027학년도_정시모집요강.pdf
+8 | 283 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/울산대학교/울산대학교_2027학년도_정시모집요강.pdf
