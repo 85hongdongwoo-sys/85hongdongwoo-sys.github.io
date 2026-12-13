@@ -95,6 +95,7 @@ def css():
         f"{T} .ap-gr{{background-color:var(--ap-field)!important;background-image:none!important}}",
         f"{T} .ap-ln{{border-color:var(--ap-line)!important}}",
         f"{T} .jx-pair{{grid-template-columns:minmax(64px,.8fr) minmax(0,1.2fr)}}",
+        f"@media(max-width:560px){{{T} dd .nw{{white-space:normal}}}}",
     ]
     return "\n".join(out) + "\n"
 
