@@ -1,0 +1,8 @@
+1 | 136360 bytes | PDF document, version 1.7, 1 page(s) | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한경국립대학교/한경국립대학교_2026학년도_정시입시결과.pdf
+2 | 401032 bytes | PDF document, version 1.7 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/경기대학교/경기대학교_2026학년도_정시입시결과.pdf
+3 | 283 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/대구대학교/대구대학교_2026학년도_정시입시결과.pdf
+4 | 283 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/한남대학교/한남대학교_2026학년도_정시입시결과.pdf
+5 | 295 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/동국대학교(WISE)/동국대학교(WISE)_2026학년도_정시입시결과.pdf
+6 | 291 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/동국대학교WISE/동국대학교WISE_2026학년도_정시입시결과.pdf
+7 | 283 bytes | HTML document, ISO-8859 text | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/중원대학교/중원대학교_2026학년도_정시입시결과.pdf
+8 | 473210 bytes | PDF document, version 1.7 | https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/건국대학교/건국대학교_2026학년도_정시입시결과.pdf
