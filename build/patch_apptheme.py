@@ -39,7 +39,8 @@ var bc=rgb(cs.borderTopColor);if(bc&&parseFloat(cs.borderTopWidth)>0){var bl=lum
 var obs=[],t;function run(){obs.forEach(function(o){o.disconnect()});R.forEach(scan);obs.forEach(function(o,i){o.observe(R[i],OPT)})}
 var OPT={subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-pressed','aria-selected','aria-checked','data-on','hidden']};
 function go(){clearTimeout(t);t=setTimeout(run,150)}
-R.forEach(function(r){obs.push(new MutationObserver(go))});run();
+function mk(){R.forEach(function(r){r.querySelectorAll('h2,h3').forEach(function(h){if(h.closest(SKIP)||h.querySelector('.ap-mk')||!h.textContent.trim())return;var sp=document.createElement('span');sp.className='ap-mk';while(h.firstChild)sp.appendChild(h.firstChild);h.appendChild(sp)})})}
+var run0=run;run=function(){obs.forEach(function(o){o.disconnect()});mk();run0()};R.forEach(function(r){obs.push(new MutationObserver(go))});run();
 })();"""
 
 FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">'
@@ -69,7 +70,7 @@ def css():
         f"background-color:#fff;border:1px solid var(--ap-line);box-shadow:0 10px 32px -18px color-mix(in srgb,var(--ap-acc) 45%,transparent)}}",
         f"{T} h2,{T} h3{{color:var(--ap-ink)}}",
         f"{T}>h2:first-child,{T}>h2:first-of-type{{font-family:'Gowun Batang',serif;font-weight:700;letter-spacing:-.01em}}",
-        f"{T}>h2:first-of-type{{background:linear-gradient(transparent 60%,var(--ap-mark) 60%) no-repeat 0 0/auto 100%;display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}}",
+        "html[data-app] .ap-mk{background:linear-gradient(transparent 58%,var(--ap-mark) 58%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .08em;border-radius:2px}",
         f"{T} label{{color:var(--ap-ink)}}",
         f"{fs}{{background-color:var(--ap-field);border-color:transparent;border-radius:12px;color:var(--ap-ink)}}",
         f"{T} select{{background-color:var(--ap-field)}}",
@@ -130,7 +131,8 @@ def main(site):
             s2, k = re.subn(r"<html\b", f'<html data-app="{t}"', s, count=1)
             if not k:
                 continue
-            link = FONT + '<link rel="stylesheet" href="/assets/css/apptheme.css?v=2"><script defer src="/assets/js/apptheme.js?v=2"></script>'
+            link = FONT + '<link rel="stylesheet" href="/assets/css/apptheme.css?v=3"><script defer src="/assets/js/apptheme.js?v=3"></script>'
+            s2 = re.sub(r"(<h1\b[^>]*>)((?:(?!</h1>|<div|<p\b|<span class=\"ap-mk).)+)(</h1>)", r'\1<span class="ap-mk">\2</span>\3', s2, count=1, flags=re.S)
             if "</head>" not in s2:
                 continue
             s2 = s2.replace("</head>", link + "</head>", 1)
