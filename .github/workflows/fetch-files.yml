@@ -16,6 +16,9 @@ on:
       ocr:
         description: "auto = 글자 없는 PDF만 OCR, all = 모든 PDF OCR, no = 안 함"
         default: auto
+      img:
+        description: "yes = PDF 쪽 그림(JPG 150dpi)도 저장"
+        default: "yes"
 permissions:
   contents: write
 jobs:
@@ -33,6 +36,7 @@ jobs:
           URLS: ${{ github.event.inputs.urls }}
           REF: ${{ github.event.inputs.referer }}
           OCR: ${{ github.event.inputs.ocr }}
+          IMG: ${{ github.event.inputs.img }}
         run: |
           set +e
           mkdir -p "out/$TAG"; cd "out/$TAG"
@@ -47,6 +51,7 @@ jobs:
             case "$ty" in
               *PDF*)
                 pdftotext -layout "$f.bin" "$f.txt"
+                [ "$IMG" = "yes" ] && pdftoppm -r 150 -jpeg -jpegopt quality=80 "$f.bin" "$f.pg"
                 chars=$(tr -d '[:space:]' < "$f.txt" | wc -c)
                 if [ "$OCR" = "all" ] || { [ "$OCR" != "no" ] && [ "$chars" -lt 300 ]; }; then
                   pdftoppm -r 300 -gray -png "$f.bin" "$f.p"
