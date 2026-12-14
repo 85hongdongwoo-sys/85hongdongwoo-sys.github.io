@@ -1,54 +1,6 @@
 {
   "queue": [
     {
-      "book": "unicorn",
-      "id": "u30",
-      "title": "Good Night, Unicorn",
-      "fact": "Children grow the most while they sleep.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#f8eaf4",
-      "ink": "#5a2d6b",
-      "acc": "#d0568f",
-      "kw": "Unicorn",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-unicorn"
-    },
-    {
-      "book": "mermaid",
-      "id": "m30",
-      "title": "Good Night, Sea",
-      "fact": "The Moon pulls on the ocean and makes the tides.",
-      "board": "Unicorn and Mermaid Coloring Pages",
-      "bg": "#dff1f3",
-      "ink": "#1f4e6b",
-      "acc": "#e9765b",
-      "kw": "Mermaid",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-mermaid"
-    },
-    {
-      "book": "winter",
-      "id": "w30",
-      "title": "Good Night, Bear",
-      "fact": "Some bears sleep through most of the winter. This is called hibernation.",
-      "board": "Christmas and Winter Coloring Pages",
-      "bg": "#e3eef8",
-      "ink": "#1d3f66",
-      "acc": "#d9534f",
-      "kw": "Winter",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-winter"
-    },
-    {
-      "book": "space",
-      "id": "s30",
-      "title": "Good Night, Earth",
-      "fact": "From space, astronauts can see about 16 sunrises every day.",
-      "board": "Space Coloring Pages for Kids",
-      "bg": "#1f2a5a",
-      "ink": "#fff6e0",
-      "acc": "#f2b134",
-      "kw": "Space",
-      "link": "https://arttripstudio.com/shop/c/kids-coloring-book-space"
-    },
-    {
       "book": "christmas",
       "id": "chr01",
       "title": "Christmas Tree",
@@ -3649,6 +3601,26 @@
       "book": "space",
       "id": "s29",
       "date": "2026-12-13"
+    },
+    {
+      "book": "unicorn",
+      "id": "u30",
+      "date": "2026-12-14"
+    },
+    {
+      "book": "mermaid",
+      "id": "m30",
+      "date": "2026-12-14"
+    },
+    {
+      "book": "winter",
+      "id": "w30",
+      "date": "2026-12-14"
+    },
+    {
+      "book": "space",
+      "id": "s30",
+      "date": "2026-12-14"
     }
   ]
 }
