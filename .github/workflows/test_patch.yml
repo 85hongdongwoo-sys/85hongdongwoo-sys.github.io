@@ -1,0 +1,28 @@
+name: Test patch on live pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: build }
+      - run: |
+          mkdir -p s
+          for f in index.html contact.html terms.html privacy.html sitemap.xml pdf/merge.html; do mkdir -p s/$(dirname $f); curl -sL https://honglife.co.kr/$f -o s/$f; done
+          python3 build/patch_legal2.py s
+          python3 build/patch_home_slim.py s
+          python3 - <<'PY'
+          import re,html
+          for f in ['index.html','contact.html','terms.html','privacy.html']:
+              t=open('s/'+f,encoding='utf-8').read()
+              m=re.search(r'<main.*?</main>',t,re.S).group(0)
+              m=re.sub(r'<script.*?</script>|<style.*?</style>','',m,flags=re.S)
+              txt=re.sub(r'\s+','',html.unescape(re.sub(r'<[^>]+>',' ',m)))
+              print(f,len(txt),'links',m.count('<a '))
+          PY
+      - run: |
+          mkdir o && cp -r s/* o/ && cd o && git init -q -b test-out && git add . && git -c user.name=bot -c user.email=noreply@github.com commit -qm t
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git test-out
