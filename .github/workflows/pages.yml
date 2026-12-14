@@ -105,6 +105,8 @@ jobs:
           python3 build/patch_simgate.py _site /tmp/sim.json
       - name: 문의·약관·개인정보 본문 바로잡기 + 하단 문구 (2026-12-15)
         run: python3 build/patch_legal2.py _site
+      - name: 도구 페이지 본문 보강 (build/deep2/p) (2026-12-15)
+        run: python3 build/deep2/inject.py _site
       - name: 첫 화면 줄이기 — 분류 카드 모음 (2026-12-15)
         run: python3 build/patch_home_slim.py _site
       - name: RSS 새로 쓰기 (사이트맵 최근 수정 150쪽, 네이버 수집용)
