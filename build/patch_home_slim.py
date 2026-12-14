@@ -58,7 +58,15 @@ if blocks:
         pos = en
     out.append(s[pos:])
     s = ''.join(out)
-CSS = ('<style id="hl-slim-css">.hl-more a{display:flex;flex-direction:column;justify-content:center;gap:4px;height:100%;'
+CSS = ('<style id="hl-slim-css">'
+       'ul[data-slim]{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;overflow:visible!important;scroll-snap-type:none!important;align-items:stretch}'
+       'ul[data-slim]>li{width:auto!important;min-width:0!important;flex:none!important}'
+       'ul[data-slim]>li,ul[data-slim]>li>a{height:100%!important;min-height:96px!important;aspect-ratio:auto!important}'
+       'ul[data-slim]>li>a{padding:14px 14px 16px!important;overflow:hidden}'
+       'ul[data-slim] .go,ul[data-slim] .fi{display:none!important}'
+       'ul[data-slim] .fh b{font-size:1.1rem!important;line-height:1.3!important;word-break:keep-all}'
+       '.hl-cw:has(>ul[data-slim])>.hl-ar{display:none!important}'
+       '.hl-more a{display:flex;flex-direction:column;justify-content:center;gap:4px;height:100%;'
        'min-height:96px;padding:16px;border:1.5px dashed #9db4e8;border-radius:16px;background:#f5f8ff;color:#14286A;text-decoration:none}'
        '.hl-more b{font-size:1rem}.hl-more span{font-size:.85rem;color:#4b5b7a;word-break:keep-all}.hl-more .go{align-self:flex-end;font-size:1.2rem}</style>')
 s = s.replace('</head>', CSS + '</head>', 1)
