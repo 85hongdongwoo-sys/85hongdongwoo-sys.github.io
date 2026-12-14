@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 """첫 화면 줄이기 (2026-12-15, 애드센스 재신청 준비)
-첫 화면 카테고리 블록마다 '분류 카드 + 대표 도구 3칸 + 전체 보기'만 남기고 나머지 목록은 분류 페이지로 보낸다.
+첫 화면의 분류별 긴 도구 목록을 '분류 카드 모음' 한 칸으로 바꾸고, 도구 목록은 각 분류 페이지에서 보게 한다.
 검색(상단 검색창)은 별도 데이터로 돌아가서 영향 없음.
 사용: python3 build/patch_home_slim.py _site"""
 import os, re, sys
 
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
-KEEP = 3  # 분류 카드 다음에 남길 칸 수
 fp = os.path.join(root, 'index.html')
 s = open(fp, encoding='utf-8').read()
 if 'data-slim="1"' in s:
@@ -30,40 +29,35 @@ def close_of(s, i, tag):
                 return j
 
 
-out, pos, cats = [], 0, 0
+blocks, cards = [], []
 for m in re.finditer(r'<h2 class="sec-h[^"]*" id="c-([a-z]+)">', s):
     cat = m.group(1)
-    k = s.find('<div class="hl-cw">', m.end())
-    if k < 0 or k - m.end() > 600:
+    he = s.find('</h2>', m.end())
+    k = s.find('<ul', he)
+    if he < 0 or k < 0 or k - he > 40:
         continue
-    ke = close_of(s, k, 'div')
-    blk = s[k:ke]
-    u = blk.find('<ul')
-    if u < 0:
+    ke = close_of(s, k, 'ul')
+    ul = s[k:ke]
+    a = ul.find('<li')
+    b = close_of(ul, a, 'li') if a >= 0 else -1
+    ft = ul[a:b] if b > 0 else ''
+    if 'class="ft' not in ft[:30]:
         continue
-    ue = close_of(blk, u, 'ul')
-    ul = blk[u:ue]
-    head = ul[:ul.find('>') + 1]
-    lis, p = [], len(head)
-    while True:
-        a = ul.find('<li', p)
-        if a < 0 or a >= len(ul) - 5:
-            break
-        b = close_of(ul, a, 'li')
-        if b < 0:
-            break
-        lis.append(ul[a:b]); p = b
-    if len(lis) <= KEEP + 2:
-        continue
-    total = re.search(r'<em>도구 (\d+)가지</em>', lis[0])
-    n = total.group(1) if total else str(len(lis) - 1)
-    more = (f'<li class="hl-more"><a href="/{cat}/"><b>전체 {n}개 보기</b>'
-            f'<span>이 분류의 도구를 한곳에서 모두 볼 수 있어요</span><span class="go" aria-hidden="true">›</span></a></li>')
-    new_ul = head + ''.join(lis[:KEEP + 1]) + more + '</ul>'
-    new_blk = '<div class="hl-cw" data-slim="1">' + new_ul + '</div>'
-    out.append(s[pos:k]); out.append(new_blk); pos = ke; cats += 1
-out.append(s[pos:])
-s = ''.join(out)
+    ft = ft.replace('<li class="ft', f'<li id="c-{cat}" class="ft', 1)
+    cards.append(ft)
+    blocks.append((m.start(), ke))
+cats = len(blocks)
+if blocks:
+    grid = ('<h2 class="sec-h" id="cats">분류별로 찾기 <small class="tg">분류를 누르면 그 안의 도구를 모두 볼 수 있어요.</small></h2>'
+            '<ul class="tlist hl-cards" data-slim="1">' + ''.join(cards) + '</ul>')
+    out, pos = [], 0
+    for i, (st, en) in enumerate(blocks):
+        out.append(s[pos:st])
+        if i == 0:
+            out.append(grid)
+        pos = en
+    out.append(s[pos:])
+    s = ''.join(out)
 CSS = ('<style id="hl-slim-css">.hl-more a{display:flex;flex-direction:column;justify-content:center;gap:4px;height:100%;'
        'min-height:96px;padding:16px;border:1.5px dashed #9db4e8;border-radius:16px;background:#f5f8ff;color:#14286A;text-decoration:none}'
        '.hl-more b{font-size:1rem}.hl-more span{font-size:.85rem;color:#4b5b7a;word-break:keep-all}.hl-more .go{align-self:flex-end;font-size:1.2rem}</style>')
