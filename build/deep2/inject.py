@@ -11,7 +11,7 @@ CSS = ('<style id="hl-deep2-css">.hl-deep2{line-height:1.85}.hl-deep2 h2{margin:
        '.hl-deep2 p,.hl-deep2 li{word-break:keep-all;overflow-wrap:anywhere}.hl-deep2 ul,.hl-deep2 ol{padding-left:1.25em}'
        '.hl-deep2 .ex{background:#f5f8ff;border:1px solid #dbe4ff;border-radius:14px;padding:12px 14px;margin:10px 0}'
        '.hl-deep2 .ex b{color:#14286A}.hl-deep2 .src{font-size:.92rem;color:#4b5b7a}.hl-deep2 .tbl-wrap{overflow-x:auto}'
-       '.hl-deep2 table{border-collapse:collapse;width:100%;min-width:420px;font-size:.95rem}.hl-deep2 th,.hl-deep2 td{border:1px solid #e3e8f2;padding:7px 9px;text-align:left;vertical-align:top}'
+       '.hl-deep2 table{border-collapse:collapse;width:100%;font-size:.95rem}.hl-deep2 td,.hl-deep2 th{word-break:keep-all;overflow-wrap:anywhere}@media(max-width:520px){.hl-deep2 table{font-size:.84rem}.hl-deep2 th,.hl-deep2 td{padding:6px 5px}}.hl-deep2 th,.hl-deep2 td{border:1px solid #e3e8f2;padding:7px 9px;text-align:left;vertical-align:top}'
        '.hl-deep2 th{background:#f3f6fc}</style>')
 n, lm = 0, {}
 for dp, dn, fns in os.walk(base):
