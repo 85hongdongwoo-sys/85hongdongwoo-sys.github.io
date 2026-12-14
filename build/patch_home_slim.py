@@ -48,7 +48,7 @@ for m in re.finditer(r'<h2 class="sec-h[^"]*" id="c-([a-z]+)">', s):
     blocks.append((m.start(), ke))
 cats = len(blocks)
 if blocks:
-    grid = ('<h2 class="sec-h" id="cats">분류별로 찾기 <small class="tg">분류를 누르면 그 안의 도구를 모두 볼 수 있어요.</small></h2>'
+    grid = ('<h2 class="sec-h" id="cats">세부 분류로 찾기 <small class="tg">엑셀 수식·양식처럼 더 잘게 나눈 분류예요.</small></h2>'
             '<ul class="tlist hl-cards" data-slim="1">' + ''.join(cards) + '</ul>')
     out, pos = [], 0
     for i, (st, en) in enumerate(blocks):
