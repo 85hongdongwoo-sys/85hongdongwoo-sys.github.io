@@ -292,3 +292,24 @@ for rel in _tti_pages:
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('ttimatch link +', rel)
+
+# 예비군콕(예비군 몇년차 계산기) 연결 (2026-12-14): 전역·나이·날짜 계산 유입 페이지에서
+RVY = ('/calendar/reserve-year.html', '예비군 몇년차 계산기 (예비군콕)', '전역 연도로 올해 연차·받는 훈련·민방위 넘어가는 해')
+for rel in ['calendar/discharge.html', 'calendar/age.html', 'calendar/dday.html', 'calendar/date-add.html', 'calendar/tenure.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('reserve link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-reserve"' in s or ('href="%s"' % RVY[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-reserve"><h2>전역 뒤 예비군 일정도 확인해요</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % RVY
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        i = s.find('<footer')
+    if i < 0:
+        print('reserve link: no anchor', rel); continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('reserve link +', rel)

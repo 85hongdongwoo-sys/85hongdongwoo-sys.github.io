@@ -24,6 +24,7 @@ G["pic"]='<rect x="11" y="15" width="34" height="26" rx="4" fill="#fff"/><path d
 G["play"]='<rect x="11" y="15" width="34" height="26" rx="5" fill="#fff"/><path d="M25 22v12l10-6z" fill="C1"/>'
 G["store"]='<path d="M12 22l3-9h26l3 9z" fill="#fff"/><rect x="14" y="24" width="28" height="19" rx="2" fill="#fff"/><rect x="24" y="31" width="8" height="12" fill="C1"/>'
 G["clock"]='<circle cx="25" cy="29" r="15" fill="#fff"/><path d="M25 29V19.5" stroke="C1" stroke-width="3.2" stroke-linecap="round"/><path d="M25 29l6.5 4" stroke="C1" stroke-width="3.2" stroke-linecap="round"/><path d="M42 14l6 6-6 6M36 20h11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+G["rv"]='<path d="M28 9.5l14.5 5.2v11.8c0 9.4-6.3 16.2-14.5 19.9-8.2-3.7-14.5-10.5-14.5-19.9V14.7z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M21.5 18.2h13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="20.60" cy="25.5" r="2.4" fill="#fff"/><circle cx="25.55" cy="25.5" r="2.4" fill="#fff"/><circle cx="30.50" cy="25.5" r="2.4" fill="#fff"/><circle cx="35.45" cy="25.5" r="1.9" fill="#fff" fill-opacity=".5"/><circle cx="20.60" cy="32.2" r="1.9" fill="#fff" fill-opacity=".5"/><circle cx="25.55" cy="32.2" r="1.9" fill="#fff" fill-opacity=".5"/><circle cx="30.50" cy="32.2" r="1.9" fill="#fff" fill-opacity=".5"/><circle cx="35.45" cy="32.2" r="1.9" fill="#fff" fill-opacity=".5"/><path d="M23.6 38.3l3 2.8 5.8-5.9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
 G["heart"]='<path d="M28 46S9 34.5 9 21.5A9.5 9.5 0 0 1 28 17a9.5 9.5 0 0 1 19 4.5C47 34.5 28 46 28 46z" fill="#fff"/><circle cx="20.5" cy="24" r="2.6" fill="C1"/><circle cx="28" cy="24" r="2.6" fill="C1"/><circle cx="35.5" cy="24" r="2.6" fill="C1"/><circle cx="24.2" cy="30.5" r="2.6" fill="C1" opacity=".75"/><circle cx="31.8" cy="30.5" r="2.6" fill="C1" opacity=".75"/><circle cx="28" cy="37" r="2.8" fill="C1" opacity=".55"/>'
 G["focus"]='<circle cx="28" cy="30" r="14" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5"/><path d="M28 16a14 14 0 1 1-13 8.8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="30" r="5" fill="#fff"/>'
 G["shot"]='<path d="M12 21v-6a3 3 0 0 1 3-3h6M35 12h6a3 3 0 0 1 3 3v6M44 35v6a3 3 0 0 1-3 3h-6M21 44h-6a3 3 0 0 1-3-3v-6" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M20 36l6-8 4 5 4-4 5 7z" fill="#fff"/>'
@@ -48,11 +49,11 @@ TOOLS = [
  ("한장이력","이력서 한 장으로 깔끔하게","칸만 채우면 한 장짜리 이력서가 완성돼요. PDF·인쇄로 바로.",["알바·경력직 지원","급하게 낼 이력서"],"문서","/doc/resume.html","#8B5CF6","#6D28D9","doc"),
  ("일주노트","내 일주와 성향 풀이","생일을 넣으면 내 일주(日柱)와 성향 풀이를 쉽게 보여줘요.",["내 성향 가볍게 보기","친구와 비교"],"재미","/saju/ilju/","#EC4899","#9D174D","moon"),
 ]
-NEW = [("띠짝꿍","출생연도로 띠 궁합·12띠 궁합표","/calendar/tti-match.html","#7C3AED","#14286A","tti"),
+NEW = [("예비군콕","전역 연도로 예비군 몇년차·올해 훈련","/calendar/reserve-year.html","#3B4FD8","#14286A","rv"),
+ ("띠짝꿍","출생연도로 띠 궁합·12띠 궁합표","/calendar/tti-match.html","#7C3AED","#14286A","tti"),
  ("딱붙메모","바탕화면 포스트잇 메모 프로그램","/life/sticky-memo.html","#4F46E5","#14286A","doc"),
  ("픽편집","포토샵 없이 사진 자르기·보정·글자","/image/photo-editor.html","#4F46E5","#14286A","pic"),
- ("콩닥궁합","이름 획수로 궁합 점수·계산 과정","/test/name-match.html","#7C3AED","#14286A","heart"),
- ("칼퇴시계","퇴근까지 남은 시간·야근 수당","/life/leave-timer.html","#4F46E5","#14286A","clock")]
+ ("콩닥궁합","이름 획수로 궁합 점수·계산 과정","/test/name-match.html","#7C3AED","#14286A","heart")]
 
 # ⬇ PC 프로그램 (윈도우용 설치 파일) — 홈에 작게 따로 모아 보여 줘요 (2026-12-13)
 PCAPPS = [("딱붙메모","바탕화면 포스트잇 메모","/life/sticky-memo.html","#4F46E5","#14286A","doc"),
