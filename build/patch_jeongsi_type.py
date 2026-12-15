@@ -4,9 +4,10 @@
 - 추천·입결 표·대학 찾기 세 곳에 '설립' 선택칸, 결과 줄 대학명 옆에 국립/시립 표시
 국공립 = 국립·국립대학법인(서울대·인천대)·공립(서울시립대)·교육대학. 한국기술교육대·한국공학대 등 정부가 세웠어도 법적으로 사립인 곳은 사립.
 usage: python3 build/patch_jeongsi_type.py _site"""
-import json, os, sys
+import json, os, re, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '_site'
+REV, REV_KO = '2026-12-15', '2026년 12월 15일'  # 반영방법 변경 32곳·국공립 필터·동국대 변표 검토일
 PUB = {'충남대', '인천대', '전남대', '경북대', '부산대', '서울과기대', '서울대', '강원대', '강원대(삼척)', '강원대(제3캠퍼스)', '강원대(제4캠퍼스)',
        '경상국립대', '국립공주대', '국립군산대', '국립금오공과대', '국립목포대', '국립목포해양대', '국립부경대', '국립순천대', '국립경국대',
        '전남대(여수)', '전북대', '제주대', '국립창원대', '충북대', '한국교원대', '한국체육대', '국립한국해양대', '국립한국교통대', '한경국립대',
@@ -57,6 +58,9 @@ def html(p):
     s = s.replace('<summary class="note" style="cursor:pointer">표준점수도 넣기 (선택 · 표준점수를 반영하는 대학은 요강 식으로 계산해요)</summary>',
                   '<summary class="jx-std-sum"><span class="ar" aria-hidden="true">▶</span><span><b>표준점수도 넣기</b> (선택 · 표준점수를 반영하는 대학은 요강 식으로 계산해요)</span></summary>', 1)
     s = s.replace('</head>', '<style>.jx-std-sum{cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:#111;font-weight:600;font-size:.95rem;line-height:1.45;padding:12px 14px;border:2px solid #e11d48;border-radius:12px;background:#fff5f6;list-style:none;word-break:keep-all}.jx-std-sum::-webkit-details-marker{display:none}.jx-std-sum .ar{color:#e11d48;font-size:1.1rem;line-height:1.3;flex:none;transition:transform .2s}details[open]>.jx-std-sum .ar{transform:rotate(90deg)}.jx-std-sum b{color:#000;font-weight:800}</style></head>', 1)
+    s = s.replace('"dateModified": "2026-11-18"', '"dateModified": "%s"' % REV)
+    s = s.replace('<b>최근 수정</b> 2026년 11월 18일', '<b>최근 수정·검토</b> %s' % REV_KO)
+    s = s.replace('데이터 기준일 2026-11-14</div>', '데이터 기준일 %s</div>' % REV).replace('데이터 기준일 <span class="jAsof">2026-11-14</span>', '데이터 기준일 <span class="jAsof">%s</span>' % REV)
     s = s.replace('</body>', JS + '</body>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     return len(s) - n0
@@ -66,3 +70,8 @@ if __name__ == '__main__':
     print('jeongsi type pub', data(os.path.join(ROOT, 'assets/data/jeongsi2027.json')))
     for p in ('ipsi/jeongsi-2027.html', 'ipsi/midae-jeongsi-2027.html'):
         print(p, html(os.path.join(ROOT, p)))
+    sm = os.path.join(ROOT, 'sitemap.xml')
+    if os.path.exists(sm):
+        t = open(sm, encoding='utf-8').read()
+        t = re.sub(r'(ipsi/jeongsi-2027\.html</loc><lastmod>)[^<]+', lambda m: m.group(1) + REV, t)
+        open(sm, 'w', encoding='utf-8').write(t)
