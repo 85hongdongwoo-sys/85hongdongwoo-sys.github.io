@@ -41,15 +41,15 @@ async function toHwp(blocks,o){o=o||{};var m=await HLHWP.load(o.onProgress);var 
   function splitAt(len){var r=JSON.parse(d.splitParagraph(0,p,len));p=r.paraIdx}
   for(var bi=0;bi<blocks.length;bi++){var b=blocks[bi];
     if(b.t==='p'){var text=b.runs.map(function(r){return r.t}).join('');var L=[...text].length;
-      if(L){d.insertText(0,p,0,text);if(o.style!==false){var at=0;b.runs.forEach(function(r){var n=[...r.t].length,pr={};if(r.b)pr.bold=true;if(r.i)pr.italic=true;if(r.u)pr.underline=true;if(r.sz&&r.sz!==20)pr.fontSize=Math.round(r.sz*50);if(r.color&&r.color.toLowerCase()!=='000000'&&r.color!=='auto')pr.textColor='#'+r.color.toLowerCase();if(Object.keys(pr).length){try{d.applyCharFormat(0,p,at,at+n,JSON.stringify(pr))}catch(e){}}at+=n})}}
-      if(b.align&&b.align!=='justify'&&o.style!==false){try{d.applyParaFormat(0,p,JSON.stringify({alignment:b.align}))}catch(e){}}
+      if(L){d.insertText(0,p,0,text);try{d.applyCharFormat(0,p,0,L,JSON.stringify({bold:false,italic:false,underline:false,fontSize:1000,textColor:'#000000'}))}catch(e){}if(o.style!==false){var at=0;b.runs.forEach(function(r){var n=[...r.t].length,pr={};if(r.b)pr.bold=true;if(r.i)pr.italic=true;if(r.u)pr.underline=true;if(r.sz&&r.sz!==20)pr.fontSize=Math.round(r.sz*50);if(r.color&&r.color.toLowerCase()!=='000000'&&r.color!=='auto')pr.textColor='#'+r.color.toLowerCase();if(Object.keys(pr).length){try{d.applyCharFormat(0,p,at,at+n,JSON.stringify(pr))}catch(e){}}at+=n})}}
+      try{d.applyParaFormat(0,p,JSON.stringify({alignment:(o.style!==false&&b.align)||'justify'}))}catch(e){}
       st.p++;splitAt(L)}
     else if(b.t==='tbl'){var R=b.rows.length,C=b.rows[0].length;try{var T=JSON.parse(d.createTable(0,p,0,R,C));for(var r=0;r<R;r++)for(var c=0;c<C;c++){var v=String(b.rows[r][c]||'').replace(/[\r\n\t]+/g,' ').trim();if(v)d.insertTextInCell(0,T.paraIdx,T.controlIdx||0,r*C+c,0,0,v)}
         if(o.style!==false){for(var c2=0;c2<C;c2++){var hv=String(b.rows[0][c2]||'').replace(/[\r\n\t]+/g,' ').trim();if(hv){try{d.applyCharFormatInCell(0,T.paraIdx,T.controlIdx||0,c2,0,0,[...hv].length,JSON.stringify({bold:true}))}catch(e){}}}}
         p=T.paraIdx+1;if(p>=d.getParagraphCount(0)){p=d.getParagraphCount(0)-1;splitAt(d.getParagraphLength(0,p))}st.t++}catch(e){st.skip++}}
     else if(b.t==='img'){try{var dim=await imgSize(b.bytes,b.ext);var wHu=b.cx?Math.round(b.cx/127):dim.w*75,hHu=b.cy?Math.round(b.cy/127):dim.h*75;var MAXW=42520;if(wHu>MAXW){hHu=Math.round(hHu*MAXW/wHu);wHu=MAXW}
         var res=JSON.parse(d.insertPicture(0,p,0,'[]',b.bytes,wHu,hHu,dim.w,dim.h,b.ext==='jpg'?'jpg':b.ext,'그림',0,0));try{d.setPictureProperties(0,res.paraIdx,res.controlIdx||0,JSON.stringify({treatAsChar:true}))}catch(e){}
-        p=res.paraIdx;splitAt(d.getParagraphLength(0,p));st.i++}catch(e){st.skip++}}
+        p=res.paraIdx;try{d.applyParaFormat(0,p,JSON.stringify({alignment:'center'}))}catch(e){}var r2=JSON.parse(d.splitParagraph(0,p,res.logicalOffset||1));p=r2.paraIdx;st.i++}catch(e){st.skip++}}
     if(o.onBlock&&bi%40===0)await o.onBlock(bi,blocks.length)}
   var out=o.fmt==='hwpx'?d.exportHwpx():d.exportHwp();var n=d.pageCount();try{d.free()}catch(e){}return{bytes:out,pages:n,stat:st}}
 function imgSize(bytes,ext){return new Promise(function(res){var u=URL.createObjectURL(new Blob([bytes],{type:EXT[ext]||'image/png'}));var im=new Image();im.onload=function(){res({w:im.naturalWidth||100,h:im.naturalHeight||100});URL.revokeObjectURL(u)};im.onerror=function(){res({w:100,h:100});URL.revokeObjectURL(u)};im.src=u})}
