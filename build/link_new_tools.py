@@ -313,3 +313,24 @@ for rel in ['calendar/discharge.html', 'calendar/age.html', 'calendar/dday.html'
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('reserve link +', rel)
+
+# 워드↔한글 변환 연결 (2026-12-15): 한글·워드·PDF 변환 유입 페이지에서
+WHW = ('/pdf/word-hwp.html', '워드 ↔ 한글 변환 (DOCX HWP 서로 바꾸기)', '글자 모양·표·그림까지, 워드와 한글 파일 섞어서 한 번에')
+for rel in ['pdf/hwp-to-docx.html', 'pdf/text-to-hwp.html', 'pdf/hwp-viewer.html', 'pdf/hwp-to-pdf.html', 'pdf/hwp-to-hwpx.html', 'convert/docx-to-pdf.html', 'pdf/pdf-to-word.html', 'doc/docx-to-markdown.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('word-hwp link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-wordhwp"' in s:
+        continue
+    block = '<section class="card rel" id="hl-wordhwp"><h2>워드와 한글을 서로 바꿔야 한다면</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % WHW
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.find('<nav class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        print('word-hwp link: no anchor', rel); continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('word-hwp link +', rel)
