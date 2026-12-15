@@ -49,6 +49,11 @@ def html(p):
     s = s.replace("if(rg&&rRg(r)!==rg)return false;var t=(r.unit",
                   "if(rg&&rRg(r)!==rg)return false;if(!TYOK(D.univs[r.u],'jrTy'))return false;var t=(r.unit", 1)
     s = s.replace("return regionOK(U,rg)&&(!q", "return regionOK(U,rg)&&TYOK(U,'jfTy')&&(!q", 1)
+    s = s.replace("function TYOK(U,k){", "function CHG(r){var U=D.univs[r.u],G=U&&U.eg&&r.gi>=0?U.eg[r.gi]:null;return !!(G&&G.chg)}function TYOK(U,k){", 1)
+    s = s.replace("""if(r.j)h+='<div class="why">'+esc(why(r))+'</div>';""",
+                  """if(CHG(r))h+='<div class="jx-chg">2027 반영비율·반영과목이 작년과 달라요. 작년 입결은 참고만 하세요.</div>';if(r.j)h+='<div class="why">'+esc(why(r))+'</div>';""", 1)
+    s = s.replace("+'<br>'+pctLine(r,1)+'</span>", """+(CHG(r)?' · <b class="jx-chg-t">반영방법 바뀜</b>':'')+'<br>'+pctLine(r,1)+'</span>""", 1)
+    s = s.replace('</head>', '<style>.jx-chg{margin:6px 0;padding:6px 10px;border-radius:10px;background:#fff1f0;color:#b42318;font-size:.86rem;font-weight:600;word-break:keep-all;line-height:1.45}.jx-chg-t{color:#b42318;font-weight:700}</style></head>', 1)
     s = s.replace('</body>', JS + '</body>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     return len(s) - n0
