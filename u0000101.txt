@@ -1,0 +1,2 @@
+## 동국대(WISE)
+ERR <urlopen error timed out>

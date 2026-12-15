@@ -1,0 +1,2 @@
+## 가야대
+ERR <urlopen error timed out>

@@ -1,0 +1,2 @@
+## 건양대
+ERR <urlopen error timed out>
