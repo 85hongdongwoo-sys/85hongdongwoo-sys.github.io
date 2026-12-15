@@ -54,6 +54,9 @@ def html(p):
                   """if(CHG(r))h+='<div class="jx-chg">2027 변경: '+esc(CHG(r))+' 작년 입결은 참고만 하세요.</div>';if(r.j)h+='<div class="why">'+esc(why(r))+'</div>';""", 1)
     s = s.replace("+'<br>'+pctLine(r,1)+'</span>", """+(CHG(r)?' · <b class="jx-chg-t">반영방법 바뀜</b>':'')+'<br>'+pctLine(r,1)+'</span>""", 1)
     s = s.replace('</head>', '<style>.jx-chg{margin:6px 0;padding:6px 10px;border-radius:10px;background:#fff1f0;color:#b42318;font-size:.86rem;font-weight:600;word-break:keep-all;line-height:1.45}.jx-chg-t{color:#b42318;font-weight:700}</style></head>', 1)
+    s = s.replace('<summary class="note" style="cursor:pointer">표준점수도 넣기 (선택 · 표준점수를 반영하는 대학은 요강 식으로 계산해요)</summary>',
+                  '<summary class="jx-std-sum"><span class="ar" aria-hidden="true">▶</span><span><b>표준점수도 넣기</b> (선택 · 표준점수를 반영하는 대학은 요강 식으로 계산해요)</span></summary>', 1)
+    s = s.replace('</head>', '<style>.jx-std-sum{cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:#111;font-weight:600;font-size:.95rem;line-height:1.45;padding:12px 14px;border:2px solid #e11d48;border-radius:12px;background:#fff5f6;list-style:none;word-break:keep-all}.jx-std-sum::-webkit-details-marker{display:none}.jx-std-sum .ar{color:#e11d48;font-size:1.1rem;line-height:1.3;flex:none;transition:transform .2s}details[open]>.jx-std-sum .ar{transform:rotate(90deg)}.jx-std-sum b{color:#000;font-weight:800}</style></head>', 1)
     s = s.replace('</body>', JS + '</body>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     return len(s) - n0
