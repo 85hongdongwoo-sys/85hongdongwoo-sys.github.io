@@ -54,6 +54,6 @@ css = ('<style>.jg-list{list-style:none;margin:12px 0 0;padding:0;display:flex;f
        '.jg-doc .jg-rt{margin:18px 0 8px}.jg-doc .jg-rt summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}'
        '.jg-doc .jg-out{font-weight:600;margin-top:16px}</style>\n')
 rep('</head>', css + '</head>', 'css')
-rep('</body>', '<script src="/assets/js/jeongsi-guide.js?v=20261215" defer></script>\n</body>', 'script')
+rep('</body>', '<script src="/assets/js/jeongsi-guide.js?v=20261215b" defer></script>\n</body>', 'script')
 open(p, 'w', encoding='utf-8').write(s)
 print('jeongsi-guide: patched', ok, len(idx), 'univs')
