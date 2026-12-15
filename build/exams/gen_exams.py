@@ -434,7 +434,7 @@ def year_page(y, items, ys):
             f'<section class="card">{nav}</section>'
             '<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul class="tlist">'
             f'<li><a href="/ipsi/gichul/"><b>수능·모의평가 기출 전체</b><span>{ys[-1]}~{ys[0]}학년도 학년도별 모음</span></a></li>'
-            '<li><a href="/ipsi/suneung-2027.html"><b>2027 수능 등급컷·예상 백분위</b><span>작년 수능과 비교, 수험표 할인</span></a></li>'
+            '<li><a href="/ipsi/suneung-2027.html"><b>2027 수능 확정 등급컷·백분위</b><span>표준점수 정방향·역방향 환산</span></a></li>'
             '<li><a href="/ipsi/jeongsi-2027.html"><b>2027 정시 합격 가능성 계산기</b><span>4년제 202개 대학 입결 비교</span></a></li></ul></section>')
     ld = [crld, faq_ld(qa), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": SITE + path,
                              "description": desc, "inLanguage": "ko",
@@ -487,7 +487,7 @@ def hub_page(ys, years, allp):
             + '</tbody></table></div></section>'
             + TIMER_HTML + faq_html(qa) +
             '<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul class="tlist">'
-            '<li><a href="/ipsi/suneung-2027.html"><b>2027 수능 등급컷·예상 백분위</b><span>작년 수능과 비교, 수험표 할인</span></a></li>'
+            '<li><a href="/ipsi/suneung-2027.html"><b>2027 수능 확정 등급컷·백분위</b><span>표준점수 정방향·역방향 환산</span></a></li>'
             '<li><a href="/ipsi/jeongsi-2027.html"><b>2027 정시 합격 가능성 계산기</b><span>4년제 202개 대학 입결 비교</span></a></li>'
             '<li><a href="/ipsi/"><b>입시·시험 도구 모음</b><span>입시 도구와 시험별 기출 전체</span></a></li></ul></section>')
     ld = [crld, faq_ld(qa), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": SITE + path,
