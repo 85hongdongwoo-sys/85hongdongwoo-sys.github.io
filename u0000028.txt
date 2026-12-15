@@ -1,0 +1,2 @@
+## 국립창원대
+ERR <urlopen error [Errno -3] Temporary failure in name resolution>
