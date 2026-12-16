@@ -14,18 +14,23 @@ ADD = [{
                 "w": {"k": 25.0, "m": 25.0, "e": 25.0, "i": 25.0},
                 "E": ["area", 200.0, [200.0, 194.0, 188.0, 160.0, 140.0, 100.0, 60.0, 20.0, 0.0]],
                 "H": ["none", "한국사는 동점자 처리에만 반영"],
-                "fx": {"j": "((((V.kp*2)+(V.mp*2))+ENG(V.eg))+(V.t1p+V.t2p))", "b": "pct", "sc": 800, "cmp": 0, "vf": "ok", "cv": 0,
+                "fx": {"j": "((((V.kp*2)+(V.mp*2))+ENG(V.eg))+(V.t1p+V.t2p))", "b": "pct", "sc": 800, "cmp": 1, "vf": "ok", "cv": 0,
                        "E": [200, 194, 188, 160, 140, 100, 60, 20, 0], "H": [None]*9, "T": {}}}]},
   'row': ['나', '초등교육과', '수능(일반학생)', 134, 4.07, 78.0, 'adiga70', 79.0, 653.0, 659.0, 3, 3.0, 3.0, 0, 0, '', None, 0, 0, 1,
-          [75, 65, 96, 1, 95, 1, 3, 3], [83, 72, 70, 1, 85, 1, 6, 3], 27, None, None, 0],
+          [75, 65, 96, 1, 95, 1, 3, 3], [83, 72, 70, 1, 85, 1, 6, 3], 27, None, 1, 0],
 }]
+EX = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'jeongsi_add.json')
+if os.path.exists(EX):
+    ADD += json.load(open(EX, encoding='utf-8'))
 if os.path.exists(P):
     D = json.load(open(P, encoding='utf-8'))
     have = {u['id'] for u in D['univs']}
     n = 0
     for a in ADD:
         if a['u']['id'] in have: continue
-        D['univs'].append(a['u']); D['rows'].append([len(D['univs']) - 1] + a['row']); n += 1
+        D['univs'].append(a['u']); k = len(D['univs']) - 1
+        for r in (a.get('rows') or [a['row']]): D['rows'].append([k] + r)
+        n += 1
     json.dump(D, open(P, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     tot = len(D['univs'])
     h = os.path.join(SITE, 'ipsi/jeongsi-2027.html')
