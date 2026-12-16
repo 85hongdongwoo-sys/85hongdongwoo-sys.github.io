@@ -31,6 +31,7 @@ jobs:
           cp -r overlay/. _site/
           python3 build/patch_site.py _site
           python3 build/life_thumbs.py _site || true   # 생활·행정 도구 카드 썸네일을 도구별 화면 그림으로
+          python3 build/patch_jeongsi_add.py _site || true   # 정시 계산기 빠진 대학 추가(진주교대)
           python3 build/patch_jeongsi_guide.py _site || true   # 정시 계산기에 대학별 2027 요강 정리 탭·목록
           python3 build/patch_jeongsi_fx.py _site || true   # 2027 수능 성적 발표 후 계산식(최고점·변표·등급)과 탐구 과목 선택
           python3 build/patch_jeongsi_type.py _site || true   # 정시 계산기 국공립·사립 구분 필터
