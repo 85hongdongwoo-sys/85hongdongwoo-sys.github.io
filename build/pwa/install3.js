@@ -8,8 +8,9 @@
   var inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|band/i.test(ua);
   var isSam = /SamsungBrowser/i.test(ua);
   var iosSafari = isIOS && !/CriOS|FxiOS|EdgiOS|Whale|NAVER|KAKAOTALK/i.test(ua);
+  function tr(n, o){ try { o = o || {}; o.tool = location.pathname; if (window.gtag) gtag('event', n, o); else (window.dataLayer = window.dataLayer || []).push(['event', n, o]); } catch(e){} }
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ev = e; });
-  window.addEventListener('appinstalled', function(){ var b = document.getElementById('hl-inst'); if (b) b.innerHTML = '<p class="hi-done">설치됐어요! 홈 화면(바탕화면)에서 바로 열 수 있어요.</p>'; });
+  window.addEventListener('appinstalled', function(){ tr('app_installed'); var b = document.getElementById('hl-inst'); if (b) b.innerHTML = '<p class="hi-done">설치됐어요! 홈 화면(바탕화면)에서 바로 열 수 있어요.</p>'; });
 
   var name = (document.querySelector('meta[name="apple-mobile-web-app-title"]') || {}).content || '이 도구';
   var I = {
@@ -48,7 +49,7 @@
     var c = m.querySelector('[data-copy]');
     if (c) c.onclick = function(){ try { navigator.clipboard.writeText(location.href.split('#')[0]); c.textContent = '주소를 복사했어요'; } catch(e){} };
   }
-  function prompt(){ if (!ev) return false; ev.prompt(); ev.userChoice.then(function(){ ev = null; }); return true; }
+  function prompt(){ if (!ev) return false; ev.prompt(); ev.userChoice.then(function(r){ tr('app_install_prompt', {outcome: r && r.outcome}); ev = null; }); return true; }
   var url = location.href.split('#')[0];
   var copyBtn = '<button class="go" type="button" data-copy>이 페이지 주소 복사</button>';
 
@@ -86,7 +87,7 @@
       + '<button type="button" class="a' + (me === 'a' ? ' me' : '') + '">' + I.and + '안드로이드<small>갤럭시 등</small></button>'
       + '<button type="button" class="i' + (me === 'i' ? ' me' : '') + '">' + I.ios + '아이폰<small>아이패드</small></button>'
       + '<button type="button" class="p' + (me === 'p' ? ' me' : '') + '">' + I.pc + 'PC<small>윈도우·맥</small></button></div>';
-    var bs = s.querySelectorAll('button'); bs[0].onclick = doAnd; bs[1].onclick = doIOS; bs[2].onclick = doPC;
+    var bs = s.querySelectorAll('button'); bs[0].onclick = function(){ tr('app_install_click', {platform: 'android'}); doAnd(); }; bs[1].onclick = function(){ tr('app_install_click', {platform: 'ios'}); doIOS(); }; bs[2].onclick = function(){ tr('app_install_click', {platform: 'pc'}); doPC(); };
     at.parentNode.insertBefore(s, at.nextSibling);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
