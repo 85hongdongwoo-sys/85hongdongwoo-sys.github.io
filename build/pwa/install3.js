@@ -22,7 +22,7 @@
     + '#hl-inst .hi-b{display:flex;flex-wrap:wrap;gap:6px}'
     + '#hl-inst button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:7px 13px;border:0;border-radius:999px;color:#fff;font-family:inherit;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;box-shadow:0 2px 6px -2px rgba(40,30,120,.35);transition:transform .15s}'
     + '#hl-inst button:active{transform:scale(.97)}#hl-inst button svg{width:17px;height:17px;flex:none}#hl-inst button small{display:none}'
-    + '#hl-inst .a{background:#16A34A}#hl-inst .i{background:#6D28D9}#hl-inst .p{background:#2563EB}'
+    + '#hl-inst .a{background:#3F8F72}#hl-inst .i{background:#6E62B6}#hl-inst .p{background:#4A72B8}'
     + '#hl-inst button.me{outline:2px solid #1B1E3A;outline-offset:2px}'
     + '.hi-done{margin:0;font-weight:800;color:#15803D}'
     + '#hl-im{position:fixed;inset:0;z-index:99999;background:rgba(20,18,50,.55);display:flex;align-items:flex-end;justify-content:center}'
