@@ -19,7 +19,7 @@
     pc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z"/></svg>'
   };
   var css = '#hl-inst{margin:14px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#EEF0FF,#F5EEFF);border:1px solid #DAD6F7}'
-    + '#hl-inst h2{margin:0 0 2px;font-size:16px;color:#1B1E3A}#hl-inst .hi-s{margin:0 0 10px;font-size:13px;color:#4D5480}'
+    + '#hl-inst h2{margin:0 0 10px;font-size:16px;color:#1B1E3A}#hl-inst .hi-s{margin:0 0 10px;font-size:13px;color:#4D5480}'
     + '#hl-inst .hi-b{display:flex;flex-wrap:wrap;gap:6px}'
     + '#hl-inst button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:7px 13px;border:0;border-radius:999px;color:#fff;font-family:inherit;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;box-shadow:0 2px 6px -2px rgba(40,30,120,.35);transition:transform .15s}'
     + '#hl-inst button:active{transform:scale(.97)}#hl-inst button svg{width:17px;height:17px;flex:none}#hl-inst button small{display:none}'
@@ -83,7 +83,7 @@
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var me = isIOS ? 'i' : isAnd ? 'a' : 'p';
     var s = document.createElement('section'); s.id = 'hl-inst'; s.setAttribute('aria-label', '앱으로 설치');
-    s.innerHTML = '<h2>이 도구를 앱으로 설치</h2><p class="hi-s">한 번 설치하면 홈 화면·바탕화면에서 바로 열려요. 무료, 가입 없음.</p><div class="hi-b">'
+    s.innerHTML = '<h2>이 도구를 앱으로 설치</h2><div class="hi-b">'
       + '<button type="button" class="a' + (me === 'a' ? ' me' : '') + '">' + I.and + '안드로이드<small>갤럭시 등</small></button>'
       + '<button type="button" class="i' + (me === 'i' ? ' me' : '') + '">' + I.ios + '아이폰<small>아이패드</small></button>'
       + '<button type="button" class="p' + (me === 'p' ? ' me' : '') + '">' + I.pc + 'PC<small>윈도우·맥</small></button></div>';
