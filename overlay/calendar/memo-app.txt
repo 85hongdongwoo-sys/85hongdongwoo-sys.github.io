@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>2027 달력 메모 (홍라이프 도구)</title><style>body{margin:0;background:#F4F6FA;padding:12px}.wrap{max-width:1000px;margin:0 auto}.foot{font-size:12px;color:#64697A;text-align:center;margin:10px 0}.foot a{color:#4F46E5}</style><style>
+.cm{--ink:#1E232E;--sub:#64697A;--line:#E3E6EF;--acc:#4F46E5;--acc2:#3182F6;--sun:#D93025;--sat:#1A73E8;--today:#EEF0FF;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:var(--ink)}
+.cm,.cm *{box-sizing:border-box}
+.cm-app{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 14px rgba(20,24,40,.06);overflow:hidden;margin:14px 0}
+.cm-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px;background:#F6F7FB;border-bottom:1px solid var(--line)}
+.cm-btn{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:40px;padding:7px 12px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+.cm-btn:hover{border-color:var(--acc);color:var(--acc)}
+.cm-btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0}
+.cm-ttl{font-size:20px;font-weight:800;margin:0 6px;min-width:120px;text-align:center;font-variant-numeric:tabular-nums}
+.cm-sp{flex:1}
+.cm-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cm-wd{padding:8px 0;text-align:center;font-size:13px;font-weight:700;color:var(--sub);border-bottom:1px solid var(--line)}
+.cm-wd:first-child{color:var(--sun)}.cm-wd:last-child{color:var(--sat)}
+.cm .cm-d{-webkit-appearance:none;appearance:none;margin:0!important;border:0!important;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;min-height:104px;height:auto;padding:6px 6px 4px!important;cursor:pointer;position:relative;min-width:0;background:#fff;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;transform:none!important;width:auto}
+.cm .cm-d:nth-child(7n){border-right:0!important}
+.cm-d:hover{background:#FAFAFF}
+.cm-d.out{background:#FBFBFD;color:#B5B9C6}
+.cm-d.today{background:var(--today)}
+.cm .cm-d.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.cm-n{font-size:14px;font-weight:800}
+.cm-d.sun .cm-n,.cm-d.hol .cm-n{color:var(--sun)}.cm-d.sat .cm-n{color:var(--sat)}
+.cm-d.out .cm-n{opacity:.55}
+.cm-h{display:block;font-size:11px;color:var(--sun);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.cm-m{display:block;font-size:12px;line-height:1.35;margin-top:3px;padding:2px 5px;border-radius:6px;background:#EEF0FF;color:#2E2A7A;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-all;white-space:pre-line}
+.cm-m.c1{background:#FDECEC;color:#8A1C1C}.cm-m.c2{background:#E7F5EC;color:#14532D}.cm-m.c3{background:#FFF4DB;color:#7A4B00}.cm-m.c4{background:#E6F2FF;color:#0B3D91}
+.cm-ed{border-top:1px solid var(--line);padding:12px;background:#FCFCFE}
+.cm-ed h3{margin:0 0 8px;font-size:16px}
+.cm-ed textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;line-height:1.6;font-family:inherit;resize:vertical;outline:0}
+.cm-ed textarea:focus{border-color:var(--acc)}
+.cm-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cm-col{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.cm-col[aria-pressed=true]{box-shadow:0 0 0 2px var(--acc)}
+.cm-saved{font-size:13px;color:#1D4ED8;font-weight:700}
+.cm-find{display:none;padding:10px;border-bottom:1px solid var(--line);background:#F2F3FF}
+.cm-find.on{display:block}
+.cm-find input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15px;font-family:inherit}
+.cm-res{margin-top:8px;max-height:220px;overflow:auto}
+.cm-res button{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:9px;padding:8px 10px;margin-bottom:4px;cursor:pointer;font:inherit;font-size:14px}
+.cm-res b{color:var(--acc);margin-right:6px}
+.cm-note{font-size:13px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line);background:#F6F7FB}
+@media(max-width:640px){.cm .cm-d{min-height:64px;padding:4px 3px!important}.cm-n{font-size:13px}.cm-h{font-size:10px}.cm-m{font-size:10px;-webkit-line-clamp:2;padding:1px 3px}.cm-ttl{font-size:17px;min-width:96px}.cm-btn{padding:6px 9px;font-size:13px}}
+@media print{.cm .cm-d{min-height:118px}body *{visibility:hidden}.cm-app,.cm-app *{visibility:visible}.cm-app{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none}.cm-bar,.cm-ed,.cm-find,.cm-note{display:none!important}.cm-d{min-height:118px}.cm-m{-webkit-line-clamp:6}}
+</style></head><body><div class="wrap"><div class="cm" id="cm"><div class="cm-app" id="cmApp">
+ <div class="cm-bar">
+  <button class="cm-btn" id="cmPrev" aria-label="이전 달">◀</button>
+  <span class="cm-ttl" id="cmTtl">2027년 1월</span>
+  <button class="cm-btn" id="cmNext" aria-label="다음 달">▶</button>
+  <button class="cm-btn" id="cmToday">오늘</button>
+  <span class="cm-sp"></span>
+  <button class="cm-btn" id="cmFindBtn">🔍 메모 찾기</button>
+  <button class="cm-btn" id="cmPrint">🖨 인쇄</button>
+  <button class="cm-btn" id="cmBak">⬇ 백업</button>
+  <button class="cm-btn" id="cmLoad">⬆ 불러오기</button>
+  <input type="file" id="cmFile" accept=".json,application/json" hidden>
+ </div>
+ <div class="cm-find" id="cmFind"><input id="cmQ" placeholder="찾을 단어 (예: 병원, 생일)"><div class="cm-res" id="cmRes"></div></div>
+ <div class="cm-grid" id="cmGrid"></div>
+ <div class="cm-ed" id="cmEd">
+  <h3 id="cmEdT">날짜를 누르면 메모를 쓸 수 있어요</h3>
+  <textarea id="cmTa" placeholder="이 날의 일정·할 일·메모를 적어 보세요. 쓰는 대로 자동 저장돼요."></textarea>
+  <div class="cm-row"><span style="font-size:13px;color:#64697A">색</span>
+   <button class="cm-col" data-c="0" style="background:#C7C9F7" aria-label="보라"></button>
+   <button class="cm-col" data-c="1" style="background:#F6B4B4" aria-label="빨강"></button>
+   <button class="cm-col" data-c="2" style="background:#A8D8B9" aria-label="초록"></button>
+   <button class="cm-col" data-c="3" style="background:#F7D58B" aria-label="노랑"></button>
+   <button class="cm-col" data-c="4" style="background:#A9CDF5" aria-label="파랑"></button>
+   <span class="cm-sp"></span><span class="cm-saved" id="cmSaved"></span>
+   <button class="cm-btn" id="cmDel">지우기</button></div>
+ </div>
+ <div class="cm-note" id="cmInfo">메모는 이 기기 브라우저에만 저장돼요. 가끔 ⬇ 백업으로 파일을 받아 두세요.</div>
+</div></div><p class="foot">이 파일 하나로 인터넷 없이 쓰는 달력 메모예요. 메모는 이 파일을 연 브라우저에 저장돼요. 최신 공휴일·새 버전은 <a href="https://honglife.co.kr/calendar/memo.html">honglife.co.kr/calendar/memo.html</a></p></div><script>
+(function(){
+var HOL={"2025-01-01":"신정","2025-01-27":"임시공휴일","2025-01-28":"설날 연휴","2025-01-29":"설날","2025-01-30":"설날 연휴","2025-03-01":"삼일절","2025-03-03":"대체공휴일(삼일절)","2025-05-05":"어린이날 · 부처님오신날","2025-05-06":"대체공휴일(어린이날)","2025-06-03":"제21대 대통령선거","2025-06-06":"현충일","2025-08-15":"광복절","2025-10-03":"개천절","2025-10-05":"추석 연휴","2025-10-06":"추석","2025-10-07":"추석 연휴","2025-10-08":"대체공휴일(추석)","2025-10-09":"한글날","2025-12-25":"성탄절","2026-01-01":"신정","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴","2026-03-01":"삼일절","2026-03-02":"대체공휴일(삼일절)","2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"대체공휴일(부처님오신날)","2026-06-03":"제9회 전국동시지방선거","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"대체공휴일(광복절)","2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴","2026-10-03":"개천절","2026-10-05":"대체공휴일(개천절)","2026-10-09":"한글날","2026-12-25":"성탄절","2027-01-01":"신정","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일(설날)","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일(노동절)","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일(제헌절)","2027-08-15":"광복절","2027-08-16":"대체공휴일(광복절)","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일(개천절)","2027-10-09":"한글날","2027-10-11":"대체공휴일(한글날)","2027-12-25":"성탄절","2027-12-27":"대체공휴일(성탄절)","2028-01-01":"신정","2028-01-26":"설날 연휴","2028-01-27":"설날","2028-01-28":"설날 연휴","2028-03-01":"삼일절","2028-04-12":"제23대 국회의원선거(예정)","2028-05-01":"노동절","2028-05-02":"부처님오신날","2028-05-05":"어린이날","2028-06-06":"현충일","2028-07-17":"제헌절","2028-08-15":"광복절","2028-10-02":"추석 연휴","2028-10-03":"추석 · 개천절","2028-10-04":"추석 연휴","2028-10-05":"대체공휴일(추석)","2028-10-09":"한글날","2028-12-25":"성탄절","2029-01-01":"신정","2029-02-12":"설날 연휴","2029-02-13":"설날","2029-02-14":"설날 연휴","2029-03-01":"삼일절","2029-05-01":"노동절","2029-05-05":"어린이날","2029-05-07":"대체공휴일(어린이날)","2029-05-20":"부처님오신날","2029-05-21":"대체공휴일(부처님오신날)","2029-06-06":"현충일","2029-07-17":"제헌절","2029-08-15":"광복절","2029-09-21":"추석 연휴","2029-09-22":"추석","2029-09-23":"추석 연휴","2029-09-24":"대체공휴일(추석)","2029-10-03":"개천절","2029-10-09":"한글날","2029-12-25":"성탄절","2030-01-01":"신정","2030-02-02":"설날 연휴","2030-02-03":"설날","2030-02-04":"설날 연휴","2030-02-05":"대체공휴일(설날)","2030-03-01":"삼일절","2030-03-27":"제22대 대통령선거(예정)","2030-05-01":"노동절","2030-05-05":"어린이날","2030-05-06":"대체공휴일(어린이날)","2030-05-09":"부처님오신날","2030-06-06":"현충일","2030-06-12":"제10회 전국동시지방선거(예정)","2030-07-17":"제헌절","2030-08-15":"광복절","2030-09-11":"추석 연휴","2030-09-12":"추석","2030-09-13":"추석 연휴","2030-10-03":"개천절","2030-10-09":"한글날","2030-12-25":"성탄절"};
+var $=function(i){return document.getElementById(i)},K='hl_calmemo_v1',M={},cur,sel=null,colr=0,tm=null;
+try{M=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){M={}}
+function p2(n){return(n<10?'0':'')+n}
+function ymd(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function save(){try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var now=new Date();cur=new Date(now.getFullYear(),now.getMonth(),1);
+if(now.getFullYear()===2026&&now.getMonth()===11&&location.hash!=='#today'){}
+var hm=location.hash.match(/^#(\d{4})-(\d{2})/);if(hm)cur=new Date(+hm[1],+hm[2]-1,1);
+function draw(){
+ var y=cur.getFullYear(),m=cur.getMonth();$('cmTtl').textContent=y+'년 '+(m+1)+'월';
+ var h='';['일','월','화','수','목','금','토'].forEach(function(w){h+='<div class="cm-wd">'+w+'</div>'});
+ var st=new Date(y,m,1-new Date(y,m,1).getDay()),td=ymd(new Date());
+ for(var i=0;i<42;i++){var d=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i),k=ymd(d),o=d.getMonth()!==m;
+  if(i===35&&o)break;
+  var c='cm-d'+(o?' out':'')+(d.getDay()===0?' sun':'')+(d.getDay()===6?' sat':'')+(HOL[k]?' hol':'')+(k===td?' today':'')+(k===sel?' sel':'');
+  var mm=M[k];h+='<button type="button" class="'+c+'" data-k="'+k+'" aria-label="'+(d.getMonth()+1)+'월 '+d.getDate()+'일'+(HOL[k]?' '+HOL[k]:'')+(mm?' 메모 있음':'')+'"><span class="cm-n">'+d.getDate()+'</span>'+(HOL[k]?'<span class="cm-h">'+esc(HOL[k])+'</span>':'')+(mm&&mm.t?'<span class="cm-m c'+(mm.c||0)+'">'+esc(mm.t)+'</span>':'')+'</button>'}
+ $('cmGrid').innerHTML=h;
+}
+function pick(k){sel=k;var d=k.split('-');var wd=['일','월','화','수','목','금','토'][new Date(+d[0],+d[1]-1,+d[2]).getDay()];
+ $('cmEdT').textContent=(+d[0])+'년 '+(+d[1])+'월 '+(+d[2])+'일 ('+wd+')'+(HOL[k]?' · '+HOL[k]:'');
+ $('cmTa').value=(M[k]&&M[k].t)||'';colr=(M[k]&&M[k].c)||0;cols();draw();}
+function cols(){[].forEach.call(document.querySelectorAll('.cm-col'),function(b){b.setAttribute('aria-pressed',+b.dataset.c===colr?'true':'false')})}
+function commit(){if(!sel)return;var t=$('cmTa').value;if(t.trim())M[sel]={t:t,c:colr,u:Date.now()};else delete M[sel];save();draw();
+ $('cmSaved').textContent='저장됨 ✓';clearTimeout(tm);tm=setTimeout(function(){$('cmSaved').textContent=''},1200)}
+$('cmGrid').addEventListener('click',function(e){var b=e.target.closest('.cm-d');if(!b)return;var k=b.dataset.k,d=k.split('-');
+ if(+d[1]-1!==cur.getMonth()){cur=new Date(+d[0],+d[1]-1,1)}pick(k);if(window.innerWidth<700)$('cmEd').scrollIntoView({behavior:'smooth',block:'nearest'});$('cmTa').focus({preventScroll:true})});
+$('cmTa').addEventListener('input',function(){if(!sel){var t=new Date();pick(ymd(t))}clearTimeout(window._cmT);window._cmT=setTimeout(commit,350)});
+[].forEach.call(document.querySelectorAll('.cm-col'),function(b){b.addEventListener('click',function(){colr=+b.dataset.c;cols();if(sel&&M[sel])commit()})});
+$('cmDel').addEventListener('click',function(){if(!sel||!M[sel])return;if(!confirm('이 날 메모를 지울까요?'))return;delete M[sel];$('cmTa').value='';save();draw()});
+$('cmPrev').addEventListener('click',function(){cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);draw()});
+$('cmNext').addEventListener('click',function(){cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);draw()});
+$('cmToday').addEventListener('click',function(){var t=new Date();cur=new Date(t.getFullYear(),t.getMonth(),1);pick(ymd(t))});
+$('cmPrint').addEventListener('click',function(){window.print()});
+$('cmFindBtn').addEventListener('click',function(){$('cmFind').classList.toggle('on');if($('cmFind').classList.contains('on'))$('cmQ').focus()});
+$('cmQ').addEventListener('input',function(){var q=this.value.trim(),h='';if(q){Object.keys(M).sort().forEach(function(k){if(M[k].t.indexOf(q)>=0)h+='<button type="button" data-k="'+k+'"><b>'+k.replace(/-/g,'.')+'</b>'+esc(M[k].t.split('\n')[0].slice(0,60))+'</button>'})}
+ $('cmRes').innerHTML=q?(h||'<p style="font-size:14px;color:#64697A;margin:6px 4px">찾는 메모가 없어요.</p>'):''});
+$('cmRes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset.k.split('-');cur=new Date(+d[0],+d[1]-1,1);pick(b.dataset.k)});
+$('cmBak').addEventListener('click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'hl-calmemo',v:1,saved:new Date().toISOString(),memos:M},null,1)],{type:'application/json'}));a.download='달력메모-백업-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove()});
+$('cmLoad').addEventListener('click',function(){$('cmFile').click()});
+$('cmFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result),m=j.memos||j,n=0;Object.keys(m).forEach(function(k){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&m[k]&&typeof m[k].t==='string'){if(!M[k]||(m[k].u||0)>=(M[k].u||0)){M[k]=m[k];n++}}});save();draw();alert('메모 '+n+'개를 불러왔어요.')}catch(e){alert('백업 파일을 읽지 못했어요.')}};r.readAsText(f);this.value=''});
+window.addEventListener('storage',function(e){if(e.key===K){try{M=JSON.parse(e.newValue||'{}')}catch(x){}draw()}});
+draw();cols();
+})();
+</script></body></html>

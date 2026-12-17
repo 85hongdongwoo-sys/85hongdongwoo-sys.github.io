@@ -334,3 +334,24 @@ for rel in ['pdf/hwp-to-docx.html', 'pdf/text-to-hwp.html', 'pdf/hwp-viewer.html
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('word-hwp link +', rel)
+
+# 2027 달력 메모·콕달력 연결 (2026-12-17): 달력·메모 유입 페이지에서
+KCM = ('/calendar/memo.html', '2027 달력 메모 · PC 프로그램 무료 (콕달력)', '날짜를 눌러 메모 · 공휴일 표시 · 윈도우 프로그램과 앱 설치')
+for rel in ['calendar/holidays.html', 'calendar/print.html', 'calendar/month/2027.html', 'calendar/weekly-planner.html', 'life/online-notepad.html', 'life/sticky-memo.html', 'calendar/dday.html', 'calendar/index.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('calmemo link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-calmemo"' in s:
+        continue
+    block = '<section class="card rel" id="hl-calmemo"><h2>달력에 바로 메모하고 싶다면</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % KCM
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.find('<nav class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        print('calmemo link: no anchor', rel); continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('calmemo link +', rel)

@@ -1,1 +1,3 @@
-__pycache__/
+build/apps/node_modules
+build/apps/*/dist/
+build/apps/*/node_modules
