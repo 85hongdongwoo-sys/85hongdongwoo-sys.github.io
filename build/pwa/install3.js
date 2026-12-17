@@ -76,7 +76,8 @@
 
   function mount(){
     if (document.getElementById('hl-inst')) return;
-    var at = document.querySelector('.card.tool') || document.querySelector('.card.rn,.card.hl') || document.querySelector('main h1');
+    if (location.pathname === '/' || /^\/en\//.test(location.pathname)) return;
+    var at = document.querySelector('.card.tool') || document.querySelector('.card.rn,.card.hl');
     if (!at) return;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var me = isIOS ? 'i' : isAnd ? 'a' : 'p';
