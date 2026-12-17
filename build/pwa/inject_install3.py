@@ -6,7 +6,7 @@ site = sys.argv[1] if len(sys.argv) > 1 else '_site'
 here = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(site, 'assets/js'), exist_ok=True)
 shutil.copy(os.path.join(here, 'install3.js'), os.path.join(site, 'assets/js/hl-install.js'))
-TAG = '<script defer src="/assets/js/hl-install.js?v=3"></script>'
+TAG = '<script defer src="/assets/js/hl-install.js?v=4"></script>'
 n = 0
 for root, _, files in os.walk(site):
     for fn in files:
