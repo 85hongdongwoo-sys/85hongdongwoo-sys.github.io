@@ -95,6 +95,8 @@ jobs:
         run: python3 build/patch_trust.py _site
       - name: 도구(앱) 부분만 새 디자인 — 도구마다 다른 색상·무늬 (노트 스타일)
         run: python3 build/patch_apptheme.py _site
+      - name: 별점 낮은 도구 손보기 + 회색 줄이기 (블루바이올렛 톤)
+        run: python3 build/patch_lowrate.py _site || true
       - name: 미대 판독기 — 비어 있던 학과 2026 결과·이유 채우기
         run: python3 build/patch_midae_fill.py _site || true
       - name: 미대 판독기 2027 요강 대조 수정(실기 종목·배점·모집군·계산식)
