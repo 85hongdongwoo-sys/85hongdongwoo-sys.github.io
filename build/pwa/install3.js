@@ -71,7 +71,7 @@
   }
   function doPC(){
     if (!isAnd && !isIOS && prompt()) return;
-    modal('PC(컴퓨터)에 설치하기', ['크롬 또는 엣지로 이 페이지를 열어요.', '주소창 오른쪽 끝의 <span class="k">⊕ 설치</span> 아이콘을 눌러요. (안 보이면 오른쪽 위 <span class="k">' + DOTS + '</span> → <span class="k">앱 설치</span> / 엣지는 <span class="k">⋯ → 앱 → 이 사이트를 앱으로 설치</span>)', '<span class="k">설치</span>를 누르면 바탕화면·시작 메뉴에 <b>' + name + '</b>이(가) 생겨요.']);
+    modal('PC(컴퓨터)에 설치하기', ['크롬 또는 엣지로 이 페이지를 열어요.', '주소창 오른쪽 끝의 <span class="k">⊕ 설치</span> 아이콘을 눌러요. (안 보이면 오른쪽 위 <span class="k">' + DOTS + '</span> → <span class="k">앱 설치</span> / 엣지는 <span class="k">⋯ → 앱 → 이 사이트를 앱으로 설치</span>)', '<span class="k">설치</span>를 누르면 바탕화면·시작 메뉴에 <b>' + name + '</b> 아이콘이 생겨요.']);
   }
 
   function mount(){
