@@ -9,6 +9,157 @@ import html, pathlib, re, sys
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 
 T = {
+    # 2026-12-17 batch (50): 노출 있는 대상 0개(계산기 노출 페이지 48개는 모두 noindex·이동 페이지) → 소프트웨어형 도구 50개 (영어 40, 한국어 10)
+    'en/pdf/merge.html': (
+        'Merge PDF Free Online: No Upload, No Sign Up',
+        'Combine PDFs into one file in your browser. Reorder them and take only the pages you need from each file, such as 1-3, 5. Files are never uploaded.'),
+    'en/pdf/split.html': (
+        'Split PDF Free Online: By Range or Every N Pages',
+        'Split a PDF by page ranges, every N pages or one page per file, then download a ZIP. Original quality, no sign-up, and the file never leaves your browser.'),
+    'en/pdf/compress.html': (
+        'Compress PDF Free: Reduce PDF Size, No Upload',
+        'Shrink scanned and image-heavy PDFs in your browser. Pick a level or a target size in MB, switch to grayscale if needed, and compress several files at once.'),
+    'en/pdf/pdf-to-jpg.html': (
+        'PDF to JPG Free Online: Up to 600 dpi, No Upload',
+        'Turn PDF pages into JPG, PNG or WEBP images. Choose the dpi and page range; several pages download as a ZIP. No sign-up, and nothing is uploaded.'),
+    'en/pdf/jpg-to-pdf.html': (
+        'JPG to PDF Free: Combine Photos into One PDF',
+        'Put JPG, PNG and iPhone HEIC photos into one PDF. Reorder them, pick A4 or Letter, fit or fill, and set margins. Free, no sign-up, nothing is uploaded.'),
+    'en/pdf/pdf-to-word.html': (
+        'PDF to Word Free, No Upload: Editable DOCX',
+        'Convert PDF text into an editable .docx with paragraphs and headings rebuilt. Scanned pages can be read with OCR. Runs in your browser, no sign-up.'),
+    'en/pdf/delete.html': (
+        'Delete Pages from PDF Free: Remove Blank Pages',
+        'Click thumbnails or type page numbers like 1, 4-5 to remove pages and save a new PDF. A blank-page finder catches empty scans. Nothing is uploaded.'),
+    'en/pdf/extract.html': (
+        'Extract Pages from PDF Free: Save Only What You Need',
+        'Pick pages by clicking thumbnails or typing 2, 5-7 and save them as a new PDF, in your own order if you like. Free, and the file stays on your device.'),
+    'en/pdf/reorder.html': (
+        'Rearrange PDF Pages Free: Drag and Drop, No Upload',
+        'Drag page thumbnails into order, reverse all pages or fix a duplex scan in one click, then download. Text and quality are kept, and nothing is uploaded.'),
+    'en/pdf/page-numbers.html': (
+        'Add Page Numbers to PDF Free: Online, No Upload',
+        'Number PDF pages with your choice of position, format (such as Page 1 of 10), start number and pages to skip. Free, no sign-up, nothing is uploaded.'),
+    'en/pdf/encrypt.html': (
+        'Password Protect PDF Free: AES-128, No Upload',
+        'Lock a PDF with an open password and allow or block printing, copying and editing. Opens in Acrobat, Chrome and phone apps. Nothing leaves your device.'),
+    'en/pdf/pdf-sign.html': (
+        'Sign PDF Free Online: Draw or Type, No Sign Up',
+        'Draw, type or add an image of your signature, drag it onto any page, resize it and add the date. Free, no account, and your document never leaves your device.'),
+    'en/pdf/text-extract.html': (
+        'PDF to Text Free: Copy Text in Reading Order',
+        'Pull text out of a PDF in reading order, join lines into paragraphs, then copy it or save a UTF-8 TXT. It tells you if the PDF is a scan with no text.'),
+    'en/pdf/png-to-pdf.html': (
+        'PNG to PDF Free: Lossless, Keeps Transparency',
+        'Combine PNG screenshots and charts into one PDF without JPG recompression. Keep each image’s size or fit to A4, reorder, and download. Nothing is uploaded.'),
+    'en/pdf/pdf-to-png.html': (
+        'PDF to PNG Free: Transparent Background, 300 dpi',
+        'Turn PDF pages into PNG at 72 to 300 dpi with a white or transparent background. Pick pages; several download as a ZIP. Nothing is uploaded.'),
+    'en/image/compress.html': (
+        'Compress Image to 100KB, 200KB or 1MB: Free, No Upload',
+        'Set a target like under 300KB and get the best quality that fits. Batch many photos, save as JPG or WEBP and download a ZIP. Photos stay on your device.'),
+    'en/image/heic-jpg.html': (
+        'HEIC to JPG Free: Convert iPhone Photos, No Upload',
+        'Convert iPhone HEIC photos to JPG or PNG that open on Windows and most websites. Convert many at once and pick quality and max size. Nothing is uploaded.'),
+    'en/image/webp-jpg.html': (
+        'WEBP to JPG Free: Also AVIF to JPG, No Upload',
+        'Convert WEBP, AVIF, GIF or BMP images saved from the web to JPG or PNG. Pick a background color for transparent areas and download several as a ZIP.'),
+    'en/image/remove-bg.html': (
+        'Remove Background Free: Transparent PNG, No Upload',
+        'An AI model in your browser cuts out the subject. Save a transparent PNG or a JPG on any color, and touch up edges with erase and restore brushes.'),
+    'en/image/crop.html': (
+        'Crop Image Free: 1:1, 16:9, 4:5 and Custom Ratios',
+        'Crop photos freely or to a fixed ratio, rotate or flip, and apply the same crop to several photos at once. Free, no sign-up, photos are never uploaded.'),
+    'en/image/png-jpg.html': (
+        'PNG to JPG Free: Batch Convert, No Upload',
+        'Convert PNG to JPG, or JPG to PNG or WEBP, in your browser. Set JPG quality and a fill color for transparency, and see the file size before and after.'),
+    'en/image/gif-maker.html': (
+        'Make a GIF from Photos Free: Loop and Boomerang',
+        'Turn 2 or more photos into an animated GIF. Set the time per frame, width, loop and boomerang, preview it and download. Photos are never uploaded.'),
+    'en/image/collage.html': (
+        'Photo Collage Maker Free: Photo Grid, No Upload',
+        'Put 2, 3, 4, 6 or 9 photos in one grid at 1080×1080, 1080×1350 or 1920×1080. Set spacing, rounded corners and background. No sign-up, no upload.'),
+    'en/image/signature.html': (
+        'Create Signature Online Free: Transparent PNG',
+        'Draw your signature with a mouse or finger, or use a photo of one on paper, and save a transparent PNG with margins trimmed. Pick pen color and width.'),
+    'en/image/ocr.html': (
+        'Image to Text Free: Copy Text from a Photo (OCR)',
+        'Pull text out of photos, scans and screenshots, then copy it or save a TXT. Paste a screenshot with Ctrl+V. Recognition runs in your browser, no upload.'),
+    'en/image/mosaic.html': (
+        'Blur Faces in Photos Free: Pixelate Plates and Text',
+        'Drag a box over faces, license plates or ID numbers and pixelate, blur or black them out. Saved at full resolution; your photo is never uploaded.'),
+    'en/image/text-on-photo.html': (
+        'Add Text to Photo Free: Outline, Shadow, Banner',
+        'Type a caption, pick font, size, color, outline, shadow or a translucent banner, drag it into place and save at full resolution. Nothing is uploaded.'),
+    'en/image/exif-remove.html': (
+        'Remove Location from Photos: Strip EXIF and GPS Free',
+        'See the GPS location, camera and date hidden in photos, then remove them without recompressing JPG, PNG or WEBP. Download as a ZIP; nothing is uploaded.'),
+    'en/convert/video-compress.html': (
+        'Compress Video to 25MB Free: Shrink MP4, No Upload',
+        'Shrink phone videos for email or chat. Set a target size or percentage and the resolution and bitrate are chosen for you. Batch to a ZIP; no upload.'),
+    'en/convert/video-cut.html': (
+        'Trim Video Online Free: Cut MP4 Clips, No Upload',
+        'Play a video, set the start and end points and save just that part, with or without sound. Free, no sign-up; the video stays on your device.'),
+    'en/convert/video-gif.html': (
+        'Video to GIF Free: Turn MP4 Clips into GIFs',
+        'Pick up to 15 seconds of a video or screen recording, choose the width and frames per second, preview and download a GIF. Your video is never uploaded.'),
+    'en/convert/audio-mp3.html': (
+        'Convert to MP3 Free: WAV, M4A, FLAC to MP3',
+        'Turn WAV, M4A voice memos, OGG, WEBM or FLAC into MP3 at 64 to 320 kbps. Convert several files at once and get a ZIP. Nothing is uploaded.'),
+    'en/convert/zip.html': (
+        'Zip Files Online Free: Make a ZIP, No Software',
+        'Bundle files or a whole folder into one ZIP right in your browser. Choose the compression level; names are stored as UTF-8. Nothing to install or upload.'),
+    'en/convert/unzip.html': (
+        'Open ZIP Files Online Free: Extract Without Software',
+        'See what is inside a ZIP, preview images, text and PDFs, and extract only the files you need. Garbled file names can be fixed. No install, no upload.'),
+    'en/convert/docx-to-pdf.html': (
+        'Word to PDF Free: Convert DOCX Without Word',
+        'Turn .docx files into PDFs with headings, lists, tables and images redrawn and fonts embedded. Convert several files at once; nothing is uploaded.'),
+    'en/convert/xlsx-to-pdf.html': (
+        'Excel to PDF Free: Fit the Table to the Page Width',
+        'Turn an Excel or CSV table into a print-ready PDF. Pick the sheet and columns, A4 portrait or landscape, auto font size and a header row on every page.'),
+    'en/convert/csv-to-xlsx.html': (
+        'CSV to Excel Free: Keep Leading Zeros Intact',
+        'Convert CSV, TSV or pasted text to .xlsx with encoding and delimiter detected, so accents show correctly and phone numbers and long IDs keep their zeros.'),
+    'en/convert/xlsx-to-csv.html': (
+        'Excel to CSV Free: UTF-8, Tab or Semicolon',
+        'Save Excel sheets as CSV in UTF-8 with or without BOM, with comma, tab or semicolon delimiters, or get every sheet as a ZIP. Nothing is uploaded.'),
+    'en/convert/tts.html': (
+        'Text to Speech Free: Read Text Aloud, No Sign Up',
+        'Paste text and hear it read with the voices built into your device. Adjust speed and pitch and follow each highlighted sentence. Audio files cannot be saved.'),
+    'en/convert/recorder.html': (
+        'Online Voice Recorder Free: Save as MP3 or WAV',
+        'Record from your computer or phone mic, pause and resume, listen back and save as MP3, WAV, WEBM or M4A. Recordings are never uploaded.'),
+    'convert/mic-test.html': (
+        '마이크 테스트 사이트, 내 목소리 녹음해 듣기',
+        '마이크가 소리를 받는지 레벨 미터로 바로 확인하고 5초 녹음해서 들어 봐요. 최고·평균 음량과 소리 찢어짐 횟수도 보여 줘요. 설치 없이 무료이고 소리는 서버로 보내지 않아요.'),
+    'image/annotate.html': (
+        '사진에 화살표 넣기 사이트, 캡처 번호·강조 표시',
+        '캡처 화면에 화살표, 네모·동그라미, ①②③ 번호, 글자, 형광펜, 흐림 상자를 끌어서 그려요. Ctrl+V로 캡처를 바로 붙여 넣고 원본 크기 그대로 PNG·JPG로 저장해요.'),
+    'convert/srt-text.html': (
+        '자막 텍스트 추출 사이트, SRT·VTT 대본 변환',
+        'SRT·VTT 자막에서 번호·시간·태그를 지우고 대사만 남겨요. 반복되는 줄을 정리하고 문장을 문단으로 묶어 복사하거나 TXT로 저장해요. 설치 없이 무료예요.'),
+    'convert/text-to-xlsx.html': (
+        '텍스트 엑셀 변환 사이트, 복사한 글을 표로',
+        '카톡·메모장·웹에서 복사한 글을 탭·쉼표·슬래시·콜론 등으로 칸을 나눠 엑셀 표로 만들어요. ‘이름: 홍길동’처럼 항목별로 적힌 글은 한 사람 한 줄로 바꿔요.'),
+    'image/neon-sign.html': (
+        '네온사인 만들기 사이트, 글자 이미지 저장',
+        '원하는 글자를 네온사인 간판처럼 띄우고 색·글꼴·깜빡임을 골라 정사각형 PNG로 저장해요. 휴대폰 전체화면으로 띄워 응원 간판처럼 쓸 수도 있어요. 설치 없이 무료예요.'),
+    'convert/audio-effects.html': (
+        '오디오 효과 사이트, 리버브·에코 넣기',
+        '녹음·노래에 리버브, 에코, 저음 강조, 전화기·옛날 라디오 목소리 효과를 넣고 앞 15초를 미리 들은 뒤 MP3·WAV·FLAC으로 저장해요. 파일은 서버로 보내지 않아요.'),
+    'pdf/interleave.html': (
+        'PDF 홀수 짝수 합치기 사이트, 양면 스캔 정리',
+        '앞면 PDF와 뒷면 PDF의 쪽을 번갈아 끼워 1, 2, 3, 4… 순서의 PDF 하나로 만들어요. 거꾸로 스캔된 뒷면도 바로잡고 글자·화질은 그대로예요. 파일은 서버로 보내지 않아요.'),
+    'image/apng-maker.html': (
+        'APNG 만들기 사이트, 투명 배경 움짤',
+        '사진·그림 여러 장을 이어 투명 배경이 살아 있는 움직이는 PNG를 만들어요. 장마다 보이는 시간, 반복, 왕복 재생, 크기, 무손실·256색 압축을 고르고 바로 재생해 봐요.'),
+    'image/before-after.html': (
+        '비포 애프터 사진 만들기 사이트, 전후 비교',
+        '전·후 사진 두 장을 같은 크기로 맞춰 좌우·위아래·사선으로 나누거나 움직이는 GIF로 만들고 ‘전·후’ 글자도 붙일 수 있어요. 사진은 서버로 보내지 않아요.'),
+    'convert/mail-merge.html': (
+        '메일 머지 사이트, 엑셀 명단으로 개인별 문구',
+        '엑셀·CSV 명단과 ‘{이름}님…’ 같은 문구 틀을 넣으면 사람마다 이름·값이 들어간 개인별 문구를 한 번에 만들어요. 문자 바이트 수를 세고 엑셀·TXT로 받아요. 실제 발송은 하지 않아요.'),
     # 2026-12-16 batch (50): 노출 있는 대상이 두 사이트 모두 0개(남은 건 noindex·이동 페이지) → 소프트웨어형 도구 50개 (kwcheck 자동완성 근거)
     'image/text-logo.html': (
         '텍스트 로고 만들기 사이트, 무료 글꼴·투명 PNG',
