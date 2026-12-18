@@ -49,7 +49,8 @@ jobs:
             i=$((i+1)); f="f$i"
             H=(-A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" -L --max-time 120 -sS -g)
             [ -n "$REF" ] && H+=(-e "$REF")
-            curl "${H[@]}" -o "$f.bin" "$u"
+            for t in 1 2 3 4; do curl "${H[@]}" -o "$f.bin" "$u"; [ -s "$f.bin" ] && break; sleep $((t*5)); done
+            sleep 2
             echo "$u" > "$f.url"
             ty=$(file -b "$f.bin")
             case "$ty" in
