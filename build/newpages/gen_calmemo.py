@@ -224,6 +224,8 @@ P = dict(slug='calmemo', url='/calendar/memo.html', sec=('날짜·달력', '/cal
   src='<li><a href="https://www.law.go.kr/법령/관공서의공휴일에관한규정" rel="noopener" target="_blank">관공서의 공휴일에 관한 규정</a> — 공휴일·대체공휴일 기준</li><li>메모는 브라우저 저장소(localStorage)에만 보관되며 어디에도 전송되지 않습니다.</li>')
 P['tool'] = (CSS + HTML + INSTALL, JS.replace('__HOL__', HOLJ))
 
+KOKBAR = '<div id="kokGet" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#EEF0FF,#F5EEFF);border:1px solid #DAD6F7"><img src="/assets/app/kok-calendar/icon.png" width="44" height="44" alt="" style="border-radius:10px;flex:none"><div style="flex:1;min-width:170px"><b style="display:block;font-size:16px;color:#1B1E3A">콕달력 PC 프로그램</b><span style="font-size:13px;color:#4D5480">윈도우 10·11 · 74MB · 무료 · 인터넷 없이 실행</span></div><a href="/download/kok-calendar-setup-1.0.0.exe" download onclick="try{gtag(\'event\',\'exe_download\',{app:\'kok-calendar\'})}catch(e){}" style="display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;border-radius:999px;background:#5B54B0;color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4 6.3 10.7l1.4-1.4 3.3 3.3V3zM4 18h16v2H4z"/></svg>설치파일 받기</a><p style="flex-basis:100%;margin:0;font-size:12.5px;color:#4D5480">받은 파일을 더블클릭하면 설치돼요. ‘Windows의 PC 보호’ 창이 뜨면 <b>추가 정보 → 실행</b>을 누르세요.</p></div>'
+
 if __name__ == '__main__':
     url = G.page(P)
     dst = os.path.join(ROOT, 'overlay', url.lstrip('/'))
@@ -231,6 +233,9 @@ if __name__ == '__main__':
     s = s.replace('</head>', '<link rel="manifest" href="/calendar/memo.webmanifest"><meta name="theme-color" content="#4F46E5">'
                   '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="달력 메모">'
                   '<link rel="apple-touch-icon" href="/calendar/memo-icon-192.png"></head>', 1)
+    if 'id="kokGet"' not in s:
+        _i = s.find('<p class="lead">'); _j = s.find('</p>', _i) + 4
+        s = s[:_j] + KOKBAR + s[_j:]
     open(dst, 'w', encoding='utf-8').write(s)
     d = os.path.join(ROOT, 'overlay/calendar')
     open(os.path.join(d, 'memo-app.txt'), 'w', encoding='utf-8').write(standalone())
