@@ -49,6 +49,7 @@
 #omr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:3px 16px;margin:6px 0}
 html.omr-preset #omr-set .f{display:none!important}html.omr-preset .omr-pdfbar label[for=omr-file],html.omr-preset #omr-pdfhint{display:none!important}#omr-presetinfo{margin:0 0 10px;font-size:14px;color:#4D5480}
 .omr-split.has-pdf .omr-pdf{min-width:0!important;flex:1 1 0!important}.omr-pdf,.omr-canvas{min-width:0;max-width:100%;box-sizing:border-box}
+.omr-pr{flex:none;margin-left:auto;font-size:11.5px;font-weight:700;color:#4A72B8}.omr-pr.low{color:#C0392B}#omr-xd{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#F3F4FB;border:1px solid #E1E3F3}.omr-xdb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.omr-xdb button{border:1px solid #D9DCF0;background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;color:#2B2E5A;cursor:pointer}.omr-xdb button.on{background:#5B54B0;color:#fff;border-color:#5B54B0}.omr-xdb small{color:inherit;opacity:.75}
 .omr-sec{margin:12px 0 4px;padding:6px 10px;border-radius:8px;background:#EEF0FF;color:#2B2E6B;font-weight:800;font-size:14px}.omr-sec small{font-weight:600;color:#4D5480}
 .omr-secres{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 10px}.omr-sr{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:#F3F4FB;border:1px solid #E1E3F3}.omr-sr span{font-size:13px;color:#4D5480;font-weight:700}.omr-sr b{font-size:24px;color:#1B1E3A}.omr-sr small{font-size:12px;color:#5F6690}.omr-sr.avg{background:#5B54B0;border-color:#5B54B0}.omr-sr.avg span,.omr-sr.avg b,.omr-sr.avg small{color:#fff}
 .omr-row{display:flex;align-items:center;gap:7px;padding:3px 0;border-bottom:1px solid #F0F1F3}
@@ -136,7 +137,7 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script>
 (function(){var $=HL.$;
 var N=20,C=4,timeLeft=0,timer=null,running=false;var CH=['①','②','③','④','⑤'];
-var ans=[];var pdfLoaded=false;var SECS=[];
+var ans=[];var pdfLoaded=false;var SECS=[];var EXID='';var XAPI='https://hl-rate.85hongdongwoo.workers.dev/x';var XSENT=false;
 function secOf(i){for(var k=0;k<SECS.length;k++)if(i>=SECS[k].a&&i<=SECS[k].b)return SECS[k];return null;}
 function buildGrid(){N=Math.max(1,Math.min(200,parseInt($('#omr-n').value,10)||20));C=parseInt($('#omr-c').value,10)||4;
  if(ans.length!==N)ans=new Array(N).fill(0);
@@ -190,7 +191,23 @@ function grade(){var key=parseKey();
   +'<div class="tile light"><div class="k">정답률</div><div class="v">'+pct+'%</div></div>'
   +'<div class="tile"><div class="k">빈칸</div><div class="v">'+blank+'개</div></div></div>'
   +'<p class="note">초록 테두리가 정답, 빨간 칸이 내가 고른 오답이에요.'+(wrongList.length?' <b>틀린 문항</b>: '+wrongList.join(', '):' 전부 정답이에요! 🎉')+'</p>';
- stop();el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ stop();el.scrollIntoView({behavior:'smooth',block:'nearest'});if(EXID)xstats(key);}
+var DL=['매우 어려움','어려움','보통','쉬움','매우 쉬움'];
+function xdiff(d){var box=document.getElementById('omr-xd');if(!box)return;var tot=d.reduce(function(a,b){return a+b},0);
+ box.innerHTML='<b>체감 난이도는?</b> <span class="note">한 번 누르면 돼요 · 지금까지 '+tot+'명</span><div class="omr-xdb">'+DL.map(function(l,i){return '<button type="button" data-v="'+i+'">'+l+' <small>'+d[i]+'</small></button>'}).join('')+'</div>';
+ box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var v=+b.getAttribute('data-v');
+  fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:EXID,k:'d',v:v})}).then(function(r){return r.json()}).then(function(j){if(j&&j.d){xdiff(j.d);var bb=box.querySelector('button[data-v="'+v+'"]');if(bb)bb.classList.add('on');}}).catch(function(){});});});}
+function xstats(key){var res=$('#omr-res');
+ if(!document.getElementById('omr-xd')){var dv=document.createElement('div');dv.id='omr-xd';res.appendChild(dv);var st=document.createElement('div');st.id='omr-xs';res.appendChild(st);}
+ var p=XSENT?Promise.resolve():fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:EXID,k:'q',a:ans.slice(0,N).map(function(v){return v||0}).join('')})}).catch(function(){});XSENT=true;
+ p.then(function(){return fetch(XAPI+'?e='+EXID).then(function(r){return r.json()})}).then(function(x){if(!x)return;xdiff(x.d||[0,0,0,0,0]);
+  var n=x.n||0,hard=[];if(n<1)return;
+  for(var i=1;i<=N;i++){var c=(x.q||[])[i-1];if(!c)continue;var tot=c.reduce(function(a,b){return a+b},0);if(!tot)continue;var co=key[i-1];var pr=co===0?100:Math.round(c[co]/tot*100);
+   var row=$('#orow'+i);if(row){var t=row.querySelector('.omr-pr');if(!t){t=document.createElement('span');t.className='omr-pr';row.appendChild(t);}t.textContent=pr+'%';t.title='다른 사람 정답률';if(pr<50)t.classList.add('low');}
+   var mx=0,mi=0;for(var k=1;k<c.length;k++)if(k!==co&&c[k]>mx){mx=c[k];mi=k;}hard.push([pr,i,mi]);}
+  hard.sort(function(a,b){return a[0]-b[0]});
+  $('#omr-xs').innerHTML='<p class="note" style="margin-top:10px"><b>다른 사람 결과</b> · 지금까지 '+n+'번 채점됐어요. OMR 옆 숫자는 그 문항 정답률이에요.</p>'+(hard.length?'<p class="note"><b>많이 틀린 문항</b>: '+hard.slice(0,5).map(function(h){return qlabel(h[1])+' (정답률 '+h[0]+'%'+(h[2]?' · 많이 고른 오답 '+CH[h[2]-1]:'')+')'}).join(', ')+'</p>':'');
+ }).catch(function(){});}
 $('#omr-n').addEventListener('change',buildGrid);$('#omr-c').addEventListener('change',buildGrid);
 $('#omr-start').addEventListener('click',start);
 $('#omr-grade').addEventListener('click',grade);
@@ -214,7 +231,7 @@ $('#omr-dock').addEventListener('click',function(){setFloat(false);window.scroll
 // URL 설정값 자동 적용 + 문제지 PDF 열기
 function qp(k){try{return new URLSearchParams(location.search).get(k);}catch(e){return null;}}
 if(qp('embed')==='1'){document.documentElement.classList.add('omr-embed');}
-var _vn=qp('n'),_vc=qp('c'),_vt=qp('t'),_vkey=qp('key'),_vname=qp('name'),_vsecs=qp('secs');
+var _vn=qp('n'),_vc=qp('c'),_vt=qp('t'),_vkey=qp('key'),_vname=qp('name'),_vsecs=qp('secs');EXID=(qp('ex')||'').replace(/[^a-z0-9-]/g,'').slice(0,60);
 if(qp('pdf')&&_vkey&&_vsecs){document.documentElement.classList.add('omr-preset');var _st=document.getElementById('omr-settitle');if(_st&&_vname){_st.textContent=_vname;var _pi=document.createElement('p');_pi.id='omr-presetinfo';_pi.textContent=(parseInt(_vn,10)||'')+'문항 · '+(parseInt(_vt,10)||0)+'분 · 정답이 들어 있어 제출하면 바로 채점돼요. 준비되면 시험 시작을 누르세요.';_st.parentNode.insertBefore(_pi,_st.nextSibling);}}
 if(_vsecs){var _a=1;_vsecs.split('|').forEach(function(x){var m=x.split(':');var k=parseInt(m[1],10)||0;if(m[0]&&k>0){SECS.push({name:m[0].slice(0,30),a:_a,b:_a+k-1});_a+=k;}});if(SECS.length&&!_vn)_vn=String(_a-1);}
 if(_vn)$('#omr-n').value=Math.max(1,Math.min(200,parseInt(_vn,10)||20));

@@ -24,7 +24,7 @@ NFA = 'https://www.nfa.go.kr/nfa/news/notice/?boardId=bbs_0000000000000009&mode=
 def solve_url(e):
     q = dict(pdf=F + '%d-sobang-seungjin-%s.pdf' % (e['y'], e['slug']), n=75, c=4, t=75,
              secs='|'.join('%s:25' % s for s in e['subs']),
-             name='%d 소방 승진시험 %s' % (e['y'], e['rank']), embed=1)
+             name='%d 소방 승진시험 %s' % (e['y'], e['rank']), embed=1, ex='sobang-%d-%s' % (e['y'], e['slug']))
     if e['key']:
         q['key'] = ''.join(e['key'])
     return '/ipsi/omr.html?' + urlencode(q)
@@ -41,8 +41,8 @@ for e in EXAMS:
         '<div class="sg-card"><div class="sg-h"><b>%s</b><span>%d년 11월 7일 시행</span></div>'
         '<p class="sg-sub">%s <i>각 25문항 · 4지선다 · 75분</i></p>'
         '<div class="sg-btns"><a class="btn pri sg-solve" href="%s" data-href="%s">▶ 바로 풀기</a>'
-        '<a class="btn" href="%s" download>문제지 PDF</a>%s</div>'
-        '<p class="sg-note">%s</p></div>' % (e['rank'], e['y'], subs, html.escape(solve_url(e)), html.escape(solve_url(e)), pdf, dap_btn, note))
+        '<a class="btn" href="%s" download>문제지 PDF</a>%s<a class="btn" href="%s" download>ZIP 한 번에</a></div>'
+        '<p class="sg-note">%s</p><p class="sg-diff" data-ex="%s"></p></div>' % (e['rank'], e['y'], subs, html.escape(solve_url(e)), html.escape(solve_url(e)), pdf, dap_btn, F + '%d-sobang-seungjin-%s.zip' % (e['y'], e['slug']), note, 'sobang-%d-%s' % (e['y'], e['slug'])))
 
 TOOL = ("""<section class="card tool" id="tool"><style>
 #tool h2{margin:20px 0 10px}#tool h2:first-of-type{margin-top:0}
@@ -52,7 +52,7 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 .sg-sub{margin:6px 0 10px;font-size:14px;color:#2B2E5A;font-weight:600}.sg-sub i{display:block;font-style:normal;font-weight:500;color:#4D5480;font-size:13px;margin-top:2px}
 .sg-btns{display:flex;flex-wrap:wrap;gap:6px}.sg-btns .btn{font-size:14px;padding:8px 13px}
 .sg-btns .pri{background:#5B54B0;border-color:#5B54B0;color:#fff;font-weight:800}
-.sg-note{margin:8px 0 0;font-size:12.5px;color:#4D5480}
+.sg-note{margin:8px 0 0;font-size:12.5px;color:#4D5480}.sg-diff{margin:4px 0 0;font-size:12.5px;color:#2B2E5A;font-weight:700}.sg-diff:empty{display:none}
 </style>
 <h2 style="margin-top:0">2026 소방 승진시험 (위·장·교)</h2>
 <p class="note"><b>▶ 바로 풀기</b>를 누르면 새 창에 <b>왼쪽 문제지 · 오른쪽 OMR 카드</b>가 함께 떠요. <b>시험 시작</b>을 누르면 75분 타이머가 돌고, 제출하면 과목별 점수와 평균, 틀린 문항이 바로 나와요. 문제지는 PDF로 받아 둘 수도 있어요.</p>
@@ -61,6 +61,10 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 document.querySelectorAll('.sg-solve').forEach(function(a){a.addEventListener('click',function(e){
  var w=window.open(a.getAttribute('data-href'),'sgsolve','width='+Math.min(1400,screen.availWidth)+',height='+screen.availHeight);
  if(w){e.preventDefault();try{w.focus();}catch(_){}}});});
+var DL=['매우 어려움','어려움','보통','쉬움','매우 쉬움'];
+document.querySelectorAll('.sg-diff').forEach(function(p){fetch('https://hl-rate.85hongdongwoo.workers.dev/x?e='+p.getAttribute('data-ex')).then(function(r){return r.json()}).then(function(x){
+ if(!x||!x.d)return;var t=x.d.reduce(function(a,b){return a+b},0);var bits=[];if(t){var m=0;for(var i=1;i<5;i++)if(x.d[i]>x.d[m])m=i;bits.push('체감 난이도 '+DL[m]+' ('+t+'명 투표)');}
+ if(x.n)bits.push(x.n+'번 채점됨');p.textContent=bits.join(' · ');}).catch(function(){});});
 </script>""")
 
 P = dict(slug='sobang-seungjin-gichul', url='/ipsi/sobang-seungjin-gichul.html', sec=('시험·공부', '/ipsi/'),
@@ -87,7 +91,7 @@ P = dict(slug='sobang-seungjin-gichul', url='/ipsi/sobang-seungjin-gichul.html',
      '<li><b>시험 시작</b>을 누르면 75분 타이머가 돌아요. 화면을 내려도 타이머는 위에 붙어 있어요.</li>'
      '<li>문제를 보면서 OMR에 답을 찍어요. 같은 칸을 다시 누르면 지워져요.</li>'
      '<li><b>채점하기</b>를 누르거나 시간이 끝나면 과목별 점수(100점 만점)와 평균, 틀린 문항이 나와요. 초록 테두리가 정답, 빨간 칸이 내가 고른 오답이에요.</li></ol>'
-     '<p>답과 점수는 이 화면 안에서만 계산돼요. 문제지를 종이로 풀고 싶으면 <b>문제지 PDF</b>를 받아 인쇄하면 돼요.</p>'),
+     '<p>채점하면 OMR 옆에 <b>다른 사람들의 문항별 정답률</b>과 <b>많이 틀린 문항</b>이 나오고, 체감 난이도도 한 번 눌러 남길 수 있어요. 이름이나 점수는 모으지 않고, 문항마다 고른 번호만 합쳐서 세요. 문제지를 종이로 풀고 싶으면 <b>문제지 PDF</b>나 <b>ZIP 한 번에</b>(문제지+정답)를 받아 인쇄하면 돼요.</p>'),
     ('점수는 어떻게 계산되나요',
      '<p>과목마다 25문항이라 한 문항은 4점이에요. 예를 들어 행정법에서 21개를 맞히면 84점, 소방법령Ⅳ 19개면 76점, 소방전술 22개면 88점이고 세 과목 평균은 82.67점이에요.</p>'
      '<p>정답은 소방청이 이의제기를 받은 뒤 발표한 <b>확정답안</b> 기준이에요. 실제 승진 합격은 시험 점수만이 아니라 근무성적 등과 함께 정해지니, 여기 점수는 실력 점검용으로 보면 돼요.</p>'),

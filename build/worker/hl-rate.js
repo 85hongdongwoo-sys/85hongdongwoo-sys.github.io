@@ -70,6 +70,47 @@ export default {
       return json({ ok: true }, 200, origin);
     }
 
+    // 기출 통계 (2026-12-18): 시험별 체감 난이도 투표 + 문항별 선택 분포(정답률)
+    // 키 x:<시험> = { d:[매우어려움,어려움,보통,쉬움,매우쉬움], n:채점 수, q:[[빈칸,①,②,③,④,⑤], ...] }
+    if (url.pathname === '/x') {
+      const e = String((req.method === 'GET' ? url.searchParams.get('e') : '') || '');
+      if (req.method === 'GET') {
+        if (!/^[a-z0-9-]{3,60}$/.test(e)) return json({ err: 'exam' }, 400, origin);
+        const x = (await env.RATE.get('x:' + e, { type: 'json', cacheTtl: 60 })) || { d: [0, 0, 0, 0, 0], n: 0, q: [] };
+        return json(x, 200, origin, 'public, max-age=60');
+      }
+      if (req.method !== 'POST') return json({ err: 'method' }, 405, origin);
+      let d; try { d = await req.json(); } catch (_) { return json({ err: 'json' }, 400, origin); }
+      const ex = String(d.e || '');
+      if (!/^[a-z0-9-]{3,60}$/.test(ex)) return json({ err: 'exam' }, 400, origin);
+      const key = 'x:' + ex, iph = await sha(ip + ':' + ex);
+      const x = (await env.RATE.get(key, { type: 'json' })) || { d: [0, 0, 0, 0, 0], n: 0, q: [] };
+      if (d.k === 'd') {                         // 난이도: 한 사람(IP) 한 표, 다시 누르면 바꾸기
+        const v = Math.round(+d.v);
+        if (!(v >= 0 && v <= 4)) return json({ err: 'bad' }, 400, origin);
+        const who = 'xd:' + iph, prev = await env.RATE.get(who);
+        if (prev !== null) x.d[+prev] = Math.max(0, x.d[+prev] - 1);
+        x.d[v] += 1;
+        await env.RATE.put(who, String(v), { expirationTtl: YEAR });
+        await env.RATE.put(key, JSON.stringify(x));
+        return json({ ok: true, d: x.d }, 200, origin);
+      }
+      if (d.k === 'q') {                         // 채점 결과: 문항마다 고른 번호(0=빈칸) — 이름·점수는 안 받음
+        const a = String(d.a || '');
+        if (!/^[0-5]{5,200}$/.test(a)) return json({ err: 'bad' }, 400, origin);
+        if (a.replace(/0/g, '').length < Math.ceil(a.length / 2)) return json({ ok: true, skip: 'blank' }, 200, origin); // 절반 넘게 빈칸이면 통계에 안 넣음
+        const day = new Date().toISOString().slice(0, 10), lim = 'xq:' + day + ':' + iph;
+        const used = +(await env.RATE.get(lim)) || 0;
+        if (used >= 2) return json({ ok: true, skip: 'limit' }, 200, origin);   // 같은 사람 하루 2번까지만 반영
+        await env.RATE.put(lim, String(used + 1), { expirationTtl: 60 * 60 * 26 });
+        for (let i = 0; i < a.length; i++) { if (!x.q[i]) x.q[i] = [0, 0, 0, 0, 0, 0]; x.q[i][+a[i]] += 1; }
+        x.n += 1;
+        await env.RATE.put(key, JSON.stringify(x));
+        return json({ ok: true, n: x.n }, 200, origin);
+      }
+      return json({ err: 'kind' }, 400, origin);
+    }
+
     // 사장님 전용: 의견 모아보기 + 별점 순위
     if (url.pathname === '/admin') {
       if (!env.ADMIN_KEY || url.searchParams.get('key') !== env.ADMIN_KEY) return new Response('no', { status: 403 });
