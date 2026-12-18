@@ -41,7 +41,7 @@ if not secs:
     sys.exit('ipsi hub: list sections not found')
 items, order = {}, []
 for m in secs:
-    for li in re.findall(r'<li>.*?</li>', m.group(1), re.S):
+    for li in re.findall(r'<li(?: [^>]*)?>.*?</li>', m.group(1), re.S):
         h = re.search(r'href="([^"]+)"', li).group(1)
         if h not in items:
             if 'class="th"' not in li:   # 기출 목록 항목에도 같은 그림을 넣어 카드 모양을 맞춤
