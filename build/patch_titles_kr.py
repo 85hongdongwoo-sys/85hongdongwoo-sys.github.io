@@ -9,6 +9,157 @@ import html, pathlib, re, sys
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 
 T = {
+    # 2026-12-18 batch (50): 노출 있는 대상 0개(계산기 노출 페이지 47개는 모두 noindex·이동 페이지, 도구 노출 페이지는 이미 다 바꿈) → 소프트웨어형 도구 50개 (영어 14, 한국어 36)
+    'en/pdf/scan-straighten.html': (
+        'Scan Document to PDF Online Free, No App Needed',
+        'Straighten a phone photo of a document into a flat scan. Corners are auto-detected; pick black-and-white or color, then save as JPG or one PDF. No upload.'),
+    'en/pdf/pdf-table-to-excel.html': (
+        'PDF to Excel Free: Convert PDF Tables, No Upload',
+        'Turn tables in text-based PDFs, like bank statements and quotes, into an .xlsx file. Amounts become real numbers; one sheet per page or all on one sheet.'),
+    'en/pdf/fill-text.html': (
+        'Fill PDF Form Online Free: Type on Any PDF',
+        'Click where the text should go, drag it into place and set the size, or fill existing form fields from a list. Free, and the PDF is never uploaded.'),
+    'en/pdf/nup.html': (
+        'Print Multiple PDF Pages per Sheet Free: 2, 4, 6 or 8-up',
+        'Put 2, 4, 6 or 8 PDF pages on each A4 sheet for slides and handouts. Choose the order, borders and margins; text stays sharp. Free, nothing is uploaded.'),
+    'en/image/sns-size.html': (
+        'YouTube Thumbnail & Instagram Size: Resize Photos Free',
+        'Fit photos to YouTube 16:9 thumbnails and Instagram 1:1, 4:5 and 9:16. Drag to crop, or pad with a blurred background so nothing is cut. Many photos at once.'),
+    'en/image/table-ocr.html': (
+        'Image to Excel: Turn a Table Photo into XLSX Free',
+        'OCR a photo or screenshot of a table into rows and columns, fix any cell in the preview, then download .xlsx or CSV. Always check the result; no upload.'),
+    'en/convert/text-to-pdf.html': (
+        'TXT to PDF Free Online: Convert Text to PDF',
+        'Paste text or open a .txt file and save it as a PDF on A4, A5 or US Letter. Set font size, line spacing, margins, a title and page numbers. No upload.'),
+    'en/convert/csv-merge.html': (
+        'Merge CSV Files Online Free: Combine by Header',
+        'Combine several CSV or Excel files into one table. Same-name columns line up even in a different order; add a source file column and drop duplicate rows.'),
+    'en/convert/srt-shift.html': (
+        'Subtitle Sync Online: Fix SRT Timing Free',
+        'Shift all or part of an SRT or VTT file earlier or later in 0.1 s steps, or fix drifting subtitles by matching two points. Convert SRT and VTT. No upload.'),
+    'en/convert/vcard.html': (
+        'Excel to vCard (VCF) Free: Import Contacts to Phone',
+        'Turn an Excel or CSV contact list into a .vcf file for iPhone, Android, Google Contacts or Outlook, or a .vcf back into a sheet. Contacts are never uploaded.'),
+    'en/convert/html-table-xlsx.html': (
+        'Copy Web Table to Excel: HTML Table to XLSX Free',
+        'Paste a table copied from any web page and get .xlsx or CSV with rows and columns intact. Merged cells are split and filled, and numbers stay numbers.'),
+    'en/convert/excel-json.html': (
+        'Excel to JSON Converter Free Online (and JSON to Excel)',
+        'Convert an .xlsx or CSV table into a JSON array using the header row as keys, or turn JSON back into a sheet. Nested objects become dotted columns. No upload.'),
+    'en/text/char-count.html': (
+        'Character Count Online: Words, Characters, Bytes',
+        'Count characters with and without spaces, words, sentences and lines as you type. Set a limit to see how many are left for essays, applications and posts.'),
+    'en/text/whatsapp-chat-analyzer.html': (
+        'WhatsApp Chat Analyzer Free: Who Texts the Most?',
+        'Open your exported WhatsApp chat (.txt) to see who texts most, when the chat is busiest, top words and fun awards. Runs in your browser; nothing is uploaded.'),
+    'image/size/youtube-thumbnail.html': (
+        '유튜브 썸네일 크기, 내 이미지 맞는지 확인',
+        '유튜브 동영상 썸네일 권장 크기, 최소 크기, 용량 한도, 파일 형식을 유튜브 고객센터 기준으로 정리했어요. 내 이미지를 넣으면 규격에 맞는지 바로 확인해요.'),
+    'text/char-count.html': (
+        '글자수 세기 사이트, 공백 포함·제외·바이트',
+        '자기소개서·리포트 글을 붙여 넣으면 공백 포함·제외 글자 수, 바이트, 단어·문장·줄 수, 200자 원고지 매수를 바로 세어 줘요. 목표 글자 수 진행 막대도 있어요.'),
+    'text/spell-helper.html': (
+        '맞춤법 검사, 자주 틀리는 말·띄어쓰기 찾기',
+        '되/돼, 안/않, 몇일/며칠처럼 자주 틀리는 맞춤법과 ‘할수있다’ 같은 띄어쓰기를 찾아 고쳐 줘요. 규칙 기반이라 모든 오류를 찾지는 못해요. 글은 서버로 보내지 않아요.'),
+    'text/kakao-analyze.html': (
+        '카톡 대화 분석기, 누가 제일 많이 말했을까',
+        '카카오톡 대화 내보내기 파일을 넣으면 사람별 메시지·글자 수, 시간대·요일별 대화량, 많이 쓴 단어를 보여 줘요. 엑셀 리포트로 저장할 수 있고, 대화는 서버로 보내지 않아요.'),
+    'text/kakao-excel.html': (
+        '카톡 대화 엑셀 변환, 날짜·이름별 표로',
+        '카카오톡 대화 내보내기 파일(txt, csv, zip)을 날짜·시간·보낸 사람·메시지 칸의 엑셀 표로 바꿔요. 기간과 사람으로 거르고 이름을 가릴 수 있어요. 서버로 보내지 않아요.'),
+    'text/word-cloud.html': (
+        '워드클라우드 만들기 사이트, 한글 단어 빈도',
+        '설문 응답·후기·회의록을 붙여 넣으면 조사를 떼고 단어 횟수를 세어 워드클라우드를 그려요. 모양·색을 고르고 그림은 PNG·SVG로, 빈도표는 CSV로 받아요. 글은 서버로 보내지 않아요.'),
+    'convert/midi-edit.html': (
+        'MIDI 조옮김 사이트, 템포·악기 바꾸기 무료',
+        'MIDI 파일을 열어 트랙·악기·템포를 표로 보고 피아노 롤로 확인하며 들어 봐요. 반음 단위 조옮김, BPM 변경, 트랙 빼기, 악기 바꾸기 후 새 .mid로 저장해요. 서버로 보내지 않아요.'),
+    'convert/ab-repeat.html': (
+        '구간 반복 재생 플레이어, 속도 조절까지',
+        '오디오·동영상 파일에서 A·B 지점을 정해 그 구간만 반복해요. 음 높이는 그대로 두고 0.5~1.5배로 속도를 바꾸고, 반복 사이에 쉬는 시간도 넣을 수 있어 쉐도잉·악기 연습에 좋아요.'),
+    'image/image-diff.html': (
+        '이미지 비교 사이트, 두 사진 다른 곳 찾기',
+        '두 이미지를 겹쳐 달라진 화소를 빨갛게, 바뀐 영역을 상자로 표시해요. 밀어 보는 전후 비교, 깜빡이기, 차이만 보기가 되고 크기가 달라도 맞춰 비교해요. 서버로 보내지 않아요.'),
+    'convert/html-table-xlsx.html': (
+        'HTML 표 엑셀 변환, 복사한 웹 표를 xlsx로',
+        '웹페이지 표를 복사해 붙여 넣으면 칸과 줄을 살려 엑셀(xlsx)이나 CSV로 만들어요. 합쳐진 칸은 나눠 채우고, 쉼표·단위가 붙은 숫자는 숫자로 저장할 수 있어요.'),
+    'convert/ical.html': (
+        'ics 파일 만들기, 엑셀 일정을 캘린더에 한 번에',
+        '일정 목록이나 엑셀을 .ics 캘린더 파일로 바꿔요. 종일 일정, 알림, 매주·매월 반복을 넣고 구글 캘린더·아이폰·아웃룩·네이버 캘린더에서 가져오면 한 번에 등록돼요.'),
+    'convert/barcode-labels.html': (
+        '바코드 라벨 만들기 무료, 엑셀로 라벨지 인쇄',
+        '엑셀이나 붙여 넣은 품목 목록(코드·이름·가격)을 바코드 A4 라벨지 PDF로 만들어요. Code128·EAN-13을 지원하고 라벨 칸 수와 장 수를 골라요. 서버로 보내지 않아요.'),
+    'convert/archive-search.html': (
+        '압축 파일 내용 검색, 풀지 않고 파일 찾기',
+        'ZIP·7z·RAR·TAR.GZ 여러 개를 넣으면 풀지 않고 안에 든 파일 목록을 한 표로 모아요. 이름·확장자로 찾고 전체 목록은 엑셀·CSV로 저장해요. 서버로 보내지 않아요.'),
+    'convert/zip-level.html': (
+        'ZIP 압축률 비교, 레벨 0~9 용량 확인',
+        '파일을 넣으면 압축 레벨 0부터 9까지 실제로 돌려 레벨별 크기, 줄어든 비율, 걸린 시간을 표와 그래프로 보여 줘요. 고른 레벨로 바로 ZIP을 받을 수 있고, 파일은 서버로 보내지 않아요.'),
+    'convert/spectrogram.html': (
+        '스펙트로그램 사이트, 소리 주파수 분석',
+        '오디오·동영상 파일의 소리를 시간·주파수·세기 그림으로 그려요. 마우스를 올리면 그 순간 가장 강한 주파수(Hz)와 세기(dB)를 알려 주고 PNG로 저장해요. 서버로 보내지 않아요.'),
+    'convert/waveform-image.html': (
+        '소리 파형 이미지 만들기, 목소리·노래 PNG·SVG',
+        '소리 파일의 파형을 막대·둥근 막대·거울형·선 모양 그림으로 그려요. 색·크기·구간을 골라 PNG나 SVG로 저장해 기념 그림·앨범 커버에 쓰기 좋아요. 서버로 보내지 않아요.'),
+    'convert/cue-split.html': (
+        'CUE 파일 분할, 앨범 음원 곡별로 나누기',
+        '한 파일로 된 앨범 음원이나 긴 믹스 녹음을 CUE 시트나 시각 목록대로 곡마다 나눠요. 한글 CUE도 읽고 MP3에는 제목·가수 태그를 넣어 ZIP으로 받아요. 서버로 보내지 않아요.'),
+    'convert/audiogram.html': (
+        '음악 파형 영상 만들기, 쇼츠용 MP4 저장',
+        '소리 파일만 있어도 소리에 맞춰 움직이는 막대·파형 영상을 만들어요. 제목과 배경 그림을 넣고 1080×1920 등 세 가지 크기의 MP4로 저장해요. 서버로 보내지 않아요.'),
+    'convert/tone-generator.html': (
+        '주파수 발생기 사이트, 스피커 좌우 테스트',
+        '원하는 주파수(Hz)의 소리를 사인파·사각파·톱니파·삼각파로 들려줘요. 좌우 스피커 확인, 20Hz~20kHz 스윕, 기준음 A4 440Hz, WAV 저장이 돼요.'),
+    'convert/drum-machine.html': (
+        '드럼 비트 만들기, 설치 없는 드럼 머신',
+        '킥·스네어·하이햇 등 8가지 드럼을 16칸 격자에 찍어 반복 재생해요. 기본 비트에서 시작해 BPM·스윙을 맞추고 WAV나 MIDI로 저장해요. 소리는 브라우저에서 합성해요.'),
+    'convert/parquet-viewer.html': (
+        '파케이 파일 뷰어, Parquet 열기·CSV 변환',
+        'Parquet 파일을 프로그램 설치 없이 열어 열 이름·형식·행 수를 보고 표로 검색해요. 엑셀에서 열리는 CSV·xlsx·JSON으로 바꿔 받고, 파일은 서버로 보내지 않아요.'),
+    'image/contact-sheet.html': (
+        '밀착 인화 만들기, 사진 여러 장을 한 장에',
+        '여러 사진을 썸네일과 파일명·크기와 함께 격자로 늘어놓아요. 칸 수·크기·제목을 고르고 PNG·JPG 한 장이나 A4 PDF로 받아요. HEIC·RAW도 넣을 수 있어요. 사진은 서버로 보내지 않아요.'),
+    'image/sprite-sheet.html': (
+        '스프라이트 시트 만들기 사이트, GIF 변환·자르기',
+        '움직이는 GIF·WEBP나 그림 여러 장을 스프라이트 시트 PNG로 붙이고 JSON·CSS 코드도 받아요. 반대로 시트를 칸 수대로 잘라 장면별 PNG나 GIF로 만들어요.'),
+    'image/tilt-shift.html': (
+        '틸트시프트 효과, 사진을 미니어처처럼',
+        '높은 곳에서 찍은 도시·거리 사진을 장난감 모형처럼 만들어요. 선명한 띠의 위치·폭·기울기와 흐림 세기를 막대로 맞춰 미리 보고, 원본 크기 JPG·PNG로 받아요.'),
+    'image/color-splash.html': (
+        '흑백 사진 컬러 포인트, 한 가지 색만 남기기',
+        '사진에서 누른 곳과 비슷한 색만 남기고 나머지는 흑백으로 바꿔요. 색 범위와 경계 부드러움을 조절하고, 고른 색만 남긴 투명 PNG로도 받아요. 서버로 보내지 않아요.'),
+    'image/film-filter.html': (
+        '필름 카메라 필터, 앱 설치 없이 무료',
+        '사진을 따뜻한 필름·흑백·빛바랜 사진·Y2K 디카·올드폰 등 8가지 느낌으로 바꿔요. 입자·빛샘·날짜 도장을 넣을 수 있고 카메라로 바로 찍을 수도 있어요. 사진은 서버로 보내지 않아요.'),
+    'image/halftone.html': (
+        '하프톤 효과 사이트, 망점 도트 사진 만들기',
+        '사진을 크고 작은 점으로 밝기를 나타낸 하프톤 그림으로 바꿔요. 흑백 망점, CMYK 4색, 두 가지 색을 고르고 점 간격·모양·각도를 맞춰 PNG나 SVG로 저장해요.'),
+    'image/glitch.html': (
+        '글리치 효과 사이트, 사진 노이즈·RGB 어긋남',
+        '사진을 고장 난 모니터·VHS 테이프처럼 바꿔요. RGB 어긋남, 줄 밀림, 스캔라인, 노이즈 세기를 조절하고 원본 해상도 그대로 PNG·JPG로 저장해요. 서버로 보내지 않아요.'),
+    'image/tga-dds.html': (
+        'TGA·DDS 파일 열기, PNG·JPG 변환 무료',
+        '게임 텍스처 TGA·DDS, BMP, ICO 파일을 PNG·JPG로 바꾸고 ICO 속 아이콘은 크기별로 꺼내요. 반대로 PNG·JPG를 TGA·DDS·BMP로도 저장해요. 서버로 보내지 않아요.'),
+    'pdf/overlay.html': (
+        'PDF 겹치기, 레터헤드·양식 배경 넣기',
+        '회사 레터헤드, 양식 테두리, ‘사본’ 도장 같은 PDF 한 쪽을 본문 모든 쪽에 배경으로 깔거나 덮어요. 첫 쪽만 다르게, 홀짝 쪽 다르게도 되고 화질은 그대로예요.'),
+    'pdf/mirror.html': (
+        'PDF 좌우 반전 인쇄, 전사지 거울 모드',
+        '티셔츠 전사지·시트지처럼 뒤집어 붙이는 인쇄물을 위해 PDF 쪽을 좌우·상하로 뒤집어 저장해요. 그림으로 바꾸지 않아 선이 깨지지 않고, 서버로 보내지 않아요.'),
+    'pdf/crop-marks.html': (
+        'PDF 재단선 넣기, 크롭 마크·맞춤 표시',
+        '명함·전단지·스티커 PDF에 재단선과 맞춤 표시를 넣어요. 도련이 포함됐는지 고르면 재단 위치를 계산하고 TrimBox도 맞춰요. 원본은 벡터 그대로이고 서버로 보내지 않아요.'),
+    'pdf/duplex-blank.html': (
+        'PDF 빈 페이지 넣기, 양면 인쇄 쪽수 맞추기',
+        '양면 인쇄 때 다음 문서가 뒷면에 찍히지 않게 빈 쪽을 넣어요. 짝수·4의 배수로 맞추기, N쪽마다, 파일마다 앞면에서 시작하게 할 수 있어요. 원래 쪽은 그대로예요.'),
+    'pdf/high-contrast.html': (
+        '큰 글씨 변환, 저시력용 고대비 PDF 만들기',
+        '안내문·고지서 PDF나 문서 사진을 흰 바탕 진한 글씨, 검은 바탕 노란 글씨 등으로 바꾸고 한 쪽을 나눠 A4에 크게 담아요. 파일은 서버로 보내지 않아요.'),
+    'convert/shp-geojson.html': (
+        'SHP 파일 열기, GeoJSON·위경도 변환',
+        'SHP 셰이프파일(또는 ZIP)을 넣으면 도형과 속성 표를 보여 주고, 한국 TM 좌표를 위도·경도(WGS84)로 바꿔 GeoJSON·CSV로 받아요. 한글 깨짐도 맞춰요. 서버로 보내지 않아요.'),
+    'doc/anki-maker.html': (
+        '안키 덱 만들기, 엑셀 단어장을 apkg로',
+        '엑셀·CSV나 붙여 넣은 단어 목록을 Anki·AnkiDroid에서 바로 여는 .apkg 덱으로 만들어요. 앞·뒷면 열, 거꾸로 카드, 태그, 예문 칸을 고르고 미리 본 뒤 저장해요.'),
     # 2026-12-17 batch (50): 노출 있는 대상 0개(계산기 노출 페이지 48개는 모두 noindex·이동 페이지) → 소프트웨어형 도구 50개 (영어 40, 한국어 10)
     'en/pdf/merge.html': (
         'Merge PDF Free Online: No Upload, No Sign Up',
