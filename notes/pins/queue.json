@@ -2,156 +2,6 @@
  "queue": [
   {
    "book": "christmas",
-   "id": "chr07",
-   "title": "Snowman",
-   "fact": "Snow is made of tiny ice crystals that form in clouds.",
-   "board": "Christmas and Winter Coloring Pages",
-   "bg": "#fbe9e7",
-   "ink": "#7a1f1a",
-   "acc": "#2e7d5b",
-   "kw": "Christmas",
-   "link": "https://arttripstudio.com/shop/c/kids-color-christmas",
-   "col": "https://arttripstudio.com/kidsc/christmas/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "ocean",
-   "id": "oce07",
-   "title": "Dolphin",
-   "fact": "Dolphins sleep with one half of their brain at a time.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#e0f2f7",
-   "ink": "#0d4a5e",
-   "acc": "#f2994a",
-   "kw": "Ocean Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-ocean",
-   "col": "https://arttripstudio.com/kidsc/ocean/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "go",
-   "id": "go07",
-   "title": "Helicopter",
-   "fact": "Helicopters can fly straight up and hover in one place.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e8f0fe",
-   "ink": "#1a3a7a",
-   "acc": "#e94e3c",
-   "kw": "Transportation",
-   "link": "https://arttripstudio.com/shop/c/kids-color-go",
-   "col": "https://arttripstudio.com/kidsc/go/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "farm",
-   "id": "far07",
-   "title": "Pony Ride",
-   "fact": "A pony is a small horse, under about 14.2 hands tall.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fff4dc",
-   "ink": "#6b3a12",
-   "acc": "#c0392b",
-   "kw": "Farm Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-farm",
-   "col": "https://arttripstudio.com/kidsc/farm/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "hearts",
-   "id": "hea07",
-   "title": "A Gift for You",
-   "fact": "Giving a gift can make both people happy.",
-   "board": "Valentine's Day Printables",
-   "bg": "#ffe8ee",
-   "ink": "#7a1a3a",
-   "acc": "#d6336c",
-   "kw": "Valentine",
-   "link": "https://arttripstudio.com/shop/c/kids-color-hearts",
-   "col": "https://arttripstudio.com/kidsc/hearts/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "zoo",
-   "id": "zoo07",
-   "title": "Koala",
-   "fact": "Koalas sleep up to 20 hours a day.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#f6efd9",
-   "ink": "#5a3d10",
-   "acc": "#e07b39",
-   "kw": "Zoo Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-zoo",
-   "col": "https://arttripstudio.com/kidsc/zoo/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "sweets",
-   "id": "swe07",
-   "title": "Pizza",
-   "fact": "Pizza first became popular in Naples, Italy.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#fff0f3",
-   "ink": "#6b2346",
-   "acc": "#f28c38",
-   "kw": "Dessert",
-   "link": "https://arttripstudio.com/shop/c/kids-color-sweets",
-   "col": "https://arttripstudio.com/kidsc/sweets/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "pets",
-   "id": "pet07",
-   "title": "Little Turtle",
-   "fact": "A turtle's shell is part of its skeleton.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fdeef4",
-   "ink": "#5b2a48",
-   "acc": "#3d8bd4",
-   "kw": "Pet",
-   "link": "https://arttripstudio.com/shop/c/kids-color-pets",
-   "col": "https://arttripstudio.com/kidsc/pets/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "weather",
-   "id": "wea07",
-   "title": "Snowman",
-   "fact": "Snowmen melt faster in the sun than in the shade.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e6f4ff",
-   "ink": "#163d6b",
-   "acc": "#f5a623",
-   "kw": "Weather",
-   "link": "https://arttripstudio.com/shop/c/kids-color-weather",
-   "col": "https://arttripstudio.com/kidsc/weather/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "robots",
-   "id": "rob07",
-   "title": "Flying Saucer",
-   "fact": "Flying saucers are made up, but people love to imagine them.",
-   "board": "Space Coloring Pages for Kids",
-   "bg": "#1f2a5a",
-   "ink": "#fff6e0",
-   "acc": "#f2b134",
-   "kw": "Robot",
-   "link": "https://arttripstudio.com/shop/c/kids-color-robots",
-   "col": "https://arttripstudio.com/kidsc/robots/p07.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "christmas",
    "id": "chr08",
    "title": "Mitten",
    "fact": "Mittens keep fingers warmer than gloves because fingers share heat.",
@@ -3020,6 +2870,56 @@
   {
    "book": "robots",
    "id": "rob06",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "christmas",
+   "id": "chr07",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "ocean",
+   "id": "oce07",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "go",
+   "id": "go07",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "farm",
+   "id": "far07",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "hearts",
+   "id": "hea07",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "zoo",
+   "id": "zoo07",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "sweets",
+   "id": "swe07",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "pets",
+   "id": "pet07",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "weather",
+   "id": "wea07",
+   "date": "2026-12-18"
+  },
+  {
+   "book": "robots",
+   "id": "rob07",
    "date": "2026-12-18"
   }
  ]
