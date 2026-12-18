@@ -19,6 +19,9 @@ on:
       img:
         description: "yes = PDF 쪽 그림(JPG 150dpi)도 저장"
         default: "yes"
+      keep:
+        description: "yes = 받은 원본 파일도 저장(f1.pdf 등)"
+        default: "no"
 permissions:
   contents: write
 jobs:
@@ -37,6 +40,7 @@ jobs:
           REF: ${{ github.event.inputs.referer }}
           OCR: ${{ github.event.inputs.ocr }}
           IMG: ${{ github.event.inputs.img }}
+          KEEP: ${{ github.event.inputs.keep }}
         run: |
           set +e
           mkdir -p "out/$TAG"; cd "out/$TAG"
@@ -82,7 +86,7 @@ jobs:
           " "$f.bin" > "$f.txt" ;;
             esac
             echo "$i | $(stat -c%s "$f.bin") bytes | $ty | $u" >> index.txt
-            rm -f "$f.bin"
+            if [ "$KEEP" = "yes" ]; then case "$ty" in *PDF*) mv "$f.bin" "$f.pdf";; *) mv "$f.bin" "$f.orig";; esac; else rm -f "$f.bin"; fi
           done
           cat index.txt
       - name: data-fetch 브랜치에 저장
