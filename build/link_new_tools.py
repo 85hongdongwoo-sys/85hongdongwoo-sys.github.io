@@ -355,3 +355,24 @@ for rel in ['calendar/holidays.html', 'calendar/print.html', 'calendar/month/202
     s = s[:i] + block + s[i:]
     open(p, 'w', encoding='utf-8').write(s)
     print('calmemo link +', rel)
+
+# 소방 승진시험 기출 바로 풀기 연결 (2026-12-18): 기출·OMR·공무원 시험 유입 페이지에서
+SBG = ('/ipsi/sobang-seungjin-gichul.html', '소방 승진시험 기출 2026 바로 풀기', '소방위·장·교 문제지 PDF · 확정정답 · 문제지+OMR+75분 타이머')
+for rel in ['ipsi/omr.html', 'ipsi/jagyeok-gichul.html', 'ipsi/gong9.html', 'ipsi/hanneung-gichul.html', 'ipsi/gumjeong-gichul.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('sobang link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-sobangsg"' in s:
+        continue
+    block = '<section class="card rel" id="hl-sobangsg"><h2>소방 승진시험 준비 중이라면</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % SBG
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.find('<nav class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        print('sobang link: no anchor', rel); continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('sobang link +', rel)
