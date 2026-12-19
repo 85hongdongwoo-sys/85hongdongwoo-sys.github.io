@@ -67,6 +67,7 @@ ROWS = [
              ('LEET·PSAT', K('PSAT')), ('주택관리사', '/ipsi/jagyeok-gichul.html'), ('사회복지사1급', '/ipsi/jagyeok-gichul.html'), ('한능검', '/ipsi/hanneung-gichul.html')]),
   ('대입', [('수능·모의평가', '/ipsi/gichul/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
   ('과목별', [(n, K(k)) for n, k in _SUBJ if k in _ALL]),
+  ('대입 계산기', [('정시 계산기', '/ipsi/jeongsi-2027.html'), ('미대 정시', '/ipsi/midae-jeongsi-2027.html'), ('전문대 정시', '/ipsi/jeonmun-jeongsi-2027.html'), ('수능 등급컷', '/ipsi/suneung-2027.html'), ('편입', '/ipsi/pyeonip-2027.html')]),
 ]
 CSS = '''<style id="gxn-css">
 .gxn{margin:0 0 14px;border:1px solid #E1E3F2;border-radius:16px;background:#fff;overflow:hidden}
