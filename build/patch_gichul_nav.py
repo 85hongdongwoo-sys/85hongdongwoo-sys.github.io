@@ -122,6 +122,13 @@ ASIDE = ('<aside class="gxh-a"><h3>📅 다가오는 시험</h3><div id="gxh-up"
     ''.join('<a href="%s"><span>%s</span></a>' % (x['url'], x['title']) for x in ROUNDS))
 
 
+HUBCSS = '''<style>.top.hub{padding:6px 2px 10px!important;text-align:left!important;min-height:0!important}.top.hub .hub-art{display:none!important}
+.top.hub h1{font-size:22px!important;margin:2px 0 2px!important}.top.hub .lead{font-size:14px!important;margin:0!important;max-width:none!important}.top.hub .crumb{margin:0!important;font-size:12.5px}
+#gx-calc .note{margin:-4px 0 4px}#gx-calc .tlist{display:block!important;margin:0;padding:0;list-style:none}#gx-calc li{margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important}
+#gx-calc li a{display:block!important;padding:10px 2px!important;border-top:1px dashed #D3D6EC;border-radius:0!important;background:none!important;box-shadow:none!important;min-height:0!important;color:#1B1E3A}
+#gx-calc .th,#gx-calc .pg,#gx-calc li span{display:none!important}#gx-calc li b{font-size:14.5px;font-weight:700}#gx-calc h2 small{display:none}</style>'''
+
+
 def hub_extra():
     items = sorted(ROUNDS + MORE, key=lambda x: -x['y'])
     li = ''.join('<a class="gxh-i" href="%s" data-y="%d" data-c="%s" data-k="%s"><i style="background:%s">%s</i><span><b>%s</b>%s<small>%s</small></span></a>' % (
@@ -169,6 +176,19 @@ for dp, _, fs in os.walk(base):
         add = nav(url)
         if url == '/ipsi/':
             add += hub_extra()
+            # 공기출처럼: 큰 머리말·중복 카드 묶음 빼고, 계산기는 짧은 목록으로
+            s = re.sub(r'<section class="card gx-grp[^"]*" id="gx-(?:gong|dae|cert|etc)">.*?</section>\n?', '', s, flags=re.S)
+            s = re.sub(r'<li[^>]*><a href="/ipsi/omr\.html".*?</li>', '', s, flags=re.S)
+            extra = ''.join('<li><a href="%s"><b>%s</b></a></li>' % (u, t) for u, t in [
+                ('/ipsi/imyong.html', '교원임용 선발·경쟁률·합격선'), ('/ipsi/hanneung.html', '한국사능력검정 급수 기준'),
+                ('/ipsi/gumjeong.html', '검정고시 합격 계산'), ('/ipsi/gongmuwon/', '공무원 기출 PDF 받는 곳'), ('/ipsi/jagyeok/', '국가기술자격 기출 PDF')])
+            s = re.sub(r'(<section class="card gx-grp[^"]*" id="gx-calc"><h2>)입시 계산기(.*?)</ul>', lambda mm: mm.group(1) + '입시 계산기·시험 정보' + mm.group(2) + extra + '</ul>', s, count=1, flags=re.S)
+            hm = re.search(r'<header class="top hub">.*?</header>', s, re.S)
+            if hm:
+                hd = hm.group(0)
+                s = s[:hm.start()] + s[hm.end():]
+                m = re.search(r'<main[^>]*>\s*', s)
+                add = hd + HUBCSS + add
         s = s[:m.end()] + add + s[m.end():]
         if '</head>' in s and 'id="gxn-css"' not in s:
             s = s.replace('</head>', CSS + '</head>', 1)
