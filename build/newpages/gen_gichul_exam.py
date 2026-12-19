@@ -143,6 +143,28 @@ EXAMS = {
                 ov='직렬별 전공 과목을 봐요. 과목마다 25문항이에요. 정답은 국방부가 공개한 정답가안 기준이에요.'),
   'gunmuwon-jiyeok': dict(subj='국어·영어·한국사', nq=25, name='국방부 지역인재 9급', long='국방부 지역인재 9급 수습직원 선발', il=[], org='국방부', repo='gichul-gong3', ico='국인', pri=['국어', '영어', '한국사'],
                 ov='고등학교 졸업(예정)자 중 학교장 추천을 받은 사람이 보는 시험이에요. 국어·영어·한국사 3과목, 과목마다 25문항이에요.'),
+  'kcg': dict(name='해경 순경 공채', long='해양경찰 순경 공개경쟁채용', il=[], org='해양경찰청', repo='gichul-gong3', ico='해경', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcgh': dict(name='해경 순경 공채(3차)', long='해양경찰 순경 공개경쟁채용(3차)', il=[], org='해양경찰청', repo='gichul-gong3', ico='해경', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-hakgwa-hanghae': dict(name='해경 학과 경채(항해)', long='해양경찰 해양경찰학과 경력경쟁채용(항해)', il=[], org='해양경찰청', repo='gichul-gong3', ico='해학', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-hakgwa-gigwan': dict(name='해경 학과 경채(기관)', long='해양경찰 해양경찰학과 경력경쟁채용(기관)', il=[], org='해양경찰청', repo='gichul-gong3', ico='해학', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-gujo': dict(name='해경 구조·특공', long='해양경찰 구조·특공 경력경쟁채용', il=[], org='해양경찰청', repo='gichul-gong3', ico='구조', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-gugeup': dict(name='해경 구급', long='해양경찰 구급 경력경쟁채용', il=[], org='해양경찰청', repo='gichul-gong3', ico='구급', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-bangje-hanghae': dict(name='해경 방제 9급(항해)', long='해양경찰청 일반직 9급 해양오염방제(항해)', il=[], org='해양경찰청', repo='gichul-gong3', ico='방제', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-bangje-gigwan': dict(name='해경 방제 9급(기관)', long='해양경찰청 일반직 9급 해양오염방제(기관)', il=[], org='해양경찰청', repo='gichul-gong3', ico='방제', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-bangje-gigwanh': dict(name='해경 방제 9급(기관·3차)', long='해양경찰청 일반직 9급 해양오염방제(기관, 3차)', il=[], org='해양경찰청', repo='gichul-gong3', ico='방제', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-bangje-hwangyeong': dict(name='해경 방제 9급(환경)', long='해양경찰청 일반직 9급 해양오염방제(환경)', il=[], org='해양경찰청', repo='gichul-gong3', ico='방제', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-bangje-hwagong': dict(name='해경 방제 9급(화공)', long='해양경찰청 일반직 9급 해양오염방제(화공)', il=[], org='해양경찰청', repo='gichul-gong3', ico='방제', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-gwanje': dict(name='해경 관제 9급', long='해양경찰청 일반직 9급 선박교통관제', il=[], org='해양경찰청', repo='gichul-gong3', ico='관제', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-gwanje-jeonsong': dict(name='해경 관제 9급(전송)', long='해양경찰청 일반직 9급 선박교통관제(전송기술)', il=[], org='해양경찰청', repo='gichul-gong3', ico='관제', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-gwanje-boan': dict(name='해경 관제 9급(정보보안)', long='해양경찰청 일반직 9급 선박교통관제(정보보안)', il=[], org='해양경찰청', repo='gichul-gong3', ico='관제', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-gyeongwi': dict(name='해경 경위 공채', long='해양경찰 경위 공개경쟁채용', il=[], org='해양경찰청', repo='gichul-gong3', ico='경위', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=40),
+  'kcg-haesusan': dict(name='해경 해수산계고 경채', long='해양경찰 해수산계고 경력경쟁채용', il=[], org='해양경찰청', repo='gichul-gong3', ico='해수', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-hamjeong': dict(name='해경 함정요원 경채', long='해양경찰 함정요원 경력경쟁채용', il=[], org='해양경찰청', repo='gichul-gong3', ico='함정', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-susa': dict(name='해경 수사 경채', long='해양경찰 수사 경력경쟁채용', il=[], org='해양경찰청', repo='gichul-gong3', ico='수사', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'kcg-vts': dict(name='해경 VTS 순경', long='해양경찰 해상교통관제(VTS) 순경 경력경쟁채용', il=[], org='해양경찰청', repo='gichul-gong3', ico='VTS', src='해양경찰청 채용 공지 「필기시험 기출문제 및 정답안」', nq=20),
+  'sobang': dict(name='소방 공채', long='소방공무원 공개경쟁채용', il=[], org='소방청', repo='gichul-gong3', ico='소방', src='소방청 119고시 「필기시험 최종정답 공개」', nq=25),
+  'sobang-gyeongchae': dict(name='소방 경채', long='소방공무원 경력경쟁채용', il=[], org='소방청', repo='gichul-gong3', ico='소경', src='소방청 119고시 「필기시험 최종정답 공개」'),
+  'sobang-ganbu': dict(name='소방간부후보생', long='소방간부후보생 선발', il=[], org='소방청', repo='gichul-gong3', ico='간부', src='소방청 119고시 「필기시험 최종정답 공개」', nq=25),
 }
 
 
@@ -228,7 +250,15 @@ def fixlist(slug, E, cat, ys):
     if not E.get('jik'):
         h = h.replace('<button type="button" class="on" data-m="jik">직렬별</button><button type="button" data-m="sub">과목별</button>', '<button type="button" class="on" data-m="sub">과목별</button>')
         h = h.replace('pg=1,jk=0,m="jik"', 'pg=1,jk=0,m="sub"')
+    h = _josa(h, org)
     open(fp, 'w', encoding='utf-8').write(h)
+
+
+def _josa(t, org):
+    c = org[-1]
+    if '가' <= c <= '힣' and (ord(c) - 0xAC00) % 28:
+        t = t.replace(org + '가 ', org + '이 ')
+    return t
 
 
 def _src(E):
@@ -262,6 +292,10 @@ def run(slug, years=None):
             P = deep(P, lambda t: re.sub(r'모든 직렬이 국어·영어·한국사를 공통으로 보고, 직렬마다 전공 2과목을 봐요\. 과목마다 \d+문항, 문항당 5점이에요\.', lambda m: E['ov'], t))
         if not E['il']:
             P = deep(P, lambda t: t.replace('과목별로 바로 풀고 채점하거나, 일반행정 5과목을 100분 실전으로 풀어요.', '과목별로 바로 풀고 채점해요.'))
+        if not E.get('ov'):
+            _sl = row['s'] if len(row['s']) <= 8 else row['s'][:8] + ['…']
+            P = deep(P, lambda t: re.sub(r'모든 직렬이 국어·영어·한국사를 공통으로 보고, 직렬마다 전공 2과목을 봐요\. 과목마다 (\d+)문항, 문항당 5점이에요\.', lambda m: '과목은 %s이에요. 과목마다 %s문항이에요.' % ('·'.join(_sl), m.group(1)), t))
+        P = deep(P, lambda t: _josa(t.replace(E['name'] + ' 공채 필기', E['name'] + ' 필기'), E['org']))
         if slug != 'gukga9':
             src = _src(E); yrs = sorted(int(k) for k in cat['years']); rng = '%d~%d' % (yrs[0], yrs[-1]) if len(yrs) > 1 else str(yrs[0])
             P = deep(P, lambda t: re.sub(re.escape(E['name']) + r' \d+월 \d+일( 필기)?', '시험별 원서접수·필기 날짜', t.replace('인사혁신처 국가공무원 채용시스템 「선택형 문제/정답」', src).replace('2007~2026 연도·직렬별', rng + ' 연도·과목별')))
