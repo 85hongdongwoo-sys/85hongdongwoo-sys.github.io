@@ -9,6 +9,154 @@ import html, pathlib, re, sys
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 
 T = {
+    # 2026-12-19 batch (49): 노출 있는 대상은 계산기 쪽 1개뿐 → 아직 안 바꾼 소프트웨어형 도구 49개 (한국어 36, 영어 13)
+    'excel/chart.html': (
+        '엑셀 그래프 만들기 사이트, 붙여넣기 한 번에',
+        '표를 붙여 넣고 세로·가로 막대, 누적 막대, 꺾은선, 원형 중 고르면 바로 미리 보여 줘요. 엑셀에서 편집할 수 있는 차트가 든 xlsx와 PNG 이미지로 받아요.'),
+    'excel/pivot.html': (
+        '피벗 테이블 만드는 법, 미리보기로 바로 확인',
+        '데이터를 붙여 넣거나 엑셀 파일을 올리고 행·열·값과 합계·개수·평균을 고르면 피벗 결과를 바로 보여 줘요. SUMIFS 수식이 든 요약 엑셀도 받을 수 있어요.'),
+    'excel/transpose.html': (
+        '엑셀 행 열 바꾸기, 붙여넣기만 하면 끝',
+        '표를 붙여 넣거나 엑셀 파일을 올리면 가로세로를 바꾼 표를 엑셀·CSV로 받아요. 날짜·숫자 형식은 그대로이고, 엑셀 안에서 하는 TRANSPOSE 방법도 알려 줘요.'),
+    'excel/blank-rows.html': (
+        '엑셀 빈 행 삭제, 빈 열까지 파일째 정리',
+        '엑셀·CSV 파일을 올리면 중간중간 낀 빈 행과 빈 열을 찾아 지운 새 파일을 만들어요. 기준 열이 빈 행만 지울 수도 있고, 몇 줄을 지울지 먼저 알려 줘요.'),
+    'excel/unmerge-fill.html': (
+        '엑셀 셀 병합 해제, 빈칸 채우기까지 한 번에',
+        '병합된 칸이 있는 엑셀을 올리면 병합을 풀고 같은 값을 모든 칸에 채워 정렬·필터·피벗이 되는 표로 바꿔요. 위 칸 값으로 빈칸 채우기도 돼요.'),
+    'excel/duplicate.html': (
+        '엑셀 중복값 찾기 수식, 색칠까지 한 번에',
+        '열 범위를 넣으면 중복 표시, 나온 횟수, 두 번째부터 표시, UNIQUE 목록 수식을 만들어요. 목록을 붙여 넣으면 중복을 바로 찾아 색칠한 엑셀로 받아요.'),
+    'excel/table-image.html': (
+        '엑셀 표 이미지로 저장, 카톡용 선명하게',
+        '엑셀·구글 시트에서 복사한 표나 xlsx·CSV 파일을 선명한 PNG 표 그림으로 만들어요. 제목·출처, 테마, 글자 크기를 고르고 2배 해상도로 저장하거나 복사해요.'),
+    'doc/markdown-slides.html': (
+        '마크다운 슬라이드 만들기, 설치 없이 바로 발표',
+        '마크다운 글을 --- 줄마다 슬라이드로 나눠 바로 전체 화면 발표를 해요. 디자인 3가지와 쪽 번호를 고르고, 한 파일 HTML이나 16:9 PDF로 저장해요.'),
+    'doc/latex-image.html': (
+        'LaTeX 수식 이미지 변환, PNG·SVG 무료',
+        'LaTeX 수식을 입력하면 바로 수식 모양으로 보여 주고, 투명 배경 PNG(2배·4배)나 SVG로 받거나 복사해요. 행렬·분수·적분·화학식도 돼요.'),
+    'doc/lyrics-ppt.html': (
+        '찬양 가사 PPT 만들기 무료, 붙여넣으면 끝',
+        '노래·찬양 가사를 붙여 넣으면 빈 줄마다 슬라이드를 나눠 큰 글씨 PPTX로 만들어요. 한 화면 줄 수, 자막 위치, 배경·글자색, 여러 곡 한 파일을 고를 수 있어요.'),
+    'doc/outline-ppt.html': (
+        '개요로 PPT 자동 만들기, 메모처럼 쓰면 끝',
+        '들여쓰기나 - 글머리표로 쓴 개요를 PPTX 슬라이드로 바꿔요. 줄은 제목·글머리표·발표자 메모가 되고, 표지·목차·쪽 번호와 디자인 3가지를 고를 수 있어요.'),
+    'doc/comic-maker.html': (
+        'CBZ 만들기, 그림 여러 장을 만화책 파일로',
+        '스캔하거나 그린 쪽 그림(JPG·PNG·WEBP)을 순서대로 묶어 CBZ 만화책 파일로 만들어요. 제목·권 번호·넘김 방향을 넣고, 화질은 그대로예요. 서버로 보내지 않아요.'),
+    'convert/csv-to-parquet.html': (
+        'CSV Parquet 변환, 설치 없이 브라우저에서',
+        'CSV·TSV·엑셀 파일이나 붙여 넣은 표를 Parquet 파일로 바꿔요. 열 형식을 자동으로 알아내고 Snappy·GZIP 압축을 골라 원본과 크기를 비교해요. 서버로 보내지 않아요.'),
+    'convert/video-thumbnails-vtt.html': (
+        '동영상 썸네일 VTT 만들기, 스프라이트 시트까지',
+        '동영상을 넣으면 일정 간격으로 찍은 장면을 스프라이트 시트 JPG 한 장에 모으고 WebVTT 파일도 함께 만들어 ZIP으로 받아요. 재생 막대 미리보기로 확인해요.'),
+    'convert/pair/avif-to-jpg.html': (
+        'AVIF JPG 변환 사이트, 설치 없이 무료',
+        'AVIF 이미지를 브라우저에서 JPG·PNG·WEBP로 바꿔요. 화질과 투명 부분 색을 고를 수 있고, 파일은 서버에 올리지 않아요. 브라우저가 AVIF를 읽을 수 있어야 해요.'),
+    'image/smart-crop.html': (
+        '사진 비율 자르기 한 번에, 1:1·4:5·9:16',
+        '사진 여러 장을 인스타 1:1·4:5, 쇼츠 9:16, 유튜브 16:9로 한 번에 잘라요. 중요한 부분이 들어가게 자를 위치를 자동으로 고르고, ZIP으로 받아요.'),
+    'image/quality-compare.html': (
+        '사진 화질 비교, JPG·WEBP 용량 얼마나 줄까',
+        '사진 한 장을 두 가지 형식·화질로 실제 저장해 막대를 밀며 비교해요. 용량, 원본 대비 비율, PSNR을 함께 보여 줘 알맞은 화질을 고를 수 있어요.'),
+    'image/character-maker.html': (
+        '귀여운 동물 캐릭터 만들기, 색칠 도안 무료',
+        '고양이·토끼·곰·강아지 등 동물을 고르고 눈·입·장식을 바꿔 캐릭터를 만들어 PNG로 저장해요. 색칠용 선 그림으로도 저장돼요. 설치·가입 없이 무료예요.'),
+    'pdf/security-check.html': (
+        'PDF 안전 검사, 열기 전 숨은 스크립트 확인',
+        '받은 PDF를 열기 전에 구조만 읽어 자바스크립트, 자동 실행 동작, 외부 프로그램 실행, 숨은 첨부, 링크 주소를 찾아 보여 줘요. 파일은 서버로 보내지 않아요.'),
+    'pdf/book-view.html': (
+        'PDF 두 쪽 보기, 책처럼 펼쳐서 넘기기',
+        'PDF 전자책·잡지·만화를 두 쪽씩 나란히 펼쳐 봐요. 표지 따로 짝 맞추기, 오른쪽에서 왼쪽 넘김, 전체 화면을 지원하고 펼침면을 PNG로 저장해요.'),
+    'pdf/qr-stamp.html': (
+        'PDF에 QR코드 넣기, 설치 없이 무료',
+        '안내문·전단지 PDF에 QR코드를 넣어요. 위치 9곳, 크기(mm), 여백, 넣을 쪽을 고르면 벡터 QR이 든 PDF를 만들어요. 쪽마다 다른 QR도 돼요. 서버로 보내지 않아요.'),
+    'dev/svg-optimize.html': (
+        'SVG 용량 줄이기 사이트, 설치 없이 바로',
+        'SVG를 넣으면 SVGO로 메타데이터·주석·숨은 요소를 지우고 경로와 숫자 정밀도를 줄여 용량을 줄여요. 원본과 결과를 나란히 비교하고 여러 파일은 ZIP으로 받아요.'),
+    'dev/screen-info.html': (
+        '내 화면 해상도 확인, 브라우저 정보까지',
+        '지금 기기의 화면 해상도, 브라우저 창 크기, 픽셀 비율(DPR), 브라우저·운영체제 버전, 다크 모드 등을 바로 보여 주고 한 번에 복사해요.'),
+    'dev/dead-pixel.html': (
+        '데드픽셀 테스트, 모니터 불량화소 확인',
+        '화면을 전체 화면 단색으로 채워 데드픽셀, 계속 켜진 화소, 빛샘, 얼룩을 찾아요. 회색 계조·1픽셀 격자도 있고, 클릭·방향키·자동 넘김으로 색을 바꿔요.'),
+    'dev/mouse-test.html': (
+        '마우스 더블클릭 테스트, 채터링 확인',
+        '마우스 왼쪽·오른쪽·휠·옆 버튼과 휠 굴림을 확인해요. 클릭 간격을 밀리초로 재서 한 번 눌렀는데 두 번 눌리는 채터링을 찾고, 휠이 반대로 튀는지도 세어 줘요.'),
+    'dev/font-preview.html': (
+        '무료 한글 폰트 미리보기, 내 문장으로 비교',
+        '본고딕, 나눔고딕, 나눔명조 등 구글 폰트의 무료 한글 글꼴 34종에 내 문장을 넣어 비교해요. 고딕·명조·손글씨·제목용으로 나눠 보고 CSS 코드를 복사해요.'),
+    'dev/xml-format.html': (
+        'XML 정렬 사이트, 들여쓰기·오류 줄 확인',
+        'XML을 붙여 넣으면 2칸·4칸·탭으로 보기 좋게 정리하거나 한 줄로 압축해요. 형식이 틀리면 몇 번째 줄인지 알려 주고, XPath로 값을 찾아요. 서버로 보내지 않아요.'),
+    'dev/json-format.html': (
+        'JSON 정렬 사이트, 오류 위치까지 바로',
+        '붙여 넣은 JSON을 2칸·4칸·탭으로 보기 좋게 정리하고, 틀리면 몇 번째 줄 몇 번째 글자가 문제인지 알려 줘요. 한 줄 압축, 키 정렬, 이스케이프도 돼요.'),
+    'qr/qr-code.html': (
+        'QR코드 만들기 무료, 만료 없이 로고까지',
+        '웹 주소, 글, 전화번호, 문자, 와이파이, 연락처를 QR코드로 만들어 PNG·SVG로 받아요. 색, 크기, 여백을 고르고 가운데 로고를 넣을 수 있어요. 만료 없어요.'),
+    'qr/qr-design.html': (
+        'QR코드 꾸미기, 로고·색·점 모양 무료',
+        'QR코드에 로고를 넣고 점·모서리 모양, 색과 그라데이션, 아래 문구를 꾸며요. 저장 전에 직접 읽어 보고 읽히는 QR만 PNG·SVG로 내려받아요.'),
+    'qr/barcode.html': (
+        '바코드 만들기 무료, EAN-13·Code128',
+        '상품 번호나 관리 코드를 넣으면 Code128, EAN-13, EAN-8, Code39 바코드를 PNG·SVG로 만들어요. EAN 검증 숫자를 자동 계산하고 틀린 번호를 알려 줘요.'),
+    'qr/bulk-qr.html': (
+        'QR코드 대량 생성, 엑셀 목록 한 번에',
+        '엑셀이나 붙여 넣은 목록의 링크·글을 한 번에 QR코드로 만들어 PNG·SVG ZIP이나 이름이 함께 찍힌 A4 라벨 PDF로 받아요. 데이터는 서버로 보내지 않아요.'),
+    'net/speed-test.html': (
+        '인터넷 속도 측정, 설치 없이 바로 확인',
+        '와이파이·유선·모바일 인터넷의 다운로드 속도(Mbps), 핑, 지터를 브라우저에서 바로 재요. 설치·가입 없이 무료이고 기록은 이 기기에만 저장돼요.'),
+    'doc/label-sheet.html': (
+        '라벨지 출력 프로그램 무료, A4 라벨 PDF',
+        '이름·보관·주소 라벨과 원형 스티커를 디자인하거나 엑셀 주소 목록을 불러와 A4 라벨지 칸에 맞춘 PDF를 만들어요. 인쇄 위치 보정과 시험 인쇄 테두리도 돼요.'),
+    'doc/business-card.html': (
+        '명함 만들기 무료, 인쇄용 PDF 바로',
+        '이름·직함·회사·연락처를 넣고 디자인을 고르면 90×50mm 명함을 만들어요. A4 한 장에 10개 배치한 재단선 PDF와 인쇄소용 낱장 PDF를 받고, 연락처 QR도 넣을 수 있어요.'),
+    'doc/calendar-print.html': (
+        '2027 달력 만들기, 공휴일 넣어 인쇄',
+        '원하는 년·월의 인쇄용 달력 PDF를 만들어요. 한국 공휴일·대체공휴일이 빨간 글씨로 들어가고 음력과 내 기념일도 표시돼요. 한 달씩이나 1년을 한 장으로 뽑아요.'),
+    'en/convert/text-to-xlsx.html': (
+        'Text to Excel Converter Free: Split Text into Columns',
+        'Paste text from a chat, notes app or web page and split it into columns by tab, comma, slash, pipe or a custom delimiter, then download an Excel file.'),
+    'en/convert/ical.html': (
+        'Excel to ICS: Import Many Events into Google Calendar',
+        'Turn a list or Excel file of dates, times and titles into one .ics file. Add reminders and weekly, monthly or yearly repeats, then import to Google or Outlook.'),
+    'en/convert/barcode-labels.html': (
+        'Print Barcode Labels from Excel: Free, No Software',
+        'Paste codes, names and prices or load Excel to get a PDF of Code 128, EAN-13 or Code 39 labels on A4 sheets. Several layouts and copies per item. No upload.'),
+    'en/dev/csv-viewer.html': (
+        'Open Large CSV Files Online Free, No Excel Needed',
+        'Open CSV and TSV files with hundreds of thousands of rows as a fast table. Search, filter by column and sort, then save filtered rows as CSV or Excel.'),
+    'en/qr/qr-code.html': (
+        'QR Code Generator Free, No Sign Up, Never Expires',
+        'Make a QR code for a link, text, phone, SMS, email or Wi-Fi and download PNG or SVG. Pick colors and size, add your logo in the middle. Codes never expire.'),
+    'en/qr/qr-reader.html': (
+        'Scan QR Code from Image Online, No App Needed',
+        'Open or paste a photo or screenshot with a QR code to see the link, text, Wi-Fi details or contact inside. Links are shown before opening. Stays on your device.'),
+    'en/qr/bulk-qr.html': (
+        'Bulk QR Code Generator from Excel: Free, No Sign Up',
+        'Turn a pasted list or Excel file of links or text into QR codes in one go. Download PNG or SVG files in a ZIP, or an A4 label PDF with names. No upload.'),
+    'en/qr/barcode.html': (
+        'Barcode Generator Free: EAN-13, Code 128, PNG & SVG',
+        'Type a product number or code to get a Code 128, EAN-13, EAN-8 or Code 39 barcode as PNG or SVG. EAN check digits are calculated and wrong numbers flagged.'),
+    'en/qr/vcard-qr.html': (
+        'Contact QR Code for Business Cards: Free vCard Maker',
+        'Enter name, phone, email, company and website to make a QR code that saves your contact when scanned. Download PNG, SVG or a .vcf file. Nothing is uploaded.'),
+    'en/dev/favicon.html': (
+        'Favicon Generator Free: ICO & PNG from Text or Logo',
+        'Make a browser tab icon from letters, an emoji or your logo. Get favicon.ico, PNGs up to 512 px, an Apple touch icon, site.webmanifest and HTML code in one ZIP.'),
+    'en/dev/markdown.html': (
+        'Markdown Editor Online Free with Live Preview',
+        'Write Markdown and see it rendered instantly, with tables, task lists and code blocks (GitHub Flavored Markdown). Copy the HTML or save .md and .html files.'),
+    'en/dev/screen-info.html': (
+        'What Is My Screen Resolution? Check Viewport & DPR',
+        'See your screen resolution, browser window size, device pixel ratio, browser and OS version, dark mode and more, then copy it all in one click.'),
+    'en/text/find-replace.html': (
+        'Find and Replace Text Online: Many Words at Once',
+        'Write a list of find → replace rules to change many words in one go. Case-insensitive, whole-word and regex options, with a count per rule. No upload.'),
     # 2026-12-18 batch (50): 노출 있는 대상 0개(계산기 노출 페이지 47개는 모두 noindex·이동 페이지, 도구 노출 페이지는 이미 다 바꿈) → 소프트웨어형 도구 50개 (영어 14, 한국어 36)
     'en/pdf/scan-straighten.html': (
         'Scan Document to PDF Online Free, No App Needed',
