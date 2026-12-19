@@ -12,7 +12,19 @@ root = sys.argv[1] if len(sys.argv) > 1 else '_site'
 HERE = os.path.dirname(os.path.abspath(__file__))
 K = json.load(open(os.path.join(HERE, 'data', 'kice.json'), encoding='utf-8'))
 SITE = 'https://honglife.co.kr'
-DL = 'https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq='
+DL0 = 'https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq='
+try:
+    SNHOST = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'sn_hosted.json'))))
+except Exception:
+    SNHOST = set()
+
+
+class _DL(str):
+    def __add__(self, seq):
+        return ('/gichul-gong4/sn/%s.pdf' % seq) if seq in SNHOST else DL0 + seq
+
+
+DL = _DL('')
 BOARD = {'su': 'https://www.suneung.re.kr/boardCnts/list.do?boardID=1500234&m=0403&s=suneung',
          'mo': 'https://www.suneung.re.kr/boardCnts/list.do?boardID=1500236&m=0403&s=suneung'}
 CHECKED = K.get('checked', '')
@@ -202,7 +214,7 @@ def file_links(files, area='', y=''):
         items.append((order[cls], lab, cls, name, seq))
     items.sort(key=lambda x: (x[0], x[1]))
     for _, lab, cls, name, seq in items:
-        out.append(f'<a{" class=" + chr(34) + cls + chr(34) if cls else ""} href="{DL}{seq}" target="_blank" rel="noopener nofollow" '
+        out.append(f'<a{" class=" + chr(34) + cls + chr(34) if cls else ""} href="{DL + seq}" target="_blank" rel="noopener nofollow" '
                    f'title="{E(name)} (한국교육과정평가원 공식 파일)">{E(lab)}</a>')
     # '풀기' 버튼 — 문제 링크 바로 뒤에. OMR을 과목 설정으로 열고, 받은 PDF를 열어 풀기
     if area:
@@ -210,13 +222,15 @@ def file_links(files, area='', y=''):
     return '<span class="ql">' + ''.join(out) + '</span>'
 
 
-def solve_btn(area, y, text='▶ 바로 풀기', cls='btn omr-solve'):
+def solve_btn(area, y, text='▶ 바로 풀기', cls='btn omr-solve', pdf=''):
     """과목 OMR 프리셋(.omr-solve) — data-n/c/t/name/sa 는 patch_gichul_nav 의 새 창 풀기가 그대로 읽는다."""
     _n, _c, _t = omr_preset(area)
     _data = 'data-c="%d"' % _c
     if _n:
         _data += ' data-n="%d" data-t="%d"' % (_n, _t)
     _data += ' data-name="%s"' % E((str(y) + ' ' + sname(area)).strip())
+    if pdf and pdf.startswith('/'):
+        _data += ' data-pdf="%s"' % E(pdf)
     if area.startswith('수학'):
         try:
             _yy = int(y)
@@ -236,13 +250,13 @@ def file_row(x, y):
     first = next((t for t in items if t[2] == ''), items[0])
     ext = first[3].rsplit('.', 1)[-1].lower() if '.' in first[3] else 'pdf'
     href = DL + first[4]
-    links = ''.join(f'<a{" class=" + chr(34) + c + chr(34) if c else ""} href="{DL}{seq}" target="_blank" rel="noopener nofollow" '
+    links = ''.join(f'<a{" class=" + chr(34) + c + chr(34) if c else ""} href="{DL + seq}" target="_blank" rel="noopener nofollow" '
                     f'title="{E(name)} (한국교육과정평가원 공식 파일)">{E(lab)}</a>' for _, lab, c, name, seq in items)
     nm = E(x['area'])
     return (f'<div class="sn-f"><div class="sn-fl">{LY.file_icon(ext)}<a class="sn-n" href="{href}" target="_blank" rel="noopener nofollow" '
             f'title="{E(first[3])} (한국교육과정평가원 공식 파일)">{nm}</a>'
             f'<a class="sn-dl" href="{href}" target="_blank" rel="noopener nofollow" aria-label="{nm} 문제 받기">{LY.DLI}</a>'
-            f'{solve_btn(x["area"], y)}</div>'
+            f'{solve_btn(x["area"], y, pdf=href)}</div>'
             f'<p class="sn-m">평가원 게시 {fmt_date(x["date"])} · 조회 {man(x["views"])}회</p>'
             f'<div class="sn-l">{links}</div></div>')
 
@@ -458,7 +472,7 @@ def year_page(y, items, ys):
            '<li><b>체제가 다른 해는 골라서:</b> ' + E(era_t) + ' 시기 문제예요. 지금 수능과 과목 구성이 다르면 같은 개념을 묻는 문항 위주로 풀면 돼요.</li>'
            '<li><b>탐구·제2외국어는 ZIP:</b> 과목이 많은 영역은 압축 파일 하나에 과목별 PDF가 들어 있어요.</li></ul></section>')
     qa = [(f'{y}학년도 수능 기출문제는 어디서 받나요?',
-           f'한국교육과정평가원 수능 홈페이지의 기출문제 게시판에서 무료로 받을 수 있어요. 이 페이지의 버튼은 그 공식 파일로 바로 연결돼요.'),
+           f'한국교육과정평가원 수능 홈페이지의 기출문제 게시판에서 무료로 받을 수 있어요. 이 페이지에서도 평가원이 공개한 원본 PDF를 그대로 받거나 바로 풀 수 있어요.'),
           (f'{y}학년도 수능은 언제 시행됐나요?',
            f'학년도는 대학에 들어가는 해를 뜻해서, {y}학년도 수능은 그 전해인 {yi - 1}년 11월에 치러졌어요.'),
           ('문제지 저작권은 누구에게 있나요?',
