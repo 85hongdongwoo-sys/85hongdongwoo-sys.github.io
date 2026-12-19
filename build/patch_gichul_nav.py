@@ -101,7 +101,8 @@ CHO = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'
 def nav(cur):
     rows = ''.join('<div class="gxn-r"%s><b>%s</b><div class="gxn-s">%s%s</div></div>' % (
         ' data-cho="1"' if lab == '과목별' else '', lab,
-        ''.join('<button type="button" class="gxn-c" data-c="%s">%s</button>' % (c, c) for c in CHO) if lab == '과목별' else '', ''.join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == cur else '', t) for t, u in items)) for lab, items in ROWS)
+        ''.join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == cur else '', t) for t, u in items),
+        ''.join('<button type="button" class="gxn-c" data-c="%s">%s</button>' % (c, c) for c in CHO) if lab == '과목별' else '') for lab, items in ROWS)
     data = json.dumps([[r['title'], r['url']] for r in ROUNDS + MORE] + [[t, u] for _, it in ROWS for t, u in it], ensure_ascii=False)
     return ('<nav class="gxn" id="gxn" aria-label="기출 찾기"><div class="gxn-q"><b><a href="/ipsi/">📚 기출</a></b>'
             '<input class="gxn-in" type="search" placeholder="기출·과목 검색 (예: 9급 국어, 소방, 한능검)" aria-label="기출 검색"></div>'
