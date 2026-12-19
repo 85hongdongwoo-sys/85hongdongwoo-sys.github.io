@@ -104,9 +104,9 @@ def parse_answers(pdf_path):
 
 EXAMS = {
   'jibang9': dict(name='지방직 9급', long='지방공무원 9급 공개경쟁임용', il=['국어', '영어', '한국사', '행정법총론', '행정학개론(지방행정포함)'], org='각 시·도'),
-  'gyoyuk9': dict(name='교육청 9급', long='시·도교육청 지방공무원 9급 공개경쟁임용', il=['국어', '영어', '한국사', '교육행정학', '행정법총론'], org='시·도교육청'),
-  'jibang9-2': dict(name='지방직 9급(2회)', long='지방공무원 9급 제2회 임용', il=[], org='각 시·도'),
-  'gukga7': dict(name='국가직 7급', long='국가공무원 7급 공개경쟁채용', il=[], org='인사혁신처'),
+  'gyoyuk9': dict(name='교육청 9급', long='시·도교육청 지방공무원 9급 공개경쟁임용', il=['국어', '영어', '한국사', '교육학개론', '행정법총론'], org='시·도교육청', repo='gichul-gong2'),
+  'jibang9-2': dict(name='지방직 9급(2회)', long='지방공무원 9급 제2회 임용', il=[], org='각 시·도', repo='gichul-gong2'),
+  'gukga7': dict(name='국가직 7급', long='국가공무원 7급 공개경쟁채용', il=[], org='인사혁신처', repo='gichul-gong2'),
 }
 
 
@@ -139,7 +139,7 @@ def run_list(slug):
 
 def run(slug, years=None):
     global BASE, ILHAENG
-    E = EXAMS[slug]; BASE = '/gichul-gong/' + slug; ILHAENG = E['il'] or ['__none__']
+    E = EXAMS[slug]; BASE = '/%s/%s' % (E.get('repo', 'gichul-gong'), slug); ILHAENG = E['il'] or ['__none__']
     cat = json.load(open(os.path.join(ROOT, 'data', 'gosi', slug + '_catalog.json'), encoding='utf-8'))
     done = []
     for ys in sorted(cat['years'], reverse=True):
