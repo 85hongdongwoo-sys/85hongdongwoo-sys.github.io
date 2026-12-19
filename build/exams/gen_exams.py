@@ -25,6 +25,17 @@ class _DL(str):
 
 
 DL = _DL('')
+
+
+def _jload(name):
+    try:
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', name), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+# 평가원 공식 정답표에서 뽑은 문제지별 정답·배점 (build/exams/extract_sn_keys.py 가 만듦)
+SNKEY, SNPTS, SNMETA = _jload('sn_keys.json'), _jload('sn_pts.json'), _jload('sn_keys_meta.json')
 BOARD = {'su': 'https://www.suneung.re.kr/boardCnts/list.do?boardID=1500234&m=0403&s=suneung',
          'mo': 'https://www.suneung.re.kr/boardCnts/list.do?boardID=1500236&m=0403&s=suneung'}
 CHECKED = K.get('checked', '')
@@ -135,7 +146,7 @@ OMR_DOCK = ('<section class="card omr-dock" id="omr-dock" hidden><style>'
             '<iframe id="omr-dock-frame" title="OMR 풀기" loading="lazy"></iframe></section>')
 OMR_DOCK_JS = ('<script>(function(){var d=document.getElementById("omr-dock");if(!d)return;var fr=document.getElementById("omr-dock-frame");'
                'document.querySelectorAll(".omr-solve").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();'
-               'var p=new URLSearchParams();p.set("embed","1");["pdf","n","c","t","name"].forEach(function(k){if(a.dataset[k])p.set(k,a.dataset[k]);});'
+               'var p=new URLSearchParams();p.set("embed","1");["pdf","n","c","t","name","key","sa","pts"].forEach(function(k){if(a.dataset[k])p.set(k,a.dataset[k]);});'
                'fr.src="/ipsi/omr.html?"+p.toString();d.hidden=false;d.scrollIntoView({behavior:"smooth",block:"start"});});});'
                'var x=document.getElementById("omr-dock-x");if(x)x.addEventListener("click",function(){d.hidden=true;fr.src="about:blank";});})();</script>')
 
@@ -231,6 +242,24 @@ def solve_btn(area, y, text='▶ 바로 풀기', cls='btn omr-solve', pdf=''):
     _data += ' data-name="%s"' % E((str(y) + ' ' + sname(area)).strip())
     if pdf and pdf.startswith('/'):
         _data += ' data-pdf="%s"' % E(pdf)
+    _m = re.search(r'/gichul-gong4/sn/([0-9a-f]+)\.pdf$', pdf or '')
+    _key = SNKEY.get(_m.group(1)) if _m else None
+    if _key:
+        # 공식 정답이 있으면: 문항 수·단답형 범위는 정답표 그대로(옛 언어 60·50문항, 수리 18~25·30 단답형 등)
+        _mt = SNMETA.get(_m.group(1), {})
+        _nk = len(_key.split(',')) if ',' in _key else len(_key)
+        _data = re.sub(r' data-n="\d+"', '', _data)
+        _data = _data.replace('data-c="%d"' % _c, 'data-c="%d" data-n="%d"' % (_c, _nk) + ('' if _n else ' data-t="%d"' % (_t or 0)), 1)
+        _data += ' data-key="%s"' % E(_key)
+        if SNPTS.get(_m.group(1)):
+            _data += ' data-pts="%s"' % E(SNPTS[_m.group(1)])
+        if _mt.get('sa'):
+            _data += ' data-sa="%s"' % E(_mt['sa'])
+        if _mt.get('elective'):
+            _data += ' data-el="%s"' % E(_mt['elective'])
+            _data = re.sub(r'data-name="([^"]*)"', lambda mm: 'data-name="%s (%s 정답)"' % (mm.group(1), E(_mt['elective'])), _data, count=1)
+        return '<a class="%s" %s title="OMR로 풀고 바로 채점 (평가원 공식 정답%s)">%s</a>' % (
+            cls, _data, ' · 선택과목 ' + E(_mt['elective']) if _mt.get('elective') else '', text)
     if area.startswith('수학'):
         try:
             _yy = int(y)
