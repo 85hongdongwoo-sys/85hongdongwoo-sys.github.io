@@ -124,6 +124,16 @@ def main():
             hosted[key] = URL % key
             ent.append({'key': key, 'kind': 'a', 'var': var, 'label': '정답' + (' ' + var if var else '')})
         zmeta[z] = ent
+    # host_sn_hwp.py 가 덧붙인 HWP→PDF 변환 항목('hwp': 1)은 그대로 둔다
+    try:
+        old = json.load(open(os.path.join(D, 'sn_zip.json'), encoding='utf-8'))
+        for z, ent in old.items():
+            if z not in zmeta and ent and all(e.get('hwp') for e in ent):
+                zmeta[z] = ent
+                for e in ent:
+                    hosted[e['key']] = URL % e['key']
+    except Exception:
+        pass
     json.dump(hosted, open(os.path.join(D, 'sn_hosted2.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
     json.dump(zmeta, open(os.path.join(D, 'sn_zip.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
     tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))

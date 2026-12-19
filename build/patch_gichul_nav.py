@@ -125,14 +125,14 @@ _ICO = {
  'yt': '<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',
  'app': '<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v7m-3-3l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'}
 
-ACT = ('<div class="gxk" id="gxk"><button type="button" data-a="yt">%s<span>해설 영상</span></button><button type="button" data-a="like">%s<span>좋아요</span></button>'
-       '<div class="gxk-d"><button type="button" data-a="share" aria-haspopup="true">%s<span>공유하기 ▾</span></button><div class="gxk-m" hidden>'
+ACT = ('<div class="gxk" id="gxk"><button type="button" data-a="yt">%s<span>해설 영상</span></button>'
+       '<button type="button" data-a="save">%s<span>저장</span></button>'
+       '<div class="gxk-d"><button type="button" data-a="share" aria-haspopup="true">%s<span>공유</span></button><div class="gxk-m" hidden>'
        '<button type="button" data-s="native">휴대폰 공유</button><button type="button" data-s="kakao">카카오톡</button><button type="button" data-s="band">밴드</button>'
-       '<button type="button" data-s="blog">네이버 블로그</button><button type="button" data-s="x">X</button><button type="button" data-s="fb">페이스북</button><button type="button" data-s="th">스레드</button></div></div>'
-       '<button type="button" data-a="save">%s<span>내 기출에 저장</span></button><button type="button" data-a="link">%s<span>링크 복사</span></button>'
-       '<div class="gxk-d"><button type="button" data-a="app" aria-haspopup="true">%s<span>앱으로 설치 ▾</span></button><div class="gxk-m" hidden>'
-       '<button type="button" data-i="a">안드로이드</button><button type="button" data-i="i">아이폰</button><button type="button" data-i="p">PC</button></div></div>'
-       '<span class="gxk-t" role="status" aria-live="polite"></span></div>') % (_ICO['yt'], _ICO['like'], _ICO['share'], _ICO['save'], _ICO['link'], _ICO['app'])
+       '<button type="button" data-s="blog">네이버 블로그</button><button type="button" data-s="x">X</button><button type="button" data-s="fb">페이스북</button><button type="button" data-s="th">스레드</button>'
+       '<button type="button" data-a="link">링크 복사</button><button type="button" data-i="a">앱 설치 · 안드로이드</button><button type="button" data-i="i">앱 설치 · 아이폰</button><button type="button" data-i="p">앱 설치 · PC</button></div></div>'
+       '<button type="button" data-a="like">%s<span>좋아요</span></button>'
+       '<span class="gxk-t" role="status" aria-live="polite"></span></div>') % (_ICO['yt'], _ICO['save'], _ICO['share'], _ICO['like'])
 
 
 def _card(x, cur=False):
@@ -185,13 +185,13 @@ html body .gx-map .gx-ssel{width:auto!important;max-width:100%;display:inline-bl
 
 RCSS = r"""<style id="gxr-css">
 section.hlrate,#hl-inst,.hl-dk-box,.hl-dk-fl,nav.hl-toc,.hl-toc{display:none!important}
-.gxk{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px;padding:10px 0;border-top:1px solid #E1E3F2;border-bottom:1px solid #E1E3F2}
+.gxk{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:center;margin:14px 0 4px;padding:10px 0;border-top:1px solid #E1E3F2;border-bottom:1px solid #E1E3F2}.gxk>button,.gxk-d>button{width:100%;justify-content:center}.gxk-t{grid-column:1/-1}.gxk-t:empty{display:none}
 .gxk>button,.gxk-d>button{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border:1px solid #DCDDE8;border-radius:16px;background:#F7F7FA;color:#4A4E6A;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .gxk svg{width:15px;height:15px;flex:none}.gxk button.on{background:#ECEDF4;border-color:#9A9EBA;color:#3E4260}
 .gxk-d{position:relative}.gxk-m{position:absolute;left:0;top:44px;z-index:30;min-width:150px;background:#fff;border:1px solid #D3D6EC;border-radius:12px;box-shadow:0 10px 26px rgba(16,24,48,.16);padding:6px;display:flex;flex-direction:column}
 .gxk-m[hidden]{display:none}.gxk-m button{border:0;background:none;text-align:left;padding:9px 10px;border-radius:8px;font:inherit;font-size:14px;color:#1B1E3A;cursor:pointer}.gxk-m button:hover{background:#F1F2FA}
 .gxk-t{font-size:12.5px;color:#4E7F6E;font-weight:700}
-@media(max-width:560px){.gxk>button span,.gxk-d>button span{font-size:12.5px}.gxk>button,.gxk-d>button{padding:0 9px;height:32px}.gxk-d:last-of-type .gxk-m{left:auto;right:0}}
+@media(max-width:560px){.gxk>button span,.gxk-d>button span{font-size:12.5px}.gxk>button,.gxk-d>button{padding:0 9px;height:32px}.gxk-d .gxk-m{left:auto;right:0}}
 .gxs h2{font-size:18px;margin:4px 0 10px}
 .gxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.gxl[hidden]{display:none}
 a.gxc{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #E1E3F2;border-radius:12px;color:#1B1E3A;text-decoration:none;min-width:0}
@@ -220,7 +220,7 @@ function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)|
 var k=document.getElementById('gxk');if(k){
  var L=ls('gx_like')||{},S=ls('gx_save')||[];
  var bl=k.querySelector('[data-a=like]'),bs=k.querySelector('[data-a=save]');
- function paint(){bl.classList.toggle('on',!!L[U]);bl.querySelector('span').textContent=L[U]?'좋아요 취소':'좋아요';var sv=S.some(function(x){return x.u===U});bs.classList.toggle('on',sv);bs.querySelector('span').textContent=sv?'저장됨 ✓':'내 기출에 저장'}
+ function paint(){bl.classList.toggle('on',!!L[U]);bl.querySelector('span').textContent='좋아요';var sv=S.some(function(x){return x.u===U});bs.classList.toggle('on',sv);bs.querySelector('span').textContent=sv?'저장됨':'저장'}
  paint();
  bl.onclick=function(){if(L[U])delete L[U];else{L[U]=1;}ls('gx_like',L);paint();say(L[U]?'좋아요를 눌렀어요':'좋아요를 취소했어요')};
  bs.onclick=function(){var i=-1;S.forEach(function(x,j){if(x.u===U)i=j});if(i>=0){S.splice(i,1);say('저장을 취소했어요')}else{S.unshift({u:U,t:TI,d:Date.now()});S=S.slice(0,50);say('저장했어요 · 기출 첫 화면 「내가 저장한 기출」에서 볼 수 있어요')}ls('gx_save',S);paint()};

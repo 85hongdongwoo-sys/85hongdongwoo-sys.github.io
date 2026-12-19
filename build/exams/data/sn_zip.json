@@ -88,6 +88,23 @@
    "var": ""
   }
  ],
+ "10a786f77cf8671d1ab4b50b44d54566": [
+  {
+   "hwp": 1,
+   "key": "10a786f77cf8671d1ab4b50b44d54566",
+   "kind": "q",
+   "label": "문제 (HWP→PDF 변환본)",
+   "pages_cut": 0,
+   "var": ""
+  },
+  {
+   "hwp": 1,
+   "key": "10a786f77cf8671d1ab4b50b44d54566_ans",
+   "kind": "a",
+   "label": "정답",
+   "var": ""
+  }
+ ],
  "1226f4d9ff1e73052fa7c57addbab58b": [
   {
    "key": "1226f4d9ff1e73052fa7c57addbab58b",
@@ -156,6 +173,23 @@
   },
   {
    "key": "193abac483205254dc01ee895e434c52_ans",
+   "kind": "a",
+   "label": "정답",
+   "var": ""
+  }
+ ],
+ "1f170021f4d8a6565512f7012fd34cbe": [
+  {
+   "hwp": 1,
+   "key": "1f170021f4d8a6565512f7012fd34cbe",
+   "kind": "q",
+   "label": "문제 (HWP→PDF 변환본)",
+   "pages_cut": 0,
+   "var": ""
+  },
+  {
+   "hwp": 1,
+   "key": "1f170021f4d8a6565512f7012fd34cbe_ans",
    "kind": "a",
    "label": "정답",
    "var": ""
@@ -321,6 +355,23 @@
    "var": ""
   }
  ],
+ "3da3ef498dd93fec5265ed9796e77c68": [
+  {
+   "hwp": 1,
+   "key": "3da3ef498dd93fec5265ed9796e77c68",
+   "kind": "q",
+   "label": "문제 (HWP→PDF 변환본)",
+   "pages_cut": 0,
+   "var": ""
+  },
+  {
+   "hwp": 1,
+   "key": "3da3ef498dd93fec5265ed9796e77c68_ans",
+   "kind": "a",
+   "label": "정답",
+   "var": ""
+  }
+ ],
  "43535efcde6d1cd4d5543ec98e3ac70e": [
   {
    "key": "43535efcde6d1cd4d5543ec98e3ac70e",
@@ -393,6 +444,23 @@
   },
   {
    "key": "46f1e2f8731fd43b36d883644765d64d_ans",
+   "kind": "a",
+   "label": "정답",
+   "var": ""
+  }
+ ],
+ "47c94e8a4a7319f7805733998d77da1c": [
+  {
+   "hwp": 1,
+   "key": "47c94e8a4a7319f7805733998d77da1c",
+   "kind": "q",
+   "label": "문제 (HWP→PDF 변환본)",
+   "pages_cut": 0,
+   "var": ""
+  },
+  {
+   "hwp": 1,
+   "key": "47c94e8a4a7319f7805733998d77da1c_ans",
    "kind": "a",
    "label": "정답",
    "var": ""
@@ -510,6 +578,23 @@
    "var": ""
   }
  ],
+ "7aa08f2c41d77a77ebb5b86d17f21f95": [
+  {
+   "hwp": 1,
+   "key": "7aa08f2c41d77a77ebb5b86d17f21f95",
+   "kind": "q",
+   "label": "문제 (HWP→PDF 변환본)",
+   "pages_cut": 0,
+   "var": ""
+  },
+  {
+   "hwp": 1,
+   "key": "7aa08f2c41d77a77ebb5b86d17f21f95_ans",
+   "kind": "a",
+   "label": "정답",
+   "var": ""
+  }
+ ],
  "7b282a30b588ced55e45e6e77d38e99d": [
   {
    "key": "7b282a30b588ced55e45e6e77d38e99d",
@@ -536,6 +621,23 @@
    "kind": "a",
    "label": "정답 나형",
    "var": "나형"
+  }
+ ],
+ "7dc86f73f423016338bc57dc573f560e": [
+  {
+   "hwp": 1,
+   "key": "7dc86f73f423016338bc57dc573f560e",
+   "kind": "q",
+   "label": "문제 (HWP→PDF 변환본)",
+   "pages_cut": 0,
+   "var": ""
+  },
+  {
+   "hwp": 1,
+   "key": "7dc86f73f423016338bc57dc573f560e_ans",
+   "kind": "a",
+   "label": "정답",
+   "var": ""
   }
  ],
  "81fddedf6011fa51979becb2a676204d": [

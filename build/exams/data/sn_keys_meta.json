@@ -215,6 +215,18 @@
   "var": "",
   "y": "2025"
  },
+ "10a786f77cf8671d1ab4b50b44d54566": {
+  "answer_seq": "10a786f77cf8671d1ab4b50b44d54566_ans",
+  "area": "외국어",
+  "elective": "",
+  "mon": "6월",
+  "page": 1,
+  "sa": "",
+  "side": "홀수",
+  "src": "text",
+  "var": "",
+  "y": "2009"
+ },
  "10b6d784275a07a82efa90ddcb8fbd22": {
   "answer_seq": "38d392ed8d287dae1dd878a80a83e733",
   "area": "한국사",
@@ -322,6 +334,18 @@
   "src": "manual",
   "var": "",
   "y": "2006"
+ },
+ "1f170021f4d8a6565512f7012fd34cbe": {
+  "answer_seq": "1f170021f4d8a6565512f7012fd34cbe_ans",
+  "area": "외국어",
+  "elective": "",
+  "mon": "9월",
+  "page": "|",
+  "sa": "",
+  "side": "홀수",
+  "src": "manual",
+  "var": "",
+  "y": "2008"
  },
  "1fa497168518a43c55753f7860d62a65": {
   "answer_seq": "99f40ac0d25a4d3062c4387a74007348",
@@ -707,6 +731,18 @@
   "var": "",
   "y": "2017"
  },
+ "3da3ef498dd93fec5265ed9796e77c68": {
+  "answer_seq": "3da3ef498dd93fec5265ed9796e77c68_ans",
+  "area": "언어",
+  "elective": "",
+  "mon": "6월",
+  "page": "|",
+  "sa": "",
+  "side": "홀수",
+  "src": "manual",
+  "var": "",
+  "y": "2008"
+ },
  "3e8e60dedd2ebfeccbb0e42eb3760afa": {
   "answer_seq": "2f366a8f207c7ab63ae08302f8346a10",
   "area": "국어",
@@ -838,6 +874,18 @@
   "src": "text",
   "var": "",
   "y": "2012"
+ },
+ "47c94e8a4a7319f7805733998d77da1c": {
+  "answer_seq": "47c94e8a4a7319f7805733998d77da1c_ans",
+  "area": "언어",
+  "elective": "",
+  "mon": "6월",
+  "page": 1,
+  "sa": "",
+  "side": "홀수",
+  "src": "text",
+  "var": "",
+  "y": "2009"
  },
  "48089de47eca2d5c19f65610299eb3a8": {
   "answer_seq": "c8f1dc1dcf6ce4bd8c1189c6e5ee842d",
@@ -1331,6 +1379,18 @@
   "var": "",
   "y": "2023"
  },
+ "7aa08f2c41d77a77ebb5b86d17f21f95": {
+  "answer_seq": "7aa08f2c41d77a77ebb5b86d17f21f95_ans",
+  "area": "언어",
+  "elective": "",
+  "mon": "9월",
+  "page": "|",
+  "sa": "",
+  "side": "홀수",
+  "src": "manual",
+  "var": "",
+  "y": "2008"
+ },
  "7ad27fd632993d8f3a907498b19d5ea1": {
   "answer_seq": "3bc69662503c59ab2a2a245e350601c8",
   "area": "한국사",
@@ -1342,6 +1402,18 @@
   "src": "text",
   "var": "",
   "y": "2021"
+ },
+ "7dc86f73f423016338bc57dc573f560e": {
+  "answer_seq": "7dc86f73f423016338bc57dc573f560e_ans",
+  "area": "외국어",
+  "elective": "",
+  "mon": "6월",
+  "page": "|",
+  "sa": "",
+  "side": "홀수",
+  "src": "manual",
+  "var": "",
+  "y": "2008"
  },
  "7e6cd910e45c0cf2559f39cf370122a6": {
   "answer_seq": "931668aae4b31900af8382a17164750b",

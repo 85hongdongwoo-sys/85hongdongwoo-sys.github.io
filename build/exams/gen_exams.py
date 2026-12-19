@@ -27,6 +27,8 @@ try:
     SNZIP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'sn_zip.json'), encoding='utf-8'))
 except Exception:
     SNZIP = {}
+# zip 안에 HWP만 있던 회차를 PDF로 바꿔 올린 파일 (build/exams/host_sn_hwp.py)
+SNHWP = {e['key'] for v in SNZIP.values() for e in v if e.get('hwp')}
 
 
 class _DL(str):
@@ -312,7 +314,7 @@ def file_row(x, y):
     if extra:
         items = sorted(items + extra, key=lambda t: (t[0], '짝수' in t[1], t[1]))
     links = ''.join(f'<a{" class=" + chr(34) + c + chr(34) if c else ""} href="{DL + seq}" target="_blank" rel="noopener nofollow" '
-                    f'title="{E(name)} (한국교육과정평가원 공식 파일{" · 압축 안 PDF" if seq in SNHOST2 else ""})">{E(lab)}</a>'
+                    f'title="{E(name)} (한국교육과정평가원 공식 파일{" · 압축 안 HWP를 PDF로 변환" if seq in SNHWP else (" · 압축 안 PDF" if seq in SNHOST2 else "")})">{E(lab)}</a>'
                     for _, lab, c, name, seq in items)
     links += ''.join(solve_btn(x['area'], y, '%s 풀기' % e[1].split()[1], cls='omr-solve', pdf=DL + e[4])
                      for e in extra if e[2] == '' and len(e[1].split()) > 1 and e[1].split()[1].endswith(('형', '계')))
