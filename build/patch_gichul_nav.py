@@ -124,7 +124,6 @@ ROWS = [
              ('%s 검정고시%s' % (l, '' if r == '' else ' 2회'), 'gumjeong-%s%s' % (c, r)) for l, c in (('고졸', 'go'), ('중졸', 'jung'), ('초졸', 'cho')) for r in ('', '-2')] + [('경찰대 1차', 'police-univ')] if _IPSL.get(sl)] + (
              [] if _IPSL.get('gumjeong-go') else [('검정고시', '/ipsi/gumjeong-gichul.html')])  # 검정고시는 우리 저장소 PDF가 생기기 전까지 옛 페이지
            or [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
-  ('대입 계산기', [('정시 계산기', '/ipsi/jeongsi-2027.html'), ('미대 정시', '/ipsi/midae-jeongsi-2027.html'), ('전문대 정시', '/ipsi/jeonmun-jeongsi-2027.html'), ('수능 등급컷', '/ipsi/suneung-2027.html'), ('편입', '/ipsi/pyeonip-2027.html')]),
 ]
 if _NS:  # 대입 줄: 수능·9월·6월 모평 다음에 '논술' (대학 논술 기출 목록)
     _dr = dict(ROWS)['대입']
