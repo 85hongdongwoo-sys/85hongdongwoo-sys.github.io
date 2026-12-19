@@ -102,6 +102,9 @@ def css():
 
 
 def theme_for(rel):
+    # 기출 페이지는 모두 공무원 기출과 같은 테마(줄무늬 없는 indigo)로 통일
+    if re.match(r"ipsi/(g/|gichul/|[a-z0-9-]*-gichul\.html$|gumjung/)", rel):
+        return "indigo"
     key = re.sub(r"^(en|ja|zh|es|fr|de|pt|vi|id|th|ar|au|br|ca)/", "", rel)
     h = int(hashlib.md5(key.encode()).hexdigest()[:8], 16)
     return ORDER[h % len(ORDER)]
