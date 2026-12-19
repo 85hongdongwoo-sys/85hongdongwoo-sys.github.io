@@ -192,6 +192,8 @@ for dp, _, fs in os.walk(base):
                 m = re.search(r'<main[^>]*>\s*', s)
                 add = hd + HUBCSS + add
         s = s[:m.end()] + add + s[m.end():]
+        # 기출 페이지에서 앱 설치하면 기출 메인(/ipsi/)으로 열리게
+        s = re.sub(r'href="/app/m/[^"]+\.webmanifest"', 'href="/app/m/ipsi.webmanifest"', s)
         if '</head>' in s and 'id="gxn-css"' not in s:
             s = s.replace('</head>', CSS + '</head>', 1)
         r = next((x for x in ROUNDS if x['url'] == url), None)
