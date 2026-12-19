@@ -67,7 +67,7 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
             '<h2>%d 국가직 9급 공채 필기 (%s 시행)</h2>' % (y, date) +
             '<p class="note">%d과목 문제지와 인사혁신처 최종정답이에요. 과목 옆 <b>▶ 바로 풀기</b>를 누르면 새 창에 문제지와 OMR이 함께 뜨고, 다 칠하면 바로 채점돼요.</p>' % len(subs) +
             '<div class="gx-box gx-files">%s</div>%s' % (files, full_btn) +
-            '<div class="gx-p" data-i="0" data-ex="gukga9-%d" data-per="20" data-subs="%s">' % (y, html.escape('|'.join(subs))) +
+            '<div class="gx-p" data-i="0" data-ex="gukga9-%d" data-per="%d" data-subs="%s">' % (y, max(set(len(ans[x]) for x in subs), key=[len(ans[x]) for x in subs].count), html.escape('|'.join(subs))) +
             '<div class="gx-box gx-map"><div class="gx-bh"><h3>문항 지도</h3><span>번호를 누르면 정답</span></div><div class="gx-stabs">%s%s</div>%s'
             '<p class="gx-info" aria-live="polite">번호를 누르면 정답이 나와요. 정답은 인사혁신처 최종정답이에요.</p></div>'
             '<div class="gx-box gx-wrong" hidden><h3>많이 틀린 문항</h3><div class="gx-wl"></div></div></div>' % (stabs, sel, ''.join(grids)) +
@@ -112,7 +112,13 @@ EXAMS = {
                  subj='국어·영어·한국사·헌법·행정법·행정학·경제학원론·지방자치론 등', pri=['국어(한문포함)', '영어', '한국사', '헌법', '행정법', '행정학', '경제학원론'], ico='7급',
                  jik=[('공통과목', ['국어(한문포함)', '영어', '한국사', '헌법']), ('행정', ['행정법', '행정학', '경제학원론']), ('지방자치', ['지방자치론', '지역개발론']), ('9급 고졸 경채', '*9')],
                  ov='7급은 국어(한문 포함)·영어·한국사·헌법에 직렬별 전공 과목을 보고, 같은 날 9급 고졸 경채 등 일부 과목도 함께 치러요. 과목마다 20문항이에요.'),
-  'gukga7': dict(name='국가직 7급', long='국가공무원 7급 공개경쟁채용', il=[], org='인사혁신처', repo='gichul-gong2'),
+  'gukga7': dict(name='국가직 7급', long='국가공무원 7급 공개경쟁채용', il=[], org='인사혁신처', repo='gichul-gong2', ico='7급',
+                subj='헌법·행정법·행정학·경제학·국어·영어·한국사·세법·회계학 등',
+                pri=['헌법', '행정법', '행정학', '경제학', '국어(한문포함)', '영어', '한국사'],
+                ov='2021년부터는 1차에 PSAT(언어논리·자료해석·상황판단)와 헌법, 2차에 직렬별 전공 4과목을 보고, 영어·한국사는 검정시험 성적으로 대신해요. 그 전에는 국어·영어·한국사·헌법과 전공 과목을 함께 봤어요. 전공 과목은 2021년부터 과목마다 25문항(그 전에는 20문항)이에요.',
+                jik=[('공통과목', ['국어(한문포함)', '영어', '한국사', '헌법']), ('일반행정', ['행정법', '행정학', '경제학', '정치학']),
+                     ('세무·관세', ['세법', '회계학', '관세법', '무역학']), ('외무·국제', ['국제법', '국제정치학']), ('교정·보호', ['교정학', '형법', '형사소송법']),
+                     ('전산·정보', ['데이터베이스론', '자료구조론', '소프트웨어공학', '정보보호론', '네트워크보안', '컴퓨터일반'])]),
 }
 
 

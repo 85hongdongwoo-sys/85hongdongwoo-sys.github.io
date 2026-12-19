@@ -9,7 +9,7 @@ import json, html, json, os, re, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
 
 # 회차(바로 풀기) 페이지 — fam: 같은 시험 묶음, cat: 분야, jik: 직렬, subs: 과목
-_GX = [('gukga9', '국가직 9급', '9급', '#4A4FB8'), ('jibang9', '지방직 9급', '지방', '#2F8F72'), ('gyoyuk9', '교육청 9급', '교육', '#B4234A'), ('gukga7', '국가직 7급', '7급', '#2F55D4'), ('jibang7', '지방직 7급', '지7', '#3F7FA8')]
+_GX = [('gukga9', '국가직 9급', '9급', '#5B5FA0'), ('jibang9', '지방직 9급', '지방', '#4A8577'), ('gyoyuk9', '교육청 9급', '교육', '#9A5A70'), ('gukga7', '국가직 7급', '7급', '#52689E'), ('jibang7', '지방직 7급', '지7', '#4F7A90')]
 def _subs(sl, y):
     try:
         return ' '.join(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gosi', 'ans', '%s_%d.json' % (sl, y)), encoding='utf-8'))['ans'])
