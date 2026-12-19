@@ -17,10 +17,22 @@ try:
     SNHOST = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'sn_hosted.json'))))
 except Exception:
     SNHOST = set()
+# 평가원이 문제지를 zip 으로만 올린 행: zip 안 PDF를 gichul-gong5 에 올린 것 (build/exams/host_sn_zips.py 가 만듦)
+#   sn_hosted2.json {파일키(zipSeq 또는 zipSeq_na·_ans …): 경로}, sn_zip.json {zipSeq: [{key, kind, var, label}, ...]}
+try:
+    SNHOST2 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'sn_hosted2.json'), encoding='utf-8'))
+except Exception:
+    SNHOST2 = {}
+try:
+    SNZIP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'sn_zip.json'), encoding='utf-8'))
+except Exception:
+    SNZIP = {}
 
 
 class _DL(str):
     def __add__(self, seq):
+        if seq in SNHOST2:
+            return SNHOST2[seq]
         return ('/gichul-gong4/sn/%s.pdf' % seq) if seq in SNHOST else DL0 + seq
 
 
@@ -242,11 +254,13 @@ def solve_btn(area, y, text='▶ 바로 풀기', cls='btn omr-solve', pdf=''):
     _data += ' data-name="%s"' % E((str(y) + ' ' + sname(area)).strip())
     if pdf and pdf.startswith('/'):
         _data += ' data-pdf="%s"' % E(pdf)
-    _m = re.search(r'/gichul-gong4/sn/([0-9a-f]+)\.pdf$', pdf or '')
+    _m = re.search(r'/gichul-gong[45]/sn/([0-9a-f]+(?:_[a-z]+)?)\.pdf$', pdf or '')
     _key = SNKEY.get(_m.group(1)) if _m else None
     if _key:
         # 공식 정답이 있으면: 문항 수·단답형 범위는 정답표 그대로(옛 언어 60·50문항, 수리 18~25·30 단답형 등)
         _mt = SNMETA.get(_m.group(1), {})
+        if '/gichul-gong5/' in pdf and _mt.get('var') and _mt['var'] not in _data:
+            _data = re.sub(r'data-name="([^"]*)"', lambda mm: 'data-name="%s %s"' % (mm.group(1), E(_mt['var'])), _data, count=1)
         _nk = len(_key.split(',')) if ',' in _key else len(_key)
         _data = re.sub(r' data-n="\d+"', '', _data)
         _data = _data.replace('data-c="%d"' % _c, 'data-c="%d" data-n="%d"' % (_c, _nk) + ('' if _n else ' data-t="%d"' % (_t or 0)), 1)
@@ -275,12 +289,33 @@ def solve_btn(area, y, text='▶ 바로 풀기', cls='btn omr-solve', pdf=''):
 def file_row(x, y):
     """3단계 파일 목록 한 줄: 아이콘 + 영역 이름(문제 파일) + 받기 + ▶ 바로 풀기 / 게시일·조회 / 문제·정답·듣기 작은 버튼"""
     order = {'': 0, 'a': 1, 'l': 2}
-    items = sorted(((order[c], lab, c, name, seq) for name, seq in x['files'] for lab, c in [label(name)]), key=lambda t: (t[0], '짝수' in t[1], t[1]))
+
+    def _lab(name, seq):
+        # zip 으로만 올라온 문제지 → 우리 저장소에 올린 PDF(대표 문제지/정답표) 이름으로
+        if seq in SNZIP and seq in SNHOST2:
+            e0 = SNZIP[seq][0]
+            return e0['label'], ('a' if e0['kind'] == 'a' else '')
+        return label(name)
+    items = sorted(((order[c], lab, c, name, seq) for name, seq in x['files'] for lab, c in [_lab(name, seq)]), key=lambda t: (t[0], '짝수' in t[1], t[1]))
     first = next((t for t in items if t[2] == ''), items[0])
     ext = first[3].rsplit('.', 1)[-1].lower() if '.' in first[3] else 'pdf'
+    if first[4] in SNHOST2:
+        ext = 'pdf'
     href = DL + first[4]
+    # zip 안에 함께 있던 다른 유형 문제지(나형·B형 등)와 정답표
+    extra = []
+    for _, _, _, name, seq in items:
+        if seq in SNZIP and seq in SNHOST2:
+            for e in SNZIP[seq][1:]:
+                if e['key'] in SNHOST2:
+                    extra.append((0 if e['kind'] == 'q' else 1, e['label'], 'a' if e['kind'] == 'a' else '', name, e['key']))
+    if extra:
+        items = sorted(items + extra, key=lambda t: (t[0], '짝수' in t[1], t[1]))
     links = ''.join(f'<a{" class=" + chr(34) + c + chr(34) if c else ""} href="{DL + seq}" target="_blank" rel="noopener nofollow" '
-                    f'title="{E(name)} (한국교육과정평가원 공식 파일)">{E(lab)}</a>' for _, lab, c, name, seq in items)
+                    f'title="{E(name)} (한국교육과정평가원 공식 파일{" · 압축 안 PDF" if seq in SNHOST2 else ""})">{E(lab)}</a>'
+                    for _, lab, c, name, seq in items)
+    links += ''.join(solve_btn(x['area'], y, '%s 풀기' % e[1].split()[1], cls='omr-solve', pdf=DL + e[4])
+                     for e in extra if e[2] == '' and len(e[1].split()) > 1 and e[1].split()[1].endswith(('형', '계')))
     nm = E(x['area'])
     return (f'<div class="sn-f"><div class="sn-fl">{LY.file_icon(ext)}<a class="sn-n" href="{href}" target="_blank" rel="noopener nofollow" '
             f'title="{E(first[3])} (한국교육과정평가원 공식 파일)">{nm}</a>'

@@ -12,7 +12,14 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, 'data')
 SN = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('SN_DIR', '/home/claude/gichul-gong4/sn')
+SN2 = os.environ.get('SN2_DIR', '/home/claude/gichul-gong5/sn')
 K = json.load(open(os.path.join(D, 'kice.json'), encoding='utf-8'))
+# 문제지가 zip 으로만 올라온 행: host_sn_zips.py 가 압축 안 PDF를 gichul-gong5 에 올림 (키 = zipSeq, zipSeq_na, zipSeq_ans …)
+try:
+    HOST2 = json.load(open(os.path.join(D, 'sn_hosted2.json'), encoding='utf-8'))
+    SNZIP = json.load(open(os.path.join(D, 'sn_zip.json'), encoding='utf-8'))
+except Exception:
+    HOST2, SNZIP = {}, {}
 try:
     MANUAL = json.load(open(os.path.join(D, 'sn_keys_manual.json'), encoding='utf-8'))
 except Exception:
@@ -55,8 +62,12 @@ def label(fn):  # gen_exams.label 과 같은 판정(필요한 부분만)
     return kind + (' ' + var if var else '') + (' ' + side if side else ''), cls, var, side
 
 
+def fpath(seq):
+    return os.path.join(SN2 if seq in HOST2 else SN, seq + '.pdf')
+
+
 def ptext(seq, page=None):
-    p = os.path.join(SN, seq + '.pdf')
+    p = fpath(seq)
     args = ['pdftotext', '-layout'] + (['-f', str(page), '-l', str(page)] if page else []) + [p, '-']
     try:
         return subprocess.run(args, capture_output=True, text=True, timeout=60).stdout
@@ -65,7 +76,7 @@ def ptext(seq, page=None):
 
 
 def npages(seq):
-    out = subprocess.run(['pdfinfo', os.path.join(SN, seq + '.pdf')], capture_output=True, text=True).stdout
+    out = subprocess.run(['pdfinfo', fpath(seq)], capture_output=True, text=True).stdout
     m = re.search(r'Pages:\s+(\d+)', out)
     return int(m.group(1)) if m else 0
 
@@ -87,6 +98,8 @@ def parse_table(t):
     """쪽 글자 → 섹션 목록 [[(번호, 답), ...], ...] (열 순서대로 이어 붙여 번호가 끊기면 새 섹션). 실패면 None"""
     cols = {}
     for line in t.splitlines():
+        if '학년도' in line:  # 머리글(2014 학년도 …)
+            continue
         toks = re.sub(r'([①-⑤])\s*,\s*([①-⑤])', r'\1/\2', line.translate(FW)).split()
         if not toks or not toks[0].isdigit():
             continue
@@ -135,6 +148,26 @@ def build_key(secs, n, area, y):
     return None, ''
 
 
+OLD_EL = ['미분과 적분', '확률과 통계', '이산수학']
+
+
+def elective_key(t, n):
+    """2005~2011 수리 가형처럼 [ 공통 ] · [ 미분과 적분 ] · … 블록으로 나뉜 표 → 공통 + 첫 선택과목"""
+    parts = re.split(r'\[\s*([^\]\n]+?)\s*\]', t)
+    if len(parts) < 5 or re.sub(r'\s+', '', parts[1]) != '공통':
+        return None, ''
+    com = parse_table(parts[2])
+    el_name = re.sub(r'\s+', '', parts[3])
+    el = parse_table(parts[4])
+    if not com or not el:
+        return None, ''
+    allk = sorted(sum(com, []), key=lambda qa: qa[0]) + sorted(sum(el, []), key=lambda qa: qa[0])
+    if [q for q, _ in allk] != list(range(1, n + 1)):
+        return None, ''
+    name = next((e for e in OLD_EL if re.sub(r'\s+', '', e) == el_name), el_name)
+    return [a for _, a in allk], name
+
+
 def manual_key(aseq, var, side):
     """수동 표 → (토큰 목록('*'=단답형), 선택과목, 사용한 키)"""
     m = MANUAL.get(aseq) or {}
@@ -168,6 +201,7 @@ def text_circled(t):
 
 def main():
     have = set(f[:-4] for f in os.listdir(SN) if f.endswith('.pdf'))
+    have |= set(k for k in HOST2 if os.path.exists(fpath(k)))
     keys, meta, skipped, ptsd = {}, {}, [], {}
     order = {'': 0, 'a': 1, 'l': 2}
     for b in ('su', 'mo'):
@@ -176,16 +210,42 @@ def main():
             if not re.fullmatch(r'\d{4}', y) or int(y) < 2005 or mon not in ('수능', '6월', '9월') or not x['files']:
                 continue
             ns = omr_ns(area)
-            items = sorted(((order[c], lab, c, name, seq, var, side) for name, seq in x['files'] for lab, c, var, side in [label(name)]),
-                           key=lambda t: (t[0], '짝수' in t[1], t[1]))
+            items = []
+            for name, seq in x['files']:
+                if seq in SNZIP and seq in HOST2:
+                    # zip → 올린 PDF들 (첫 항목은 zip 자리 그대로, 나머지는 덧붙임)
+                    for i, e in enumerate(SNZIP[seq]):
+                        c = 'a' if e['kind'] == 'a' else ''
+                        items.append((order[c] + (0 if i == 0 else 0.5), e['label'], c, e['label'] + '.pdf', e['key'], e['var'], '홀수형'))
+                    continue
+                lab, c, var, side = label(name)
+                items.append((order[c], lab, c, name, seq, var, side))
+            items.sort(key=lambda t: (t[0], '짝수' in t[1], t[1]))
             first = next((t for t in items if t[2] == ''), items[0])
-            pseq, pname = first[4], first[3]
-            tag = '%s %s %s (%s)' % (y, mon, area, pname)
+            papers = [first] + [t for t in items if t[2] == '' and t is not first and t[4] in HOST2 and t[4] != first[4]]
             if ns is None:
                 continue
+            for first in papers:
+                one(first, items, y, mon, area, ns, have, keys, meta, skipped, ptsd)
+    json.dump(keys, open(os.path.join(D, 'sn_keys.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+    json.dump(ptsd, open(os.path.join(D, 'sn_pts.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+    json.dump(meta, open(os.path.join(D, 'sn_keys_meta.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    print('keys:', len(keys))
+    for k, v in sorted(meta.items(), key=lambda kv: (kv[1]['y'], kv[1]['mon'], kv[1]['area'], kv[1]['var'])):
+        print('  OK', v['y'], v['mon'], v['area'], v['var'], v['src'], v['elective'], 'sa=' + v['sa'], len(keys[k].split(',')) if ',' in keys[k] else len(keys[k]), k[:8] + k[32:])
+    print('skipped:', len(skipped))
+    for t, w in skipped:
+        print('  SKIP', t, '—', w)
+
+
+def one(first, items, y, mon, area, ns, have, keys, meta, skipped, ptsd):
+    if True:
+        if True:
+            pseq, pname = first[4], first[3]
+            tag = '%s %s %s (%s)' % (y, mon, area, pname)
             if pseq not in have or not pname.lower().endswith('.pdf'):
                 skipped.append((tag, '문제 PDF가 저장소에 없음(공식 zip 링크)'))
-                continue
+                return
             # 문제지 유형·홀짝 확인(문제지 1쪽 글자, 없으면 파일 이름)
             pt = ptext(pseq, 1)
             pvar = first[5]
@@ -199,7 +259,7 @@ def main():
             cands = [t for t in cands if t[2] == 'a' or t[4] in MANUAL or '정답' in re.sub(r'\s+', '', ptext(t[4], 1)[:400])]
             if not cands:
                 skipped.append((tag, '같은 행에 정답표 PDF가 없음(zip 등)'))
-                continue
+                return
             got = None
             why = '정답표에서 맞는 표를 못 찾음'
             for c in cands:
@@ -222,6 +282,8 @@ def main():
                     key, el = None, ''
                     for n in ns:
                         key, el = build_key(secs, n, area, y)
+                        if not key and '[' in t:
+                            key, el = elective_key(t, n)
                         if key:
                             break
                     if key:
@@ -245,19 +307,19 @@ def main():
                     why = '정답표가 그림/윤곽선이라 글자 없음, 수동 표 없음 (%s)' % aseq
             if not got:
                 skipped.append((tag, why))
-                continue
+                return
             key, el, aseq, pg, src = got
             pts = [a.split('@')[1] for a in key]
             key = [a.split('@')[0] for a in key]
             want = 50 if area.startswith('한국사') else 100
             if sum(map(int, pts)) != want:
                 skipped.append((tag, '배점 합계 %d ≠ %d (%s)' % (sum(map(int, pts)), want, aseq)))
-                continue
+                return
             sa = [i + 1 for i, a in enumerate(key) if a.endswith('*')]
             toks = [a.rstrip('*') for a in key]
             if not area.startswith(('수학', '수리')) and sa:
                 skipped.append((tag, '5지선다 과목인데 단답형 답이 섞임'))
-                continue
+                return
             keys[pseq] = ','.join(toks) if sa else ''.join(toks)
             ptsd[pseq] = ','.join(pts)
             rng = []
@@ -268,15 +330,6 @@ def main():
                     rng.append([q, q])
             meta[pseq] = {'y': y, 'mon': mon, 'area': area, 'var': pvar, 'side': pside, 'answer_seq': aseq, 'page': pg,
                           'src': src, 'elective': el, 'sa': ','.join('%d-%d' % (a, b) if a != b else str(a) for a, b in rng)}
-    json.dump(keys, open(os.path.join(D, 'sn_keys.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
-    json.dump(ptsd, open(os.path.join(D, 'sn_pts.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
-    json.dump(meta, open(os.path.join(D, 'sn_keys_meta.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
-    print('keys:', len(keys))
-    for k, v in sorted(meta.items(), key=lambda kv: (kv[1]['y'], kv[1]['mon'], kv[1]['area'], kv[1]['var'])):
-        print('  OK', v['y'], v['mon'], v['area'], v['var'], v['src'], v['elective'], 'sa=' + v['sa'], len(keys[k].split(',')) if ',' in keys[k] else len(keys[k]))
-    print('skipped:', len(skipped))
-    for t, w in skipped:
-        print('  SKIP', t, '—', w)
 
 
 if __name__ == '__main__':
