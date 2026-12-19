@@ -180,6 +180,12 @@ EXAMS = {
   'gukhoe9': dict(name='국회직 9급', long='국회사무처 9급 공개경쟁채용', il=[], org='국회사무처', repo='gichul-gong7', ico='국9', src='국회채용시스템 「자료실」'),
   'gukhoe8': dict(name='국회직 8급', long='국회사무처 8급 공개경쟁채용', il=[], org='국회사무처', repo='gichul-gong7', ico='국8', src='국회채용시스템 「자료실」'),
   'ipbeop': dict(name='입법고시 1차', long='국회 입법고시 제1차', il=[], org='국회사무처', repo='gichul-gong7', ico='입법', src='국회채용시스템 「자료실」'),
+  'police1': dict(gaan=1, name='경찰 순경 1차', long='경찰공무원(순경) 공개경쟁채용 1차', il=[], org='경찰청', repo='gichul-gong3', ico='경찰', src='사이버경찰청 채용 「필기시험 문제 및 가답안」'),
+  'police2': dict(gaan=1, name='경찰 순경 2차', long='경찰공무원(순경) 공개경쟁채용 2차', il=[], org='경찰청', repo='gichul-gong3', ico='경찰', src='사이버경찰청 채용 「필기시험 문제 및 가답안」'),
+  'police3': dict(gaan=1, name='경찰 순경 3차', long='경찰공무원(순경) 공개경쟁채용 3차', il=[], org='경찰청', repo='gichul-gong3', ico='경찰', src='사이버경찰청 채용 「필기시험 문제 및 가답안」'),
+  'gyeongwi': dict(gaan=1, name='경위 공채(간부후보)', long='경찰 경위 공개경쟁채용(경찰간부후보생)', il=[], org='경찰청', repo='gichul-gong3', ico='경위', src='사이버경찰청 채용 「필기시험 문제 및 가답안」'),
+  'policegc': dict(gaan=1, name='경찰특공대·경채(상반기)', long='경찰특공대·경력경쟁채용(상반기)', il=[], org='경찰청', repo='gichul-gong3', ico='경채', src='사이버경찰청 채용 「필기시험 문제 및 가답안」'),
+  'policegch': dict(gaan=1, name='경찰 경채(하반기)', long='경찰공무원 경력경쟁채용(하반기)', il=[], org='경찰청', repo='gichul-gong3', ico='경채', src='사이버경찰청 채용 「필기시험 문제 및 가답안」'),
 }
 
 
