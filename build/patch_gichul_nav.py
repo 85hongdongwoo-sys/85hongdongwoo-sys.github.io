@@ -9,7 +9,7 @@ import json, html, json, os, re, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
 
 # 회차(바로 풀기) 페이지 — fam: 같은 시험 묶음, cat: 분야, jik: 직렬, subs: 과목
-_GX = [('gukga9', '국가직 9급', '9급', '#5B5FA0'), ('jibang9', '지방직 9급', '지방', '#4A8577'), ('gyoyuk9', '교육청 9급', '교육', '#9A5A70'), ('gukga7', '국가직 7급', '7급', '#52689E'), ('jibang7', '지방직 7급', '지7', '#4F7A90'), ('jiyeok7', '지역인재 7급', '인7', '#5E6A90'), ('jiyeok9', '지역인재 9급', '인9', '#5E7A8A'), ('gisang9', '기상직 9급', '기상', '#4F7F8A'), ('ganho8', '간호 8급(지방)', '간호', '#8A6A80'), ('sabok9', '사회복지직 9급', '사복', '#6A7A60')]
+_GX = [('gukga9', '국가직 9급', '9급', '#5B5FA0'), ('jibang9', '지방직 9급', '지방', '#4A8577'), ('gyoyuk9', '교육청 9급', '교육', '#9A5A70'), ('gukga7', '국가직 7급', '7급', '#52689E'), ('jibang7', '지방직 7급', '지7', '#4F7A90'), ('jiyeok7', '지역인재 7급', '인7', '#5E6A90'), ('jiyeok9', '지역인재 9급', '인9', '#5E7A8A'), ('gisang9', '기상직 9급', '기상', '#4F7F8A'), ('ganho8', '간호 8급(지방)', '간호', '#8A6A80'), ('sabok9', '사회복지직 9급', '사복', '#6A7A60'), ('oegyo', '외교관후보자', '외교', '#5A6A9A'), ('mingan5', '5급 민간경력', '민5', '#6A6A98'), ('mingan7', '7급 민간경력', '민7', '#6A7898'), ('jibang9-gojol', '지방직 9급 고졸경채', '고졸', '#4E7F78'), ('seungjin5', '5급 일반승진', '승진', '#7A6A8A'), ('usuinjae', '우수인재 수습직원', '우수', '#5E7A8A')]
 def _subs(sl, y):
     try:
         return ' '.join(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gosi', 'ans', '%s_%d.json' % (sl, y)), encoding='utf-8'))['ans'])
@@ -59,9 +59,9 @@ ROWS = [
              ('경찰', 'police1', '경찰'), ('국가직 9급', 'gukga9', '국가직 9급'), ('국가직 7급', 'gukga7', '국가직 7급'), ('국가직 5급', 'gukga5', '5급'),
              ('외교관', 'oegyo', '외교관'), ('국회직', 'gukhoe', '국회'), ('군무원', 'gunmuwon', '군무원'), ('기상직', 'gisang9', '기상'), ('법원직', 'beobwon', '법원'),
              ('비상대비', 'bisang', '비상대비'), ('서울시', 'seoul', '서울시'), ('소방', 'sobang', '소방'), ('소방 승진', '', '소방 승진'), ('지방직 9급', 'jibang9', '지방직 9급'),
-             ('지방직 7급', 'jibang7', '지방직 7급'), ('교육청 9급', 'gyoyuk9', '교육청'), ('지역인재 7급', 'jiyeok7', '지역인재 7급'), ('지역인재 9급', 'jiyeok9', '지역인재 9급'),
+             ('지방직 7급', 'jibang7', '지방직 7급'), ('교육청 9급', 'gyoyuk9', '교육청'), ('지역인재 7급', 'jiyeok7', '지역인재 7급'), ('지역인재 9급', 'jiyeok9', '지역인재 9급'), ('지방 고졸경채', 'jibang9-gojol', '고졸'), ('5급 승진', 'seungjin5', '5급 일반승진'), ('우수인재', 'usuinjae', '우수인재'),
              ('해경', 'kcg', '해경'), ('간호직', 'ganho8', '간호'), ('계리직', 'gyeri', '계리직'), ('교정 승진', 'gyojeong', '교정 승진'),
-             ('근로감독·산업안전', 'geunro7', '근로감독'), ('민간경력', 'mingan5', '민간경력'), ('사복직(구)', 'sabok9', '사회복지직')]]),
+             ('근로감독·산업안전', 'geunro7', '근로감독'), ('5급 민간경력', 'mingan5', '민간경력'), ('7급 민간경력', 'mingan7', '민간경력'), ('사복직(구)', 'sabok9', '사회복지직')]]),
   ('자격증', [('감정평가사', K('감정평가사')), ('경비지도사', K('경비지도사')), ('공인중개사', '/ipsi/jagyeok-gichul.html'), ('관세사', K('관세사')), ('노무사', K('노무사')),
              ('법무사', K('법무사')), ('변리사', K('변리사')), ('변호사', K('변호사')), ('세무사', K('세무사')), ('행정사', K('행정사')), ('회계사', K('회계사')),
              ('LEET·PSAT', K('PSAT')), ('주택관리사', '/ipsi/jagyeok-gichul.html'), ('사회복지사1급', '/ipsi/jagyeok-gichul.html'), ('한능검', '/ipsi/hanneung-gichul.html')]),
@@ -172,6 +172,7 @@ html body .gl-chips button.on{background:#ECEDF4!important;border-color:#A3A6C0!
 html body a.gxc:hover,html body a.gxc.cur{border-color:#A3A6C0!important}a.gxc.cur{background:#F1F2F7!important}
 html body .gxmore a,html body details.gxd>summary:after{color:#5E6286!important}
 html body .gl-i i{background:#6E72A0!important}
+html body main h1{font-weight:600!important;letter-spacing:-.3px}html body main h1 b{font-weight:600!important}html body main h2{font-weight:600!important}html body main h3{font-weight:600!important}
 html body a.omr-solve,html body .omr-solve{background:#ECEDF4!important;color:#3E4260!important;border:1px solid #D6D8E5!important;box-shadow:none!important;font-weight:700!important}
 html body section#omr-dock{display:none!important}
 html body #tool a.btn:not(.omr-solve),html body #timer .btn,html body #timer button.on,html body #timer .on{background:#5E6286!important;border-color:#5E6286!important;color:#fff!important;box-shadow:none!important}
@@ -196,7 +197,7 @@ a.gxc:hover{border-color:#4A4FB8}a.gxc.cur{background:#EEF0FF;border-color:#4A4F
 a.gxc i{flex:none;width:38px;height:38px;border-radius:10px;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
 a.gxc span{min-width:0}a.gxc b{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}a.gxc small{display:block;font-size:12px;color:#4D5480;margin-top:2px}
 .gxts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.gxt{height:34px;padding:0 14px;border:1px solid #D3D6EC;border-radius:17px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:#1B1E3A}.gxt small{color:#4D5480}.gxt.on{background:#1B1E3A;border-color:#1B1E3A;color:#fff}.gxt.on small{color:#C9CDE6}
-.gxpg{display:flex;justify-content:center;gap:4px;margin:12px 0 2px}.gxpg:empty{display:none}.gxpg button{min-width:34px;height:34px;border:1px solid #D3D6EC;border-radius:8px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:#1B1E3A}.gxpg button.on{background:#4A4FB8;border-color:#4A4FB8;color:#fff;font-weight:800}
+.gxpg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:12px 0 2px}.gxpg:empty{display:none}.gxpg button{min-width:34px;height:34px;border:1px solid #D3D6EC;border-radius:8px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:#1B1E3A}.gxpg button.on{background:#4A4FB8;border-color:#4A4FB8;color:#fff;font-weight:800}
 .gxmore{margin:10px 0 0;font-size:14px}.gxmore a{color:#4A4FB8;font-weight:700}
 details.gxd{border:1px solid #E1E3F2;border-radius:16px;background:#fff;margin:16px 0;padding:0 16px}
 details.gxd>summary{cursor:pointer;list-style:none;padding:14px 0;font-size:16px;font-weight:800;color:#1B1E3A;display:flex;justify-content:space-between}details.gxd>summary::-webkit-details-marker{display:none}

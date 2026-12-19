@@ -119,6 +119,15 @@ EXAMS = {
                  ov='대학 졸업(예정)자 중 학교장 추천을 받은 사람이 보는 시험이에요. PSAT(언어논리·자료해석·상황판단, 영역마다 40문항·5지선다)와 헌법(25문항)을 봐요.'),
   'gisang9': dict(name='기상직 9급', long='기상직 9급 공개경쟁채용', il=[], org='인사혁신처', repo='gichul-gong2', ico='기상'),
   'ganho8': dict(name='간호 8급(지방)', long='지방공무원 간호 8급 공개경쟁임용', il=[], org='각 시·도', repo='gichul-gong2', ico='간호', pri=['간호관리', '지역사회간호', '국어', '영어', '한국사']),
+  'oegyo': dict(name='외교관후보자', long='외교관후보자 선발 제1차', il=[], org='인사혁신처', repo='gichul-gong3', ico='외교', pri=['헌법', '언어논리영역', '자료해석영역', '상황판단영역'],
+                ov='1차는 PSAT(언어논리·자료해석·상황판단, 영역마다 40문항·5지선다)와 헌법(25문항)이에요. 영어·한국사는 검정시험 성적으로 대신해요.'),
+  'mingan5': dict(name='5급 민간경력', long='5급 민간경력자 일괄채용', il=[], org='인사혁신처', repo='gichul-gong3', ico='민5', pri=['헌법', '언어논리영역', '자료해석영역', '상황판단영역'],
+                ov='1차 필기는 PSAT(언어논리·자료해석·상황판단, 영역마다 25문항 또는 40문항·5지선다)예요.'),
+  'mingan7': dict(name='7급 민간경력', long='7급 민간경력자 일괄채용', il=[], org='인사혁신처', repo='gichul-gong3', ico='민7', pri=['헌법', '언어논리영역', '자료해석영역', '상황판단영역'],
+                ov='1차 필기는 PSAT(언어논리·자료해석·상황판단, 5지선다)예요.'),
+  'jibang9-gojol': dict(name='지방직 9급 고졸경채', long='지방공무원 9급 고졸 경력경쟁임용(제2회)', il=[], org='각 시·도', repo='gichul-gong3', ico='고졸'),
+  'seungjin5': dict(name='5급 일반승진', long='국가공무원 5급 일반승진시험', il=[], org='인사혁신처', repo='gichul-gong3', ico='승진'),
+  'usuinjae': dict(name='우수인재 수습직원', long='우수인재 수습직원 선발', il=[], org='인사혁신처', repo='gichul-gong3', ico='우수', pri=['헌법', '언어논리영역', '자료해석영역', '상황판단영역']),
   'gukga7': dict(name='국가직 7급', long='국가공무원 7급 공개경쟁채용', il=[], org='인사혁신처', repo='gichul-gong2', ico='7급',
                 subj='헌법·행정법·행정학·경제학·국어·영어·한국사·세법·회계학 등',
                 pri=['헌법', '행정법', '행정학', '경제학', '국어(한문포함)', '영어', '한국사'],
@@ -175,7 +184,7 @@ def run(slug, years=None):
         aj = json.load(open(os.path.join(ROOT, 'data', 'gosi', 'ans', '%s_%d.json' % (slug, y)), encoding='utf-8'))
         if len(aj['ans']) < 1: continue
         row = dict(y=y, s=cat['years'][ys]['s'], bk=cat['years'][ys]['bk'] or ['-'])
-        P = build(y, row, aj['ans'], row['s'], aj['date'], aj.get('sizes', {}), aj.get('bk', {}))
+        P = build(y, row, aj['ans'], row['s'], (aj['date'] + '년' if str(aj['date']).isdigit() else aj['date']), aj.get('sizes', {}), aj.get('bk', {}))
         f = lambda t: (t.replace('국가공무원 9급 공개경쟁채용', E['long']).replace('국가공무원 9급 공채 필기시험', E['long'] + ' 필기시험').replace('인사혁신처 최종정답', '공식 최종정답' if E['org'] != '인사혁신처' else '인사혁신처 최종정답').replace('국가직 9급', E['name']).replace('gukga9', slug)
                        .replace('인사혁신처가 공개한 최종정답(이의제기 반영)', E['org'] + '가 공개한 최종정답(이의제기 반영)'))
         P = deep(P, f)
