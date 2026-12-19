@@ -5,6 +5,8 @@
 파일은 우리 서버에 두지 않고 평가원 공식 다운로드 주소로만 연결한다.
 사용: python3 build/exams/gen_exams.py _site"""
 import html, json, os, re, sys, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suneung_layout as LY
 
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,36 +40,36 @@ BODY_TOP = TPL[TPL.find('</head>'):TPL.find('<main')]
 FOOT = TPL[TPL.find('<footer', TPL.find('</main>')):]
 
 CSS = ('<style id="gc-css">'
-       '.gc-ans{background:#F3F8FF;border:1px solid #D6E6FD;border-radius:12px;padding:12px 14px;margin:12px 0 0;line-height:1.65;font-size:14.5px}'
+       '.gc-ans{background:#F4F4FA;border:1px solid #E1E3F2;border-radius:12px;padding:12px 14px;margin:12px 0 0;line-height:1.65;font-size:14.5px}'
        '.qg{border:1px solid var(--line-s,#E3E7EE);border-radius:12px;margin:0 0 8px;background:#fff}'
-       '.qg summary{cursor:pointer;padding:12px 14px;font-weight:800;color:var(--head,#111);font-size:15px;list-style-position:inside}'
+       '.qg summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--head,#111);font-size:15px;list-style-position:inside}'
        '.qg summary em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted,#5B6B82);margin-left:4px}'
        '.qa{list-style:none;margin:0;padding:0 10px 8px}'
        '.qa li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 4px;border-top:1px solid var(--line-s,#E3E7EE)}'
        '.qa li>div{min-width:0}.qa li b{font-size:14.5px;color:var(--head,#111);word-break:keep-all}'
        '.qa li small{display:block;font-size:12px;color:var(--muted,#5B6B82);margin-top:2px}'
        '.ql{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:0 1 auto}'
-       '.ql a{display:inline-block;padding:6px 10px;border-radius:8px;background:#EEF4FF;color:#1D4ED8;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}'
-       '.ql a.a{background:#FFF1E6;color:#B35C00}.ql a.l{background:#F1F3F5;color:#333}'
+       '.ql a{display:inline-block;padding:5px 9px;border-radius:7px;background:#ECEDF4;color:#3E4260;border:1px solid #D6D8E5;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}'
+       '.ql a.a{background:#EEEDF7;color:#4A4380}.ql a.l{background:#F3F4F8;color:#4D5480}'
        '.gy{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;list-style:none;margin:0;padding:0}'
        '.gy a{display:block;padding:12px;border:1px solid var(--line-s,#E3E7EE);border-radius:12px;text-decoration:none;color:inherit;background:#fff}'
-       '.gy a b{display:block;font-size:16px;color:var(--head,#111)}.gy a span{font-size:12.5px;color:var(--muted,#5B6B82)}'
+       '.gy a b{display:block;font-size:16px;font-weight:700;color:var(--head,#111)}.gy a span{font-size:12.5px;color:var(--muted,#5B6B82);word-break:keep-all}'
        '.gc-t{width:100%;border-collapse:collapse;font-size:14px}.gc-t th,.gc-t td{padding:8px 6px;border-bottom:1px solid var(--line-s,#E3E7EE);text-align:left;vertical-align:top}'
-       '.gc-t th{white-space:nowrap;color:var(--muted,#5B6B82);font-weight:700}.gc-t td.n{text-align:right;white-space:nowrap}'
+       '.gc-t th{white-space:nowrap;color:var(--muted,#5B6B82);font-weight:600}.gc-t a{color:#3E4290}.gc-t td.n{text-align:right;white-space:nowrap}'
        '.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0 0 6px}'
        '.gd>div{border:1px solid var(--line-s,#E3E7EE);border-radius:12px;padding:8px 10px;background:#fff;min-width:0}'
        '.gd h3{margin:2px 0 6px;font-size:15px;color:var(--head,#111)}'
        '.gt{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.gt th,.gt td{padding:5px 4px;border-bottom:1px solid var(--line-s,#E3E7EE);text-align:right;white-space:nowrap}'
-       '.gt th:first-child,.gt td:first-child{text-align:left}.gt thead th{color:var(--muted,#5B6B82);font-weight:700;font-size:12.5px}.gt td.c{font-weight:800;color:#1D4ED8}'
+       '.gt th:first-child,.gt td:first-child{text-align:left}.gt thead th{color:var(--muted,#5B6B82);font-weight:700;font-size:12.5px}.gt td.c{font-weight:700;color:#4A4FB8}'
        '.gw{overflow-x:auto;-webkit-overflow-scrolling:touch}.gw .gt td:first-child{white-space:normal;word-break:keep-all;min-width:84px}'
        '.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:0 0 12px}'
        '.tm button{padding:10px 8px;border:1px solid var(--line-s,#E3E7EE);border-radius:10px;background:#fff;font:inherit;font-size:14px;cursor:pointer}'
-       '.tm button[aria-pressed=true]{background:#1D4ED8;color:#fff;border-color:#1D4ED8}'
-       '.tm-o{text-align:center;padding:16px;border-radius:14px;background:#F8FAFC;border:1px solid var(--line-s,#E3E7EE)}'
-       '.tm-o b{display:block;font-size:44px;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#111}'
+       '.tm button[aria-pressed=true]{background:#5E6286;color:#fff;border-color:#5E6286}'
+       '.tm-o{text-align:center;padding:16px;border-radius:14px;background:#F6F6FB;border:1px solid var(--line-s,#E3E7EE)}'
+       '.tm-o b{display:block;font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#1B1E3A}'
        '.tm-o span{font-size:13px;color:var(--muted,#5B6B82)}.tm-c{display:flex;gap:8px;justify-content:center;margin-top:10px}'
-       '.tm-c button{padding:9px 18px;border-radius:10px;border:0;background:#1D4ED8;color:#fff;font:inherit;font-weight:700;cursor:pointer}'
-       '.tm-c button+button{background:#E9ECEF;color:#333}'
+       '.tm-c button{padding:8px 16px;border-radius:10px;border:1px solid #5E6286;background:#5E6286;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}'
+       '.tm-c button+button{background:#ECEDF4;color:#3E4260;border-color:#D6D8E5}'
        '.gc-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.gc-nav a{font-weight:700}'
        '.gc-src{font-size:12.5px;color:var(--muted,#5B6B82);line-height:1.6}'
        '@media(max-width:640px){.qa li{flex-direction:column;align-items:stretch}.ql{justify-content:flex-start}.tm-o b{font-size:38px}'
@@ -138,9 +140,9 @@ def head(title, desc, url, ld):
     return h + CSS + lds
 
 
-def page(path, title, desc, main, ld, extra_js=''):
+def page(path, title, desc, main, ld, extra_js='', css=''):
     url = SITE + path
-    s = head(title, desc, url, ld) + BODY_TOP + '<main class="wrap wide">' + main + '</main>' + extra_js + FOOT
+    s = head(title, desc, url, ld) + css + BODY_TOP + '<main class="wrap wide">' + main + '</main>' + extra_js + FOOT
     out = os.path.join(root, path.lstrip('/') + ('index.html' if path.endswith('/') else ''))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(s)
@@ -175,7 +177,7 @@ def label(fn):
         if re.search(pat, n):
             var = lab
             break
-    side = '짝수형' if '짝수' in n else ''
+    side = '짝수형' if '짝수' in n else ('홀수형' if '홀수' in n else '')
     if '듣기' in n or '음원' in n or 'MP3' in n.upper():
         if '대본' in n:
             return '듣기 대본', 'l'
@@ -204,23 +206,45 @@ def file_links(files, area='', y=''):
                    f'title="{E(name)} (한국교육과정평가원 공식 파일)">{E(lab)}</a>')
     # '풀기' 버튼 — 문제 링크 바로 뒤에. OMR을 과목 설정으로 열고, 받은 PDF를 열어 풀기
     if area:
-        _n, _c, _t = omr_preset(area)
-        _data = 'data-c="%d"' % _c
-        if _n:
-            _data += ' data-n="%d" data-t="%d"' % (_n, _t)
-        _data += ' data-name="%s"' % E((str(y) + ' ' + sname(area)).strip())
-        if area.startswith('수학'):
-            try:
-                _yy = int(y)
-            except Exception:
-                _yy = 0
-            if _yy >= 2022:
-                _data += ' data-sa="16-22,29-30"'
-            elif _yy >= 2014:
-                _data += ' data-sa="22-30"'
-        _solve = '<a class="btn omr-solve" %s title="OMR로 풀고 채점">풀기</a>' % _data
-        out.insert(1 if len(out) > 1 else len(out), _solve)
+        out.insert(1 if len(out) > 1 else len(out), solve_btn(area, y, '풀기'))
     return '<span class="ql">' + ''.join(out) + '</span>'
+
+
+def solve_btn(area, y, text='▶ 바로 풀기', cls='btn omr-solve'):
+    """과목 OMR 프리셋(.omr-solve) — data-n/c/t/name/sa 는 patch_gichul_nav 의 새 창 풀기가 그대로 읽는다."""
+    _n, _c, _t = omr_preset(area)
+    _data = 'data-c="%d"' % _c
+    if _n:
+        _data += ' data-n="%d" data-t="%d"' % (_n, _t)
+    _data += ' data-name="%s"' % E((str(y) + ' ' + sname(area)).strip())
+    if area.startswith('수학'):
+        try:
+            _yy = int(y)
+        except Exception:
+            _yy = 0
+        if _yy >= 2022:
+            _data += ' data-sa="16-22,29-30"'
+        elif _yy >= 2014:
+            _data += ' data-sa="22-30"'
+    return '<a class="%s" %s title="OMR로 풀고 채점">%s</a>' % (cls, _data, text)
+
+
+def file_row(x, y):
+    """3단계 파일 목록 한 줄: 아이콘 + 영역 이름(문제 파일) + 받기 + ▶ 바로 풀기 / 게시일·조회 / 문제·정답·듣기 작은 버튼"""
+    order = {'': 0, 'a': 1, 'l': 2}
+    items = sorted(((order[c], lab, c, name, seq) for name, seq in x['files'] for lab, c in [label(name)]), key=lambda t: (t[0], '짝수' in t[1], t[1]))
+    first = next((t for t in items if t[2] == ''), items[0])
+    ext = first[3].rsplit('.', 1)[-1].lower() if '.' in first[3] else 'pdf'
+    href = DL + first[4]
+    links = ''.join(f'<a{" class=" + chr(34) + c + chr(34) if c else ""} href="{DL}{seq}" target="_blank" rel="noopener nofollow" '
+                    f'title="{E(name)} (한국교육과정평가원 공식 파일)">{E(lab)}</a>' for _, lab, c, name, seq in items)
+    nm = E(x['area'])
+    return (f'<div class="sn-f"><div class="sn-fl">{LY.file_icon(ext)}<a class="sn-n" href="{href}" target="_blank" rel="noopener nofollow" '
+            f'title="{E(first[3])} (한국교육과정평가원 공식 파일)">{nm}</a>'
+            f'<a class="sn-dl" href="{href}" target="_blank" rel="noopener nofollow" aria-label="{nm} 문제 받기">{LY.DLI}</a>'
+            f'{solve_btn(x["area"], y)}</div>'
+            f'<p class="sn-m">평가원 게시 {fmt_date(x["date"])} · 조회 {man(x["views"])}회</p>'
+            f'<div class="sn-l">{links}</div></div>')
 
 
 AREA_ORDER = ['국어', '언어', '수학', '수리', '영어', '외국어', '한국사', '사회탐구', '과학탐구', '직업탐구', '제2외국어/한문']
@@ -389,17 +413,28 @@ def year_page(y, items, ys):
             (f'평가원 채점 결과 등급컷(등급 구분 표준점수·비율)도 표로 정리했어요. {gsum} ' if gsec else '') +
             f'한국교육과정평가원 공식 다운로드로 바로 연결되고, 실제 시험 시간 타이머와 그해 시험 체제({era_t}) 설명을 함께 담았어요.')
     cr, crld = crumb(('수능·모의평가 기출', '/ipsi/gichul/'), (f'{y}학년도', ''))
-    secs = [cdn_su] if cdn_su else []
+    # 시험마다 카드 하나(공무원 회차 페이지의 파일 목록과 같은 모양). 마지막 카드가 id="tool" — patch_gichul_nav 가 그 뒤에 좋아요·공유 줄을 붙인다
+    ANC = {'수능': 'su', '9월': 'm9', '6월': 'm6'}
+    exams = []   # (anchor, h2, note, body, src)
+    if cdn_su:
+        exams.append(('su', f'{y}학년도 대학수학능력시험 <span>({yi - 1}년 11월 시행)</span>',
+                      '수능 당일 평가원이 공식 사이트에 올린 문제지·정답 파일이에요. 평가원 기출 게시판에 정리되면 영역별 목록으로 바뀌어요.', cdn_su, ''))
     for m in mons:
         g = sorted(groups[m], key=lambda x: (AREA_ORDER.index(x['area']) if x['area'] in AREA_ORDER else 99, -x['views']))
-        lis = []
-        for x in g:
-            sub = f'평가원 게시 {fmt_date(x["date"])} · 조회 {man(x["views"])}회'
-            lis.append(f'<li><div><b>{E(x["area"])}</b><small>{sub}</small></div>{file_links(x["files"], x["area"], y)}</li>')
-        nm = MON_NAME.get(m, m)
         board = BOARD['su' if m == '수능' else 'mo']
-        secs.append(f'<details class="qg"{" open" if m == mons[0] else ""}><summary>{y}학년도 {nm} <em>{len(g)}개 영역</em></summary>'
-                    f'<ul class="qa">{"".join(lis)}</ul><p class="gc-src" style="margin:0 14px 10px">출처: <a href="{board}" target="_blank" rel="noopener nofollow">한국교육과정평가원 기출문제 게시판</a></p></details>')
+        mm = {'수능': 11, '9월': 9, '6월': 6}.get(m)
+        nm = '대학수학능력시험' if m == '수능' else MON_NAME.get(m, m)
+        exams.append((ANC.get(m, 'x' + m), f'{y}학년도 {nm}' + (f' <span>({yi - 1}년 {mm}월 시행)</span>' if mm else ''),
+                      f'{len(g)}개 영역 문제지와 정답표예요. 영역 이름을 누르면 평가원 공식 파일이 열리고, <b>▶ 바로 풀기</b>를 누르면 새 창에서 OMR로 풀고 채점해요.',
+                      '<div class="sn-box">' + ''.join(file_row(x, y) for x in g) + '</div>',
+                      f'<p class="sn-src">출처: <a href="{board}" target="_blank" rel="noopener nofollow">한국교육과정평가원 기출문제 게시판</a> · '
+                      f'파일은 홍라이프 서버에 없고 평가원 공식 주소로 열려요(마지막 확인 {fmt_date(CHECKED)}). 문제지 저작권은 한국교육과정평가원에 있어요.</p>'))
+    cards = []
+    for k, (anc, h2, note, body, src) in enumerate(exams):
+        last = k == len(exams) - 1
+        cards.append((f'<section class="card sn-ex tool" id="tool"><span class="sn-anc" id="{anc}"></span>' if last else f'<section class="card sn-ex" id="{anc}">')
+                     + f'<h2>{h2}</h2><p class="sn-note">{note}</p>{body}{src}</section>')
+    jump = ''.join(f'<a href="#{anc}">{re.sub(r"<span>.*?</span>", "", h2).replace(y + "학년도 ", "").replace("대학수학능력시험", "수능").replace("모의평가", "모평").strip()}</a>' for anc, h2, *_ in exams)
     lead = (f'{y}학년도 ' + ('대학수학능력시험(수능)과 ' if has_su or cdn_su else '') + '6월·9월 모의평가의 문제지 PDF와 정답표 PDF를 영역별로 모았어요. '
             '버튼을 누르면 한국교육과정평가원 공식 PDF 파일이 바로 열려요.')
     ans = (f'<b>{y}학년도 수능</b>은 {yi - 1}년 11월에 치러졌고, 평가원은 {su_date}에 문제지와 정답표를 공개했어요. '
@@ -433,11 +468,11 @@ def year_page(y, items, ys):
           *gqa,
           ('수능 시험 시간은 과목별로 얼마인가요?',
            '현행 수능은 국어 80분, 수학 100분, 영어 70분, 한국사 30분, 탐구 과목당 30분, 제2외국어/한문 40분이에요.')]
-    main = (f'<header class="top hub">{cr}<h1>{E(title.split(" (")[0])}</h1><p class="lead">{lead}</p>'
-            f'<p class="gc-ans">{ans}</p></header>'
-            f'<section class="card"><h2>{y}학년도 문제지·정답표</h2>{"".join(secs)}'
-            f'<p class="gc-src">파일은 홍라이프 서버에 없고 평가원 공식 주소로 열려요. 마지막 확인: {fmt_date(CHECKED)}. '
-            f'문제지 저작권은 한국교육과정평가원에 있어요.</p></section>' + OMR_DOCK + gsec +
+    h1 = E(title.split(' 기출문제')[0]) + ' <b>기출문제</b>'
+    jump += ('<a href="#grade">등급컷</a>' if gsec else '') + '<a href="#timer">실전 타이머</a>'
+    main = (f'<header class="top">{cr}<h1>{h1}</h1><p class="lead">{lead}</p><nav class="sn-jump" aria-label="바로 가기">{jump}</nav></header>'
+            + ''.join(cards) + OMR_DOCK +
+            f'<section class="card"><h2>{y}학년도 수능·모의평가 한눈에 보기</h2><p class="sn-sum">{ans}</p></section>' + gsec +
             f'<section class="card"><h2>{y}학년도 시험 체제: {E(era_t)}</h2><p>{era_d}</p></section>'
             + TIMER_HTML + how + faq_html(qa) +
             f'<section class="card">{nav}</section>'
@@ -448,7 +483,7 @@ def year_page(y, items, ys):
     ld = [crld, faq_ld(qa), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": SITE + path,
                              "description": desc, "inLanguage": "ko",
                              "isBasedOn": {"@type": "WebSite", "name": "한국교육과정평가원 대학수학능력시험", "url": "https://www.suneung.re.kr/"}}]
-    return page(path, title + ' | 홍라이프 도구', desc, main, ld, TIMER_JS + OMR_DOCK_JS)
+    return page(path, title + ' | 홍라이프 도구', desc, main, ld, TIMER_JS + OMR_DOCK_JS, LY.YEAR_CSS)
 
 
 def hub_page(ys, years, allp):
@@ -469,7 +504,7 @@ def hub_page(ys, years, allp):
         cards.append(f'<li><a href="/ipsi/gichul/suneung-{y}.html"><b>{y}학년도</b><span>{" · ".join("수능" if m == "수능" else (m + " 모평" if m in ("6월", "9월") else m) for m in ms)}</span></a></li>')
     allp = [x for v in years.values() for x in v]
     top = sorted(allp, key=lambda x: -x['views'])[:15]
-    rows = ''.join(f'<tr><td>{i + 1}</td><td><a href="/ipsi/gichul/suneung-{x["y"]}.html">{x["y"]}학년도 {E(MON_NAME.get(x["mon"], x["mon"]).replace("대학수학능력시험(본 시험)", "수능"))} {E(x["area"])}</a></td><td class="n">{x["views"]:,}회</td></tr>'
+    rows = ''.join(f'<tr><td>{i + 1}</td><td><a href="/ipsi/gichul/suneung-{x["y"]}.html#{ {"수능": "su", "9월": "m9", "6월": "m6"}.get(x["mon"], "")}">{x["y"]}학년도 {E(MON_NAME.get(x["mon"], x["mon"]).replace("대학수학능력시험(본 시험)", "수능"))} {E(x["area"])}</a></td><td class="n">{x["views"]:,}회</td></tr>'
                    for i, x in enumerate(top))
     su_v = sum(x['views'] for x in allp if x['b'] == 'su')
     mo_v = sum(x['views'] for x in allp if x['b'] == 'mo')
@@ -485,9 +520,47 @@ def hub_page(ys, years, allp):
            '개인 공부를 위해 내려받아 인쇄해 푸는 것은 괜찮아요. 다만 저작권은 평가원에 있으니 다른 사람에게 배포하거나 판매하면 안 돼요.'),
           ('파일이 안 열려요.',
            '탐구·제2외국어처럼 과목이 많은 영역은 ZIP 압축 파일이라 압축을 풀어야 PDF가 보여요. 휴대폰에서는 파일 앱의 압축 풀기 기능을 쓰면 돼요. 그래도 안 되면 평가원 게시판에서 직접 받아 보세요.')]
-    main = (f'<header class="top hub">{cr}<h1>수능·모의평가 기출문제 PDF 전체</h1>'
-            '<p class="lead">수능과 6월·9월 모의평가 기출문제 PDF·정답표 PDF·영어 듣기 파일을 학년도별로 정리했어요. 학년도를 고르면 영역별 공식 파일 버튼이 나와요.</p>'
-            f'<p class="gc-ans">{ans}</p></header>'
+    # 2단계 목록 (공무원 기출 목록과 같은 구성): 시험별·과목별·연도별 탭 + 칩, 30줄씩 넘김. 줄은 HTML에 모두 넣고(검색 노출) 스크립트로 거른다
+    EK = {'수능': ('su', '수능', '#5B5FA0'), '9월': ('m9', '9월', '#52689E'), '6월': ('m6', '6월', '#6E68A0')}
+    def sgrp(a):
+        if a.startswith(('국어', '언어')): return '국어'
+        if a.startswith(('수학', '수리')): return '수학'
+        if a.startswith(('영어', '외국어')): return '영어'
+        if a.startswith('한국사'): return '한국사'
+        if '탐구' in a: return '탐구'
+        return '제2외국어'
+    lrows = []
+    for y in ys:
+        it = years[y]
+        ms = {x['mon'] for x in it}
+        if '수능' not in ms:
+            try:
+                if 'cdn.kice.re.kr' in open(os.path.join(root, 'ipsi', f'suneung-{y}.html'), encoding='utf-8').read():
+                    lrows.append(f'<a class="gl-i" href="/ipsi/gichul/suneung-{y}.html#su" data-y="{y}" data-e="su" data-s="전체"><i style="background:#5B5FA0">수능</i>'
+                                 f'<span><b>{y}학년도 수능 전 영역 문제·정답</b><small>평가원 공식 파일 · 수능 당일 공개</small></span></a>')
+            except Exception:
+                pass
+        for x in sorted(it, key=lambda x: (MON_ORDER.get(x['mon'], 9), AREA_ORDER.index(x['area']) if x['area'] in AREA_ORDER else 99)):
+            ek, ic, col = EK.get(x['mon'], ('x', x['mon'], '#6E72A0'))
+            ex = '수능' if x['mon'] == '수능' else MON_NAME.get(x['mon'], x['mon'])
+            go = ' <em>▶ 바로 풀기</em>' if omr_preset(x['area'])[0] else ''
+            lrows.append(f'<a class="gl-i" href="/ipsi/gichul/suneung-{y}.html#{ek}" data-y="{y}" data-e="{ek}" data-s="{sgrp(x["area"])}"><i style="background:{col}">{ic}</i>'
+                         f'<span><b>{y}학년도 {E(ex)} {E(x["area"])} 문제·정답</b>{go}<small>평가원 게시 {E(x["date"][:10].replace("-", "."))}. · 조회 {man(x["views"])}회</small></span></a>')
+    chips = lambda m, items: (f'<div class="gl-chips" data-m="{m}"{"" if m == "e" else " hidden"}>' +
+                              ''.join(f'<button type="button" data-v="{v}"{" class=on" if not v else ""}>{n}</button>' for n, v in items) + '</div>')
+    tool = ('<section class="card tool" id="tool">'
+            f'<div class="gl-hd"><b>수능·모의평가</b><span>· {lo}~{hi}학년도 · 문제·정답 · 바로 풀기</span></div>'
+            '<div class="gl-tabs"><button type="button" class="on" data-m="e">시험별</button><button type="button" data-m="s">과목별</button>'
+            f'<button type="button" data-m="y">연도별</button><span class="gl-st">{len(lrows)}개 · 최신순</span></div>'
+            + chips('e', [('전체', ''), ('수능', 'su'), ('9월 모평', 'm9'), ('6월 모평', 'm6')])
+            + chips('s', [('전체', ''), ('국어', '국어'), ('수학', '수학'), ('영어', '영어'), ('한국사', '한국사'), ('탐구', '탐구'), ('제2외국어', '제2외국어')])
+            + chips('y', [('전체', '')] + [(f'{y}', y) for y in ys])
+            + '<div class="gl-list">' + ''.join(lrows) + '</div><p class="gl-none" hidden>조건에 맞는 기출이 없어요.</p><div class="gl-pg"></div>'
+            '<p class="note">줄을 누르면 그 학년도 페이지에서 영역별 평가원 공식 문제지·정답표가 열려요. <b>▶ 바로 풀기</b>는 국어·수학·영어·한국사처럼 문항 수가 정해진 영역을 OMR로 바로 풀고 채점할 수 있다는 표시예요.</p></section>')
+    main = (f'<header class="top">{cr}<h1>수능·모의평가 <b>기출</b></h1>'
+            '<p class="lead">수능과 6월·9월 모의평가 기출문제 PDF·정답표 PDF·영어 듣기 파일을 시험·과목·학년도별로 정리했어요. 줄을 누르면 평가원 공식 파일과 ▶ 바로 풀기가 나와요.</p></header>'
+            + tool +
+            f'<section class="card"><h2>수능·모의평가 기출 한눈에 보기</h2><p class="sn-sum">{ans}</p></section>'
             f'<section class="card"><h2>학년도별 기출 ({len(ys)}개 학년도)</h2><ul class="gy">{"".join(cards)}</ul></section>'
             f'<section class="card"><h2>가장 많이 본 기출 TOP 15</h2><p class="gc-src" style="margin:0 0 8px">평가원 기출문제 게시판의 게시글 조회수 기준이에요 ({fmt_date(CHECKED)}).</p>'
             f'<div style="overflow-x:auto"><table class="gc-t"><thead><tr><th>순위</th><th>시험</th><th style="text-align:right">조회</th></tr></thead><tbody>{rows}</tbody></table></div></section>'
@@ -502,7 +575,7 @@ def hub_page(ys, years, allp):
     ld = [crld, faq_ld(qa), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": SITE + path,
                              "description": desc, "inLanguage": "ko",
                              "hasPart": [{"@type": "WebPage", "url": f"{SITE}/ipsi/gichul/suneung-{y}.html", "name": f"{y}학년도 수능·모의평가 기출"} for y in ys]}]
-    return page(path, title + ' | 홍라이프 도구', desc, main, ld, TIMER_JS)
+    return page(path, title + ' | 홍라이프 도구', desc, main, ld, TIMER_JS + LY.LIST_JS, LY.LIST_CSS)
 
 
 # ── /ipsi/ 허브: '입시·시험' + 시험별 섹션
