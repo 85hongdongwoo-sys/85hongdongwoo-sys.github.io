@@ -28,10 +28,10 @@ ROUNDS = [dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam=_nm, cat='공무원', j
 ]
 # 바로 풀기가 있는 다른 기출 모음 페이지 (첫 화면 목록용)
 MORE = [
-  dict(url='/ipsi/hanneung-gichul.html', cat='자격증', title='한국사능력검정시험 심화 44~81회 문제·정답', date='공식 정답', ico='한능', col='#2F8F72', y=2026),
-  dict(url='/ipsi/gumjeong-gichul.html', cat='대입', title='검정고시 고졸·중졸·초졸 문제·정답', date='공식 정답', ico='검정', col='#C2603A', y=2026),
-  dict(url='/ipsi/jagyeok-gichul.html', cat='자격증', title='공인중개사·주택관리사·사회복지사1급 문제·정답', date='공식 정답', ico='자격', col='#6E62B6', y=2026),
-  dict(url='/ipsi/gichul/', cat='대입', title='수능·모의평가 기출 전체 (2005~2027학년도)', date='평가원 공식', ico='수능', col='#1B1E3A', y=2027),
+  dict(url='/ipsi/hanneung-gichul.html', cat='자격증', title='한국사능력검정시험 심화 44~81회 문제·정답', date='공식 정답', ico='한능', col='#4A8577', y=2026),
+  dict(url='/ipsi/gumjeong-gichul.html', cat='대입', title='검정고시 고졸·중졸·초졸 문제·정답', date='공식 정답', ico='검정', col='#8A6A5E', y=2026),
+  dict(url='/ipsi/jagyeok-gichul.html', cat='자격증', title='공인중개사·주택관리사·사회복지사1급 문제·정답', date='공식 정답', ico='자격', col='#6E68A0', y=2026),
+  dict(url='/ipsi/gichul/', cat='대입', title='수능·모의평가 기출 전체 (2005~2027학년도)', date='평가원 공식', ico='수능', col='#4E5370', y=2027),
 ]
 def K(w):
     return '/ipsi/?k=%s#gx-list' % w
@@ -124,17 +124,17 @@ def _card(x, cur=False):
         ' cur' if cur else '', x['url'], x.get('col', '#4A4FB8'), x.get('ico', ''), x['title'], x.get('date', ''), ' · 지금 보는 회차' if cur else '')
 
 
-def bottom(r):
-    fam = sorted([x for x in ROUNDS if x['fam'] == r['fam']], key=lambda x: -x['y'])
-    same = ''.join(_card(x, x['url'] == r['url']) for x in fam)
-    tabs = [('공무원', [x for x in ROUNDS if x['cat'] == '공무원' and x['fam'] != r['fam']]), ('대입', [x for x in MORE if x['cat'] == '대입']),
-            ('자격증', [x for x in MORE if x['cat'] == '자격증'])]
+def bottom(r, same_cards=None, same_title=None):
+    fam = sorted([x for x in ROUNDS if x['fam'] == r.get('fam')], key=lambda x: -x['y'])
+    same = same_cards if same_cards is not None else ''.join(_card(x, x['url'] == r['url']) for x in fam)
+    tabs = [('공무원', [x for x in ROUNDS if x['cat'] == '공무원' and x['fam'] != r.get('fam')]), ('대입', [x for x in MORE if x['cat'] == '대입' and x['url'] != r['url']]),
+            ('자격증', [x for x in MORE if x['cat'] == '자격증' and x['url'] != r['url']])]
     tabs = [(n, it) for n, it in tabs if it]
     th = ''.join('<button type="button" class="gxt%s" data-t="%d">%s <small>%d</small></button>' % (' on' if i == 0 else '', i, n, len(it)) for i, (n, it) in enumerate(tabs))
     tb = ''.join('<div class="gxl" data-t="%d"%s>%s</div>' % (i, '' if i == 0 else ' hidden', ''.join(_card(x) for x in it)) for i, (n, it) in enumerate(tabs))
-    return ('<section class="gxa gxs" id="gxa"><h2>%s 다른 연도</h2><div class="gxl gxl-p" data-per="6">%s</div><div class="gxpg"></div></section>'
-            '<section class="gxa gxs"><h2>전체 기출 목록</h2><div class="gxts">%s</div>%s<div class="gxpg"></div>'
-            '<p class="gxmore"><a href="/ipsi/">기출 첫 화면에서 더 보기 →</a></p></section>') % (r['fam'], same, th, tb)
+    top = ('<section class="gxa gxs" id="gxa"><h2>%s</h2><div class="gxl gxl-p" data-per="6">%s</div><div class="gxpg"></div></section>' % (same_title or r.get('fam', '') + ' 다른 연도', same)) if same else ''
+    return top + ('<section class="gxa gxs"%s><h2>전체 기출 목록</h2>' % ('' if same else ' id="gxa"')) + ('<div class="gxts">%s</div>%s<div class="gxpg"></div>'
+            '<p class="gxmore"><a href="/ipsi/">기출 첫 화면에서 더 보기 →</a></p></section>') % (th, tb)
 
 
 
@@ -158,6 +158,10 @@ html body .gl-chips button.on{background:#ECEDF4!important;border-color:#A3A6C0!
 html body a.gxc:hover,html body a.gxc.cur{border-color:#A3A6C0!important}a.gxc.cur{background:#F1F2F7!important}
 html body .gxmore a,html body details.gxd>summary:after{color:#5E6286!important}
 html body .gl-i i{background:#6E72A0!important}
+html body a.omr-solve,html body .omr-solve{background:#ECEDF4!important;color:#3E4260!important;border:1px solid #D6D8E5!important;box-shadow:none!important;font-weight:700!important}
+html body section#omr-dock{display:none!important}
+html body #tool a.btn:not(.omr-solve),html body #timer .btn,html body #timer button.on,html body #timer .on{background:#5E6286!important;border-color:#5E6286!important;color:#fff!important;box-shadow:none!important}
+html body #tool a.btn:not(.omr-solve){min-height:38px!important;font-size:14px!important;padding:0 14px!important}
 html body .gx-map h3,html body .gx-map .gx-bh h3{color:#fff!important}
 html body .gx-map .gx-ssel{width:auto!important;max-width:100%;display:inline-block;height:32px!important;min-height:32px!important;padding:0 30px 0 12px!important;background-color:#33384F!important;color:#fff!important;border:1px solid #4A4E6A!important;border-radius:16px!important;font-size:13px!important;margin:0 0 0 4px!important}
 </style>"""
@@ -187,6 +191,10 @@ details.gxd>section{border:0!important;box-shadow:none!important;padding:0 0 10p
 footer.hl-by{font-size:12.5px!important;padding:8px 0!important;margin:8px 0!important;background:none!important;border:0!important;box-shadow:none!important}
 footer.hl-by *{font-size:12.5px!important;margin:0!important}footer.hl-by img,footer.hl-by svg{width:18px!important;height:18px!important;display:inline!important;vertical-align:middle}
 </style>"""
+
+NEWWIN = r"""<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.omr-solve');if(!a)return;e.preventDefault();e.stopImmediatePropagation();
+var p=new URLSearchParams();p.set('embed','1');['n','c','t','key','name','pdf','secs'].forEach(function(k){if(a.dataset[k])p.set(k,a.dataset[k])});
+var u='/ipsi/omr.html?'+p.toString(),w=window.open(u,'sgsolve','width='+Math.min(1400,screen.availWidth)+',height='+screen.availHeight);if(!w)location.href=u;else try{w.focus()}catch(_){}},true);</script>"""
 
 RJS = r"""<script>(function(){
 var T=document.querySelector('.gxk-t'),U=location.origin+location.pathname,TI=document.title.replace(/\s*[|·-]\s*홍라이프.*$/,'');
@@ -329,6 +337,31 @@ for dp, _, fs in os.walk(base):
                 k = s.rfind('</main>')
             s = s[:k] + bottom(r) + s[k:]
             s = s.replace('</head>', RCSS + '</head>', 1).replace('</body>', RJS + '</body>', 1)
+        mo = next((x for x in MORE if x['url'] == url), None)
+        if not r and 'id="gxa"' not in s and (mo or re.match(r'/ipsi/gichul/suneung-\d{4}\.html$', url)) and 'omr-solve' in s:
+            s = re.sub(r'<nav class="card hl-toc".*?</nav>\s*', '', s, flags=re.S)
+            s = re.sub(r'<section class="card rel">.*?</section>\s*', '', s, flags=re.S)
+            s = re.sub(r'<section class="card"><nav class="gc-nav".*?</nav></section>\s*', '', s, flags=re.S)
+            secs = list(re.finditer(r'<section class="card(?: guide| faq)?"[^>]*>(?:(?!</section>).)*?<h2>[^<]*(?:자세히 알아보기|자주 묻는 질문|이렇게 활용|시험 체제)[^<]*</h2>.*?</section>\s*', s, re.S))
+            moved = ''.join(m.group(0) for m in secs)
+            for m in reversed(secs):
+                s = s[:m.start()] + s[m.end():]
+            fm = re.search(r'<section class="card[^"]*" id="tool">', s) or re.search(r'<section class="card"><h2>\d{4}학년도 문제지·정답표</h2>', s)
+            if fm:
+                e = s.find('</section>', fm.end()) + len('</section>')
+                s = s[:e] + ACT + s[e:]
+            same, st = None, None
+            if url.startswith('/ipsi/gichul/suneung-'):
+                yrs = sorted([int(f[8:12]) for f in os.listdir(os.path.join(root, 'ipsi', 'gichul')) if re.match(r'suneung-\d{4}\.html$', f)], reverse=True)
+                same = ''.join(_card(dict(url='/ipsi/gichul/suneung-%d.html' % y, title='%d학년도 수능·6월·9월 모의평가' % y, date='평가원 공식', ico='수능', col='#4E5370'),
+                                     url.endswith('%d.html' % y)) for y in yrs)
+                st = '수능·모의평가 다른 학년도'
+            k = s.rfind('</main>')
+            s = s[:k] + bottom(dict(url=mo['url'] if mo else '/ipsi/gichul/', fam=''), same, st) + (
+                '<details class="gxd"><summary>시험 안내 · 자주 묻는 질문</summary>' + moved + '</details>' if moved else '') + s[k:]
+            if 'id="gx-soft"' not in s:
+                s = s.replace('</head>', SOFT + '</head>', 1)
+            s = s.replace('</head>', RCSS + '</head>', 1).replace('</body>', RJS + NEWWIN + '</body>', 1)
         open(p, 'w', encoding='utf-8').write(s)
         n += 1
 print('gichul nav: %d pages' % n)
