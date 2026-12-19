@@ -32,25 +32,26 @@
 <style>
 #ink-bar[hidden],#ink-pop[hidden]{display:none!important}
 #omr-pdfwrap{position:relative}
-#ink-bar{position:absolute;left:8px;top:12px;z-index:8;width:48px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(16,24,48,.22)}
-#ink-bar button{position:relative;width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:10px;background:#fff;color:#1B1E3A;font:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}
-#ink-bar button svg{width:20px;height:20px}#ink-bar button:hover{background:#F1F2FA}
-#ink-bar button.on{background:#E4E8FF;box-shadow:inset 0 0 0 2px #4A4FB8}
-#ink-bar .ib-dot{width:14px;height:14px;border-radius:50%;background:var(--c,#1B1E3A)}#ink-bar .ib-sq{width:16px;height:16px;border-radius:3px;background:var(--c,#FFD400);opacity:.8}
-#ink-bar .ib-ul{width:18px;height:0;border-bottom:3px solid var(--c,#D12A4A)}
-#ink-bar .ib-w{position:absolute;right:-4px;bottom:-4px;min-width:14px;font-size:9px;font-style:normal;line-height:13px;background:#fff;border:1px solid #C9CDE6;border-radius:6px;padding:0 2px;text-align:center}
+#ink-bar{position:absolute;left:8px;top:12px;z-index:8;width:50px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(16,24,48,.22)}
+#ink-bar button{position:relative;width:44px;height:40px;min-height:40px;padding:2px 0 0;border:0;border-radius:9px;background:#fff;color:#4A4E6A;font:inherit;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+#ink-bar .ib-l{font-style:normal;font-size:9.5px;line-height:1;color:#6E7290;white-space:nowrap;letter-spacing:-.3px}
+#ink-bar button svg{width:16px;height:16px}#ink-bar button:hover{background:#F4F5F9}
+#ink-bar button.on{background:#ECEDF4;box-shadow:inset 0 0 0 1.5px #8A8EAE}#ink-bar button.on .ib-l{color:#3E4260;font-weight:700}
+#ink-bar .ib-dot{width:11px;height:11px;border-radius:50%;background:var(--c,#1B1E3A)}#ink-bar .ib-sq{width:12px;height:12px;border-radius:3px;background:var(--c,#FFD400);opacity:.8}
+#ink-bar .ib-ul{width:14px;height:0;border-bottom:3px solid var(--c,#D12A4A)}
+#ink-bar .ib-w{position:absolute;right:-2px;top:-3px;bottom:auto;color:#6E7290;min-width:14px;font-size:9px;font-style:normal;line-height:13px;background:#fff;border:1px solid #C9CDE6;border-radius:6px;padding:0 2px;text-align:center}
 #ink-bar .ink-sep{width:24px;height:1px;background:#D3D6EC;margin:2px 0}
-#omr-canvas{padding-left:64px!important}
-#ink-pop{position:absolute;left:64px;top:12px;z-index:9;width:290px;background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(16,24,48,.26);padding:14px;font-size:13px;color:#1B1E3A}
+#omr-canvas{padding-left:66px!important}
+#ink-pop{position:absolute;left:66px;top:12px;z-index:9;width:290px;background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(16,24,48,.26);padding:14px;font-size:13px;color:#1B1E3A}
 #ink-pop .ip-h{display:flex;justify-content:space-between;align-items:center}#ink-pop .ip-h button{border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:12.5px;padding:3px 10px;cursor:pointer}
-#ink-pop .ip-tabs{display:flex;background:#F2F3FA;border-radius:10px;padding:3px;margin:10px 0}#ink-pop .ip-tabs button{flex:1;border:0;background:none;font:inherit;padding:6px 0;border-radius:8px;cursor:pointer;color:#4D5480}#ink-pop .ip-tabs button.on{background:#fff;color:#4A4FB8;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#ink-pop .ip-tabs{display:flex;background:#F2F3FA;border-radius:10px;padding:3px;margin:10px 0}#ink-pop .ip-tabs button{flex:1;border:0;background:none;font:inherit;padding:6px 0;border-radius:8px;cursor:pointer;color:#4D5480}#ink-pop .ip-tabs button.on{background:#fff;color:#3E4260;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 #ink-pop .ip-l{margin:8px 0 6px;color:#4D5480}#ink-pop .ip-l b{float:right;color:#1B1E3A}
-#ink-pop .ip-sz{display:flex;gap:6px}#ink-pop .ip-sz button{flex:1;height:32px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}#ink-pop .ip-sz button.on{border:2px solid #4A4FB8}#ink-pop .ip-sz i{display:block;border-radius:50%;background:#1B1E3A}
-#ink-pop input[type=range]{width:100%;accent-color:#4A4FB8}
+#ink-pop .ip-sz{display:flex;gap:6px}#ink-pop .ip-sz button{flex:1;height:32px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}#ink-pop .ip-sz button.on{border:2px solid #8A8EAE}#ink-pop .ip-sz i{display:block;border-radius:50%;background:#1B1E3A}
+#ink-pop input[type=range]{width:100%;accent-color:#7A7EA0}
 #ink-pop .ip-prev{border:1px solid #E1E3F2;border-radius:10px;padding:4px;margin:4px 0}#ink-pop .ip-prev svg{display:block;width:100%;height:40px}
 #ink-pop .ip-pal,#ink-pop .ip-rec{display:flex;flex-wrap:wrap;gap:8px}#ink-pop .ip-pal button,#ink-pop .ip-rec button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #C9CDE6;cursor:pointer;padding:0}#ink-pop .ip-pal button.on{box-shadow:0 0 0 2px #1B1E3A}
 #ink-pop .ip-pal input{width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer}
-@media(max-width:700px){#ink-bar{position:sticky;top:0;left:0;width:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:2px;padding:5px 6px 7px;border-radius:12px;margin:0 0 6px;scrollbar-width:none}#ink-bar::-webkit-scrollbar{display:none}#ink-bar button{flex:none;width:34px;height:34px;min-height:34px}#ink-bar .ib-w{right:-2px;bottom:-3px}#ink-bar .ink-sep{flex:none;width:1px;height:22px}#omr-canvas{padding-left:10px!important}#ink-pop{left:8px;right:8px;width:auto;top:56px}}
+@media(max-width:700px){#ink-bar{position:sticky;top:0;left:0;width:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:2px;padding:5px 6px 7px;border-radius:12px;margin:0 0 6px;scrollbar-width:none}#ink-bar::-webkit-scrollbar{display:none}#ink-bar button{flex:none;width:42px;height:38px;min-height:38px}#ink-bar .ib-w{display:none}#ink-bar .ink-sep{flex:none;width:1px;height:22px}#omr-canvas{padding-left:10px!important}#ink-pop{left:8px;right:8px;width:auto;top:56px}}
 .ink-pg{position:relative;margin:0 auto 10px;max-width:100%}.ink-pg>canvas:first-child{margin:0!important;display:block}
 .ink-pg canvas.ink{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;box-shadow:none!important;border-radius:0!important;pointer-events:none;touch-action:auto}
 .ink-on .ink-pg canvas.ink{pointer-events:auto;touch-action:none;cursor:crosshair}.ink-tx .ink-pg canvas.ink{cursor:text}
@@ -128,7 +129,26 @@ html.omr-embed .card.tool{border:0;box-shadow:none;padding:0}
 html.omr-embed #hl-inst,html.omr-embed .hl-dk,html.omr-embed .hl-dk-fl,html.omr-embed .hl-dk-box,html.omr-embed .hl-draw,html.omr-embed .hl-dbd,html.omr-embed ins.adsbygoogle{display:none!important}
 .omr-canvas canvas:not(.ink){background:#fff}
 html.omr-embed.omr-haspdf .omr-pdfbar{display:none!important}
-#omr-resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:12px 14px;border-radius:14px;background:#EEF0FF;border:1px solid #C9CDE6;font-size:14px;color:#1B1E3A}#omr-resume span{color:#4D5480}#omr-resume .btn{height:36px;min-height:36px;padding:0 14px}#omr-resume #omr-rs-new{background:#fff;color:#1B1E3A;border:1px solid #C9CDE6}
+
+#pdf-zoom{position:absolute;right:14px;top:12px;z-index:8;display:flex;background:rgba(255,255,255,.94);border-radius:10px;box-shadow:0 3px 12px rgba(16,24,48,.2);overflow:hidden}
+#pdf-zoom button{border:0;background:none;height:32px;min-width:34px;padding:0 6px;font:inherit;font-size:14px;color:#4A4E6A;cursor:pointer}#pdf-zoom button:hover{background:#F1F2F6}#pz-v{font-size:12px!important;min-width:46px!important;border-left:1px solid #E4E5EC!important;border-right:1px solid #E4E5EC!important}
+#omr-pdfwrap[hidden] #pdf-zoom,#omr-canvas[hidden]~#pdf-zoom{display:none}
+.omr-canvas .ink-pg{width:calc(var(--z,1)*100%);max-width:none}.omr-canvas.zoomed{text-align:left}.omr-canvas.zoomed .ink-pg{margin:0 0 10px}
+.omr-canvas .ink-pg>canvas:first-child{max-width:none!important;width:100%!important}
+/* 오른쪽 답안 칸 깔끔하게 */
+html.omr-embed #omr-float{display:none!important}
+.omr-split.has-pdf #omr-panel .omr-head{display:none}
+.omr-split.has-pdf #omr-timebar[style*="flex"]{display:grid!important;grid-template-columns:1fr auto;gap:6px 8px;padding:8px 2px 10px;margin:0 0 6px}
+.omr-split.has-pdf #omr-timebar[style*="none"]{display:none!important}
+.omr-split.has-pdf #omr-clock{font-size:26px!important;line-height:1}.omr-split.has-pdf #omr-cnt{align-self:center;font-size:12px;color:#6E7290}
+.omr-split.has-pdf #omr-timebar .btn{grid-column:auto;height:28px;min-height:28px;padding:0 8px;font-size:12px;font-weight:600;border-radius:8px;background:#F4F5F9!important;color:#4A4E6A!important;border:1px solid #DCDDE8!important;box-shadow:none!important}
+.omr-split.has-pdf #omr-timebar .tb-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
+.omr-split.has-pdf #omr-panel>h2{font-size:14px;margin:8px 0 4px;color:#3E4260}
+.omr-split.has-pdf #omr-panel>p.note{display:none}
+html.omr-preset #omr-panel>h2:nth-of-type(2),html.omr-preset #omr-key{display:none}
+.omr-split.has-pdf #omr-grade{width:100%;height:38px;font-size:14px;background:#5E6286!important;border-color:#5E6286!important}
+@media(max-width:700px){#pdf-zoom{top:auto;bottom:12px;right:12px}}
+#omr-resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#F4F5F9;border:1px solid #DCDDE8;font-size:13.5px;color:#1B1E3A}#omr-resume span{color:#4D5480}#omr-resume .btn{height:32px;min-height:32px;padding:0 12px;font-size:13px;background:#5E6286;border-color:#5E6286}#omr-resume #omr-rs-new{background:#fff;color:#1B1E3A;border:1px solid #C9CDE6}
 .omr-hist{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:10px 0 0;font-size:13px;color:#4D5480}.omr-hist b{color:#1B1E3A}.omr-hist span{background:#F2F3FA;border-radius:10px;padding:2px 8px}
 </style>
 <h2 style="margin-top:0" id="omr-settitle">시험 설정</h2>
@@ -140,10 +160,10 @@ html.omr-embed.omr-haspdf .omr-pdfbar{display:none!important}
 </div>
 <div class="omr-pdfbar"><b>문제지</b><label class="btn" for="omr-file">📄 PDF 열기</label><input id="omr-file" type="file" accept="application/pdf" hidden><a class="btn" id="omr-newtab" target="_blank" rel="noopener" hidden>새 탭에서 열기</a><span class="note" id="omr-pdfhint"><b>시험 시작</b>을 누르면 왼쪽에 문제지, 오른쪽에 OMR이 같이 떠요. 기출 PDF만 열면 바로 풀 수 있어요. (문제 창이 안 열리면 ‘새 탭에서 열기’)</span></div>
 <div class="omr-split" id="omr-split">
-<div class="omr-pdf" id="omr-pdfwrap" hidden><div id="ink-bar" role="toolbar" aria-label="필기 도구"><button type="button" data-t="view" class="on" title="보기·넘기기"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 013 0V12m0-1V4.5a1.5 1.5 0 013 0V12m0-.5V6.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L3.6 15a1.5 1.5 0 012.5-1.7L8 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-t="tx" title="글상자"><b style="font-size:17px">T</b></button><button type="button" data-t="pen" title="펜"><i class="ib-dot"></i><small class="ib-w"></small></button><button type="button" data-t="pen2" title="빨간 펜"><i class="ib-dot"></i><small class="ib-w"></small></button><button type="button" data-t="ul" title="밑줄"><i class="ib-ul"></i><small class="ib-w"></small></button><button type="button" data-t="hl" title="형광펜"><i class="ib-sq"></i><small class="ib-w"></small></button><button type="button" data-t="er" title="지우개"><svg viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H6l-3-3 9-9 3-2zM9 9l6 6M6 18h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><small class="ib-w"></small></button><i class="ink-sep"></i><button type="button" id="ink-undo" title="되돌리기">↶</button><button type="button" id="ink-redo" title="다시 하기">↷</button><button type="button" id="ink-clear" title="이 문제지 필기 모두 지우기" style="color:#D12A4A"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div><div id="ink-pop" hidden><div class="ip-h"><b>필기 도구</b><button type="button" id="ip-x">닫기</button></div><div class="ip-tabs"><button type="button" data-k="pen">펜</button><button type="button" data-k="ul">밑줄</button><button type="button" data-k="hl">형광펜</button></div><div class="ip-l">빠른 굵기</div><div class="ip-sz"></div><div class="ip-l">굵기 <b id="ip-wv"></b></div><input type="range" id="ip-w" min="1" max="40"><div class="ip-prev"><svg viewBox="0 0 240 40"><path id="ip-pv" d="M10 28 C60 4,110 40,160 18 S220 20,230 14" fill="none" stroke-linecap="round"/></svg></div><div class="ip-l">색상</div><div class="ip-pal"></div><div class="ip-l">최근 쓴 색</div><div class="ip-rec"></div></div><div id="omr-canvas" class="omr-canvas"></div><iframe id="omr-frame" title="문제지 PDF" hidden></iframe></div>
+<div class="omr-pdf" id="omr-pdfwrap" hidden><div id="ink-bar" role="toolbar" aria-label="필기 도구"><button type="button" data-t="view" class="on" title="보기·넘기기"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 013 0V12m0-1V4.5a1.5 1.5 0 013 0V12m0-.5V6.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L3.6 15a1.5 1.5 0 012.5-1.7L8 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em class="ib-l">보기</em></button><button type="button" data-t="tx" title="글상자"><b style="font-size:14px">T</b><em class="ib-l">글자</em></button><button type="button" data-t="pen" title="펜"><i class="ib-dot"></i><small class="ib-w"></small><em class="ib-l">펜</em></button><button type="button" data-t="pen2" title="빨간 펜"><i class="ib-dot"></i><small class="ib-w"></small><em class="ib-l">빨간펜</em></button><button type="button" data-t="ul" title="밑줄"><i class="ib-ul"></i><small class="ib-w"></small><em class="ib-l">밑줄</em></button><button type="button" data-t="hl" title="형광펜"><i class="ib-sq"></i><small class="ib-w"></small><em class="ib-l">형광펜</em></button><button type="button" data-t="er" title="지우개"><svg viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H6l-3-3 9-9 3-2zM9 9l6 6M6 18h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><small class="ib-w"></small><em class="ib-l">지우개</em></button><i class="ink-sep"></i><button type="button" id="ink-undo" title="되돌리기">↶<em class="ib-l">취소</em></button><button type="button" id="ink-redo" title="다시 하기">↷<em class="ib-l">다시</em></button><button type="button" id="ink-clear" title="이 문제지 필기 모두 지우기" style="color:#A9646E"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><em class="ib-l">다 지우기</em></button></div><div id="ink-pop" hidden><div class="ip-h"><b>필기 도구</b><button type="button" id="ip-x">닫기</button></div><div class="ip-tabs"><button type="button" data-k="pen">펜</button><button type="button" data-k="ul">밑줄</button><button type="button" data-k="hl">형광펜</button></div><div class="ip-l">빠른 굵기</div><div class="ip-sz"></div><div class="ip-l">굵기 <b id="ip-wv"></b></div><input type="range" id="ip-w" min="1" max="40"><div class="ip-prev"><svg viewBox="0 0 240 40"><path id="ip-pv" d="M10 28 C60 4,110 40,160 18 S220 20,230 14" fill="none" stroke-linecap="round"/></svg></div><div class="ip-l">색상</div><div class="ip-pal"></div><div class="ip-l">최근 쓴 색</div><div class="ip-rec"></div></div><div id="pdf-zoom" role="group" aria-label="시험지 확대"><button type="button" data-z="-" title="축소">－</button><button type="button" data-z="0" title="화면에 맞추기" id="pz-v">100%</button><button type="button" data-z="+" title="확대">＋</button></div><div id="omr-canvas" class="omr-canvas"></div><iframe id="omr-frame" title="문제지 PDF" hidden></iframe></div>
 <div id="omr-panel">
 <div class="omr-head"><b>⏱ 답안카드</b><button class="btn dock" id="omr-dock">본문에 넣기</button></div>
-<div id="omr-timebar"><div id="omr-clock">00:00</div><span id="omr-cnt" title="칠한 문항">0 / 0</span><button class="btn" id="omr-pause">일시정지</button><button class="btn" id="omr-reset">초기화</button><button class="btn" id="omr-float">⧉ 옆에 띄우기</button><button class="btn" id="omr-close" hidden>✕ 닫기</button></div><div id="omr-done" hidden><p><b>다 풀었어요!</b><span id="omr-done-s">마지막 칸까지 칠했어요</span></p><button type="button" class="btn" id="omr-done-go">바로 채점</button><button type="button" class="btn" id="omr-done-no">검토</button></div>
+<div id="omr-timebar"><div id="omr-clock">00:00</div><span id="omr-cnt" title="칠한 문항">0 / 0</span><div class="tb-row"><button class="btn" id="omr-pause">일시정지</button><button class="btn" id="omr-reset">초기화</button><button class="btn" id="omr-float">⧉ 옆에 띄우기</button><button class="btn" id="omr-close" hidden>✕ 닫기</button></div></div><div id="omr-done" hidden><p><b>다 풀었어요!</b><span id="omr-done-s">마지막 칸까지 칠했어요</span></p><button type="button" class="btn" id="omr-done-go">바로 채점</button><button type="button" class="btn" id="omr-done-no">검토</button></div>
 <h2>답안카드 (OMR)</h2>
 <p class="note">기출 PDF를 보며 문제를 풀고, 아래에서 번호를 눌러 마킹하세요. 시간이 끝나면 <b>자동으로 채점</b>돼요. ‘옆에 띄우기’를 누르면 PDF 창 옆에 띄워 놓고 풀 수 있어요.</p>
 <div id="omr-grid"></div>
@@ -236,6 +256,11 @@ var INK=(function(){var KEY='local',D={},tool='view',pages={},hist=[],redo=[];
  paintBar();
  return {wrap:wrap,reset:function(k){if(bar)bar.hidden=false;KEY=String(k).slice(0,200);pages={};hist=[];redo=[];ld();setTool('view');closePop()}};})();
 
+
+var ZM=1;(function(){var zb=document.getElementById('pdf-zoom');if(!zb)return;function setZ(z){ZM=Math.max(.6,Math.min(3,Math.round(z*10)/10));var w=document.getElementById('omr-canvas');var cx=w.scrollLeft+w.clientWidth/2,cy=w.scrollTop,sw=w.scrollWidth,sh=w.scrollHeight;w.style.setProperty('--z',ZM);w.classList.toggle('zoomed',ZM!==1);
+ document.getElementById('pz-v').textContent=Math.round(ZM*100)+'%';var nw=w.scrollWidth,nh=w.scrollHeight;w.scrollLeft=cx*nw/sw-w.clientWidth/2;w.scrollTop=cy*nh/sh;window.dispatchEvent(new Event('resize'))}
+ zb.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var d=b.dataset.z;setZ(d==='+'?ZM+.2:d==='-'?ZM-.2:1)})});
+ var cv=document.getElementById('omr-canvas');if(cv)cv.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();setZ(ZM+(e.deltaY<0?.1:-.1))},{passive:false});})();
 var ans=[];var pdfLoaded=false;var SECS=[];var EXID='';var RESUME=null;
 function pkey(){return 'omrprog:'+(EXID||qp('pdf')||'')}
 function hkey(){return 'omrhist:'+(EXID||qp('pdf')||'')}
@@ -370,7 +395,7 @@ function renderPdf(src,fallbackUrl){pdfLoaded=true;INK.reset(typeof src==='strin
  loadPjs().then(function(lib){return lib.getDocument(src).promise;}).then(function(pdf){wrap.innerHTML='';var chain=Promise.resolve();
   for(var i=1;i<=pdf.numPages;i++){(function(p){chain=chain.then(function(){return pdf.getPage(p).then(function(page){
     var w=Math.max(300,(wrap.clientWidth-20)||600);var vp=page.getViewport({scale:1});var sc=Math.min(3,w/vp.width);var v2=page.getViewport({scale:sc});
-    var c=document.createElement('canvas');var dpr=Math.min(2,window.devicePixelRatio||1);c.width=v2.width*dpr;c.height=v2.height*dpr;c.style.width='100%';
+    var c=document.createElement('canvas');var dpr=Math.min(3,(window.devicePixelRatio||1)*1.6);c.width=v2.width*dpr;c.height=v2.height*dpr;c.style.width='100%';
     wrap.appendChild(INK.wrap(c,p));var ctx=c.getContext('2d');ctx.scale(dpr,dpr);return page.render({canvasContext:ctx,viewport:v2}).promise;});});})(i);}
   return chain;}).catch(function(){iframeFallback(fallbackUrl);});}
 function showPdf(url){if(!url)return;var nt=$('#omr-newtab');nt.href=url;nt.hidden=false;renderPdf(url,url);}
