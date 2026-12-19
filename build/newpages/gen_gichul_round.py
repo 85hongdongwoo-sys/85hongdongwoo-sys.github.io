@@ -104,5 +104,5 @@ if __name__ == '__main__':
     for y in map(int, sys.argv[1:]):
         aj = json.load(open(os.path.join(ROOT, 'data', 'gosi', 'ans', 'gukga9_%d.json' % y), encoding='utf-8'))
         norm = {re.sub(r'[\s·ㆍ]', '', s): s for s in subs_all}
-        ans = {norm[k]: v for k, v in aj['ans'].items() if k in norm}
+        ans = {norm[re.sub(r'[\s·ㆍ]', '', k)]: v for k, v in aj['ans'].items() if re.sub(r'[\s·ㆍ]', '', k) in norm}
         print('wrote', G.page(build(y, rows[y], ans, subs_all, aj['date'], aj.get('sizes', {}))), len(ans))

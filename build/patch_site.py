@@ -1222,6 +1222,13 @@ _p = os.path.join(root, 'sitemap.xml'); s = open(_p, encoding='utf-8').read()
 for _u, _t, _d, _nm, _lm in _EXAM4:
     if f'{_u}<' not in s:
         s = s.replace('</urlset>', f'<url><loc>https://honglife.co.kr{_u}</loc><lastmod>{_lm}</lastmod></url>\n</urlset>', 1)
+# 기출 회차·목록 페이지(/ipsi/g/) 전부 사이트맵에
+for _dp, _, _fs in os.walk(os.path.join(root, 'ipsi', 'g')):
+    for _f in sorted(_fs):
+        if _f.endswith('.html'):
+            _u = '/' + os.path.relpath(os.path.join(_dp, _f), root).replace(os.sep, '/')
+            if f'{_u}<' not in s:
+                s = s.replace('</urlset>', f'<url><loc>https://honglife.co.kr{_u}</loc><lastmod>2026-12-19</lastmod></url>\n</urlset>', 1)
 open(_p, 'w', encoding='utf-8').write(s); print('sitemap + exam4')
 
 # 홈·분류 첫 화면: 제목·소개 글 작게, 그림 하나, '파일은 서버로…' 문구 빼기 (2026-11-25 사용자 요청)
