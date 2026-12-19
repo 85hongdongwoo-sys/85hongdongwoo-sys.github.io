@@ -23,8 +23,8 @@ MORE = [
   dict(url='/ipsi/gichul/', cat='대입', title='수능·모의평가 기출 전체 (2005~2027학년도)', date='평가원 공식', ico='수능', col='#1B1E3A', y=2027),
 ]
 ROWS = [
-  ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in range(2027, 2019, -1)]),
-  ('공무원', [('국가직 9급', '/ipsi/gong9-2026-gukga.html'), ('9급 기출 모음', '/ipsi/gong9.html'), ('지방직·7급', '/ipsi/gongmuwon/'),
+  ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in range(2027, 2004, -1)]),
+  ('공무원', [('국가직 9급', '/ipsi/gong9-2026-gukga.html'), ('9급 기출 모음', '/ipsi/gong9.html'), ('지방직·7급', '/ipsi/gongmuwon/'), ('교육청', '/ipsi/gongmuwon/'),
              ('경찰·소방·해경·군무원', '/ipsi/gichul/police-fire.html'), ('소방 승진', '/ipsi/sobang-seungjin-gichul.html'), ('임용', '/ipsi/imyong/')]),
   ('자격증', [('국가전문자격', '/ipsi/jagyeok-gichul.html'), ('자격증 PDF', '/ipsi/jagyeok/'), ('한능검', '/ipsi/hanneung-gichul.html'),
              ('변호사', '/ipsi/gichul/lawyer.html'), ('JLPT', '/ipsi/jlpt.html'), ('토익', '/ipsi/toeic-part5.html'), ('TOPIK', '/ipsi/gichul/topik.html')]),
@@ -32,7 +32,7 @@ ROWS = [
            ('검정고시', '/ipsi/gumjeong-gichul.html'), ('검정고시 PDF', '/ipsi/gumjung/')]),
   ('과목별', [('9급 국어', '/ipsi/gong9-2026-gukga.html#s=0'), ('9급 영어', '/ipsi/gong9-2026-gukga.html#s=1'), ('9급 한국사', '/ipsi/gong9-2026-gukga.html#s=2'),
              ('행정법총론', '/ipsi/gong9-2026-gukga.html#s=3'), ('행정학개론', '/ipsi/gong9-2026-gukga.html#s=4'), ('소방전술', '/ipsi/sobang-seungjin-gichul.html'), ('한국사(한능검)', '/ipsi/hanneung-gichul.html')]),
-  ('바로가기', [('📝 OMR 채점', '/ipsi/omr.html'), ('🎯 정시', '/ipsi/jeongsi-2027.html'), ('🎨 미대 정시', '/ipsi/midae-jeongsi-2027.html'),
+  ('바로가기', [('🎯 정시', '/ipsi/jeongsi-2027.html'), ('🎨 미대 정시', '/ipsi/midae-jeongsi-2027.html'),
               ('📊 수능 등급컷', '/ipsi/suneung-2027.html'), ('🏫 편입', '/ipsi/pyeonip-2027.html'), ('🏢 전문대 정시', '/ipsi/jeonmun-jeongsi-2027.html')]),
 ]
 CSS = '''<style id="gxn-css">
@@ -48,6 +48,7 @@ CSS = '''<style id="gxn-css">
 .gxn-s a.on{color:#4A4FB8;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .gxn-res{display:none;padding:4px 12px 8px}.gxn-res a{display:block;padding:8px 0;border-top:1px dashed #D3D6EC;color:#1B1E3A;text-decoration:none;font-size:14px}
 .gxn-res p{margin:8px 0;font-size:13px;color:#4D5480}
+@media(min-width:700px){.gxn-s{flex-wrap:wrap;row-gap:4px;-webkit-mask-image:none;mask-image:none;overflow:visible;padding-right:0}}
 @media(max-width:420px){.gxn-r{font-size:13.5px;padding:6px 10px}.gxn-r>b{width:50px;font-size:12.5px}.gxn-s{gap:12px}}
 .gxa{border:1px solid #E1E3F2;border-radius:16px;background:#fff;padding:12px 16px;margin:16px 0}
 .gxa h2{margin:4px 0 4px;font-size:19px}.gxa .gxa-y{margin:12px 0 2px;font-size:13px;font-weight:800;color:#4A4FB8}
