@@ -42,15 +42,29 @@ _SUBJ = [('국어', '국어'), ('영어', '영어'), ('한국사', '한국사'),
          ('형법', '형법'), ('형사소송법', '형사소송법'), ('교정학', '교정학'), ('간호관리', '간호관리'), ('보건행정', '보건행정'), ('건축', '건축'),
          ('토목', '토목'), ('기계', '기계'), ('전기', '전기'), ('화학', '화학'), ('물리', '물리'), ('생물', '생물'), ('지방자치론', '지방자치'),
          ('소방법령', '소방'), ('한국사능력검정', '한능검')]
+def _G(sl, k):
+    if sl == '' and k == '소방 승진':
+        return '/ipsi/sobang-seungjin-gichul.html'
+    if sl and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overlay', 'ipsi', 'g', sl + '.html')):
+        return '/ipsi/g/%s.html' % sl
+    return K(k)
+
+
 _ALL = ' '.join(x.get('subs', '') + ' ' + x['title'] for x in ROUNDS + MORE)
 _YRS = sorted({x['y'] for x in ROUNDS}, reverse=True)
 _FAM = {x['fam'] for x in ROUNDS}
 ROWS = [
   ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in _YRS]),
-  ('공무원', [(n, u) for n, u, f in [('국가직 9급', '/ipsi/g/gukga9.html', '국가직 9급'), ('지방직 9급', '/ipsi/g/jibang9.html', '지방직 9급'),
-             ('교육청 9급', '/ipsi/g/gyoyuk9.html', '교육청 9급'), ('국가직 7급', '/ipsi/g/gukga7.html', '국가직 7급'), ('지방직 7급', '/ipsi/g/jibang7.html', '지방직 7급'), ('기상직', '/ipsi/g/gisang9.html', '기상직 9급'), ('지역인재 7급', '/ipsi/g/jiyeok7.html', '지역인재 7급'), ('지역인재 9급', '/ipsi/g/jiyeok9.html', '지역인재 9급'), ('간호직', '/ipsi/g/ganho8.html', '간호 8급(지방)'), ('사회복지직(구)', '/ipsi/g/sabok9.html', '사회복지직 9급'),
-             ('소방 승진', '/ipsi/sobang-seungjin-gichul.html', '소방 승진')] if f in _FAM]),
-  ('자격증', [('공인중개사·주택관리사·사회복지사1급', '/ipsi/jagyeok-gichul.html'), ('한능검', '/ipsi/hanneung-gichul.html')]),
+  ('공무원', [(n, _G(sl, k)) for n, sl, k in [
+             ('경찰', 'police1', '경찰'), ('국가직 9급', 'gukga9', '국가직 9급'), ('국가직 7급', 'gukga7', '국가직 7급'), ('국가직 5급', 'gukga5', '5급'),
+             ('외교관', 'oegyo', '외교관'), ('국회직', 'gukhoe', '국회'), ('군무원', 'gunmuwon', '군무원'), ('기상직', 'gisang9', '기상'), ('법원직', 'beobwon', '법원'),
+             ('비상대비', 'bisang', '비상대비'), ('서울시', 'seoul', '서울시'), ('소방', 'sobang', '소방'), ('소방 승진', '', '소방 승진'), ('지방직 9급', 'jibang9', '지방직 9급'),
+             ('지방직 7급', 'jibang7', '지방직 7급'), ('교육청 9급', 'gyoyuk9', '교육청'), ('지역인재 7급', 'jiyeok7', '지역인재 7급'), ('지역인재 9급', 'jiyeok9', '지역인재 9급'),
+             ('해경', 'kcg', '해경'), ('간호직', 'ganho8', '간호'), ('계리직', 'gyeri', '계리직'), ('교정 승진', 'gyojeong', '교정 승진'),
+             ('근로감독·산업안전', 'geunro7', '근로감독'), ('민간경력', 'mingan5', '민간경력'), ('사복직(구)', 'sabok9', '사회복지직')]]),
+  ('자격증', [('감정평가사', K('감정평가사')), ('경비지도사', K('경비지도사')), ('공인중개사', '/ipsi/jagyeok-gichul.html'), ('관세사', K('관세사')), ('노무사', K('노무사')),
+             ('법무사', K('법무사')), ('변리사', K('변리사')), ('변호사', K('변호사')), ('세무사', K('세무사')), ('행정사', K('행정사')), ('회계사', K('회계사')),
+             ('LEET·PSAT', K('PSAT')), ('주택관리사', '/ipsi/jagyeok-gichul.html'), ('사회복지사1급', '/ipsi/jagyeok-gichul.html'), ('한능검', '/ipsi/hanneung-gichul.html')]),
   ('대입', [('수능·모의평가', '/ipsi/gichul/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
   ('과목별', [(n, K(k)) for n, k in _SUBJ if k in _ALL]),
 ]
