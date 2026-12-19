@@ -1,0 +1,31 @@
+name: 기출 공고·뉴스 모으기 (사이드바·일정 페이지)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 21 * * *'   # 매일 06:23 KST
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gx-feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 공고·뉴스 제목·링크 받기 (실패하면 기존 파일 유지)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 build/feed/collect.py
+      - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add overlay/data/feed
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "기출 공고·뉴스 갱신 ($(date +%F))"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 10; done
+          gh workflow run pages.yml --ref main || true

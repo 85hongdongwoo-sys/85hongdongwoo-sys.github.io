@@ -91,6 +91,8 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
     script = S.TOOL[1].replace("s*25+q-1", "s*(+p.getAttribute('data-per')||25)+q-1").replace("CIR='①②③④'", "CIR='①②③④⑤'").replace("'정답 <b>'+CIR[a-1]+'</b>'", "'정답 <b>'+(CIR[a-1]||a)+'</b>'")
     script += '<script>document.querySelectorAll(".gx-ssel").forEach(function(sl){sl.addEventListener("change",function(){var p=sl.closest(".gx-map");if(!sl.value)return;p.querySelectorAll(".gx-st").forEach(function(b){b.classList.remove("on")});p.querySelectorAll(".gx-grid").forEach(function(g){g.hidden=g.dataset.s!==sl.value})})})</script>'
     full_btn = ('<a class="gx-full sg-solve" href="%s" data-href="%s">▶ 일반행정 5과목 한 번에 · 100문항 · 100분</a>' % (html.escape(full), html.escape(full))) if full else ''
+    if EXAMS[ESLUG].get('nonsul'):  # 대학 논술: 행마다 ▶ 답안 쓰기, 문항 지도 대신 논제·채점 기준 요약 (gichul_exams_nonsul.py)
+        return _GN.build(ESLUG, y, S, S.VOTE, style, script)
     tool = ('<section class="card tool" id="tool">' + style +
             '<h2>%d 국가직 9급 공채 필기 (%s 시행)</h2>' % (y, date) +
             '<p class="note">%d과목 문제지와 인사혁신처 최종정답이에요. 과목 옆 <b>▶ 바로 풀기</b>를 누르면 새 창에 문제지와 OMR이 함께 뜨고, 다 칠하면 바로 채점돼요.</p>' % len(subs) +
@@ -255,6 +257,12 @@ except ImportError:
 try:
     import gichul_exams_hanneung as _GH
     EXAMS.update(_GH.EXAMS)
+except ImportError:
+    pass
+# 대학 수시 논술(2026학년도 인문·사회) — 대학마다 slug 'nonsul-<대학>' (2026-12-20)
+try:
+    import gichul_exams_nonsul as _GN
+    EXAMS.update(_GN.EXAMS)
 except ImportError:
     pass
 

@@ -54,6 +54,14 @@ for _sl, _E in _IP:
     ROUNDS += [dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam=_E['name'], cat='대입', jik='전 과목', y=_y, date='%d%s' % (_y, '학년도' if _hak else '년'),
                     title='%d%s %s 전 과목 문제·정답' % (_y, '학년도' if _hak else '', _E['name']), ico=_E['ico'], col=_IPC.get(_sl.split('-')[0], '#5B5FA0'), subs=_subs(_sl, _y))
                for _y in _IPSL[_sl]]
+# 대학 수시 논술 (2026학년도 인문·사회 — gen_nonsul.py, 2026-12-20). 버튼 글자는 '▶ 답안 쓰기'
+try:  # [slug, 대학, 문항 수, 계열, ico]
+    _NS = [(_r[0], _r[1], _r[4], _r[2]) for _r in json.load(open(os.path.join(_HERE, '..', 'overlay', 'ipsi', 'nonsul', 'data', '_index.json'), encoding='utf-8'))
+           if os.path.exists(os.path.join(_HERE, '..', 'overlay', 'ipsi', 'g', 'nonsul-' + _r[0], '2026.html'))]
+except Exception:
+    _NS = []
+ROUNDS += [dict(url='/ipsi/g/nonsul-%s/2026.html' % _s, fam='%s 논술' % _u, cat='대입', jik='인문·사회', y=2026, date='2026학년도 · 인문·사회 %d문항' % _n,
+                title='2026학년도 %s 논술 문제·모범답안' % _u, ico=_ic, col='#6A6E9E', subs=_subs('nonsul-' + _s, 2026), go='▶ 답안 쓰기') for _s, _u, _ic, _n in _NS]
 # 옛 대입 기출 주소(그대로 둠) 맨 위에 새 형식 페이지 카드
 def _old_cards(url):
     m = re.match(r'/ipsi/gichul/(suneung|go1|go2)-(\d{4})\.html$', url)
@@ -118,6 +126,9 @@ ROWS = [
            or [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
   ('대입 계산기', [('정시 계산기', '/ipsi/jeongsi-2027.html'), ('미대 정시', '/ipsi/midae-jeongsi-2027.html'), ('전문대 정시', '/ipsi/jeonmun-jeongsi-2027.html'), ('수능 등급컷', '/ipsi/suneung-2027.html'), ('편입', '/ipsi/pyeonip-2027.html')]),
 ]
+if _NS:  # 대입 줄: 수능·9월·6월 모평 다음에 '논술' (대학 논술 기출 목록)
+    _dr = dict(ROWS)['대입']
+    _dr.insert(min(3, len(_dr)), ('논술', '/ipsi/g/nonsul.html'))
 CSS = '''<style id="gxn-css">
 .gxn{margin:0 0 14px;border:1px solid #E1E3F2;border-radius:16px;background:#fff;overflow:hidden}
 .gxn-q{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #ECEEF8}
@@ -200,7 +211,8 @@ def bottom(r, same_cards=None, same_title=None):
     for x in sorted([x for x in ROUNDS if x['cat'] == '대입' and x['fam'] != r.get('fam')], key=lambda x: -x['y']):
         if x['fam'] not in _seen:
             _seen.add(x['fam']); _dl.append(x)
-    tabs[1] = ('대입', sorted(_dl, key=lambda x: [f for f in _FAMO].index(x['fam']) if x['fam'] in _FAMO else 99) + tabs[1][1])
+    _nsr = r.get('fam', '').endswith(' 논술')  # 논술 회차 페이지: 다른 대학 논술 카드를 먼저
+    tabs[1] = ('대입', sorted(_dl, key=lambda x: (not (_nsr and x['fam'].endswith(' 논술')), [f for f in _FAMO].index(x['fam']) if x['fam'] in _FAMO else 99)) + tabs[1][1])
     if r.get('cat') == '대입':
         tabs = [tabs[1], tabs[0], tabs[2]]
     tabs = [(n, it) for n, it in tabs if it]
@@ -330,7 +342,7 @@ HUBCSS = '''<style>.top.hub{padding:6px 2px 10px!important;text-align:left!impor
 def hub_extra():
     items = sorted(ROUNDS + MORE, key=lambda x: -x['y'])
     li = ''.join('<a class="gxh-i" href="%s" data-y="%d" data-c="%s" data-k="%s"><i style="background:%s">%s</i><span><b>%s</b>%s<small>%s</small></span></a>' % (
-        x['url'], x['y'], x['cat'], html.escape(x['title'] + ' ' + x.get('subs', '') + ' ' + x.get('fam', '') + ' ' + x.get('jik', ''), quote=True), x['col'], x['ico'], x['title'], ' <em>▶ 바로 풀기</em>' if x in ROUNDS else '', x['date']) for x in items)
+        x['url'], x['y'], x['cat'], html.escape(x['title'] + ' ' + x.get('subs', '') + ' ' + x.get('fam', '') + ' ' + x.get('jik', ''), quote=True), x['col'], x['ico'], x['title'], ' <em>%s</em>' % x.get('go', '▶ 바로 풀기') if x in ROUNDS else '', x['date']) for x in items)
     new = ROUNDS[0]
     return ('''<style>.gxh-b{display:block;margin:0 0 12px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#DFE5FF,#EFE7FF);color:#1B1E3A;text-decoration:none;font-size:14.5px}
 .gxh-t{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 4px}.gxh-t button{min-height:34px;padding:0 12px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:13.5px;color:#1B1E3A;cursor:pointer}.gxh-t button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}
@@ -354,6 +366,44 @@ def hub_extra():
             % (new['url'], new['title'], li, ASIDE))
 
 
+# 기출 사이드바 (2026-12-20): PC는 본문 오른쪽, 휴대폰은 본문 아래 + 본문 위 기능 칩 줄. 내용은 /assets/gx/sb.js 가 그린다
+def _gxv():
+    import hashlib
+    h = hashlib.md5()
+    for f in ('sb.js', 'gx.css', 'sb.json'):
+        try:
+            h.update(open(os.path.join(root, 'assets', 'gx', f), 'rb').read())
+        except Exception:
+            pass
+    return h.hexdigest()[:8]
+GXV = _gxv()
+_SLC = {}
+for _x in ROUNDS:
+    if _x['url'].startswith('/ipsi/g/'):
+        _SLC.setdefault(_x['url'].split('/')[3].split('.')[0], _x['cat'])
+def _gx_cat(url):
+    if url.startswith('/ipsi/gichul/') or url in ('/ipsi/gumjeong-gichul.html', '/ipsi/g/nonsul.html'):
+        return '대입'
+    if url in ('/ipsi/hanneung-gichul.html', '/ipsi/jagyeok-gichul.html'):
+        return '자격증'
+    m = re.match(r'/ipsi/g/([^/.]+)', url)
+    return _SLC.get(m.group(1), '공무원') if m else '공무원'
+def sidebar(s, url):
+    if 'id="gxsb"' in s or not (url.startswith('/ipsi/g/') or url.startswith('/ipsi/gichul/') or url.endswith('-gichul.html')):
+        return s
+    i = s.find('id="gxn"')
+    j = s.find('</script>', i) + len('</script>') if i > 0 else -1
+    k = s.rfind('</main>')
+    if j < len('</script>') or k < j:
+        return s
+    s = s[:j] + '<nav class="gxsb-c" id="gxsb-c" aria-label="기출 도구"></nav><div class="gxsb-w"><div class="gxsb-m">' + s[j:k] + \
+        '</div><aside class="gxsb" id="gxsb" aria-label="기출 사이드바" data-cat="%s" data-v="%s"></aside></div>' % (_gx_cat(url), GXV) + s[k:]
+    s = re.sub(r'<main class="([^"]*)"', lambda m: '<main class="%s gxsb-on"' % m.group(1), s, count=1)
+    if '/assets/gx/gx.css' not in s:
+        s = s.replace('</head>', '<link rel="stylesheet" href="/assets/gx/gx.css?v=%s">\n</head>' % GXV, 1)
+    return s.replace('</body>', '<script src="/assets/gx/sb.js?v=%s" defer></script>\n</body>' % GXV, 1)
+
+
 n = 0
 base = os.path.join(root, 'ipsi')
 for dp, _, fs in os.walk(base):
@@ -362,7 +412,7 @@ for dp, _, fs in os.walk(base):
             continue
         p = os.path.join(dp, f)
         rel = '/' + os.path.relpath(p, root).replace(os.sep, '/')
-        if rel == '/ipsi/omr.html':
+        if rel in ('/ipsi/omr.html', '/ipsi/nonsul.html'):  # 새 창(풀기·답안 쓰기)에는 기출 메뉴를 붙이지 않는다
             continue
         url = rel[:-len('index.html')] if rel.endswith('/index.html') else rel
         s = open(p, encoding='utf-8').read()
@@ -444,6 +494,7 @@ for dp, _, fs in os.walk(base):
             if 'id="gx-soft"' not in s:
                 s = s.replace('</head>', SOFT + '</head>', 1)
             s = s.replace('</head>', RCSS + '</head>', 1).replace('</body>', RJS + NEWWIN + '</body>', 1)
+        s = sidebar(s, url)
         open(p, 'w', encoding='utf-8').write(s)
         n += 1
 print('gichul nav: %d pages' % n)

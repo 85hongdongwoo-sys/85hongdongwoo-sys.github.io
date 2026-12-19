@@ -28,6 +28,7 @@ jobs:
           echo "files: $(find _site -type f | wc -l)"
       - name: Apply overlay (여행픽 page) and add 입시·여행 to the menu
         run: |
+          python3 build/gx/gen_gx.py || true   # 기출 사이드바 데이터(새 기출·일정) + 일정/공지/추천/출석 페이지
           cp -r overlay/. _site/
           python3 build/patch_site.py _site
           python3 build/life_thumbs.py _site || true   # 생활·행정 도구 카드 썸네일을 도구별 화면 그림으로

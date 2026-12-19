@@ -378,7 +378,7 @@ function grade(){var key=parseKey();
  if(wq.length&&wq.length<N){el.insertAdjacentHTML('beforeend','<p style="margin:10px 0 0"><button type="button" class="btn" id="omr-retry">틀린 문제만 다시 풀기 ('+wq.length+'개)</button></p>');
   document.getElementById('omr-retry').onclick=function(){wq.forEach(function(q){ans[q-1]=0});for(var i=1;i<=N;i++){var rw=$('#orow'+i);rw.classList.remove('correct','wrong');rw.style.display=wq.indexOf(i)<0?'none':'';rw.querySelectorAll('.omr-b').forEach(function(b){b.classList.remove('ans','miss','on');if(ans[i-1]===+b.getAttribute('data-c'))b.classList.add('on')})}
    el.style.display='none';var g=$('#omr-grid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})};}
- H.unshift({ts:Date.now(),r:right,n:N,w:wq});try{localStorage.setItem(hkey(),JSON.stringify(H.slice(0,20)));localStorage.removeItem(pkey())}catch(e){}
+ H.unshift({ts:Date.now(),r:right,n:N,w:wq});try{var _gd=new Date(),_gk=_gd.getFullYear()+'-'+('0'+(_gd.getMonth()+1)).slice(-2)+'-'+('0'+_gd.getDate()).slice(-2),_gr=JSON.parse(localStorage.getItem('gx_rec')||'{}'),_gs=JSON.parse(localStorage.getItem('gx_stamp')||'[]');_gr[_gk]=_gr[_gk]||{n:0,c:0};_gr[_gk].n+=N;_gr[_gk].c+=right;localStorage.setItem('gx_rec',JSON.stringify(_gr));if(_gs.indexOf(_gk)<0){_gs.push(_gk);localStorage.setItem('gx_stamp',JSON.stringify(_gs.slice(-800)))}}catch(_e){}/* 출석체크: 그날 푼 문항 수 (2026-12-20) */try{localStorage.setItem(hkey(),JSON.stringify(H.slice(0,20)));localStorage.removeItem(pkey())}catch(e){}
  stop();el.scrollIntoView({behavior:'smooth',block:'nearest'});if(EXID)xstats(key);}
 var DL=['매우 어려움','어려움','보통','쉬움','매우 쉬움'];
 function xdiff(d){var box=document.getElementById('omr-xd');if(!box)return;var tot=d.reduce(function(a,b){return a+b},0);
@@ -441,6 +441,8 @@ if(qp('embed')==='1'&&qp('pdf')){(function(){var B=document.getElementById('omr-
  if(history.length>1){history.back();return}
  location.href=document.referrer||'/ipsi/';});})();
 var _vn=qp('n'),_vc=qp('c'),_vt=qp('t'),_vkey=qp('key'),_vname=qp('name'),_vsecs=qp('secs');EXID=(qp('ex')||'').replace(/[^a-z0-9-]/g,'').slice(0,60);
+/* 인기 기출: 기출 페이지에서 ▶ 바로 풀기로 연 풀이 한 번 = 1회 (2026-12-20) */(function(){try{if(!qp('pdf'))return;var r=document.referrer?new URL(document.referrer):null;if(!r||r.origin!==location.origin||!/^\/ipsi\/[a-z0-9\-\/._]+\.html$/.test(r.pathname)||r.pathname==='/ipsi/omr.html')return;var k='gxs:'+location.search;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var b=JSON.stringify({url:r.pathname});if(!(navigator.sendBeacon&&navigator.sendBeacon('https://hl-rate.85hongdongwoo.workers.dev/v/solve',new Blob([b],{type:'text/plain'}))))fetch('https://hl-rate.85hongdongwoo.workers.dev/v/solve',{method:'POST',body:b,keepalive:true}).catch(function(){})}catch(e){}})();
+
 setTimeout(function(){try{var R=JSON.parse(localStorage.getItem(pkey())||'null');if(!R||!R.a)return;var done=R.a.filter(function(x){return x>0}).length;if(!done)return;
  var b=document.createElement('div');b.id='omr-resume';b.innerHTML='<b>풀던 답안이 있어요</b><span>'+done+' / '+R.n+' 칠함'+(R.t>0?' · 남은 시간 '+fmt(R.t):'')+'</span><button type="button" class="btn" id="omr-rs-go">이어 풀기</button><button type="button" class="btn" id="omr-rs-new">새로 풀기</button>';
  var at=document.getElementById('omr-start')||document.getElementById('omr-set');at.parentNode.insertBefore(b,at);
