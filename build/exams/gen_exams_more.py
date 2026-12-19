@@ -354,6 +354,12 @@ def local_pdf(g, url):
     if not base or not url: return None
     fn = url.rsplit('/', 1)[-1]
     return base + fn if os.path.exists(_OVL + base + fn) else None
+# 우리 풀기 창으로 여는 종목(1차 객관식 사본이 있는 것만 버튼, 2차 주관식·사본 없는 문제지는 링크만)
+JAG_SOLVE_T = {'60', '09', '08', '24', '05', '51', '22', '31', '59', '52'}
+# 공무원 기출과 같은 '새 창 풀기': .omr-solve 를 누르면 /ipsi/omr.html 을 새 창(sgsolve)으로 — 과목 구간(secs)까지 넘김
+JAG_WIN = (r"""<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.omr-solve');if(!a||!a.dataset.secs)return;e.preventDefault();e.stopImmediatePropagation();"""
+           r"""var p=new URLSearchParams();p.set('embed','1');['n','c','t','key','name','pdf','secs','sa','pts'].forEach(function(k){if(a.dataset[k])p.set(k,a.dataset[k])});"""
+           r"""var u='/ipsi/omr.html?'+p.toString(),w=window.open(u,'sgsolve','width='+Math.min(1400,screen.availWidth)+',height='+screen.availHeight);if(!w)location.href=u;else try{w.focus()}catch(_){}},true);</script>""")
 def qurl(g, f):
     name, path, seq = f
     return f'{QN}/cst003.do?id=cst00302s01&gSite=L&gId={g}&fileCode=R001&filePath={urllib.parse.quote(path)}&fileName={urllib.parse.quote(name)}&fileSeq={seq}'
@@ -479,7 +485,9 @@ def career_section(g, q):
 
 def qnet_pages(Q):
     PM = load('qnet_pdf') or {}
-    KEYS = load('jagyeok_keys') or {}  # gId→{PDF파일명:정답키} 공식 최종정답(공공데이터포털)
+    KEYS = load('jagyeok_keys') or {}  # gId→{PDF파일명:정답키} 공식 최종정답(큐넷 최종정답 게시판)
+    SOLVE = load('jagyeok_solve') or {}  # PDF파일명→{pdf(같은 도메인), n, t, c, secs, part} — jagyeok_solve.py 가 만듦
+    SOLVE_G = {v['g'] for v in SOLVE.values() if v.get('pdf')} | JAG_SOLVE_T
     rows = [r for r in Q['rows'] if r.get('files')]
     by = collections.defaultdict(list)
     for r in rows: by[(r['g'], r['q'])].append(r)
@@ -536,24 +544,40 @@ def qnet_pages(Q):
                     lab = f'{c}차 시험' + (f' {kyo}교시' if kyo else '') + (f' {h}형' if h else '') + ' 문제지'
                 else:
                     lab = r['title']
-                # 이 문제지(릴리스 PDF)로 바로 OMR 열어 풀고 채점하는 버튼 (A형 우선)
-                _pu = None
-                for _f in r['files']:
-                    _pm = PM.get(_f[2])
-                    if _pm:
-                        _pick = _pm[0][1]
-                        for _l, _uu in _pm:
-                            if 'A형' in _l or 'A' == _l.strip()[-1:]:
-                                _pick = _uu; break
-                        _pu = _pick; break
-                if _pu: _pu = local_pdf(g, _pu) or _pu  # 미러 PDF면 같은 도메인으로(인라인 렌더)
-                _snm = f'{y}년' + (f' 제{n}회' if n else '') + f' {q} ' + lab.replace(' 문제지', '')
-                _nn, _tt = JAG_TIME.get(slug, lambda *_: (None, None))(c, kyo)
-                _key = KEYS.get(g, {}).get((_pu or '').rsplit('/', 1)[-1]) if _pu else None
-                _ext = (f' data-n="{_nn}"' if _nn else '') + (f' data-t="{_tt}"' if _tt else '') + (f' data-key="{_key}"' if _key else '')
-                _tip = '공식 정답 세팅됨 · 풀고 시간 끝나면 바로 자동 채점' if _key else '문제지가 바로 열리고, 시간 재며 풀면 채점'
-                _solve = (f'<a class="btn omr-solve omr-go" data-pdf="{E(_pu)}" data-c="5"{_ext} data-name="{E(_snm)}" '
-                          f'title="{_tip}">▶ 시험풀기{"<i>자동채점</i>" if _key else ""}</a>') if _pu else ''
+                if g in SOLVE_G:
+                    # 1차 객관식: 같은 도메인 사본(gichul-gong7 등)을 우리 풀기 창(omr.html)으로 — 교시·선택과목별 버튼, 과목 구간(secs), 공식 최종정답 있으면 자동 채점
+                    _solve = ''
+                    for _f in r['files']:
+                        for _l, _uu in PM.get(_f[2], []):
+                            _fn = _uu.rsplit('/', 1)[-1]; _sv = SOLVE.get(_fn)
+                            if not _sv or not _sv.get('pdf'): continue
+                            _key = KEYS.get(g, {}).get(_fn)
+                            if _key and len(_key) != _sv['n']: _key = None
+                            _py = re.match(r'(\d{4}년) (.*)', _sv['part'])
+                            _snm = f'{_py.group(1)} {q} {_py.group(2)}' if _py else f'{y}년' + (f' 제{n}회' if n else '') + f' {q} ' + _sv['part']
+                            _tip = '공식 최종정답 세팅됨 · 풀고 나면 바로 자동 채점' if _key else f'{_sv["n"]}문항 · {_sv["t"]}분 · 문제지와 OMR이 새 창에서 열려요'
+                            _solve += (f'<a class="btn omr-solve omr-go" href="{E(_sv["pdf"])}" data-pdf="{E(_sv["pdf"])}" data-n="{_sv["n"]}" data-c="{_sv["c"]}" data-t="{_sv["t"]}"'
+                                       + (f' data-key="{_key}"' if _key else '') + f' data-secs="{E(_sv["secs"])}" data-name="{E(_snm)}" title="{E(_tip)}">'
+                                       + f'▶ {E(_sv["part"])} 풀기' + ('<i>자동채점</i>' if _key else '') + '</a>')
+                else:
+                    # 이 문제지(릴리스 PDF)로 바로 OMR 열어 풀고 채점하는 버튼 (A형 우선)
+                    _pu = None
+                    for _f in r['files']:
+                        _pm = PM.get(_f[2])
+                        if _pm:
+                            _pick = _pm[0][1]
+                            for _l, _uu in _pm:
+                                if 'A형' in _l or 'A' == _l.strip()[-1:]:
+                                    _pick = _uu; break
+                            _pu = _pick; break
+                    if _pu: _pu = local_pdf(g, _pu) or _pu  # 미러 PDF면 같은 도메인으로(인라인 렌더)
+                    _snm = f'{y}년' + (f' 제{n}회' if n else '') + f' {q} ' + lab.replace(' 문제지', '')
+                    _nn, _tt = JAG_TIME.get(slug, lambda *_: (None, None))(c, kyo)
+                    _key = KEYS.get(g, {}).get((_pu or '').rsplit('/', 1)[-1]) if _pu else None
+                    _ext = (f' data-n="{_nn}"' if _nn else '') + (f' data-t="{_tt}"' if _tt else '') + (f' data-key="{_key}"' if _key else '')
+                    _tip = '공식 정답 세팅됨 · 풀고 시간 끝나면 바로 자동 채점' if _key else '문제지가 바로 열리고, 시간 재며 풀면 채점'
+                    _solve = (f'<a class="btn omr-solve omr-go" data-pdf="{E(_pu)}" data-c="5"{_ext} data-name="{E(_snm)}" '
+                              f'title="{_tip}">▶ 시험풀기{"<i>자동채점</i>" if _key else ""}</a>') if _pu else ''
                 rows.append(f'<li><div><b>{E(lab)}</b><small>큐넷 게시 {GE.fmt_date(r["date"])} · 원제목: {E(r["title"])}</small></div><span class="ql">{_solve}{btns(r["files"])}</span></li>')
             lis += f'<h3 class="qy" id="y{y}{n}">{E(head)}</h3><ul class="qa">{"".join(rows)}</ul>'
         zipnote = '묶음 파일(ZIP)은 압축을 풀면 교시별 PDF가 들어 있어요. ' if any(f[0].lower().endswith('.zip') and not PM.get(f[2]) for r in rs for f in r['files']) else '버튼을 누르면 교시별 PDF가 바로 열려요. '
@@ -576,7 +600,7 @@ def qnet_pages(Q):
                 f'<section class="card"><h2>{E(q)} 연도별 기출문제</h2><p class="qyi">{"".join(yidx)}</p>{lis}</section>' + qi_html + faq_html(qa) +
                 '<section class="card"><h2>다른 자격증 기출</h2><p class="gc-nav"><a href="/ipsi/jagyeok/">자격증 기출 전체</a><a href="/ipsi/gongmuwon/">공무원 기출</a><a href="/ipsi/gumjung/">검정고시 기출</a></p></section>')
         ld = [crld, faq_ld(qa), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": SITE + path, "description": desc, "inLanguage": "ko"}]
-        made.append(page(path, title + ' | 홍라이프 도구', desc, XCSS + main, ld, GE.OMR_DOCK_JS))
+        made.append(page(path, title + ' | 홍라이프 도구', desc, XCSS + main, ld, GE.OMR_DOCK_JS + (JAG_WIN if 'data-secs=' in lis else '')))
         cards.append((q, slug, lo, hi, len(rs)))
     path = '/ipsi/jagyeok/'
     title = '자격증 기출문제 PDF 모음 (공인중개사·주택관리사·사회복지사1급 등 국가전문자격)'
