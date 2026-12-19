@@ -81,11 +81,11 @@ for i, e in enumerate(EXAMS):
     panels.append(
         '<div class="gx-p" data-i="%d" data-ex="%s" data-subs="%s"%s>'
         '<p class="gx-subs">%s <span>각 25문항 · 4지선다 · 75분</span></p>'
-        '<div class="gx-box"><div class="gx-bh"><h3>문항 지도</h3><span>빨간 칸 = 정답률 50%% 아래</span></div>'
-        '<div class="gx-stabs">%s</div>%s<p class="gx-info" aria-live="polite">%s</p></div>'
         '<div class="gx-box gx-files">%s</div>'
+        '<div class="gx-box gx-map"><div class="gx-bh"><h3>문항 지도</h3><span>빨간 칸 = 정답률 50%% 아래</span></div>'
+        '<div class="gx-stabs">%s</div>%s<p class="gx-info" aria-live="polite">%s</p></div>'
         '<div class="gx-box gx-wrong" hidden><h3>많이 틀린 문항</h3><div class="gx-wl"></div><p class="gx-small">바로 풀기로 채점한 사람들의 정답률이에요.</p></div>'
-        '</div>' % (i, ex, html.escape('|'.join(e['subs'])), '' if i == 0 else ' hidden', ' · '.join(e['subs']), stabs, ''.join(grids), note, files))
+        '</div>' % (i, ex, html.escape('|'.join(e['subs'])), '' if i == 0 else ' hidden', ' · '.join(e['subs']), files, stabs, ''.join(grids), note))
 
 FACES = [('매우 어려움', '#B4234A', 'M8 17c2-2.5 6-2.5 8 0'), ('어려움', '#C2603A', 'M8.5 16.5c2-1.5 5-1.5 7 0'), ('보통', '#6E7394', 'M9 16h6'),
          ('쉬움', '#2F8F72', 'M8.5 15c2 1.5 5 1.5 7 0'), ('매우 쉬움', '#4A4FB8', 'M8 14.5c2 3 6 3 8 0')]
@@ -119,6 +119,12 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 .gx-v{min-height:76px;border:1px solid #C9CDE6;border-radius:14px;background:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;cursor:pointer}
 .gx-v b{font-size:13px;color:#1B1E3A}.gx-v span{font-size:10.5px;color:#3F4568;white-space:nowrap}.gx-v.on{border:2px solid #4A4FB8;background:#EEF0FF}
 @media(max-width:360px){.gx-v span{font-size:9.5px}}
+.gx-map{background:#1B1E3A;border-color:#1B1E3A;color:#fff}.gx-map h3{color:#fff}.gx-map .gx-bh span{color:#C9CDE6}
+.gx-map .gx-st{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.gx-map .gx-st.on{background:#DCE2FF;color:#1B1E3A;border-color:#DCE2FF}
+.gx-map .gx-c{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}.gx-map .gx-c span{color:#C9CDE6}
+.gx-map .gx-c.low{background:rgba(209,42,74,.32);border-color:#FF8AA6}.gx-map .gx-c.low b,.gx-map .gx-c.low span{color:#FFD3DD}
+.gx-map .gx-go{background:#6C73F0}.gx-map .gx-info{color:#E4E6F5}
+
 </style>
 <h2>2026 소방 승진시험 (위·장·교)</h2>
 <p class="note">계급을 고르고 <b>▶ 바로풀기</b>(또는 <b>OMR</b>)를 누르면 새 창에 문제지와 OMR 카드, 75분 타이머가 함께 떠요. 제출하면 과목별 점수가 바로 나와요.</p>

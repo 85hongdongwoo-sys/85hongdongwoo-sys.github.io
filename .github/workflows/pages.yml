@@ -101,6 +101,8 @@ jobs:
         run: python3 build/patch_lowrate.py _site || true
       - name: 입시·시험 첫 화면 정리
         run: python3 build/patch_ipsi_hub.py _site || true
+      - name: 기출 공통 틀 (검색줄·분류 6줄·연도별 목록)
+        run: python3 build/patch_gichul_nav.py _site || true
       - name: 미대 판독기 — 비어 있던 학과 2026 결과·이유 채우기
         run: python3 build/patch_midae_fill.py _site || true
       - name: 미대 판독기 2027 요강 대조 수정(실기 종목·배점·모집군·계산식)

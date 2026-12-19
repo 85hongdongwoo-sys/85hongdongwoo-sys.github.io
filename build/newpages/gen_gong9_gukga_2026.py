@@ -69,12 +69,12 @@ TOOL = ('<section class="card tool" id="tool">' + style +
         '<a class="gx-full sg-solve" href="%s" data-href="%s">▶ 5과목 한 번에 · 100문항 · 100분</a>'
         '<p class="gx-h4">과목만 풀기</p><div class="gx-solos">%s</div>'
         '<div class="gx-p" data-i="0" data-ex="%s" data-per="20" data-subs="%s">'
-        '<div class="gx-box"><div class="gx-bh"><h3>문항 지도</h3><span>빨간 칸 = 정답률 50%% 아래</span></div>'
-        '<div class="gx-stabs">%s</div>%s<p class="gx-info" aria-live="polite">번호를 누르면 정답과 다른 사람들 정답률이 나와요. 정답은 인사혁신처 최종정답이에요.</p></div>'
         '<div class="gx-box gx-files">%s</div>'
+        '<div class="gx-box gx-map"><div class="gx-bh"><h3>문항 지도</h3><span>빨간 칸 = 정답률 50%% 아래</span></div>'
+        '<div class="gx-stabs">%s</div>%s<p class="gx-info" aria-live="polite">번호를 누르면 정답과 다른 사람들 정답률이 나와요. 정답은 인사혁신처 최종정답이에요.</p></div>'
         '<div class="gx-box gx-wrong" hidden><h3>많이 틀린 문항</h3><div class="gx-wl"></div><p class="gx-small">5과목 한 번에 풀기로 채점한 사람들의 정답률이에요.</p></div></div>'
         '<div class="gx-vt"><p>체감 난이도 <span class="gx-vn"></span></p><div class="gx-vs">%s</div></div></section>'
-        % (FU, FU, solo, EXF, html.escape('|'.join(s for s, *_ in SUBS)), stabs, ''.join(grids), files, S.VOTE), script)
+        % (FU, FU, solo, EXF, html.escape('|'.join(s for s, *_ in SUBS)), files, stabs, ''.join(grids), S.VOTE), script)
 
 P = dict(slug='gong9-2026-gukga', url='/ipsi/gong9-2026-gukga.html', sec=('시험·공부', '/ipsi/'),
   crumb3=' › 2026 국가직 9급 기출', nosafe=True, warn='',

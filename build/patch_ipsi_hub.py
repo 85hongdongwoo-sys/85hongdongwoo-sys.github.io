@@ -7,7 +7,7 @@ p = os.path.join(root, 'ipsi', 'index.html')
 if not os.path.exists(p):
     sys.exit(0)
 s = open(p, encoding='utf-8').read()
-if 'id="gx-find"' in s:
+if 'id="gx-gong"' in s:
     sys.exit(0)
 
 GROUPS = [
@@ -82,7 +82,7 @@ document.querySelectorAll('.gx-grp').forEach(function(sec){var n=0;sec.querySele
 document.querySelector('.gx-rows').style.display=q?'none':'';document.getElementById('gx-none').style.display=any?'none':'block';});})();</script>
 ''')
 a, b = secs[0].start(), secs[-1].end()
-s = s[:a] + FIND + ''.join(blocks) + s[b:]
+s = s[:a] + ''.join(blocks) + s[b:]
 s = s.replace('<p class="lead">수능·내신 합격 가능성, 대학별 반영비율, 수능·공무원·검정고시·한능검 기출을 모았어요.</p>',
               '<p class="lead">공무원·수능·자격증 기출을 풀고 바로 채점하고, 정시·편입 합격 가능성까지 확인해요.</p>', 1)
 open(p, 'w', encoding='utf-8').write(s)
