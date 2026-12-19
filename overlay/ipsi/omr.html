@@ -113,6 +113,7 @@ html.omr-embed main.wrap{padding:6px 8px!important;max-width:none}
 html.omr-embed .card.tool{border:0;box-shadow:none;padding:0}
 html.omr-embed .hl-dk,html.omr-embed .hl-dk-fl,html.omr-embed .hl-dk-box,html.omr-embed .hl-draw,html.omr-embed .hl-dbd,html.omr-embed ins.adsbygoogle{display:none!important}
 .omr-canvas canvas:not(.ink){background:#fff}
+html.omr-embed.omr-haspdf .omr-pdfbar{display:none!important}
 </style>
 <h2 style="margin-top:0" id="omr-settitle">시험 설정</h2>
 <div id="omr-set">
@@ -302,7 +303,7 @@ if(_vname){var _h=document.querySelector('.lead')||document.querySelector('h1');
 var PJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';var _pjs=null;
 function loadPjs(){if(_pjs)return _pjs;_pjs=new Promise(function(res,rej){var s=document.createElement('script');s.src=PJS+'pdf.min.js';s.onload=function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PJS+'pdf.worker.min.js';}catch(e){}res(window.pdfjsLib);};s.onerror=rej;document.head.appendChild(s);});return _pjs;}
 function openWrap(){$('#omr-pdfwrap').hidden=false;$('#omr-split').classList.add('has-pdf');}
-function iframeFallback(url){var _ib=document.getElementById('ink-bar');if(_ib)_ib.hidden=true;var f=$('#omr-frame');$('#omr-canvas').hidden=true;if(url){f.src=url;f.hidden=false;}$('#omr-pdfhint').textContent='문제 창이 비면 ‘새 탭에서 열기’로 보면서 OMR로 푸세요.';}
+function iframeFallback(url){document.documentElement.classList.remove('omr-haspdf');var _ib=document.getElementById('ink-bar');if(_ib)_ib.hidden=true;var f=$('#omr-frame');$('#omr-canvas').hidden=true;if(url){f.src=url;f.hidden=false;}$('#omr-pdfhint').textContent='문제 창이 비면 ‘새 탭에서 열기’로 보면서 OMR로 푸세요.';}
 function renderPdf(src,fallbackUrl){pdfLoaded=true;INK.reset(typeof src==='string'?src:'local');openWrap();var wrap=$('#omr-canvas');wrap.hidden=false;$('#omr-frame').hidden=true;wrap.innerHTML='<div class="omr-loading">문제지 불러오는 중…</div>';
  loadPjs().then(function(lib){return lib.getDocument(src).promise;}).then(function(pdf){wrap.innerHTML='';var chain=Promise.resolve();
   for(var i=1;i<=pdf.numPages;i++){(function(p){chain=chain.then(function(){return pdf.getPage(p).then(function(page){
@@ -311,7 +312,7 @@ function renderPdf(src,fallbackUrl){pdfLoaded=true;INK.reset(typeof src==='strin
     wrap.appendChild(INK.wrap(c,p));var ctx=c.getContext('2d');ctx.scale(dpr,dpr);return page.render({canvasContext:ctx,viewport:v2}).promise;});});})(i);}
   return chain;}).catch(function(){iframeFallback(fallbackUrl);});}
 function showPdf(url){if(!url)return;var nt=$('#omr-newtab');nt.href=url;nt.hidden=false;renderPdf(url,url);}
-var _vpdf=qp('pdf');if(_vpdf)showPdf(_vpdf);
+var _vpdf=qp('pdf');if(_vpdf){document.documentElement.classList.add('omr-haspdf');showPdf(_vpdf);}
 $('#omr-file').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;$('#omr-newtab').hidden=true;
   var fr=new FileReader();fr.onload=function(){renderPdf({data:fr.result},null);};fr.readAsArrayBuffer(f);});
 buildGrid();
