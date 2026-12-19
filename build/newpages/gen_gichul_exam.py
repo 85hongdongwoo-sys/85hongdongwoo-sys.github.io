@@ -26,7 +26,8 @@ def omr(pdf, n, key, name, ex, secs=None):
 
 def build(y, row, ans, subs_all, date, sizes, bks=None):
     bks = bks or {}
-    subs = sorted([s for s in row['s'] if s in ans], key=lambda x: (x not in L.COMMON + ILHAENG[3:], (L.COMMON + ILHAENG[3:]).index(x) if x in L.COMMON + ILHAENG[3:] else 0, x))
+    _P = PRI or (L.COMMON + ILHAENG[3:])
+    subs = sorted([s for s in row['s'] if s in ans], key=lambda x: (x not in _P, _P.index(x) if x in _P else 0, x))
     bk = row['bk'][0]
     pdf = lambda s: '%s/%d/%s.pdf' % (BASE, y, HID(s))
     one = {s: omr(pdf(s), len(ans[s]), ans[s], '%d 국가직 9급 %s' % (y, s), 'gukga9-%d-%s' % (y, HID(s))) for s in subs}
@@ -38,7 +39,7 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
     files = ''.join(S.frow('%s 문제' % s, pdf(s), '%s책형 · %d문항%s' % (bks.get(s, bk), len(ans[s]), (' · ' + sizes[s]) if sizes.get(s) else ''), go(one[s])) for s in subs)
     files += S.frow('최종정답 (%d과목 전체)' % len(row['s']), '%s/%d/dap.pdf' % (BASE, y), '공식 최종정답')
     # 문항 지도: 공통·일반행정 과목은 버튼, 나머지는 고르기
-    shown = [s for s in subs if s in ILHAENG]
+    shown = [s for s in subs if s in ILHAENG] or [s for s in subs if s in PRI][:6] or subs[:5]
     stabs = ''.join('<button type="button" class="gx-st%s" data-s="%d">%s</button>' % (' on' if j == 0 else '', subs.index(s), s) for j, s in enumerate(shown))
     sel = '<select class="gx-ssel" aria-label="다른 과목 문항 지도"><option value="">다른 과목 ▾</option>%s</select>' % ''.join(
         '<option value="%d">%s</option>' % (subs.index(s), s) for s in subs if s not in shown)
@@ -102,10 +103,15 @@ def parse_answers(pdf_path):
     return out
 
 
+PRI = []
 EXAMS = {
   'jibang9': dict(name='지방직 9급', long='지방공무원 9급 공개경쟁임용', il=['국어', '영어', '한국사', '행정법총론', '행정학개론(지방행정포함)'], org='각 시·도'),
   'gyoyuk9': dict(name='교육청 9급', long='시·도교육청 지방공무원 9급 공개경쟁임용', il=['국어', '영어', '한국사', '교육학개론', '행정법총론'], org='시·도교육청', repo='gichul-gong2'),
   'jibang9-2': dict(name='지방직 9급(2회)', long='지방공무원 9급 제2회 임용', il=[], org='각 시·도', repo='gichul-gong2'),
+  'jibang7': dict(name='지방직 7급', long='제2회 지방공무원 7급·9급(고졸 경채 등) 임용', il=[], org='각 시·도', repo='gichul-gong2',
+                 subj='국어·영어·한국사·헌법·행정법·행정학·경제학원론·지방자치론 등', pri=['국어(한문포함)', '영어', '한국사', '헌법', '행정법', '행정학', '경제학원론'], ico='7급',
+                 jik=[('공통과목', ['국어(한문포함)', '영어', '한국사', '헌법']), ('행정', ['행정법', '행정학', '경제학원론']), ('지방자치', ['지방자치론', '지역개발론']), ('9급 고졸 경채', '*9')],
+                 ov='7급은 국어(한문 포함)·영어·한국사·헌법에 직렬별 전공 과목을 보고, 같은 날 9급 고졸 경채 등 일부 과목도 함께 치러요. 과목마다 20문항이에요.'),
   'gukga7': dict(name='국가직 7급', long='국가공무원 7급 공개경쟁채용', il=[], org='인사혁신처', repo='gichul-gong2'),
 }
 
@@ -127,7 +133,14 @@ def run_list(slug):
     for y, v in cat['years'].items():
         m = re.match(r'(\d+)년 (\d+)월 (\d+)일', v.get('date', ''))
         if m: L.DATES[int(y)] = '%s.%s.%s.' % m.groups()
+    _J = L.JIK
+    if E.get('jik'):
+        allS = sorted({x for r in rows for x in r['s']})
+        L.JIK = [('전체', None)] + [(n, v if v != '*9' else [x for x in allS if '(9급 고졸)' in x]) for n, v in E['jik']]
     P = dict(L.P); P['tool'] = L.tool(rows)
+    L.JIK = _J
+    if E.get('ico'):
+        P['tool'] = deep(P['tool'], lambda t: t.replace('<i>9급</i>', '<i>%s</i>' % E['ico']))
     ys = sorted(int(y) for y in cat['years'])
     rng = '%d~%d' % (ys[0], ys[-1])
     ns = sum(len(r['s']) for r in rows)
@@ -138,7 +151,8 @@ def run_list(slug):
 
 
 def run(slug, years=None):
-    global BASE, ILHAENG
+    global BASE, ILHAENG, PRI
+    PRI = EXAMS[slug].get('pri', [])
     E = EXAMS[slug]; BASE = '/%s/%s' % (E.get('repo', 'gichul-gong'), slug); ILHAENG = E['il'] or ['__none__']
     cat = json.load(open(os.path.join(ROOT, 'data', 'gosi', slug + '_catalog.json'), encoding='utf-8'))
     done = []
@@ -152,6 +166,12 @@ def run(slug, years=None):
         f = lambda t: (t.replace('국가공무원 9급 공개경쟁채용', E['long']).replace('국가공무원 9급 공채 필기시험', E['long'] + ' 필기시험').replace('인사혁신처 최종정답', '공식 최종정답' if E['org'] != '인사혁신처' else '인사혁신처 최종정답').replace('국가직 9급', E['name']).replace('gukga9', slug)
                        .replace('인사혁신처가 공개한 최종정답(이의제기 반영)', E['org'] + '가 공개한 최종정답(이의제기 반영)'))
         P = deep(P, f)
+        if E.get('subj'):
+            P = deep(P, lambda t: t.replace('국어·영어·한국사·행정법총론·행정학개론·세법·회계학 등', E['subj']))
+        if E.get('ov'):
+            P = deep(P, lambda t: re.sub(r'모든 직렬이 국어·영어·한국사를 공통으로 보고, 직렬마다 전공 2과목을 봐요\. 과목마다 20문항, 문항당 5점이에요\.', E['ov'], t))
+        if not E['il']:
+            P = deep(P, lambda t: t.replace('과목별로 바로 풀고 채점하거나, 일반행정 5과목을 100분 실전으로 풀어요.', '과목별로 바로 풀고 채점해요.'))
         print('wrote', G.page(P), len(aj['ans'])); done.append(y)
     return done
 

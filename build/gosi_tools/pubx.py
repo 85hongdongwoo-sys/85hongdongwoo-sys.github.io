@@ -5,7 +5,7 @@ sys.path.insert(0,'/home/claude/tools')
 from pubz import parse,norm
 from pypdf import PdfWriter
 REPO='/home/claude/85hongdongwoo-sys.github.io'; ST='/mnt/user-data/uploads/Downloads'; GG=os.environ.get('GG','/home/claude/gichul-gong')
-clean=lambda s:re.sub(r'\((?:지방|국가|교육청)?\s*\d급\)$','',s).strip()
+clean=lambda s:re.sub(r'\(지방9급고졸경임\s*등\)$','(9급 고졸)',re.sub(r'\(지방7급\s*등\)$','',re.sub(r'\((?:지방|국가|교육청)?\s*\d급\)$','',s))).strip()
 H=lambda s:hashlib.md5(clean(s).encode()).hexdigest()[:8]
 code,slug=sys.argv[1],sys.argv[2]
 catp=REPO+'/data/gosi/%s_catalog.json'%slug
