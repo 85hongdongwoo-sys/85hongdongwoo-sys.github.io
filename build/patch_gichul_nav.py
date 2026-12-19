@@ -32,7 +32,7 @@ ROWS = [
            ('검정고시', '/ipsi/gumjeong-gichul.html'), ('검정고시 PDF', '/ipsi/gumjung/')]),
   ('과목별', [('9급 국어', '/ipsi/gong9-2026-gukga.html#s=0'), ('9급 영어', '/ipsi/gong9-2026-gukga.html#s=1'), ('9급 한국사', '/ipsi/gong9-2026-gukga.html#s=2'),
              ('행정법총론', '/ipsi/gong9-2026-gukga.html#s=3'), ('행정학개론', '/ipsi/gong9-2026-gukga.html#s=4'), ('소방전술', '/ipsi/sobang-seungjin-gichul.html'), ('한국사(한능검)', '/ipsi/hanneung-gichul.html')]),
-  ('바로가기', [('🎯 정시', '/ipsi/jeongsi-2027.html'), ('🎨 미대 정시', '/ipsi/midae-jeongsi-2027.html'),
+  ('바로가기', [('📅 공무원 일정', '/ipsi/exam-calendar.html?t=gong'), ('📅 수능·모평 일정', '/ipsi/exam-calendar.html?t=su'), ('📅 자격증 일정', '/ipsi/exam-calendar.html?t=cert'), ('🎯 정시', '/ipsi/jeongsi-2027.html'), ('🎨 미대 정시', '/ipsi/midae-jeongsi-2027.html'),
               ('📊 수능 등급컷', '/ipsi/suneung-2027.html'), ('🏫 편입', '/ipsi/pyeonip-2027.html'), ('🏢 전문대 정시', '/ipsi/jeonmun-jeongsi-2027.html')]),
 ]
 CSS = '''<style id="gxn-css">
