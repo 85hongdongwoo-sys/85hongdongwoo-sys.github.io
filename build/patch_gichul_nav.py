@@ -61,7 +61,7 @@ ROWS = [
              ('해경', 'kcg', '해경'), ('간호직', 'ganho8', '간호'), ('계리직', 'gyeri', '계리직'), ('교정 승진', 'gyojeong', '교정 승진'),
              ('근로감독·산업안전', 'geunro', '근로감독'), ('5급 민간경력', 'mingan5', '민간경력'), ('7급 민간경력', 'mingan7', '민간경력'), ('사복직(구)', 'sabok9', '사회복지직')]]),
   ('자격증', [('감정평가사', K('감정평가사')), ('경비지도사', K('경비지도사')), ('공인중개사', '/ipsi/jagyeok-gichul.html'), ('관세사', K('관세사')), ('노무사', K('노무사')),
-             ('법무사', K('법무사')), ('변리사', K('변리사')), ('변호사', K('변호사')), ('세무사', K('세무사')), ('행정사', K('행정사')), ('회계사', K('회계사')),
+             ('법무사', K('법무사')), ('변리사', K('변리사')), ('변호사', K('변호사')), ('세무사', K('세무사')), ('행정사', '/ipsi/g/haengjeongsa.html'), ('회계사', '/ipsi/g/cpa.html'),
              ('LEET·PSAT', K('PSAT')), ('주택관리사', '/ipsi/jagyeok-gichul.html'), ('사회복지사1급', '/ipsi/jagyeok-gichul.html'), ('한능검', '/ipsi/hanneung-gichul.html')]),
   ('대입', [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
   ('과목별', [(n, K(k)) for n, k in _SUBJ if k in _ALL]),
