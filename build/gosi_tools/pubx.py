@@ -7,6 +7,28 @@ from pypdf import PdfWriter
 REPO='/home/claude/85hongdongwoo-sys.github.io'; ST='/mnt/user-data/uploads/Downloads'; GG=os.environ.get('GG','/home/claude/gichul-gong')
 clean=lambda s:re.sub(r'\(지방9급고졸경임\s*등\)$','(9급 고졸)',re.sub(r'\(지방7급\s*등\)$','',re.sub(r'\((?:지방|국가|교육청)?\s*\d급\)$','',s))).strip()
 H=lambda s:hashlib.md5(clean(s).encode()).hexdigest()[:8]
+def parse2(b):
+    import pdfplumber
+    out={}
+    with pdfplumber.open(io.BytesIO(b)) as p:
+        for pg in p.pages:
+            t=pg.extract_text() or ''
+            m=re.search(r'영역\s+(\S+)\s+책형\s+(\S)\s*책형',t)
+            if m and '문번' in t:
+                d={}
+                for ln in t.split('\n'):
+                    for q,a in re.findall(r'(\d+)\s+([1-5])(?=\s|$)',ln): d[int(q)]=a
+                if d and sorted(d)==list(range(1,max(d)+1)):
+                    out.setdefault(norm(m.group(1)),{}).setdefault(m.group(2),''.join(d[i] for i in range(1,max(d)+1)))
+                continue
+            for ln in t.split('\n'):
+                if '\uffff' in ln and 'Ⓐ' in ln:
+                    a,_,bpart=ln.partition('Ⓐ')
+                    a=a.replace('\uffff','').strip()
+                    a=re.sub(r'^\d+\s*','',a)[::-1]
+                    ds=re.findall(r'[1-4]',bpart.replace('\uffff',''))
+                    if a and len(ds)>=15: out.setdefault(norm(a),{}).setdefault('A',''.join(ds))
+    return out
 code,slug=sys.argv[1],sys.argv[2]
 catp=REPO+'/data/gosi/%s_catalog.json'%slug
 cat=json.load(open(catp)) if os.path.exists(catp) else {'code':code,'years':{}}
@@ -33,7 +55,10 @@ for y in sys.argv[3:]:
          elif n.lower().endswith('.pdf'):cands=[b]
          for bb in cands:
              try:a=parse(bb)
-             except Exception:continue
+             except Exception:a={}
+             try:
+                 for k,v in parse2(bb).items(): a.setdefault(k,v)
+             except Exception:pass
              if len(a)>=3:
                  for k,v in a.items(): ans.setdefault(k,v)
                  if dap is None or len(a)>dapn: dap,dapn=bb,len(a)

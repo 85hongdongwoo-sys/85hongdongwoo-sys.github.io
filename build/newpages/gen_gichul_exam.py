@@ -18,7 +18,7 @@ HID = lambda s: hashlib.md5(s.encode()).hexdigest()[:8]
 
 
 def omr(pdf, n, key, name, ex, secs=None):
-    q = dict(pdf=pdf, n=n, c=4, t=n, key=key, name=name, embed=1, ex=ex)
+    q = dict(pdf=pdf, n=n, c=5 if '5' in key else 4, t=n if n < 40 else 120 if n == 40 else n, key=key, name=name, embed=1, ex=ex)
     if secs:
         q['secs'] = secs
     return '/ipsi/omr.html?' + urlencode(q)
@@ -50,7 +50,7 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
         cells = []
         for q in range(1, len(k) + 1):
             a = k[q - 1]
-            lab = S.CIR[int(a) - 1] if a in '1234' else '모두'
+            lab = '①②③④⑤'[int(a) - 1] if a in '12345' else '모두'
             cells.append('<button type="button" class="gx-c" data-q="%d" data-a="%s"><b>%d</b><span>정답 %s</span></button>' % (q, a, q, lab))
             if q == 12:
                 u = html.escape(one[s])
@@ -112,6 +112,13 @@ EXAMS = {
                  subj='국어·영어·한국사·헌법·행정법·행정학·경제학원론·지방자치론 등', pri=['국어(한문포함)', '영어', '한국사', '헌법', '행정법', '행정학', '경제학원론'], ico='7급',
                  jik=[('공통과목', ['국어(한문포함)', '영어', '한국사', '헌법']), ('행정', ['행정법', '행정학', '경제학원론']), ('지방자치', ['지방자치론', '지역개발론']), ('9급 고졸 경채', '*9')],
                  ov='7급은 국어(한문 포함)·영어·한국사·헌법에 직렬별 전공 과목을 보고, 같은 날 9급 고졸 경채 등 일부 과목도 함께 치러요. 과목마다 20문항이에요.'),
+  'sabok9': dict(name='사회복지직 9급', long='지방공무원 사회복지직 9급 공개경쟁임용', il=['국어', '영어', '한국사', '사회복지학개론', '행정법총론'], org='각 시·도', repo='gichul-gong2', ico='사복'),
+  'jiyeok9': dict(name='지역인재 9급', long='지역인재 9급 수습직원 선발', il=[], org='인사혁신처', repo='gichul-gong2', ico='지9', pri=['국어', '영어', '한국사'],
+                 ov='고등학교·전문대 졸업(예정)자 중 학교장 추천을 받은 사람이 보는 시험이에요. 국어·영어·한국사 3과목, 과목마다 20문항이에요.'),
+  'jiyeok7': dict(name='지역인재 7급', long='지역인재 7급 수습직원 선발', il=[], org='인사혁신처', repo='gichul-gong2', ico='지7', pri=['헌법', '언어논리영역', '자료해석영역', '상황판단영역'],
+                 ov='대학 졸업(예정)자 중 학교장 추천을 받은 사람이 보는 시험이에요. PSAT(언어논리·자료해석·상황판단, 영역마다 40문항·5지선다)와 헌법(25문항)을 봐요.'),
+  'gisang9': dict(name='기상직 9급', long='기상직 9급 공개경쟁채용', il=[], org='인사혁신처', repo='gichul-gong2', ico='기상'),
+  'ganho8': dict(name='간호 8급(지방)', long='지방공무원 간호 8급 공개경쟁임용', il=[], org='각 시·도', repo='gichul-gong2', ico='간호', pri=['간호관리', '지역사회간호', '국어', '영어', '한국사']),
   'gukga7': dict(name='국가직 7급', long='국가공무원 7급 공개경쟁채용', il=[], org='인사혁신처', repo='gichul-gong2', ico='7급',
                 subj='헌법·행정법·행정학·경제학·국어·영어·한국사·세법·회계학 등',
                 pri=['헌법', '행정법', '행정학', '경제학', '국어(한문포함)', '영어', '한국사'],

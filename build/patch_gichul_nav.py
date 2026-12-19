@@ -9,7 +9,7 @@ import json, html, json, os, re, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
 
 # 회차(바로 풀기) 페이지 — fam: 같은 시험 묶음, cat: 분야, jik: 직렬, subs: 과목
-_GX = [('gukga9', '국가직 9급', '9급', '#5B5FA0'), ('jibang9', '지방직 9급', '지방', '#4A8577'), ('gyoyuk9', '교육청 9급', '교육', '#9A5A70'), ('gukga7', '국가직 7급', '7급', '#52689E'), ('jibang7', '지방직 7급', '지7', '#4F7A90')]
+_GX = [('gukga9', '국가직 9급', '9급', '#5B5FA0'), ('jibang9', '지방직 9급', '지방', '#4A8577'), ('gyoyuk9', '교육청 9급', '교육', '#9A5A70'), ('gukga7', '국가직 7급', '7급', '#52689E'), ('jibang7', '지방직 7급', '지7', '#4F7A90'), ('jiyeok7', '지역인재 7급', '인7', '#5E6A90'), ('jiyeok9', '지역인재 9급', '인9', '#5E7A8A'), ('gisang9', '기상직 9급', '기상', '#4F7F8A'), ('ganho8', '간호 8급(지방)', '간호', '#8A6A80'), ('sabok9', '사회복지직 9급', '사복', '#6A7A60')]
 def _subs(sl, y):
     try:
         return ' '.join(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gosi', 'ans', '%s_%d.json' % (sl, y)), encoding='utf-8'))['ans'])
@@ -48,7 +48,7 @@ _FAM = {x['fam'] for x in ROUNDS}
 ROWS = [
   ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in _YRS]),
   ('공무원', [(n, u) for n, u, f in [('국가직 9급', '/ipsi/g/gukga9.html', '국가직 9급'), ('지방직 9급', '/ipsi/g/jibang9.html', '지방직 9급'),
-             ('교육청 9급', '/ipsi/g/gyoyuk9.html', '교육청 9급'), ('국가직 7급', '/ipsi/g/gukga7.html', '국가직 7급'), ('지방직 7급', '/ipsi/g/jibang7.html', '지방직 7급'),
+             ('교육청 9급', '/ipsi/g/gyoyuk9.html', '교육청 9급'), ('국가직 7급', '/ipsi/g/gukga7.html', '국가직 7급'), ('지방직 7급', '/ipsi/g/jibang7.html', '지방직 7급'), ('기상직', '/ipsi/g/gisang9.html', '기상직 9급'), ('지역인재 7급', '/ipsi/g/jiyeok7.html', '지역인재 7급'), ('지역인재 9급', '/ipsi/g/jiyeok9.html', '지역인재 9급'), ('간호직', '/ipsi/g/ganho8.html', '간호 8급(지방)'), ('사회복지직(구)', '/ipsi/g/sabok9.html', '사회복지직 9급'),
              ('소방 승진', '/ipsi/sobang-seungjin-gichul.html', '소방 승진')] if f in _FAM]),
   ('자격증', [('공인중개사·주택관리사·사회복지사1급', '/ipsi/jagyeok-gichul.html'), ('한능검', '/ipsi/hanneung-gichul.html')]),
   ('대입', [('수능·모의평가', '/ipsi/gichul/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
