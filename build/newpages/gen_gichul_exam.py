@@ -204,7 +204,7 @@ EXAMS = {
   'haengjeongsa': dict(name='행정사 1차', long='행정사 제1차시험', il=[], org='한국산업인력공단', repo='gichul-gong3', ico='행정', src='한국산업인력공단 큐넷 「기출문제」·「최종정답」 게시판 (공공누리 제1유형)',
                        subj='민법(총칙)·행정법·행정학개론', pri=['민법·행정법·행정학'],
                        ov='1차는 민법(총칙)·행정법·행정학개론(지방자치행정 포함) 3과목을 한 교시에 봐요. 2017년부터는 3과목 75문항을 75분 동안(그 전에는 60문항·60분) 풀어요. 5지선다예요.'),
-  'beopmusa': dict(name='법무사 1차', long='법무사 제1차 시험', il=[], org='법원행정처', repo='gichul-gong', ico='법무', src='대법원 법원 시험정보 「시험자료실 › 법무사시험」 (문제·확정정답)', nq=50,
+  'beopmusa': dict(name='법무사 1차', long='법무사 제1차', il=[], org='법원행정처', repo='gichul-gong', ico='법무', src='대법원 법원 시험정보 「시험자료실 › 법무사시험」 (문제·확정정답)', nq=50,
                    subj='헌법·상법·민법·민사집행법·부동산등기법·공탁법 등',
                    ov='1차는 객관식 4과목, 과목마다 50문항·5지선다예요. 1과목 헌법·상법, 2과목 민법·가족관계등록법, 3과목 민사집행법·상업등기법·비송사건절차법, 4과목 부동산등기법·공탁법이에요. 문제지와 정답은 ①책형 기준이에요.'),
   'byeonhosa': dict(name='변호사시험 선택형', long='변호사시험 선택형', il=[], org='법무부', repo='gichul-gong', ico='변시', src='법무부 「변호사시험」 기출문제·정답 게시판 (공공누리 제1유형)',
@@ -254,6 +254,15 @@ def run_list(slug):
         fixlist(slug, E, cat, ys)
 
 
+JAG = {'cpa', 'haengjeongsa', 'beopmusa', 'byeonhosa'}
+
+
+def _jagfix(h):
+    h = re.sub(r'<li><a href="/ipsi/exam-calendar\.html\?t=gong"><b>2027 공무원 시험 일정</b><span>[^<]*</span></a></li>',
+               '<li><a href="/ipsi/jagyeok-gichul.html"><b>자격증 기출 더 보기</b><span>공인중개사·세무사·관세사 등</span></a></li>', h)
+    return h.replace('연도·직렬·과목별', '연도·과목별')
+
+
 def fixlist(slug, E, cat, ys):
     import html as _h
     fp = os.path.join(ROOT, 'overlay', 'ipsi', 'g', slug + '.html')
@@ -296,6 +305,8 @@ def fixlist(slug, E, cat, ys):
         h = h.replace('<button type="button" class="on" data-m="jik">직렬별</button><button type="button" data-m="sub">과목별</button>', '<button type="button" class="on" data-m="sub">과목별</button>')
         h = h.replace('pg=1,jk=0,m="jik"', 'pg=1,jk=0,m="sub"')
     h = _josa(h, org)
+    if slug in JAG:
+        h = _jagfix(h)
     open(fp, 'w', encoding='utf-8').write(h)
 
 
@@ -349,6 +360,8 @@ def run(slug, years=None):
         if slug != 'gukga9':
             src = _src(E); yrs = sorted(int(k) for k in cat['years']); rng = '%d~%d' % (yrs[0], yrs[-1]) if len(yrs) > 1 else str(yrs[0])
             P = deep(P, lambda t: re.sub(re.escape(E['name']) + r' \d+월 \d+일( 필기)?', '시험별 원서접수·필기 날짜', t.replace('인사혁신처 국가공무원 채용시스템 「선택형 문제/정답」', src).replace('2007~2026 연도·직렬별', rng + ' 연도·과목별')))
+        if slug in JAG:
+            P = deep(P, _jagfix)
         print('wrote', G.page(P), len(aj['ans'])); done.append(y)
     return done
 
