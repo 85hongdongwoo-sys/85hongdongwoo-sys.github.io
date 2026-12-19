@@ -134,6 +134,29 @@ def bottom(r):
             '<p class="gxmore"><a href="/ipsi/">기출 첫 화면에서 더 보기 →</a></p></section>') % (r['fam'], same, th, tb)
 
 
+
+SOFT = """<style id="gx-soft">
+/* 기출 페이지 버튼: 저채도·작게 */
+html body .gx-omr{background:#ECEDF4!important;color:#3E4260!important;border:1px solid #D6D8E5;font-weight:700!important;height:28px!important;padding:0 10px!important}
+html body .gx-omr:hover{background:#E1E3EE!important}
+html body .gx-full{background:#ECEDF4!important;color:#2F3352!important;border:1px solid #D6D8E5;min-height:44px!important;font-size:14.5px!important;font-weight:700!important;max-width:420px!important}
+html body .gx-full:hover{background:#E1E3EE!important}
+html body .gx-go{background:#E6E7EF!important;color:#3E4260!important}
+html body .gx-map{background:#262A40!important;border-color:#262A40!important}
+html body .gx-map .gx-go{background:#4A4E6A!important;color:#fff!important}
+html body .gx-map .gx-st.on{background:#D9DBE6!important;border-color:#D9DBE6!important;color:#262A40!important}
+html body .gx-st.on{background:#E6E7EF;border-color:#D6D8E5}
+html body .gx-c.sel{outline-color:#8A8EAE!important}
+html body .gx-v.on{border-color:#8A8EAE!important;background:#F1F2F7!important}
+html body .gxn-s a.on,html body .gxn-s a:hover{color:#4E5380!important}
+html body .gxn-c.on,html body .gxt.on,html body .gx-rk.on,html body .gl-tabs button.on,html body .gl-pg button.on{background:#5E6286!important;border-color:#5E6286!important;color:#fff!important}
+html body .gxpg button.on{background:#5E6286!important;border-color:#5E6286!important}
+html body .gl-chips button.on{background:#ECEDF4!important;border-color:#A3A6C0!important;color:#3E4260!important}
+html body a.gxc:hover,html body a.gxc.cur{border-color:#A3A6C0!important}a.gxc.cur{background:#F1F2F7!important}
+html body .gxmore a,html body details.gxd>summary:after{color:#5E6286!important}
+html body .gl-i i{background:#6E72A0!important}
+</style>"""
+
 RCSS = r"""<style id="gxr-css">
 section.hlrate,#hl-inst,.hl-dk-box,.hl-dk-fl,nav.hl-toc,.hl-toc{display:none!important}
 .gxk{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px;padding:10px 0;border-top:1px solid #E1E3F2;border-bottom:1px solid #E1E3F2}
@@ -287,6 +310,8 @@ for dp, _, fs in os.walk(base):
         s = re.sub(r'href="/app/m/[^"]+\.webmanifest"', 'href="/app/m/ipsi.webmanifest"', s)
         if '</head>' in s and 'id="gxn-css"' not in s:
             s = s.replace('</head>', CSS + '</head>', 1)
+        if url.startswith('/ipsi/g/') and 'id="gx-soft"' not in s:
+            s = s.replace('</head>', SOFT + '</head>', 1)
         r = next((x for x in ROUNDS if x['url'] == url), None)
         if r and 'id="gxa"' not in s:
             s = re.sub(r'<nav class="card hl-toc".*?</nav>\s*', '', s, flags=re.S)
