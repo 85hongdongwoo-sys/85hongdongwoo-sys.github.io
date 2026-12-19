@@ -2,156 +2,6 @@
  "queue": [
   {
    "book": "christmas",
-   "id": "chr08",
-   "title": "Mitten",
-   "fact": "Mittens keep fingers warmer than gloves because fingers share heat.",
-   "board": "Christmas and Winter Coloring Pages",
-   "bg": "#fbe9e7",
-   "ink": "#7a1f1a",
-   "acc": "#2e7d5b",
-   "kw": "Christmas",
-   "link": "https://arttripstudio.com/shop/c/kids-color-christmas",
-   "col": "https://arttripstudio.com/kidsc/christmas/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "ocean",
-   "id": "oce08",
-   "title": "Friendly Shark",
-   "fact": "Sharks keep growing new teeth all their lives.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#e0f2f7",
-   "ink": "#0d4a5e",
-   "acc": "#f2994a",
-   "kw": "Ocean Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-ocean",
-   "col": "https://arttripstudio.com/kidsc/ocean/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "go",
-   "id": "go08",
-   "title": "Sailboat",
-   "fact": "Sailboats use the wind to move.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e8f0fe",
-   "ink": "#1a3a7a",
-   "acc": "#e94e3c",
-   "kw": "Transportation",
-   "link": "https://arttripstudio.com/shop/c/kids-color-go",
-   "col": "https://arttripstudio.com/kidsc/go/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "farm",
-   "id": "far08",
-   "title": "Red Barn",
-   "fact": "Many barns were painted red long ago because red paint was cheap.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fff4dc",
-   "ink": "#6b3a12",
-   "acc": "#c0392b",
-   "kw": "Farm Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-farm",
-   "col": "https://arttripstudio.com/kidsc/farm/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "hearts",
-   "id": "hea08",
-   "title": "Sweet Heart",
-   "fact": "Your heart is about the size of your fist.",
-   "board": "Valentine's Day Printables",
-   "bg": "#ffe8ee",
-   "ink": "#7a1a3a",
-   "acc": "#d6336c",
-   "kw": "Valentine",
-   "link": "https://arttripstudio.com/shop/c/kids-color-hearts",
-   "col": "https://arttripstudio.com/kidsc/hearts/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "zoo",
-   "id": "zoo08",
-   "title": "Penguin",
-   "fact": "Penguins cannot fly, but they are great swimmers.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#f6efd9",
-   "ink": "#5a3d10",
-   "acc": "#e07b39",
-   "kw": "Zoo Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-zoo",
-   "col": "https://arttripstudio.com/kidsc/zoo/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "sweets",
-   "id": "swe08",
-   "title": "Cherry on Top",
-   "fact": "Cherries grow on trees.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#fff0f3",
-   "ink": "#6b2346",
-   "acc": "#f28c38",
-   "kw": "Dessert",
-   "link": "https://arttripstudio.com/shop/c/kids-color-sweets",
-   "col": "https://arttripstudio.com/kidsc/sweets/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "pets",
-   "id": "pet08",
-   "title": "Hedgehog",
-   "fact": "A baby hedgehog is called a hoglet.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fdeef4",
-   "ink": "#5b2a48",
-   "acc": "#3d8bd4",
-   "kw": "Pet",
-   "link": "https://arttripstudio.com/shop/c/kids-color-pets",
-   "col": "https://arttripstudio.com/kidsc/pets/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "weather",
-   "id": "wea08",
-   "title": "Partly Sunny",
-   "fact": "Partly sunny means some clouds and some sun.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e6f4ff",
-   "ink": "#163d6b",
-   "acc": "#f5a623",
-   "kw": "Weather",
-   "link": "https://arttripstudio.com/shop/c/kids-color-weather",
-   "col": "https://arttripstudio.com/kidsc/weather/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "robots",
-   "id": "rob08",
-   "title": "Robot Pilot",
-   "fact": "Robots help explore places that are hard for people to reach.",
-   "board": "Space Coloring Pages for Kids",
-   "bg": "#1f2a5a",
-   "ink": "#fff6e0",
-   "acc": "#f2b134",
-   "kw": "Robot",
-   "link": "https://arttripstudio.com/shop/c/kids-color-robots",
-   "col": "https://arttripstudio.com/kidsc/robots/p08.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "christmas",
    "id": "chr09",
    "title": "Snowflake",
    "fact": "Most snowflakes have six sides.",
@@ -2921,6 +2771,56 @@
    "book": "robots",
    "id": "rob07",
    "date": "2026-12-18"
+  },
+  {
+   "book": "christmas",
+   "id": "chr08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "ocean",
+   "id": "oce08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "go",
+   "id": "go08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "farm",
+   "id": "far08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "hearts",
+   "id": "hea08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "zoo",
+   "id": "zoo08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "sweets",
+   "id": "swe08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "pets",
+   "id": "pet08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "weather",
+   "id": "wea08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "robots",
+   "id": "rob08",
+   "date": "2026-12-19"
   }
  ]
 }
