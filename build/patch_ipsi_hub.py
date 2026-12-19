@@ -12,7 +12,7 @@ if 'id="gx-find"' in s:
 
 GROUPS = [
   ('gx-gong', '공무원 기출', '국가직·지방직·경찰·소방·임용까지 공무원 시험', [
-    '/ipsi/sobang-seungjin-gichul.html', '/ipsi/gongmuwon/', '/ipsi/gong9.html', '/ipsi/gichul/police-fire.html', '/ipsi/imyong/', '/ipsi/imyong.html']),
+    '/ipsi/gong9-2026-gukga.html', '/ipsi/sobang-seungjin-gichul.html', '/ipsi/gongmuwon/', '/ipsi/gong9.html', '/ipsi/gichul/police-fire.html', '/ipsi/imyong/', '/ipsi/imyong.html']),
   ('gx-dae', '대입 기출', '수능·모의평가·논술·사관학교·검정고시', [
     '/ipsi/gichul/', '/ipsi/gichul/nonsul.html', '/ipsi/gichul/sagwan.html', '/ipsi/gumjeong-gichul.html', '/ipsi/gumjung/', '/ipsi/gumjeong.html']),
   ('gx-cert', '자격증·어학 기출', '국가전문자격·한능검·변호사시험·어학', [
@@ -23,7 +23,7 @@ GROUPS = [
     '/ipsi/pyeonip-2027.html', '/ipsi/omr.html']),
 ]
 ROWS = [
-  ('공무원', 'gx-gong', [('국가직', '/ipsi/gong9.html'), ('지방직', '/ipsi/gongmuwon/'), ('경찰·소방·해경·군무원', '/ipsi/gichul/police-fire.html'),
+  ('공무원', 'gx-gong', [('국가직 9급 2026', '/ipsi/gong9-2026-gukga.html'), ('9급 전체', '/ipsi/gong9.html'), ('지방직', '/ipsi/gongmuwon/'), ('경찰·소방·해경·군무원', '/ipsi/gichul/police-fire.html'),
                          ('소방 승진', '/ipsi/sobang-seungjin-gichul.html'), ('임용', '/ipsi/imyong/')]),
   ('대입', 'gx-dae', [('수능·모평', '/ipsi/gichul/'), ('논술', '/ipsi/gichul/nonsul.html'), ('사관·경찰대', '/ipsi/gichul/sagwan.html'),
                      ('검정고시', '/ipsi/gumjeong-gichul.html')]),
