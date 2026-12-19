@@ -17,7 +17,9 @@ def _subs(sl, y):
         return '국어 영어 한국사'
 
 
-_JG = [('cpa', '공인회계사 1차', '회계', '#6E68A0'), ('haengjeongsa', '행정사 1차', '행정', '#6E68A0'), ('beopmusa', '법무사 1차', '법무', '#6E68A0'), ('byeonhosa', '변호사시험 선택형', '변시', '#6E68A0')]
+_JG = [('cpa', '공인회계사 1차', '회계', '#6E68A0'), ('haengjeongsa', '행정사 1차', '행정', '#6E68A0'), ('beopmusa', '법무사 1차', '법무', '#6E68A0'), ('byeonhosa', '변호사시험 선택형', '변시', '#6E68A0'),
+       ('junggaesa', '공인중개사', '중개', '#6E68A0'), ('junggaesa-2', '공인중개사(제15회 추가)', '중개', '#6E68A0'), ('jutaek', '주택관리사보 1차', '주택', '#6E68A0'), ('sabok1', '사회복지사1급', '사복', '#6E68A0'),
+       ('gamjeong', '감정평가사 1차', '감평', '#6E68A0'), ('gyeongbi', '경비지도사', '경비', '#6E68A0'), ('gwanse', '관세사 1차', '관세', '#6E68A0'), ('nomusa', '공인노무사 1차', '노무', '#6E68A0'), ('semusa', '세무사 1차', '세무', '#6E68A0'), ('byeonrisa', '변리사 1차', '변리', '#6E68A0')]
 ROUNDS = [dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam=_nm, cat=_ct, jik='전 직렬' if _ct == '공무원' else '전 과목', y=_y, date='%d' % _y,
               title='%d %s 전 과목 문제·정답' % (_y, _nm), ico=_ic, col=_co, subs=_subs(_sl, _y))
           for _ct, _G in (('공무원', _GX), ('자격증', _JG)) for _sl, _nm, _ic, _co in _G for _y in range(2026, 2006, -1)
@@ -25,6 +27,37 @@ ROUNDS = [dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam=_nm, cat=_ct, jik='전 
   dict(url='/ipsi/gong9-2026-gukga.html', fam='국가직 9급', cat='공무원', jik='일반행정', y=2026, date='2026.4.4.',
        title='2026 국가직 9급 일반행정 5과목 문제·정답', ico='9급', col='#4A4FB8', subs='국어 영어 한국사 행정법총론 행정학개론'),
 ]
+# 대입 회차 (수능·평가원 모의평가·고1·고2 학평·검정고시 — gen_gichul_exam.py + gichul_exams_ipsi.py, 2026-12-20). 수능·모평 연도는 학년도
+_HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    sys.path.insert(0, os.path.join(_HERE, 'newpages'))
+    import gichul_exams_ipsi as _GI
+    _IP = [(_s, _GI.EXAMS[_s]) for _s in _GI.ORDER]
+except Exception:
+    _IP = []
+_IPC = {'suneung': '#5B5FA0', 'mopyeong9': '#52689E', 'mopyeong6': '#6E68A0', 'go1': '#4F7A90', 'go2': '#4A8577', 'gumjeong': '#8A6A5E'}
+_IPSL = {}  # slug → 있는 연도
+_FAMO = [_E['name'] for _, _E in _IP]  # 대입 시험 순서 (수능·9월·6월·고1·고2·검정고시)
+for _sl, _E in _IP:
+    _d = os.path.join(_HERE, '..', 'overlay', 'ipsi', 'g', _sl)
+    _IPSL[_sl] = sorted((int(f[:4]) for f in os.listdir(_d) if re.fullmatch(r'\d{4}\.html', f)), reverse=True) if os.path.isdir(_d) else []
+    _hak = _sl in ('suneung', 'mopyeong6', 'mopyeong9')
+    ROUNDS += [dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam=_E['name'], cat='대입', jik='전 과목', y=_y, date='%d%s' % (_y, '학년도' if _hak else '년'),
+                    title='%d%s %s 전 과목 문제·정답' % (_y, '학년도' if _hak else '', _E['name']), ico=_E['ico'], col=_IPC.get(_sl.split('-')[0], '#5B5FA0'), subs=_subs(_sl, _y))
+               for _y in _IPSL[_sl]]
+# 옛 대입 기출 주소(그대로 둠) 맨 위에 새 형식 페이지 카드
+def _old_cards(url):
+    m = re.match(r'/ipsi/gichul/(suneung|go1|go2)-(\d{4})\.html$', url)
+    if m:
+        y = int(m.group(2))
+        sls = ['suneung', 'mopyeong9', 'mopyeong6'] if m.group(1) == 'suneung' else [s for s, _ in _IP if s.startswith(m.group(1) + '-')]
+        return [dict(url='/ipsi/g/%s/%d.html' % (s, y), title='%d%s %s' % (y, '학년도' if m.group(1) == 'suneung' else '', E['name']), date='전 과목 문제·정답 · ▶ 바로 풀기',
+                     ico=E['ico'], col=_IPC.get(s.split('-')[0])) for s, E in _IP if s in sls and y in _IPSL.get(s, [])]
+    pre = {'/ipsi/gichul/': ('suneung', 'mopyeong'), '/ipsi/gichul/go1/': ('go1-',), '/ipsi/gichul/go2/': ('go2-',), '/ipsi/gumjeong-gichul.html': ('gumjeong',)}.get(url)
+    if not pre:
+        return []
+    return [dict(url='/ipsi/g/%s.html' % s, title='%s 기출' % E['name'], date='%d~%d · 연도별 ▶ 바로 풀기' % (min(_IPSL[s]), max(_IPSL[s])) if len(_IPSL[s]) > 1 else '%d · ▶ 바로 풀기' % _IPSL[s][0],
+                 ico=E['ico'], col=_IPC.get(s.split('-')[0])) for s, E in _IP if s.startswith(pre) and _IPSL.get(s)]
 # 바로 풀기가 있는 다른 기출 모음 페이지 (첫 화면 목록용)
 MORE = [
   dict(url='/ipsi/hanneung-gichul.html', cat='자격증', title='한국사능력검정시험 심화 44~81회 문제·정답', date='공식 정답', ico='한능', col='#4A8577', y=2026),
@@ -50,7 +83,7 @@ def _G(sl, k):
 
 
 _ALL = ' '.join(x.get('subs', '') + ' ' + x['title'] for x in ROUNDS + MORE)
-_YRS = sorted({x['y'] for x in ROUNDS}, reverse=True)
+_YRS = sorted({x['y'] for x in ROUNDS if x['cat'] != '대입'}, reverse=True)
 _FAM = {x['fam'] for x in ROUNDS}
 ROWS = [
   ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in _YRS]),
@@ -61,10 +94,14 @@ ROWS = [
              ('지방직 7급', 'jibang7', '지방직 7급'), ('교육청 9급', 'gyoyuk9', '교육청'), ('지역인재 7급', 'jiyeok7', '지역인재 7급'), ('지역인재 9급', 'jiyeok9', '지역인재 9급'), ('지방 고졸경채', 'jibang9-gojol', '고졸'), ('5급 승진', 'seungjin5', '5급 일반승진'), ('우수인재', 'usuinjae', '우수인재'),
              ('해경', 'kcg', '해경'), ('간호직', 'ganho8', '간호'), ('계리직', 'gyeri', '계리직'), ('교정 승진', 'gyojeong', '교정 승진'),
              ('근로감독·산업안전', 'geunro', '근로감독'), ('5급 민간경력', 'mingan5', '민간경력'), ('7급 민간경력', 'mingan7', '민간경력'), ('사복직(구)', 'sabok9', '사회복지직')]]),
-  ('자격증', [('감정평가사', K('감정평가사')), ('경비지도사', K('경비지도사')), ('공인중개사', '/ipsi/jagyeok-gichul.html'), ('관세사', K('관세사')), ('노무사', K('노무사')),
-             ('법무사', '/ipsi/g/beopmusa.html'), ('변리사', K('변리사')), ('변호사', '/ipsi/g/byeonhosa.html'), ('세무사', K('세무사')), ('행정사', '/ipsi/g/haengjeongsa.html'), ('회계사', '/ipsi/g/cpa.html'),
-             ('LEET·PSAT', K('PSAT')), ('주택관리사', '/ipsi/jagyeok-gichul.html'), ('사회복지사1급', '/ipsi/jagyeok-gichul.html'), ('한능검', '/ipsi/hanneung-gichul.html')]),
-  ('대입', [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
+  ('자격증', [('감정평가사', _G('gamjeong', '감정평가사')), ('경비지도사', _G('gyeongbi', '경비지도사')), ('공인중개사', _G('junggaesa', '공인중개사')), ('관세사', _G('gwanse', '관세사')), ('노무사', _G('nomusa', '노무사')),
+             ('법무사', '/ipsi/g/beopmusa.html'), ('변리사', _G('byeonrisa', '변리사')), ('변호사', '/ipsi/g/byeonhosa.html'), ('세무사', _G('semusa', '세무사')), ('행정사', '/ipsi/g/haengjeongsa.html'), ('회계사', '/ipsi/g/cpa.html'),
+             ('LEET·PSAT', K('PSAT')), ('주택관리사', _G('jutaek', '주택관리사')), ('사회복지사1급', _G('sabok1', '사회복지사')), ('한능검', '/ipsi/hanneung-gichul.html')]),
+  ('대입', [(n, '/ipsi/g/%s.html' % sl) for n, sl in [('수능', 'suneung'), ('9월 모평', 'mopyeong9'), ('6월 모평', 'mopyeong6')] + [
+             ('%s %s' % (g, '예비시행' if m == 'yebi' else m + '월'), '%s-%s' % ({'고1': 'go1', '고2': 'go2'}[g], m)) for g in ('고1', '고2') for m in ('3', '6', '9', '10', '11', 'yebi')] + [
+             ('%s 검정고시%s' % (l, '' if r == '' else ' 2회'), 'gumjeong-%s%s' % (c, r)) for l, c in (('고졸', 'go'), ('중졸', 'jung'), ('초졸', 'cho')) for r in ('', '-2')] if _IPSL.get(sl)] + (
+             [] if _IPSL.get('gumjeong-go') else [('검정고시', '/ipsi/gumjeong-gichul.html')])  # 검정고시는 우리 저장소 PDF가 생기기 전까지 옛 페이지
+           or [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
   ('과목별', [(n, K(k)) for n, k in _SUBJ if k in _ALL]),
   ('대입 계산기', [('정시 계산기', '/ipsi/jeongsi-2027.html'), ('미대 정시', '/ipsi/midae-jeongsi-2027.html'), ('전문대 정시', '/ipsi/jeonmun-jeongsi-2027.html'), ('수능 등급컷', '/ipsi/suneung-2027.html'), ('편입', '/ipsi/pyeonip-2027.html')]),
 ]
@@ -145,8 +182,16 @@ def bottom(r, same_cards=None, same_title=None):
     same = same_cards if same_cards is not None else ''.join(_card(x, x['url'] == r['url']) for x in fam)
     tabs = [('공무원', [x for x in ROUNDS if x['cat'] == '공무원' and x['fam'] != r.get('fam')]), ('대입', [x for x in MORE if x['cat'] == '대입' and x['url'] != r['url']]),
             ('자격증', [x for x in MORE if x['cat'] == '자격증' and x['url'] != r['url']])]
+    # 대입: 다른 대입 시험은 가장 최근 회차 하나씩 + 옛 모음 페이지, 대입 회차 페이지에서는 대입 탭을 맨 앞에
+    _dl, _seen = [], set()
+    for x in sorted([x for x in ROUNDS if x['cat'] == '대입' and x['fam'] != r.get('fam')], key=lambda x: -x['y']):
+        if x['fam'] not in _seen:
+            _seen.add(x['fam']); _dl.append(x)
+    tabs[1] = ('대입', sorted(_dl, key=lambda x: [f for f in _FAMO].index(x['fam']) if x['fam'] in _FAMO else 99) + tabs[1][1])
+    if r.get('cat') == '대입':
+        tabs = [tabs[1], tabs[0], tabs[2]]
     tabs = [(n, it) for n, it in tabs if it]
-    th = ''.join('<button type="button" class="gxt%s" data-t="%d">%s <small>%d</small></button>' % (' on' if i == 0 else '', i, n, len(it)) for i, (n, it) in enumerate(tabs))
+    th =''.join('<button type="button" class="gxt%s" data-t="%d">%s <small>%d</small></button>' % (' on' if i == 0 else '', i, n, len(it)) for i, (n, it) in enumerate(tabs))
     tb = ''.join('<div class="gxl" data-t="%d"%s>%s</div>' % (i, '' if i == 0 else ' hidden', ''.join(_card(x) for x in it)) for i, (n, it) in enumerate(tabs))
     top = ('<section class="gxa gxs" id="gxa"><h2>%s</h2><div class="gxl gxl-p" data-per="6">%s</div><div class="gxpg"></div></section>' % (same_title or r.get('fam', '') + ' 다른 연도', same)) if same else ''
     return top + ('<section class="gxa gxs"%s><h2>전체 기출 목록</h2>' % ('' if same else ' id="gxa"')) + ('<div class="gxts">%s</div>%s<div class="gxpg"></div>'
@@ -333,7 +378,13 @@ for dp, _, fs in os.walk(base):
                     '<script>(function(){try{var S=JSON.parse(localStorage.getItem("gx_save")||"[]");if(!S.length)return;var b=document.getElementById("gx-saved");'
                     'b.querySelector(".gxl").innerHTML=S.slice(0,12).map(function(x){var a=document.createElement("a");a.className="gxc";a.href=x.u;a.textContent=x.t;return a.outerHTML}).join("");b.hidden=false}catch(e){}})()</script>'
                     '<style>#gx-saved .gxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}#gx-saved a.gxc{display:block;padding:10px 12px;border:1px solid #E1E3F2;border-radius:12px;color:#1B1E3A;text-decoration:none;font-size:14px;font-weight:700}</style>')
+        oc = _old_cards(url)
+        if oc:  # 옛 대입 기출 주소: 맨 위에 새 형식(공무원 기출과 같은) 페이지 카드
+            add += ('<section class="gxa gxs" id="gx-newfmt"><h2>%s</h2><div class="gxl">%s</div></section>' % (
+                '이 학년도 바로 풀기 (새 기출 페이지)' if url.endswith('.html') and '-20' in url else '새 기출 페이지 · 연도별 바로 풀기', ''.join(_card(x) for x in oc)))
         s = s[:m.end()] + add + s[m.end():]
+        if oc and 'id="gxr-css"' not in s:  # 카드 모양(.gxc) — m 위치를 쓴 뒤에 넣는다
+            s = s.replace('</head>', RCSS + '</head>', 1)
         # 기출 페이지에서 앱 설치하면 기출 메인(/ipsi/)으로 열리게
         s = re.sub(r'href="/app/m/[^"]+\.webmanifest"', 'href="/app/m/ipsi.webmanifest"', s)
         if '</head>' in s and 'id="gxn-css"' not in s:

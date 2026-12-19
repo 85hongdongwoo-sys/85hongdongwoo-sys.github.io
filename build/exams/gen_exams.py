@@ -323,7 +323,7 @@ def file_row(x, y):
             f'title="{E(first[3])} (한국교육과정평가원 공식 파일)">{nm}</a>'
             f'<a class="sn-dl" href="{href}" target="_blank" rel="noopener nofollow" aria-label="{nm} 문제 받기">{LY.DLI}</a>'
             f'{solve_btn(x["area"], y, pdf=href)}</div>'
-            f'<p class="sn-m">평가원 게시 {fmt_date(x["date"])} · 조회 {man(x["views"])}회</p>'
+            f'<p class="sn-m">평가원 게시 {fmt_date(x["date"])}</p>'
             f'<div class="sn-l">{links}</div></div>')
 
 
@@ -519,8 +519,7 @@ def year_page(y, items, ys):
             '버튼을 누르면 한국교육과정평가원 공식 PDF 파일이 바로 열려요.')
     ans = (f'<b>{y}학년도 수능</b>은 {yi - 1}년 11월에 치러졌고, 평가원은 {su_date}에 문제지와 정답표를 공개했어요. '
            if has_su else (f'<b>{y}학년도 수능</b>은 {yi - 1}년 11월에 치러졌고, 문제지와 정답표는 평가원 공식 파일로 바로 받을 수 있어요(평가원 기출 게시판에는 곧 정리돼 올라와요). ' if cdn_su else f'<b>{y}학년도 수능</b> 문제는 평가원 게시판에 아직 올라오지 않았어요. '))
-    ans += (f'이 페이지의 {len(items)}개 영역 게시글은 평가원 사이트에서 모두 {man(total_views)}회 조회됐어요. '
-            f'그해 시험은 <b>{era_t}</b>였어요.')
+    ans += (f'그해 시험은 <b>{era_t}</b>였어요.')
     if gsum:
         ans += f' {gsum} <a href="#grade">등급컷 표 보기</a>'
     if y == '2027':
@@ -590,7 +589,6 @@ def hub_page(ys, years, allp):
     mo_v = sum(x['views'] for x in allp if x['b'] == 'mo')
     n_su = len({x['y'] for x in allp if x['b'] == 'su' and x['files']})
     ans = (f'평가원 게시판에 올라온 <b>수능 {n_su}개 학년도</b>와 6월·9월 모의평가 기출을 학년도별로 묶었어요. '
-           f'수능 기출 게시글은 평가원 사이트에서 모두 <b>{man(su_v)}회</b>, 모의평가는 <b>{man(mo_v)}회</b> 조회됐어요 ({fmt_date(CHECKED)} 확인). '
            '버튼은 평가원 공식 파일로 바로 연결돼요.')
     qa = [('수능 기출문제는 몇 년도 것부터 받을 수 있나요?',
            f'평가원 게시판에는 2005학년도 수능부터, 모의평가는 그보다 앞선 학년도부터 올라와 있어요. 이 페이지는 2005학년도부터 정리하고, 그 게시판을 매주 확인해서 학년도별로 정리해요. 2004학년도 이전 시험과 예비평가는 평가원 게시판에서 직접 볼 수 있어요.'),
@@ -625,7 +623,7 @@ def hub_page(ys, years, allp):
             ex = '수능' if x['mon'] == '수능' else MON_NAME.get(x['mon'], x['mon'])
             go = ' <em>▶ 바로 풀기</em>' if omr_preset(x['area'])[0] else ''
             lrows.append(f'<a class="gl-i" href="/ipsi/gichul/suneung-{y}.html#{ek}" data-y="{y}" data-e="{ek}" data-s="{sgrp(x["area"])}"><i style="background:{col}">{ic}</i>'
-                         f'<span><b>{y}학년도 {E(ex)} {E(x["area"])} 문제·정답</b>{go}<small>평가원 게시 {E(x["date"][:10].replace("-", "."))}. · 조회 {man(x["views"])}회</small></span></a>')
+                         f'<span><b>{y}학년도 {E(ex)} {E(x["area"])} 문제·정답</b>{go}<small>평가원 게시 {E(x["date"][:10].replace("-", "."))}.</small></span></a>')
     chips = lambda m, items: (f'<div class="gl-chips" data-m="{m}"{"" if m == "e" else " hidden"}>' +
                               ''.join(f'<button type="button" data-v="{v}"{" class=on" if not v else ""}>{n}</button>' for n, v in items) + '</div>')
     tool = ('<section class="card tool" id="tool">'
@@ -642,8 +640,6 @@ def hub_page(ys, years, allp):
             + tool +
             f'<section class="card"><h2>수능·모의평가 기출 한눈에 보기</h2><p class="sn-sum">{ans}</p></section>'
             f'<section class="card"><h2>학년도별 기출 ({len(ys)}개 학년도)</h2><ul class="gy">{"".join(cards)}</ul></section>'
-            f'<section class="card"><h2>가장 많이 본 기출 TOP 15</h2><p class="gc-src" style="margin:0 0 8px">평가원 기출문제 게시판의 게시글 조회수 기준이에요 ({fmt_date(CHECKED)}).</p>'
-            f'<div style="overflow-x:auto"><table class="gc-t"><thead><tr><th>순위</th><th>시험</th><th style="text-align:right">조회</th></tr></thead><tbody>{rows}</tbody></table></div></section>'
             '<section class="card"><h2>시험 체제가 바뀐 해</h2><div style="overflow-x:auto"><table class="gc-t"><thead><tr><th>학년도</th><th>체제</th></tr></thead><tbody>'
             + ''.join(f'<tr><td>{a}</td><td>{era(b)[0]}</td></tr>' for a, b in (('2005~2013', 2013), ('2014~2016', 2016), ('2017~2021', 2021), ('2022~', 2027)))
             + '</tbody></table></div></section>'

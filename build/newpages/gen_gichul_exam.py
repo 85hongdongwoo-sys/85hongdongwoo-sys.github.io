@@ -17,11 +17,27 @@ import hashlib
 HID = lambda s: hashlib.md5(s.encode()).hexdigest()[:8]
 
 
-def omr(pdf, n, key, name, ex, secs=None):
-    q = dict(pdf=pdf, n=n, c=5 if '5' in key else 4, t=n if n < 40 else 120 if n == 40 else n, key=key, name=name, embed=1, ex=ex)
+def omr(pdf, n, key, name, ex, secs=None, c=None, t=None, sa=None, pts=None):
+    q = dict(pdf=pdf, n=n, c=c or (5 if '5' in key else 4), t=t or (n if n < 40 else 120 if n == 40 else n), key=key, name=name, embed=1, ex=ex)
+    if not key:
+        del q['key']  # 정답 없는 과목(자격증 일부): 풀고 직접 채점
+    if not str(pdf).startswith('/'):
+        del q['pdf']  # 바깥 사이트 PDF(검정고시 평가원 등)는 창에 못 띄움 → OMR의 'PDF 열기'로
     if secs:
         q['secs'] = secs
+    if sa:
+        q['sa'] = sa  # 단답형 번호 (예: 22-30) — 수능·학평 수학
+    if pts:
+        q['pts'] = pts  # 문항별 배점 → 원점수
     return '/ipsi/omr.html?' + urlencode(q)
+
+
+# 회차 ans json 선택 필드 (2026-12-20, 자격증 큐넷 이전용): "pdf": {과목: 경로}, "dap": 경로|""(숨김),
+# "n"/"c"/"t"/"secs": {과목: 값} — ans 값이 ""(정답 없음)이어도 문항 수·구간으로 바로 풀기
+AJ = {}
+_AX = lambda f, s, d=None: (AJ.get(f) or {}).get(s, d)
+# 정답 키: "1234…"(한 글자씩) 또는 "3,1,5,…,22,105"(쉼표 — 단답형 포함). "sa"/"pts": {과목: "22-30"/"2,3,…"} → 바로 풀기 주소 (2026-12-20 수능·학평)
+_TK = lambda k: k.split(',') if ',' in k else list(k)
 
 
 def build(y, row, ans, subs_all, date, sizes, bks=None):
@@ -29,31 +45,40 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
     _P = PRI or (L.COMMON + ILHAENG[3:])
     subs = sorted([s for s in row['s'] if s in ans], key=lambda x: (x not in _P, _P.index(x) if x in _P else 0, x))
     bk = row['bk'][0]
-    pdf = lambda s: '%s/%d/%s.pdf' % (BASE, y, HID(s))
-    one = {s: omr(pdf(s), len(ans[s]), ans[s], '%d %s %s' % (y, ENAME, s), '%s-%d-%s' % (ESLUG, y, HID(s))) for s in subs}
+    pdf = lambda s: _AX('pdf', s) or '%s/%d/%s.pdf' % (BASE, y, HID(s))
+    NQ = lambda s: len(_TK(ans[s])) or int(_AX('n', s, 0))
+    one = {s: omr(pdf(s), NQ(s), ans[s], _fx('%d %s %s' % (y, ENAME, s), EXAMS[ESLUG], y), '%s-%d-%s' % (ESLUG, y, HID(s)), _AX('secs', s), _AX('c', s), _AX('t', s), _AX('sa', s), _AX('pts', s)) for s in subs}
     full = None
     if all(s in ans for s in ILHAENG):
         full = omr('%s/%d/ilhaeng.pdf' % (BASE, y), 100, ''.join(ans[s] for s in ILHAENG), '%d %s 일반행정 5과목' % (y, ENAME), '%s-%d-ilhaeng' % (ESLUG, y),
                    '|'.join('%s:20' % s for s in ILHAENG))
     go = lambda u, t='▶ 바로 풀기': '<a class="gx-omr sg-solve" href="%s" data-href="%s">%s</a>' % (html.escape(u), html.escape(u), t)
-    files = ''.join(S.frow('%s 문제' % s, pdf(s), '%s책형 · %d문항%s' % (bks.get(s, bk), len(ans[s]), (' · ' + sizes[s]) if sizes.get(s) else ''), go(one[s])) for s in subs)
-    if not BASE.startswith('/gichul-gong/gukga9') and not os.path.exists('/home/claude' + BASE + '/%d/dap.pdf' % y) and os.path.isdir('/home/claude' + BASE):
+    files = ''.join(S.frow('%s 문제' % s, pdf(s), '%s책형 · %d문항%s' % (bks.get(s, bk), NQ(s), (' · ' + sizes[s]) if sizes.get(s) else ''), go(one[s])) for s in subs)
+    if 'dap' in AJ and not AJ['dap']:
+        pass
+    elif 'dap' not in AJ and not BASE.startswith('/gichul-gong/gukga9') and not os.path.exists('/home/claude' + BASE + '/%d/dap.pdf' % y) and os.path.isdir('/home/claude' + BASE):
         pass
     else:
-        files += S.frow('최종정답 (%d과목 전체)' % len(row['s']), '%s/%d/dap.pdf' % (BASE, y), '공식 최종정답')
+        files += S.frow('최종정답 (%d과목 전체)' % len(row['s']), AJ.get('dap') or '%s/%d/dap.pdf' % (BASE, y), '공식 최종정답')
+    # "extra": [[이름, 주소, 설명], ...] — 정답표·듣기 대본 PDF 줄, PDF가 아니면 그냥 링크 줄
+    for _n, _h, _m in AJ.get('extra') or []:
+        files += S.frow(_n, _h, _m) if _h.endswith('.pdf') else '<div class="gx-f"><div class="gx-fl"><a href="%s">%s</a></div><p>%s</p></div>' % (html.escape(_h), _n, _m)
     # 문항 지도: 공통·일반행정 과목은 버튼, 나머지는 고르기
     shown = [s for s in subs if s in ILHAENG] or [s for s in subs if s in PRI][:6] or subs[:5]
+    shown = [s for s in shown if ans[s]] or [s for s in subs if ans[s]][:5]  # 정답 없는 과목은 문항 지도에서 뺌
     stabs = ''.join('<button type="button" class="gx-st%s" data-s="%d">%s</button>' % (' on' if j == 0 else '', subs.index(s), s) for j, s in enumerate(shown))
     sel = '<select class="gx-ssel" aria-label="다른 과목 문항 지도"><option value="">다른 과목 ▾</option>%s</select>' % ''.join(
-        '<option value="%d">%s</option>' % (subs.index(s), s) for s in subs if s not in shown)
+        '<option value="%d">%s</option>' % (subs.index(s), s) for s in subs if s not in shown and ans[s])
+    if not [s for s in subs if s not in shown and ans[s]]:
+        sel = ''  # 고를 과목이 없으면 '다른 과목 ▾' 빼기
     grids = []
     first = subs.index(shown[0]) if shown else 0
     for j, s in enumerate(subs):
-        k = ans[s]
+        k = _TK(ans[s])
         cells = []
         for q in range(1, len(k) + 1):
             a = k[q - 1]
-            lab = '①②③④⑤'[int(a) - 1] if a in '12345' else '모두'
+            lab = '①②③④⑤'[int(a) - 1] if a in ('1', '2', '3', '4', '5') else '모두' if a in ('0', '') else html.escape(a)  # 단답형은 숫자 그대로
             cells.append('<button type="button" class="gx-c" data-q="%d" data-a="%s"><b>%d</b><span>정답 %s</span></button>' % (q, a, q, lab))
             if q == 12:
                 u = html.escape(one[s])
@@ -63,14 +88,14 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
 .gx-ssel{height:34px;border:1px solid #3A4170;border-radius:17px;background:#1B1E3A;color:#fff;font:inherit;font-size:13.5px;padding:0 10px;margin:0 0 0 4px}
 .gx-files{max-height:560px;overflow:auto}
 </style>''')
-    script = S.TOOL[1].replace("s*25+q-1", "s*(+p.getAttribute('data-per')||25)+q-1")
+    script = S.TOOL[1].replace("s*25+q-1", "s*(+p.getAttribute('data-per')||25)+q-1").replace("CIR='①②③④'", "CIR='①②③④⑤'").replace("'정답 <b>'+CIR[a-1]+'</b>'", "'정답 <b>'+(CIR[a-1]||a)+'</b>'")
     script += '<script>document.querySelectorAll(".gx-ssel").forEach(function(sl){sl.addEventListener("change",function(){var p=sl.closest(".gx-map");if(!sl.value)return;p.querySelectorAll(".gx-st").forEach(function(b){b.classList.remove("on")});p.querySelectorAll(".gx-grid").forEach(function(g){g.hidden=g.dataset.s!==sl.value})})})</script>'
     full_btn = ('<a class="gx-full sg-solve" href="%s" data-href="%s">▶ 일반행정 5과목 한 번에 · 100문항 · 100분</a>' % (html.escape(full), html.escape(full))) if full else ''
     tool = ('<section class="card tool" id="tool">' + style +
             '<h2>%d 국가직 9급 공채 필기 (%s 시행)</h2>' % (y, date) +
             '<p class="note">%d과목 문제지와 인사혁신처 최종정답이에요. 과목 옆 <b>▶ 바로 풀기</b>를 누르면 새 창에 문제지와 OMR이 함께 뜨고, 다 칠하면 바로 채점돼요.</p>' % len(subs) +
             '<div class="gx-box gx-files">%s</div>%s' % (files, full_btn) +
-            '<div class="gx-p" data-i="0" data-ex="gukga9-%d" data-per="%d" data-subs="%s">' % (y, max(set(len(ans[x]) for x in subs), key=[len(ans[x]) for x in subs].count), html.escape('|'.join(subs))) +
+            '<div class="gx-p" data-i="0" data-ex="gukga9-%d" data-per="%d" data-subs="%s">' % (y, max(set(NQ(x) for x in subs), key=[NQ(x) for x in subs].count), html.escape('|'.join(subs))) +
             '<div class="gx-box gx-map"><div class="gx-bh"><h3>문항 지도</h3><span>번호를 누르면 정답</span></div><div class="gx-stabs">%s%s</div>%s'
             '<p class="gx-info" aria-live="polite">번호를 누르면 정답이 나와요. 정답은 인사혁신처 최종정답이에요.</p></div>'
             '<div class="gx-box gx-wrong" hidden><h3>많이 틀린 문항</h3><div class="gx-wl"></div></div></div>' % (stabs, sel, ''.join(grids)) +
@@ -220,6 +245,19 @@ EXAMS = {
                    subj='비상대비 관계법령·헌법', pri=['비상대비 관계법령', '헌법'],
                    ov='같은 해 하반기 시험은 비상대비업무담당자 기출(하반기·2012년 상반기)에 있어요. 법령시험은 비상대비 및 재난관리 관계 법령 35문항과 헌법 15문항이에요. ○·× 문항은 답안지에서 ①=○, ②=×로 칠해요. 문제지는 공식 한글(HWP) 파일을 PDF로 바꾼 것이에요.'),
 }
+# 대입(수능·모의평가·고1·고2 학평·검정고시) 시험 — 카탈로그에서 과목 순서를 읽어 따로 둔 모듈 (2026-12-20)
+try:
+    import gichul_exams_ipsi as _GI
+    EXAMS.update(_GI.EXAMS)
+except ImportError:
+    pass
+
+
+def _fx(t, E, y=None):
+    """EXAMS 'fix': [(정규식, 바꿀 말), ...] — 공무원 문구를 시험에 맞게 (바꿀 말 안 {y} 는 회차 연도)"""
+    for a, b in E.get('fix') or []:
+        t = re.sub(a, b.replace('{y}', str(y or '')), t)
+    return t
 
 
 def deep(o, f):
@@ -239,7 +277,11 @@ def run_list(slug):
     for y, v in cat['years'].items():
         m = re.match(r'(\d+)년 (\d+)월 (\d+)일', v.get('date', ''))
         if m: L.DATES[int(y)] = '%s.%s.%s.' % m.groups()
-    _J = L.JIK
+        elif E.get('listpri') and re.match(r'\d+년 \d+월$', v.get('date', '')):
+            L.DATES[int(y)] = '%s.%s. 시행' % re.match(r'(\d+)년 (\d+)월', v['date']).groups()  # 대입: 시행 연·월만 (학년도와 다를 수 있음)
+    _J, _C = L.JIK, L.COMMON
+    if E.get('listpri'):
+        L.COMMON = E['pri']  # 대입: 목록 안 과목 순서 = 국어·수학·영어·한국사…
     if not E.get('jik'):
         L.JIK = [('전체', None)]
     if E.get('jik'):
@@ -248,7 +290,9 @@ def run_list(slug):
     L.IL = bool(E['il'])
     P = dict(L.P); P['tool'] = L.tool(rows)
     L.IL = True
-    L.JIK = _J
+    L.JIK, L.COMMON = _J, _C
+    if E.get('listpri'):  # 책형 없는 시험: 날짜 뒤 ' · ' 빼기
+        P['tool'] = deep(P['tool'], lambda t: t.replace("esc(d[3])+' · '+esc(d[4])", "esc(d[3])+(d[4]?' · '+esc(d[4]):'')"))
     if E.get('ico'):
         P['tool'] = deep(P['tool'], lambda t: t.replace('<i>9급</i>', '<i>%s</i>' % E['ico']))
     ys = sorted(int(y) for y in cat['years'])
@@ -316,6 +360,7 @@ def fixlist(slug, E, cat, ys):
     h = _josa(h, org)
     if slug in JAG:
         h = _jagfix(h)
+    h = _fx(h, E)
     open(fp, 'w', encoding='utf-8').write(h)
 
 
@@ -331,7 +376,7 @@ def _src(E):
 
 
 def run(slug, years=None):
-    global BASE, ILHAENG, PRI, ENAME, ESLUG
+    global BASE, ILHAENG, PRI, ENAME, ESLUG, AJ
     ENAME = EXAMS[slug]['name']; ESLUG = slug
     PRI = EXAMS[slug].get('pri', [])
     E = EXAMS[slug]; BASE = '/%s/%s' % (E.get('repo', 'gichul-gong'), slug); ILHAENG = E['il'] or ['__none__']
@@ -341,6 +386,7 @@ def run(slug, years=None):
         y = int(ys)
         if years and y not in years: continue
         aj = json.load(open(os.path.join(ROOT, 'data', 'gosi', 'ans', '%s_%d.json' % (slug, y)), encoding='utf-8'))
+        AJ = aj
         if len(aj['ans']) < 1: continue
         row = dict(y=y, s=cat['years'][ys]['s'], bk=cat['years'][ys]['bk'] or ['-'])
         P = build(y, row, aj['ans'], row['s'], (aj['date'] + '년' if str(aj['date']).isdigit() else aj['date']), aj.get('sizes', {}), aj.get('bk', {}))
@@ -363,7 +409,7 @@ def run(slug, years=None):
             P = deep(P, lambda t: re.sub(r'모든 직렬이 국어·영어·한국사를 공통으로 보고, 직렬마다 전공 2과목을 봐요\. 과목마다 (\d+)문항, 문항당 5점이에요\.', lambda m: '과목은 %s이에요. 과목마다 %s문항이에요.' % ('·'.join(_sl), m.group(1)), t))
         P = deep(P, lambda t: _josa(t.replace(E['name'] + ' 공채 필기', E['name'] + ' 필기'), E['org']))
         if slug != 'gukga9':
-            _ls = sorted({len(v.split(',')) if ',' in v else len(v) for v in aj['ans'].values()})
+            _ls = sorted({(len(v.split(',')) if ',' in v else len(v)) or int((aj.get('n') or {}).get(k_, 0)) for k_, v in aj['ans'].items()})
             _nq = ('%d' % _ls[0]) if len(_ls) == 1 else ('%d~%d' % (_ls[0], _ls[-1]))
             P = deep(P, lambda t: re.sub(r'과목마다 \d+문항', '과목마다 %s문항' % _nq, t).replace('그 과목 20문항만', '그 과목 문항만').replace('그 과목 25문항만', '그 과목 문항만').replace('그 과목 40문항만', '그 과목 문항만'))
         if slug != 'gukga9':
@@ -371,6 +417,7 @@ def run(slug, years=None):
             P = deep(P, lambda t: re.sub(re.escape(E['name']) + r' \d+월 \d+일( 필기)?', '시험별 원서접수·필기 날짜', t.replace('인사혁신처 국가공무원 채용시스템 「선택형 문제/정답」', src).replace('2007~2026 연도·직렬별', rng + ' 연도·과목별')))
         if slug in JAG:
             P = deep(P, _jagfix)
+        P = deep(P, lambda t: _fx(t, E, y))
         print('wrote', G.page(P), len(aj['ans'])); done.append(y)
     return done
 
