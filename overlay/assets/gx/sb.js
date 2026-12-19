@@ -37,7 +37,7 @@ var grid='<div class="gs-grid">'+ORD.map(function(k){var f=F[k];var a=f[0]?'a hr
   return '<'+a+' class="gs-f'+(f[4]?' calc':'')+(isOn(f[0])?' on':'')+'">'+ico(f[2])+'<span>'+f[1]+'</span>'+(f[0]?'':'<em>준비 중</em>')+'</'+(f[0]?'a':'button')+'>'}).join('')+'</div>';
 if(C)C.innerHTML=ORD.filter(function(k){return F[k][0]}).map(function(k){var f=F[k];return '<a href="'+f[0]+'"'+(isOn(f[0])?' class="on"':'')+'>'+ico(f[2],15)+f[1]+'</a>'}).join('');
 var LTAB=CAT==='대입'?'대입':CAT==='자격증'?'자격증':'공무원';
-A.innerHTML='<div class="gs-box gs-vis" hidden><div><small>현재</small><b data-v="now"></b></div><div><small>오늘</small><b data-v="today"></b></div><div><small>어제</small><b data-v="yday"></b></div></div>'+
+A.innerHTML=''+
  '<div class="gs-box"><div class="gs-acc"><button type="button" data-acc="apply">원서접수 <i>+</i></button><button type="button" data-acc="local">지방청 <i>+</i></button><button type="button" data-acc="rel">관련 주소 <i>+</i></button></div>'+
  '<div class="gs-list" data-accl="apply" hidden><div class="gs-st">'+['공무원','자격증','대입'].map(function(t){return '<button type="button" data-lt="'+t+'"'+(t===LTAB?' class="on"':'')+'>'+t+'</button>'}).join('')+'</div><div data-ll></div></div>'+
  '<div class="gs-list" data-accl="local" hidden></div><div class="gs-list" data-accl="rel" hidden></div></div>'+
@@ -75,6 +75,5 @@ feed('notice','[data-p="notice"]',function(x){return '<li>'+(x.h?'<i class="gs-h
 feed('news','[data-p="news"]',function(x){return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow" title="'+esc(x.t)+(x.s?' — '+esc(x.s):'')+'">'+esc(x.t)+'</a><small>'+esc((x.d||'').slice(5).replace('-','.'))+'</small></li>'});
 // 방문자 수: 실제 집계만. 워커가 답하지 않으면 칸을 숨긴 채로 둔다
 var first=0;try{if(localStorage.getItem('gx_vd')!==TODAY){localStorage.setItem('gx_vd',TODAY);first=1}}catch(e){}
-getJ(API+'/v?n='+first).then(function(x){if(!x||typeof x.today!=='number')return;var b=q('.gs-vis');
-  ['now','today','yday'].forEach(function(k){b.querySelector('[data-v="'+k+'"]').textContent=(+x[k]||0).toLocaleString()});b.hidden=false}).catch(function(){});
+getJ(API+'/v?n='+first).catch(function(){});
 })();
