@@ -9,9 +9,11 @@ import html, json, os, re, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
 
 # 회차(바로 풀기) 페이지 — fam: 같은 시험 묶음, cat: 분야, jik: 직렬, subs: 과목
-ROUNDS = [dict(url='/ipsi/g/gukga9/%d.html' % _y, fam='국가직 9급', cat='공무원', jik='전 직렬', y=_y, date='%d' % _y,
-              title='%d 국가직 9급 전 과목 문제·정답' % _y, ico='9급', col='#4A4FB8', subs='국어 영어 한국사 행정법총론 행정학개론 세법개론 회계학 교육학개론 사회복지학개론 컴퓨터일반')
-          for _y in range(2026, 2006, -1) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overlay', 'ipsi', 'g', 'gukga9', '%d.html' % _y))] + [
+_GX = [('gukga9', '국가직 9급', '9급', '#4A4FB8'), ('jibang9', '지방직 9급', '지방', '#2F8F72'), ('gyoyuk9', '교육청 9급', '교육', '#B4234A'), ('gukga7', '국가직 7급', '7급', '#2F55D4')]
+ROUNDS = [dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam=_nm, cat='공무원', jik='전 직렬', y=_y, date='%d' % _y,
+              title='%d %s 전 과목 문제·정답' % (_y, _nm), ico=_ic, col=_co, subs='국어 영어 한국사 행정법총론 행정학개론 세법개론 회계학 교육학개론 사회복지학개론 컴퓨터일반')
+          for _sl, _nm, _ic, _co in _GX for _y in range(2026, 2006, -1)
+          if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overlay', 'ipsi', 'g', _sl, '%d.html' % _y))] + [
   dict(url='/ipsi/gong9-2026-gukga.html', fam='국가직 9급', cat='공무원', jik='일반행정', y=2026, date='2026.4.4.',
        title='2026 국가직 9급 일반행정 5과목 문제·정답', ico='9급', col='#4A4FB8', subs='국어 영어 한국사 행정법총론 행정학개론'),
   dict(url='/ipsi/sobang-seungjin-gichul.html', fam='소방 승진', cat='공무원', jik='소방', y=2026, date='2026.11.7.',
@@ -30,7 +32,7 @@ def K(w):
 
 ROWS = [
   ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in range(2027, 1999, -1)]),
-  ('공무원', [('국가직 9급', '/ipsi/g/gukga9.html'), ('9급 기출 모음', '/ipsi/gong9.html'), ('지방직', K('지방직')), ('교육청', K('교육청')),
+  ('공무원', [('국가직 9급', '/ipsi/g/gukga9.html'), ('9급 기출 모음', '/ipsi/gong9.html'), ('지방직', '/ipsi/g/jibang9.html'), ('교육청', K('교육청')),
              ('서울시', K('서울시')), ('국가직 7급', K('7급')), ('경찰', '/ipsi/gichul/police-fire.html'), ('소방', '/ipsi/gichul/police-fire.html'),
              ('해경', K('해경')), ('군무원', K('군무원')), ('계리직', K('계리직')), ('법원직', K('법원')), ('국회직', K('국회')),
              ('지역인재', K('지역인재')), ('간호직', K('간호')), ('소방 승진', '/ipsi/sobang-seungjin-gichul.html'), ('임용', '/ipsi/imyong/'),
