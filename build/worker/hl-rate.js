@@ -111,6 +111,45 @@ export default {
       return json({ err: 'kind' }, 400, origin);
     }
 
+    // 논술 첨삭 (2026-12-20): POST /ns  {id, text} 또는 {id, img(dataURL)} — 사용자(IP)당 하루 첨삭 1회, 손글씨 읽기 하루 3회
+    // 설정: Settings → Variables → ANTHROPIC_API_KEY (Secret, 직접 입력) · 선택 NS_DAILY_MAX (사이트 전체 하루 최대, 기본 300)
+    if (url.pathname === '/ns' && req.method === 'POST') {
+      if (!env.ANTHROPIC_API_KEY) return json({ ok: false, err: 'off', msg: '첨삭 기능을 준비 중이에요.' }, 503, origin);
+      let d; try { d = await req.json(); } catch (e) { return json({ ok: false, err: 'bad' }, 400, origin); }
+      const id = String(d.id || '');
+      if (!/^[a-z0-9\-]{3,80}$/.test(id)) return json({ ok: false, err: 'bad' }, 400, origin);
+      const ocr = !!d.img, iph = await sha(ip + '|ns'), day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const lim = 'ns:' + (ocr ? 'o' : 'g') + ':' + day + ':' + iph, used = +(await env.RATE.get(lim)) || 0;
+      if (used >= (ocr ? 3 : 1)) return json({ ok: false, err: 'limit', msg: ocr ? '손글씨 읽기는 하루 3번까지예요. 키보드로 고쳐 쓰고 첨삭받을 수 있어요.' : '첨삭은 하루 1번이에요. 내일 다시 받아 보세요. 모범 답안과 체크리스트는 지금도 볼 수 있어요.' }, 429, origin);
+      const gk = 'ns:all:' + day, all = +(await env.RATE.get(gk)) || 0;
+      if (all >= (+env.NS_DAILY_MAX || 300)) return json({ ok: false, err: 'busy', msg: '오늘 첨삭이 모두 찼어요. 내일 다시 받아 보세요.' }, 429, origin);
+      const item = await (await fetch('https://honglife.co.kr/ipsi/nonsul/data/' + id + '.json', { cf: { cacheTtl: 600 } })).json().catch(() => null);
+      if (!item || !item.prompt) return json({ ok: false, err: 'noitem' }, 404, origin);
+      let body;
+      if (ocr) {
+        const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(d.img));
+        if (!m || m[2].length > 4.5e6) return json({ ok: false, err: 'bad' }, 400, origin);
+        body = { model: env.NS_OCR_MODEL || 'claude-haiku-5-5', max_tokens: 4000, messages: [{ role: 'user', content: [
+          { type: 'image', source: { type: 'base64', media_type: 'image/' + m[1], data: m[2] } },
+          { type: 'text', text: '손글씨 한국어 논술 답안 사진이에요. 쓰인 글자를 고치지 말고 그대로 옮겨 적어 주세요. 알아보기 어려운 글자는 [?]로 표시하고, 설명 없이 옮긴 글만 출력하세요.' }] }] };
+      } else {
+        const t = String(d.text || '').slice(0, 6000);
+        if (t.replace(/\s/g, '').length < 30) return json({ ok: false, err: 'short', msg: '답안이 너무 짧아요.' }, 400, origin);
+        const sys = '당신은 대학 수시 논술 채점 위원이에요. 주어진 논제·채점 기준·모범 답안 요지를 기준으로 수험생 답안을 엄정하게 채점하고 첨삭해요. 반드시 JSON 하나만 출력하세요: {"score":0~100 정수,"items":[{"name":"평가 항목","got":점수,"max":배점,"comment":"한두 문장"}],"good":["잘한 점"],"fix":["고칠 점"],"edits":[{"from":"답안 속 원래 문장(그대로)","to":"고친 문장","why":"이유"}],"summary":"총평 2~3문장"}. edits는 최대 6개. 해요체로 쓰세요.';
+        const u = '[대학] ' + (item.univ || '') + ' ' + (item.year || '') + '학년도 ' + (item.track || '') + '\n[논제] ' + item.prompt + '\n[글자 수] ' + (item.limit || '') +
+          '\n[제시문]\n' + String(item.passages || '').slice(0, 9000) + '\n[채점 기준]\n' + JSON.stringify(item.rubric || '') + '\n[모범 답안 요지]\n' + String(item.key_points || item.model || '').slice(0, 4000) + '\n[수험생 답안]\n' + t;
+        body = { model: env.NS_MODEL || 'claude-sonnet-5-5', max_tokens: 2500, system: sys, messages: [{ role: 'user', content: u }] };
+      }
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify(body) });
+      if (!r.ok) return json({ ok: false, err: 'ai', msg: '첨삭 서버가 잠시 바빠요. 조금 뒤 다시 눌러 주세요.' }, 502, origin);
+      const out = await r.json(), txt = (out.content || []).map(c => c.text || '').join('');
+      await env.RATE.put(lim, String(used + 1), { expirationTtl: 60 * 60 * 26 });
+      if (!ocr) await env.RATE.put(gk, String(all + 1), { expirationTtl: 60 * 60 * 26 });
+      if (ocr) return json({ ok: true, text: txt.trim() }, 200, origin);
+      let res = null; try { res = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch (e) {}
+      return json(res ? { ok: true, result: res } : { ok: true, raw: txt }, 200, origin);
+    }
+
     // 사장님 전용: 의견 모아보기 + 별점 순위
     if (url.pathname === '/admin') {
       if (!env.ADMIN_KEY || url.searchParams.get('key') !== env.ADMIN_KEY) return new Response('no', { status: 403 });
