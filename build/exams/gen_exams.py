@@ -209,6 +209,15 @@ def file_links(files, area='', y=''):
         if _n:
             _data += ' data-n="%d" data-t="%d"' % (_n, _t)
         _data += ' data-name="%s"' % E((str(y) + ' ' + sname(area)).strip())
+        if area.startswith('수학'):
+            try:
+                _yy = int(y)
+            except Exception:
+                _yy = 0
+            if _yy >= 2022:
+                _data += ' data-sa="16-22,29-30"'
+            elif _yy >= 2014:
+                _data += ' data-sa="22-30"'
         _solve = '<a class="btn omr-solve" %s title="OMR로 풀고 채점">풀기</a>' % _data
         out.insert(1 if len(out) > 1 else len(out), _solve)
     return '<span class="ql">' + ''.join(out) + '</span>'

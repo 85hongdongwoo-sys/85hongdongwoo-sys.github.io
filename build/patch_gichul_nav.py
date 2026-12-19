@@ -193,7 +193,7 @@ footer.hl-by *{font-size:12.5px!important;margin:0!important}footer.hl-by img,fo
 </style>"""
 
 NEWWIN = r"""<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.omr-solve');if(!a)return;e.preventDefault();e.stopImmediatePropagation();
-var p=new URLSearchParams();p.set('embed','1');['n','c','t','key','name','pdf','secs'].forEach(function(k){if(a.dataset[k])p.set(k,a.dataset[k])});
+var p=new URLSearchParams();p.set('embed','1');['n','c','t','key','name','pdf','secs','sa'].forEach(function(k){if(a.dataset[k])p.set(k,a.dataset[k])});
 var u='/ipsi/omr.html?'+p.toString(),w=window.open(u,'sgsolve','width='+Math.min(1400,screen.availWidth)+',height='+screen.availHeight);if(!w)location.href=u;else try{w.focus()}catch(_){}},true);</script>"""
 
 RJS = r"""<script>(function(){
