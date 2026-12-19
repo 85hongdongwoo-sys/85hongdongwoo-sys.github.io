@@ -135,6 +135,17 @@ html.omr-embed.omr-haspdf .omr-pdfbar{display:none!important}
 #omr-pdfwrap[hidden] #pdf-zoom,#omr-canvas[hidden]~#pdf-zoom{display:none}
 .omr-canvas .ink-pg{width:calc(var(--z,1)*100%);max-width:none}.omr-canvas.zoomed{text-align:left}.omr-canvas.zoomed .ink-pg{margin:0 0 10px}
 .omr-canvas .ink-pg>canvas:first-child{max-width:none!important;width:100%!important}
+
+/* 채점 결과: 작고 차분하게 */
+#omr-res .hk-tiles{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:10px 0 6px!important}
+#omr-res .hk-tiles .tile{background:#F4F5F9!important;border:1px solid #E1E2EB!important;border-radius:10px!important;padding:8px 6px!important;min-height:0!important;box-shadow:none!important;text-align:center;color:#2F3352!important}
+#omr-res .hk-tiles .tile .k{font-size:11.5px!important;color:#6E7290!important;margin:0 0 2px!important}
+#omr-res .hk-tiles .omr-score,#omr-res .hk-tiles .v{font-size:19px!important;line-height:1.2!important;color:#2F3352!important;font-weight:800}
+#omr-res .hk-tiles .omr-score small{font-size:12px!important;color:#8A8EAE!important}
+#omr-res>p.note{font-size:12.5px;line-height:1.55;color:#4A4E6A;margin:6px 0 0}
+#omr-res #omr-retry{height:34px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700;background:#ECEDF4!important;color:#3E4260!important;border:1px solid #D6D8E5!important;box-shadow:none!important;border-radius:9px}
+#omr-xd:empty,#omr-xs:empty{display:none}
+.omr-secres{gap:6px!important}.omr-sr{background:#F4F5F9!important;border:1px solid #E1E2EB!important;color:#2F3352!important}
 /* 오른쪽 답안 칸 깔끔하게 */
 html.omr-embed #omr-float{display:none!important}
 .omr-split.has-pdf #omr-panel .omr-head{display:none}
