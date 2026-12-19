@@ -37,7 +37,10 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
                    '|'.join('%s:20' % s for s in ILHAENG))
     go = lambda u, t='▶ 바로 풀기': '<a class="gx-omr sg-solve" href="%s" data-href="%s">%s</a>' % (html.escape(u), html.escape(u), t)
     files = ''.join(S.frow('%s 문제' % s, pdf(s), '%s책형 · %d문항%s' % (bks.get(s, bk), len(ans[s]), (' · ' + sizes[s]) if sizes.get(s) else ''), go(one[s])) for s in subs)
-    files += S.frow('최종정답 (%d과목 전체)' % len(row['s']), '%s/%d/dap.pdf' % (BASE, y), '공식 최종정답')
+    if not BASE.startswith('/gichul-gong/gukga9') and not os.path.exists('/home/claude' + BASE + '/%d/dap.pdf' % y) and os.path.isdir('/home/claude' + BASE):
+        pass
+    else:
+        files += S.frow('최종정답 (%d과목 전체)' % len(row['s']), '%s/%d/dap.pdf' % (BASE, y), '공식 최종정답')
     # 문항 지도: 공통·일반행정 과목은 버튼, 나머지는 고르기
     shown = [s for s in subs if s in ILHAENG] or [s for s in subs if s in PRI][:6] or subs[:5]
     stabs = ''.join('<button type="button" class="gx-st%s" data-s="%d">%s</button>' % (' on' if j == 0 else '', subs.index(s), s) for j, s in enumerate(shown))
@@ -201,6 +204,12 @@ EXAMS = {
   'haengjeongsa': dict(name='행정사 1차', long='행정사 제1차시험', il=[], org='한국산업인력공단', repo='gichul-gong3', ico='행정', src='한국산업인력공단 큐넷 「기출문제」·「최종정답」 게시판 (공공누리 제1유형)',
                        subj='민법(총칙)·행정법·행정학개론', pri=['민법·행정법·행정학'],
                        ov='1차는 민법(총칙)·행정법·행정학개론(지방자치행정 포함) 3과목을 한 교시에 봐요. 2017년부터는 3과목 75문항을 75분 동안(그 전에는 60문항·60분) 풀어요. 5지선다예요.'),
+  'beopmusa': dict(name='법무사 1차', long='법무사 제1차 시험', il=[], org='법원행정처', repo='gichul-gong', ico='법무', src='대법원 법원 시험정보 「시험자료실 › 법무사시험」 (문제·확정정답)', nq=50,
+                   subj='헌법·상법·민법·민사집행법·부동산등기법·공탁법 등',
+                   ov='1차는 객관식 4과목, 과목마다 50문항·5지선다예요. 1과목 헌법·상법, 2과목 민법·가족관계등록법, 3과목 민사집행법·상업등기법·비송사건절차법, 4과목 부동산등기법·공탁법이에요. 문제지와 정답은 ①책형 기준이에요.'),
+  'byeonhosa': dict(name='변호사시험 선택형', long='변호사시험 선택형', il=[], org='법무부', repo='gichul-gong', ico='변시', src='법무부 「변호사시험」 기출문제·정답 게시판 (공공누리 제1유형)',
+                    subj='공법·민사법·형사법', pri=['공법', '민사법', '형사법'],
+                    ov='선택형은 공법 40문항·민사법 70문항·형사법 40문항, 5지선다예요. 정답은 법무부 최종정답(제13~15회는 정답가안과 같다고 공지된 확정정답)이고, 제9회까지는 1책형 기준이에요.'),
 }
 
 
