@@ -30,10 +30,10 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
     subs = sorted([s for s in row['s'] if s in ans], key=lambda x: (x not in _P, _P.index(x) if x in _P else 0, x))
     bk = row['bk'][0]
     pdf = lambda s: '%s/%d/%s.pdf' % (BASE, y, HID(s))
-    one = {s: omr(pdf(s), len(ans[s]), ans[s], '%d 국가직 9급 %s' % (y, s), 'gukga9-%d-%s' % (y, HID(s))) for s in subs}
+    one = {s: omr(pdf(s), len(ans[s]), ans[s], '%d %s %s' % (y, ENAME, s), '%s-%d-%s' % (ESLUG, y, HID(s))) for s in subs}
     full = None
     if all(s in ans for s in ILHAENG):
-        full = omr('%s/%d/ilhaeng.pdf' % (BASE, y), 100, ''.join(ans[s] for s in ILHAENG), '%d 국가직 9급 일반행정 5과목' % y, 'gukga9-%d-ilhaeng' % y,
+        full = omr('%s/%d/ilhaeng.pdf' % (BASE, y), 100, ''.join(ans[s] for s in ILHAENG), '%d %s 일반행정 5과목' % (y, ENAME), '%s-%d-ilhaeng' % (ESLUG, y),
                    '|'.join('%s:20' % s for s in ILHAENG))
     go = lambda u, t='▶ 바로 풀기': '<a class="gx-omr sg-solve" href="%s" data-href="%s">%s</a>' % (html.escape(u), html.escape(u), t)
     files = ''.join(S.frow('%s 문제' % s, pdf(s), '%s책형 · %d문항%s' % (bks.get(s, bk), len(ans[s]), (' · ' + sizes[s]) if sizes.get(s) else ''), go(one[s])) for s in subs)
@@ -104,6 +104,8 @@ def parse_answers(pdf_path):
 
 
 PRI = []
+ENAME = '국가직 9급'
+ESLUG = 'gukga9'
 EXAMS = {
   'jibang9': dict(name='지방직 9급', long='지방공무원 9급 공개경쟁임용', il=['국어', '영어', '한국사', '행정법총론', '행정학개론(지방행정포함)'], org='각 시·도'),
   'gyoyuk9': dict(name='교육청 9급', long='시·도교육청 지방공무원 9급 공개경쟁임용', il=['국어', '영어', '한국사', '교육학개론', '행정법총론'], org='시·도교육청', repo='gichul-gong2'),
@@ -165,6 +167,16 @@ EXAMS = {
   'sobang': dict(name='소방 공채', long='소방공무원 공개경쟁채용', il=[], org='소방청', repo='gichul-gong3', ico='소방', src='소방청 119고시 「필기시험 최종정답 공개」', nq=25),
   'sobang-gyeongchae': dict(name='소방 경채', long='소방공무원 경력경쟁채용', il=[], org='소방청', repo='gichul-gong3', ico='소경', src='소방청 119고시 「필기시험 최종정답 공개」'),
   'sobang-ganbu': dict(name='소방간부후보생', long='소방간부후보생 선발', il=[], org='소방청', repo='gichul-gong3', ico='간부', src='소방청 119고시 「필기시험 최종정답 공개」', nq=25),
+  'beobwon': dict(name='법원직 9급', long='법원공무원 9급 공개경쟁채용', il=[], org='법원행정처', repo='gichul-gong6', ico='법원', src='대법원 시험정보 「9급 공개경쟁채용시험」 자료실'),
+  'beobwon-2': dict(name='법원직 9급(하반기)', long='법원공무원 9급 공개경쟁채용(하반기)', il=[], org='법원행정처', repo='gichul-gong6', ico='법원', src='대법원 시험정보 「9급 공개경쟁채용시험」 자료실'),
+  'seoul9': dict(name='서울시 9급', long='서울특별시 지방공무원 9급 공개경쟁임용', il=[], org='서울특별시', repo='gichul-gong6', ico='서울', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
+  'seoul9-2': dict(name='서울시 9급(기술직 1회)', long='서울특별시 지방공무원 9급 임용(제1회)', il=[], org='서울특별시', repo='gichul-gong6', ico='서울', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
+  'seoul7': dict(name='서울시 7급', long='서울특별시 지방공무원 7급 공개경쟁임용', il=[], org='서울특별시', repo='gichul-gong6', ico='서7', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
+  'seoul-ganho8': dict(name='서울시 간호 8급', long='서울특별시 지방공무원 간호 8급 임용', il=[], org='서울특별시', repo='gichul-gong6', ico='간호', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
+  'seoul-gojol': dict(name='서울시 고졸 경채', long='서울특별시 지방공무원 9급 고졸 경력경쟁임용', il=[], org='서울특별시', repo='gichul-gong6', ico='고졸', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
+  'seoul-jido': dict(name='서울시 지도직', long='서울특별시 지방공무원 지도직 임용', il=[], org='서울특별시', repo='gichul-gong6', ico='지도', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
+  'seoul-yeongu': dict(name='서울시 연구직', long='서울특별시 지방공무원 연구직 임용', il=[], org='서울특별시', repo='gichul-gong6', ico='연구', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
+  'seoul-yeongu-2': dict(name='서울시 연구직(1회)', long='서울특별시 지방공무원 연구직 임용(제1회)', il=[], org='서울특별시', repo='gichul-gong6', ico='연구', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
 }
 
 
@@ -266,7 +278,8 @@ def _src(E):
 
 
 def run(slug, years=None):
-    global BASE, ILHAENG, PRI
+    global BASE, ILHAENG, PRI, ENAME, ESLUG
+    ENAME = EXAMS[slug]['name']; ESLUG = slug
     PRI = EXAMS[slug].get('pri', [])
     E = EXAMS[slug]; BASE = '/%s/%s' % (E.get('repo', 'gichul-gong'), slug); ILHAENG = E['il'] or ['__none__']
     cat = json.load(open(os.path.join(ROOT, 'data', 'gosi', slug + '_catalog.json'), encoding='utf-8'))
@@ -296,6 +309,10 @@ def run(slug, years=None):
             _sl = row['s'] if len(row['s']) <= 8 else row['s'][:8] + ['…']
             P = deep(P, lambda t: re.sub(r'모든 직렬이 국어·영어·한국사를 공통으로 보고, 직렬마다 전공 2과목을 봐요\. 과목마다 (\d+)문항, 문항당 5점이에요\.', lambda m: '과목은 %s이에요. 과목마다 %s문항이에요.' % ('·'.join(_sl), m.group(1)), t))
         P = deep(P, lambda t: _josa(t.replace(E['name'] + ' 공채 필기', E['name'] + ' 필기'), E['org']))
+        if slug != 'gukga9':
+            _ls = sorted({len(v.split(',')) if ',' in v else len(v) for v in aj['ans'].values()})
+            _nq = ('%d' % _ls[0]) if len(_ls) == 1 else ('%d~%d' % (_ls[0], _ls[-1]))
+            P = deep(P, lambda t: re.sub(r'과목마다 \d+문항', '과목마다 %s문항' % _nq, t).replace('그 과목 20문항만', '그 과목 문항만').replace('그 과목 25문항만', '그 과목 문항만').replace('그 과목 40문항만', '그 과목 문항만'))
         if slug != 'gukga9':
             src = _src(E); yrs = sorted(int(k) for k in cat['years']); rng = '%d~%d' % (yrs[0], yrs[-1]) if len(yrs) > 1 else str(yrs[0])
             P = deep(P, lambda t: re.sub(re.escape(E['name']) + r' \d+월 \d+일( 필기)?', '시험별 원서접수·필기 날짜', t.replace('인사혁신처 국가공무원 채용시스템 「선택형 문제/정답」', src).replace('2007~2026 연도·직렬별', rng + ' 연도·과목별')))
