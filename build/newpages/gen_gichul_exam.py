@@ -131,7 +131,7 @@ def run_list(slug):
     ys = sorted(int(y) for y in cat['years'])
     rng = '%d~%d' % (ys[0], ys[-1])
     ns = sum(len(r['s']) for r in rows)
-    f = lambda t: (t.replace('%d과목' % L.nsub, '%d과목' % ns).replace('2007~2026', rng).replace('국가공무원 9급 공채', E['long']).replace('국가직 9급', E['name']).replace('gukga9', slug)
+    f = lambda t: (t.replace('%d과목' % L.nsub, '%d과목' % ns).replace('2007~2026', rng).replace('국가공무원 9급 공채 필기시험', E['long'] + ' 필기시험').replace('국가공무원 9급 공채', E['long']).replace('인사혁신처 최종정답', '공식 최종정답' if E['org'] != '인사혁신처' else '인사혁신처 최종정답').replace('국가직 9급', E['name']).replace('gukga9', slug)
                    .replace('인사혁신처가 공개한', E['org'] + '가 공개한').replace('2007년 34과목에서 2025·2026년 51과목까지 늘었어요. 2013년부터는 인사혁신처 최종정답도 함께 공개돼 바로 채점할 수 있어요.', '해마다 과목별 문제지와 최종정답이 공개돼 바로 채점할 수 있어요.'))
     P = deep(P, f)
     print('wrote', G.page(P))
@@ -149,7 +149,7 @@ def run(slug, years=None):
         if len(aj['ans']) < 1: continue
         row = dict(y=y, s=cat['years'][ys]['s'], bk=cat['years'][ys]['bk'] or ['-'])
         P = build(y, row, aj['ans'], row['s'], aj['date'], aj.get('sizes', {}), aj.get('bk', {}))
-        f = lambda t: (t.replace('국가공무원 9급 공개경쟁채용', E['long']).replace('국가직 9급', E['name']).replace('gukga9', slug)
+        f = lambda t: (t.replace('국가공무원 9급 공개경쟁채용', E['long']).replace('국가공무원 9급 공채 필기시험', E['long'] + ' 필기시험').replace('인사혁신처 최종정답', '공식 최종정답' if E['org'] != '인사혁신처' else '인사혁신처 최종정답').replace('국가직 9급', E['name']).replace('gukga9', slug)
                        .replace('인사혁신처가 공개한 최종정답(이의제기 반영)', E['org'] + '가 공개한 최종정답(이의제기 반영)'))
         P = deep(P, f)
         print('wrote', G.page(P), len(aj['ans'])); done.append(y)

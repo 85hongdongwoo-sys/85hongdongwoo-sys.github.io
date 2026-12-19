@@ -30,13 +30,27 @@
 @media(max-width:600px){.omr-split.has-pdf{flex-direction:column!important}.omr-split.has-pdf #omr-panel:not(.float){flex:none!important;width:100%;max-height:none;position:static}.omr-split.has-pdf .omr-canvas{height:62vh!important}}
 </style>
 <style>
-#ink-bar[hidden]{display:none}#ink-bar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:6px;margin:0 0 6px;background:#fff;border:1px solid #DDE0F0;border-radius:12px;position:sticky;top:0;z-index:5}
-#ink-bar button{min-height:34px;min-width:34px;padding:0 8px;border:1px solid #D3D6EC;border-radius:17px;background:#fff;color:#1B1E3A;font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
-#ink-bar button span{font-size:12px}#ink-bar button.on{background:#1B1E3A;border-color:#1B1E3A;color:#fff}
-#ink-bar .ink-col{min-width:0;width:24px;height:24px;min-height:24px;padding:0;border-radius:12px;border:2px solid #fff;box-shadow:0 0 0 1px #C9CDE6}
-#ink-bar .ink-col.on{box-shadow:0 0 0 2px #1B1E3A;background-clip:padding-box}
-#ink-bar .ink-sep{width:1px;height:22px;background:#D3D6EC;margin:0 2px}#ink-bar .ink-sp{flex:1}
-@media(max-width:1100px){#ink-bar button span{display:none}}
+#ink-bar[hidden],#ink-pop[hidden]{display:none!important}
+#omr-pdfwrap{position:relative}
+#ink-bar{position:absolute;left:8px;top:12px;z-index:8;width:48px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(16,24,48,.22)}
+#ink-bar button{position:relative;width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:10px;background:#fff;color:#1B1E3A;font:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#ink-bar button svg{width:20px;height:20px}#ink-bar button:hover{background:#F1F2FA}
+#ink-bar button.on{background:#E4E8FF;box-shadow:inset 0 0 0 2px #4A4FB8}
+#ink-bar .ib-dot{width:14px;height:14px;border-radius:50%;background:var(--c,#1B1E3A)}#ink-bar .ib-sq{width:16px;height:16px;border-radius:3px;background:var(--c,#FFD400);opacity:.8}
+#ink-bar .ib-ul{width:18px;height:0;border-bottom:3px solid var(--c,#D12A4A)}
+#ink-bar .ib-w{position:absolute;right:-4px;bottom:-4px;min-width:14px;font-size:9px;font-style:normal;line-height:13px;background:#fff;border:1px solid #C9CDE6;border-radius:6px;padding:0 2px;text-align:center}
+#ink-bar .ink-sep{width:24px;height:1px;background:#D3D6EC;margin:2px 0}
+#omr-canvas{padding-left:64px!important}
+#ink-pop{position:absolute;left:64px;top:12px;z-index:9;width:290px;background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(16,24,48,.26);padding:14px;font-size:13px;color:#1B1E3A}
+#ink-pop .ip-h{display:flex;justify-content:space-between;align-items:center}#ink-pop .ip-h button{border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:12.5px;padding:3px 10px;cursor:pointer}
+#ink-pop .ip-tabs{display:flex;background:#F2F3FA;border-radius:10px;padding:3px;margin:10px 0}#ink-pop .ip-tabs button{flex:1;border:0;background:none;font:inherit;padding:6px 0;border-radius:8px;cursor:pointer;color:#4D5480}#ink-pop .ip-tabs button.on{background:#fff;color:#4A4FB8;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#ink-pop .ip-l{margin:8px 0 6px;color:#4D5480}#ink-pop .ip-l b{float:right;color:#1B1E3A}
+#ink-pop .ip-sz{display:flex;gap:6px}#ink-pop .ip-sz button{flex:1;height:32px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}#ink-pop .ip-sz button.on{border:2px solid #4A4FB8}#ink-pop .ip-sz i{display:block;border-radius:50%;background:#1B1E3A}
+#ink-pop input[type=range]{width:100%;accent-color:#4A4FB8}
+#ink-pop .ip-prev{border:1px solid #E1E3F2;border-radius:10px;padding:4px;margin:4px 0}#ink-pop .ip-prev svg{display:block;width:100%;height:40px}
+#ink-pop .ip-pal,#ink-pop .ip-rec{display:flex;flex-wrap:wrap;gap:8px}#ink-pop .ip-pal button,#ink-pop .ip-rec button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #C9CDE6;cursor:pointer;padding:0}#ink-pop .ip-pal button.on{box-shadow:0 0 0 2px #1B1E3A}
+#ink-pop .ip-pal input{width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer}
+@media(max-width:700px){#ink-bar{position:sticky;top:0;left:0;width:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:2px;padding:5px 6px 7px;border-radius:12px;margin:0 0 6px;scrollbar-width:none}#ink-bar::-webkit-scrollbar{display:none}#ink-bar button{flex:none;width:34px;height:34px;min-height:34px}#ink-bar .ib-w{right:-2px;bottom:-3px}#ink-bar .ink-sep{flex:none;width:1px;height:22px}#omr-canvas{padding-left:10px!important}#ink-pop{left:8px;right:8px;width:auto;top:56px}}
 .ink-pg{position:relative;margin:0 auto 10px;max-width:100%}.ink-pg>canvas:first-child{margin:0!important;display:block}
 .ink-pg canvas.ink{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;box-shadow:none!important;border-radius:0!important;pointer-events:none;touch-action:auto}
 .ink-on .ink-pg canvas.ink{pointer-events:auto;touch-action:none;cursor:crosshair}.ink-tx .ink-pg canvas.ink{cursor:text}
@@ -114,6 +128,8 @@ html.omr-embed .card.tool{border:0;box-shadow:none;padding:0}
 html.omr-embed #hl-inst,html.omr-embed .hl-dk,html.omr-embed .hl-dk-fl,html.omr-embed .hl-dk-box,html.omr-embed .hl-draw,html.omr-embed .hl-dbd,html.omr-embed ins.adsbygoogle{display:none!important}
 .omr-canvas canvas:not(.ink){background:#fff}
 html.omr-embed.omr-haspdf .omr-pdfbar{display:none!important}
+#omr-resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:12px 14px;border-radius:14px;background:#EEF0FF;border:1px solid #C9CDE6;font-size:14px;color:#1B1E3A}#omr-resume span{color:#4D5480}#omr-resume .btn{height:36px;min-height:36px;padding:0 14px}#omr-resume #omr-rs-new{background:#fff;color:#1B1E3A;border:1px solid #C9CDE6}
+.omr-hist{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:10px 0 0;font-size:13px;color:#4D5480}.omr-hist b{color:#1B1E3A}.omr-hist span{background:#F2F3FA;border-radius:10px;padding:2px 8px}
 </style>
 <h2 style="margin-top:0" id="omr-settitle">시험 설정</h2>
 <div id="omr-set">
@@ -124,7 +140,7 @@ html.omr-embed.omr-haspdf .omr-pdfbar{display:none!important}
 </div>
 <div class="omr-pdfbar"><b>문제지</b><label class="btn" for="omr-file">📄 PDF 열기</label><input id="omr-file" type="file" accept="application/pdf" hidden><a class="btn" id="omr-newtab" target="_blank" rel="noopener" hidden>새 탭에서 열기</a><span class="note" id="omr-pdfhint"><b>시험 시작</b>을 누르면 왼쪽에 문제지, 오른쪽에 OMR이 같이 떠요. 기출 PDF만 열면 바로 풀 수 있어요. (문제 창이 안 열리면 ‘새 탭에서 열기’)</span></div>
 <div class="omr-split" id="omr-split">
-<div class="omr-pdf" id="omr-pdfwrap" hidden><div id="ink-bar" role="toolbar" aria-label="필기 도구"><button type="button" data-t="view" class="on" title="보기·넘기기">✋<span>보기</span></button><button type="button" data-t="pen" title="펜">✏️<span>펜</span></button><button type="button" data-t="hl" title="형광펜">🖍<span>형광펜</span></button><button type="button" data-t="er" title="지우개">🧽<span>지우개</span></button><button type="button" data-t="tx" title="글상자"><b>T</b><span>글상자</span></button><i class="ink-sep"></i><button type="button" class="ink-col on" data-c="#1B1E3A" aria-label="검정"></button><button type="button" class="ink-col" data-c="#D12A4A" aria-label="빨강"></button><button type="button" class="ink-col" data-c="#2F55D4" aria-label="파랑"></button><i class="ink-sp"></i><button type="button" id="ink-undo" title="되돌리기">↶<span>되돌리기</span></button><button type="button" id="ink-clear" title="이 문제지 필기 모두 지우기">🗑<span>모두 지우기</span></button></div><div id="omr-canvas" class="omr-canvas"></div><iframe id="omr-frame" title="문제지 PDF" hidden></iframe></div>
+<div class="omr-pdf" id="omr-pdfwrap" hidden><div id="ink-bar" role="toolbar" aria-label="필기 도구"><button type="button" data-t="view" class="on" title="보기·넘기기"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 013 0V12m0-1V4.5a1.5 1.5 0 013 0V12m0-.5V6.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L3.6 15a1.5 1.5 0 012.5-1.7L8 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-t="tx" title="글상자"><b style="font-size:17px">T</b></button><button type="button" data-t="pen" title="펜"><i class="ib-dot"></i><small class="ib-w"></small></button><button type="button" data-t="pen2" title="빨간 펜"><i class="ib-dot"></i><small class="ib-w"></small></button><button type="button" data-t="ul" title="밑줄"><i class="ib-ul"></i><small class="ib-w"></small></button><button type="button" data-t="hl" title="형광펜"><i class="ib-sq"></i><small class="ib-w"></small></button><button type="button" data-t="er" title="지우개"><svg viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H6l-3-3 9-9 3-2zM9 9l6 6M6 18h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><small class="ib-w"></small></button><i class="ink-sep"></i><button type="button" id="ink-undo" title="되돌리기">↶</button><button type="button" id="ink-redo" title="다시 하기">↷</button><button type="button" id="ink-clear" title="이 문제지 필기 모두 지우기" style="color:#D12A4A"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div><div id="ink-pop" hidden><div class="ip-h"><b>필기 도구</b><button type="button" id="ip-x">닫기</button></div><div class="ip-tabs"><button type="button" data-k="pen">펜</button><button type="button" data-k="ul">밑줄</button><button type="button" data-k="hl">형광펜</button></div><div class="ip-l">빠른 굵기</div><div class="ip-sz"></div><div class="ip-l">굵기 <b id="ip-wv"></b></div><input type="range" id="ip-w" min="1" max="40"><div class="ip-prev"><svg viewBox="0 0 240 40"><path id="ip-pv" d="M10 28 C60 4,110 40,160 18 S220 20,230 14" fill="none" stroke-linecap="round"/></svg></div><div class="ip-l">색상</div><div class="ip-pal"></div><div class="ip-l">최근 쓴 색</div><div class="ip-rec"></div></div><div id="omr-canvas" class="omr-canvas"></div><iframe id="omr-frame" title="문제지 PDF" hidden></iframe></div>
 <div id="omr-panel">
 <div class="omr-head"><b>⏱ 답안카드</b><button class="btn dock" id="omr-dock">본문에 넣기</button></div>
 <div id="omr-timebar"><div id="omr-clock">00:00</div><span id="omr-cnt" title="칠한 문항">0 / 0</span><button class="btn" id="omr-pause">일시정지</button><button class="btn" id="omr-reset">초기화</button><button class="btn" id="omr-float">⧉ 옆에 띄우기</button><button class="btn" id="omr-close" hidden>✕ 닫기</button></div><div id="omr-done" hidden><p><b>다 풀었어요!</b><span id="omr-done-s">마지막 칸까지 칠했어요</span></p><button type="button" class="btn" id="omr-done-go">바로 채점</button><button type="button" class="btn" id="omr-done-no">검토</button></div>
@@ -158,38 +174,73 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script>
 (function(){var $=HL.$;
 var N=20,C=4,timeLeft=0,timer=null,running=false;var CH=['①','②','③','④','⑤'];
-var INK=(function(){var KEY='local',D={},tool='view',col='#1B1E3A',pages={},hist=[];
+var INK=(function(){var KEY='local',D={},tool='view',pages={},hist=[],redo=[];
+ var CFG={pen:{c:'#1B1E3A',w:3},pen2:{c:'#D12A4A',w:6},ul:{c:'#D12A4A',w:4},hl:{c:'#FFD400',w:25},er:{w:30}};
+ try{var sc=JSON.parse(localStorage.getItem('omrink_cfg')||'null');if(sc)Object.keys(CFG).forEach(function(k){if(sc[k])CFG[k]=Object.assign(CFG[k],sc[k])})}catch(e){}
+ var REC=[];try{REC=JSON.parse(localStorage.getItem('omrink_rec')||'[]')||[]}catch(e){}
+ function scfg(){try{localStorage.setItem('omrink_cfg',JSON.stringify(CFG));localStorage.setItem('omrink_rec',JSON.stringify(REC.slice(0,8)))}catch(e){}}
  function ld(){try{D=JSON.parse(localStorage.getItem('omrink:'+KEY)||'{}')||{}}catch(e){D={}}}
  function sv(){try{localStorage.setItem('omrink:'+KEY,JSON.stringify(D))}catch(e){}}
  function pg(p){if(!D[p])D[p]={s:[],t:[]};return D[p]}
  function draw(p){var o=pages[p];if(!o)return;var k=o.ink,r=k.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),dpr=Math.min(2,window.devicePixelRatio||1);
-  if(k.width!==Math.round(w*dpr)){k.width=Math.round(w*dpr);k.height=Math.round(h*dpr)}var x=k.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';
-  pg(p).s.forEach(function(s){x.globalAlpha=s.h?.32:1;x.strokeStyle=s.h?(s.c==='#1B1E3A'?'#F7D33B':s.c):s.c;x.lineWidth=(s.h?0.022:0.0028)*w;x.beginPath();s.p.forEach(function(q,i){i?x.lineTo(q[0]*w,q[1]*h):x.moveTo(q[0]*w,q[1]*h)});if(s.p.length===1)x.lineTo(s.p[0][0]*w+.1,s.p[0][1]*h);x.stroke()});x.globalAlpha=1;}
- function texts(p){var o=pages[p];o.box.querySelectorAll('.ink-t').forEach(function(e){e.remove()});pg(p).t.forEach(function(t,i){addT(p,t)})}
+  if(k.width!==Math.round(w*dpr)){k.width=Math.round(w*dpr);k.height=Math.round(h*dpr)}var x=k.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  pg(p).s.forEach(function(s){var hl=s.h,lw=s.w?s.w*w/1000:(hl?0.022:0.0028)*w;x.globalAlpha=hl?.35:1;x.strokeStyle=hl&&!s.w&&s.c==='#1B1E3A'?'#F7D33B':s.c;x.lineWidth=lw;x.lineCap=hl?'butt':'round';x.lineJoin='round';
+   x.beginPath();s.p.forEach(function(q,i){i?x.lineTo(q[0]*w,q[1]*h):x.moveTo(q[0]*w,q[1]*h)});if(s.p.length===1)x.lineTo(s.p[0][0]*w+.1,s.p[0][1]*h);x.stroke()});x.globalAlpha=1;}
+ function texts(p){var o=pages[p];if(!o)return;o.box.querySelectorAll('.ink-t').forEach(function(e){e.remove()});pg(p).t.forEach(function(t){addT(p,t)})}
  function addT(p,t,focus){var o=pages[p],e=document.createElement('div');e.className='ink-t';e.contentEditable='true';e.style.left=(t.x*100)+'%';e.style.top=(t.y*100)+'%';e.style.color=t.c;e.textContent=t.v||'';
   e.addEventListener('input',function(){t.v=e.textContent;sv()});e.addEventListener('blur',function(){if(!e.textContent.trim()){var a=pg(p).t,i=a.indexOf(t);if(i>=0)a.splice(i,1);e.remove();sv()}});
   e.addEventListener('pointerdown',function(ev){ev.stopPropagation()});o.box.appendChild(e);if(focus)setTimeout(function(){e.focus()},0);return e}
  function pos(k,ev){var r=k.getBoundingClientRect();return [Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(ev.clientY-r.top)/r.height))]}
  function wrap(c,p){var box=document.createElement('div');box.className='ink-pg';box.appendChild(c);var k=document.createElement('canvas');k.className='ink';box.appendChild(k);pages[p]={box:box,ink:k};
   var cur=null;
-  k.addEventListener('pointerdown',function(ev){if(tool==='view')return;ev.preventDefault();var q=pos(k,ev);
-   if(tool==='tx'){var t={x:q[0],y:q[1],c:col,v:''};pg(p).t.push(t);hist.push({p:p,k:'t',o:t});addT(p,t,true);sv();return}
+  k.addEventListener('pointerdown',function(ev){if(tool==='view')return;ev.preventDefault();closePop();var q=pos(k,ev);
+   if(tool==='tx'){var t={x:q[0],y:q[1],c:CFG.pen.c,v:''};pg(p).t.push(t);hist.push({p:p,k:'t',o:t});redo=[];addT(p,t,true);sv();return}
    if(tool==='er'){erase(p,q);k.setPointerCapture(ev.pointerId);cur={er:1};return}
-   cur={c:col,h:tool==='hl'?1:0,p:[q]};pg(p).s.push(cur);hist.push({p:p,k:'s',o:cur});k.setPointerCapture(ev.pointerId);draw(p)});
-  k.addEventListener('pointermove',function(ev){if(!cur)return;var q=pos(k,ev);if(cur.er){erase(p,q);return}var l=cur.p[cur.p.length-1];if(Math.abs(l[0]-q[0])+Math.abs(l[1]-q[1])>0.002){cur.p.push([+q[0].toFixed(4),+q[1].toFixed(4)]);draw(p)}});
+   var cf=CFG[tool];cur={c:cf.c,w:cf.w,h:tool==='hl'?1:0,u:tool==='ul'?1:0,p:[q]};pg(p).s.push(cur);hist.push({p:p,k:'s',o:cur});redo=[];k.setPointerCapture(ev.pointerId);draw(p)});
+  k.addEventListener('pointermove',function(ev){if(!cur)return;var q=pos(k,ev);if(cur.er){erase(p,q);return}
+   if(cur.u){cur.p=[cur.p[0],[+q[0].toFixed(4),cur.p[0][1]]];draw(p);return}
+   var l=cur.p[cur.p.length-1];if(Math.abs(l[0]-q[0])+Math.abs(l[1]-q[1])>0.002){cur.p.push([+q[0].toFixed(4),+q[1].toFixed(4)]);draw(p)}});
   function up(){if(cur){cur=null;sv()}}k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);
   setTimeout(function(){draw(p);texts(p)},60);return box}
- function erase(p,q){var a=pg(p).s,n=a.length;pg(p).s=a.filter(function(s){return !s.p.some(function(r){return Math.abs(r[0]-q[0])<0.015&&Math.abs(r[1]-q[1])<0.012})});if(pg(p).s.length!==n)draw(p)}
- function setTool(t){tool=t;var w=document.getElementById('omr-canvas');w.classList.toggle('ink-on',t!=='view');w.classList.toggle('ink-tx',t==='tx');
-  document.querySelectorAll('#ink-bar [data-t]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)})}
- document.querySelectorAll('#ink-bar [data-t]').forEach(function(b){b.addEventListener('click',function(){setTool(b.getAttribute('data-t'))})});
- document.querySelectorAll('#ink-bar .ink-col').forEach(function(b){b.style.background=b.getAttribute('data-c');b.addEventListener('click',function(){col=b.getAttribute('data-c');document.querySelectorAll('#ink-bar .ink-col').forEach(function(o){o.classList.toggle('on',o===b)});if(tool==='view'||tool==='er')setTool('pen')})});
- document.getElementById('ink-undo').addEventListener('click',function(){var h=hist.pop();if(!h)return;var a=h.k==='s'?pg(h.p).s:pg(h.p).t,i=a.indexOf(h.o);if(i>=0)a.splice(i,1);sv();draw(h.p);if(h.k==='t')texts(h.p)});
- document.getElementById('ink-clear').addEventListener('click',function(){if(!confirm('이 문제지에 쓴 필기를 모두 지울까요?'))return;D={};hist=[];sv();Object.keys(pages).forEach(function(p){draw(p);texts(p)})});
+ function erase(p,q){var a=pg(p).s,n=a.length,rx=CFG.er.w/1000,ry=rx*0.75;pg(p).s=a.filter(function(s){return !s.p.some(function(r){return Math.abs(r[0]-q[0])<rx&&Math.abs(r[1]-q[1])<ry})});if(pg(p).s.length!==n)draw(p)}
+ var bar=document.getElementById('ink-bar'),pop=document.getElementById('ink-pop'),popK='pen';
+ function paintBar(){['pen','pen2','ul','hl','er'].forEach(function(k){var b=bar.querySelector('[data-t="'+k+'"]');if(!b)return;if(CFG[k].c)b.style.setProperty('--c',CFG[k].c);var wv=b.querySelector('.ib-w');if(wv)wv.textContent=CFG[k].w})}
+ function setTool(t){tool=t;var w=document.getElementById('omr-canvas');if(w){w.classList.toggle('ink-on',t!=='view');w.classList.toggle('ink-tx',t==='tx')}
+  bar.querySelectorAll('[data-t]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)})}
+ var PAL=['#1B1E3A','#D12A4A','#FF8C00','#FFD400','#2F8F72','#2F55D4','#7A3CC8','#F4A6B8','#FFD58A','#B6E3A8','#9EC5FF'];
+ var SZ={pen:[2,3,5,8,12],pen2:[2,3,5,8,12],ul:[2,4,6,9,12],hl:[12,18,25,32,40],er:[10,20,30,50,75]};
+ function openPop(k){popK=k;pop.hidden=false;var cf=CFG[k];
+  pop.querySelectorAll('.ip-tabs button').forEach(function(b){var kk=b.dataset.k;b.classList.toggle('on',kk===k||(kk==='pen'&&k==='pen2'));b.parentNode.style.display=k==='er'?'none':''});
+  var sz=pop.querySelector('.ip-sz');sz.innerHTML=SZ[k].map(function(v,i){var d=4+i*4;return '<button type="button" data-v="'+v+'"'+(v===cf.w?' class="on"':'')+'><i style="width:'+d+'px;height:'+d+'px"></i></button>'}).join('');
+  sz.querySelectorAll('button').forEach(function(b){b.onclick=function(){cf.w=+b.dataset.v;upd()}});
+  var rg=document.getElementById('ip-w');rg.max=k==='hl'||k==='er'?80:20;rg.value=cf.w;rg.oninput=function(){cf.w=+rg.value;upd()};
+  var showC=k!=='er';pop.querySelectorAll('.ip-pal,.ip-rec').forEach(function(e){e.style.display=showC?'':'none'});pop.querySelectorAll('.ip-l').forEach(function(e,i){if(i>=3)e.style.display=showC?'':'none'});
+  var pal=pop.querySelector('.ip-pal');pal.innerHTML=PAL.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+c+'"'+(c===cf.c?' class="on"':'')+'></button>'}).join('')+'<input type="color" aria-label="직접 고르기" value="'+(cf.c||'#000000')+'">';
+  pal.querySelectorAll('button').forEach(function(b){b.onclick=function(){setC(b.dataset.c)}});pal.querySelector('input').oninput=function(e){setC(e.target.value)};
+  var rec=pop.querySelector('.ip-rec');rec.innerHTML=REC.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+c+'"></button>'}).join('')||'<small style="color:#9AA0C8">아직 없어요</small>';
+  rec.querySelectorAll('button').forEach(function(b){b.onclick=function(){setC(b.dataset.c)}});upd(true)}
+ function setC(c){CFG[popK].c=c;REC=[c].concat(REC.filter(function(x){return x!==c})).slice(0,8);openPop(popK)}
+ function upd(noRe){var cf=CFG[popK];document.getElementById('ip-wv').textContent=cf.w;document.getElementById('ip-w').value=cf.w;
+  pop.querySelectorAll('.ip-sz button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===cf.w)});
+  var pv=document.getElementById('ip-pv');pv.setAttribute('stroke',cf.c||'#9AA0C8');pv.setAttribute('stroke-width',Math.max(1,cf.w*(popK==='hl'||popK==='er'?0.5:1)));pv.setAttribute('stroke-opacity',popK==='hl'?.45:1);
+  paintBar();scfg()}
+ function closePop(){pop.hidden=true}
+ bar.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');
+  if(CFG[t]&&tool===t){if(pop.hidden)openPop(t);else closePop();return}setTool(t);closePop()})});
+ pop.querySelectorAll('.ip-tabs button').forEach(function(b){b.onclick=function(){var k=b.dataset.k;setTool(k);openPop(k)}});
+ document.getElementById('ip-x').onclick=closePop;
+ document.getElementById('ink-undo').addEventListener('click',function(){var h=hist.pop();if(!h)return;var a=h.k==='s'?pg(h.p).s:pg(h.p).t,i=a.indexOf(h.o);if(i>=0)a.splice(i,1);redo.push(h);sv();draw(h.p);if(h.k==='t')texts(h.p)});
+ document.getElementById('ink-redo').addEventListener('click',function(){var h=redo.pop();if(!h)return;(h.k==='s'?pg(h.p).s:pg(h.p).t).push(h.o);hist.push(h);sv();draw(h.p);if(h.k==='t')texts(h.p)});
+ document.getElementById('ink-clear').addEventListener('click',function(){if(!confirm('이 문제지에 쓴 필기를 모두 지울까요?'))return;D={};hist=[];redo=[];sv();Object.keys(pages).forEach(function(p){draw(p);texts(p)})});
  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){Object.keys(pages).forEach(draw)},150)});
- return {wrap:wrap,reset:function(k){var _ib=document.getElementById('ink-bar');if(_ib)_ib.hidden=false;KEY=String(k).slice(0,200);pages={};hist=[];ld();setTool('view')}};})();
+ paintBar();
+ return {wrap:wrap,reset:function(k){if(bar)bar.hidden=false;KEY=String(k).slice(0,200);pages={};hist=[];redo=[];ld();setTool('view');closePop()}};})();
 
-var ans=[];var pdfLoaded=false;var SECS=[];var EXID='';var XAPI='https://hl-rate.85hongdongwoo.workers.dev/x';var XSENT=false;
+var ans=[];var pdfLoaded=false;var SECS=[];var EXID='';var RESUME=null;
+function pkey(){return 'omrprog:'+(EXID||qp('pdf')||'')}
+function hkey(){return 'omrhist:'+(EXID||qp('pdf')||'')}
+function saveProg(){if(!qp('pdf')||!qp('key'))return;try{if(ans.some(function(x){return x>0}))localStorage.setItem(pkey(),JSON.stringify({a:ans,t:timeLeft,n:N,ts:Date.now()}));}catch(e){}}
+var XAPI='https://hl-rate.85hongdongwoo.workers.dev/x';var XSENT=false;
 function secOf(i){for(var k=0;k<SECS.length;k++)if(i>=SECS[k].a&&i<=SECS[k].b)return SECS[k];return null;}
 function buildGrid(){N=Math.max(1,Math.min(200,parseInt($('#omr-n').value,10)||20));C=parseInt($('#omr-c').value,10)||4;
  if(ans.length!==N)ans=new Array(N).fill(0);
@@ -200,13 +251,13 @@ function buildGrid(){N=Math.max(1,Math.min(200,parseInt($('#omr-n').value,10)||2
  $('#omr-grid').innerHTML=h;
  $('#omr-grid').querySelectorAll('.omr-b').forEach(function(b){b.addEventListener('click',mark);});}
 function mark(e){var q=+e.currentTarget.getAttribute('data-q'),c=+e.currentTarget.getAttribute('data-c');
- ans[q-1]=(ans[q-1]===c)?0:c;
+ ans[q-1]=(ans[q-1]===c)?0:c;saveProg();
  var row=$('#orow'+q);row.querySelectorAll('.omr-b').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-c')===ans[q-1]);});}
 function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}
-function tick(){if(timeLeft<=0){stop();$('#omr-clock').classList.add('done');$('#omr-clock').textContent='종료';grade();return;}timeLeft--;$('#omr-clock').textContent=fmt(timeLeft);$('#omr-clock').classList.toggle('warn',timeLeft<=60);}
-function start(){buildGrid();var mins=parseInt($('#omr-t').value,10)||0;
+function tick(){if(timeLeft<=0){stop();$('#omr-clock').classList.add('done');$('#omr-clock').textContent='종료';grade();return;}timeLeft--;if(timeLeft%5===0)saveProg();$('#omr-clock').textContent=fmt(timeLeft);$('#omr-clock').classList.toggle('warn',timeLeft<=60);}
+function start(){var R=RESUME;RESUME=null;if(R&&R.n===N){ans=R.a.slice()}else if(!R){ans=[]}buildGrid();var mins=parseInt($('#omr-t').value,10)||0;var _rb=document.getElementById('omr-resume');if(_rb)_rb.remove();
  $('#omr-clock').classList.remove('done');$('#omr-timebar').style.display='flex';
- if(mins>0){timeLeft=mins*60;$('#omr-clock').textContent=fmt(timeLeft);
+ if(mins>0){timeLeft=(R&&R.t>0)?R.t:mins*60;$('#omr-clock').textContent=fmt(timeLeft);
   running=true;$('#omr-pause').textContent='일시정지';$('#omr-pause').style.display='';clearInterval(timer);timer=setInterval(tick,1000);}
  else{$('#omr-clock').textContent='시간 제한 없음';$('#omr-clock').style.fontSize='18px';$('#omr-pause').style.display='none';}
  $('#omr-start').textContent='다시 시작 ▶';
@@ -243,6 +294,13 @@ function grade(){var key=parseKey();
   +'<div class="tile light"><div class="k">정답률</div><div class="v">'+pct+'%</div></div>'
   +'<div class="tile"><div class="k">빈칸</div><div class="v">'+blank+'개</div></div></div>'
   +'<p class="note">초록 테두리가 정답, 빨간 칸이 내가 고른 오답이에요.'+(wrongList.length?' <b>틀린 문항</b>: '+wrongList.join(', '):' 전부 정답이에요! 🎉')+'</p>';
+ var H=[];try{H=JSON.parse(localStorage.getItem(hkey())||'[]')||[]}catch(e){}
+ var wq=[];for(var j2=1;j2<=N;j2++)if(key[j2-1]!==0&&ans[j2-1]!==key[j2-1])wq.push(j2);
+ if(H.length)el.insertAdjacentHTML('beforeend','<div class="omr-hist"><b>지난 기록</b>'+H.slice(0,5).map(function(h){var d=new Date(h.ts);return '<span>'+(d.getMonth()+1)+'/'+d.getDate()+' · '+h.r+'/'+h.n+'개</span>'}).join('')+'</div>');
+ if(wq.length&&wq.length<N){el.insertAdjacentHTML('beforeend','<p style="margin:10px 0 0"><button type="button" class="btn" id="omr-retry">틀린 문제만 다시 풀기 ('+wq.length+'개)</button></p>');
+  document.getElementById('omr-retry').onclick=function(){wq.forEach(function(q){ans[q-1]=0});for(var i=1;i<=N;i++){var rw=$('#orow'+i);rw.classList.remove('correct','wrong');rw.style.display=wq.indexOf(i)<0?'none':'';rw.querySelectorAll('.omr-b').forEach(function(b){b.classList.remove('ans','miss','on');if(ans[i-1]===+b.getAttribute('data-c'))b.classList.add('on')})}
+   el.style.display='none';var g=$('#omr-grid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})};}
+ H.unshift({ts:Date.now(),r:right,n:N,w:wq});try{localStorage.setItem(hkey(),JSON.stringify(H.slice(0,20)));localStorage.removeItem(pkey())}catch(e){}
  stop();el.scrollIntoView({behavior:'smooth',block:'nearest'});if(EXID)xstats(key);}
 var DL=['매우 어려움','어려움','보통','쉬움','매우 쉬움'];
 function xdiff(d){var box=document.getElementById('omr-xd');if(!box)return;var tot=d.reduce(function(a,b){return a+b},0);
@@ -264,7 +322,7 @@ $('#omr-n').addEventListener('change',buildGrid);$('#omr-c').addEventListener('c
 $('#omr-start').addEventListener('click',start);
 $('#omr-grade').addEventListener('click',grade);
 $('#omr-pause').addEventListener('click',function(){if(timeLeft<=0)return;if(running){stop();this.textContent='이어서';}else{running=true;this.textContent='일시정지';clearInterval(timer);timer=setInterval(tick,1000);}});
-$('#omr-reset').addEventListener('click',function(){stop();ans=new Array(N).fill(0);$('#omr-res').style.display='none';buildGrid();$('#omr-timebar').style.display='none';$('#omr-start').textContent='시험 시작 ▶';});
+$('#omr-reset').addEventListener('click',function(){stop();document.querySelectorAll('.omr-row').forEach(function(r){r.style.display=''});ans=new Array(N).fill(0);$('#omr-res').style.display='none';buildGrid();$('#omr-timebar').style.display='none';$('#omr-start').textContent='시험 시작 ▶';});
 // 옆에 띄우기(팝업) 토글
 var panel=$('#omr-panel');
 function setFloat(on){panel.classList.toggle('float',on);$('#omr-float').textContent=on?'⧉ 띄움':'⧉ 옆에 띄우기';if(!on){panel.style.left='';panel.style.top='';panel.style.right='';}}
@@ -288,6 +346,10 @@ if(qp('embed')==='1'){document.documentElement.classList.add('omr-embed');}
  if(history.length>1){history.back();return}
  location.href=document.referrer||'/ipsi/';});})();
 var _vn=qp('n'),_vc=qp('c'),_vt=qp('t'),_vkey=qp('key'),_vname=qp('name'),_vsecs=qp('secs');EXID=(qp('ex')||'').replace(/[^a-z0-9-]/g,'').slice(0,60);
+setTimeout(function(){try{var R=JSON.parse(localStorage.getItem(pkey())||'null');if(!R||!R.a)return;var done=R.a.filter(function(x){return x>0}).length;if(!done)return;
+ var b=document.createElement('div');b.id='omr-resume';b.innerHTML='<b>풀던 답안이 있어요</b><span>'+done+' / '+R.n+' 칠함'+(R.t>0?' · 남은 시간 '+fmt(R.t):'')+'</span><button type="button" class="btn" id="omr-rs-go">이어 풀기</button><button type="button" class="btn" id="omr-rs-new">새로 풀기</button>';
+ var at=document.getElementById('omr-start')||document.getElementById('omr-set');at.parentNode.insertBefore(b,at);
+ document.getElementById('omr-rs-go').onclick=function(){RESUME=R;start()};document.getElementById('omr-rs-new').onclick=function(){try{localStorage.removeItem(pkey())}catch(e){}b.remove();RESUME=null}}catch(e){}},300);
 if(qp('pdf')&&_vkey){document.documentElement.classList.add('omr-preset');var _st=document.getElementById('omr-settitle');if(_st&&_vname){_st.textContent=_vname;var _pi=document.createElement('p');_pi.id='omr-presetinfo';_pi.textContent=(parseInt(_vn,10)||'')+'문항 · '+(parseInt(_vt,10)||0)+'분 · 정답이 들어 있어 제출하면 바로 채점돼요. 준비되면 시험 시작을 누르세요.';_st.parentNode.insertBefore(_pi,_st.nextSibling);}}
 if(_vsecs){var _a=1;_vsecs.split('|').forEach(function(x){var m=x.split(':');var k=parseInt(m[1],10)||0;if(m[0]&&k>0){SECS.push({name:m[0].slice(0,30),a:_a,b:_a+k-1});_a+=k;}});if(SECS.length&&!_vn)_vn=String(_a-1);}
 if(_vn)$('#omr-n').value=Math.max(1,Math.min(200,parseInt(_vn,10)||20));

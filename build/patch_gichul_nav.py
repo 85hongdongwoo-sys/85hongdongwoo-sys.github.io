@@ -99,16 +99,101 @@ def nav(cur):
             'var hm=location.hash.match(/s=(\\d)/);if(hm)setTimeout(function(){var b=document.querySelector(".gx-st[data-s=\\""+hm[1]+"\\"]");if(b){b.click();b.scrollIntoView({block:"center"})}},300);})();</script>') % (rows, data)
 
 
+_ICO = {
+ 'like': '<svg viewBox="0 0 24 24"><path d="M7 10v10H4V10h3zm2 10h8.2a2 2 0 002-1.6l1.2-6A2 2 0 0018.4 10H14l.8-4a1.6 1.6 0 00-3-1L9 10v10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+ 'share': '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" stroke="currentColor" stroke-width="1.7"/></svg>',
+ 'save': '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+ 'link': '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+ 'app': '<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v7m-3-3l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'}
+
+ACT = ('<div class="gxk" id="gxk"><button type="button" data-a="like">%s<span>추천</span></button>'
+       '<div class="gxk-d"><button type="button" data-a="share" aria-haspopup="true">%s<span>공유 ▾</span></button><div class="gxk-m" hidden>'
+       '<button type="button" data-s="native">휴대폰 공유</button><button type="button" data-s="kakao">카카오톡</button><button type="button" data-s="band">밴드</button>'
+       '<button type="button" data-s="blog">네이버 블로그</button><button type="button" data-s="x">X</button><button type="button" data-s="fb">페이스북</button><button type="button" data-s="th">스레드</button></div></div>'
+       '<button type="button" data-a="save">%s<span>저장</span></button><button type="button" data-a="link">%s<span>링크 복사</span></button>'
+       '<div class="gxk-d"><button type="button" data-a="app" aria-haspopup="true">%s<span>앱 설치 ▾</span></button><div class="gxk-m" hidden>'
+       '<button type="button" data-i="a">안드로이드</button><button type="button" data-i="i">아이폰</button><button type="button" data-i="p">PC</button></div></div>'
+       '<span class="gxk-t" role="status" aria-live="polite"></span></div>') % (_ICO['like'], _ICO['share'], _ICO['save'], _ICO['link'], _ICO['app'])
+
+
+def _card(x, cur=False):
+    return '<a class="gxc%s" href="%s"><i style="background:%s">%s</i><span><b>%s</b><small>%s%s</small></span></a>' % (
+        ' cur' if cur else '', x['url'], x.get('col', '#4A4FB8'), x.get('ico', ''), x['title'], x.get('date', ''), ' · 지금 보는 회차' if cur else '')
+
+
 def bottom(r):
-    fam = [x for x in ROUNDS if x['fam'] == r['fam']]
-    ys = sorted({x['y'] for x in fam}, reverse=True)
-    body = ''.join('<p class="gxa-y">%d년</p>' % y + ''.join(
-        '<a class="gxa-i%s" href="%s">%s%s<small>%s · %s</small></a>' % (' cur' if x['url'] == r['url'] else '', x['url'], '→ ' if x['url'] == r['url'] else '',
-                                                                         x['title'], x['date'], x['subs'].replace(' ', ' · ')) for x in fam if x['y'] == y) for y in ys)
-    others = [x for x in ROUNDS if x['fam'] != r['fam']][:4]
-    oth = ''.join('<a class="gxa-i" href="%s">%s<small>%s</small></a>' % (x['url'], x['title'], x['date']) for x in others)
-    return ('<section class="gxa" id="gxa"><h2>%s 기출 전체</h2><p class="note" style="margin:0">연도별로 모았어요. 다음 회차가 공개되면 여기에 이어서 붙어요.</p>%s</section>'
-            % (r['fam'], body) + ('<section class="gxa"><h2>다른 시험 기출 바로 풀기</h2>%s</section>' % oth if oth else ''))
+    fam = sorted([x for x in ROUNDS if x['fam'] == r['fam']], key=lambda x: -x['y'])
+    same = ''.join(_card(x, x['url'] == r['url']) for x in fam)
+    tabs = [('공무원', [x for x in ROUNDS if x['cat'] == '공무원' and x['fam'] != r['fam']]), ('대입', [x for x in MORE if x['cat'] == '대입']),
+            ('자격증', [x for x in MORE if x['cat'] == '자격증'])]
+    tabs = [(n, it) for n, it in tabs if it]
+    th = ''.join('<button type="button" class="gxt%s" data-t="%d">%s <small>%d</small></button>' % (' on' if i == 0 else '', i, n, len(it)) for i, (n, it) in enumerate(tabs))
+    tb = ''.join('<div class="gxl" data-t="%d"%s>%s</div>' % (i, '' if i == 0 else ' hidden', ''.join(_card(x) for x in it)) for i, (n, it) in enumerate(tabs))
+    return ('<section class="gxa gxs" id="gxa"><h2>%s 다른 연도</h2><div class="gxl gxl-p" data-per="6">%s</div><div class="gxpg"></div></section>'
+            '<section class="gxa gxs"><h2>전체 기출 목록</h2><div class="gxts">%s</div>%s<div class="gxpg"></div>'
+            '<p class="gxmore"><a href="/ipsi/">기출 첫 화면에서 더 보기 →</a></p></section>') % (r['fam'], same, th, tb)
+
+
+RCSS = r"""<style id="gxr-css">
+section.hlrate,#hl-inst,.hl-dk-box,.hl-dk-fl,nav.hl-toc,.hl-toc{display:none!important}
+.gxk{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px;padding:10px 0;border-top:1px solid #E1E3F2;border-bottom:1px solid #E1E3F2}
+.gxk>button,.gxk-d>button{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 13px;border:1px solid #D3D6EC;border-radius:19px;background:#fff;color:#1B1E3A;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.gxk svg{width:18px;height:18px;flex:none}.gxk button.on{background:#E4E8FF;border-color:#4A4FB8;color:#3A3F9E}
+.gxk-d{position:relative}.gxk-m{position:absolute;left:0;top:44px;z-index:30;min-width:150px;background:#fff;border:1px solid #D3D6EC;border-radius:12px;box-shadow:0 10px 26px rgba(16,24,48,.16);padding:6px;display:flex;flex-direction:column}
+.gxk-m[hidden]{display:none}.gxk-m button{border:0;background:none;text-align:left;padding:9px 10px;border-radius:8px;font:inherit;font-size:14px;color:#1B1E3A;cursor:pointer}.gxk-m button:hover{background:#F1F2FA}
+.gxk-t{font-size:13px;color:#2F8F72;font-weight:700}
+@media(max-width:560px){.gxk>button span,.gxk-d>button span{font-size:13px}.gxk>button,.gxk-d>button{padding:0 10px;height:36px}.gxk-d:last-of-type .gxk-m{left:auto;right:0}}
+.gxs h2{font-size:18px;margin:4px 0 10px}
+.gxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.gxl[hidden]{display:none}
+a.gxc{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #E1E3F2;border-radius:12px;color:#1B1E3A;text-decoration:none;min-width:0}
+a.gxc:hover{border-color:#4A4FB8}a.gxc.cur{background:#EEF0FF;border-color:#4A4FB8}
+a.gxc i{flex:none;width:38px;height:38px;border-radius:10px;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
+a.gxc span{min-width:0}a.gxc b{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}a.gxc small{display:block;font-size:12px;color:#4D5480;margin-top:2px}
+.gxts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.gxt{height:34px;padding:0 14px;border:1px solid #D3D6EC;border-radius:17px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:#1B1E3A}.gxt small{color:#4D5480}.gxt.on{background:#1B1E3A;border-color:#1B1E3A;color:#fff}.gxt.on small{color:#C9CDE6}
+.gxpg{display:flex;justify-content:center;gap:4px;margin:12px 0 2px}.gxpg:empty{display:none}.gxpg button{min-width:34px;height:34px;border:1px solid #D3D6EC;border-radius:8px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:#1B1E3A}.gxpg button.on{background:#4A4FB8;border-color:#4A4FB8;color:#fff;font-weight:800}
+.gxmore{margin:10px 0 0;font-size:14px}.gxmore a{color:#4A4FB8;font-weight:700}
+details.gxd{border:1px solid #E1E3F2;border-radius:16px;background:#fff;margin:16px 0;padding:0 16px}
+details.gxd>summary{cursor:pointer;list-style:none;padding:14px 0;font-size:16px;font-weight:800;color:#1B1E3A;display:flex;justify-content:space-between}details.gxd>summary::-webkit-details-marker{display:none}
+details.gxd>summary:after{content:'펼치기 ▾';font-size:13px;color:#4A4FB8;font-weight:700}details.gxd[open]>summary:after{content:'접기 ▴'}
+details.gxd>section{border:0!important;box-shadow:none!important;padding:0 0 10px!important;margin:0!important;background:none!important}
+footer.hl-by{font-size:12.5px!important;padding:8px 0!important;margin:8px 0!important;background:none!important;border:0!important;box-shadow:none!important}
+footer.hl-by *{font-size:12.5px!important;margin:0!important}footer.hl-by img,footer.hl-by svg{width:18px!important;height:18px!important;display:inline!important;vertical-align:middle}
+</style>"""
+
+RJS = r"""<script>(function(){
+var T=document.querySelector('.gxk-t'),U=location.origin+location.pathname,TI=document.title.replace(/\s*[|·-]\s*홍라이프.*$/,'');
+function say(m){if(!T)return;T.textContent=m;clearTimeout(say.t);say.t=setTimeout(function(){T.textContent=''},2600)}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var k=document.getElementById('gxk');if(k){
+ var L=ls('gx_like')||{},S=ls('gx_save')||[];
+ var bl=k.querySelector('[data-a=like]'),bs=k.querySelector('[data-a=save]');
+ function paint(){bl.classList.toggle('on',!!L[U]);bl.querySelector('span').textContent=L[U]?'추천함':'추천';var sv=S.some(function(x){return x.u===U});bs.classList.toggle('on',sv);bs.querySelector('span').textContent=sv?'저장됨':'저장'}
+ paint();
+ bl.onclick=function(){if(L[U])delete L[U];else{L[U]=1;}ls('gx_like',L);paint();say(L[U]?'추천했어요':'추천을 취소했어요')};
+ bs.onclick=function(){var i=-1;S.forEach(function(x,j){if(x.u===U)i=j});if(i>=0){S.splice(i,1);say('저장을 취소했어요')}else{S.unshift({u:U,t:TI,d:Date.now()});S=S.slice(0,50);say('저장했어요 · 기출 첫 화면 「내가 저장한 기출」에서 볼 수 있어요')}ls('gx_save',S);paint()};
+ k.querySelector('[data-a=link]').onclick=function(){var d=function(){say('링크를 복사했어요')};if(navigator.clipboard)navigator.clipboard.writeText(U).then(d,function(){prompt('링크',U)});else prompt('링크',U)};
+ k.querySelectorAll('.gxk-d>button').forEach(function(b){b.onclick=function(e){e.stopPropagation();var m=b.nextElementSibling,o=m.hidden;k.querySelectorAll('.gxk-m').forEach(function(x){x.hidden=true});m.hidden=!o}});
+ document.addEventListener('click',function(){k.querySelectorAll('.gxk-m').forEach(function(x){x.hidden=true})});
+ var E=encodeURIComponent;
+ k.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var s=b.dataset.s,w=function(u){window.open(u,'_blank','noopener,width=620,height=640')};
+  var px=document.querySelector('.hl-dk-box [data-k="'+(s==='native'?'share':s)+'"]');if(px&&s!=='x'&&s!=='fb'){px.click();return}
+  if(s==='native'||s==='kakao'){if(navigator.share){navigator.share({title:TI,url:U}).catch(function(){})}else{navigator.clipboard&&navigator.clipboard.writeText(U);say('링크를 복사했어요 · 카톡에 붙여 넣어 보내세요')}return}
+  if(s==='band')w('https://band.us/plugin/share?body='+E(TI+'\n'+U)+'&route='+E(location.host));
+  if(s==='blog')w('https://blog.naver.com/openapi/share?url='+E(U)+'&title='+E(TI));
+  if(s==='x')w('https://twitter.com/intent/tweet?text='+E(TI)+'&url='+E(U));
+  if(s==='fb')w('https://www.facebook.com/sharer/sharer.php?u='+E(U));
+  if(s==='th')w('https://www.threads.net/intent/post?text='+E(TI+' '+U))}});
+ k.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var x=document.querySelector('#hl-inst button.'+b.dataset.i);if(x){x.click();return}
+  if(matchMedia('(display-mode: standalone)').matches){say('이미 앱으로 열려 있어요');return}
+  say(b.dataset.i==='i'?'사파리 공유 버튼 → 홈 화면에 추가':'브라우저 메뉴(⋮) → 앱 설치 / 홈 화면에 추가')}})}
+function pager(box,list,per){var it=[].slice.call(list.children),n=Math.ceil(it.length/per);box.innerHTML='';if(n<2){it.forEach(function(e){e.hidden=false});return}
+ var cur=0;it.forEach(function(e,i){if(e.classList.contains('cur'))cur=Math.floor(i/per)});
+ function go(p){it.forEach(function(e,i){e.hidden=Math.floor(i/per)!==p});box.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===p)})}
+ for(var i=0;i<n;i++){var b=document.createElement('button');b.type='button';b.textContent=i+1;(function(i){b.onclick=function(){go(i)}})(i);box.appendChild(b)}go(cur)}
+document.querySelectorAll('section.gxs').forEach(function(sc){var pg=sc.querySelector('.gxpg'),ls_=sc.querySelectorAll('.gxl'),tb=sc.querySelectorAll('.gxt');
+ function show(t){ls_.forEach(function(l,i){l.hidden=i!==t});tb.forEach(function(b,i){b.classList.toggle('on',i===t)});pager(pg,ls_[t],sc.querySelector('.gxl-p')?6:8)}
+ tb.forEach(function(b,i){b.onclick=function(){show(i)}});show(0)});
+})();</script>"""
 
 
 UP = [('2028학년도 수능', '2027-11-18', '/ipsi/exam-calendar.html?t=su'), ('국가직 9급 필기', '2027-03-27', '/ipsi/exam-calendar.html?t=gong'),
@@ -193,6 +278,10 @@ for dp, _, fs in os.walk(base):
                 s = s[:hm.start()] + s[hm.end():]
                 m = re.search(r'<main[^>]*>\s*', s)
                 add = hd + HUBCSS + add
+            add += ('<section class="gxa" id="gx-saved" hidden><h2>⭐ 내가 저장한 기출</h2><div class="gxl"></div></section>'
+                    '<script>(function(){try{var S=JSON.parse(localStorage.getItem("gx_save")||"[]");if(!S.length)return;var b=document.getElementById("gx-saved");'
+                    'b.querySelector(".gxl").innerHTML=S.slice(0,12).map(function(x){var a=document.createElement("a");a.className="gxc";a.href=x.u;a.textContent=x.t;return a.outerHTML}).join("");b.hidden=false}catch(e){}})()</script>'
+                    '<style>#gx-saved .gxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}#gx-saved a.gxc{display:block;padding:10px 12px;border:1px solid #E1E3F2;border-radius:12px;color:#1B1E3A;text-decoration:none;font-size:14px;font-weight:700}</style>')
         s = s[:m.end()] + add + s[m.end():]
         # 기출 페이지에서 앱 설치하면 기출 메인(/ipsi/)으로 열리게
         s = re.sub(r'href="/app/m/[^"]+\.webmanifest"', 'href="/app/m/ipsi.webmanifest"', s)
@@ -200,10 +289,19 @@ for dp, _, fs in os.walk(base):
             s = s.replace('</head>', CSS + '</head>', 1)
         r = next((x for x in ROUNDS if x['url'] == url), None)
         if r and 'id="gxa"' not in s:
-            k = s.find('<section class="card rel"')
+            s = re.sub(r'<nav class="card hl-toc".*?</nav>\s*', '', s, flags=re.S)
+            gi = s.find('<div class="gx-p"')
+            if gi > 0 and 'id="gxk"' not in s:
+                s = s[:gi] + ACT + s[gi:]
+            gm = re.search(r'<section class="card guide">.*?</section>\s*(<section class="card faq">.*?</section>)?', s, re.S)
+            if gm:
+                s = s[:gm.start()] + '<details class="gxd"><summary>시험 안내 · 자주 묻는 질문</summary>' + gm.group(0) + '</details>' + s[gm.end():]
+            s = re.sub(r'<section class="card rel">.*?</section>\s*', '', s, count=1, flags=re.S)
+            k = s.find('<details class="gxd"')
             if k < 0:
                 k = s.rfind('</main>')
             s = s[:k] + bottom(r) + s[k:]
+            s = s.replace('</head>', RCSS + '</head>', 1).replace('</body>', RJS + '</body>', 1)
         open(p, 'w', encoding='utf-8').write(s)
         n += 1
 print('gichul nav: %d pages' % n)
