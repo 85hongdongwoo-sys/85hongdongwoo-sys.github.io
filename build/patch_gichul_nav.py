@@ -22,16 +22,28 @@ MORE = [
   dict(url='/ipsi/jagyeok-gichul.html', cat='자격증', title='공인중개사·주택관리사·사회복지사1급 문제·정답', date='공식 정답', ico='자격', col='#6E62B6', y=2026),
   dict(url='/ipsi/gichul/', cat='대입', title='수능·모의평가 기출 전체 (2005~2027학년도)', date='평가원 공식', ico='수능', col='#1B1E3A', y=2027),
 ]
+def K(w):
+    return '/ipsi/?k=%s#gx-list' % w
+
+
 ROWS = [
-  ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in range(2027, 2004, -1)]),
-  ('공무원', [('국가직 9급', '/ipsi/gong9-2026-gukga.html'), ('9급 기출 모음', '/ipsi/gong9.html'), ('지방직·7급', '/ipsi/gongmuwon/'), ('교육청', '/ipsi/gongmuwon/'),
-             ('경찰·소방·해경·군무원', '/ipsi/gichul/police-fire.html'), ('소방 승진', '/ipsi/sobang-seungjin-gichul.html'), ('임용', '/ipsi/imyong/')]),
-  ('자격증', [('국가전문자격', '/ipsi/jagyeok-gichul.html'), ('자격증 PDF', '/ipsi/jagyeok/'), ('한능검', '/ipsi/hanneung-gichul.html'),
-             ('변호사', '/ipsi/gichul/lawyer.html'), ('JLPT', '/ipsi/jlpt.html'), ('토익', '/ipsi/toeic-part5.html'), ('TOPIK', '/ipsi/gichul/topik.html')]),
-  ('대입', [('수능·모평', '/ipsi/gichul/'), ('논술', '/ipsi/gichul/nonsul.html'), ('사관·경찰대', '/ipsi/gichul/sagwan.html'),
-           ('검정고시', '/ipsi/gumjeong-gichul.html'), ('검정고시 PDF', '/ipsi/gumjung/')]),
-  ('과목별', [('9급 국어', '/ipsi/gong9-2026-gukga.html#s=0'), ('9급 영어', '/ipsi/gong9-2026-gukga.html#s=1'), ('9급 한국사', '/ipsi/gong9-2026-gukga.html#s=2'),
-             ('행정법총론', '/ipsi/gong9-2026-gukga.html#s=3'), ('행정학개론', '/ipsi/gong9-2026-gukga.html#s=4'), ('소방전술', '/ipsi/sobang-seungjin-gichul.html'), ('한국사(한능검)', '/ipsi/hanneung-gichul.html')]),
+  ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in range(2027, 1999, -1)]),
+  ('공무원', [('국가직 9급', '/ipsi/gong9-2026-gukga.html'), ('9급 기출 모음', '/ipsi/gong9.html'), ('지방직', K('지방직')), ('교육청', K('교육청')),
+             ('서울시', K('서울시')), ('국가직 7급', K('7급')), ('경찰', '/ipsi/gichul/police-fire.html'), ('소방', '/ipsi/gichul/police-fire.html'),
+             ('해경', K('해경')), ('군무원', K('군무원')), ('계리직', K('계리직')), ('법원직', K('법원')), ('국회직', K('국회')),
+             ('지역인재', K('지역인재')), ('간호직', K('간호')), ('소방 승진', '/ipsi/sobang-seungjin-gichul.html'), ('임용', '/ipsi/imyong/'),
+             ('공무원 PDF', '/ipsi/gongmuwon/')]),
+  ('자격증', [('공인중개사', '/ipsi/jagyeok-gichul.html'), ('주택관리사', '/ipsi/jagyeok-gichul.html'), ('사회복지사1급', '/ipsi/jagyeok-gichul.html'),
+             ('국가기술자격(큐넷)', '/ipsi/jagyeok/'), ('노무사', K('노무사')), ('감정평가사', K('감정평가사')), ('세무사', K('세무사')), ('회계사', K('회계사')),
+             ('변호사', '/ipsi/gichul/lawyer.html'), ('LEET', K('LEET')), ('보험계리사', K('보험계리')), ('손해사정사', K('손해사정')),
+             ('운전면허', K('운전면허')), ('한능검', '/ipsi/hanneung-gichul.html'), ('토익', '/ipsi/toeic-part5.html'), ('JLPT', '/ipsi/jlpt.html'), ('TOPIK', '/ipsi/gichul/topik.html')]),
+  ('대입', [('수능', '/ipsi/gichul/'), ('6월 모평', '/ipsi/gichul/'), ('9월 모평', '/ipsi/gichul/'), ('학력평가', K('학력평가')), ('논술', '/ipsi/gichul/nonsul.html'),
+           ('사관·경찰대', '/ipsi/gichul/sagwan.html'), ('고졸 검정고시', '/ipsi/gumjeong-gichul.html'), ('중졸·초졸 검정고시', '/ipsi/gumjeong-gichul.html'), ('검정고시 PDF', '/ipsi/gumjung/')]),
+  ('과목별', [('국어', '/ipsi/gong9-2026-gukga.html#s=0'), ('영어', '/ipsi/gong9-2026-gukga.html#s=1'), ('한국사', '/ipsi/gong9-2026-gukga.html#s=2'),
+             ('행정법', '/ipsi/gong9-2026-gukga.html#s=3'), ('행정학', '/ipsi/gong9-2026-gukga.html#s=4'), ('헌법', K('헌법')), ('형법', K('형법')),
+             ('형사소송법', K('형사소송법')), ('경찰학', K('경찰학')), ('소방학개론', K('소방학')), ('소방관계법규', K('소방관계법규')), ('소방전술', '/ipsi/sobang-seungjin-gichul.html'),
+             ('세법', K('세법')), ('회계학', K('회계')), ('경제학', K('경제학')), ('민법', K('민법')), ('사회', K('사회')), ('과학', K('과학')),
+             ('수학', K('수학')), ('교육학', K('교육학')), ('간호관리', K('간호')), ('전산직', K('전산')), ('토목·건축', K('토목'))]),
   ('바로가기', [('📅 공무원 일정', '/ipsi/exam-calendar.html?t=gong'), ('📅 수능·모평 일정', '/ipsi/exam-calendar.html?t=su'), ('📅 자격증 일정', '/ipsi/exam-calendar.html?t=cert'), ('🎯 정시', '/ipsi/jeongsi-2027.html'), ('🎨 미대 정시', '/ipsi/midae-jeongsi-2027.html'),
               ('📊 수능 등급컷', '/ipsi/suneung-2027.html'), ('🏫 편입', '/ipsi/pyeonip-2027.html'), ('🏢 전문대 정시', '/ipsi/jeonmun-jeongsi-2027.html')]),
 ]
@@ -46,9 +58,12 @@ CSS = '''<style id="gxn-css">
 .gxn-s::-webkit-scrollbar{display:none}
 .gxn-s a{flex:none;white-space:nowrap;color:#2B2E5A;text-decoration:none;padding:3px 0}.gxn-s a:hover{color:#4A4FB8}
 .gxn-s a.on{color:#4A4FB8;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.gxn-c{flex:none;width:26px;height:26px;border:1px solid #C9CDE6;border-radius:6px;background:#fff;font:inherit;font-size:13px;color:#2B2E5A;cursor:pointer;padding:0}.gxn-c.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}
+.gxn-r[data-cho] .gxn-s{gap:8px 12px;align-items:center}.gxn-c+a{margin-left:6px}
 .gxn-res{display:none;padding:4px 12px 8px}.gxn-res a{display:block;padding:8px 0;border-top:1px dashed #D3D6EC;color:#1B1E3A;text-decoration:none;font-size:14px}
 .gxn-res p{margin:8px 0;font-size:13px;color:#4D5480}
 @media(min-width:700px){.gxn-s{flex-wrap:wrap;row-gap:4px;-webkit-mask-image:none;mask-image:none;overflow:visible;padding-right:0}}
+@media(max-width:699px){.gxn-c{order:2}}
 @media(max-width:420px){.gxn-r{font-size:13.5px;padding:6px 10px}.gxn-r>b{width:50px;font-size:12.5px}.gxn-s{gap:12px}}
 .gxa{border:1px solid #E1E3F2;border-radius:16px;background:#fff;padding:12px 16px;margin:16px 0}
 .gxa h2{margin:4px 0 4px;font-size:19px}.gxa .gxa-y{margin:12px 0 2px;font-size:13px;font-weight:800;color:#4A4FB8}
@@ -58,9 +73,13 @@ CSS = '''<style id="gxn-css">
 </style>'''
 
 
+CHO = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'
+
+
 def nav(cur):
-    rows = ''.join('<div class="gxn-r"><b>%s</b><div class="gxn-s">%s</div></div>' % (
-        lab, ''.join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == cur else '', t) for t, u in items)) for lab, items in ROWS)
+    rows = ''.join('<div class="gxn-r"%s><b>%s</b><div class="gxn-s">%s%s</div></div>' % (
+        ' data-cho="1"' if lab == '과목별' else '', lab,
+        ''.join('<button type="button" class="gxn-c" data-c="%s">%s</button>' % (c, c) for c in CHO) if lab == '과목별' else '', ''.join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == cur else '', t) for t, u in items)) for lab, items in ROWS)
     data = json.dumps([[r['title'], r['url']] for r in ROUNDS + MORE] + [[t, u] for _, it in ROWS for t, u in it], ensure_ascii=False)
     return ('<nav class="gxn" id="gxn" aria-label="기출 찾기"><div class="gxn-q"><b><a href="/ipsi/">📚 기출</a></b>'
             '<input class="gxn-in" type="search" placeholder="기출·과목 검색 (예: 9급 국어, 소방, 한능검)" aria-label="기출 검색"></div>'
@@ -69,6 +88,9 @@ def nav(cur):
             'i.addEventListener("input",function(){var q=i.value.toLowerCase().replace(/\\s+/g,"");if(!q){r.style.display="none";return}'
             'var seen={},h=D.filter(function(d){var k=d[0].toLowerCase().replace(/\\s+/g,"");if(seen[d[1]]||k.indexOf(q)<0)return false;seen[d[1]]=1;return true}).slice(0,8);'
             'r.style.display="block";r.innerHTML=h.length?h.map(function(d){return "<a href=\\""+d[1]+"\\">"+d[0]+"</a>"}).join(""):"<p>찾는 기출이 아직 없어요. 다른 이름으로 찾아보세요.</p>"});'
+            'var CH="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ",NM={"ㄲ":"ㄱ","ㄸ":"ㄷ","ㅃ":"ㅂ","ㅆ":"ㅅ","ㅉ":"ㅈ"};function cho(t){var k=t.charCodeAt(0)-44032;if(k<0||k>11171)return"";var x=CH[Math.floor(k/588)];return NM[x]||x}'
+            'n.querySelectorAll(".gxn-c").forEach(function(b){b.addEventListener("click",function(){var on=!b.classList.contains("on"),row=b.parentNode;row.querySelectorAll(".gxn-c").forEach(function(o){o.classList.remove("on")});if(on)b.classList.add("on");'
+            'row.querySelectorAll("a").forEach(function(a){a.style.display=!on||cho(a.textContent.trim())===b.dataset.c?"":"none"})})});'
             'var c=n.querySelector("a.on");if(c)c.parentNode.scrollLeft=c.offsetLeft-80;'
             'var hm=location.hash.match(/s=(\\d)/);if(hm)setTimeout(function(){var b=document.querySelector(".gx-st[data-s=\\""+hm[1]+"\\"]");if(b){b.click();b.scrollIntoView({block:"center"})}},300);})();</script>') % (rows, data)
 
@@ -85,27 +107,46 @@ def bottom(r):
             % (r['fam'], body) + ('<section class="gxa"><h2>다른 시험 기출 바로 풀기</h2>%s</section>' % oth if oth else ''))
 
 
+UP = [('2028학년도 수능', '2027-11-18', '/ipsi/exam-calendar.html?t=su'), ('국가직 9급 필기', '2027-03-27', '/ipsi/exam-calendar.html?t=gong'),
+      ('지방직 9급·교육청 필기', '2027-06-19', '/ipsi/exam-calendar.html?t=gong'), ('PSAT 심화', '2027-02-27', '/ipsi/exam-calendar.html?t=gong'),
+      ('한능검 82회', '2027-02-13', '/ipsi/exam-calendar.html?t=cert'), ('한능검 83회', '2027-05-23', '/ipsi/exam-calendar.html?t=cert')]
+UP.sort(key=lambda x: x[1])
+ASIDE = ('<aside class="gxh-a"><h3>📅 다가오는 시험</h3><div id="gxh-up">%s</div>'
+         '<h3>바로가기</h3><div>%s</div>'
+         '<h3>⭐ 바로 풀 수 있는 기출</h3><div>%s</div></aside>'
+         '<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll("#gxh-up a").forEach(function(a){var d=Math.round((new Date(a.dataset.d+"T00:00:00")-t)/864e5);'
+         'if(d<0)a.remove();else a.querySelector("em").textContent=d?"D-"+d:"D-day"})})();</script>') % (
+    ''.join('<a href="%s" data-d="%s"><span>%s <small style="color:#4D5480">%s</small></span><em></em></a>' % (u, d, n, d[5:].replace('-', '.')) for n, d, u in UP),
+    ''.join('<a href="%s"><span>%s</span></a>' % (u, t) for t, u in [('📅 공무원 일정', '/ipsi/exam-calendar.html?t=gong'), ('📅 수능·모평 일정', '/ipsi/exam-calendar.html?t=su'),
+                                                                     ('📅 자격증 일정', '/ipsi/exam-calendar.html?t=cert'), ('📊 수능 등급컷', '/ipsi/suneung-2027.html'), ('🎯 정시 계산기', '/ipsi/jeongsi-2027.html')]),
+    ''.join('<a href="%s"><span>%s</span></a>' % (x['url'], x['title']) for x in ROUNDS))
+
+
 def hub_extra():
     items = sorted(ROUNDS + MORE, key=lambda x: -x['y'])
-    li = ''.join('<a class="gxh-i" href="%s" data-y="%d" data-c="%s"><i style="background:%s">%s</i><span><b>%s</b>%s<small>%s</small></span></a>' % (
-        x['url'], x['y'], x['cat'], x['col'], x['ico'], x['title'], ' <em>▶ 바로 풀기</em>' if x in ROUNDS else '', x['date']) for x in items)
+    li = ''.join('<a class="gxh-i" href="%s" data-y="%d" data-c="%s" data-k="%s"><i style="background:%s">%s</i><span><b>%s</b>%s<small>%s</small></span></a>' % (
+        x['url'], x['y'], x['cat'], html.escape(x['title'] + ' ' + x.get('subs', '') + ' ' + x.get('fam', '') + ' ' + x.get('jik', ''), quote=True), x['col'], x['ico'], x['title'], ' <em>▶ 바로 풀기</em>' if x in ROUNDS else '', x['date']) for x in items)
     new = ROUNDS[0]
     return ('''<style>.gxh-b{display:block;margin:0 0 12px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#DFE5FF,#EFE7FF);color:#1B1E3A;text-decoration:none;font-size:14.5px}
 .gxh-t{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 4px}.gxh-t button{min-height:34px;padding:0 12px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:13.5px;color:#1B1E3A;cursor:pointer}.gxh-t button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}
 .gxh-i{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid #ECEEF8;text-decoration:none;color:#1B1E3A}
 .gxh-i i{flex:none;width:42px;height:42px;border-radius:10px;color:#fff;font-style:normal;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
 .gxh-i span{min-width:0;font-size:14.5px;line-height:1.4}.gxh-i b{font-weight:700}.gxh-i em{font-style:normal;font-size:12px;font-weight:800;color:#2F8F72}.gxh-i small{display:block;font-size:12px;color:#4D5480}
+.gxh-w{display:grid;gap:14px}.gxh-w>section{margin:0}@media(min-width:900px){.gxh-w{grid-template-columns:minmax(0,1fr) 290px;align-items:start}}
+.gxh-a{border:1px solid #E1E3F2;border-radius:16px;background:#fff;padding:12px 14px}.gxh-a h3{margin:2px 0 6px;font-size:15px}.gxh-a h3+div,.gxh-a>div{margin-bottom:12px}
+.gxh-a a{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px dashed #D3D6EC;color:#1B1E3A;text-decoration:none;font-size:14px}.gxh-a a em{font-style:normal;font-weight:800;color:#B4234A;white-space:nowrap}
 .gxh-none{display:none;padding:12px 0;font-size:14px;color:#4D5480}</style>'''
-            '<section class="card" id="gx-list"><a class="gxh-b" href="%s"><b>새로 올라온 기출</b> · %s ▶</a>'
+            '<div class="gxh-w"><section class="card" id="gx-list"><a class="gxh-b" href="%s"><b>새로 올라온 기출</b> · %s ▶</a>'
             '<div class="gxh-t"><button type="button" class="on" data-f="">전체</button><button type="button" data-f="공무원">공무원</button>'
             '<button type="button" data-f="자격증">자격증</button><button type="button" data-f="대입">대입</button><span style="flex:1"></span>'
-            '<span class="gxh-yl" style="font-size:13px;color:#4D5480"></span></div><div class="gxh-l">%s</div><p class="gxh-none">이 연도 기출은 아직 준비 중이에요. 다른 연도를 골라 보세요.</p></section>'
-            '<script>(function(){var s=document.getElementById("gx-list"),y=(location.search.match(/[?&]y=(\\d{4})/)||[])[1]||"",f="";'
-            'function go(){var n=0;s.querySelectorAll(".gxh-i").forEach(function(a){var ok=(!f||a.dataset.c===f)&&(!y||a.dataset.y===y);a.style.display=ok?"":"none";if(ok)n++});'
-            's.querySelector(".gxh-none").style.display=n?"none":"block";s.querySelector(".gxh-yl").textContent=y?y+"년 기출":"최신순"}'
+            '<span class="gxh-yl" style="font-size:13px;color:#4D5480"></span></div><div class="gxh-l">%s</div><p class="gxh-none">이 기출은 지금 공식 사이트에서 문제·정답을 받아 정리하는 중이에요. 준비되면 여기에 바로 풀기로 올라와요.</p></section>'
+            '%s</div>'
+            '<script>(function(){var s=document.getElementById("gx-list"),y=(location.search.match(/[?&]y=(\\d{4})/)||[])[1]||"",kw=decodeURIComponent((location.search.match(/[?&]k=([^&#]+)/)||[])[1]||""),f="";'
+            'function go(){var n=0;s.querySelectorAll(".gxh-i").forEach(function(a){var ok=(!f||a.dataset.c===f)&&(!y||a.dataset.y===y)&&(!kw||a.dataset.k.indexOf(kw)>=0);a.style.display=ok?"":"none";if(ok)n++});'
+            's.querySelector(".gxh-none").style.display=n?"none":"block";s.querySelector(".gxh-yl").textContent=kw?"‘"+kw+"’ 기출":y?y+"년 기출":"최신순"}'
             's.querySelectorAll(".gxh-t button").forEach(function(b){b.addEventListener("click",function(){f=b.dataset.f;s.querySelectorAll(".gxh-t button").forEach(function(o){o.classList.toggle("on",o===b)});go()})});go();'
-            'document.querySelectorAll("#gxn .gxn-s a").forEach(function(a){if(y&&a.getAttribute("href").indexOf("y="+y)>=0)a.classList.add("on")});})();</script>'
-            % (new['url'], new['title'], li))
+            'document.querySelectorAll("#gxn .gxn-s a").forEach(function(a){var h=decodeURIComponent(a.getAttribute("href"));if((y&&h.indexOf("y="+y+"#")>=0)||(kw&&h.indexOf("k="+kw+"#")>=0))a.classList.add("on")});})();</script>'
+            % (new['url'], new['title'], li, ASIDE))
 
 
 n = 0
