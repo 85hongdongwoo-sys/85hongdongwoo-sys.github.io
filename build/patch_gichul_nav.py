@@ -158,6 +158,8 @@ html body .gl-chips button.on{background:#ECEDF4!important;border-color:#A3A6C0!
 html body a.gxc:hover,html body a.gxc.cur{border-color:#A3A6C0!important}a.gxc.cur{background:#F1F2F7!important}
 html body .gxmore a,html body details.gxd>summary:after{color:#5E6286!important}
 html body .gl-i i{background:#6E72A0!important}
+html body .gx-map h3,html body .gx-map .gx-bh h3{color:#fff!important}
+html body .gx-map .gx-ssel{width:auto!important;max-width:100%;display:inline-block;height:32px!important;min-height:32px!important;padding:0 30px 0 12px!important;background-color:#33384F!important;color:#fff!important;border:1px solid #4A4E6A!important;border-radius:16px!important;font-size:13px!important;margin:0 0 0 4px!important}
 </style>"""
 
 RCSS = r"""<style id="gxr-css">
