@@ -57,13 +57,13 @@
 "2121136_1.pdf": {
 "c": 5,
 "g": "60",
-"n": 120,
+"n": 80,
 "part": "1차 1교시",
 "pdf": "/gichul-gong7/q/2121136_1.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-60/2121136_1.pdf",
 "row": "5138001",
-"secs": "민법:40|경제학원론:40|부동산학원론:40",
-"t": 120
+"secs": "민법:40|경제원론:40",
+"t": 80
 },
 "2121136_3.pdf": {
 "c": 5,
@@ -73,7 +73,7 @@
 "pdf": "/gichul-gong7/q/2121136_3.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-60/2121136_3.pdf",
 "row": "5138001",
-"secs": "감정평가관계법규:40|회계학:40",
+"secs": "부동산관계법규:40|회계학:40",
 "t": 80
 },
 "2139942_1.pdf": {
@@ -381,7 +381,7 @@
 "pdf": "/gichul-gong7/q/2187005_3.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187005_3.pdf",
 "row": "5153804",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187006_1.pdf": {
@@ -403,7 +403,7 @@
 "pdf": "/gichul-gong7/q/2187006_3.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187006_3.pdf",
 "row": "5112604",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187007_1.pdf": {
@@ -425,7 +425,7 @@
 "pdf": "/gichul-gong7/q/2187007_3.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187007_3.pdf",
 "row": "5081403",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187012_1.pdf": {
@@ -447,7 +447,7 @@
 "pdf": "/gichul-gong7/q/2187012_2.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187012_2.pdf",
 "row": "5013975",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187013_1.pdf": {
@@ -469,7 +469,7 @@
 "pdf": "/gichul-gong7/q/2187013_2.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187013_2.pdf",
 "row": "5007797",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187015_1.pdf": {
@@ -491,7 +491,7 @@
 "pdf": "/gichul-gong7/q/2187015_2.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187015_2.pdf",
 "row": "5007795",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187016_1.pdf": {
@@ -513,7 +513,7 @@
 "pdf": "/gichul-gong7/q/2187016_2.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187016_2.pdf",
 "row": "5007794",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187017_1.pdf": {
@@ -535,7 +535,7 @@
 "pdf": "/gichul-gong7/q/2187017_2.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187017_2.pdf",
 "row": "5007793",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187018_1.pdf": {
@@ -557,7 +557,7 @@
 "pdf": "/gichul-gong7/q/2187018_2.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187018_2.pdf",
 "row": "5007796",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187019_1.pdf": {
@@ -579,7 +579,7 @@
 "pdf": "/gichul-gong7/q/2187019_2.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187019_2.pdf",
 "row": "5026583",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187020_1.pdf": {
@@ -601,7 +601,7 @@
 "pdf": "/gichul-gong7/q/2187020_3.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187020_3.pdf",
 "row": "5043379",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2187021_1.pdf": {
@@ -623,7 +623,7 @@
 "pdf": "/gichul-gong7/q/2187021_3.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2187021_3.pdf",
 "row": "5057600",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2188978_1.pdf": {
@@ -931,7 +931,7 @@
 "pdf": "/gichul-gong7/q/2195189_1.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-24/2195189_1.pdf",
 "row": "5205806",
-"secs": "관세법개론:40|무역영어:40|내국소비세법:40|회계학:40",
+"secs": "관세법개론:40|대외무역법 및 외국환거래법:40|행정법개론:40|무역영어:40",
 "t": 160
 },
 "2195189_10.pdf": {
@@ -1327,7 +1327,7 @@
 "pdf": "/gichul-gong7/q/2200003_3.pdf",
 "release": "https://github.com/85hongdongwoo-sys/85hongdongwoo-sys.github.io/releases/download/qnet-08/2200003_3.pdf",
 "row": "5198028",
-"secs": "공인중개사법령 및 중개실무:40|부동산공법:40|부동산공시법령 및 부동산세법:40",
+"secs": "공인중개사법령 및 중개실무:40|부동산공시법령 및 부동산세법:40|부동산공법:40",
 "t": 150
 },
 "2200004_1.pdf": {
