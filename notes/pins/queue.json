@@ -2,156 +2,6 @@
  "queue": [
   {
    "book": "christmas",
-   "id": "chr09",
-   "title": "Snowflake",
-   "fact": "Most snowflakes have six sides.",
-   "board": "Christmas and Winter Coloring Pages",
-   "bg": "#fbe9e7",
-   "ink": "#7a1f1a",
-   "acc": "#2e7d5b",
-   "kw": "Christmas",
-   "link": "https://arttripstudio.com/shop/c/kids-color-christmas",
-   "col": "https://arttripstudio.com/kidsc/christmas/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "ocean",
-   "id": "oce09",
-   "title": "Seahorse",
-   "fact": "In seahorse families, the dad carries the babies.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#e0f2f7",
-   "ink": "#0d4a5e",
-   "acc": "#f2994a",
-   "kw": "Ocean Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-ocean",
-   "col": "https://arttripstudio.com/kidsc/ocean/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "go",
-   "id": "go09",
-   "title": "Rocket",
-   "fact": "Rockets carry their own oxygen so their engines work in space.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e8f0fe",
-   "ink": "#1a3a7a",
-   "acc": "#e94e3c",
-   "kw": "Transportation",
-   "link": "https://arttripstudio.com/shop/c/kids-color-go",
-   "col": "https://arttripstudio.com/kidsc/go/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "farm",
-   "id": "far09",
-   "title": "Tractor",
-   "fact": "Tractors help farmers pull heavy machines across fields.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fff4dc",
-   "ink": "#6b3a12",
-   "acc": "#c0392b",
-   "kw": "Farm Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-farm",
-   "col": "https://arttripstudio.com/kidsc/farm/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "hearts",
-   "id": "hea09",
-   "title": "Heart Balloons",
-   "fact": "Balloons were first made from animal parts long ago.",
-   "board": "Valentine's Day Printables",
-   "bg": "#ffe8ee",
-   "ink": "#7a1a3a",
-   "acc": "#d6336c",
-   "kw": "Valentine",
-   "link": "https://arttripstudio.com/shop/c/kids-color-hearts",
-   "col": "https://arttripstudio.com/kidsc/hearts/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "zoo",
-   "id": "zoo09",
-   "title": "Wise Owl",
-   "fact": "Owls can turn their heads much farther than people can.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#f6efd9",
-   "ink": "#5a3d10",
-   "acc": "#e07b39",
-   "kw": "Zoo Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-zoo",
-   "col": "https://arttripstudio.com/kidsc/zoo/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "sweets",
-   "id": "swe09",
-   "title": "Strawberry Scoop",
-   "fact": "Strawberries carry their seeds on the outside.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#fff0f3",
-   "ink": "#6b2346",
-   "acc": "#f28c38",
-   "kw": "Dessert",
-   "link": "https://arttripstudio.com/shop/c/kids-color-sweets",
-   "col": "https://arttripstudio.com/kidsc/sweets/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "pets",
-   "id": "pet09",
-   "title": "Froggy",
-   "fact": "Frogs drink water through their skin.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fdeef4",
-   "ink": "#5b2a48",
-   "acc": "#3d8bd4",
-   "kw": "Pet",
-   "link": "https://arttripstudio.com/shop/c/kids-color-pets",
-   "col": "https://arttripstudio.com/kidsc/pets/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "weather",
-   "id": "wea09",
-   "title": "Puddle Day",
-   "fact": "Puddles dry up when the water evaporates into the air.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e6f4ff",
-   "ink": "#163d6b",
-   "acc": "#f5a623",
-   "kw": "Weather",
-   "link": "https://arttripstudio.com/shop/c/kids-color-weather",
-   "col": "https://arttripstudio.com/kidsc/weather/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "robots",
-   "id": "rob09",
-   "title": "Shooting Comet",
-   "fact": "A comet's tail always points away from the Sun.",
-   "board": "Space Coloring Pages for Kids",
-   "bg": "#1f2a5a",
-   "ink": "#fff6e0",
-   "acc": "#f2b134",
-   "kw": "Robot",
-   "link": "https://arttripstudio.com/shop/c/kids-color-robots",
-   "col": "https://arttripstudio.com/kidsc/robots/p09.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "christmas",
    "id": "chr10",
    "title": "Star",
    "fact": "Stars are giant balls of hot, glowing gas.",
@@ -2820,6 +2670,56 @@
   {
    "book": "robots",
    "id": "rob08",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "christmas",
+   "id": "chr09",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "ocean",
+   "id": "oce09",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "go",
+   "id": "go09",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "farm",
+   "id": "far09",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "hearts",
+   "id": "hea09",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "zoo",
+   "id": "zoo09",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "sweets",
+   "id": "swe09",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "pets",
+   "id": "pet09",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "weather",
+   "id": "wea09",
+   "date": "2026-12-19"
+  },
+  {
+   "book": "robots",
+   "id": "rob09",
    "date": "2026-12-19"
   }
  ]
