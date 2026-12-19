@@ -25,6 +25,7 @@ JIK = [('전체', None), ('공통과목', COMMON), ('일반행정', ['행정법�
        ('전산·정보보호', ['컴퓨터일반', '정보보호론', '네트워크보안', '정보시스템보안', '데이터베이스론', '알고리즘']),
        ('기술직', ['기계일반', '기계설계', '전기이론', '전기기기', '전자공학개론', '무선공학개론', '건축계획', '건축구조', '응용역학개론', '토목설계',
                  '화학공학일반', '공업화학', '화학', '환경공학개론', '재배학개론', '식용작물', '조림', '임업경영', '조경학', '조경계획및설계', '안전관리론', '재난관리론'])]
+IL = True
 DATES = {2026: '2026.4.4.', 2025: '2025.4.5.', 2024: '2024.3.23.', 2023: '2023.4.8.'}
 ROUND = {y: '/ipsi/g/gukga9/%d.html' % y for y in range(2000, 2030) if os.path.exists(os.path.join(ROOT, 'overlay', 'ipsi', 'g', 'gukga9', '%d.html' % y))}
 
@@ -33,12 +34,12 @@ def items(rows):
     out = []
     for r in sorted(rows, key=lambda r: -r['y']):
         u = ROUND.get(r['y'])
-        if u:
+        if u and IL:
             out.append(dict(y=r['y'], s='일반행정 5과목 한 번에', t='%d 국가직 9급 일반행정 5과목 한 번에 문제·정답' % r['y'], u=u, d=DATES.get(r['y'], '%d' % r['y']),
                             bk=r['bk'][0], go=1, tag='일반행정 국어 영어 한국사 행정법총론 행정학개론'))
         for s in sorted(r['s'], key=lambda x: (x not in COMMON, COMMON.index(x) if x in COMMON else 0, x)):
             su = u if u else ''
-            out.append(dict(y=r['y'], s=s, t='%d 국가직 9급 %s 문제·정답' % (r['y'], s), u=su, d=DATES.get(r['y'], '%d' % r['y']), bk='/'.join(r['bk']),
+            out.append(dict(y=r['y'], s=s, t='%d 국가직 9급 %s 문제·정답' % (r['y'], s), u=su, d=DATES.get(r['y'], '%d' % r['y']), bk='/'.join(b for b in r['bk'] if b != '-'),
                             go=1 if su else 0, tag=s))
         if r['ans']:
             out.append(dict(y=r['y'], s='최종정답', t='%d 국가직 9급 전과목 최종정답' % r['y'], u='', d=DATES.get(r['y'], '%d' % r['y']), bk='인사혁신처 · %d과목' % len(r['s']), go=0, tag='정답'))

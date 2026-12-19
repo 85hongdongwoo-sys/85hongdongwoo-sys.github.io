@@ -135,6 +135,14 @@ EXAMS = {
                 jik=[('공통과목', ['국어(한문포함)', '영어', '한국사', '헌법']), ('일반행정', ['행정법', '행정학', '경제학', '정치학']),
                      ('세무·관세', ['세법', '회계학', '관세법', '무역학']), ('외무·국제', ['국제법', '국제정치학']), ('교정·보호', ['교정학', '형법', '형사소송법']),
                      ('전산·정보', ['데이터베이스론', '자료구조론', '소프트웨어공학', '정보보호론', '네트워크보안', '컴퓨터일반'])]),
+  'gunmuwon9': dict(jik=[('공통', ['국어', '영어', '한국사']), ('행정·경영', ['행정법', '행정학', '경영학', '경제학']), ('수사', ['형법', '형사소송법']), ('전산·정보', ['컴퓨터일반', '정보보호론', '네트워크보안', '데이터베이스론', '자료구조론', '소프트웨어공학', '디지털공학']), ('사서', ['자료조직론', '정보봉사론', '도서관경영론']), ('전기·전자·통신', ['전기공학', '전기기기', '전기자기학', '전자공학', '전자회로', '회로이론', '통신공학']), ('건축·토목', ['건축계획학', '건축구조학', '건축시공학', '응용역학', '토목설계', '측량학', '토질역학']), ('기계·환경', ['공기조화', '냉동공학', '기계열역학', '환경공학', '환경화학', '환경계획', '생태학'])], subj='국어·행정법·행정학·형법·컴퓨터일반·전기·전자·건축 등', nq=25, gaan=1, name='군무원 9급', long='국방부 군무원 9급 공개경쟁채용', il=[], org='국방부', repo='gichul-gong3', ico='군9', pri=['국어', '행정법', '행정학'],
+                ov='국어와 직렬별 전공 과목을 봐요. 영어·한국사는 검정시험 성적으로 대신해요. 과목마다 25문항이에요. 정답은 국방부가 공개한 정답가안 기준이에요.'),
+  'gunmuwon7': dict(jik=[('공통', ['국어', '영어', '한국사']), ('행정·경영', ['행정법', '행정학', '경영학', '경제학']), ('수사', ['형법', '형사소송법']), ('전산·정보', ['컴퓨터일반', '정보보호론', '네트워크보안', '데이터베이스론', '자료구조론', '소프트웨어공학', '디지털공학']), ('사서', ['자료조직론', '정보봉사론', '도서관경영론']), ('전기·전자·통신', ['전기공학', '전기기기', '전기자기학', '전자공학', '전자회로', '회로이론', '통신공학']), ('건축·토목', ['건축계획학', '건축구조학', '건축시공학', '응용역학', '토목설계', '측량학', '토질역학']), ('기계·환경', ['공기조화', '냉동공학', '기계열역학', '환경공학', '환경화학', '환경계획', '생태학'])], subj='국어·행정법·행정학·경영학·경제학·전산·기술 직렬 전공 등', nq=25, gaan=1, name='군무원 7급', long='국방부 군무원 7급 공개경쟁채용', il=[], org='국방부', repo='gichul-gong3', ico='군7', pri=['국어', '행정법', '행정학', '경영학', '경제학'],
+                ov='국어와 직렬별 전공 과목을 봐요. 영어·한국사는 검정시험 성적으로 대신해요. 과목마다 25문항이에요. 정답은 국방부가 공개한 정답가안 기준이에요.'),
+  'gunmuwon5': dict(jik=[('공통', ['국어', '영어', '한국사']), ('행정·경영', ['행정법', '행정학', '경영학', '경제학']), ('수사', ['형법', '형사소송법']), ('전산·정보', ['컴퓨터일반', '정보보호론', '네트워크보안', '데이터베이스론', '자료구조론', '소프트웨어공학', '디지털공학']), ('사서', ['자료조직론', '정보봉사론', '도서관경영론']), ('전기·전자·통신', ['전기공학', '전기기기', '전기자기학', '전자공학', '전자회로', '회로이론', '통신공학']), ('건축·토목', ['건축계획학', '건축구조학', '건축시공학', '응용역학', '토목설계', '측량학', '토질역학']), ('기계·환경', ['공기조화', '냉동공학', '기계열역학', '환경공학', '환경화학', '환경계획', '생태학'])], subj='행정법·경영학·형법·전기자기학·전자회로 등', nq=25, gaan=1, name='군무원 5급', long='국방부 군무원 5급 공개경쟁채용', il=[], org='국방부', repo='gichul-gong3', ico='군5',
+                ov='직렬별 전공 과목을 봐요. 과목마다 25문항이에요. 정답은 국방부가 공개한 정답가안 기준이에요.'),
+  'gunmuwon-jiyeok': dict(subj='국어·영어·한국사', nq=25, name='국방부 지역인재 9급', long='국방부 지역인재 9급 수습직원 선발', il=[], org='국방부', repo='gichul-gong3', ico='국인', pri=['국어', '영어', '한국사'],
+                ov='고등학교 졸업(예정)자 중 학교장 추천을 받은 사람이 보는 시험이에요. 국어·영어·한국사 3과목, 과목마다 25문항이에요.'),
 }
 
 
@@ -156,10 +164,14 @@ def run_list(slug):
         m = re.match(r'(\d+)년 (\d+)월 (\d+)일', v.get('date', ''))
         if m: L.DATES[int(y)] = '%s.%s.%s.' % m.groups()
     _J = L.JIK
+    if not E.get('jik'):
+        L.JIK = [('전체', None)]
     if E.get('jik'):
         allS = sorted({x for r in rows for x in r['s']})
         L.JIK = [('전체', None)] + [(n, v if v != '*9' else [x for x in allS if '(9급 고졸)' in x]) for n, v in E['jik']]
+    L.IL = bool(E['il'])
     P = dict(L.P); P['tool'] = L.tool(rows)
+    L.IL = True
     L.JIK = _J
     if E.get('ico'):
         P['tool'] = deep(P['tool'], lambda t: t.replace('<i>9급</i>', '<i>%s</i>' % E['ico']))
@@ -169,7 +181,58 @@ def run_list(slug):
     f = lambda t: (t.replace('%d과목' % L.nsub, '%d과목' % ns).replace('2007~2026', rng).replace('국가공무원 9급 공채 필기시험', E['long'] + ' 필기시험').replace('국가공무원 9급 공채', E['long']).replace('인사혁신처 최종정답', '공식 최종정답' if E['org'] != '인사혁신처' else '인사혁신처 최종정답').replace('국가직 9급', E['name']).replace('gukga9', slug)
                    .replace('인사혁신처가 공개한', E['org'] + '가 공개한').replace('2007년 34과목에서 2025·2026년 51과목까지 늘었어요. 2013년부터는 인사혁신처 최종정답도 함께 공개돼 바로 채점할 수 있어요.', '해마다 과목별 문제지와 최종정답이 공개돼 바로 채점할 수 있어요.'))
     P = deep(P, f)
-    print('wrote', G.page(P))
+    out = G.page(P)
+    print('wrote', out)
+    if slug != 'gukga9':
+        fixlist(slug, E, cat, ys)
+
+
+def fixlist(slug, E, cat, ys):
+    import html as _h
+    fp = os.path.join(ROOT, 'overlay', 'ipsi', 'g', slug + '.html')
+    h = open(fp, encoding='utf-8').read()
+    org = E['org']; nm = E['name']; ans = '정답가안' if E.get('gaan') else '최종정답'
+    src = E.get('src') or {'인사혁신처': '인사혁신처 국가공무원 채용시스템 「선택형 문제/정답」', '국방부': '국방부 군무원 채용 홈페이지 공지사항', '각 시·도': '지방자치단체 인터넷원서접수센터 「시험문제 및 정답」', '시·도교육청': '각 시·도교육청 시험 공고 게시판'}.get(org, org + ' 공식 게시판')
+    nyear = len(ys); ns = [len(cat['years'][str(y)]['s']) for y in ys]
+    yr = '%d년부터 %d년까지' % (ys[0], ys[-1]) if nyear > 1 else '%d년' % ys[0]
+    ov = E.get('ov', '')
+    guide = ('<section class="card guide"><h2>%s 기출 자세히 알아보기</h2><p class="note">홍라이프 도구 · 2026-12-19 업데이트</p>'
+             '<h3>%s 기출, 무엇이 있나요</h3><p>%s 치른 %s 필기시험 문제지를 %s별로 모았어요. 해마다 %s과목이 있고, %s가 공개한 %s으로 바로 채점할 수 있어요.</p>'
+             '%s<h3>참고한 자료</h3><ul class="src"><li>%s (2026-12-19 확인)</li></ul></section>') % (
+        nm, nm, yr, E['long'], '연도·과목', '~'.join(sorted({str(min(ns)), str(max(ns))}, key=int)), org, ans,
+        ('<h3>시험 구성</h3><p>%s</p>' % _h.escape(ov)) if ov else '', _h.escape(src))
+    faq = ('<section class="card faq"><h2>자주 묻는 질문</h2>'
+           '<details><summary>%s 기출은 몇 년 치가 있나요?</summary><p>%s %d년 치가 있어요. 공식 게시판에 새 시험이 올라오면 이어서 넣어요.</p></details>'
+           '<details><summary>정답은 어디서 나온 건가요?</summary><p>%s가 공개한 %s이에요.</p></details>'
+           '<details><summary>바로 풀기는 어떻게 열리나요?</summary><p>새 창으로 문제지와 답안지가 같이 열리고, 다 풀면 바로 채점돼요. 원래 목록 페이지는 그대로 남아 있어요.</p></details>'
+           '</section>') % (nm, yr, nyear, org, ans)
+    h = re.sub(r'<section class="card guide">.*?</section>', lambda m: guide, h, count=1, flags=re.S)
+    h = re.sub(r'<section class="card faq">.*?</section>', lambda m: faq, h, count=1, flags=re.S)
+    rel = ('<section class="card rel"><h2>함께 보면 좋은 기출</h2><ul>'
+           '<li><a href="/ipsi/g/%s/%d.html"><b>%d %s 바로 풀기</b><span>최신 시험 과목별 문제·채점</span></a></li>'
+           '<li><a href="/ipsi/exam-calendar.html?t=gong"><b>2027 공무원 시험 일정</b><span>시험별 원서접수·필기 날짜</span></a></li>'
+           '<li><a href="/ipsi/"><b>기출 전체 목록</b><span>공무원·자격증·수능 기출 한곳에</span></a></li></ul></section>') % (slug, ys[-1], ys[-1], nm)
+    h = re.sub(r'<section class="card rel">.*?</section>', lambda m: rel, h, count=1, flags=re.S)
+    h = h.replace('회색 줄은 인사혁신처 공식 문제지를', '회색 줄은 공식 문제지를').replace('"인사혁신처 · ', '"%s · ' % org)
+    if E.get('gaan'):
+        h = h.replace('전과목 최종정답', '전과목 정답가안').replace('문제지와 최종정답', '문제지와 정답가안').replace('공식 최종정답', '공식 정답가안')
+    # FAQ JSON-LD
+    def _ld(m):
+        import json as _j
+        d = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": "%s 기출은 몇 년 치가 있나요?" % nm, "acceptedAnswer": {"@type": "Answer", "text": "%s %d년 치가 있어요." % (yr, nyear)}},
+            {"@type": "Question", "name": "정답은 어디서 나온 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "%s가 공개한 %s이에요." % (org, ans)}}]}
+        return m.group(1) + _j.dumps(d, ensure_ascii=False) + m.group(3)
+    h = re.sub(r'(<script type="application/ld\+json">)(\{"@context": "https://schema.org", "@type": "FAQPage".*?)(</script>)', _ld, h, count=1, flags=re.S)
+    h = h.replace('국어·영어·한국사 공통과목과 일반행정·세무·교육행정·전산 등 직렬별 전공과목 문제·정답을', '과목별 문제·%s을' % ans)
+    if not E.get('jik'):
+        h = h.replace('<button type="button" class="on" data-m="jik">직렬별</button><button type="button" data-m="sub">과목별</button>', '<button type="button" class="on" data-m="sub">과목별</button>')
+        h = h.replace('pg=1,jk=0,m="jik"', 'pg=1,jk=0,m="sub"')
+    open(fp, 'w', encoding='utf-8').write(h)
+
+
+def _src(E):
+    return E.get('src') or {'인사혁신처': '인사혁신처 국가공무원 채용시스템 「선택형 문제/정답」', '국방부': '국방부 군무원 채용 홈페이지 공지사항', '각 시·도': '지방자치단체 인터넷원서접수센터 「시험문제 및 정답」', '시·도교육청': '각 시·도교육청 시험 공고 게시판'}.get(E['org'], E['org'] + ' 공식 게시판')
 
 
 def run(slug, years=None):
@@ -188,12 +251,20 @@ def run(slug, years=None):
         f = lambda t: (t.replace('국가공무원 9급 공개경쟁채용', E['long']).replace('국가공무원 9급 공채 필기시험', E['long'] + ' 필기시험').replace('인사혁신처 최종정답', '공식 최종정답' if E['org'] != '인사혁신처' else '인사혁신처 최종정답').replace('국가직 9급', E['name']).replace('gukga9', slug)
                        .replace('인사혁신처가 공개한 최종정답(이의제기 반영)', E['org'] + '가 공개한 최종정답(이의제기 반영)'))
         P = deep(P, f)
+        if E.get('gaan'):
+            P = deep(P, lambda t: t.replace('최종정답(이의제기 반영)', '정답가안').replace('공식 최종정답', '공식 정답가안').replace('최종정답', '정답가안'))
+        P = deep(P, lambda t: t.replace('-책형 · ', '').replace(' 문제지는 -책형 기준이에요.', '').replace('문제지는 -책형 기준이에요.', ''))
+        if E.get('nq'):
+            P = deep(P, lambda t: t.replace('과목마다 20문항', '과목마다 %d문항' % E['nq']).replace('그 과목 20문항', '그 과목 %d문항' % E['nq']))
         if E.get('subj'):
             P = deep(P, lambda t: t.replace('국어·영어·한국사·행정법총론·행정학개론·세법·회계학 등', E['subj']))
         if E.get('ov'):
-            P = deep(P, lambda t: re.sub(r'모든 직렬이 국어·영어·한국사를 공통으로 보고, 직렬마다 전공 2과목을 봐요\. 과목마다 20문항, 문항당 5점이에요\.', E['ov'], t))
+            P = deep(P, lambda t: re.sub(r'모든 직렬이 국어·영어·한국사를 공통으로 보고, 직렬마다 전공 2과목을 봐요\. 과목마다 \d+문항, 문항당 5점이에요\.', lambda m: E['ov'], t))
         if not E['il']:
             P = deep(P, lambda t: t.replace('과목별로 바로 풀고 채점하거나, 일반행정 5과목을 100분 실전으로 풀어요.', '과목별로 바로 풀고 채점해요.'))
+        if slug != 'gukga9':
+            src = _src(E); yrs = sorted(int(k) for k in cat['years']); rng = '%d~%d' % (yrs[0], yrs[-1]) if len(yrs) > 1 else str(yrs[0])
+            P = deep(P, lambda t: re.sub(re.escape(E['name']) + r' \d+월 \d+일( 필기)?', '시험별 원서접수·필기 날짜', t.replace('인사혁신처 국가공무원 채용시스템 「선택형 문제/정답」', src).replace('2007~2026 연도·직렬별', rng + ' 연도·과목별')))
         print('wrote', G.page(P), len(aj['ans'])); done.append(y)
     return done
 
