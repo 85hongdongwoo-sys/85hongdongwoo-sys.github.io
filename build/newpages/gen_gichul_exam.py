@@ -186,6 +186,10 @@ EXAMS = {
   'gyeongwi': dict(gaan=1, name='경위 공채(간부후보)', long='경찰 경위 공개경쟁채용(경찰간부후보생)', il=[], org='경찰청', repo='gichul-gong3', ico='경위', src='사이버경찰청 채용 「필기시험 문제 및 가답안」'),
   'policegc': dict(gaan=1, name='경찰특공대·경채(상반기)', long='경찰특공대·경력경쟁채용(상반기)', il=[], org='경찰청', repo='gichul-gong3', ico='경채', src='사이버경찰청 채용 「필기시험 문제 및 가답안」'),
   'policegch': dict(gaan=1, name='경찰 경채(하반기)', long='경찰공무원 경력경쟁채용(하반기)', il=[], org='경찰청', repo='gichul-gong3', ico='경채', src='사이버경찰청 채용 「필기시험 문제 및 가답안」'),
+  'gukga5': dict(name='국가직 5급 공채', long='국가공무원 5급 공개경쟁채용 제1차', il=[], org='인사혁신처', repo='gichul-gong8', ico='5급', pri=['헌법', '언어논리영역', '자료해석영역', '상황판단영역'], ov='1차는 PSAT(언어논리·자료해석·상황판단, 영역마다 40문항·5지선다)와 헌법(25문항, 2017년부터)이에요. 영어·한국사는 검정시험 성적으로 대신해요.'),
+  'geunro7': dict(name='생활안전 7급(추가선발)', long='생활안전분야 국가공무원 공채 추가선발 7급', il=[], org='인사혁신처', repo='gichul-gong2', ico='생7'),
+  'saenghwal9': dict(name='생활안전 9급(추가선발)', long='생활안전분야 국가공무원 공채 추가선발 9급', il=[], org='인사혁신처', repo='gichul-gong3', ico='생9'),
+  'gisang7': dict(name='기상직 7급', long='기상직 7급 공개경쟁채용 제1차', il=[], org='인사혁신처', repo='gichul-gong2', ico='기7'),
 }
 
 
