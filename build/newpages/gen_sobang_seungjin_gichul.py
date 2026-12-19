@@ -72,7 +72,7 @@ for i, e in enumerate(EXAMS):
                 cells.append('<a class="gx-go sg-solve" href="%s" data-href="%s">▶<br>바로풀기</a>' % (su, su))
         grids.append('<div class="gx-grid" data-s="%d"%s>%s</div>' % (j, '' if j == 0 else ' hidden', ''.join(cells)))
     files = frow('%d 소방 승진시험 %s 문제' % (e['y'], e['rank']), pdf, '2026-11-09 · ' + size(pdf),
-                 '<a class="gx-omr sg-solve" href="%s" data-href="%s">OMR</a>' % (su, su))
+                 '<a class="gx-omr sg-solve" href="%s" data-href="%s">▶ 바로 풀기</a>' % (su, su))
     if e['key']:
         files += frow('%s 확정답안' % e['rank'], dap, '2026-11-16 · ' + size(dap))
     files += frow('문제+정답 한 번에 (ZIP)' if e['key'] else '문제 ZIP', zp, '2026-11-16 · ' + size(zp))
@@ -111,7 +111,7 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 .gx-info{margin:10px 0 0;font-size:13px;color:#2B2E5A;line-height:1.55}
 .gx-files{padding:2px 14px}.gx-f{padding:12px 0;border-bottom:1px dashed #C9CDE6}.gx-f:last-child{border-bottom:0}
 .gx-fl{display:flex;align-items:center;gap:8px}.gx-fl>a:first-of-type{flex:1;min-width:0;font-weight:700;font-size:14.5px;line-height:1.35;text-decoration:none;color:#2B2E8A}
-.gx-pi{flex:none}.gx-dl{flex:none;display:flex;padding:4px}.gx-omr{flex:none;height:24px;padding:0 10px;border-radius:12px;background:#4A4FB8;color:#fff!important;font-size:11.5px;font-weight:800;display:flex;align-items:center;text-decoration:none!important}
+.gx-pi{flex:none}.gx-dl{flex:none;display:flex;padding:4px}.gx-omr{flex:none;height:26px;padding:0 10px;white-space:nowrap;border-radius:12px;background:#4A4FB8;color:#fff!important;font-size:11.5px;font-weight:800;display:flex;align-items:center;text-decoration:none!important}
 .gx-f p{margin:3px 0 0 26px;font-size:12px;color:#4D5480}
 .gx-wl div{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px dashed #C9CDE6;font-size:14px}.gx-wl div b:last-child{color:#B4234A}.gx-small{margin:6px 0 0;font-size:12px;color:#4D5480}
 .gx-vt{margin:16px 0 0}.gx-vt p{margin:0 0 8px;font-size:14px;font-weight:700;color:#1B1E3A}.gx-vt p span{font-weight:500;color:#4D5480;font-size:12.5px}

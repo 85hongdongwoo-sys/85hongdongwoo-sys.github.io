@@ -48,9 +48,9 @@ FU = html.escape(FULL)
 solo = ''.join('<a class="gx-solo sg-solve" href="%s" data-href="%s"><b>%s</b><span>%s · 20문항 · 20분</span></a>'
                % (html.escape(one[c]), html.escape(one[c]), s, kind) for s, c, kind, _ in SUBS)
 files = (S.frow('2026 국가직 9급 일반행정 5과목 문제 (한 파일)', F + '2026-gukga9-ilhaeng.pdf', '2026-04-04 · 가책형 · ' + S.size(F + '2026-gukga9-ilhaeng.pdf'),
-                '<a class="gx-omr sg-solve" href="%s" data-href="%s">OMR</a>' % (FU, FU))
+                '<a class="gx-omr sg-solve" href="%s" data-href="%s">▶ 바로 풀기</a>' % (FU, FU))
          + ''.join(S.frow('%s 문제' % s, F + '2026-gukga9-%s.pdf' % c, '가책형 · 20문항 · ' + S.size(F + '2026-gukga9-%s.pdf' % c),
-                          '<a class="gx-omr sg-solve" href="%s" data-href="%s">OMR</a>' % (html.escape(one[c]), html.escape(one[c]))) for s, c, _, _ in SUBS)
+                          '<a class="gx-omr sg-solve" href="%s" data-href="%s">▶ 바로 풀기</a>' % (html.escape(one[c]), html.escape(one[c]))) for s, c, _, _ in SUBS)
          + S.frow('최종정답 (51과목 전체)', F + '2026-gukga9-dap.pdf', '2026-04-13 · 인사혁신처 · ' + S.size(F + '2026-gukga9-dap.pdf'))
          + S.frow('문제+정답 한 번에 (ZIP)', F + '2026-gukga9-ilhaeng.zip', S.size(F + '2026-gukga9-ilhaeng.zip')))
 

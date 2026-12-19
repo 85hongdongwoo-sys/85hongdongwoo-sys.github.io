@@ -87,7 +87,7 @@ def bottom(r):
 def hub_extra():
     items = sorted(ROUNDS + MORE, key=lambda x: -x['y'])
     li = ''.join('<a class="gxh-i" href="%s" data-y="%d" data-c="%s"><i style="background:%s">%s</i><span><b>%s</b>%s<small>%s</small></span></a>' % (
-        x['url'], x['y'], x['cat'], x['col'], x['ico'], x['title'], ' <em>OMR</em>' if x in ROUNDS else '', x['date']) for x in items)
+        x['url'], x['y'], x['cat'], x['col'], x['ico'], x['title'], ' <em>▶ 바로 풀기</em>' if x in ROUNDS else '', x['date']) for x in items)
     new = ROUNDS[0]
     return ('''<style>.gxh-b{display:block;margin:0 0 12px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#DFE5FF,#EFE7FF);color:#1B1E3A;text-decoration:none;font-size:14.5px}
 .gxh-t{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 4px}.gxh-t button{min-height:34px;padding:0 12px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:13.5px;color:#1B1E3A;cursor:pointer}.gxh-t button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}
