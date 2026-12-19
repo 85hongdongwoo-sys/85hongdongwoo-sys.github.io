@@ -301,6 +301,7 @@ var ZM=1;(function(){var zb=document.getElementById('pdf-zoom');if(!zb)return;fu
  document.getElementById('pz-v').textContent=Math.round(ZM*100)+'%';var nw=w.scrollWidth,nh=w.scrollHeight;w.scrollLeft=cx*nw/sw-w.clientWidth/2;w.scrollTop=cy*nh/sh;window.dispatchEvent(new Event('resize'))}
  zb.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var d=b.dataset.z;setZ(d==='+'?ZM+.2:d==='-'?ZM-.2:1)})});
  var cv=document.getElementById('omr-canvas');if(cv)cv.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();setZ(ZM+(e.deltaY<0?.1:-.1))},{passive:false});})();
+var PTS=(new URLSearchParams(location.search).get('pts')||'').split(/[,\s]+/).filter(Boolean).map(Number);
 var SA={};(function(){var v=(new URLSearchParams(location.search).get('sa')||'');v.split(',').forEach(function(r){var m=r.match(/^(\d+)(?:-(\d+))?$/);if(!m)return;for(var i=+m[1];i<=(+m[2]||+m[1]);i++)SA[i]=1})})();
 var ans=[];var pdfLoaded=false;var SECS=[];var EXID='';var RESUME=null;
 function pkey(){return 'omrprog:'+(EXID||qp('pdf')||'')}
@@ -359,12 +360,14 @@ function grade(){var key=parseKey();
   if(allok||my===co){right++;row.classList.add('correct');}
   else{row.classList.add('wrong');if(my>0&&!SA[i])row.querySelector('.omr-b[data-c="'+my+'"]').classList.add('miss');}}
  var pct=Math.round(right/N*1000)/10;
+ var ptsOk=PTS.length===N&&PTS.every(function(x){return x>0}),earn=0,full=0;
+ if(ptsOk){for(var pq=1;pq<=N;pq++){full+=PTS[pq-1];var pk=key[pq-1];if((pk===0&&!SA[pq])||ans[pq-1]===pk)earn+=PTS[pq-1];}}
  var wrongList=[];for(var j=1;j<=N;j++)if(key[j-1]!==0&&ans[j-1]!==key[j-1])wrongList.push(qlabel(j));
  var secHtml='';if(SECS.length){var tot=0;secHtml='<div class="omr-secres">';SECS.forEach(function(sc){var r=0,m=sc.b-sc.a+1;for(var q=sc.a;q<=sc.b;q++){var co=key[q-1];if(co===0||ans[q-1]===co)r++;}var pt=Math.round(r/m*1000)/10;tot+=pt;
    secHtml+='<div class="omr-sr"><span>'+sc.name.replace(/</g,'&lt;')+'</span><b>'+pt+'점</b><small>'+r+' / '+m+'</small></div>';});
   var avg=Math.round(tot/SECS.length*100)/100;secHtml+='<div class="omr-sr avg"><span>평균</span><b>'+avg+'점</b><small>'+SECS.length+'과목</small></div></div>';}
  var el=$('#omr-res');el.style.display='block';
- el.innerHTML=secHtml+'<div class="tiles hk-tiles"><div class="tile"><div class="k">맞은 개수</div><div class="omr-score">'+right+'<small> / '+N+'</small></div></div>'
+ el.innerHTML=secHtml+'<div class="tiles hk-tiles">'+(ptsOk?'<div class="tile"><div class="k">원점수</div><div class="omr-score">'+earn+'<small> / '+full+'점</small></div></div>':'')+'<div class="tile"><div class="k">맞은 개수</div><div class="omr-score">'+right+'<small> / '+N+'</small></div></div>'
   +'<div class="tile light"><div class="k">정답률</div><div class="v">'+pct+'%</div></div>'
   +'<div class="tile"><div class="k">빈칸</div><div class="v">'+blank+'개</div></div></div>'
   +'<p class="note">초록 테두리가 정답, 빨간 칸이 내가 고른 오답이에요.'+(wrongList.length?' <b>틀린 문항</b>: '+wrongList.join(', '):' 전부 정답이에요! 🎉')+'</p>';
