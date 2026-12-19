@@ -28,7 +28,7 @@ def K(w):
 
 ROWS = [
   ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in range(2027, 1999, -1)]),
-  ('공무원', [('국가직 9급', '/ipsi/gong9-2026-gukga.html'), ('9급 기출 모음', '/ipsi/gong9.html'), ('지방직', K('지방직')), ('교육청', K('교육청')),
+  ('공무원', [('국가직 9급', '/ipsi/g/gukga9.html'), ('9급 기출 모음', '/ipsi/gong9.html'), ('지방직', K('지방직')), ('교육청', K('교육청')),
              ('서울시', K('서울시')), ('국가직 7급', K('7급')), ('경찰', '/ipsi/gichul/police-fire.html'), ('소방', '/ipsi/gichul/police-fire.html'),
              ('해경', K('해경')), ('군무원', K('군무원')), ('계리직', K('계리직')), ('법원직', K('법원')), ('국회직', K('국회')),
              ('지역인재', K('지역인재')), ('간호직', K('간호')), ('소방 승진', '/ipsi/sobang-seungjin-gichul.html'), ('임용', '/ipsi/imyong/'),
