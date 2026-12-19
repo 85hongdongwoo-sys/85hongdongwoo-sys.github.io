@@ -177,6 +177,9 @@ EXAMS = {
   'seoul-jido': dict(name='서울시 지도직', long='서울특별시 지방공무원 지도직 임용', il=[], org='서울특별시', repo='gichul-gong6', ico='지도', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
   'seoul-yeongu': dict(name='서울시 연구직', long='서울특별시 지방공무원 연구직 임용', il=[], org='서울특별시', repo='gichul-gong6', ico='연구', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
   'seoul-yeongu-2': dict(name='서울시 연구직(1회)', long='서울특별시 지방공무원 연구직 임용(제1회)', il=[], org='서울특별시', repo='gichul-gong6', ico='연구', src='지방자치단체 인터넷원서접수센터 「시험문제 및 정답」'),
+  'gukhoe9': dict(name='국회직 9급', long='국회사무처 9급 공개경쟁채용', il=[], org='국회사무처', repo='gichul-gong7', ico='국9', src='국회채용시스템 「자료실」'),
+  'gukhoe8': dict(name='국회직 8급', long='국회사무처 8급 공개경쟁채용', il=[], org='국회사무처', repo='gichul-gong7', ico='국8', src='국회채용시스템 「자료실」'),
+  'ipbeop': dict(name='입법고시 1차', long='국회 입법고시 제1차', il=[], org='국회사무처', repo='gichul-gong7', ico='입법', src='국회채용시스템 「자료실」'),
 }
 
 
