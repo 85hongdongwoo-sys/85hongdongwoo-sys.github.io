@@ -251,6 +251,12 @@ try:
     EXAMS.update(_GI.EXAMS)
 except ImportError:
     pass
+# 한국사능력검정(심화·기본) — 연도 대신 회차 번호가 키 (2026-12-20)
+try:
+    import gichul_exams_hanneung as _GH
+    EXAMS.update(_GH.EXAMS)
+except ImportError:
+    pass
 
 
 def _fx(t, E, y=None):
@@ -272,13 +278,14 @@ def run_list(slug):
     E = EXAMS[slug]
     cat = json.load(open(os.path.join(ROOT, 'data', 'gosi', slug + '_catalog.json'), encoding='utf-8'))
     rows = [dict(y=int(y), ans='1' if v.get('nans') else '', bk=v['bk'] or ['-'], s=v['s']) for y, v in cat['years'].items()]
-    L.ROUND = {y: '/ipsi/g/%s/%d.html' % (slug, y) for y in range(2000, 2030) if os.path.exists(os.path.join(ROOT, 'overlay', 'ipsi', 'g', slug, '%d.html' % y))}
+    L.ROUND = {y: '/ipsi/g/%s/%d.html' % (slug, y) for y in sorted(set(range(2000, 2030)) | {int(k) for k in cat['years']}) if os.path.exists(os.path.join(ROOT, 'overlay', 'ipsi', 'g', slug, '%d.html' % y))}
     L.DATES = {}
     for y, v in cat['years'].items():
         m = re.match(r'(\d+)년 (\d+)월 (\d+)일', v.get('date', ''))
         if m: L.DATES[int(y)] = '%s.%s.%s.' % m.groups()
         elif E.get('listpri') and re.match(r'\d+년 \d+월$', v.get('date', '')):
             L.DATES[int(y)] = '%s.%s. 시행' % re.match(r'(\d+)년 (\d+)월', v['date']).groups()  # 대입: 시행 연·월만 (학년도와 다를 수 있음)
+        if v.get('ldate'): L.DATES[int(y)] = v['ldate']  # 날짜 글자 그대로 (한능검: 자료실 공개일)
     _J, _C = L.JIK, L.COMMON
     if E.get('listpri'):
         L.COMMON = E['pri']  # 대입: 목록 안 과목 순서 = 국어·수학·영어·한국사…

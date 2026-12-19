@@ -115,6 +115,31 @@ for _lv in ('go', 'jung', 'cho'):
         _s = 'gumjeong-%s%s' % (_lv, '' if _rn == '1' else '-2')
         if os.path.exists(os.path.join(ROOT, 'data', 'gosi', _s + '_catalog.json')):
             EXAMS[_s] = _gj(_lv, _rn)
+# 경찰대학 1차 시험 (영어·수학 — 국어는 경찰대가 저작권 문제로 문제지를 공개하지 않음, 2026-12-20)
+if os.path.exists(os.path.join(ROOT, 'data', 'gosi', 'police-univ_catalog.json')):
+    EXAMS['police-univ'] = dict(
+        name='경찰대학 1차', long='경찰대학 신입생 입학전형 1차 시험', il=[], org='경찰대학', repo='gichul-gong6', ico='경대',
+        src='경찰대학 입학 누리집 「신입학 모집 › 기출문제」 게시판 (문제지·정답 원본)', pri=['영어', '수학'], jik=[('영어', ['영어']), ('수학', ['수학'])], listpri=True,
+        subj='영어·수학',
+        ov=('경찰대학 1차 시험 영어·수학 문제지와 경찰대학이 공개한 정답이에요. 국어는 경찰대학이 저작권 문제로 문제지를 올리지 않고 정답만 공개해 여기에는 없어요. '
+            '영어는 45문항(2013학년도까지 50문항), 수학은 25문항이고, 2014학년도부터 수학 21~25번은 답을 숫자로 적는 단답형이에요. 연도는 학년도 기준이에요(예: 2027학년도 시험은 2026년에 치러요).'),
+        fix=_COMMON + [
+            (r' \((\d{4})학년도 시행\)', ''),
+            (r'(?<![\d.])(20[0-3]\d) (경찰대학 1차)', r'\1학년도 \2'),
+            (r'(\d{4})학년도 치른', r'\1학년도'),
+            (r'(\d{4})학년도에 치른', r'\1학년도'),
+            (r'(\d{4})년부터 (\d{4})년까지 치른', r'\1~\2학년도'),
+            (r'(\d{4})년부터 (\d{4})년까지', r'\1~\2학년도'),
+            (r'(\d+)년 치', r'\1개 학년도 치'),
+            (r'(\d{4})~(\d{4}) 연도·과목별', r'\1~\2학년도 · 과목별'),
+            (r'· (\d{4})~(\d{4}) · ', r'· \1~\2학년도 · '),
+            (r'경찰대학가 ', '경찰대학이 '),
+            (r'공식 최종정답', '경찰대학 공개 정답'), (r'최종정답\(이의제기 반영\)', '정답'), (r'최종정답', '정답'),
+            (r'정답 \(2과목 전체\)', '정답 (국어·영어·수학)'), (r' 공채 기출', ' 기출'),
+            (r'(\d{4})~(\d{4})년 \d+과목 목록', r'\1~\2학년도 영어·수학 문제지 목록'),
+            (r'<li><a href="/ipsi/exam-calendar\.html\?t=su"><b>2028학년도 수능 일정</b><span>[^<]*</span></a></li>',
+             '<li><a href="/ipsi/gichul/sagwan.html"><b>사관학교·경찰대 1차 기출</b><span>학교별 기출 모음</span></a></li>'),
+        ])
 # 목록(cat='대입')·위쪽 메뉴에 쓰는 순서와 색
 ORDER = [s for s in ['suneung', 'mopyeong9', 'mopyeong6'] + sorted([k for k in EXAMS if k.startswith('go')], key=lambda k: (k[:3], {'yebi': 99}.get(k[4:], 0) or int(k[4:]))) +
-         [k for k in EXAMS if k.startswith('gumjeong')] if s in EXAMS]
+         [k for k in EXAMS if k.startswith('gumjeong')] + ['police-univ'] if s in EXAMS]

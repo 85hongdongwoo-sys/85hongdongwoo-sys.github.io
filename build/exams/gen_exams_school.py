@@ -29,7 +29,7 @@ SRCH = ('<script>(function(){var q=document.getElementById("ns-q");if(!q)return;
 
 def rel(*skip):
     items = [('/ipsi/gichul/nonsul.html', '대학 논술 기출문제 (45개 대학)', '선행학습 영향평가·논술 고사자료 5개 학년도'),
-             ('/ipsi/gichul/sagwan.html', '사관학교·경찰대 1차 시험 기출', '국어·영어·수학 문제와 정답 공식 게시판'),
+             ('/ipsi/gichul/sagwan.html', '사관학교·경찰대 1차 시험 기출', '경찰대 영어·수학 문제·정답 바로 풀기'),
              ('/ipsi/gichul/police-fire.html', '경찰·소방·해경·군무원 기출', '채용 필기시험 문제·정답 공식 공개처'),
              ('/ipsi/gichul/lawyer.html', '변호사시험 기출 (제1~15회)', '법무부 공식, 법조윤리 포함'),
              ('/ipsi/gichul/topik.html', 'TOPIK 기출 풀어보기', '2014~2025년 공개 회차, 듣기 음성'),
@@ -93,25 +93,25 @@ def linklist(items):
 
 
 def sagwan():
-    title = '사관학교·경찰대학 1차 시험 기출문제 (육사·해사·공사·국간사·경찰대) · 공식 게시판 모음'
-    desc = ('육군·해군·공군사관학교와 국군간호사관학교 1차 시험(공동 출제)과 경찰대학 1차 시험 기출문제·정답을 공식 게시판으로 연결해요. 경찰대는 2020~2027학년도 기출과 확정답안을 공개하고 있어요.')
+    title = '사관학교·경찰대학 1차 시험 기출문제 (경찰대 2012~2027학년도 영어·수학 문제·정답)'
+    desc = ('경찰대학 1차 시험 2012~2027학년도 영어·수학 문제지와 정답을 홍라이프에서 바로 받고 바로 풀어 채점해요. 사관학교(육사·해사·공사·국간사) 1차 시험 안내도 함께 있어요.')
     cr, crld = crumb(('사관학교·경찰대 기출', ''))
-    pol = [('경찰대학 신입학 1차 시험 기출문제', '2020~2027학년도 1차 시험 문제·확정답안 (경찰대학 입학 게시판)', 'https://www.police.ac.kr/police/police/master/62/boardList.do?mdex=police59'),
-           ('경찰대학 편입학 기출문제', '편입학 시험 기출 게시판', 'https://www.police.ac.kr/police/police/master/367/boardList.do?mdex=police64')]
-    afa = [('공군사관학교 입학 ‧ 1차시험 기출문제', '공사 입학 누리집의 기출문제(답안 포함) 게시판', 'https://www.afa.ac.kr/user/indexSub.action?codyMenuSeq=48090&siteId=enter&menuUIType=top')]
-    qa = [('사관학교 1차 시험은 학교마다 다른가요?', '아니요. 육군·해군·공군사관학교와 국군간호사관학교는 <b>같은 날 같은 문제지</b>로 1차 시험을 봐요. 국어·영어·수학 3과목이에요. 그래서 한 학교 게시판의 기출이 네 학교 모두의 기출이에요.'),
-          ('경찰대학 1차 시험은 사관학교와 같나요?', '다른 시험이에요. 과목은 국어·영어·수학으로 같지만 문제와 배점이 다르고, 수학은 경찰대가 수학Ⅰ·Ⅱ(공통)에서만 내요. 사관학교는 공통에 선택과목(확률과 통계·미적분·기하 중 1개)도 봐요.'),
-          ('경찰대 기출에 국어 문제가 없어요.', '경찰대학은 게시판 공지에서 저작권 문제로 국어는 정답만 올리고, 수학·영어는 문제도 공개한다고 안내하고 있어요.'),
-          ('기출은 몇 년 치를 풀어야 하나요?', '최근 5개 학년도를 시간에 맞춰 풀어 보는 방법을 많이 써요. 국어·영어는 50분, 수학은 100분(사관학교 기준)이에요.')]
+    PU = os.path.join(HERE, '..', '..', 'overlay', 'ipsi', 'g', 'police-univ')
+    ys = sorted((int(f[:4]) for f in os.listdir(PU) if re.fullmatch(r'\d{4}\.html', f)), reverse=True) if os.path.isdir(PU) else []
+    pol = [('경찰대학 1차 기출 전체 (%d~%d학년도)' % (ys[-1], ys[0]), '연도별 영어·수학 문제지·정답 · ▶ 바로 풀기', '/ipsi/g/police-univ.html')] if ys else []
+    pol += [('%d학년도 경찰대학 1차' % y, '영어·수학 문제지 PDF · 정답 · ▶ 바로 풀기', '/ipsi/g/police-univ/%d.html' % y) for y in ys[:5]]
+    qa = [('사관학교 1차 시험은 학교마다 다른가요?', '아니요. 육군·해군·공군사관학교와 국군간호사관학교는 <b>같은 날 같은 문제지</b>로 1차 시험을 봐요. 국어·영어·수학 3과목이에요.'),
+          ('경찰대학 1차 시험은 사관학교와 같나요?', '다른 시험이에요. 과목은 국어·영어·수학으로 같지만 문제와 배점이 달라요.'),
+          ('경찰대 기출에 국어 문제가 없어요.', '경찰대학은 게시판 공지에서 저작권 문제로 국어는 정답만 올리고, 수학·영어는 문제도 공개한다고 안내하고 있어요. 그래서 여기에는 영어·수학 문제지만 있고, 국어 정답은 정답 PDF에 함께 들어 있어요.'),
+          ('사관학교 기출은 왜 없나요?', '사관학교 1차 시험 문제지는 아직 홍라이프에 올리지 못했어요. 학교 공식 게시판에서 파일을 받아 올리면 이 페이지에 바로 추가할게요.')]
     main = (XCSS + f'<header class="top hub">{cr}<h1>사관학교·경찰대 1차 시험 기출</h1>'
-            '<p class="lead">사관학교 4곳과 경찰대학 1차 시험의 기출문제·정답을 학교 공식 게시판으로 바로 연결해요.</p>'
-            '<p class="gc-ans">경찰대학은 <b>2020~2027학년도</b> 1차 시험 문제와 확정답안을 입학 게시판에 공개하고 있어요. 사관학교 4곳은 1차 시험을 <b>같은 문제지</b>로 치러요 (2026-11-26 확인).</p></header>'
-            '<section class="card"><h2>경찰대학</h2>' + linklist(pol) + '</section>'
-            '<section class="card"><h2>사관학교 (육사·해사·공사·국간사 공동 1차 시험)</h2>' + linklist(afa) +
-            '<p class="note" style="margin-top:10px">육군사관학교·해군사관학교·국군간호사관학교도 같은 1차 시험을 봐요. 학교별 모집요강과 최신 기출 공지는 각 학교 입학 누리집 공지사항에서 확인하세요.</p></section>'
+            '<p class="lead">경찰대학 1차 시험 영어·수학 기출을 홍라이프에서 바로 받고, ▶ 바로 풀기로 채점해요.</p>'
+            + ('<p class="gc-ans">경찰대학 입학 게시판에 올라온 <b>%d~%d학년도</b> 1차 시험 영어·수학 문제지와 정답을 모두 홍라이프에 올렸어요. 수학 단답형(21~25번)도 숫자로 적어 채점돼요.</p>' % (ys[-1], ys[0]) if ys else '') + '</header>'
+            '<section class="card"><h2>경찰대학</h2><ul class="lk">' + ''.join(f'<li><a href="{E(u)}"><b>{t}</b><span>{d}</span></a></li>' for t, d, u in pol) + '</ul></section>'
+            '<section class="card"><h2>사관학교 (육사·해사·공사·국간사 공동 1차 시험)</h2>'
+            '<p class="note">사관학교 4곳은 1차 시험을 같은 문제지로 치러요. 사관학교 기출 문제지는 아직 홍라이프에 없어요.</p></section>'
             '<section class="card"><h2>1차 시험 한눈에</h2><div style="overflow-x:auto"><table class="gc-t"><thead><tr><th>구분</th><th>사관학교 4곳</th><th>경찰대학</th></tr></thead><tbody>'
             '<tr><td>과목</td><td>국어·영어·수학</td><td>국어·영어·수학</td></tr>'
-            '<tr><td>수학 범위</td><td>공통(수학Ⅰ·Ⅱ) + 선택 1과목</td><td>공통(수학Ⅰ·Ⅱ)</td></tr>'
             '<tr><td>문제지</td><td>4개 학교 같은 문제</td><td>경찰대 자체 문제</td></tr></tbody></table></div></section>'
             + faq_html(qa) + rel('/ipsi/gichul/sagwan.html'))
     ld = [crld, faq_ld(qa), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": SITE + '/ipsi/gichul/sagwan.html', "description": desc, "inLanguage": "ko"}]
