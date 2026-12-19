@@ -109,6 +109,7 @@ html.omr-preset #omr-set .f{display:none!important}html.omr-preset .omr-pdfbar l
 /* 임베드 모드(기출 페이지 안에서 바로 펼침): 사이트 머리글·설명·푸터 숨기고 도구만 */
 html.omr-embed .brandbar,html.omr-embed header.top,html.omr-embed .card.guide,html.omr-embed .card.faq,html.omr-embed .card.rel,html.omr-embed footer.site{display:none!important}
 html.omr-embed main.wrap{padding:6px 8px!important;max-width:none}
+#omr-close{border-color:#D3D6EC}html.omr-embed #omr-close{display:inline-flex!important}
 html.omr-embed .card.tool{border:0;box-shadow:none;padding:0}
 </style>
 <h2 style="margin-top:0" id="omr-settitle">시험 설정</h2>
@@ -123,7 +124,7 @@ html.omr-embed .card.tool{border:0;box-shadow:none;padding:0}
 <div class="omr-pdf" id="omr-pdfwrap" hidden><div id="ink-bar" role="toolbar" aria-label="필기 도구"><button type="button" data-t="view" class="on" title="보기·넘기기">✋<span>보기</span></button><button type="button" data-t="pen" title="펜">✏️<span>펜</span></button><button type="button" data-t="hl" title="형광펜">🖍<span>형광펜</span></button><button type="button" data-t="er" title="지우개">🧽<span>지우개</span></button><button type="button" data-t="tx" title="글상자"><b>T</b><span>글상자</span></button><i class="ink-sep"></i><button type="button" class="ink-col on" data-c="#1B1E3A" aria-label="검정"></button><button type="button" class="ink-col" data-c="#D12A4A" aria-label="빨강"></button><button type="button" class="ink-col" data-c="#2F55D4" aria-label="파랑"></button><i class="ink-sp"></i><button type="button" id="ink-undo" title="되돌리기">↶<span>되돌리기</span></button><button type="button" id="ink-clear" title="이 문제지 필기 모두 지우기">🗑<span>모두 지우기</span></button></div><div id="omr-canvas" class="omr-canvas"></div><iframe id="omr-frame" title="문제지 PDF" hidden></iframe></div>
 <div id="omr-panel">
 <div class="omr-head"><b>⏱ 답안카드</b><button class="btn dock" id="omr-dock">본문에 넣기</button></div>
-<div id="omr-timebar"><div id="omr-clock">00:00</div><span id="omr-cnt" title="칠한 문항">0 / 0</span><button class="btn" id="omr-pause">일시정지</button><button class="btn" id="omr-reset">초기화</button><button class="btn" id="omr-float">⧉ 옆에 띄우기</button></div><div id="omr-done" hidden><p><b>다 풀었어요!</b><span id="omr-done-s">마지막 칸까지 칠했어요</span></p><button type="button" class="btn" id="omr-done-go">바로 채점</button><button type="button" class="btn" id="omr-done-no">검토</button></div>
+<div id="omr-timebar"><div id="omr-clock">00:00</div><span id="omr-cnt" title="칠한 문항">0 / 0</span><button class="btn" id="omr-pause">일시정지</button><button class="btn" id="omr-reset">초기화</button><button class="btn" id="omr-float">⧉ 옆에 띄우기</button><button class="btn" id="omr-close" hidden>✕ 닫기</button></div><div id="omr-done" hidden><p><b>다 풀었어요!</b><span id="omr-done-s">마지막 칸까지 칠했어요</span></p><button type="button" class="btn" id="omr-done-go">바로 채점</button><button type="button" class="btn" id="omr-done-no">검토</button></div>
 <h2>답안카드 (OMR)</h2>
 <p class="note">기출 PDF를 보며 문제를 풀고, 아래에서 번호를 눌러 마킹하세요. 시간이 끝나면 <b>자동으로 채점</b>돼요. ‘옆에 띄우기’를 누르면 PDF 창 옆에 띄워 놓고 풀 수 있어요.</p>
 <div id="omr-grid"></div>
@@ -279,6 +280,10 @@ $('#omr-dock').addEventListener('click',function(){setFloat(false);window.scroll
 // URL 설정값 자동 적용 + 문제지 PDF 열기
 function qp(k){try{return new URLSearchParams(location.search).get(k);}catch(e){return null;}}
 if(qp('embed')==='1'){document.documentElement.classList.add('omr-embed');}
+(function(){var b=document.getElementById('omr-close');if(!b)return;b.hidden=false;b.addEventListener('click',function(){
+ if(window.opener&&!window.opener.closed){window.close();return}
+ if(history.length>1){history.back();return}
+ location.href=document.referrer||'/ipsi/';});})();
 var _vn=qp('n'),_vc=qp('c'),_vt=qp('t'),_vkey=qp('key'),_vname=qp('name'),_vsecs=qp('secs');EXID=(qp('ex')||'').replace(/[^a-z0-9-]/g,'').slice(0,60);
 if(qp('pdf')&&_vkey&&_vsecs){document.documentElement.classList.add('omr-preset');var _st=document.getElementById('omr-settitle');if(_st&&_vname){_st.textContent=_vname;var _pi=document.createElement('p');_pi.id='omr-presetinfo';_pi.textContent=(parseInt(_vn,10)||'')+'문항 · '+(parseInt(_vt,10)||0)+'분 · 정답이 들어 있어 제출하면 바로 채점돼요. 준비되면 시험 시작을 누르세요.';_st.parentNode.insertBefore(_pi,_st.nextSibling);}}
 if(_vsecs){var _a=1;_vsecs.split('|').forEach(function(x){var m=x.split(':');var k=parseInt(m[1],10)||0;if(m[0]&&k>0){SECS.push({name:m[0].slice(0,30),a:_a,b:_a+k-1});_a+=k;}});if(SECS.length&&!_vn)_vn=String(_a-1);}
