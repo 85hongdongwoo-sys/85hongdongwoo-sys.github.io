@@ -17,9 +17,10 @@ def _subs(sl, y):
         return '국어 영어 한국사'
 
 
-ROUNDS = [dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam=_nm, cat='공무원', jik='전 직렬', y=_y, date='%d' % _y,
+_JG = [('cpa', '공인회계사 1차', '회계', '#6E68A0'), ('haengjeongsa', '행정사 1차', '행정', '#6E68A0'), ('beopmusa', '법무사 1차', '법무', '#6E68A0'), ('byeonhosa', '변호사시험 선택형', '변시', '#6E68A0')]
+ROUNDS = [dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam=_nm, cat=_ct, jik='전 직렬' if _ct == '공무원' else '전 과목', y=_y, date='%d' % _y,
               title='%d %s 전 과목 문제·정답' % (_y, _nm), ico=_ic, col=_co, subs=_subs(_sl, _y))
-          for _sl, _nm, _ic, _co in _GX for _y in range(2026, 2006, -1)
+          for _ct, _G in (('공무원', _GX), ('자격증', _JG)) for _sl, _nm, _ic, _co in _G for _y in range(2026, 2006, -1)
           if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overlay', 'ipsi', 'g', _sl, '%d.html' % _y))] + [
   dict(url='/ipsi/gong9-2026-gukga.html', fam='국가직 9급', cat='공무원', jik='일반행정', y=2026, date='2026.4.4.',
        title='2026 국가직 9급 일반행정 5과목 문제·정답', ico='9급', col='#4A4FB8', subs='국어 영어 한국사 행정법총론 행정학개론'),
@@ -121,16 +122,17 @@ _ICO = {
  'share': '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" stroke="currentColor" stroke-width="1.7"/></svg>',
  'save': '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
  'link': '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+ 'yt': '<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',
  'app': '<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v7m-3-3l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'}
 
-ACT = ('<div class="gxk" id="gxk"><button type="button" data-a="like">%s<span>좋아요</span></button>'
+ACT = ('<div class="gxk" id="gxk"><button type="button" data-a="yt">%s<span>해설 영상</span></button><button type="button" data-a="like">%s<span>좋아요</span></button>'
        '<div class="gxk-d"><button type="button" data-a="share" aria-haspopup="true">%s<span>공유하기 ▾</span></button><div class="gxk-m" hidden>'
        '<button type="button" data-s="native">휴대폰 공유</button><button type="button" data-s="kakao">카카오톡</button><button type="button" data-s="band">밴드</button>'
        '<button type="button" data-s="blog">네이버 블로그</button><button type="button" data-s="x">X</button><button type="button" data-s="fb">페이스북</button><button type="button" data-s="th">스레드</button></div></div>'
        '<button type="button" data-a="save">%s<span>내 기출에 저장</span></button><button type="button" data-a="link">%s<span>링크 복사</span></button>'
        '<div class="gxk-d"><button type="button" data-a="app" aria-haspopup="true">%s<span>앱으로 설치 ▾</span></button><div class="gxk-m" hidden>'
        '<button type="button" data-i="a">안드로이드</button><button type="button" data-i="i">아이폰</button><button type="button" data-i="p">PC</button></div></div>'
-       '<span class="gxk-t" role="status" aria-live="polite"></span></div>') % (_ICO['like'], _ICO['share'], _ICO['save'], _ICO['link'], _ICO['app'])
+       '<span class="gxk-t" role="status" aria-live="polite"></span></div>') % (_ICO['yt'], _ICO['like'], _ICO['share'], _ICO['save'], _ICO['link'], _ICO['app'])
 
 
 def _card(x, cur=False):
@@ -222,6 +224,7 @@ var k=document.getElementById('gxk');if(k){
  paint();
  bl.onclick=function(){if(L[U])delete L[U];else{L[U]=1;}ls('gx_like',L);paint();say(L[U]?'좋아요를 눌렀어요':'좋아요를 취소했어요')};
  bs.onclick=function(){var i=-1;S.forEach(function(x,j){if(x.u===U)i=j});if(i>=0){S.splice(i,1);say('저장을 취소했어요')}else{S.unshift({u:U,t:TI,d:Date.now()});S=S.slice(0,50);say('저장했어요 · 기출 첫 화면 「내가 저장한 기출」에서 볼 수 있어요')}ls('gx_save',S);paint()};
+ var yb=k.querySelector('[data-a=yt]');if(yb)yb.onclick=function(){var q=TI.split(/\s+[—–-]\s+/)[0].replace(/\s*·?\s*정답.*$/,'').replace(/\s*(기출|문제).*$/,'');window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' 해설'),'_blank','noopener')};
  k.querySelector('[data-a=link]').onclick=function(){var d=function(){say('링크를 복사했어요')};if(navigator.clipboard)navigator.clipboard.writeText(U).then(d,function(){prompt('링크',U)});else prompt('링크',U)};
  k.querySelectorAll('.gxk-d>button').forEach(function(b){b.onclick=function(e){e.stopPropagation();var m=b.nextElementSibling,o=m.hidden;k.querySelectorAll('.gxk-m').forEach(function(x){x.hidden=true});m.hidden=!o}});
  document.addEventListener('click',function(){k.querySelectorAll('.gxk-m').forEach(function(x){x.hidden=true})});

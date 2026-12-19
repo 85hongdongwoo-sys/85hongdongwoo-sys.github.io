@@ -371,6 +371,7 @@ function grade(){var key=parseKey();
   +'<div class="tile light"><div class="k">정답률</div><div class="v">'+pct+'%</div></div>'
   +'<div class="tile"><div class="k">빈칸</div><div class="v">'+blank+'개</div></div></div>'
   +'<p class="note">초록 테두리가 정답, 빨간 칸이 내가 고른 오답이에요.'+(wrongList.length?' <b>틀린 문항</b>: '+wrongList.join(', '):' 전부 정답이에요! 🎉')+'</p>';
+ (function(){var nm=(new URLSearchParams(location.search).get('name')||'').replace(/\s*\(.*?정답\)\s*/,'').trim();if(!nm)return;el.insertAdjacentHTML('beforeend','<p style="margin:10px 0 0"><a class="btn" id="omr-yt" target="_blank" rel="noopener" style="text-decoration:none">▶ 해설 영상 찾기</a></p>');document.getElementById('omr-yt').href='https://www.youtube.com/results?search_query='+encodeURIComponent(nm+' 해설')})();
  var H=[];try{H=JSON.parse(localStorage.getItem(hkey())||'[]')||[]}catch(e){}
  var wq=[];for(var j2=1;j2<=N;j2++)if(key[j2-1]!==0&&ans[j2-1]!==key[j2-1])wq.push(j2);
  if(H.length)el.insertAdjacentHTML('beforeend','<div class="omr-hist"><b>지난 기록</b>'+H.slice(0,5).map(function(h){var d=new Date(h.ts);return '<span>'+(d.getMonth()+1)+'/'+d.getDate()+' · '+h.r+'/'+h.n+'개</span>'}).join('')+'</div>');
