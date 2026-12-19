@@ -5,13 +5,20 @@
 3) /ipsi/ 첫 화면: 새 기출 배너 + 분야별/직렬별/과목별 탭 + 최신 기출 목록 + 바로가기 + 많이 푼 기출
 회차 페이지가 늘면 ROUNDS에 한 줄씩 더하면 위·아래·첫 화면에 자동으로 붙는다.
 실행: python3 build/patch_gichul_nav.py _site"""
-import html, json, os, re, sys
+import json, html, json, os, re, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '_site'
 
 # 회차(바로 풀기) 페이지 — fam: 같은 시험 묶음, cat: 분야, jik: 직렬, subs: 과목
 _GX = [('gukga9', '국가직 9급', '9급', '#4A4FB8'), ('jibang9', '지방직 9급', '지방', '#2F8F72'), ('gyoyuk9', '교육청 9급', '교육', '#B4234A'), ('gukga7', '국가직 7급', '7급', '#2F55D4'), ('jibang7', '지방직 7급', '지7', '#3F7FA8')]
+def _subs(sl, y):
+    try:
+        return ' '.join(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gosi', 'ans', '%s_%d.json' % (sl, y)), encoding='utf-8'))['ans'])
+    except Exception:
+        return '국어 영어 한국사'
+
+
 ROUNDS = [dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam=_nm, cat='공무원', jik='전 직렬', y=_y, date='%d' % _y,
-              title='%d %s 전 과목 문제·정답' % (_y, _nm), ico=_ic, col=_co, subs='국어 영어 한국사 행정법총론 행정학개론 세법개론 회계학 교육학개론 사회복지학개론 컴퓨터일반')
+              title='%d %s 전 과목 문제·정답' % (_y, _nm), ico=_ic, col=_co, subs=_subs(_sl, _y))
           for _sl, _nm, _ic, _co in _GX for _y in range(2026, 2006, -1)
           if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overlay', 'ipsi', 'g', _sl, '%d.html' % _y))] + [
   dict(url='/ipsi/gong9-2026-gukga.html', fam='국가직 9급', cat='공무원', jik='일반행정', y=2026, date='2026.4.4.',
@@ -30,26 +37,22 @@ def K(w):
     return '/ipsi/?k=%s#gx-list' % w
 
 
+_SUBJ = [('국어', '국어'), ('영어', '영어'), ('한국사', '한국사'), ('헌법', '헌법'), ('행정법', '행정법'), ('행정학', '행정학'), ('경제학', '경제학'),
+         ('세법', '세법'), ('회계학', '회계'), ('교육학', '교육학'), ('사회복지학', '사회복지'), ('컴퓨터일반', '컴퓨터'), ('정보보호', '정보보호'),
+         ('형법', '형법'), ('형사소송법', '형사소송법'), ('교정학', '교정학'), ('간호관리', '간호관리'), ('보건행정', '보건행정'), ('건축', '건축'),
+         ('토목', '토목'), ('기계', '기계'), ('전기', '전기'), ('화학', '화학'), ('물리', '물리'), ('생물', '생물'), ('지방자치론', '지방자치'),
+         ('소방법령', '소방'), ('한국사능력검정', '한능검')]
+_ALL = ' '.join(x.get('subs', '') + ' ' + x['title'] for x in ROUNDS + MORE)
+_YRS = sorted({x['y'] for x in ROUNDS}, reverse=True)
+_FAM = {x['fam'] for x in ROUNDS}
 ROWS = [
-  ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in range(2027, 1999, -1)]),
-  ('공무원', [('국가직 9급', '/ipsi/g/gukga9.html'), ('9급 기출 모음', '/ipsi/gong9.html'), ('지방직', '/ipsi/g/jibang9.html'), ('교육청', '/ipsi/g/gyoyuk9.html'),
-             ('서울시', K('서울시')), ('국가직 7급', K('7급')), ('지방직 7급', '/ipsi/g/jibang7.html'), ('경찰', '/ipsi/gichul/police-fire.html'), ('소방', '/ipsi/gichul/police-fire.html'),
-             ('해경', K('해경')), ('군무원', K('군무원')), ('계리직', K('계리직')), ('법원직', K('법원')), ('국회직', K('국회')),
-             ('지역인재', K('지역인재')), ('간호직', K('간호')), ('소방 승진', '/ipsi/sobang-seungjin-gichul.html'), ('임용', '/ipsi/imyong/'),
-             ('공무원 PDF', '/ipsi/gongmuwon/')]),
-  ('자격증', [('공인중개사', '/ipsi/jagyeok-gichul.html'), ('주택관리사', '/ipsi/jagyeok-gichul.html'), ('사회복지사1급', '/ipsi/jagyeok-gichul.html'),
-             ('국가기술자격(큐넷)', '/ipsi/jagyeok/'), ('노무사', K('노무사')), ('감정평가사', K('감정평가사')), ('세무사', K('세무사')), ('회계사', K('회계사')),
-             ('변호사', '/ipsi/gichul/lawyer.html'), ('LEET', K('LEET')), ('보험계리사', K('보험계리')), ('손해사정사', K('손해사정')),
-             ('운전면허', K('운전면허')), ('한능검', '/ipsi/hanneung-gichul.html'), ('토익', '/ipsi/toeic-part5.html'), ('JLPT', '/ipsi/jlpt.html'), ('TOPIK', '/ipsi/gichul/topik.html')]),
-  ('대입', [('수능', '/ipsi/gichul/'), ('6월 모평', '/ipsi/gichul/'), ('9월 모평', '/ipsi/gichul/'), ('학력평가', K('학력평가')), ('논술', '/ipsi/gichul/nonsul.html'),
-           ('사관·경찰대', '/ipsi/gichul/sagwan.html'), ('고졸 검정고시', '/ipsi/gumjeong-gichul.html'), ('중졸·초졸 검정고시', '/ipsi/gumjeong-gichul.html'), ('검정고시 PDF', '/ipsi/gumjung/')]),
-  ('과목별', [('국어', '/ipsi/gong9-2026-gukga.html#s=0'), ('영어', '/ipsi/gong9-2026-gukga.html#s=1'), ('한국사', '/ipsi/gong9-2026-gukga.html#s=2'),
-             ('행정법', '/ipsi/gong9-2026-gukga.html#s=3'), ('행정학', '/ipsi/gong9-2026-gukga.html#s=4'), ('헌법', K('헌법')), ('형법', K('형법')),
-             ('형사소송법', K('형사소송법')), ('경찰학', K('경찰학')), ('소방학개론', K('소방학')), ('소방관계법규', K('소방관계법규')), ('소방전술', '/ipsi/sobang-seungjin-gichul.html'),
-             ('세법', K('세법')), ('회계학', K('회계')), ('경제학', K('경제학')), ('민법', K('민법')), ('사회', K('사회')), ('과학', K('과학')),
-             ('수학', K('수학')), ('교육학', K('교육학')), ('간호관리', K('간호')), ('전산직', K('전산')), ('토목·건축', K('토목'))]),
-  ('바로가기', [('📅 공무원 일정', '/ipsi/exam-calendar.html?t=gong'), ('📅 수능·모평 일정', '/ipsi/exam-calendar.html?t=su'), ('📅 자격증 일정', '/ipsi/exam-calendar.html?t=cert'), ('🎯 정시', '/ipsi/jeongsi-2027.html'), ('🎨 미대 정시', '/ipsi/midae-jeongsi-2027.html'),
-              ('📊 수능 등급컷', '/ipsi/suneung-2027.html'), ('🏫 편입', '/ipsi/pyeonip-2027.html'), ('🏢 전문대 정시', '/ipsi/jeonmun-jeongsi-2027.html')]),
+  ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in _YRS]),
+  ('공무원', [(n, u) for n, u, f in [('국가직 9급', '/ipsi/g/gukga9.html', '국가직 9급'), ('지방직 9급', '/ipsi/g/jibang9.html', '지방직 9급'),
+             ('교육청 9급', '/ipsi/g/gyoyuk9.html', '교육청 9급'), ('국가직 7급', '/ipsi/g/gukga7.html', '국가직 7급'), ('지방직 7급', '/ipsi/g/jibang7.html', '지방직 7급'),
+             ('소방 승진', '/ipsi/sobang-seungjin-gichul.html', '소방 승진')] if f in _FAM]),
+  ('자격증', [('공인중개사·주택관리사·사회복지사1급', '/ipsi/jagyeok-gichul.html'), ('한능검', '/ipsi/hanneung-gichul.html')]),
+  ('대입', [('수능·모의평가', '/ipsi/gichul/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
+  ('과목별', [(n, K(k)) for n, k in _SUBJ if k in _ALL]),
 ]
 CSS = '''<style id="gxn-css">
 .gxn{margin:0 0 14px;border:1px solid #E1E3F2;border-radius:16px;background:#fff;overflow:hidden}
@@ -224,13 +227,10 @@ UP = [('2028학년도 수능', '2027-11-18', '/ipsi/exam-calendar.html?t=su'), (
       ('한능검 82회', '2027-02-13', '/ipsi/exam-calendar.html?t=cert'), ('한능검 83회', '2027-05-23', '/ipsi/exam-calendar.html?t=cert')]
 UP.sort(key=lambda x: x[1])
 ASIDE = ('<aside class="gxh-a"><h3>📅 다가오는 시험</h3><div id="gxh-up">%s</div>'
-         '<h3>바로가기</h3><div>%s</div>'
          '<h3>⭐ 바로 풀 수 있는 기출</h3><div>%s</div></aside>'
          '<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll("#gxh-up a").forEach(function(a){var d=Math.round((new Date(a.dataset.d+"T00:00:00")-t)/864e5);'
          'if(d<0)a.remove();else a.querySelector("em").textContent=d?"D-"+d:"D-day"})})();</script>') % (
     ''.join('<a href="%s" data-d="%s"><span>%s <small style="color:#4D5480">%s</small></span><em></em></a>' % (u, d, n, d[5:].replace('-', '.')) for n, d, u in UP),
-    ''.join('<a href="%s"><span>%s</span></a>' % (u, t) for t, u in [('📅 공무원 일정', '/ipsi/exam-calendar.html?t=gong'), ('📅 수능·모평 일정', '/ipsi/exam-calendar.html?t=su'),
-                                                                     ('📅 자격증 일정', '/ipsi/exam-calendar.html?t=cert'), ('📊 수능 등급컷', '/ipsi/suneung-2027.html'), ('🎯 정시 계산기', '/ipsi/jeongsi-2027.html')]),
     ''.join('<a href="%s"><span>%s</span></a>' % (x['url'], x['title']) for x in ROUNDS))
 
 
@@ -289,7 +289,7 @@ for dp, _, fs in os.walk(base):
         if url == '/ipsi/':
             add += hub_extra()
             # 공기출처럼: 큰 머리말·중복 카드 묶음 빼고, 계산기는 짧은 목록으로
-            s = re.sub(r'<section class="card gx-grp[^"]*" id="gx-(?:gong|dae|cert|etc)">.*?</section>\n?', '', s, flags=re.S)
+            s = re.sub(r'<section class="card gx-grp[^"]*" id="gx-(?:gong|dae|cert|etc|calc)">.*?</section>\n?', '', s, flags=re.S)
             s = re.sub(r'<li[^>]*><a href="/ipsi/omr\.html".*?</li>', '', s, flags=re.S)
             extra = ''.join('<li><a href="%s"><b>%s</b></a></li>' % (u, t) for u, t in [
                 ('/ipsi/imyong.html', '교원임용 선발·경쟁률·합격선'), ('/ipsi/hanneung.html', '한국사능력검정 급수 기준'),
