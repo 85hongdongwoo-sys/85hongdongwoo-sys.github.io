@@ -21,7 +21,8 @@ def omr(pdf, n, key, name, ex, secs=None):
     return '/ipsi/omr.html?' + urlencode(q)
 
 
-def build(y, row, ans, subs_all, date, sizes):
+def build(y, row, ans, subs_all, date, sizes, bks=None):
+    bks = bks or {}
     subs = sorted([s for s in row['s'] if s in ans], key=lambda x: (x not in L.COMMON + ILHAENG[3:], (L.COMMON + ILHAENG[3:]).index(x) if x in L.COMMON + ILHAENG[3:] else 0, x))
     bk = row['bk'][0]
     pdf = lambda s: '%s/%d/%d.pdf' % (BASE, y, subs_all.index(s))
@@ -31,7 +32,7 @@ def build(y, row, ans, subs_all, date, sizes):
         full = omr('%s/%d/ilhaeng.pdf' % (BASE, y), 100, ''.join(ans[s] for s in ILHAENG), '%d 국가직 9급 일반행정 5과목' % y, 'gukga9-%d-ilhaeng' % y,
                    '|'.join('%s:20' % s for s in ILHAENG))
     go = lambda u, t='▶ 바로 풀기': '<a class="gx-omr sg-solve" href="%s" data-href="%s">%s</a>' % (html.escape(u), html.escape(u), t)
-    files = ''.join(S.frow('%s 문제' % s, pdf(s), '%s책형 · %d문항%s' % (bk, len(ans[s]), (' · ' + sizes[s]) if sizes.get(s) else ''), go(one[s])) for s in subs)
+    files = ''.join(S.frow('%s 문제' % s, pdf(s), '%s책형 · %d문항%s' % (bks.get(s, bk), len(ans[s]), (' · ' + sizes[s]) if sizes.get(s) else ''), go(one[s])) for s in subs)
     files += S.frow('최종정답 (%d과목 전체)' % len(row['s']), '%s/%d/dap.pdf' % (BASE, y), '인사혁신처 공식')
     # 문항 지도: 공통·일반행정 과목은 버튼, 나머지는 고르기
     shown = [s for s in subs if s in ILHAENG]
@@ -45,7 +46,7 @@ def build(y, row, ans, subs_all, date, sizes):
         cells = []
         for q in range(1, len(k) + 1):
             a = k[q - 1]
-            lab = S.CIR[int(a) - 1] if a in '1234' else '복수'
+            lab = S.CIR[int(a) - 1] if a in '1234' else '모두'
             cells.append('<button type="button" class="gx-c" data-q="%d" data-a="%s"><b>%d</b><span>정답 %s</span></button>' % (q, a, q, lab))
             if q == 12:
                 u = html.escape(one[s])
@@ -105,4 +106,4 @@ if __name__ == '__main__':
         aj = json.load(open(os.path.join(ROOT, 'data', 'gosi', 'ans', 'gukga9_%d.json' % y), encoding='utf-8'))
         norm = {re.sub(r'[\s·ㆍ]', '', s): s for s in subs_all}
         ans = {norm[re.sub(r'[\s·ㆍ]', '', k)]: v for k, v in aj['ans'].items() if re.sub(r'[\s·ㆍ]', '', k) in norm}
-        print('wrote', G.page(build(y, rows[y], ans, subs_all, aj['date'], aj.get('sizes', {}))), len(ans))
+        print('wrote', G.page(build(y, rows[y], ans, subs_all, aj['date'], aj.get('sizes', {}), aj.get('bk', {}))), len(ans))
