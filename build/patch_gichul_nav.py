@@ -110,12 +110,12 @@ ROWS = [
   ('자격증', [('감정평가사', _G('gamjeong', '감정평가사')), ('경비지도사', _G('gyeongbi', '경비지도사')), ('공인중개사', _G('junggaesa', '공인중개사')), ('관세사', _G('gwanse', '관세사')), ('노무사', _G('nomusa', '노무사')),
              ('법무사', '/ipsi/g/beopmusa.html'), ('변리사', _G('byeonrisa', '변리사')), ('변호사', '/ipsi/g/byeonhosa.html'), ('세무사', _G('semusa', '세무사')), ('행정사', '/ipsi/g/haengjeongsa.html'), ('회계사', '/ipsi/g/cpa.html'),
              ('LEET·PSAT', K('PSAT')), ('주택관리사', _G('jutaek', '주택관리사')), ('사회복지사1급', _G('sabok1', '사회복지사')), ('한능검 심화', _G('hanneung', '한능검')), ('한능검 기본', _G('hanneung-gibon', '한능검'))]),
+  ('과목별', [(n, K(k)) for n, k in _SUBJ if k in _ALL]),
   ('대입', [(n, '/ipsi/g/%s.html' % sl) for n, sl in [('수능', 'suneung'), ('9월 모평', 'mopyeong9'), ('6월 모평', 'mopyeong6')] + [
              ('%s %s' % (g, '예비시행' if m == 'yebi' else m + '월'), '%s-%s' % ({'고1': 'go1', '고2': 'go2'}[g], m)) for g in ('고1', '고2') for m in ('3', '6', '9', '10', '11', 'yebi')] + [
              ('%s 검정고시%s' % (l, '' if r == '' else ' 2회'), 'gumjeong-%s%s' % (c, r)) for l, c in (('고졸', 'go'), ('중졸', 'jung'), ('초졸', 'cho')) for r in ('', '-2')] + [('경찰대 1차', 'police-univ')] if _IPSL.get(sl)] + (
              [] if _IPSL.get('gumjeong-go') else [('검정고시', '/ipsi/gumjeong-gichul.html')])  # 검정고시는 우리 저장소 PDF가 생기기 전까지 옛 페이지
            or [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
-  ('과목별', [(n, K(k)) for n, k in _SUBJ if k in _ALL]),
   ('대입 계산기', [('정시 계산기', '/ipsi/jeongsi-2027.html'), ('미대 정시', '/ipsi/midae-jeongsi-2027.html'), ('전문대 정시', '/ipsi/jeonmun-jeongsi-2027.html'), ('수능 등급컷', '/ipsi/suneung-2027.html'), ('편입', '/ipsi/pyeonip-2027.html')]),
 ]
 CSS = '''<style id="gxn-css">
