@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <!-- 교원임용(중등) 1차 답안 쓰기 창 (2026-12-20) — /ipsi/imyong-dap.html?id=<회차 id>. 데이터: /ipsi/imyong/data/<id>.json (build/newpages/gen_imyong_gichul.py)
      왼쪽 문제지(PDF, pdf.js) / 오른쪽 문항별 답안 칸 (휴대폰은 위·아래, 문제 26%·답안 74% — 논술 창과 같은 비율, 저장 키 im:lay).
-     [답안 제출] → AI 없이 채점: 기입형은 정답·인정 표현 목록과 비교(맞음/틀림, 목록에 없으면 틀림 0점), 서술형·논술형은 핵심 키워드 개수로 예상 점수 범위.
-     그 아래 문항별 예시 답안(공식 답안 아님)과 채점 항목 체크리스트(스스로 채점). 답안은 이 기기(localStorage im:<id>)에만 저장. 로그인 없음. -->
+     [답안 제출] → AI 없이 규칙 채점(/assets/js/essay-grade.js, 채점 데이터 /ipsi/imyong/grade/<id>.json — build/exams/imyong_grade_build.js):
+       기입형은 정답·인정 표현(띄어쓰기·대소문자·영어 어간·값이 같은 식 인정, 여러 답 함께·부정은 0점), 서술형·논술은 채점 항목마다 핵심 개념 조합·부정 뒤집기·문장 꼴·핵심어 나열·문제 베끼기,
+       교육학 논술은 서론·본론·결론·분량까지. 결과: 빨간 펜 점수 동그라미·점수 범위·답안 위 근거 하이라이트와 인정 꼬리표·빠진 항목 빨간 메모·항목표 ✓△✕·감점 이유·고쳐 쓰기 제안·다시 쓴 답안 비교.
+     그 아래 문항별 예시 답안(공식 답안 아님)과 채점 항목 체크리스트(스스로 채점). 답안은 이 기기(localStorage im:<id>)에만 저장.
+     채점·예시 답안은 회원 전용(무료) — 워커 /auth/me 가 로그인 제공자를 하나도 주지 않거나 연결이 안 되면 로그인 없이 채점. -->
 <script>(function(){var h=location.hash;if(!/^#hl[te]=/.test(h))return;var m=/^#hlt=([a-f0-9]{64})$/.exec(h);try{if(m)localStorage.setItem('hl:tok',m[1]);else sessionStorage.setItem('hl:err',h.slice(5,20))}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2PPV7NV8CP"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2PPV7NV8CP');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <title>임용 답안 쓰기·채점 — 교원임용 기출 서술형 답안 연습 (무료) | 홍라이프 도구</title>
-<meta name="description" content="교원임용(중등) 1차 기출 문제지를 펴 놓고 문항마다 답안을 써요. 답안 제출을 누르면 기입형은 바로 채점되고, 서술형·교육학 논술은 핵심어로 예상 점수 범위와 예시 답안을 보여 주는 무료 연습 창이에요.">
+<meta name="description" content="교원임용(중등) 1차 기출 문제지를 펴 놓고 문항마다 답안을 써요. 답안 제출을 누르면 기입형은 바로 채점되고, 서술형·교육학 논술은 채점 항목별로 근거를 표시한 예상 점수 범위와 예시 답안을 보여 주는 무료 연습 창이에요.">
 <link rel="canonical" href="https://honglife.co.kr/ipsi/imyong-dap.html">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="홍라이프 도구">
 <meta property="og:title" content="임용 답안 쓰기·채점 — 교원임용 기출 서술형 답안 연습 | 홍라이프 도구">
@@ -38,7 +41,7 @@ button,input,textarea{font:inherit}
 .sb.big{height:38px;padding:0 18px;border-radius:19px;font-size:14px}
 .nt-tm .sb{height:30px;padding:0 9px}
 .split{flex:1;min-height:0;display:flex}
-.qp{flex:0 0 var(--lw,40%);min-width:0;overflow:auto;padding:12px 6px 40px 14px;-webkit-overflow-scrolling:touch;background:#ECEDF5}
+.qp{flex:0 0 var(--lw,40%);min-width:0;overflow:auto;scrollbar-gutter:stable;padding:12px 6px 40px 14px;-webkit-overflow-scrolling:touch;background:#ECEDF5}
 .gut{flex:none;width:12px;display:flex;align-items:center;justify-content:center;cursor:col-resize;touch-action:none;background:#ECEDF6;border-left:1px solid #E1E3F2;border-right:1px solid #E1E3F2;outline:0}
 .gut i{display:block;width:4px;height:44px;border-radius:2px;background:#B9BCD6}.gut:hover i,.gut:focus-visible i,.gut.on i{background:#7A7EA0}
 .ap{flex:1;min-width:0;overflow:auto;padding:12px 14px 60px 8px;-webkit-overflow-scrolling:touch}
@@ -133,6 +136,34 @@ button,input,textarea{font:inherit}
 .inkbar{position:sticky;top:-12px;z-index:6;margin:0 0 8px}
 .inkbar #ink-bar{width:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:2px;padding:5px 6px}
 .inkbar #ink-bar button{width:46px;height:40px}
+
+/* ---- 규칙 채점 결과 (논술 창과 같은 구성) ---- */
+.hw{font-family:"Nanum Pen Script","Pretendard Variable",cursive}
+.gsc{flex:none;position:relative;width:96px;height:86px;color:#C42338;transform:rotate(-6deg)}
+.gsc svg{position:absolute;inset:0;width:100%;height:100%}
+.gsc b{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:40px;line-height:1;font-weight:400;white-space:nowrap}.gsc small{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:17px}
+.sumt{flex:1;min-width:0}
+.gmemo{color:#C42338;font-size:18px;line-height:1.2}.gmemo span{display:inline-block;margin-right:10px}
+.rg-ans{background:#fff;border:1px solid #D9DCEC;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:2;color:#1B1E3A;word-break:keep-all;overflow-wrap:anywhere}
+.rg-ans mark{color:inherit;border-radius:3px;padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rg-ans mark.flip{background:none;text-decoration:underline wavy #C42338;text-underline-offset:4px}
+.rg-ans .cp{text-decoration:underline dashed #8A8EAE;text-underline-offset:5px}
+.rg-tag{display:inline-block;max-width:100%;margin:0 2px;padding:0 6px;border-radius:9px;font-size:11.5px;line-height:18px;font-weight:500;vertical-align:1px;white-space:normal;overflow-wrap:anywhere}
+.rg-tag.bad{background:#FFF1F3;color:#C42338;border:1px solid #F0B8C2}
+.rg-memo{display:block;margin:4px 0 8px;padding:5px 10px 6px;border-left:2px solid #E7A3AE;background:#FFF8F9;border-radius:0 8px 8px 0;color:#C42338;font-size:16px;line-height:1.35}
+.rg-memo small{display:block;font-size:13px;color:#6F4A57;font-family:"Pretendard Variable",Pretendard,sans-serif;line-height:1.5}
+.rg-lg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.rg-lg span{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#3E4260;min-width:0;overflow-wrap:anywhere}.rg-lg i{flex:none;width:12px;height:12px;border-radius:3px}
+table.rg-t{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.rg-t th,.rg-t td{padding:7px 6px;border-top:1px solid #ECEEF6;text-align:left;vertical-align:top;overflow-wrap:anywhere}.rg-t th{font-weight:500;color:#5E6286;font-size:12.5px}
+.rg-t td.n{width:84px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:#2B2E5A}.rg-t th.n{width:84px;text-align:right}
+.rg-t .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.rg-t ul{margin:4px 0 0;padding:0;list-style:none}.rg-t li{font-size:12.5px;color:#4D5480;line-height:1.55}
+.rg-t li b{font-weight:500}.rg-t .ok{color:#1E7F55}.rg-t .pt{color:#8A5A00}.rg-t .no{color:#C42338}.rg-t .es{color:#6A6F90}
+.rg-l{margin:0;padding-left:18px}.rg-l li{margin:4px 0;font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}.rg-l li small{color:#4D5480}
+.rg-hist li{font-size:13.5px}.rg-up{color:#1E7F55}.rg-dn{color:#C42338}
+.mk{display:inline-block;min-width:16px;font-weight:600}.mk.ok{color:#1E7F55}.mk.pt{color:#8A5A00}.mk.no{color:#C42338}
+.rt td{overflow-wrap:anywhere}
+@media(max-width:520px){.gsc{width:80px;height:72px}.gsc b{font-size:32px;top:12px}.gsc small{top:46px;font-size:14px}.gmemo{font-size:16px}.rg-t td.n,.rg-t th.n{width:70px}.rg-ans{font-size:14px;padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -171,8 +202,10 @@ button,input,textarea{font:inherit}
   <div class="ft"><span class="saved" id="saved">쓴 답안은 이 기기에 자동 저장돼요.</span><button type="button" class="sb pri big" id="submit">답안 제출</button></div>
  </div>
  <div id="r-view" hidden>
-  <div class="bx"><div class="sum"><div class="sc" id="r-sc"></div><p id="r-msg"></p></div><span class="tiny">키워드로 본 예상 점수예요. 실제 채점과 다를 수 있어요.</span>
+  <div class="bx"><div class="sum"><div class="gsc hw" id="r-circ" hidden><svg viewBox="0 0 96 86" aria-hidden="true"><path d="M50 6C22 4 6 22 7 44c1 22 20 37 44 36 24-1 40-18 38-39C87 20 70 7 44 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b id="r-scv"></b><small id="r-scm"></small></div>
+    <div class="sumt"><div class="sc" id="r-sc"></div><div class="gmemo hw" id="r-memo"></div><p id="r-msg"></p></div></div><span class="tiny" id="r-tiny">AI 없이 규칙(채점 항목별 핵심 개념·부정 표현·문장 꼴)으로 본 예상 점수예요. 실제 채점과 다를 수 있어요.</span>
     <table class="rt" id="r-tb"></table></div>
+  <div class="bx" id="r-hist" hidden><b style="font-weight:500">다시 쓴 답안과 비교</b><ul class="rg-l rg-hist" id="r-hi" style="margin-top:6px"></ul></div>
   <div id="r-items"></div>
   <div class="bx"><b style="font-weight:500">스스로 채점 합계</b> <span class="selfv" id="self-v">체크한 항목 0점</span><p class="note" style="margin-top:4px">예시 답안 아래 채점 항목에서 내 답안에 들어간 것을 체크하면 합계가 나와요.</p></div>
   <div class="ft"><span class="saved"></span><button type="button" class="sb" id="b-edit">답안 고쳐 쓰기</button><button type="button" class="sb" id="b-again">처음부터 다시</button></div>
@@ -191,6 +224,7 @@ button,input,textarea{font:inherit}
   <p class="lm-f"><a href="/privacy.html#member" target="_blank" rel="noopener">가입하면 개인정보 처리방침에 동의하게 돼요(닉네임만 저장)</a></p>
   
 </div></div>
+<script src="/assets/js/essay-grade.js?v=2"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -223,6 +257,8 @@ function drawPages(){if(!PDF)return;var box=$('pages'),W=Math.max(240,box.client
 function loadPdf(u){import('/assets/vendor/pdfjs/pdf.min.mjs').then(function(L){L.GlobalWorkerOptions.workerSrc='/assets/vendor/pdfjs/pdf.worker.min.mjs';return L.getDocument({url:u}).promise}).then(function(p){PDF=p;drawPages()}).catch(function(){$('pages').innerHTML='<div class="bx"><p class="note">문제지를 이 창에 띄우지 못했어요. 위의 <b>문제지 PDF</b>를 눌러 새 창에서 보세요.</p></div>'})}
 $('zi').onclick=function(){ZM=clamp(ZM+0.25,0.75,2.5);ls('im:zm',ZM);drawPages()};$('zo').onclick=function(){ZM=clamp(ZM-0.25,0.75,2.5);ls('im:zm',ZM);drawPages()};
 var rw=0;window.addEventListener('resize',function(){var w=$('pages').clientWidth;if(Math.abs(w-rw)>30){rw=w;rerender()}});
+// 그린 뒤 칸 폭이 바뀌면(세로 스크롤바가 생겨 좁아지는 경우 등) 다시 그려 가로 넘침이 없게
+if(window.ResizeObserver){var pw0=0;new ResizeObserver(function(){var w=$('pages').clientWidth;if(!pw0){pw0=w;return}if(Math.abs(w-pw0)>=2){pw0=w;rerender()}}).observe($('pages'))}
 /* ---------- 타이머 ---------- */
 var run=false,tick=null;
 function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),x=s%60;return(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
@@ -265,51 +301,108 @@ function initPens(){var dpr=Math.min(2,window.devicePixelRatio||1);
 function cnt(i,el){var c=$('c'+i);if(c)c.textContent=el.value.length?el.value.replace(/\s/g,'').length+'자 (띄어쓰기 빼고)':''}
 var sv=null;function saveSoon(){clearTimeout(sv);sv=setTimeout(save,500)}
 function save(){ls(K,st);$('saved').textContent='저장됨 · '+new Date().toTimeString().slice(0,5)}
-/* ---------- 채점 (AI 없음) ---------- */
+/* ---------- 채점 (AI 없음 · 브라우저 안에서만 계산 · /assets/js/essay-grade.js) ---------- */
+var GR=null;   // 문항별 규칙 채점 데이터 (/ipsi/imyong/grade/<id>.json)
 function norm(s){return String(s||'').toLowerCase().normalize('NFC').replace(/[−–—]/g,'-').replace(/＋/g,'+').replace(/(^|[^a-z0-9])[-](?=[a-z])/g,'$1−').replace(/[\s·ㆍ,.\-_'"‘’“”「」『』<>〈〉《》\[\]{}():;!?~/]/g,'')}
 function strip(s){return norm(String(s||'').replace(/\([^)]*\)/g,''))}
 function matchBlank(v,acc){var n=norm(v),n2=strip(v);if(!n)return 'em';for(var k=0;k<acc.length;k++){var t=norm(acc[k]),t2=strip(acc[k]);if(!t)continue;if(n===t||n2===t2||n2===t||n===t2)return 'ok'}
  for(k=0;k<acc.length;k++){t=strip(acc[k]);if(t.length>=2&&(n2.indexOf(t)===0||n2.slice(-t.length)===t)&&n2.length<=t.length+3)return 'ok'}return 'no'}
 function hasKw(txt,g){var n=norm(txt);for(var k=0;k<g.length;k++){var t=norm(g[k]);if(t&&n.indexOf(t)>=0)return true}return false}
 function r5(x){return Math.round(x*2)/2}
-function grade(){var tot={lo:0,hi:0,max:0},rows=[];
- D.items.forEach(function(it,i){var a=st.a[i]||{},r={lo:0,hi:0,tags:[]};tot.max+=it.pts;
-  var hasT=it.kind==='기입'?(a.b||[]).some(function(v){return v&&v.trim()}):!!(a.t&&a.t.trim());if(st.m==='pen'||(!hasT&&INK[i]&&INK[i].d)){r.pen=1;tot.pen=(tot.pen||0)+it.pts;r.tags.push('<span class="tg ck">펜 답안 · 스스로 채점</span>');rows.push(r);return}
-  if(it.kind==='기입'){var bs=it.blanks||[],per=it.pts/Math.max(1,bs.length);r.bl=[];
-   bs.forEach(function(b,j){var m=matchBlank((a.b||[])[j],b.ans||[]);r.bl.push(m);if(m==='ok'){r.lo+=per;r.hi+=per}else if(m==='ck'){r.hi+=per}
-    r.tags.push('<span class="tg '+(m==='ok'?'ok">':m==='em'?'em">':'no">')+esc(b.lab||CIR[j])+' '+(m==='ok'?'맞음':m==='em'?'안 씀':'틀림')+'</span>')});
-   if(it.strict){r.lo=r.bl.every(function(m){return m==='ok'})?it.pts:0;r.hi=r.bl.every(function(m){return m!=='em'&&m!=='no'})?it.pts:r.lo}}
-  else{var txt=a.t||'',len=txt.replace(/\s/g,'').length;r.parts=[];
-   (it.parts||[]).forEach(function(p){var g=p.kw||[],hit=0,miss=[];g.forEach(function(x){if(hasKw(txt,x))hit++;else miss.push(x[0])});
-    var need=p.need||g.length,ratio=Math.min(1,hit/Math.max(1,need)),hi=r5(p.pts*ratio),lo=r5(p.pts*Math.max(0,ratio-0.34));
-    if(p.form){var tgt=p.len||1200;hi=len>=tgt*0.8?p.pts:len>=tgt*0.5?r5(p.pts*0.7):len>=tgt*0.25?r5(p.pts*0.4):0;lo=r5(hi*0.6);hit=-1}
-    if(!len){hi=0;lo=0}r.lo+=lo;r.hi+=hi;r.parts.push({name:p.name,pts:p.pts,hit:hit,n:need,lo:lo,hi:hi,miss:miss})});
-   r.lo=Math.min(r.lo,it.pts);r.hi=Math.min(r.hi,it.pts);
-   r.tags.push(len?'<span class="tg ck">'+len+'자</span>':'<span class="tg em">안 씀</span>');
-   r.parts.forEach(function(p){if(p.hit>=0)r.tags.push('<span class="tg '+(p.hit>=p.n?'ok':p.hit?'ck':'no')+'">'+esc(p.name)+' 핵심어 '+p.hit+'/'+p.n+'</span>')})}
-  tot.lo+=r.lo;tot.hi+=r.hi;rows.push(r)});
+var RGC=[['#E8E6FB','#8C86D9'],['#E1ECFA','#6E9BD6'],['#E3F3EC','#5FA785'],['#F3E7F5','#B07AB8'],['#FFF1D6','#C99A3E'],['#E3EEF3','#5F95AA'],['#ECE9F7','#7D74C2'],['#E6F0E4','#6F9A63'],['#F7E6EA','#BE7083'],['#E9EEF9','#7486C4']];
+function rgCol(i){return RGC[(i||0)%RGC.length]}
+function gOf(i){var it=D.items[i],g=GR&&GR.items&&GR.items[i];if(!g||!window.EssayGrade)return null;g=JSON.parse(JSON.stringify(g));g.passages=it.q||'';(g.levels||[]).forEach(function(l){if(l.text==='@model')l.text=it.model||''});return g}
+// 예전 어림(채점 데이터가 없는 문항만): 핵심어 개수
+function oldRow(it,a){var r={lo:0,hi:0,tags:[],old:1};
+ if(it.kind==='기입'){var bs=it.blanks||[],per=it.pts/Math.max(1,bs.length);r.bl=[];bs.forEach(function(b,j){var m=matchBlank((a.b||[])[j],b.ans||[]);r.bl.push(m);if(m==='ok'){r.lo+=per;r.hi+=per}r.tags.push('<span class="tg '+(m==='ok'?'ok">':m==='em'?'em">':'no">')+esc(b.lab||CIR[j])+' '+(m==='ok'?'맞음':m==='em'?'안 씀':'틀림')+'</span>')});
+  if(it.strict){r.lo=r.bl.every(function(m){return m==='ok'})?it.pts:0;r.hi=r.lo}return r}
+ var txt=a.t||'',len=txt.replace(/\s/g,'').length;(it.parts||[]).forEach(function(p){var g=p.kw||[],hit=0;g.forEach(function(x){if(hasKw(txt,x))hit++});var need=p.need||g.length,ratio=Math.min(1,hit/Math.max(1,need)),hi=r5(p.pts*ratio),lo=r5(p.pts*Math.max(0,ratio-0.34));
+  if(p.form){var tgt=p.len||1200;hi=len>=tgt*0.8?p.pts:len>=tgt*0.5?r5(p.pts*0.7):len>=tgt*0.25?r5(p.pts*0.4):0;lo=r5(hi*0.6)}if(!len){hi=0;lo=0}r.lo+=lo;r.hi+=hi});
+ r.lo=Math.min(r.lo,it.pts);r.hi=Math.min(r.hi,it.pts);r.tags.push(len?'<span class="tg ck">'+len+'자 · 핵심어 어림</span>':'<span class="tg em">안 씀</span>');return r}
+function grade(){var tot={lo:0,hi:0,pt:0,max:0},rows=[];
+ D.items.forEach(function(it,i){var a=st.a[i]||{},r;tot.max+=it.pts;
+  var hasT=it.kind==='기입'?(a.b||[]).some(function(v){return v&&v.trim()}):!!(a.t&&a.t.trim());
+  if(st.m==='pen'||(!hasT&&INK[i]&&INK[i].d)){r={pen:1,tags:['<span class="tg ck">펜 답안 · 스스로 채점</span>']};tot.pen=(tot.pen||0)+it.pts;rows.push(r);return}
+  var G=gOf(i);
+  if(!G){r=oldRow(it,a);r.pt=r5((r.lo+r.hi)/2)}
+  else{var res=it.kind==='기입'?EssayGrade.blanks(a.b||[],G):EssayGrade.grade(a.t||'',G),f=it.pts/(+G.total||100);
+   if(it.kind!=='기입'&&!(a.t&&a.t.trim())){res.pt=0;res.lo=0;res.hi=0}
+   r={res:res,G:G,lo:r5(res.lo*f),hi:r5(res.hi*f),pt:r5(res.pt*f),tags:[]};
+   var all=res.els.concat(res.answers),ok=0,pa=0,no=0;all.forEach(function(x){if(x.st==='ok')ok++;else if(x.got>0)pa++;else no++});
+   if(it.kind==='기입')all.forEach(function(x,j){r.tags.push('<span class="tg '+(x.st==='ok'?'ok">':x.st==='empty'?'em">':'no">')+esc(x.label)+' '+(x.st==='ok'?'맞음':x.st==='empty'?'안 씀':'틀림')+'</span>')});
+   else{if(!(a.t&&a.t.trim()))r.tags.push('<span class="tg em">안 씀</span>');else{r.tags.push('<span class="tg ok">✓ '+ok+'</span>');if(pa)r.tags.push('<span class="tg ck">△ '+pa+'</span>');if(no)r.tags.push('<span class="tg no">✕ '+no+'</span>');if(res.deduct.some(function(d){return d.pts>0}))r.tags.push('<span class="tg no">감점 '+res.deduct.filter(function(d){return d.pts>0}).length+'</span>')}}}
+  r.lo=Math.min(r.lo,it.pts);r.hi=Math.min(r.hi,it.pts);r.pt=Math.max(r.lo,Math.min(r.hi,r.pt));
+  tot.lo+=r.lo;tot.hi+=r.hi;tot.pt+=r.pt;rows.push(r)});
  return {tot:tot,rows:rows}}
-function fmtR(lo,hi){lo=r5(lo);hi=r5(hi);return lo===hi?lo+'':'약 '+lo+'~'+hi}
-function showResult(){var g=grade(),t=g.tot;$('w-view').hidden=true;$('r-view').hidden=false;
- $('r-sc').innerHTML=t.pen>=t.max?'스스로 채점<small> / '+t.max+'점</small>':fmtR(t.lo,t.hi)+'<small> / '+(t.max-(t.pen||0))+'점'+(t.pen?' (펜 답안 '+t.pen+'점 제외)':'')+'</small>';
- var nb=0,ok=0;g.rows.forEach(function(r){(r.bl||[]).forEach(function(m){nb++;if(m==='ok')ok++})});
- $('r-msg').innerHTML=(t.pen?'펜으로 쓴 답안은 글자를 읽지 않아요. 예시 답안과 나란히 비교하고 채점 항목을 체크해 스스로 점수를 매겨요. ':'')+(nb?'기입형 빈칸 '+nb+'개 중 <b>'+ok+'개</b> 맞음. ':'')+((t.pen||0)<t.max&&D.items.some(function(x){return x.kind!=='기입'})?'서술형은 답안에 들어간 핵심어로 점수 범위를 어림했어요.':'');
+function fmtR(lo,hi){lo=r5(lo);hi=r5(hi);return lo===hi?lo+'':lo+'~'+hi}
+/* 답안 위 근거 표시: 인정된 부분 색칠 + 꼬리표, 뜻이 뒤집힌 곳 물결, 빠진 항목 빨간 메모 */
+function tagLab(l){l=String(l||'');if(l.indexOf(' — ')>0)return l.split(' — ').pop();return l.length>20?l.slice(0,19)+'…':l}
+function rgAns(t,r){var n=t.length,bg=new Array(n),hit=new Uint8Array(n),cp=new Uint8Array(n),fl=new Uint8Array(n),after={};
+ function add(at,h){(after[at]=after[at]||[]).push(h)}
+ var M=r.marks.slice().sort(function(a,b){return(b.pts||0)-(a.pts||0)});
+ M.forEach(function(m){var c=rgCol(m.rub);for(var i=m.s;i<m.e&&i<n;i++){if(m.kind==='flip'){fl[i]=1;continue}if(!bg[i])bg[i]=c[0]}(m.hits||[]).forEach(function(h){if(m.kind==='flip')return;for(var k=h[0];k<h[1]&&k<n;k++)hit[k]=(m.rub%RGC.length)+1});
+  var lab=m.kind==='flip'?'<span class="rg-tag bad">'+esc(tagLab(m.label))+' · 뜻이 반대로</span>':'<span class="rg-tag" style="background:'+c[0]+';color:#2B2E5A;border:1px solid '+c[1]+'">'+esc(tagLab(m.label))+' '+(m.kind==='ok'?'인정':'부분 인정')+'</span>';add(m.e,lab)});
+ (r.copy&&r.copy.spans||[]).forEach(function(sp){for(var i=sp[0];i<sp[1]&&i<n;i++)cp[i]=1});
+ var miss={};r.notes.forEach(function(x){if(x.kind==='miss')(miss[x.at]=miss[x.at]||[]).push(x)});
+ Object.keys(miss).forEach(function(at){add(Math.min(+at,n),'<span class="rg-memo hw">'+miss[at].map(function(x){return'✕ '+esc(x.text)+(x.hint?'<small>'+esc(x.hint)+'</small>':'')}).join('')+'</span>')});
+ var h='',cur=null,buf='';
+ function flush(){if(!buf)return;if(cur){var a=cur.split('|');h+='<mark'+(a[2]==='1'?' class="flip"':'')+' style="'+(a[0]?'background:'+a[0]+';':'background:none;')+(a[1]!=='0'?'box-shadow:inset 0 -2px 0 '+rgCol(+a[1]-1)[1]+';':'')+'">'+(a[3]==='1'?'<span class="cp">'+buf+'</span>':buf)+'</mark>'}else h+=buf;buf=''}
+ for(var i=0;i<=n;i++){if(after[i]){flush();h+=after[i].join('')}if(i===n)break;var ch=t[i],key=(bg[i]||'')+'|'+hit[i]+'|'+fl[i]+'|'+cp[i];if(key==='|0|0|0')key=null;if(key!==cur){flush();cur=key}buf+=ch==='\n'?'<br>':esc(ch)}
+ flush();return'<div class="rg-ans">'+h+'</div>'}
+function itemDetail(it,i,a,r){var h='',res=r.res,f=it.pts/(+r.G.total||100),all=res.els.concat(res.answers),byId={};all.forEach(function(x){byId[x.id]=x});
+ var P=function(x){return Math.round(x*f*10)/10};
+ if(it.kind==='기입'){h+='<p class="lb">내 답안</p><ul class="kw">'+res.answers.map(function(x,j){var b=(it.blanks||[])[j]||{};return'<li><span class="mk '+(x.st==='ok'?'ok">✓':'no">✕')+'</span> <b>'+esc(x.label)+'</b> '+esc(x.val||'(안 씀)')+(x.st!=='ok'&&x.why?' <small style="color:#C42338">— '+esc(x.why)+'</small>':'')+(x.note?' <small style="color:#1E7F55">('+esc(x.note)+')</small>':'')+'</li>'}).join('')+'</ul>';
+  h+='<p class="lb">정답 <small>인정하는 표현</small></p><ul class="kw">'+(it.blanks||[]).map(function(b,j){return '<li><b>'+esc(b.lab||CIR[j])+' '+esc(b.ans[0])+'</b>'+(b.ans.length>1?' <small style="color:#6A6F90">('+esc(b.ans.slice(1,8).join(', '))+')</small>':'')+'</li>'}).join('')+'</ul>';
+  if(res.deduct.length)h+='<p class="note" style="margin-top:6px">'+res.deduct.map(function(d){return esc(d.why)}).join(' · ')+'</p>';
+  return h}
+ var txt=a.t||'';
+ var lg=(res.items||[]).filter(function(x){return!x.form}).map(function(x){var c=rgCol(x.i);return'<span><i style="background:'+c[0]+';box-shadow:inset 0 0 0 1px '+c[1]+'"></i>'+esc(x.name.length>34?x.name.slice(0,33)+'…':x.name)+'</span>'}).join('');
+ h+='<p class="lb">내 답안 <small>색칠 = 인정된 채점 항목 · 빨간 글씨 = 빠진 내용</small></p><div class="rg-lg">'+lg+'</div>'+rgAns(txt,res);
+ h+='<p class="lb">채점 항목별 점수</p><table class="rg-t"><tr><th>채점 항목</th><th class="n">점수</th></tr>'+(res.items||[]).map(function(x){var c=rgCol(x.i),sub='';
+  if(x.form)sub='<ul>'+(res.deduct.filter(function(d){return d.form&&d.pts>0&&(x.i===r.G.form.rub2?d.form2:!d.form2)}).map(function(d){return'<li class="no">✕ −'+P(d.pts)+'점 '+esc(d.why)+'</li>'}).join('')||'<li class="ok">✓ 문제 없음</li>')+'</ul>';
+  else if(x.est)sub='<ul><li class="es">규칙으로 판단하는 요소가 없는 항목이라 답안 전체와 예시 답안의 겹침으로 추정했어요 — 예시 답안과 비교해 스스로 확인하세요</li></ul>';
+  else sub='<ul>'+x.els.map(function(id){var e=byId[id];if(!e)return'';var cl=e.st==='ok'?'ok':e.got>0?'pt':'no',mk=e.st==='ok'?'✓':e.got>0?'△':'✕',lab=e.label.indexOf(' — ')>0?e.label.split(' — ').pop():(x.els.length>1?e.label:'');return'<li class="'+cl+'"><span class="mk '+cl+'">'+mk+'</span> '+(lab?'<b>'+esc(lab)+'</b> ':'')+(e.st==='ok'?'인정':e.got>0?'부분 인정':'')+(e.why&&e.st!=='ok'?(e.got>0?' — ':'')+esc(e.why):'')+'</li>'}).join('')+'</ul>';
+  return'<tr><td><span class="sw" style="background:'+c[0]+';box-shadow:inset 0 0 0 1px '+c[1]+'"></span>'+esc(x.name)+sub+'</td><td class="n">'+P(x.got)+' / '+P(x.max)+'</td></tr>'}).join('')+'</table>';
+ var dd=res.deduct.filter(function(d){return d.pts>0&&!d.form}).map(function(d){return'<li>−'+P(d.pts)+'점 '+esc(d.why)+'</li>'}).concat(res.notes.filter(function(x){return x.kind!=='miss'}).map(function(x){return'<li>'+esc(x.text)+'</li>'}));
+ if(res.stuff&&res.stuff.flag&&!dd.length)dd.push('<li>문장으로 쓰지 않고 핵심어만 늘어놓았어요</li>');
+ if(dd.length)h+='<p class="lb">감점 이유</p><ul class="rg-l">'+dd.join('')+'</ul>';
+ var fx=all.filter(function(x){return x.st!=='ok'}).sort(function(p,q){return(q.pts-q.got)-(p.pts-p.got)}).slice(0,8).map(function(x){return'<li><b style="font-weight:500">'+esc(x.label)+'</b> <small>(+'+P(x.pts-x.got)+'점)</small><br><small>'+esc(x.hint||x.why||'')+'</small></li>'});
+ if(fx.length)h+='<p class="lb">고쳐 쓰기 제안 <small>빠졌거나 일부만 쓴 항목을 이렇게 채우면 점수가 올라가요</small></p><ul class="rg-l">'+fx.join('')+'</ul>';
+ return h}
+function showResult(fresh){var g=grade(),t=g.tot,auto=t.max-(t.pen||0);$('w-view').hidden=true;$('r-view').hidden=false;
+ var ruled=g.rows.some(function(r){return r.res});
+ $('r-circ').hidden=!(auto>0);$('r-scv').textContent=r5(t.pt);$('r-scm').textContent='/'+auto;
+ $('r-sc').innerHTML=t.pen>=t.max?'스스로 채점<small> / '+t.max+'점</small>':'예상 '+fmtR(t.lo,t.hi)+'<small> / '+auto+'점'+(t.pen?' (펜 답안 '+t.pen+'점 제외)':'')+'</small>';
+ var nb=0,ok=0,ne=0,eok=0;g.rows.forEach(function(r){if(r.res){r.res.answers.forEach(function(x){nb++;if(x.st==='ok')ok++});r.res.els.forEach(function(x){ne++;if(x.got>0)eok++})}else(r.bl||[]).forEach(function(m){nb++;if(m==='ok')ok++})});
+ $('r-memo').innerHTML=auto>0?(nb?'<span>빈칸 '+ok+'/'+nb+'</span>':'')+(ne?'<span>서술 항목 '+eok+'/'+ne+' 인정</span>':''):'';
+ $('r-msg').innerHTML=(t.pen?'펜으로 쓴 답안은 글자를 읽지 않아요. 예시 답안과 나란히 비교하고 채점 항목을 체크해 스스로 점수를 매겨요. ':'')+(ruled?'문항마다 채점 항목별로 근거를 표시했어요. 아래 문항을 열어 색칠된 근거·빠진 항목·고쳐 쓰기 제안을 확인하세요.':'서술형은 답안에 들어간 핵심어로 점수 범위를 어림했어요.');
+ $('r-tiny').textContent=ruled?'AI 없이 규칙(채점 항목별 핵심 개념·부정 표현·문장 꼴)으로 본 예상 점수예요. 실제 채점과 다를 수 있어요.':'키워드로 본 예상 점수예요. 실제 채점과 다를 수 있어요.';
  var tb='<tr><th>문항</th><th>결과</th><th style="text-align:right">점수</th></tr>';
  g.rows.forEach(function(r,i){var it=D.items[i];tb+='<tr><td class="n"><a href="#ri'+i+'" style="color:inherit">'+esc(it.no)+'</a></td><td>'+r.tags.join('')+'</td><td class="p">'+(r.pen?'– / ':fmtR(r.lo,r.hi)+' / ')+it.pts+'</td></tr>'});
  $('r-tb').innerHTML=tb;
+ // 다시 쓴 답안과 비교 (이 기기에만 최근 10번)
+ var HK='im:gh:'+ID,H=ls(HK)||[];
+ if(fresh&&auto>0){var e={};g.rows.forEach(function(r,i){if(r.res){var o={};r.res.els.concat(r.res.answers).forEach(function(x){o[x.id]=x.got});e[i]=o}});H.push({at:Date.now(),pt:r5(t.pt),lo:r5(t.lo),hi:r5(t.hi),p:g.rows.map(function(r){return r.pen?null:r.pt}),e:e});H=H.slice(-10);ls(HK,H)}
+ var HR=H.slice().reverse();
+ if(HR.length>1){$('r-hi').innerHTML=HR.slice(0,6).map(function(x,k){var p=HR[k+1],d=p?r5(x.pt-p.pt):0,dt=new Date(x.at),ch=[];
+   if(p)(x.p||[]).forEach(function(v,i){var pv=(p.p||[])[i];if(v!=null&&pv!=null&&v!==pv)ch.push(esc(D.items[i]?D.items[i].no:i)+'번 '+(v>pv?'+':'')+r5(v-pv))});
+   var gain=[];if(p&&x.e)Object.keys(x.e).forEach(function(i){var a=x.e[i],b=(p.e||{})[i]||{},row=g.rows[i];if(!row||!row.res)return;row.res.els.concat(row.res.answers).forEach(function(el){if((a[el.id]||0)>(b[el.id]||0))gain.push(D.items[i].no+'번 '+(el.label.split(' — ').pop()))})});
+   return'<li>'+(k?'':'<b style="font-weight:500">이번</b> · ')+(dt.getMonth()+1)+'/'+dt.getDate()+' '+dt.getHours()+':'+('0'+dt.getMinutes()).slice(-2)+' · 예상 '+fmtR(x.lo,x.hi)+'점'+(p?' <span class="'+(d>=0?'rg-up':'rg-dn')+'">('+(d>=0?'+':'')+d+')</span>':'')+(ch.length?'<br><small>'+ch.slice(0,8).join(' · ')+'</small>':'')+(gain.length?'<br><small>새로 인정: '+gain.slice(0,6).map(esc).join(', ')+'</small>':'')+'</li>'}).join('');$('r-hist').hidden=false}
+ else $('r-hist').hidden=true;
  var h='';D.items.forEach(function(it,i){var a=st.a[i]||{},r=g.rows[i],mine='';
   if(it.kind==='기입')mine=(it.blanks||[]).map(function(b,j){return (b.lab||CIR[j])+' '+((a.b||[])[j]||'(안 씀)')}).join('\n');else mine=a.t||'(안 씀)';
   h+='<details class="md" id="ri'+i+'"'+(i<2?' open':'')+'><summary><b style="font-weight:500">'+esc(it.no)+(String(it.no).match(/^\d+$/)?'번':'')+'</b> '+kindLab(it.kind)+'<span>'+(r.pen?'스스로 채점 · ':'예상 '+fmtR(r.lo,r.hi)+' / ')+it.pts+'점</span></summary><div class="in">';
-  h+='<p class="lb">내 답안</p>'+(r.pen&&INK[i]&&INK[i].d?'<img class="pimg" src="'+INK[i].d+'" alt="'+esc(it.no)+'번 펜 답안">':'<div class="mine">'+esc(mine)+'</div>');
-  if(r.pen){h+='<p class="note" style="margin:8px 0 0">예시 답안과 나란히 비교하고 아래 채점 항목을 체크해 스스로 점수를 매겨요. 자동 채점을 받으려면 ⌨ 키보드(휴대폰 필기 입력)로 쓰세요.</p>'}
-  else if(it.kind==='기입'){h+='<p class="lb">정답 <small>인정하는 표현</small></p><ul class="kw">'+(it.blanks||[]).map(function(b,j){return '<li><b>'+esc(b.lab||CIR[j])+' '+esc(b.ans[0])+'</b>'+(b.ans.length>1?' <small style="color:#6A6F90">('+esc(b.ans.slice(1).join(', '))+')</small>':'')+(r.bl[j]==='no'?'<br><small style="color:#6A6F90">다른 표현이면 예시 답안과 비교해 보세요</small>':'')+'</li>'}).join('')+'</ul>'}
-  else if(r.parts&&r.parts.length){h+='<p class="lb">배점 항목별 어림</p><ul class="kw">'+r.parts.map(function(p){return '<li><b>'+esc(p.name)+'</b> ('+p.pts+'점) — '+(p.hit>=0?'핵심어 '+p.hit+'/'+p.n+' · ':'분량·구성으로 어림 · ')+'예상 '+fmtR(p.lo,p.hi)+'점'+(p.miss&&p.miss.length&&p.hit>=0?'<br><small style="color:#6A6F90">빠진 핵심어: '+esc(p.miss.slice(0,6).join(', '))+'</small>':'')+'</li>'}).join('')+'</ul>'}
-  h+='<p class="lb">예시 답안<small>대학·기관 공식 답안 아님</small></p><div class="model">'+esc(it.model||'')+'</div>';
+  if(r.pen){h+='<p class="lb">내 답안</p>'+(INK[i]&&INK[i].d?'<img class="pimg" src="'+INK[i].d+'" alt="'+esc(it.no)+'번 펜 답안">':'<div class="mine">'+esc(mine)+'</div>')+'<p class="note" style="margin:8px 0 0">예시 답안과 나란히 비교하고 아래 채점 항목을 체크해 스스로 점수를 매겨요. 자동 채점을 받으려면 ⌨ 키보드(휴대폰 필기 입력)로 쓰세요.</p>'}
+  else if(r.res&&(it.kind==='기입'||(a.t&&a.t.trim())))h+=itemDetail(it,i,a,r);
+  else{h+='<p class="lb">내 답안</p><div class="mine">'+esc(mine)+'</div>';
+   if(it.kind==='기입'&&r.bl)h+='<p class="lb">정답 <small>인정하는 표현</small></p><ul class="kw">'+(it.blanks||[]).map(function(b,j){return '<li><b>'+esc(b.lab||CIR[j])+' '+esc(b.ans[0])+'</b>'+(b.ans.length>1?' <small style="color:#6A6F90">('+esc(b.ans.slice(1).join(', '))+')</small>':'')+'</li>'}).join('')+'</ul>'}
+  h+='<p class="lb">예시 답안 · 공식 답안 아님</p><div class="model">'+esc(it.model||'')+'</div>';
   if(it.check&&it.check.length){h+='<p class="lb">채점 항목 · 스스로 채점</p>'+it.check.map(function(c,j){var k=i+'_'+j,on=st.self[k];return '<label class="sc-row"><input type="checkbox" data-k="'+k+'" data-p="'+(+c[1]||0)+'"'+(on?' checked':'')+'><span>'+esc(c[0])+'</span><em>'+(+c[1]||0)+'점</em></label>'}).join('')}
   h+='</div></details>'});
  $('r-items').innerHTML=h;
  document.querySelectorAll('#r-items .sc-row input').forEach(function(c){c.addEventListener('change',function(){st.self[c.dataset.k]=c.checked;selfSum();save()})});selfSum();
- $('ap').scrollTop=0;st.done=true;save();try{gtag('event','imyong_submit',{id:ID})}catch(e){}}
+ hwFont();$('ap').scrollTop=0;st.done=true;save();if(fresh)try{gtag('event','imyong_submit',{id:ID})}catch(e){}}
+var fontOn=false;function hwFont(){if(fontOn)return;fontOn=true;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap';document.head.appendChild(l)}
 function selfSum(){var s=0;document.querySelectorAll('#r-items .sc-row input').forEach(function(c){if(c.checked)s+=+c.dataset.p});$('self-v').textContent='체크한 항목 '+r5(s)+'점 / '+D.items.reduce(function(a,x){return a+x.pts},0)+'점'}
 /* ---------- 회원 로그인 (논술 창과 같은 카카오·구글·네이버, 워커 /auth/*) — 문제지는 누구나, 답안 제출·채점·예시 답안은 회원만(무료) ---------- */
 var AUTH='https://hl-rate.85hongdongwoo.workers.dev/auth/',ME=null,PROVN={kakao:'카카오',google:'구글',naver:'네이버'};
@@ -319,7 +412,10 @@ function aget(path,method){var t=tok(),h={};if(t)h.Authorization='Bearer '+t;ret
 function menu(o){$('me-menu').hidden=!o;$('me-nick').setAttribute('aria-expanded',o?'true':'false')}
 function paintMe(){var on=!!ME;$('me-in').hidden=on;$('me-nick').hidden=!on;$('me-dot').hidden=!on;$('me-out').hidden=!on;if(!on)menu(false);
  if(on){$('me-nick').querySelector('.me-nm').textContent=ME.nick+' 님';$('me-nick').querySelector('.me-av').textContent=Array.from(ME.nick)[0]||'회';$('me-nick').title=ME.nick+' 님 ('+(PROVN[ME.p]||'')+' 로그인)';$('me-via').textContent=ME.nick+' 님 · '+(PROVN[ME.p]||'')+' 로그인 · 채점 무료'}}
-function meLoad(){if(!tok()){ME=null;paintMe();return Promise.resolve(null)}return aget('me').then(function(j){if(j.ok)ME={nick:j.nick||'회원',p:j.provider};else{ME=null;if(j._s===401)setTok('')}paintMe();return ME},function(){ME=tok()?{nick:'회원',p:''}:null;paintMe();return ME})}
+var PROV=null;   // 워커가 알려 주는 로그인 제공자 목록 — 하나도 없거나 워커가 안 되면 로그인 없이 채점
+function meLoad(){return aget('me').then(function(j){PROV=Array.isArray(j.prov)?j.prov:[];if(j.ok)ME={nick:j.nick||'회원',p:j.provider};else{ME=null;if(j._s===401&&tok())setTok('')}paintMe();paintProv();return ME},function(){PROV=[];ME=tok()?{nick:'회원',p:''}:null;paintMe();paintProv();return ME})}
+function loginOn(){return Array.isArray(PROV)&&PROV.length>0}
+function paintProv(){document.querySelectorAll('#lm .so').forEach(function(b){var p=b.dataset.p,ok=!PROV||!PROV.length||PROV.indexOf(p)>=0,tn=b.lastChild;if(!b.dataset.t)b.dataset.t=tn.textContent;b.disabled=!ok;tn.textContent=ok?b.dataset.t:(PROVN[p]+' 로그인 준비 중')})}
 $('me-nick').onclick=function(e){e.stopPropagation();menu($('me-menu').hidden)};
 document.addEventListener('click',function(e){if(!$('me-menu').hidden&&!$('me').contains(e.target))menu(false)});
 function logout(){aget('logout','POST').catch(function(){});setTok('');ME=null;paintMe()}
@@ -330,18 +426,20 @@ function lmClose(){$('lm').hidden=true}
 $('me-in').onclick=lmOpen;$('lm-x').onclick=lmClose;$('lm').addEventListener('click',function(e){if(e.target===$('lm'))lmClose()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('lm').hidden)lmClose()});
 document.querySelectorAll('#lm .so').forEach(function(b){b.onclick=function(){save();ls('im:after',{id:ID,at:Date.now()});if(window.__imLoginGo)return window.__imLoginGo(b.dataset.p);location.href=AUTH+b.dataset.p+'/start?r='+encodeURIComponent(location.pathname+location.search)}});
-$('submit').onclick=function(){save();if(!tok()){lmOpen();return}if(run)tgl();showResult()};
+$('submit').onclick=function(){save();if(!tok()&&loginOn()){lmOpen();return}if(run)tgl();showResult(true)};   // 채점·예시 답안은 회원만(무료) — 로그인 키가 없거나 워커가 안 되면 누구나
 function afterLogin(){var a=ls('im:after');if(!a)return;ls('im:after',null);if(a.id===ID&&Date.now()-a.at<30*60e3&&tok()&&!st.done)setTimeout(function(){$('submit').click()},300)}
+window.__imAuthDone=function(){meLoad().then(function(){afterLogin()})};
 $('b-edit').onclick=function(){$('r-view').hidden=true;$('w-view').hidden=false;st.done=false;save()};
 $('b-again').onclick=function(){if(!confirm('쓴 답안을 모두 지우고 처음부터 다시 쓸까요?'))return;st={a:{},left:D.minutes*60,done:false,self:{}};save();drawItems();paintT();$('r-view').hidden=true;$('w-view').hidden=false};
 /* ---------- 시작 ---------- */
 function land(){$('split').hidden=true;$('p-land').hidden=false;$('t2').textContent='과목 고르기';document.querySelector('.nt-tm').hidden=true;
  fetch('/ipsi/imyong/data/_index.json').then(function(r){return r.json()}).then(function(x){$('land').innerHTML=x.map(function(s){return '<a href="'+esc(s[1])+'"><span>'+esc(s[0])+'</span><small>'+esc(s[2])+'</small></a>'}).join('')}).catch(function(){})}
 if(!ID){land();return}
+var GRP=fetch('/ipsi/imyong/grade/'+ID+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(g){GR=g&&Array.isArray(g.items)?g:null;return GR});
 fetch('/ipsi/imyong/data/'+ID+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;
  document.title=d.title+' 답안 쓰기·채점 | 홍라이프 도구';$('t1').textContent=d.title;$('t2').textContent=d.items.length+'문항 · '+d.total+'점 · '+d.minutes+'분';
  $('q-pdf').href=d.pdf;$('w-n').innerHTML=esc(d.note||'문항마다 답을 쓰고 맨 아래 답안 제출을 누르면 채점 결과와 예시 답안이 나와요.');
- if(st.left==null)st.left=d.minutes*60;paintT();drawItems();loadPdf(d.pdf);meLoad().then(function(){if(st.done&&tok())showResult();else{st.done=false;afterLogin()}})}).catch(function(){$('t2').textContent='문제를 찾지 못했어요';land()});
+ if(st.left==null)st.left=d.minutes*60;paintT();drawItems();loadPdf(d.pdf);GRP.then(function(g){if(g&&g.items&&g.items.length===d.items.length){if(!d.note||/핵심어로 예상 점수/.test(d.note))$('w-n').textContent=d.items.some(function(x){return x.kind==='논술'})?'서론·본론·결론을 갖추어 논술하고 답안 제출을 누르면 채점 항목별 예상 점수와 근거, 예시 답안이 나와요.':'문항마다 답을 쓰고 맨 아래 답안 제출을 누르면 채점 결과와 예시 답안이 나와요. 기입형은 인정 표현·수식 값으로, 서술형은 채점 항목별 핵심 개념·부정 표현·문장 꼴로 AI 없이 채점해요.'}else if(g)GR=null;return meLoad()}).then(function(){if(st.done&&(tok()||!loginOn()))showResult(false);else{st.done=false;afterLogin()}})}).catch(function(){$('t2').textContent='문제를 찾지 못했어요';land()});
 })();
 </script>
 </body>

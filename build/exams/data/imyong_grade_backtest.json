@@ -1,0 +1,589 @@
+{
+ "after": {
+  "tag": "after",
+  "at": "2026-12-20T04:47:14.458Z",
+  "note": "합성 답안(예시 답안을 빼고·바꾸고·뒤집어 만든 답안)으로 잰 결과 — 실제 수험생 답안·공식 채점 아님",
+  "items": 1111,
+  "cases": 7210,
+  "all": {
+   "n": 7210,
+   "hit": 98,
+   "mae": 1.9,
+   "before_hit": 66.9,
+   "before_mae": 13.8
+  },
+  "stuff_detect": 100,
+  "copy_detect": 100,
+  "good_under": 0.4,
+  "before_stuff_detect": 0.3,
+  "before_copy_detect": 76.2,
+  "by_subject": {
+   "미술": {
+    "n": 1736,
+    "hit": 98.9,
+    "mae": 1.6,
+    "before_hit": 73.3,
+    "before_mae": 15.3
+   },
+   "교육학": {
+    "n": 157,
+    "hit": 94.3,
+    "mae": 4.9,
+    "before_hit": 34.4,
+    "before_mae": 20.4
+   },
+   "영어": {
+    "n": 2037,
+    "hit": 97.7,
+    "mae": 1.9,
+    "before_hit": 67.6,
+    "before_mae": 9.4
+   },
+   "국어": {
+    "n": 1672,
+    "hit": 98,
+    "mae": 1.9,
+    "before_hit": 63.6,
+    "before_mae": 16.6
+   },
+   "수학": {
+    "n": 1608,
+    "hit": 97.7,
+    "mae": 2.1,
+    "before_hit": 65.7,
+    "before_mae": 14.1
+   }
+  },
+  "by_kind": {
+   "기입": {
+    "n": 2179,
+    "hit": 99.9,
+    "mae": 0,
+    "before_hit": 88.7,
+    "before_mae": 10.8
+   },
+   "서술": {
+    "n": 4874,
+    "hit": 97.3,
+    "mae": 2.7,
+    "before_hit": 58.2,
+    "before_mae": 14.9
+   },
+   "논술": {
+    "n": 157,
+    "hit": 94.3,
+    "mae": 4.9,
+    "before_hit": 34.4,
+    "before_mae": 20.4
+   }
+  },
+  "by_case": {
+   "clean": {
+    "n": 360,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "alt": {
+    "n": 360,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "wordy": {
+    "n": 360,
+    "hit": 99.7,
+    "mae": 0.1,
+    "before_hit": 44.4,
+    "before_mae": 55
+   },
+   "wrong1": {
+    "n": 360,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "multi": {
+    "n": 337,
+    "hit": 99.7,
+    "mae": 0.1,
+    "before_hit": 95.8,
+    "before_mae": 3.2
+   },
+   "allwrong": {
+    "n": 360,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "model": {
+    "n": 751,
+    "hit": 99.6,
+    "mae": 0.2,
+    "before_hit": 96.3,
+    "before_mae": 10.9
+   },
+   "syn": {
+    "n": 751,
+    "hit": 98.8,
+    "mae": 2.2,
+    "before_hit": 96.1,
+    "before_mae": 9
+   },
+   "drop1": {
+    "n": 751,
+    "hit": 94.9,
+    "mae": 1.6,
+    "before_hit": 77.9,
+    "before_mae": 10.9
+   },
+   "drop2": {
+    "n": 738,
+    "hit": 92.4,
+    "mae": 2.6,
+    "before_hit": 65.9,
+    "before_mae": 12.1
+   },
+   "stuff": {
+    "n": 323,
+    "hit": 99.7,
+    "mae": 2.9,
+    "before_hit": 0,
+    "before_mae": 76.8
+   },
+   "copy": {
+    "n": 751,
+    "hit": 100,
+    "mae": 5,
+    "before_hit": 20.5,
+    "before_mae": 12.4
+   },
+   "off": {
+    "n": 751,
+    "hit": 96.4,
+    "mae": 4.8,
+    "before_hit": 16.8,
+    "before_mae": 7.7
+   },
+   "neg": {
+    "n": 183,
+    "hit": 96.2,
+    "mae": 1.4,
+    "before_hit": 39.9,
+    "before_mae": 18.4
+   },
+   "math": {
+    "n": 42,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 23.8,
+    "before_mae": 64.3
+   },
+   "under": {
+    "n": 16,
+    "hit": 93.8,
+    "mae": 10.3,
+    "before_hit": 43.8,
+    "before_mae": 11.7
+   },
+   "nopara": {
+    "n": 16,
+    "hit": 100,
+    "mae": 1.5,
+    "before_hit": 100,
+    "before_mae": 7.5
+   }
+  },
+  "by_subject_kind": {
+   "미술·기입": {
+    "n": 583,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.4,
+    "before_mae": 16.3
+   },
+   "미술·서술": {
+    "n": 1153,
+    "hit": 98.4,
+    "mae": 2.3,
+    "before_hit": 68.3,
+    "before_mae": 14.7
+   },
+   "교육학·논술": {
+    "n": 157,
+    "hit": 94.3,
+    "mae": 4.9,
+    "before_hit": 34.4,
+    "before_mae": 20.4
+   },
+   "영어·기입": {
+    "n": 630,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "영어·서술": {
+    "n": 1407,
+    "hit": 96.7,
+    "mae": 2.7,
+    "before_hit": 53.2,
+    "before_mae": 13.6
+   },
+   "국어·기입": {
+    "n": 522,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.5,
+    "before_mae": 16.2
+   },
+   "국어·서술": {
+    "n": 1150,
+    "hit": 97.1,
+    "mae": 2.7,
+    "before_hit": 54.6,
+    "before_mae": 16.7
+   },
+   "수학·기입": {
+    "n": 444,
+    "hit": 99.5,
+    "mae": 0.2,
+    "before_hit": 85.8,
+    "before_mae": 12.6
+   },
+   "수학·서술": {
+    "n": 1164,
+    "hit": 97,
+    "mae": 2.9,
+    "before_hit": 58,
+    "before_mae": 14.6
+   }
+  },
+  "worst": [
+   [
+    "imyong-math-2027-b",
+    7,
+    "drop2",
+    71.3,
+    6,
+    "0~12"
+   ],
+   [
+    "imyong-edu-2022",
+    "논술",
+    "off",
+    3,
+    65,
+    "58~73"
+   ],
+   [
+    "imyong-edu-2026",
+    "논술",
+    "off",
+    3,
+    54,
+    "47~64"
+   ],
+   [
+    "imyong-math-2022-a",
+    1,
+    "wordy",
+    100,
+    50,
+    "50~50"
+   ],
+   [
+    "imyong-math-2023-a",
+    4,
+    "multi",
+    50,
+    100,
+    "100~100"
+   ],
+   [
+    "imyong-eng-2017-b",
+    3,
+    "drop1",
+    47.5,
+    0,
+    "0~39"
+   ],
+   [
+    "imyong-eng-2017-b",
+    3,
+    "drop2",
+    47.5,
+    0,
+    "0~39"
+   ],
+   [
+    "imyong-eng-2020-b",
+    11,
+    "drop2",
+    47.5,
+    0,
+    "0~22"
+   ],
+   [
+    "imyong-eng-2023-b",
+    4,
+    "drop2",
+    47.5,
+    0,
+    "0~27"
+   ],
+   [
+    "imyong-eng-2024-b",
+    4,
+    "neg",
+    47.5,
+    95,
+    "87~100"
+   ],
+   [
+    "imyong-eng-2025-a",
+    7,
+    "drop2",
+    47.5,
+    0,
+    "0~28"
+   ],
+   [
+    "imyong-eng-2020-b",
+    10,
+    "drop1",
+    71.3,
+    24,
+    "17~32"
+   ],
+   [
+    "imyong-eng-2020-b",
+    10,
+    "drop2",
+    71.3,
+    24,
+    "17~32"
+   ],
+   [
+    "imyong-eng-2027-b",
+    8,
+    "drop1",
+    71.3,
+    24,
+    "17~54"
+   ],
+   [
+    "imyong-eng-2027-b",
+    8,
+    "drop2",
+    71.3,
+    24,
+    "17~54"
+   ],
+   [
+    "imyong-kor-2017-a",
+    13,
+    "drop2",
+    71.3,
+    24,
+    "17~40"
+   ],
+   [
+    "imyong-math-2027-a",
+    5,
+    "drop2",
+    71.3,
+    24,
+    "17~39"
+   ],
+   [
+    "imyong-eng-2017-a",
+    12,
+    "drop1",
+    95,
+    48,
+    "41~64"
+   ],
+   [
+    "imyong-eng-2021-b",
+    9,
+    "syn",
+    93,
+    48,
+    "41~68"
+   ],
+   [
+    "imyong-eng-2024-a",
+    7,
+    "syn",
+    93,
+    48,
+    "41~67"
+   ],
+   [
+    "imyong-math-2019-b",
+    8,
+    "off",
+    3,
+    48,
+    "41~58"
+   ],
+   [
+    "imyong-math-2022-a",
+    7,
+    "off",
+    3,
+    48,
+    "41~61"
+   ],
+   [
+    "imyong-math-2025-a",
+    11,
+    "off",
+    3,
+    48,
+    "41~54"
+   ],
+   [
+    "imyong-edu-2027",
+    "논술",
+    "off",
+    3,
+    39,
+    "32~53"
+   ],
+   [
+    "imyong-eng-2016-b",
+    8,
+    "off",
+    3,
+    38,
+    "32~55"
+   ],
+   [
+    "imyong-kor-2022-b",
+    6,
+    "drop1",
+    95,
+    60,
+    "53~73"
+   ],
+   [
+    "imyong-kor-2022-b",
+    6,
+    "drop2",
+    95,
+    60,
+    "53~73"
+   ],
+   [
+    "imyong-math-2018-b",
+    8,
+    "off",
+    3,
+    38,
+    "32~54"
+   ],
+   [
+    "imyong-kor-2022-a",
+    12,
+    "drop2",
+    95,
+    61,
+    "48~67"
+   ],
+   [
+    "imyong-math-2017-a",
+    14,
+    "off",
+    3,
+    35,
+    "28~53"
+   ],
+   [
+    "imyong-math-2024-a",
+    8,
+    "off",
+    3,
+    35,
+    "29~54"
+   ],
+   [
+    "imyong-kor-2017-b",
+    6,
+    "drop1",
+    95,
+    66,
+    "60~81"
+   ],
+   [
+    "imyong-art-2024-b",
+    6,
+    "drop2",
+    63.3,
+    36,
+    "30~59"
+   ],
+   [
+    "imyong-art-2015-b",
+    "논술 1",
+    "off",
+    3,
+    29,
+    "22~47"
+   ],
+   [
+    "imyong-edu-2025",
+    "논술",
+    "off",
+    3,
+    28,
+    "21~47"
+   ],
+   [
+    "imyong-eng-2019-a",
+    12,
+    "drop1",
+    95,
+    71,
+    "65~85"
+   ],
+   [
+    "imyong-eng-2023-b",
+    6,
+    "drop2",
+    95,
+    71,
+    "65~78"
+   ],
+   [
+    "imyong-eng-2027-b",
+    6,
+    "drop2",
+    95,
+    71,
+    "65~78"
+   ],
+   [
+    "imyong-kor-2016-b",
+    4,
+    "drop2",
+    95,
+    71,
+    "65~78"
+   ],
+   [
+    "imyong-kor-2021-b",
+    10,
+    "drop2",
+    95,
+    71,
+    "65~83"
+   ]
+  ]
+ }
+}
