@@ -31,7 +31,7 @@ var F={
  jm:['/ipsi/jeonmun-jeongsi-2027.html','전문대 정시','M3 9l9-5 9 5-9 5zM7 11.5V16c1.5 1.4 3.2 2 5 2s3.5-.6 5-2v-4.5M21 9v6',0,1],
  gc:['/ipsi/suneung-2027.html','수능 등급컷','M4 20V10M10 20V4M16 20v-7M22 20H2',0,1]
 };
-var ORD=CAT==='대입'?['js','md','jm','gc','cal','rnd','my','law','map','ox','nt','qa','rq','fx','st']:['cal','rnd','my','law','map','ox','nt','qa','rq','fx','st','js','md','jm','gc'];
+var ORD=CAT==='대입'?['js','md','jm','gc','cal','rnd','my','law','map','ox','nt','qa','rq','fx','st']:['cal','rnd','my','law','map','ox','nt','qa','rq','fx','st'];
 function isOn(u){if(!u)return false;var p=u.split('#')[0];return p===HERE&&(!/#/.test(u)||decodeURIComponent(location.hash)===('#'+u.split('#')[1]))}
 var grid='<div class="gs-grid">'+ORD.map(function(k){var f=F[k];var a=f[0]?'a href="'+f[0]+'"':'button type="button" data-soon="'+esc(f[3])+'"';
   return '<'+a+' class="gs-f'+(f[4]?' calc':'')+(isOn(f[0])?' on':'')+'">'+ico(f[2])+'<span>'+f[1]+'</span>'+(f[0]?'':'<em>준비 중</em>')+'</'+(f[0]?'a':'button')+'>'}).join('')+'</div>';

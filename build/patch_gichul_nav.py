@@ -129,6 +129,7 @@ if _NS:  # 대입 줄: 수능·9월·6월 모평 다음에 '논술' (대학 논�
     _dr = dict(ROWS)['대입']
     _dr.insert(min(3, len(_dr)), ('논술', '/ipsi/g/nonsul.html'))
 CSS = '''<style id="gxn-css">
+.hl-rv{opacity:1!important;transform:none!important}
 .gxn{margin:0 0 14px;border:1px solid #E1E3F2;border-radius:16px;background:#fff;overflow:hidden}
 .gxn-q{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #ECEEF8}
 .gxn-q b{flex:none;font-size:15px;color:#1B1E3A}.gxn-q b a{color:inherit;text-decoration:none}
