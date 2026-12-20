@@ -28,14 +28,14 @@ for dd, _, fs in os.walk(root):
         s = open(f, encoding='utf-8', errors='ignore').read()
         if 'http-equiv="refresh"' in s.lower() or '<head' not in s:
             continue
-        if u in keep or rel in keep or (u.startswith('/today/') and u not in drop):
+        if u in keep or rel in keep or u.startswith('/ipsi/g/') or (u.startswith('/today/') and u not in drop):  # 기출(/ipsi/g/)은 전부 검색에 남김 (2026-12-20 사용자 결정)
             kept += 1; continue
         s2 = ROB.sub('', s)
         s2 = re.sub(r'(<head[^>]*>)', r'\1<meta name="robots" content="noindex,follow"><meta name="hl-sim-hold" content="1">', s2, count=1)
         open(f, 'w', encoding='utf-8').write(s2); held += 1
 def keep_url(loc):
     p = loc[len(B):] if loc.startswith(B) else loc
-    return (p or '/') in keep or (p + 'index.html') in keep or (p.startswith('/today/') and p not in drop)
+    return (p or '/') in keep or (p + 'index.html') in keep or p.startswith('/ipsi/g/') or (p.startswith('/today/') and p not in drop)
 for fn in os.listdir(root):
     fp = os.path.join(root, fn)
     if fn.startswith('sitemap') and fn.endswith('.xml'):
