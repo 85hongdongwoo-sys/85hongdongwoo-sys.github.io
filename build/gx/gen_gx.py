@@ -118,7 +118,17 @@ for p in pages:
     if re.match(r'/ipsi/g/[^/]+/[^/]+\.html$', u):      # 회차 페이지만 '새로 올라온 기출'에
         NEW.append([t, u, ND[u], os.path.getmtime(p)])
 ND = {k: v for k, v in ND.items() if k in TITLES}
-NEW.sort(key=lambda x: (x[2], x[3]), reverse=True)
+# 최근 시험 위주(2026-12-20 사용자 요청): 시험(slug)마다 가장 최근 회차 1개만, 시험 연도 → 올라온 날 순
+def _yr(u):
+    m = re.search(r'/(\d{4})\.html$', u)
+    return int(m.group(1)) if m else 0
+_best = {}
+for x in NEW:
+    sl = x[1].split('/')[3]
+    sl = 'nonsul' if sl.startswith('nonsul-') else re.sub(r'-(?:\d+|yebi)$', '', sl)   # 논술 40개 대학·고1/고2 회차는 한 묶음
+    if sl not in _best or (_yr(x[1]), x[2]) > (_yr(_best[sl][1]), _best[sl][2]):
+        _best[sl] = x
+NEW = sorted(_best.values(), key=lambda x: (_yr(x[1]), x[2], x[3]), reverse=True)
 NEW = [x[:3] for x in NEW]
 wj(ND_P, ND, 0)
 wj(os.path.join(GX, 'titles.json'), TITLES)
