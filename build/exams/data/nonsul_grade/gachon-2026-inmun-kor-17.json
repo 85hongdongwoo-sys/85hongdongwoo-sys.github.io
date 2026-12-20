@@ -1,0 +1,90 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 읍내를 발음",
+   "max": 20
+  },
+  {
+   "name": "② 벽지에의 변동",
+   "max": 20
+  },
+  {
+   "name": "③ 법학과의 변동",
+   "max": 20
+  },
+  {
+   "name": "④ 법학과 발음",
+   "max": 40
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 읍내를 발음",
+   "pts": 20,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "음내를"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 벽지에의 변동",
+   "pts": 20,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "된소리되기"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 법학과의 변동",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "거센소리되기"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ 법학과 발음",
+   "pts": 40,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "버팍꽈"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 음내를\n② 된소리되기\n③ 거센소리되기\n④ 버팍꽈"
+  }
+ ]
+}

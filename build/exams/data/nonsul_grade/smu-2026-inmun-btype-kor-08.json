@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "①-1 ㉠",
+   "max": 22
+  },
+  {
+   "name": "①-2 수정: 영업소",
+   "max": 28
+  },
+  {
+   "name": "②-1 ㉣",
+   "max": 22
+  },
+  {
+   "name": "②-2 수정: 허브 터미널",
+   "max": 28
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "id": "k1",
+   "rub": 0,
+   "label": "①-1 불일치 기호",
+   "pts": 22,
+   "marker": [
+    "①-1"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉠"
+   ]
+  },
+  {
+   "id": "k2",
+   "rub": 1,
+   "label": "①-2 고쳐 쓰기",
+   "pts": 28,
+   "marker": [
+    "①-2"
+   ],
+   "kind": "text",
+   "keys": [
+    "영업소"
+   ]
+  },
+  {
+   "id": "k3",
+   "rub": 2,
+   "label": "②-1 불일치 기호",
+   "pts": 22,
+   "marker": [
+    "②-1"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉣"
+   ]
+  },
+  {
+   "id": "k4",
+   "rub": 3,
+   "label": "②-2 고쳐 쓰기",
+   "pts": 28,
+   "marker": [
+    "②-2"
+   ],
+   "kind": "text",
+   "keys": [
+    "허브 터미널",
+    "허브터미널"
+   ]
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "①-1 ㉠ / ①-2 영업소\n②-1 ㉣ / ②-2 허브 터미널"
+  }
+ ]
+}

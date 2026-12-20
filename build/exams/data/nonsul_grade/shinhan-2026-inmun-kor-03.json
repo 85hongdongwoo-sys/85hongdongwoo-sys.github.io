@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 지불 용의 가격",
+   "max": 20
+  },
+  {
+   "name": "② 소비자 잉여",
+   "max": 20
+  },
+  {
+   "name": "③ 1,000원",
+   "max": 20
+  },
+  {
+   "name": "④·⑤ 포그가 얻은 비금전적 이득",
+   "max": 40
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 지불 용의 가격",
+   "pts": 20,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "지불 용의 가격"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 소비자 잉여",
+   "pts": 20,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "소비자 잉여"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 1,000원",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "1,000원"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④·⑤ 포그가 얻은 비금전적 이득",
+   "pts": 40,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "체험",
+    "아우다 부인과 결혼"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 지불 용의 가격\n② 소비자 잉여\n③ 1,000원\n④ 체험\n⑤ 아우다 부인과 결혼"
+  }
+ ]
+}

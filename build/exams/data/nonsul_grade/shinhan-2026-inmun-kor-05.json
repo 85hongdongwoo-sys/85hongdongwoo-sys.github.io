@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "'삶' 그룹(①②③)",
+   "max": 50
+  },
+  {
+   "name": "'꿈' 그룹(④⑤⑥)",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "'삶' 그룹(①②③)",
+   "pts": 50,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉡"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "'꿈' 그룹(④⑤⑥)",
+   "pts": 50,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉠"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① ㉡\n② ㉦\n③ ㉧\n④ ㉠\n⑤ ㉢\n⑥ ㉥"
+  }
+ ]
+}

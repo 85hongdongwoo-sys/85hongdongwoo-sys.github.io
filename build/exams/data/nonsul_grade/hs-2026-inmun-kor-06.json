@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 전이",
+   "max": 50
+  },
+  {
+   "name": "② 존재론적 변화",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 전이",
+   "pts": 50,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "전이"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 존재론적 변화",
+   "pts": 50,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "존재론적 변화"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 전이\n② 존재론적 변화"
+  }
+ ]
+}

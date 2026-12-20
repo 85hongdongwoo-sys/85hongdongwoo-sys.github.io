@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 거래 발생일",
+   "max": 40
+  },
+  {
+   "name": "② 현금 지출일",
+   "max": 40
+  },
+  {
+   "name": "③ 현금주의 장부",
+   "max": 20
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 거래 발생일",
+   "pts": 40,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "6월 5일"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 현금 지출일",
+   "pts": 40,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "6월 15일"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 현금주의 장부",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "A"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 6월 5일\n② 6월 15일\n③ A"
+  }
+ ]
+}

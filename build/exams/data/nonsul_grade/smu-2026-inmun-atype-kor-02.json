@@ -1,0 +1,95 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 첨가",
+   "max": 26
+  },
+  {
+   "name": "② 탈락",
+   "max": 24
+  },
+  {
+   "name": "③ 탈락",
+   "max": 24
+  },
+  {
+   "name": "④ 교체",
+   "max": 26
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 첨가",
+   "pts": 26,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "첨가"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 탈락",
+   "pts": 24,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "탈락",
+    "ㅏ"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 탈락",
+   "pts": 24,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "탈락",
+    "ㅡ"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ 교체",
+   "pts": 26,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "교체",
+    "ㅣ",
+    "ㅕ"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 첨가\n② 탈락\n③ 탈락\n④ 교체"
+  }
+ ]
+}

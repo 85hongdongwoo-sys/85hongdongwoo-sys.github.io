@@ -165,8 +165,29 @@ def _exam(u):
 EXAMS = {'nonsul-' + s: _exam(U[s]) for s in ORDER}
 
 
+def _grade(i):
+    """규칙 채점 데이터(build/exams/data/nonsul_grade/<id>.json — nonsul_grade_build.js 가 만듦, src:hand 는 손 데이터)"""
+    f = os.path.join(DATA, 'nonsul_grade', i + '.json')
+    if not os.path.exists(f):
+        return None
+    g = json.load(open(f, encoding='utf-8'))
+    g.pop('notes', None)
+    return g
+
+
 def pub(r):
-    """풀기 창·첨삭 워커용 공개 데이터 (워커가 읽는 필드: prompt, passages, limit, rubric, key_points/model, univ, year, track)"""
+    """풀기 창·첨삭 워커용 공개 데이터 (워커가 읽는 필드: prompt, passages, limit, rubric, key_points/model, univ, year, track) + grade(규칙 채점)"""
+    d = _pub(r)
+    g = _grade(r['id'])
+    if g:
+        for l in g.get('levels') or []:
+            if l.get('text') == d.get('model'):
+                l['text'] = '@model'
+        d['grade'] = g
+    return d
+
+
+def _pub(r):
     return dict(id=r['id'], univ=r['univ'], univ_slug=r['univ_slug'], year=r['year'], track=r['track'], session=r['session'], label=r['label'],
                 prompt=r['prompt'], passages=r['passages'], limit=r['limit'], target=r['target'], minutes=r['minutes'], points=r['points'],
                 rubric=r['rubric'], key_points=r['key_points'], checklist=r['checklist'], common_mistakes=r['common_mistakes'], model=r['model'],

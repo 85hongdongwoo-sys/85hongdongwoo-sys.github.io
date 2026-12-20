@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 19항(어간+-이 부사)",
+   "max": 30
+  },
+  {
+   "name": "② 20항(명사+-이)",
+   "max": 20
+  },
+  {
+   "name": "③ 25항(-하다 어근+-이)",
+   "max": 30
+  },
+  {
+   "name": "④ 25항(부사+-이)",
+   "max": 20
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 19항(어간+-이 부사)",
+   "pts": 30,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "많이",
+    "많다"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 20항(명사+-이)",
+   "pts": 20,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "낱낱이"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 25항(-하다 어근+-이)",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "깨끗이"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ 25항(부사+-이)",
+   "pts": 20,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "더욱이"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 많이\n② 낱낱이\n③ 깨끗이\n④ 더욱이"
+  }
+ ]
+}

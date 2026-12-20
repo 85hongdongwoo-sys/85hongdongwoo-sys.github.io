@@ -1,0 +1,108 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 장애(테이블)",
+   "max": 22
+  },
+  {
+   "name": "② 중지(자전거)",
+   "max": 22
+  },
+  {
+   "name": "③ 불능(헤드폰)",
+   "max": 22
+  },
+  {
+   "name": "④ 자전거",
+   "max": 17
+  },
+  {
+   "name": "⑤ 테이블",
+   "max": 17
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 장애(테이블)",
+   "pts": 22,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "장애"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 중지(자전거)",
+   "pts": 22,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "중지"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 불능(헤드폰)",
+   "pts": 22,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "불능"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ 자전거",
+   "pts": 17,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "자전거"
+   ],
+   "id": "k4"
+  },
+  {
+   "rub": 4,
+   "label": "⑤ 테이블",
+   "pts": 17,
+   "marker": [
+    "⑤"
+   ],
+   "kind": "text",
+   "keys": [
+    "테이블"
+   ],
+   "id": "k5"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 장애\n② 중지\n③ 불능\n④ 자전거\n⑤ 테이블"
+  }
+ ]
+}

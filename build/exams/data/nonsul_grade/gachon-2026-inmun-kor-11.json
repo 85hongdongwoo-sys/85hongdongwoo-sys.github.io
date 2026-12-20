@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 출발 점",
+   "max": 60
+  },
+  {
+   "name": "② 도착 점",
+   "max": 20
+  },
+  {
+   "name": "③ 공전 주기",
+   "max": 20
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 출발 점",
+   "pts": 60,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "p"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 도착 점",
+   "pts": 20,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "q"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 공전 주기",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "num",
+   "keys": [
+    "4"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① p\n② q\n③ 4"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "㉠ 정답",
+   "max": 50
+  },
+  {
+   "name": "㉡ 정답",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "㉠ 정답",
+   "pts": 50,
+   "marker": [
+    "㉠"
+   ],
+   "kind": "text",
+   "keys": [
+    "보여지는 나"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "㉡ 정답",
+   "pts": 50,
+   "marker": [
+    "㉡"
+   ],
+   "kind": "text",
+   "keys": [
+    "바라보는 나"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "㉠: 보여지는 나\n㉡: 바라보는 나\n(근거) [A]에서 ‘나’는 자신을 남에게 보이는 ‘보여지는 나’와 그런 자신을 지켜보는 내면의 ‘바라보는 나’로 나누어 이별의 고통을 다스린다."
+  }
+ ]
+}

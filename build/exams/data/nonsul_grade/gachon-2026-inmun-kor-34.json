@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① ㉡에 효과적인 검사",
+   "max": 50
+  },
+  {
+   "name": "② ㉢에 적절한 검사",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① ㉡에 효과적인 검사",
+   "pts": 50,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "타인 평정 검사"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② ㉢에 적절한 검사",
+   "pts": 50,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "투사 검사"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 타인 평정 검사\n② 투사 검사"
+  }
+ ]
+}

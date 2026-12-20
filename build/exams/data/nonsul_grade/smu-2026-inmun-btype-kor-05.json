@@ -1,0 +1,77 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① ⓑ",
+   "max": 32
+  },
+  {
+   "name": "② ⓓ",
+   "max": 34
+  },
+  {
+   "name": "③ ⓕ",
+   "max": 34
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① ⓑ",
+   "pts": 32,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "ⓑ",
+    "황혼에 정녕 돌아오소"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② ⓓ",
+   "pts": 34,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "ⓓ",
+    "밤은 어이 쉽게 가노"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ ⓕ",
+   "pts": 34,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "ⓕ",
+    "우는 눈물 받아 내면 배도 타고 가련마는"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① ⓑ\n② ⓓ\n③ ⓕ"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① (가)의 인위적 조작 소재",
+   "max": 40
+  },
+  {
+   "name": "② (나)의 대응 소재",
+   "max": 30
+  },
+  {
+   "name": "③ 자연 본연의 아름다움",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① (가)의 인위적 조작 소재",
+   "pts": 40,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "꼬마전구",
+    "꼬마전구(들)",
+    "꼬마전구들"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② (나)의 대응 소재",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "철사"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 자연 본연의 아름다움",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "봉선화"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 꼬마전구\n② 철사\n③ 봉선화"
+  }
+ ]
+}

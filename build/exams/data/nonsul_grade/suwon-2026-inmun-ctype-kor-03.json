@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "㉠ 정답",
+   "max": 34
+  },
+  {
+   "name": "㉡ 정답",
+   "max": 33
+  },
+  {
+   "name": "㉢ 정답",
+   "max": 33
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "㉠ 정답",
+   "pts": 34,
+   "marker": [
+    "㉠"
+   ],
+   "kind": "text",
+   "keys": [
+    "긴장"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "㉡ 정답",
+   "pts": 33,
+   "marker": [
+    "㉡"
+   ],
+   "kind": "text",
+   "keys": [
+    "유추"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "㉢ 정답",
+   "pts": 33,
+   "marker": [
+    "㉢"
+   ],
+   "kind": "text",
+   "keys": [
+    "혼성체"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "㉠: 긴장\n㉡: 유추\n㉢: 혼성체\n(근거) 은유는 객체와 성질 사이의 긴장으로 이루어지고, 감상자는 유추를 활용해 그 의미를 파악하는 과정에서 아름다움을 느끼며, 연극성을 통해 작품과 감상자가 융합한 혼성체가 미학의 대상이 된다."
+  }
+ ]
+}
