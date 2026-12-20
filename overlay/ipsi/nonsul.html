@@ -55,6 +55,33 @@ button{font:inherit}
 .ps{font-size:14.5px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;color:#2A2D45}
 .note{margin:0;font-size:13px;color:#4D5480}
 .notice{background:#F4F2FC;border-color:#DCD6F2;font-size:13.5px;color:#463E7A}
+/* 문제지 PDF 보기 (pdf.js) + 문제지 위 필기 (답안지 펜과 같은 도구·설정 omrink_cfg) */
+.pv-bar{position:sticky;top:-12px;z-index:6;display:flex;align-items:center;gap:6px;margin:-12px -6px 8px -14px;padding:6px 6px 6px 14px;background:#F3F4FA;border-bottom:1px solid #E1E3F2;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.pv-bar::-webkit-scrollbar{display:none}
+.pv-bar .sb{height:30px;padding:0 10px;flex:none}
+.pv-g{flex:none;display:inline-flex;align-items:center;height:32px;border:1px solid #D6D8E5;border-radius:16px;background:#fff;overflow:hidden}
+.pv-g button{height:30px;min-width:30px;padding:0 8px;border:0;background:#fff;color:#3E4260;font-size:13px;cursor:pointer}.pv-g button:hover{background:#F1F2F8}
+.pv-g span{min-width:44px;padding:0 2px;text-align:center;font-size:12.5px;color:#2B2E5A;font-variant-numeric:tabular-nums}
+#pk-bar{flex:none;display:inline-flex;align-items:center;gap:2px;padding:2px 4px;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(16,24,48,.14)}
+#pk-bar button{position:relative;width:44px;height:40px;min-height:40px;padding:2px 0 0;border:0;border-radius:9px;background:#fff;color:#4A4E6A;font:inherit;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+#pk-bar .ib-l{font-style:normal;font-size:9.5px;line-height:1;color:#6E7290;white-space:nowrap;letter-spacing:-.3px}
+#pk-bar button svg{width:16px;height:16px}#pk-bar button:hover{background:#F4F5F9}
+#pk-bar button.on{background:#ECEDF4;box-shadow:inset 0 0 0 1.5px #8A8EAE}#pk-bar button.on .ib-l{color:#3E4260;font-weight:700}
+#pk-bar .ib-dot{width:11px;height:11px;border-radius:50%;background:var(--c,#1B1E3A)}#pk-bar .ib-sq{width:12px;height:12px;border-radius:3px;background:var(--c,#FFD400);opacity:.8}
+#pk-bar .ib-ul{width:14px;height:0;border-bottom:3px solid var(--c,#D12A4A)}
+#pk-bar .ib-w{position:absolute;right:-2px;top:-3px;bottom:auto;color:#6E7290;min-width:14px;font-size:9px;font-style:normal;line-height:13px;background:#fff;border:1px solid #C9CDE6;border-radius:6px;padding:0 2px;text-align:center}
+#pk-bar .ink-sep{width:24px;height:1px;background:#D3D6EC;margin:2px 0}
+#pk-bar button{flex:none;width:40px;height:36px;min-height:36px}#pk-bar .ib-w{display:none}#pk-bar .ink-sep{flex:none;width:1px;height:22px;margin:0 2px}
+#pages{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pgw{position:relative;flex:none;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(20,24,60,.14);overflow:hidden}
+.pgw>canvas{position:absolute;left:0;top:0;display:block}
+.pgw .pk{pointer-events:none}
+.pk-on .pgw .pk{pointer-events:auto;touch-action:none;cursor:crosshair}.pk-tx .pgw .pk{cursor:text}
+.pgw .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A8EAE;font-size:13px}
+.pgw .pno{position:absolute;right:6px;bottom:4px;z-index:2;font-size:11px;color:#6A6F90;background:rgba(255,255,255,.9);border-radius:6px;padding:0 5px;pointer-events:none}
+.pgw .ink-t{max-width:80%}
+.pv-msg{margin:0 0 10px}.pv-msg a{color:#4F4FC4}
+@media(max-width:899px){.pv-bar{top:-10px;margin:-10px -10px 8px;padding:5px 10px}}
 .atb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
 .seg{display:inline-flex;border:1px solid #D6D8E5;border-radius:16px;overflow:hidden}.seg button{height:32px;padding:0 12px;border:0;background:#F4F5F9;color:#3E4260;font-size:13px;font-weight:500;cursor:pointer}.seg button.on{background:#5E6286;color:#fff}
 .cnt{margin-left:auto;font-size:12.5px;color:#4D5480;font-variant-numeric:tabular-nums}.cnt b{font-weight:600;color:#2B2E5A}.cnt .ok{color:#2F7A5F}.cnt .over{color:#B4234A}
@@ -174,11 +201,21 @@ details.md .in{padding:0 16px 14px}
 </header>
 <div class="split" id="split">
 <section class="qp" id="qp" aria-label="문제지">
+  <div class="pv-bar" id="pv-bar" role="toolbar" aria-label="문제지 보기">
+    <span class="pv-g" id="pv-pgs"><button type="button" id="pv-prev" aria-label="앞쪽">‹</button><span id="pv-n" aria-live="polite">1쪽</span><button type="button" id="pv-next" aria-label="다음 쪽">›</button></span>
+
+    <div id="pk-bar" role="toolbar" aria-label="문제지 필기 도구"><button type="button" data-t="view" title="보기·넘기기"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 013 0V12m0-1V4.5a1.5 1.5 0 013 0V12m0-.5V6.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L3.6 15a1.5 1.5 0 012.5-1.7L8 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em class="ib-l">보기</em></button><button type="button" data-t="tx" title="메모(글상자)"><b style="font-size:14px;font-weight:600">T</b><em class="ib-l">메모</em></button><button type="button" data-t="pen" class="on" title="펜"><i class="ib-dot"></i><small class="ib-w"></small><em class="ib-l">펜</em></button><button type="button" data-t="pen2" title="빨간 펜"><i class="ib-dot"></i><small class="ib-w"></small><em class="ib-l">빨간펜</em></button><button type="button" data-t="ul" title="밑줄"><i class="ib-ul"></i><small class="ib-w"></small><em class="ib-l">밑줄</em></button><button type="button" data-t="hl" title="형광펜"><i class="ib-sq"></i><small class="ib-w"></small><em class="ib-l">형광펜</em></button><button type="button" data-t="er" title="지우개"><svg viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H6l-3-3 9-9 3-2zM9 9l6 6M6 18h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><small class="ib-w"></small><em class="ib-l">지우개</em></button><i class="ink-sep"></i><button type="button" id="pk-undo" title="되돌리기 (Ctrl+Z)">↶<em class="ib-l">취소</em></button><button type="button" id="pk-redo" title="다시 하기 (Ctrl+Y)">↷<em class="ib-l">다시</em></button><button type="button" id="pk-clear" title="문제지 필기 모두 지우기" style="color:#A9646E"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><em class="ib-l">다 지우기</em></button></div>
+    <span class="pv-g" id="pv-zs"><button type="button" id="pv-zo" aria-label="작게 보기">−</button><span id="pv-zv">100%</span><button type="button" id="pv-zi" aria-label="크게 보기">+</button><button type="button" id="pv-fit">폭 맞춤</button></span>
+    <button type="button" class="sb" id="pv-txt">글자로 보기</button><a class="sb" id="pv-open" href="#" target="_blank" rel="noopener">새 창</a>
+  </div>
+  <div id="pv-view"><div class="bx pv-msg" id="pv-msg" hidden></div><div id="pages" aria-label="대학 문제지 PDF"></div></div>
+  <div id="tx-view" hidden><div class="bx pv-msg" id="tx-msg" hidden></div>
   <div class="bx"><p class="lb">논제</p><div class="pr" id="q-pr"></div><p class="meta" id="q-meta"></p>
     <div class="row"><a class="sb" id="q-pdf" href="#" target="_blank" rel="noopener">원문 PDF 열기</a><button type="button" class="sb" id="q-pre">예시 답안 먼저 보기</button></div></div>
   <div class="bx notice" id="q-notice" hidden></div>
   <div class="bx" id="q-pre-box" hidden><p class="lb">예시 답안<small style="font-weight:400;color:#5A5D78;margin-left:6px">대학 공식 답안 아님</small></p><div class="model" id="q-model"></div></div>
   <div class="bx" id="q-pass-box"><p class="lb">제시문 <small>· PDF에서 옮긴 글이라 표·그림·수식은 원문 PDF로 보세요</small></p><div class="ps" id="q-ps"></div></div>
+</div>
 </section>
 <div class="gut" id="gut" role="separator" tabindex="0" aria-label="문제지와 답안지 크기 조절 (화살표 키로도 조절)"><i></i></div>
 <section class="ap" id="ap" aria-label="답안지">
@@ -256,10 +293,70 @@ applyLay();
 var gd=null;
 gut.addEventListener('pointerdown',function(e){e.preventDefault();gd=1;gut.classList.add('on');try{gut.setPointerCapture(e.pointerId)}catch(_){}});
 gut.addEventListener('pointermove',function(e){if(!gd)return;var r=split.getBoundingClientRect();if(WIDE.matches)lay.lw=clamp((e.clientX-r.left)/r.width*100,25,75);else lay.th=clamp((e.clientY-r.top)/r.height*100,15,80);applyLay()});
-function gEnd(){if(!gd)return;gd=null;gut.classList.remove('on');ls('ns:lay2',lay)}
+function gEnd(){if(!gd)return;gd=null;gut.classList.remove('on');ls('ns:lay2',lay);pvRe()}
 gut.addEventListener('pointerup',gEnd);gut.addEventListener('pointercancel',gEnd);
 gut.addEventListener('dblclick',function(){lay.lw=46;lay.th=40;applyLay();ls('ns:lay2',lay)});
 gut.addEventListener('keydown',function(e){var d={ArrowLeft:-3,ArrowUp:-3,ArrowRight:3,ArrowDown:3}[e.key];if(!d)return;e.preventDefault();if(WIDE.matches)lay.lw=clamp(lay.lw+d,25,75);else lay.th=clamp(lay.th+d,15,80);applyLay();ls('ns:lay2',lay)});
+
+/* ---------- 문제지: 대학 문제지 PDF 원본 (pdf.js, 사이트 자체 /assets/vendor/pdfjs) ---------- */
+var PDF=null,PZ=clamp(+ls('ns:pz')||1,0.6,3),PW=0,PR=1.414,pvT=null,pvTxt=!!ls('ns:pvtxt'),PG=1,PK=null,pkHist=[],pkRedo=[],ptool='view',pcur=null;
+function pvRe(){clearTimeout(pvT);pvT=setTimeout(pvDraw,160)}
+function pvMode(t,keep){pvTxt=t;if(!keep)ls('ns:pvtxt',t?1:null);$('pv-view').hidden=t;$('tx-view').hidden=!t;$('pv-txt').textContent=t?'문제지 PDF로 보기':'글자로 보기';
+ ['pv-prev','pv-next','pv-zo','pv-zi','pv-fit'].forEach(function(i){$(i).disabled=!PDF});['pk-bar','pv-pgs','pv-zs'].forEach(function(i){$(i).style.display=t?'none':''});$('qp').scrollTop=0;if(!t&&PDF){PW=0;pvRe()}}
+$('pv-txt').onclick=function(){if(pvTxt&&!PDF){$('tx-msg').hidden=true;pvTxt=false;ls('ns:pvtxt',null);pvInit();return}pvMode(!pvTxt)};
+function pkLoad(){PK=ls('ns:pk:'+ID);if(!PK||typeof PK!=='object'||!PK.p)PK={p:{}}}
+function pkSave(){clearTimeout(pkSave.t);pkSave.t=setTimeout(function(){ls('ns:pk:'+ID,PK)},400)}
+function pkPg(n){return PK.p[n]||(PK.p[n]={s:[],x:[]})}
+function pvDraw(){if(!PDF||pvTxt)return;var box=$('pages'),qp=$('qp'),cw=Math.max(200,qp.clientWidth-(WIDE.matches?24:22));
+ var keep=qp.scrollTop,W=Math.round(cw*PZ),first=!PW;PW=W;box.innerHTML='';$('pv-zv').textContent=Math.round(PZ*100)+'%';
+ var dpr=Math.min(2.5,window.devicePixelRatio||1),H=Math.round(W*PR);
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);paint(e.target)}})},{root:qp,rootMargin:'800px 0px'}):null;
+ for(var i=1;i<=PDF.numPages;i++){var w=document.createElement('div');w.className='pgw';w.dataset.p=i;w.style.width=W+'px';w.style.height=H+'px';w.innerHTML='<span class="ph">'+i+'쪽 불러오는 중…</span><span class="pno">'+i+' / '+PDF.numPages+'</span>';box.appendChild(w);if(io)io.observe(w);else paint(w)}
+ function paint(w){var n=+w.dataset.p;PDF.getPage(n).then(function(pg){var v=pg.getViewport({scale:1}),hh=Math.round(W*v.height/v.width),vp=pg.getViewport({scale:W/v.width*dpr});w.style.height=hh+'px';
+  var c=document.createElement('canvas');c.className='pg';c.width=Math.round(vp.width);c.height=Math.round(vp.height);c.style.width=W+'px';c.style.height=hh+'px';c.setAttribute('aria-label','문제지 '+n+'쪽');
+  return pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(function(){var ph=w.querySelector('.ph');if(ph)ph.remove();w.insertBefore(c,w.firstChild);pkLayer(w,n,W,hh,dpr)})}).catch(function(){var ph=w.querySelector('.ph');if(ph)ph.textContent=n+'쪽을 그리지 못했어요'})}
+ if(first){var t=$('pages').querySelector('[data-p="'+clamp(PG,1,PDF.numPages)+'"]');if(t)qp.scrollTop=Math.max(0,t.offsetTop-46)}else qp.scrollTop=keep;pvNo()}
+/* 문제지 위 필기: 쪽마다 따로 저장(ns:pk:<문항>), 좌표는 쪽 폭 1000 기준 */
+function pkLayer(w,n,W,H,dpr){var c=document.createElement('canvas');c.className='pk';c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.width=W+'px';c.style.height=H+'px';w.appendChild(c);w._k=W/1000;w._c=c;w._d=dpr;pkRedraw(w);pkTexts(w);
+ c.addEventListener('pointerdown',function(e){if(ptool==='view'||e.button>0)return;e.preventDefault();var q=pkPos(w,e),P=pkPg(n);
+  if(ptool==='tx'){var t={x:q[0],y:q[1],c:CFG.pen.c,v:''};P.x.push(t);pkHist.push({n:n,k:'t',o:t});pkRedo=[];pkAddT(w,t,true);pkSave();return}
+  try{c.setPointerCapture(e.pointerId)}catch(_){}
+  if(ptool==='er'){pcur={w:w,n:n,er:1,gone:[]};pkErase(pcur,q);return}
+  var cf=CFG[ptool];pcur={w:w,n:n,o:{c:cf.c,w:cf.w,h:ptool==='hl'?1:0,u:ptool==='ul'?1:0,p:[q]}};P.s.push(pcur.o);pkHist.push({n:n,k:'s',o:pcur.o});pkRedo=[];pkRedraw(w)});
+ c.addEventListener('pointermove',function(e){if(!pcur||pcur.w!==w)return;e.preventDefault();var ev=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!ev.length)ev=[e];
+  ev.forEach(function(x){var q=pkPos(w,x);if(pcur.er){pkErase(pcur,q);return}var o=pcur.o;if(o.u){o.p=[o.p[0],[q[0],o.p[0][1]]];return}var l=o.p[o.p.length-1];if(Math.abs(l[0]-q[0])+Math.abs(l[1]-q[1])>0.8)o.p.push(q)});if(!pcur.er)pkRedraw(w)});
+ function upP(){if(!pcur)return;if(pcur.er&&pcur.gone.length){pkHist.push({n:pcur.n,k:'e',o:pcur.gone});pkRedo=[]}pcur=null;pkSave()}
+ c.addEventListener('pointerup',upP);c.addEventListener('pointercancel',upP);c.addEventListener('lostpointercapture',upP)}
+function pkPos(w,e){var r=w._c.getBoundingClientRect(),k=w._k;return[Math.round(clamp(e.clientX-r.left,0,r.width)/k*10)/10,Math.round(clamp(e.clientY-r.top,0,r.height)/k*10)/10]}
+function pkDraw1(g,o,k){g.save();g.globalAlpha=o.h?.35:1;g.strokeStyle=o.c;g.lineWidth=Math.max(1,o.w*k*1.6);g.lineCap=o.h?'butt':'round';g.lineJoin='round';g.beginPath();o.p.forEach(function(q,i){i?g.lineTo(q[0]*k,q[1]*k):g.moveTo(q[0]*k,q[1]*k)});if(o.p.length===1)g.lineTo(o.p[0][0]*k+.1,o.p[0][1]*k);g.stroke();g.restore()}
+function pkRedraw(w){if(!w._c)return;var g=w._c.getContext('2d'),k=w._k*w._d;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w._c.width,w._c.height);pkPg(+w.dataset.p).s.forEach(function(o){pkDraw1(g,o,k)})}
+function pkErase(cur,q){var P=pkPg(cur.n),rx=CFG.er.w*1.2,ry=rx*0.75,gone=[];P.s=P.s.filter(function(o){var hit=o.p.some(function(r){return Math.abs(r[0]-q[0])<rx&&Math.abs(r[1]-q[1])<ry});if(hit)gone.push(o);return!hit});if(gone.length){cur.gone=cur.gone.concat(gone);pkRedraw(cur.w)}}
+function pkTexts(w){w.querySelectorAll('.ink-t').forEach(function(e){e.remove()});pkPg(+w.dataset.p).x.forEach(function(t){pkAddT(w,t)})}
+function pkAddT(w,t,focus){var n=+w.dataset.p,e=document.createElement('div'),k=w._k;e.className='ink-t';e.contentEditable='true';e.style.left=(t.x*k)+'px';e.style.top=(t.y*k)+'px';e.style.color=t.c;e.style.fontSize=clamp(Math.round(26*k),11,20)+'px';e.textContent=t.v||'';
+ e.addEventListener('input',function(){t.v=e.textContent;pkSave()});e.addEventListener('blur',function(){if(!e.textContent.trim()){var P=pkPg(n),i=P.x.indexOf(t);if(i>=0)P.x.splice(i,1);e.remove();pkSave()}});
+ e.addEventListener('pointerdown',function(ev){ev.stopPropagation()});w.appendChild(e);if(focus)setTimeout(function(){e.focus()},0)}
+function pkW(n){return $('pages').querySelector('.pgw[data-p="'+n+'"]')}
+function pkRe(n){var w=pkW(n);if(w){pkRedraw(w);pkTexts(w)}}
+$('pk-undo').onclick=function(){var h=pkHist.pop();if(!h)return;var P=pkPg(h.n);if(h.k==='e')P.s=P.s.concat(h.o);else{var a=h.k==='s'?P.s:P.x,i=a.indexOf(h.o);if(i>=0)a.splice(i,1)}pkRedo.push(h);pkRe(h.n);pkSave()};
+$('pk-redo').onclick=function(){var h=pkRedo.pop();if(!h)return;var P=pkPg(h.n);if(h.k==='e')P.s=P.s.filter(function(o){return h.o.indexOf(o)<0});else(h.k==='s'?P.s:P.x).push(h.o);pkHist.push(h);pkRe(h.n);pkSave()};
+$('pk-clear').onclick=function(){var any=Object.keys(PK.p).some(function(n){return PK.p[n].s.length||PK.p[n].x.length});if(!any||!confirm('문제지에 쓴 필기를 모두 지울까요?'))return;PK={p:{}};pkHist=[];pkRedo=[];ls('ns:pk:'+ID,null);$('pages').querySelectorAll('.pgw').forEach(function(w){pkRedraw(w);pkTexts(w)})};
+function pkTool(t){ptool=t;var v=$('pv-view');v.classList.toggle('pk-on',t!=='view');v.classList.toggle('pk-tx',t==='tx');$('pk-bar').querySelectorAll('[data-t]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)})}
+function pkBarInit(){if(pkBarInit.on)return;pkBarInit.on=1;$('pk-bar').querySelectorAll('[data-t]').forEach(function(b){var t=b.getAttribute('data-t');if(CFG[t]){if(CFG[t].c)b.style.setProperty('--c',CFG[t].c);var wv=b.querySelector('.ib-w');if(wv)wv.textContent=CFG[t].w}b.addEventListener('click',function(){pkTool(t)})});pkTool('view')}
+/* 쪽 번호·이동·확대 */
+function pvNo(){if(!PDF)return;var qp=$('qp'),y=qp.scrollTop+60,best=1;$('pages').querySelectorAll('.pgw').forEach(function(w){if(w.offsetTop<=y)best=+w.dataset.p});PG=best;$('pv-n').textContent=best+' / '+PDF.numPages+'쪽'}
+$('qp').addEventListener('scroll',function(){if(!pvTxt)pvNo()},{passive:true});
+function pvGo(n){if(!PDF)return;n=clamp(n,1,PDF.numPages);var w=pkW(n);if(w)$('qp').scrollTo({top:Math.max(0,w.offsetTop-46),behavior:'smooth'})}
+$('pv-prev').onclick=function(){pvGo(PG-1)};$('pv-next').onclick=function(){pvGo(PG+1)};
+function pvZoom(z){var qp=$('qp'),ratio=qp.scrollHeight?qp.scrollTop/qp.scrollHeight:0;PZ=clamp(Math.round(z*100)/100,0.6,3);ls('ns:pz',PZ);pvDraw();qp.scrollTop=ratio*qp.scrollHeight}
+$('pv-zi').onclick=function(){pvZoom(PZ+0.25)};$('pv-zo').onclick=function(){pvZoom(PZ-0.25)};$('pv-fit').onclick=function(){pvZoom(1)};
+var pvLW=0;window.addEventListener('resize',function(){var w=$('qp').clientWidth;if(Math.abs(w-pvLW)>24){pvLW=w;pvRe()}});
+function pvFail(){PDF=null;$('tx-msg').hidden=false;$('tx-msg').innerHTML='<p class="note">문제지 PDF를 이 창에 띄우지 못해서 글자로 옮긴 문제를 보여 드려요. <a href="'+esc(pvURL())+'" target="_blank" rel="noopener">원문 PDF 새 창으로 열기</a></p>';pvMode(true,1)}
+/* pdf.js: 사이트 자체 파일(/assets/vendor/pdfjs) → 없으면 omr.html 과 같은 cdnjs 3.11.174 */
+function pdfLib(){return import('/assets/vendor/pdfjs/pdf.min.mjs').then(function(L){L.GlobalWorkerOptions.workerSrc='/assets/vendor/pdfjs/pdf.worker.min.mjs';return L},function(){return new Promise(function(res,rej){var P='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',sc=document.createElement('script');sc.src=P+'pdf.min.js';sc.onload=function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=P+'pdf.worker.min.js';res(window.pdfjsLib)}catch(e){rej(e)}};sc.onerror=rej;document.head.appendChild(sc)})})}
+function pvURL(){return D.pdf+(D.page>1?'#page='+D.page:'')}
+function pvInit(){pkLoad();pkBarInit();PG=+D.page||1;$('pv-open').href=pvURL();pvMode(pvTxt);if(!D.pdf){pvFail();return}
+ $('pages').innerHTML='<div class="bx"><p class="note"><span class="spin"></span>대학 문제지 PDF를 불러오는 중…</p></div>';
+ pdfLib().then(function(L){return L.getDocument({url:D.pdf}).promise}).then(function(p){PDF=p;['pv-prev','pv-next','pv-zo','pv-zi','pv-fit'].forEach(function(i){$(i).disabled=false});return p.getPage(1).then(function(pg){var v=pg.getViewport({scale:1});PR=v.height/v.width})}).then(function(){if(!pvTxt)pvDraw()}).catch(pvFail)}
 /* ---------- 타이머 ---------- */
 var run=false,tick=null,ended=false;
 function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),x=s%60;return(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
@@ -538,7 +635,7 @@ fetch('/ipsi/nonsul/data/'+ID+'.json').then(function(r){if(!r.ok)throw 0;return 
  document.title=d.univ+' '+d.year+'학년도 논술 '+d.label+' 답안 쓰기 | 홍라이프 도구';
  $('t1').textContent=d.univ+' '+d.year+'학년도 논술';$('t2').textContent=d.label+(d.limit?' · '+d.limit:'');
  $('q-pr').textContent=d.prompt;$('q-meta').textContent=[d.limit?'글자 수 '+d.limit:'',d.points&&d.points!=='None'?'배점 '+d.points+'점':'','예상 '+d.minutes+'분'].filter(Boolean).join(' · ');
- $('q-pdf').href=d.pdf+(d.page>1?'#page='+d.page:'');
+ $('q-pdf').href=d.pdf+(d.page>1?'#page='+d.page:'');pvInit();
  if(d.notice){$('q-notice').hidden=false;$('q-notice').textContent='참고: '+d.notice}
  if(d.passages)$('q-ps').textContent=d.passages;else $('q-pass-box').hidden=true;
  $('model').textContent=d.model||'';$('kp').innerHTML=li(d.key_points);$('cm').innerHTML=li(d.common_mistakes);if(d.intent)$('it').textContent=d.intent;else $('it-box').hidden=true;
