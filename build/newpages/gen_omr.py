@@ -214,5 +214,15 @@ P = dict(slug='omr', url='/ipsi/omr.html', sec=('시험·공부', '/ipsi/'), cru
        ('몇 문항까지 되나요?', '1~200문항까지 설정할 수 있어서 공무원 100문항 같은 큰 시험도 한 번에 풀 수 있어요.')],
   src='<li>도구: 홍라이프 도구 자체 제작 OMR 채점기 (2026-11-28)</li>')
 
+# 임베드(기출 페이지에서 '바로 풀기')로 열 때 사이트 머리글·설명이 잠깐 보였다 사라지지 않게, <head> 맨 앞에서 미리 숨김 (2026-12-20)
+EARLY = '<script>if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add("omr-embed");</script>'
+
+
 if __name__ == '__main__':
-    print('wrote', G.page(P))
+    out = G.page(P)
+    print('wrote', out)
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'overlay', 'ipsi', 'omr.html')
+    if os.path.exists(fp):
+        s = open(fp, encoding='utf-8').read()
+        if EARLY not in s:
+            open(fp, 'w', encoding='utf-8').write(s.replace('<head>', '<head>' + EARLY, 1))
