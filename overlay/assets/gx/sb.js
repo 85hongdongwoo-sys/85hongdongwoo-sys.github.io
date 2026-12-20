@@ -35,7 +35,8 @@ var ORD=['cal','law','ox','nt','qa','rq','fx','st','js','md','jm','gc'];  // 모
 function isOn(u){if(!u)return false;var p=u.split('#')[0];return p===HERE&&(!/#/.test(u)||decodeURIComponent(location.hash)===('#'+u.split('#')[1]))}
 var grid='<div class="gs-grid">'+ORD.map(function(k){var f=F[k];var a=f[0]?'a href="'+f[0]+'"':'button type="button" data-soon="'+esc(f[3])+'"';
   return '<'+a+' class="gs-f'+(f[4]?' calc':'')+(isOn(f[0])?' on':'')+'">'+ico(f[2])+'<span>'+f[1]+'</span>'+(f[0]?'':'<em>준비 중</em>')+'</'+(f[0]?'a':'button')+'>'}).join('')+'</div>';
-if(C)C.innerHTML=ORD.filter(function(k){return F[k][0]}).map(function(k){var f=F[k];return '<a href="'+f[0]+'"'+(isOn(f[0])?' class="on"':'')+'>'+ico(f[2],15)+f[1]+'</a>'}).join('');
+var MORD=['cal','js'].concat(ORD.filter(function(k){return k!=='cal'&&k!=='js'}));  // 휴대폰 칩 줄: 정시 계산기를 2번째로 (2026-12-20)
+if(C)C.innerHTML=MORD.filter(function(k){return F[k][0]}).map(function(k){var f=F[k];return '<a href="'+f[0]+'"'+(isOn(f[0])?' class="on"':'')+'>'+ico(f[2],15)+f[1]+'</a>'}).join('');
 var LTAB=CAT==='대입'?'대입':CAT==='자격증'?'자격증':'공무원';
 A.innerHTML='<div class="gs-box gs-vis" hidden><div><small>현재</small><b data-v="now"></b></div><div><small>오늘</small><b data-v="today"></b></div><div><small>어제</small><b data-v="yday"></b></div></div>'+
  '<div class="gs-box"><div class="gs-acc"><button type="button" data-acc="apply">원서접수 <i>+</i></button><button type="button" data-acc="local">지방청 <i>+</i></button><button type="button" data-acc="rel">관련 주소 <i>+</i></button></div>'+
