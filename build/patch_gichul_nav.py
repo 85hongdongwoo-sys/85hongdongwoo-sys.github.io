@@ -147,10 +147,24 @@ ROWS = [
            or [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/')]),
 ]
 # 임용 줄: 과목별 아래, 대입 위 (2026-12-20 사용자 결정 — 목차 순서 연도별·공무원·자격증·과목별·임용·대입)
-_imr = [(n, '/ipsi/g/%s.html' % sl) for sl, n, _, _ in _IMS[:5] if os.path.exists(os.path.join(_HERE, '..', 'overlay', 'ipsi', 'g', sl + '.html'))]
-if _imr:  # 과목이 많아 줄에는 5과목 + 초등 + '전체 과목 ▸'(임용 전체 목록 /ipsi/g/imyong.html)
-    _imr += [(n, '/ipsi/g/%s.html' % sl) for sl, n, _, _ in _IMS if sl == 'imyong-cho' and os.path.exists(os.path.join(_HERE, '..', 'overlay', 'ipsi', 'g', sl + '.html'))]
-    ROWS.insert([k for k, _ in ROWS].index('대입'), ('임용', _imr + [('전체 과목 ▸', '/ipsi/g/imyong.html'), ('선발·경쟁률', '/ipsi/imyong.html')]))
+_IMG = [('공통', ['imyong-edu']), ('국·영·수', ['imyong-kor', 'imyong-eng', 'imyong-math']),
+        ('사회', ['imyong-soc', 'imyong-hist', 'imyong-geo', 'imyong-ethics', 'imyong-csoc']),
+        ('과학', ['imyong-phys', 'imyong-chem', 'imyong-bio', 'imyong-earth', 'imyong-csci', 'imyong-env']),
+        ('예체능', ['imyong-art', 'imyong-music', 'imyong-pe', 'imyong-drama']),
+        ('외국어·한문', ['imyong-jpn', 'imyong-chn', 'imyong-ger', 'imyong-fra', 'imyong-spa', 'imyong-rus', 'imyong-arab', 'imyong-hanmun']),
+        ('기술·가정·정보', ['imyong-techhome', 'imyong-tech', 'imyong-home', 'imyong-info']),
+        ('비교과', ['imyong-health', 'imyong-nutr', 'imyong-lib', 'imyong-counsel']),
+        ('초등·유치원·특수', ['imyong-cho', 'imyong-yu', 'imyong-special', 'imyong-sp-cho', 'imyong-sp-yu'])]
+_IMN = {sl: n for sl, n, _, _ in _IMS if os.path.exists(os.path.join(_HERE, '..', 'overlay', 'ipsi', 'g', sl + '.html'))}
+_used = {x for _, g in _IMG for x in g}
+_IMG.insert(-1, ('전문교과', sorted([sl for sl in _IMN if sl not in _used], key=lambda x: _IMN[x])))
+_imr = []
+for _g, _ss in _IMG:  # 임용 줄: 과목 묶음 이름(작은 글씨) + 그 묶음 과목 전부 (2026-12-20 '임용 과목별로 정리해 전체')
+    _it = [(_IMN[x], '/ipsi/g/%s.html' % x) for x in _ss if x in _IMN]
+    if _it:
+        _imr += [(_g, None)] + _it
+if _imr:
+    ROWS.insert([k for k, _ in ROWS].index('대입'), ('임용', _imr + [('전체', None), ('전체 과목 목록', '/ipsi/g/imyong.html'), ('선발·경쟁률', '/ipsi/imyong.html')]))
 if _NS:  # 대입 줄: 수능·9월·6월 모평 다음에 '논술' (대학 논술 기출 목록)
     _dr = dict(ROWS)['대입']
     _dr.insert(min(3, len(_dr)), ('논술', '/ipsi/g/nonsul.html'))
@@ -168,6 +182,8 @@ CSS = '''<style id="gxn-css">
 .gxn-s a.on{color:#4A4FB8;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .gxn-c{flex:none;width:26px;height:26px;border:1px solid #C9CDE6;border-radius:6px;background:#fff;font:inherit;font-size:13px;color:#2B2E5A;cursor:pointer;padding:0}.gxn-c.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}
 .gxn-r[data-cho] .gxn-s{gap:8px 12px;align-items:center}.gxn-c+a{margin-left:6px}
+.gxn-g{flex:none;font-style:normal;font-size:11.5px;color:#5A5FA8;background:#EEF0FB;border-radius:6px;padding:2px 7px;align-self:center;white-space:nowrap}.gxn-s .gxn-g~a{}
+@media(min-width:700px){.gxn-s .gxn-g:not(:first-child){margin-left:6px}}
 .gxn-res{display:none;padding:4px 12px 8px}.gxn-res a{display:block;padding:8px 0;border-top:1px dashed #D3D6EC;color:#1B1E3A;text-decoration:none;font-size:14px}
 .gxn-res p{margin:8px 0;font-size:13px;color:#4D5480}
 @media(min-width:700px){.gxn-s{flex-wrap:wrap;row-gap:4px;-webkit-mask-image:none;mask-image:none;overflow:visible;padding-right:0}}
@@ -187,9 +203,9 @@ CHO = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'
 def nav(cur):
     rows = ''.join('<div class="gxn-r"%s><b>%s</b><div class="gxn-s">%s%s</div></div>' % (
         ' data-cho="1"' if lab == '과목별' else '', lab,
-        ''.join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == cur else '', t) for t, u in items),
+        ''.join(('<i class="gxn-g">%s</i>' % t) if u is None else '<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == cur else '', t) for t, u in items),
         ''.join('<button type="button" class="gxn-c" data-c="%s">%s</button>' % (c, c) for c in CHO) if lab == '과목별' else '') for lab, items in ROWS)
-    data = json.dumps([[r['title'], r['url']] for r in ROUNDS + MORE] + [[t, u] for _, it in ROWS for t, u in it], ensure_ascii=False)
+    data = json.dumps([[r['title'], r['url']] for r in ROUNDS + MORE] + [[t, u] for _, it in ROWS for t, u in it if u], ensure_ascii=False)
     return ('<nav class="gxn" id="gxn" aria-label="기출 찾기"><div class="gxn-q"><b><a href="/ipsi/">📚 기출</a></b>'
             '<input class="gxn-in" type="search" placeholder="기출·과목 검색 (예: 9급 국어, 소방, 한능검)" aria-label="기출 검색"></div>'
             '<div class="gxn-res" aria-live="polite"></div>%s</nav>'
