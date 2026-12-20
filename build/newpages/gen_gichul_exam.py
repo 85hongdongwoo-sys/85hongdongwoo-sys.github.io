@@ -92,6 +92,8 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
     script = S.TOOL[1].replace("s*25+q-1", "s*(+p.getAttribute('data-per')||25)+q-1").replace("CIR='①②③④'", "CIR='①②③④⑤'").replace("'정답 <b>'+CIR[a-1]+'</b>'", "'정답 <b>'+(CIR[a-1]||a)+'</b>'")
     script += '<script>document.querySelectorAll(".gx-ssel").forEach(function(sl){sl.addEventListener("change",function(){var p=sl.closest(".gx-map");if(!sl.value)return;p.querySelectorAll(".gx-st").forEach(function(b){b.classList.remove("on")});p.querySelectorAll(".gx-grid").forEach(function(g){g.hidden=g.dataset.s!==sl.value})})})</script>'
     full_btn = ('<a class="gx-full sg-solve" href="%s" data-href="%s">▶ 일반행정 5과목 한 번에 · 100문항 · 100분</a>' % (html.escape(full), html.escape(full))) if full else ''
+    if EXAMS[ESLUG].get('imyong') and not _GM.objective(ESLUG, y):  # 임용 서술형·서답형 회차: 행마다 ▶ 답안 쓰기 (gichul_exams_imyong.py)
+        return _GM.build(ESLUG, y, S, S.VOTE, style, script, None)
     if EXAMS[ESLUG].get('nonsul'):  # 대학 논술: 행마다 ▶ 답안 쓰기, 문항 지도 대신 논제·채점 기준 요약 (gichul_exams_nonsul.py)
         return _GN.build(ESLUG, y, S, S.VOTE, style, script)
     tool = ('<section class="card tool" id="tool">' + style +
@@ -258,6 +260,12 @@ except ImportError:
 try:
     import gichul_exams_hanneung as _GH
     EXAMS.update(_GH.EXAMS)
+except ImportError:
+    pass
+# 교원임용(중등) 1차 — imyong-edu·kor·eng·math·art. 서술형 회차는 ▶ 답안 쓰기(imyong-dap.html) (2026-12-20)
+try:
+    import gichul_exams_imyong as _GM
+    EXAMS.update(_GM.EXAMS)
 except ImportError:
     pass
 # 대학 수시 논술(2026학년도 인문·사회) — 대학마다 slug 'nonsul-<대학>' (2026-12-20)

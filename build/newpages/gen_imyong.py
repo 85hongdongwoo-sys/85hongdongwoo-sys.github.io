@@ -40,12 +40,15 @@ P = dict(slug='imyong', url='/ipsi/imyong.html', sec=('입시·시험', '/ipsi/'
   lead='중등·초등 교원임용 연도별 선발인원 추이, 올해 지역 변화, 1차 필기 합격선과 경쟁률을 공식 자료 기준으로 모았어요. 지역·과목별 합격선은 공식 공개처로 바로 연결해요.',
   desc='공립 중등·초등 교원임용 선발인원 연도별 추이(2024~2027), 2027학년도 지역별 변화, 1차 필기 합격선 공개 규정과 경쟁률 구조를 교육부·시도교육청 공식 자료로 정리했어요. 지역별·과목별 합격선은 교직원 채용시스템에서 확인하는 법을 안내해요.',
   tool=TOOL, rel=('<section class="card rel"><h2>함께 보면 좋은 시험 정보</h2><ul>'
+    '<li><a href="/ipsi/g/imyong-edu.html"><b>임용 교육학 기출</b><span>교육학 논술 2014~2027 답안 쓰기·예시 답안</span></a></li>'
+    '<li><a href="/ipsi/g/imyong-kor.html"><b>임용 국어·영어·수학·미술 기출</b><span>전공 A·B 문제지, 답안 제출 → 채점</span></a></li>'
     '<li><a href="/ipsi/hanneung.html"><b>한국사능력검정 기출·급수</b><span>임용 응시자격(한능검)도 여기서</span></a></li>'
     '<li><a href="/ipsi/gong9.html"><b>공무원 9급 기출문제</b><span>국가직·지방직 공식 기출</span></a></li>'
     '<li><a href="/ipsi/suneung-2027.html"><b>2027 수능 등급컷·백분위</b></a></li>'
     '<li><a href="/calendar/exam-schedule.html"><b>자격증 시험일정 달력</b><span>원서접수·시험일 한눈에</span></a></li></ul></section>'),
   body=[
-    ('임용 기출문제 받기 (교육학·전공 PDF)', '<p>중등·초등 교원임용 1차 기출문제와 정답은 <b>한국교육과정평가원(평가원)</b>이 공식으로 공개해요. 교육학(공통)과 전공 과목별로 <b>문제·정답·해설 PDF</b>를 무료로 받을 수 있어요.</p>'
+    ('임용 기출문제 받기 (교육학·전공 PDF)', '<p><b>홍라이프 임용 기출</b>: 평가원 문제지를 학년도별로 모아 <a href="/ipsi/g/imyong-edu.html">교육학</a>·<a href="/ipsi/g/imyong-kor.html">국어</a>·<a href="/ipsi/g/imyong-eng.html">영어</a>·<a href="/ipsi/g/imyong-math.html">수학</a>·<a href="/ipsi/g/imyong-art.html">미술</a> 기출 페이지에 올렸어요. 서술형 회차는 답안을 써서 답안 제출을 누르면 기입형 채점·예상 점수·예시 답안이 바로 나오고, 옛 객관식 회차는 공식 정답으로 바로 채점돼요.</p>'
+     '<p>중등·초등 교원임용 1차 기출문제와 정답은 <b>한국교육과정평가원(평가원)</b>이 공식으로 공개해요. 교육학(공통)과 전공 과목별로 <b>문제·정답·해설 PDF</b>를 무료로 받을 수 있어요.</p>'
      '<p><a class="btn dl" href="https://www.kice.re.kr/boardCnts/list.do?boardID=1500212&amp;m=030306&amp;s=kice" target="_blank" rel="noopener">평가원 중등임용 기출문제 게시판 ↗</a></p>'
      '<ul><li><b>받는 법</b>: 게시판에서 <b>학년도</b>(2001~2026)와 <b>과목</b>(교육학·국어·수학·영어·전공 등), <b>유형</b>(문제/정답/해설)을 골라 PDF를 내려받아요.</li>'
      '<li><b>교육학(공통)</b>은 전 과목 응시자가 함께 보는 1교시 논술이라 먼저 챙기면 좋아요. 2·3교시 전공 A·B는 본인 표시과목만 받으면 돼요.</li>'
