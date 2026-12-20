@@ -60,3 +60,6 @@ html.cx-w .cx-fold:not(.open)>*:not(.cx-fh){display:none!important}
 .cx-fh{display:none}
 html.cx-w .dock,html.cx-w #hl-dock{display:none!important}
 .gx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B1E3A;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60}
+
+/* 사이드바: 다른 카테고리로 가는 칸 */
+.cx-hubs>b{display:block;font-size:13px;margin:0 0 6px;color:#1B1E3A}.cx-hubs div{display:flex;flex-wrap:wrap;gap:6px}.cx-hubs a{font-size:12.5px;padding:5px 10px;border:1px solid #C9CDE6;border-radius:14px;color:#2E3148;text-decoration:none;background:#fff}.cx-hubs a.on{background:#ECEDFC;border-color:#AEB3E6;font-weight:700;color:#3A3C92}

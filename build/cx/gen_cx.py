@@ -8,7 +8,7 @@ import hashlib, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from cats import CATS, NEW_NAMES  # noqa: E402
+from cats import CATS, NEW_NAMES, HUBS  # noqa: E402
 
 mode, root = sys.argv[1], sys.argv[2]
 B = 'https://honglife.co.kr'
@@ -53,25 +53,43 @@ def label(title):
 
 
 def tools_of(cat):
-    """그 카테고리 폴더 안 실제 도구 페이지(이동 페이지·목록 페이지 제외)"""
-    out = []
-    for d, label in cat['dirs'].items():
+    """그 카테고리 페이지(이동 페이지·목록 페이지 제외). 다른 폴더에서 빌려 오는 것(extra)·빼는 것(exclude) 반영"""
+    out, seen = [], set(cat.get('exclude', []))
+    def add(u, label):
+        if u in seen:
+            return
+        s = read(u)
+        if not s or 'http-equiv="refresh"' in s.lower() or '<title>' not in s:
+            return
+        title, desc, h1 = meta(s)
+        seen.add(u)
+        out.append({'u': u, 'c': cat.get('override', {}).get(u, label), 'title': title, 'desc': desc})
+    dirs = list(cat['dirs'].items()) + list(cat.get('subdirs', {}).items())
+    for d, label in dirs:
         base = os.path.join(root, d)
         if not os.path.isdir(base):
             continue
         for fn in sorted(os.listdir(base)):
-            if not fn.endswith('.html') or fn == 'index.html':
-                continue
-            u = '/%s/%s' % (d, fn)
-            s = read(u)
-            if not s or 'http-equiv="refresh"' in s.lower() or 'id="tool"' not in s:
-                continue
-            title, desc, h1 = meta(s)
-            out.append({'u': u, 'c': cat['override'].get(u, label), 'title': title, 'desc': desc})
-    if os.path.isfile(fpath('/shorts/')):
+            if fn.endswith('.html') and fn != 'index.html':
+                add('/%s/%s' % (d, fn), label)
+    for u, label in cat.get('extra', []):
+        add(u, label)
+    if cat['key'] == 'office' and os.path.isfile(fpath('/shorts/')):
         title, desc, _ = meta(read('/shorts/'))
+        seen.add('/shorts/')
         out.append({'u': '/shorts/', 'c': '디자인', 'title': '쇼츠 만들기 (영상 → 세로 쇼츠, 자동 자막)', 'desc': desc})
     return out
+
+
+def auto_rows(cat, tools):
+    """분류 줄을 따로 정하지 않은 카테고리: 분류마다 앞쪽 도구 10개"""
+    rows = []
+    for f in cat['filters']:
+        us = [t['u'] for t in tools if t['c'] == f]
+        us.sort(key=lambda u: (0 if u in APPS else 1, u))
+        if us:
+            rows.append((f, [(None, us[:10])]))
+    return rows
 
 
 def name_of(t):
@@ -104,6 +122,20 @@ BASES = {
  'pen': '<path d="M12 40l4-12 18-18 8 8-18 18z" fill="#fff"/><path d="M12 40l4-12 8 8z" fill="C1"/>',
  'cube': '<path d="M26 8l16 9v18l-16 9-16-9V17z" fill="#fff"/><path d="M26 26l16-9M26 26v18M26 26L10 17" stroke="C1" stroke-width="2" fill="none"/>',
  'cal': _r(10, 12, 32, 30, 4) + _r(10, 12, 32, 8, 4, 'C1') + _p('M18 8v8M34 8v8', 3),
+ 'heart': '<path d="M26 44S8 33 8 20a9 9 0 0 1 18-4 9 9 0 0 1 18 4c0 13-18 24-18 24z" fill="#fff"/>' + _p('M14 25h7l3-6 5 11 3-5h7', 2.4).replace('#fff', 'C1'),
+ 'law': _p('M26 10v30M12 16h28M10 28l4-12 4 12M34 28l4-12 4 12', 2.8) + _r(18, 40, 16, 4, 2),
+ 'clock': '<circle cx="26" cy="27" r="16" fill="#fff"/>' + _p('M26 27V18M26 27l7 4', 3).replace('#fff', 'C1'),
+ 'game': _r(8, 16, 36, 22, 10) + _p('M16 27h8M20 23v8', 2.6).replace('#fff', 'C1') + '<circle cx="33" cy="25" r="2.4" fill="C1"/><circle cx="37" cy="30" r="2.4" fill="C1"/>',
+ 'brain': '<path d="M20 12a8 8 0 0 0-8 8 7 7 0 0 0 0 12 8 8 0 0 0 8 8h12a8 8 0 0 0 8-8 7 7 0 0 0 0-12 8 8 0 0 0-8-8z" fill="#fff"/>' + _p('M26 13v27M19 22h7M26 30h7', 2.2).replace('#fff', 'C1'),
+ 'moon': '<path d="M31 10a16 16 0 1 0 12 25A13 13 0 0 1 31 10z" fill="#fff"/><circle cx="38" cy="14" r="2" fill="#fff"/>',
+ 'car': '<path d="M8 30l5-11h26l5 11v8H8z" fill="#fff"/><circle cx="16" cy="38" r="4" fill="C1"/><circle cx="36" cy="38" r="4" fill="C1"/>',
+ 'pin': '<path d="M26 8c-8 0-13 6-13 13 0 10 13 23 13 23s13-13 13-23c0-7-5-13-13-13z" fill="#fff"/><circle cx="26" cy="21" r="5" fill="C1"/>',
+ 'ai': '<path d="M24 8l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/><path d="M38 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" opacity=".8"/>',
+ 'code': _p('M18 16l-9 10 9 10M34 16l9 10-9 10M29 12l-6 28', 3),
+ 'globe': '<circle cx="26" cy="26" r="16" fill="#fff"/>' + _p('M10 26h32M26 10c-6 6-6 26 0 32M26 10c6 6 6 26 0 32', 2).replace('#fff', 'C1'),
+ 'chip': _r(14, 14, 24, 24, 4) + _r(20, 20, 12, 12, 2, 'C1') + _p('M19 8v6M26 8v6M33 8v6M19 38v6M26 38v6M33 38v6M8 19h6M8 26h6M8 33h6M38 19h6M38 26h6M38 33h6', 2),
+ 'book': '<path d="M10 12h13a5 5 0 0 1 5 5v25a4 4 0 0 0-4-4H10z" fill="#fff"/><path d="M42 12H31a5 5 0 0 0-5 5v25a4 4 0 0 1 4-4h12z" fill="#fff" opacity=".8"/>',
+ 'home': '<path d="M26 9l18 15v20H8V24z" fill="#fff"/>' + _r(21, 30, 10, 14, 1, 'C1'),
 }
 MARKS = [('합치|합하|이어 붙|모으', '+'), ('나누|분할|쪼개|자르|자름', '÷'), ('압축|용량|줄이', '↓'), ('풀기|해제|꺼내|추출|뽑', '↑'), ('변환|바꾸|→|에서', '→'),
  ('잠금|암호', '■'), ('서명|도장', '서'), ('삭제|지우|제거', '×'), ('회전|돌리|뒤집', '↻'), ('여백|크기|규격|맞추', '□'), ('찾|검색|비교', '?'),
@@ -113,7 +145,15 @@ _used = set()
 def auto_logo(u, title, h):
     d = u.split('/')[1]
     t = title
-    base = ('hwp' if 'HWP' in t or '한글 파일' in t else 'pdf' if d == 'pdf' else 'sheet' if d in ('excel', 'sheet') else
+    DIRB = {'calendar': 'cal', 'medical': 'heart', 'legal': 'law', 'test': 'brain', 'game': 'game', 'games': 'game', 'saju': 'moon', 'car': 'car', 'drive': 'pin', 'trip': 'pin',
+            'ai': 'ai', 'dev': 'code', 'net': 'globe', 'driver': 'chip', 'study': 'book', 'life': 'home'}
+    if re.search('타이머|시계|알람|뽀모도로', t):
+        b0 = 'clock'
+    elif re.search('퍼즐|게임|지뢰|스도쿠|오목|체스|2048|스네이크|빙고|미로|주사위|사다리|룰렛|로또|뽑기', t):
+        b0 = 'game'
+    else:
+        b0 = DIRB.get(d)
+    base = b0 or ('hwp' if 'HWP' in t or '한글 파일' in t else 'pdf' if d == 'pdf' else 'sheet' if d in ('excel', 'sheet') else
             'vid' if re.search('영상|동영상|비디오|GIF|움짤|쇼츠', t) else 'aud' if re.search('오디오|MP3|소리|음성|음량|노래|녹음|BPM|코드|튜너|메트로놈|MIDI|드럼|피아노|기타', t) else
             'zip' if re.search('ZIP|압축|7z|RAR|TAR|GZ', t) else 'qr' if d == 'qr' or 'QR' in t or '바코드' in t else 'chart' if re.search('차트|그래프', t) else
             'img' if d == 'image' or re.search('사진|이미지|PNG|JPG|WEBP', t) else 'txt' if d == 'text' else 'gov' if d == 'gov' else 'shop' if d == 'shop' else
@@ -173,7 +213,7 @@ def build_json(cat, tools):
     for t in tools:
         same.setdefault(t['c'], []).append([t['u'], nm[t['u']]])
     j = {'key': cat['key'], 'url': cat['url'], 'name': cat['name'], 'grid': cat['grid'], 'acc': cat['acc'], 'month': cat['month'],
-         'chips': cat['chips'], 'bundles': bundles, 'recent': rg, 'cats': {t['u']: t['c'] for t in tools}, 'same': same}
+         'chips': cat['chips'], 'bundles': bundles, 'recent': rg, 'cats': {t['u']: t['c'] for t in tools}, 'same': same, 'hubs': HUBS}
     os.makedirs(os.path.join(root, 'assets', 'cx'), exist_ok=True)
     open(os.path.join(root, 'assets', 'cx', cat['key'] + '.json'), 'w', encoding='utf-8').write(json.dumps(j, ensure_ascii=False, separators=(',', ':')))
 
@@ -210,7 +250,7 @@ def heads(V):
 def nav_html(cat, by):
     """기출처럼 맨 위 전체 폭: 검색칸 + 분류 줄 (<nav> 라 유사도 검사 본문에 안 들어감)"""
     rows = ''
-    for rname, groups in cat['rows']:
+    for rname, groups in (cat.get('rows') or auto_rows(cat, list(by.values()))):
         items = ''
         for g, us in groups:
             links = ''.join('<a href="%s">%s</a>' % (u, E(label(by[u]['title']))) for u in us if u in by)
@@ -263,7 +303,7 @@ def hub(cat):
     tail = '\n' + (fm.group(0) if fm else '') + '\n' + '\n'.join(keep) + '\n<script src="/assets/cx/cx.js?v=%s" defer></script>\n</body>\n</html>\n' % V
     by = {t['u']: t for t in tools}
     pri = {}
-    for _, groups in cat['rows']:
+    for _, groups in (cat.get('rows') or auto_rows(cat, tools)):
         for _, us in groups:
             for u in us:
                 pri.setdefault(u, len(pri))
@@ -334,5 +374,34 @@ def inject(cat):
     print('cx inject:', cat['key'], n, 'pages')
 
 
-for c in CATS:
-    (hub if mode == 'hub' else inject)(c)
+MENU = {'/excel/': '/office/?f=엑셀', '/sheet/': '/office/?f=엑셀', '/doc/': '/office/?f=양식', '/pdf/': '/office/?f=PDF',
+        '/image/': '/office/?f=이미지', '/design/': '/office/?f=디자인'}
+
+
+def menu():
+    """위 메뉴(brandbar)의 문서·PDF·엑셀·이미지·디자인 → 새 카테고리 화면의 해당 분류. 메뉴 글자는 그대로"""
+    n = 0
+    for dp, _, fs in os.walk(root):
+        if os.sep + 'assets' in dp:
+            continue
+        for f in fs:
+            if not f.endswith('.html'):
+                continue
+            p = os.path.join(dp, f)
+            s = open(p, encoding='utf-8', errors='ignore').read()
+            i = s.find('<div class="brandbar">')
+            j = s.find('</nav>', i) if i >= 0 else -1
+            if j < 0:
+                continue
+            nav = s[i:j]
+            new = re.sub(r'<a href="(/excel/|/sheet/|/doc/|/pdf/|/image/|/design/)"', lambda m: '<a href="%s"' % MENU[m.group(1)], nav)
+            if new != nav:
+                open(p, 'w', encoding='utf-8').write(s[:i] + new + s[j:]); n += 1
+    print('cx menu:', n, 'pages')
+
+
+if mode == 'menu':
+    menu()
+else:
+    for c in CATS:
+        (hub if mode == 'hub' else inject)(c)

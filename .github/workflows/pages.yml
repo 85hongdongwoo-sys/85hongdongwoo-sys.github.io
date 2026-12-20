@@ -106,7 +106,7 @@ jobs:
         run: python3 build/patch_ipsi_hub.py _site || true
       - name: 기출 공통 틀 (검색줄·분류 6줄·연도별 목록)
         run: python3 build/patch_gichul_nav.py _site || true
-      - name: 카테고리 첫 화면 (기출과 같은 틀) — 문서·파일·디자인 /office/ (2026-12-20)
+      - name: 카테고리 첫 화면 (기출과 같은 틀) — /office/ /living/ /cartrip/ /learn/ /aidev/ /fun/ (2026-12-21)
         run: python3 build/cx/gen_cx.py hub _site || true
       - name: 미대 판독기 — 비어 있던 학과 2026 결과·이유 채우기
         run: python3 build/patch_midae_fill.py _site || true
@@ -123,7 +123,9 @@ jobs:
       - name: 도구 페이지 본문 보강 (build/deep2/p) (2026-12-15)
         run: python3 build/deep2/inject.py _site
       - name: 카테고리 도구 페이지에 칩 줄·사이드바·새 창(?w=1) 준비 (2026-12-20)
-        run: python3 build/cx/gen_cx.py inject _site || true
+        run: |
+          python3 build/cx/gen_cx.py inject _site || true
+          python3 build/cx/gen_cx.py menu _site || true   # 위 메뉴 문서·PDF·엑셀·이미지·디자인 → /office/ 분류
       - name: 첫 화면 줄이기 — 분류 카드 모음 (2026-12-15)
         run: python3 build/patch_home_slim.py _site
       - name: RSS 새로 쓰기 (사이트맵 최근 수정 150쪽, 네이버 수집용)
