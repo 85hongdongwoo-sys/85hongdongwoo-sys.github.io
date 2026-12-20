@@ -49,7 +49,8 @@ def build(y, row, ans, subs_all, date, sizes, bks=None):
     NQ = lambda s: len(_TK(ans[s])) or int(_AX('n', s, 0))
     one = {s: omr(pdf(s), NQ(s), ans[s], _fx('%d %s %s' % (y, ENAME, s), EXAMS[ESLUG], y), '%s-%d-%s' % (ESLUG, y, HID(s)), _AX('secs', s), _AX('c', s), _AX('t', s), _AX('sa', s), _AX('pts', s)) for s in subs}
     full = None
-    if all(s in ans for s in ILHAENG):
+    # 5과목 한 파일(ilhaeng.pdf)이 우리 저장소에 실제로 있을 때만 버튼 (없으면 404 → 빼기, 2026-12-20)
+    if all(s in ans for s in ILHAENG) and (not os.path.isdir('/home/claude' + BASE) or os.path.exists('/home/claude%s/%d/ilhaeng.pdf' % (BASE, y))):
         full = omr('%s/%d/ilhaeng.pdf' % (BASE, y), 100, ''.join(ans[s] for s in ILHAENG), '%d %s 일반행정 5과목' % (y, ENAME), '%s-%d-ilhaeng' % (ESLUG, y),
                    '|'.join('%s:20' % s for s in ILHAENG))
     go = lambda u, t='▶ 바로 풀기': '<a class="gx-omr sg-solve" href="%s" data-href="%s">%s</a>' % (html.escape(u), html.escape(u), t)
