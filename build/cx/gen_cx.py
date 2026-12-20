@@ -207,6 +207,21 @@ def heads(V):
     return ('<link rel="stylesheet" href="/assets/gx/gx.css?v=%s"><link rel="stylesheet" href="/assets/cx/cx.css?v=%s">' % (gx_v(), V))
 
 
+def nav_html(cat, by):
+    """기출처럼 맨 위 전체 폭: 검색칸 + 분류 줄 (<nav> 라 유사도 검사 본문에 안 들어감)"""
+    rows = ''
+    for rname, groups in cat['rows']:
+        items = ''
+        for g, us in groups:
+            links = ''.join('<a href="%s">%s</a>' % (u, E(label(by[u]['title']))) for u in us if u in by)
+            if links:
+                items += ('<i class="gxn-g">%s</i>' % E(g) if g else '') + links
+        if items:
+            rows += '<div class="gxn-r"><b>%s</b><div class="gxn-s">%s</div></div>' % (E(rname), items)
+    return ('<nav class="gxn" id="cxn" aria-label="%s 분류"><div class="gxn-q"><b><a href="%s">%s</a></b><input class="gxn-in" id="cxq" type="search" autocomplete="off" placeholder="도구 검색 (%s)" aria-label="도구 검색"></div>'
+            '<div class="gxn-res" id="cxres"></div>%s</nav><!--cxn-end-->') % (E(cat['name']), cat['url'], E(cat['name']), E(cat['q']), rows)
+
+
 def hub(cat):
     tools = tools_of(cat)
     build_json(cat, tools)
@@ -247,15 +262,6 @@ def hub(cat):
             break
     tail = '\n' + (fm.group(0) if fm else '') + '\n' + '\n'.join(keep) + '\n<script src="/assets/cx/cx.js?v=%s" defer></script>\n</body>\n</html>\n' % V
     by = {t['u']: t for t in tools}
-    rows = ''
-    for rname, groups in cat['rows']:
-        items = ''
-        for g, us in groups:
-            links = ''.join('<a href="%s">%s</a>' % (u, E(label(by[u]['title']))) for u in us if u in by)
-            if links:
-                items += ('<i class="gxn-g">%s</i>' % E(g) if g else '') + links
-        if items:
-            rows += '<div class="gxn-r"><b>%s</b><div class="gxn-s">%s</div></div>' % (E(rname), items)
     pri = {}
     for _, groups in cat['rows']:
         for _, us in groups:
@@ -272,13 +278,12 @@ def hub(cat):
     flt = ''.join('<button type="button" data-f="%s">%s</button>' % (E(f), E(f)) for f in cat['filters'] if any(t['c'] == f for t in tools))
     main = ('<main class="wrap wide cx-hub" data-cat="%s">'
             '<header class="top hub"><p class="crumb"><a href="/">홈</a> › %s</p><h1>%s <b>도구</b></h1><p class="lead">%s</p></header>'
-            '<div class="gxn" id="cxn"><div class="gxn-q"><b>%s</b><input class="gxn-in" id="cxq" type="search" autocomplete="off" placeholder="도구 검색 (%s)" aria-label="도구 검색"></div>'
-            '<div class="gxn-res" id="cxres"></div>%s</div>'
+            '%s'
             '<section class="card" id="cx-list">%s'
             '<div class="gxh-t" id="cxf"><button type="button" class="on" data-f="">전체</button>%s<span style="flex:1"></span>'
             '<span class="cx-srt" id="cxs"><button type="button" class="on" data-s="0">추천순</button><button type="button" data-s="1">가나다순</button></span></div>'
             '<div class="gxh-l" id="cxl">%s</div><p class="gxh-none" id="cxnone">이 분류 도구는 준비 중이에요. 도구 요청을 남기면 먼저 만들어요.</p><div class="cx-pg" id="cxpg"></div></section>'
-            '</main>') % (cat['key'], E(cat['name']), E(cat['name']), E(cat['intro']), E(cat['name']), E(cat['q']), rows,
+            '</main>') % (cat['key'], E(cat['name']), E(cat['name']), E(cat['intro']), nav_html(cat, by),
                           ('<a class="gxh-b" href="%s"><b>새로 보강된 도구</b> · %s ▶</a>' % (new[0], E(new[1]))) if new else '', flt, li)
     out = fpath(cat['url'])
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -294,7 +299,9 @@ def hub(cat):
 
 
 def inject(cat):
+    global BY
     tools = tools_of(cat)
+    BY = {t['u']: t for t in tools}
     V = asset_v()
     n = 0
     for t in tools + [{'u': cat['url']}]:
@@ -310,7 +317,12 @@ def inject(cat):
         cls = re.search(r'class="([^"]*)"', m.group(1))
         newmain = '<main class="%s gxsb-on cx-on%s"%s>' % (cls.group(1) if cls else 'wrap', '' if hub_page else ' cx-tool', re.sub(r'\s*class="[^"]*"', '', m.group(1)))
         body = s[m.end():k]
-        s = (s[:m.start()] + newmain + '<nav class="gxsb-c" id="cxsb-c" aria-label="%s 도구"></nav><div class="gxsb-w"><div class="gxsb-m">' % E(cat['name'])
+        if '<!--cxn-end-->' in body:  # 첫 화면: 머리말·검색·분류 줄은 위 전체 폭, 사이드바는 목록 옆부터 (기출과 같음)
+            q = body.index('<!--cxn-end-->') + len('<!--cxn-end-->')
+            top, body = body[:q], body[q:]
+        else:  # 도구 페이지: 기출 회차 페이지처럼 맨 위에 검색·분류 줄
+            top = nav_html(cat, BY)
+        s = (s[:m.start()] + newmain + top + '<nav class="gxsb-c" id="cxsb-c" aria-label="%s 도구"></nav><div class="gxsb-w"><div class="gxsb-m">' % E(cat['name'])
              + body + '</div><aside class="gxsb" id="cxsb" aria-label="%s 사이드바" data-cat="%s" data-v="%s"></aside></div>' % (E(cat['name']), cat['key'], V) + s[k:])
         if '/assets/cx/cx.css' not in s:
             s = s.replace('</head>', heads(V) + '</head>', 1)

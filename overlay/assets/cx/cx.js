@@ -71,7 +71,10 @@ getJ('/assets/cx/'+KEY+'.json?v='+V).then(function(D){
    var hit=items.filter(function(x){return x.getAttribute('data-k').toLowerCase().indexOf(v)>=0}).slice(0,8);
    res.innerHTML=hit.length?hit.map(function(x){return '<a href="'+x.getAttribute('href')+'">'+esc(x.querySelector('b').textContent)+'<small>'+esc(x.getAttribute('data-c'))+'</small></a>'}).join(''):'<p>찾는 도구가 없어요. 도구 요청으로 남겨 주세요.</p>';res.classList.add('on')}
   q.addEventListener('input',search);if(QS.get('q')){q.value=QS.get('q');search()}
- }
+ }else{var q2=$('#cxq'),r2=$('#cxres');if(q2&&r2){var all=[];Object.keys(D.same||{}).forEach(function(k){D.same[k].forEach(function(x){all.push([x[0],x[1],k])})});
+  q2.addEventListener('input',function(){var v=q2.value.trim().toLowerCase();if(!v){r2.classList.remove('on');return}var hit=all.filter(function(x){return x[1].toLowerCase().indexOf(v)>=0}).slice(0,8);
+   r2.innerHTML=(hit.length?hit.map(function(x){return '<a href="'+esc(x[0])+'">'+esc(x[1])+'<small>'+esc(x[2])+'</small></a>'}).join(''):'<p>이 이름의 도구가 없어요.</p>')+'<a href="'+esc(D.url)+'?q='+encodeURIComponent(q2.value.trim())+'"><b>‘'+esc(q2.value.trim())+'’ 전체 결과 보기 →</b></a>';r2.classList.add('on')});
+  q2.addEventListener('keydown',function(e){if(e.key==='Enter'){location.href=D.url+'?q='+encodeURIComponent(q2.value.trim())}})}}
 }).catch(function(){});
 /* 목록·검색 결과·분류 줄에서 누르면 새 창 (주소는 그대로) */
 document.addEventListener('click',function(e){var a=e.target.closest('.cx-hub #cxl a.cx-i,.cx-hub #cxres a,.cx-hub .gxn-s a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;if(openW(a.getAttribute('href')))e.preventDefault()});
