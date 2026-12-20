@@ -1,5 +1,5 @@
 """대학 수시 논술(2026학년도, 인문·사회) — gen_gichul_exam.py EXAMS 에 더해지는 대학별 시험 정의 (2026-12-20)
-입력: build/exams/data/nonsul_items.json (문항·제시문·PDF), build/exams/data/nonsul_model/<id>.json (모범 답안·채점 기준)
+입력: build/exams/data/nonsul_items.json (문항·제시문·PDF), build/exams/data/nonsul_model/<id>.json (예시 답안·채점 기준)
 slug = 'nonsul-<univ_slug>', 연도 = 2026(학년도) 하나. 회차 페이지의 과목 행 = 계열·회차·문항, 버튼 = ▶ 답안 쓰기(/ipsi/nonsul.html?id=…).
 문제 PDF: /gichul-gong/nonsul/<univ_slug>/2026/<계열>-<회차>.pdf (원본: /home/claude/nonsul_stage)
 쓰기: write_data() — data/gosi/ 카탈로그·ans, overlay/ipsi/nonsul/data/<id>.json(풀기 창·첨삭 워커가 읽는 공개 데이터)"""
@@ -93,7 +93,7 @@ def load():
             continue
         lim = str(m.get('limit') or i.get('limit') or '')
         if m['id'] == 'smu-2026-inmun-Atype-kor-07' or re.fullmatch(r'\d{1,2}자', lim):
-            lim = '약 %d자' % max(10, int(round(int(m.get('length') or 0), -1)))  # '11자'는 잘못 뽑힌 값 → 모범 답안 길이 기준
+            lim = '약 %d자' % max(10, int(round(int(m.get('length') or 0), -1)))  # '11자'는 잘못 뽑힌 값 → 예시 답안 길이 기준
         pages = _j(i.get('pages')) or [1, 1]
         stem = os.path.basename(i['pdf'])
         web = '%s/%s/%d/%s' % (WEB, i['univ_slug'], YEAR, stem)
@@ -138,8 +138,8 @@ def _fixes(name, univ):
         (r'(\d{4})~\1(?!\d)', r'\1'),
         (r'(?<![\d.])2026 (%s)' % nm, r'2026학년도 \1'),
         (r'▶ 바로 풀기', '▶ 답안 쓰기'), (r'▶바로 풀기', '▶ 답안 쓰기'), (r'바로 풀기', '답안 쓰기'),
-        (r'문제·정답', '문제·모범답안'), (r'전 과목', '전 문항'),
-        (r'%s 기출 — 2026 연도·(?:직렬·)?과목별 문제·모범답안 답안 쓰기' % nm, '%s 기출 2026 — 인문·사회 문제·모범답안' % name),
+        (r'문제·정답', '문제·예시답안'), (r'전 과목', '전 문항'),
+        (r'%s 기출 — 2026 연도·(?:직렬·)?과목별 문제·예시답안 답안 쓰기' % nm, '%s 기출 2026 — 인문·사회 문제·예시답안' % name),
         (r'<li><a href="/ipsi/exam-calendar\.html\?t=gong"><b>2027 공무원 시험 일정</b><span>[^<]*</span></a></li>',
          '<li><a href="/ipsi/g/nonsul.html"><b>대학 논술 기출 전체</b><span>대학별 2026학년도 인문·사회 논술</span></a></li>'),
         (r'<p class="note" style="margin-top:10px">회색 줄은[^<]*</p>', ''),
@@ -155,8 +155,8 @@ def _exam(u):
     if len(u['sess']) > 1:
         jik += [(s, [r['label'] for r in u['rows'] if r['sess'] == s]) for s in u['sess'] if s not in u['tracks']]
     n = len(u['rows'])
-    ov = ('%s 2026학년도 수시 논술고사(인문·사회 계열) %d문항이에요. 대학이 공개한 선행학습 영향평가 자료의 문제지를 그대로 올렸고, 문항마다 채점 기준·모범 답안을 정리했어요. '
-          '▶ 답안 쓰기를 누르면 새 창에서 펜이나 키보드로 답안을 쓰고, 다 쓰면 모범 답안과 비교하고 채점 기준표로 스스로 점수를 매길 수 있어요. 2026학년도 논술은 2025년 11~12월에 치렀어요.') % (u['univ'], n)
+    ov = ('%s 2026학년도 수시 논술고사(인문·사회 계열) %d문항이에요. 대학이 공개한 선행학습 영향평가 자료의 문제지를 그대로 올렸고, 문항마다 채점 기준·예시 답안을 정리했어요. '
+          '▶ 답안 쓰기를 누르면 새 창에서 펜이나 키보드로 답안을 쓰고, 다 쓰면 예시 답안과 비교하고 채점 기준표로 스스로 점수를 매길 수 있어요. 2026학년도 논술은 2025년 11~12월에 치렀어요.') % (u['univ'], n)
     return dict(name=name, long='%s 수시 논술고사(인문·사회)' % u['univ'], il=[], org=u['univ'], repo='gichul-gong', ico=ico(u['univ']),
                 src='대입정보포털 어디가 「대학별 고사 자료 · 선행학습 영향평가 자료」 — %s 2026학년도 논술고사 문항·채점 기준' % u['univ'],
                 pri=subs, jik=jik, listpri=True, subj='인문·사회 논술', ov=ov, nonsul=u['slug'], fix=_fixes(name, u['univ']))
@@ -241,31 +241,31 @@ def build(eslug, y, S, VOTE, style, script):
     n = len(rows)
     tool = ('<section class="card tool" id="tool">' + style +
             '<h2>%d학년도 %s 논술 (인문·사회)</h2>' % (y, esc(u['univ'])) +
-            '<p class="note">%d문항 문제지와 채점 기준·모범 답안이에요. 문항 옆 <b>▶ 답안 쓰기</b>를 누르면 새 창에 문제지와 답안지가 함께 뜨고, 펜이나 키보드로 쓴 뒤 모범 답안과 비교하고 채점 기준표로 스스로 채점해요.</p>' % n +
+            '<p class="note">%d문항 문제지와 채점 기준·예시 답안이에요. 문항 옆 <b>▶ 답안 쓰기</b>를 누르면 새 창에 문제지와 답안지가 함께 뜨고, 펜이나 키보드로 쓴 뒤 예시 답안과 비교하고 채점 기준표로 스스로 채점해요.</p>' % n +
             '<div class="gx-box gx-files">%s</div>' % files +
             '<div class="gx-p" data-i="0" data-ex="nonsul-%s-%d" data-per="1" data-subs="%s">' % (u['slug'], y, esc('|'.join(r['label'] for r in rows))) +
             '<div class="gx-box gx-map"><div class="gx-bh"><h3>논제·채점 기준 요약</h3><span>문항을 누르면 논제와 채점 항목</span></div><div class="gx-stabs">%s%s</div>%s'
-            '<p class="gx-info">채점 항목은 대학이 공개한 채점 기준을 100점으로 맞춰 정리한 거예요. 모범 답안은 답안 쓰기 창에서 제출한 뒤 볼 수 있어요.</p></div></div>' % (stabs, sel, ''.join(sums)) +
+            '<p class="gx-info">채점 항목은 대학이 공개한 채점 기준을 100점으로 맞춰 정리한 거예요. 예시 답안은 답안 쓰기 창에서 제출한 뒤 볼 수 있어요.</p></div></div>' % (stabs, sel, ''.join(sums)) +
             '<div class="gx-vt"><p>체감 난이도 <span class="gx-vn"></span></p><div class="gx-vs">%s</div></div></section>' % VOTE, script)
     tr = '·'.join(u['tracks'])
     first = rows[0]
     P = dict(slug='g-nonsul-%s-%d' % (u['slug'], y), url='/ipsi/g/nonsul-%s/%d.html' % (u['slug'], y), sec=('시험·자격증', '/ipsi/'),
              crumb3=' › <a href="/ipsi/g/nonsul.html">논술</a> › <a href="/ipsi/g/nonsul-%s.html">%s</a> › %d학년도' % (u['slug'], esc(u['univ']), y),
-             nosafe=True, warn='', name='%d학년도 %s 논술 기출 — 인문·사회 %d문항 문제·모범답안' % (y, u['univ'], n),
+             nosafe=True, warn='', name='%d학년도 %s 논술 기출 — 인문·사회 %d문항 문제·예시답안' % (y, u['univ'], n),
              h1='%d학년도 %s <b>논술 기출</b>' % (y, esc(u['univ'])),
-             lead='%s %d학년도 수시 논술고사(%s) %d문항이에요. 문제지 PDF를 받고, 문항마다 답안을 직접 써 보고 모범 답안·채점 기준으로 스스로 채점해요.' % (esc(u['univ']), y, tr, n),
-             desc='%s 논술 기출 %d학년도(2025년 시행) %s 계열 %d문항 — 문제지 PDF, 출제 의도, 채점 기준, 모범 답안. 펜·키보드로 답안을 쓰고 모범 답안과 비교하는 무료 연습 창.' % (u['univ'], y, tr, n),
+             lead='%s %d학년도 수시 논술고사(%s) %d문항이에요. 문제지 PDF를 받고, 문항마다 답안을 직접 써 보고 예시 답안·채점 기준으로 스스로 채점해요.' % (esc(u['univ']), y, tr, n),
+             desc='%s 논술 기출 %d학년도(2025년 시행) %s 계열 %d문항 — 문제지 PDF, 출제 의도, 채점 기준, 예시 답안. 펜·키보드로 답안을 쓰고 예시 답안과 비교하는 무료 연습 창.' % (u['univ'], y, tr, n),
              tool=tool,
              rel='<section class="card rel"><h2>함께 보면 좋은 기출</h2><ul><li><a href="/ipsi/g/nonsul.html"><b>대학 논술 기출 전체</b><span>대학별 2026학년도 인문·사회</span></a></li>'
                  '<li><a href="/ipsi/g/suneung.html"><b>수능 기출</b><span>수능 최저 대비 학년도별</span></a></li></ul></section>',
              body=[('%d학년도 %s 논술 개요' % (y, esc(u['univ'])),
                     '<p>%s 수시 논술전형 %s 계열 문항이에요. 대학이 대입정보포털 어디가에 올린 선행학습 영향평가 자료에서 문제지·출제 의도·채점 기준을 옮겨 왔어요. 회차·계열별로 문항이 나뉘어 있고, 글자 수 제한과 배점이 문항마다 달라요.</p>' % (esc(u['univ']), tr)),
-                   ('답안 쓰기 쓰는 법', '<p>문항 옆 ▶ 답안 쓰기를 누르면 새 창에 문제지와 답안지가 함께 떠요. 답안지는 원고지 줄 위에 펜(터치·태블릿 펜)으로 쓰거나 키보드로 입력할 수 있어요. 글자 수가 제한 대비 몇 %인지 바로 보이고, 남은 시간 타이머로 실전처럼 연습해요. 제출하면 모범 답안·핵심 요소·자주 하는 실수를 볼 수 있어요.</p>'),
+                   ('답안 쓰기 쓰는 법', '<p>문항 옆 ▶ 답안 쓰기를 누르면 새 창에 문제지와 답안지가 함께 떠요. 답안지는 원고지 줄 위에 펜(터치·태블릿 펜)으로 쓰거나 키보드로 입력할 수 있어요. 글자 수가 제한 대비 몇 %인지 바로 보이고, 남은 시간 타이머로 실전처럼 연습해요. 제출하면 예시 답안·핵심 요소·자주 하는 실수를 볼 수 있어요.</p>'),
                    ('채점 기준 보는 법', '<p>위의 「논제·채점 기준 요약」에서 문항을 누르면 논제와 채점 항목별 배점이 나와요. 대학마다 배점 방식이 달라 100점 기준으로 맞췄어요. 답안을 쓰기 전에 어떤 항목에 점수가 걸려 있는지 먼저 보면 구성을 잡기 쉬워요.</p>')],
              faq=[('%s 논술 기출 문제는 어디서 나온 건가요?' % u['univ'], '%s이 대입정보포털 어디가에 공개한 %d학년도 선행학습 영향평가 자료(논술고사 문항·출제 의도·채점 기준)예요. 문제지는 그 자료의 해당 쪽을 그대로 올렸어요.' % (u['univ'], y)),
-                  ('모범 답안은 대학이 낸 건가요?', '대학이 공개한 예시 답안·채점 기준을 바탕으로 홍라이프가 정리한 답안이에요. 채점 기준의 핵심 요소가 모두 들어가도록 썼고, 글자 수 제한에 맞췄어요.'),
-                  ('무료인가요?', '네, 모두 무료예요. 답안을 쓴 뒤 모범 답안과 비교하고, 채점 기준 체크리스트로 스스로 점수를 매길 수 있어요.'),
-                  ('손으로 쓴 답안도 되나요?', '네. 답안지 위에 펜(터치·태블릿 펜)으로 쓰고, 다 쓰면 모범 답안과 나란히 놓고 비교할 수 있어요.')],
+                  ('예시 답안은 대학이 낸 건가요?', '아니요. 대학이 공개한 예시 답안·채점 기준을 바탕으로 홍라이프가 정리한 답안이에요. 채점 기준의 핵심 요소가 모두 들어가도록 썼고, 글자 수 제한에 맞췄어요.'),
+                  ('무료인가요?', '네, 모두 무료예요. 답안을 쓴 뒤 예시 답안과 비교하고, 채점 기준 체크리스트로 스스로 점수를 매길 수 있어요.'),
+                  ('손으로 쓴 답안도 되나요?', '네. 답안지 위에 펜(터치·태블릿 펜)으로 쓰고, 다 쓰면 예시 답안과 나란히 놓고 비교할 수 있어요.')],
              src='<li>대입정보포털 어디가(한국대학교육협의회) 「대학별 고사 자료」 — %s %d학년도 선행학습 영향평가 자료 (2026-12-20 확인)</li>' % (esc(u['univ']), y))
     P['faq'][0] = (P['faq'][0][0], _josa_i(P['faq'][0][1], u['univ']))
     return P
@@ -283,19 +283,19 @@ def fix_list(h, s):
     u = U[s]
     n, tr, nm = len(u['rows']), '·'.join(u['tracks']), u['univ']
     ses = ', '.join(u['sess']) if set(u['sess']) != set(u['tracks']) else ''
-    desc = ('%s 논술 기출 2026학년도(2025년 시행) %s 계열 %d문항 — 문제지 PDF, 출제 의도, 채점 기준, 문항별 모범 답안. 답안을 펜·키보드로 직접 쓰고 모범 답안과 비교하는 무료 연습.' % (nm, tr, n))
+    desc = ('%s 논술 기출 2026학년도(2025년 시행) %s 계열 %d문항 — 문제지 PDF, 출제 의도, 채점 기준, 문항별 예시 답안. 답안을 펜·키보드로 직접 쓰고 예시 답안과 비교하는 무료 연습.' % (nm, tr, n))
     h = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*', lambda m: m.group(1) + html.escape(desc), h)
     h = re.sub(r'("@type": "WebApplication", "name": "[^"]*", "url": "[^"]*", "description": ")[^"]*', lambda m: m.group(1) + desc, h)
-    h = re.sub(r'<p class="lead">.*?</p>', lambda m: '<p class="lead">%s 2026학년도 수시 논술고사(%s) %d문항을 모았어요. 대학이 공개한 문제지와 채점 기준, 문항별 모범 답안이 있고, ▶ 답안 쓰기로 직접 써 보고 모범 답안과 비교해요.</p>' % (html.escape(nm), tr, n), h, count=1, flags=re.S)
-    h = re.sub(r'(<h3>[^<]*기출, 무엇이 있나요</h3>)<p>.*?</p>', lambda m: m.group(1) + '<p>2026학년도(2025년 11~12월 시행) %s 수시 논술고사 %s 계열 문항이에요. %s모두 %d문항이에요. 대학이 공개한 선행학습 영향평가 자료의 문제지를 그대로 올리고, 채점 기준에 맞춘 모범 답안을 문항마다 정리했어요.</p>' % (html.escape(nm), tr, ('회차·유형은 %s이고, ' % html.escape(ses)) if ses else '', n), h, count=1, flags=re.S)
+    h = re.sub(r'<p class="lead">.*?</p>', lambda m: '<p class="lead">%s 2026학년도 수시 논술고사(%s) %d문항을 모았어요. 대학이 공개한 문제지와 채점 기준, 문항별 예시 답안이 있고, ▶ 답안 쓰기로 직접 써 보고 예시 답안과 비교해요.</p>' % (html.escape(nm), tr, n), h, count=1, flags=re.S)
+    h = re.sub(r'(<h3>[^<]*기출, 무엇이 있나요</h3>)<p>.*?</p>', lambda m: m.group(1) + '<p>2026학년도(2025년 11~12월 시행) %s 수시 논술고사 %s 계열 문항이에요. %s모두 %d문항이에요. 대학이 공개한 선행학습 영향평가 자료의 문제지를 그대로 올리고, 채점 기준에 맞춘 예시 답안을 문항마다 정리했어요.</p>' % (html.escape(nm), tr, ('회차·유형은 %s이고, ' % html.escape(ses)) if ses else '', n), h, count=1, flags=re.S)
     faq = [('%s 논술 기출은 어떤 문항이 있나요?' % nm, '2026학년도 %s 계열 %d문항%s이 있어요. 다른 학년도와 자연 계열은 이어서 넣을 예정이에요.' % (tr, n, ('(%s)' % ses) if ses else '')),
-           ('모범 답안은 어디서 나온 건가요?', '%s 공개한 채점 기준·예시 답안을 바탕으로 홍라이프가 문항별로 정리한 답안이에요. 답안 쓰기 창에서 제출한 뒤 볼 수 있어요.' % _josa_ga(nm)),
-           ('답안 쓰기는 어떻게 열리나요?', '새 창에 문제지와 원고지 답안지가 함께 열려요. 펜이나 키보드로 쓰고 제출하면 모범 답안과 비교하고 채점 기준표로 스스로 채점해요. 원래 목록 페이지는 그대로 남아 있어요.'),
+           ('예시 답안은 어디서 나온 건가요?', '대학 공식 답안이 아니라, %s 공개한 채점 기준·예시 답안을 바탕으로 홍라이프가 문항별로 정리한 답안이에요. 답안 쓰기 창에서 제출한 뒤 볼 수 있어요.' % _josa_ga(nm)),
+           ('답안 쓰기는 어떻게 열리나요?', '새 창에 문제지와 원고지 답안지가 함께 열려요. 펜이나 키보드로 쓰고 제출하면 예시 답안과 비교하고 채점 기준표로 스스로 채점해요. 원래 목록 페이지는 그대로 남아 있어요.'),
            ('무료인가요?', '네, 모두 무료예요. 채점 기준 체크리스트로 스스로 점수를 매길 수 있어요.')]
     h = re.sub(r'<section class="card faq">.*?</section>', lambda m: '<section class="card faq"><h2>자주 묻는 질문</h2>' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (html.escape(q), html.escape(a)) for q, a in faq) + '</section>', h, count=1, flags=re.S)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     h = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', h, count=1, flags=re.S)
-    h = re.sub(r'(<b>2026학년도 [^<]* 논술 답안 쓰기</b><span>)[^<]*', lambda m: m.group(1) + '문항별 문제·모범답안', h)
+    h = re.sub(r'(<b>2026학년도 [^<]* 논술 답안 쓰기</b><span>)[^<]*', lambda m: m.group(1) + '문항별 문제·예시답안', h)
     h = h.replace('<b>2026학년도 %s 논술 답안 쓰기</b>' % html.escape(nm), '<b>2026학년도 %s 논술 기출</b>' % html.escape(nm))
     return h
 

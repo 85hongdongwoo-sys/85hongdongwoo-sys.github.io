@@ -61,7 +61,7 @@ try:  # [slug, 대학, 문항 수, 계열, ico]
 except Exception:
     _NS = []
 ROUNDS += [dict(url='/ipsi/g/nonsul-%s/2026.html' % _s, fam='%s 논술' % _u, cat='대입', jik='인문·사회', y=2026, date='2026학년도 · 인문·사회 %d문항' % _n,
-                title='2026학년도 %s 논술 문제·모범답안' % _u, ico=_ic, col='#6A6E9E', subs=_subs('nonsul-' + _s, 2026), go='▶ 답안 쓰기') for _s, _u, _ic, _n in _NS]
+                title='2026학년도 %s 논술 문제·예시답안' % _u, ico=_ic, col='#6A6E9E', subs=_subs('nonsul-' + _s, 2026), go='▶ 답안 쓰기') for _s, _u, _ic, _n in _NS]
 # 옛 대입 기출 주소(그대로 둠) 맨 위에 새 형식 페이지 카드
 def _old_cards(url):
     m = re.match(r'/ipsi/gichul/(suneung|go1|go2)-(\d{4})\.html$', url)
