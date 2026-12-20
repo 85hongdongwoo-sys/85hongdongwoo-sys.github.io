@@ -62,6 +62,27 @@ except Exception:
     _NS = []
 ROUNDS += [dict(url='/ipsi/g/nonsul-%s/2026.html' % _s, fam='%s 논술' % _u, cat='대입', jik='인문·사회', y=2026, date='2026학년도 · 인문·사회 %d문항' % _n,
                 title='2026학년도 %s 논술 문제·예시답안' % _u, ico=_ic, col='#6A6E9E', subs=_subs('nonsul-' + _s, 2026), go='▶ 답안 쓰기') for _s, _u, _ic, _n in _NS]
+# 교원임용(중등) 1차 기출 (gen_imyong_gichul.py, 2026-12-20) — 분류 '임용', 연도 = 학년도. 서술형 회차는 '▶ 답안 쓰기'
+_IMS = [('imyong-edu', '교육학', '교육', '#5B5FA0'), ('imyong-kor', '국어', '국어', '#52689E'), ('imyong-eng', '영어', '영어', '#6E68A0'), ('imyong-math', '수학', '수학', '#4F7A90'), ('imyong-art', '미술', '미술', '#7A6A9A')]
+try:  # 전 과목 (중등 나머지 전공·초등·유치원·특수) — gichul_exams_imyong.SUBJ 순서
+    import gichul_exams_imyong as _GMI
+    _IMS += [(_s, _n, _i, '#5E6A90') for _s, _n, _i in _GMI.SUBJ if _s not in {x[0] for x in _IMS}]
+except Exception:
+    pass
+_IMD = os.path.join(_HERE, '..', 'overlay', 'ipsi', 'imyong', 'data')
+_IMM = {f[:-5] for f in os.listdir(_IMD) if f.endswith('.json')} if os.path.isdir(_IMD) else set()
+for _sl, _nm, _ic, _co in _IMS:
+    try:
+        _cat = json.load(open(os.path.join(_HERE, '..', 'data', 'gosi', _sl + '_catalog.json'), encoding='utf-8'))['years']
+    except Exception:
+        _cat = {}
+    for _y in sorted((int(k) for k in _cat), reverse=True):
+        if not os.path.exists(os.path.join(_HERE, '..', 'overlay', 'ipsi', 'g', _sl, '%d.html' % _y)):
+            continue
+        _m = any(i.startswith('%s-%d' % (_sl, _y)) for i in _IMM)
+        ROUNDS.append(dict(url='/ipsi/g/%s/%d.html' % (_sl, _y), fam='교원임용 %s' % _nm, cat='임용', jik='전 과목', y=_y, date='%d학년도 · %s' % (_y, '·'.join(_cat[str(_y)]['s'])),
+                           title='%d학년도 임용 %s 문제%s' % (_y, _nm, '·예시답안' if _m else '·정답' if _cat[str(_y)].get('nans') else ''), ico=_ic, col=_co,
+                           subs='임용 교원임용 %s %s' % (_nm, ' '.join(_cat[str(_y)]['s'])), go='▶ 답안 쓰기' if _m else '▶ 바로 풀기' if _cat[str(_y)].get('nans') else '문제지 PDF'))
 # 옛 대입 기출 주소(그대로 둠) 맨 위에 새 형식 페이지 카드
 def _old_cards(url):
     m = re.match(r'/ipsi/gichul/(suneung|go1|go2)-(\d{4})\.html$', url)
@@ -104,7 +125,7 @@ def _G(sl, k):
 
 
 _ALL = ' '.join(x.get('subs', '') + ' ' + x['title'] for x in ROUNDS + MORE)
-_YRS = sorted({x['y'] for x in ROUNDS if x['cat'] != '대입' and not x.get('hn')}, reverse=True)
+_YRS = sorted({x['y'] for x in ROUNDS if x['cat'] not in ('대입', '임용') and not x.get('hn')}, reverse=True)
 _FAM = {x['fam'] for x in ROUNDS}
 ROWS = [
   ('연도별', [(str(y), '/ipsi/?y=%d#gx-list' % y) for y in _YRS]),
@@ -125,6 +146,11 @@ ROWS = [
              [])  # 검정고시: 우리 저장소 PDF로 만든 /ipsi/g/gumjeong-*.html 만 (바깥 링크만 거는 옛 페이지로는 잇지 않음, 2026-12-20)
            or [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/')]),
 ]
+# 임용 줄: 과목별 아래, 대입 위 (2026-12-20 사용자 결정 — 목차 순서 연도별·공무원·자격증·과목별·임용·대입)
+_imr = [(n, '/ipsi/g/%s.html' % sl) for sl, n, _, _ in _IMS[:5] if os.path.exists(os.path.join(_HERE, '..', 'overlay', 'ipsi', 'g', sl + '.html'))]
+if _imr:  # 과목이 많아 줄에는 5과목 + 초등 + '전체 과목 ▸'(임용 전체 목록 /ipsi/g/imyong.html)
+    _imr += [(n, '/ipsi/g/%s.html' % sl) for sl, n, _, _ in _IMS if sl == 'imyong-cho' and os.path.exists(os.path.join(_HERE, '..', 'overlay', 'ipsi', 'g', sl + '.html'))]
+    ROWS.insert([k for k, _ in ROWS].index('대입'), ('임용', _imr + [('전체 과목 ▸', '/ipsi/g/imyong.html'), ('선발·경쟁률', '/ipsi/imyong.html')]))
 if _NS:  # 대입 줄: 수능·9월·6월 모평 다음에 '논술' (대학 논술 기출 목록)
     _dr = dict(ROWS)['대입']
     _dr.insert(min(3, len(_dr)), ('논술', '/ipsi/g/nonsul.html'))
@@ -339,6 +365,13 @@ HUBCSS = '''<style>.top.hub{padding:6px 2px 10px!important;text-align:left!impor
 #gx-calc .th,#gx-calc .pg,#gx-calc li span{display:none!important}#gx-calc li b{font-size:14.5px;font-weight:700}#gx-calc h2 small{display:none}</style>'''
 
 
+# 과목별 목록(/ipsi/?k=과목)이 법령 과목이면 위쪽에 '이 과목 자주 나온 조문 보기' 한 줄 → /ipsi/g/law.html#tab=<과목>
+LAWLINK = ('<p class="gx-lawk" id="gx-lawk" hidden style="margin:0 0 12px;font-size:14.5px"><a href="/ipsi/g/law.html" style="color:#3A36A0;font-weight:500">⚖ 이 과목 자주 나온 조문 보기 →</a></p>'
+           '<script>(function(){var k=new URLSearchParams(location.search).get("k")||"",M={"헌법":"헌법","행정법":"행정법","형법":"형사법","형사소송법":"형사법","세법":"세법","소방":"소방","교정학":"교정학",'
+           '"지방자치":"지방자치","행정학":"행정학","보건행정":"보건행정","사회복지":"사회복지법제","공인중개사":"부동산","노무사":"노동법","관세사":"세법","세무사":"세법","경비지도사":"경비업법","경찰":"경찰학"};'
+           'var t=M[k];if(!t)return;var p=document.getElementById("gx-lawk");p.querySelector("a").href="/ipsi/g/law.html#tab="+encodeURIComponent(t);p.hidden=false})()</script>')
+
+
 def hub_extra():
     items = sorted(ROUNDS + MORE, key=lambda x: -x['y'])
     li = ''.join('<a class="gxh-i" href="%s" data-y="%d" data-c="%s" data-k="%s"><i style="background:%s">%s</i><span><b>%s</b>%s<small>%s</small></span></a>' % (
@@ -356,7 +389,7 @@ def hub_extra():
 #gx-list.hl-rv{opacity:1!important;transform:none!important}</style>'''
             '<div class="gxh-w"><section class="card" id="gx-list"><a class="gxh-b" href="%s"><b>새로 올라온 기출</b> · %s ▶</a>'
             '<div class="gxh-t"><button type="button" class="on" data-f="">전체</button><button type="button" data-f="공무원">공무원</button>'
-            '<button type="button" data-f="자격증">자격증</button><button type="button" data-f="대입">대입</button><span style="flex:1"></span>'
+            '<button type="button" data-f="자격증">자격증</button><button type="button" data-f="임용">임용</button><button type="button" data-f="대입">대입</button><span style="flex:1"></span>'
             '<span class="gxh-yl" style="font-size:13px;color:#4D5480"></span></div><div class="gxh-l">%s</div><p class="gxh-none">이 기출은 지금 공식 사이트에서 문제·정답을 받아 정리하는 중이에요. 준비되면 여기에 바로 풀기로 올라와요.</p></section>'
             '%s</div>'
             '<script>(function(){var s=document.getElementById("gx-list"),y=(location.search.match(/[?&]y=(\\d{4})/)||[])[1]||"",kw=decodeURIComponent((location.search.match(/[?&]k=([^&#]+)/)||[])[1]||""),f="";'
@@ -383,13 +416,27 @@ for _x in ROUNDS:
     if _x['url'].startswith('/ipsi/g/'):
         _SLC.setdefault(_x['url'].split('/')[3].split('.')[0], _x['cat'])
 def _gx_cat(url):
+    if url == '/ipsi/g/imyong.html':
+        return '임용'
     if url.startswith('/ipsi/gichul/') or url in ('/ipsi/gumjeong-gichul.html', '/ipsi/g/nonsul.html'):
         return '대입'
     if url in ('/ipsi/hanneung-gichul.html', '/ipsi/jagyeok-gichul.html'):
         return '자격증'
     m = re.match(r'/ipsi/g/([^/.]+)', url)
     return _SLC.get(m.group(1), '공무원') if m else '공무원'
+# OMR 표현: '칠하다' 대신 '마킹하다' (2026-12-20 사용자 요청) — 정해진 문구만 바꿈(미술 문제 내용 등은 건드리지 않음)
+_MARK = [('다 칠하면', '다 마킹하면'), ('답을 칠하고', '답을 마킹하고'), ('②=×로 칠해요', '②=×로 마킹해요'), ('칠한 문항', '마킹한 문항'),
+         ('마지막 칸까지 칠하면', '마지막 칸까지 마킹하면'), ('마지막 칸까지 칠했어요', '마지막 칸까지 마킹했어요'), ('칠한 답', '마킹한 답')]
+
+
+def mark(s):
+    for a, b in _MARK:
+        s = s.replace(a, b)
+    return s
+
+
 def sidebar(s, url):
+    s = mark(s)
     if 'id="gxsb"' in s or not (url == '/ipsi/' or url.startswith('/ipsi/g/') or url.startswith('/ipsi/gichul/') or url.endswith('-gichul.html')):
         return s
     i = s.find('id="gxn"')
@@ -425,6 +472,7 @@ for dp, _, fs in os.walk(base):
         add = nav(url)
         if url == '/ipsi/':
             add += hub_extra()
+            add += LAWLINK  # 과목별(?k=헌법 등) 목록 위: 법령검색 해당 탭 링크 (2026-12-20)
             # 공기출처럼: 큰 머리말·중복 카드 묶음 빼고, 계산기는 짧은 목록으로
             s = re.sub(r'<section class="card gx-grp[^"]*" id="gx-(?:gong|dae|cert|etc|calc)">.*?</section>\n?', '', s, flags=re.S)
             s = re.sub(r'<li[^>]*><a href="/ipsi/omr\.html".*?</li>', '', s, flags=re.S)
