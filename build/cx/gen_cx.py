@@ -1,0 +1,277 @@
+# -*- coding: utf-8 -*-
+"""카테고리 개편 1단계 (2026-12-20): 기출(/ipsi/)과 같은 틀을 다른 카테고리에.
+  hub    : 카테고리 첫 화면(/office/) 만들기 + 사이트맵 — 유사도 검사(simgate) 전에 돌린다
+  inject : 그 카테고리 도구 페이지에 칩 줄·사이드바 자리·새 창(?w=1) 준비 — 본문 보강(deep2) 뒤에 돌린다
+사이드바·다음 단계 카드·새 창 접기는 /assets/cx/cx.js 가 그린다(유사도 검사 본문에 안 들어감).
+사용: python3 build/cx/gen_cx.py hub _site / python3 build/cx/gen_cx.py inject _site"""
+import hashlib, html, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from cats import CATS, NEW_NAMES  # noqa: E402
+
+mode, root = sys.argv[1], sys.argv[2]
+B = 'https://honglife.co.kr'
+E = lambda s: html.escape(s or '', quote=True)
+APPS = json.load(open(os.path.join(HERE, 'apps.json'), encoding='utf-8'))          # 주소 → [앱 이름, 한 줄, 그림, 색1, 색2]
+GBASE = json.load(open(os.path.join(HERE, 'glyph_base.json'), encoding='utf-8'))   # 메인 앱 그림
+GNAMED = json.load(open(os.path.join(HERE, 'glyph_named.json'), encoding='utf-8')) # 겹치지 않게 새로 그린 그림(앱 이름 기준)
+PAL = [('#3182F6', '#14286A'), ('#6366F1', '#4338CA'), ('#7C3AED', '#4F46E5'), ('#0EA5E9', '#0369A1'), ('#EC4899', '#BE185D'),
+       ('#F97316', '#C2410C'), ('#14B8A6', '#0F766E'), ('#EF4444', '#B91C1C'), ('#A855F7', '#7E22CE'), ('#5254C2', '#3A3C92')]
+
+
+def fpath(u):
+    return os.path.join(root, u.lstrip('/') + ('index.html' if u.endswith('/') else ''))
+
+
+def read(u):
+    p = fpath(u)
+    return open(p, encoding='utf-8', errors='ignore').read() if os.path.isfile(p) else None
+
+
+def meta(s):
+    t = re.search(r'<title>(.*?)</title>', s, re.S)
+    d = re.search(r'<meta name="description" content="([^"]*)"', s)
+    h = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+    title = html.unescape(t.group(1)).split(' | ')[0].strip() if t else ''
+    h1 = re.sub(r'<[^>]+>', '', h.group(1)).strip() if h else title
+    return title, html.unescape(d.group(1)) if d else '', h1
+
+
+def short(title):
+    n = re.split(r'\s[\(—–-]\s?|\s\(', title)[0].strip()
+    rest = title[len(n):].strip(' ()—–-')
+    return n, rest
+
+
+def label(title):
+    """분류 줄에 쓸 짧고 쉬운 이름: '이력서 만들기' → '이력서'"""
+    n = re.sub(r'\([^)]*\)', '', short(title)[0]).strip()
+    for _ in range(2):
+        n = re.sub(r'\s*(양식 작성|양식 만들기|수식 만들기|만들기|양식|작성|도우미)$', '', n).strip()
+    return n or short(title)[0]
+
+
+def tools_of(cat):
+    """그 카테고리 폴더 안 실제 도구 페이지(이동 페이지·목록 페이지 제외)"""
+    out = []
+    for d, label in cat['dirs'].items():
+        base = os.path.join(root, d)
+        if not os.path.isdir(base):
+            continue
+        for fn in sorted(os.listdir(base)):
+            if not fn.endswith('.html') or fn == 'index.html':
+                continue
+            u = '/%s/%s' % (d, fn)
+            s = read(u)
+            if not s or 'http-equiv="refresh"' in s.lower() or 'id="tool"' not in s:
+                continue
+            title, desc, h1 = meta(s)
+            out.append({'u': u, 'c': cat['override'].get(u, label), 'title': title, 'desc': desc})
+    if os.path.isfile(fpath('/shorts/')):
+        title, desc, _ = meta(read('/shorts/'))
+        out.append({'u': '/shorts/', 'c': '디자인', 'title': '쇼츠 만들기 (영상 → 세로 쇼츠, 자동 자막)', 'desc': desc})
+    return out
+
+
+def name_of(t):
+    a = APPS.get(t['u'])
+    if a:
+        return a[0], short(t['title'])[0]
+    if t['u'] in NEW_NAMES:
+        return NEW_NAMES[t['u']], short(t['title'])[0]
+    n, rest = short(t['title'])
+    return n, rest or (t['desc'][:40] + ('…' if len(t['desc']) > 40 else ''))
+
+
+def logo(t, nm, s=42):
+    """앱 로고: 바탕은 CSS 그라데이션(가볍게), 그림은 겹치지 않게 그린 것 · 메인 앱 그림, 없으면 이름 두 글자"""
+    a = APPS.get(t['u'])
+    h = int(hashlib.md5(t['u'].encode()).hexdigest()[:6], 16)
+    c1, c2 = (a[3], a[4]) if a else PAL[h % len(PAL)]
+    g = GNAMED.get(nm) or (GBASE.get(a[2]) if a else None)
+    if g:
+        inner = '<svg width="%d" height="%d" viewBox="0 0 56 56" aria-hidden="true">%s</svg>' % (s, s, g.replace('C1', c2))
+    else:  # 아직 그림을 안 그린 도구: 이름 두 글자 (나중에 하나씩 그림으로 바꾼다)
+        inner = E(re.sub(r'[^\w가-힣]', '', short(t['title'])[0])[:2] or '도구')
+    return '<span class="lg" style="background:linear-gradient(135deg,%s,%s)">%s</span>' % (c1, c2, inner)
+
+
+def recent_guides():
+    """매일 붙는 도움말 글(build/today/posts) — 새로 보강된 도구"""
+    pd = os.path.join(HERE, '..', 'today', 'posts')
+    out = []
+    for fn in sorted(os.listdir(pd), reverse=True) if os.path.isdir(pd) else []:
+        if not fn.endswith('.html'):
+            continue
+        m = re.match(r'<!--meta (\{.*?\}) -->', open(os.path.join(pd, fn), encoding='utf-8').read(), re.S)
+        if m:
+            j = json.loads(m.group(1))
+            out.append([j.get('tool', ''), re.sub(r'<[^>]+>', '', j.get('h1', '')), fn[:10]])
+    return out
+
+
+def build_json(cat, tools):
+    by = {t['u']: t for t in tools}
+    nm = {t['u']: name_of(t)[0] for t in tools}
+    bundles = []
+    for title, us in cat['bundles']:
+        us = [u for u in us if u in by]
+        if len(us) >= 2:
+            bundles.append({'t': title, 's': [[u, nm[u], short(by[u]['title'])[0]] for u in us]})
+    rg = [[g[0], nm.get(g[0], ''), g[2]] for g in recent_guides() if g[0] in by][:10]
+    same = {}
+    for t in tools:
+        same.setdefault(t['c'], []).append([t['u'], nm[t['u']]])
+    j = {'key': cat['key'], 'url': cat['url'], 'name': cat['name'], 'grid': cat['grid'], 'acc': cat['acc'], 'month': cat['month'],
+         'chips': cat['chips'], 'bundles': bundles, 'recent': rg, 'cats': {t['u']: t['c'] for t in tools}, 'same': same}
+    os.makedirs(os.path.join(root, 'assets', 'cx'), exist_ok=True)
+    open(os.path.join(root, 'assets', 'cx', cat['key'] + '.json'), 'w', encoding='utf-8').write(json.dumps(j, ensure_ascii=False, separators=(',', ':')))
+
+
+def asset_v():
+    h = hashlib.md5()
+    for f in ('cx.js', 'cx.css'):
+        p = os.path.join(root, 'assets', 'cx', f)
+        if os.path.isfile(p):
+            h.update(open(p, 'rb').read())
+    for c in CATS:
+        p = os.path.join(root, 'assets', 'cx', c['key'] + '.json')
+        if os.path.isfile(p):
+            h.update(open(p, 'rb').read())
+    return h.hexdigest()[:8]
+
+
+def gx_v():
+    h = hashlib.md5()
+    for f in ('sb.js', 'gx.css', 'sb.json'):
+        p = os.path.join(root, 'assets', 'gx', f)
+        if os.path.isfile(p):
+            h.update(open(p, 'rb').read())
+    return h.hexdigest()[:8]
+
+
+EARLY = '<script>if(/[?&]w=1(&|$)/.test(location.search))document.documentElement.classList.add("cx-w");</script>'
+
+
+def heads(V):
+    return ('<link rel="stylesheet" href="/assets/gx/gx.css?v=%s"><link rel="stylesheet" href="/assets/cx/cx.css?v=%s">' % (gx_v(), V))
+
+
+def hub(cat):
+    tools = tools_of(cat)
+    build_json(cat, tools)
+    V = asset_v()
+    tpl = None
+    for u in ('/doc/estimate.html', '/doc/resume.html', '/pdf/merge.html'):
+        tpl = read(u)
+        if tpl and '<main' in tpl:
+            break
+    if not tpl:
+        print('cx hub: no template'); return
+    i, j = tpl.find('<main'), tpl.rfind('</main>') + len('</main>')
+    head, tail = tpl[:i], tpl[j:]
+    head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
+    head = re.sub(r'<meta\s+name="robots"[^>]*>', '', head)
+    head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(cat['title']), head, count=1, flags=re.S)
+    head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % E(cat['desc']), head, count=1)
+    head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s%s">' % (B, cat['url']), head, count=1)
+    head = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s%s">' % (B, cat['url']), head)
+    head = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % E(cat['title']), head, count=1)
+    head = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % E(cat['desc']), head, count=1)
+    head = re.sub(r'<link rel="alternate" hreflang[^>]*>', '', head)
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': cat['name'] + ' 도구', 'url': B + cat['url'], 'description': cat['desc'],
+          'hasPart': [{'@type': 'WebApplication', 'name': short(t['title'])[0], 'url': B + t['u']} for t in tools[:60]]}
+    head = head.replace('</head>', '<script type="application/ld+json">%s</script>%s</head>' % (json.dumps(ld, ensure_ascii=False), heads(V)), 1)
+    # 꼬리: 바닥글 + 공통 스크립트(hl.js 앞뒤 인라인)까지만. 도구 전용 스크립트는 뺀다
+    fm = re.search(r'<footer class="site">.*?</footer>', tail, re.S)
+    scripts = re.findall(r'<script[^>]*>.*?</script>', tail, re.S)
+    keep, st = [], 0
+    for sc in scripts:
+        if st == 0 and 'src="/assets/js/hl.js' in sc:
+            keep.append(sc); st = 1; continue
+        if st == 0 and 'src=' not in sc:
+            keep.append(sc); continue
+        if st == 1:
+            if 'src=' not in sc:
+                keep.append(sc)
+            break
+    tail = '\n' + (fm.group(0) if fm else '') + '\n' + '\n'.join(keep) + '\n<script src="/assets/cx/cx.js?v=%s" defer></script>\n</body>\n</html>\n' % V
+    by = {t['u']: t for t in tools}
+    rows = ''
+    for rname, groups in cat['rows']:
+        items = ''
+        for g, us in groups:
+            links = ''.join('<a href="%s">%s</a>' % (u, E(label(by[u]['title']))) for u in us if u in by)
+            if links:
+                items += ('<i class="gxn-g">%s</i>' % E(g) if g else '') + links
+        if items:
+            rows += '<div class="gxn-r"><b>%s</b><div class="gxn-s">%s</div></div>' % (E(rname), items)
+    pri = {}
+    for _, groups in cat['rows']:
+        for _, us in groups:
+            for u in us:
+                pri.setdefault(u, len(pri))
+    tools = sorted(tools, key=lambda t: (pri.get(t['u'], 10000 + (0 if t['u'] in APPS else 5000)), t['u']))
+    li = ''
+    for t in tools:
+        nm, ds = name_of(t)
+        li += ('<a class="gxh-i cx-i" href="%s" data-c="%s" data-k="%s">%s<span><b>%s</b> <span class="ar">→</span> %s <em>▶ 바로 쓰기</em></span><span class="fm">%s</span></a>' % (
+            t['u'], E(t['c']), E(nm + ' ' + t['title']), logo(t, nm), E(nm), E(ds), E(t['c'])))
+    rg = recent_guides()
+    new = next(((u, h) for u, h, _ in rg if u in by), None)
+    flt = ''.join('<button type="button" data-f="%s">%s</button>' % (E(f), E(f)) for f in cat['filters'] if any(t['c'] == f for t in tools))
+    main = ('<main class="wrap wide cx-hub" data-cat="%s">'
+            '<header class="top hub"><p class="crumb"><a href="/">홈</a> › %s</p><h1>%s <b>도구</b></h1><p class="lead">%s</p></header>'
+            '<div class="gxn" id="cxn"><div class="gxn-q"><b>%s</b><input class="gxn-in" id="cxq" type="search" autocomplete="off" placeholder="도구 검색 (%s)" aria-label="도구 검색"></div>'
+            '<div class="gxn-res" id="cxres"></div>%s</div>'
+            '<section class="card" id="cx-list">%s'
+            '<div class="gxh-t" id="cxf"><button type="button" class="on" data-f="">전체</button>%s<span style="flex:1"></span>'
+            '<span class="cx-srt" id="cxs"><button type="button" class="on" data-s="0">추천순</button><button type="button" data-s="1">가나다순</button></span></div>'
+            '<div class="gxh-l" id="cxl">%s</div><p class="gxh-none" id="cxnone">이 분류 도구는 준비 중이에요. 도구 요청을 남기면 먼저 만들어요.</p><div class="cx-pg" id="cxpg"></div></section>'
+            '</main>') % (cat['key'], E(cat['name']), E(cat['name']), E(cat['intro']), E(cat['name']), E(cat['q']), rows,
+                          ('<a class="gxh-b" href="%s"><b>새로 보강된 도구</b> · %s ▶</a>' % (new[0], E(new[1]))) if new else '', flt, li)
+    out = fpath(cat['url'])
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w', encoding='utf-8').write(head + main + tail)
+    smf = os.path.join(root, 'sitemap.xml')
+    if os.path.isfile(smf):
+        sm = open(smf, encoding='utf-8').read()
+        loc = B + cat['url']
+        if loc + '<' not in sm:
+            sm = sm.replace('</urlset>', '<url><loc>%s</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n</urlset>' % loc, 1)
+            open(smf, 'w', encoding='utf-8').write(sm)
+    print('cx hub:', cat['url'], len(tools), 'tools')
+
+
+def inject(cat):
+    tools = tools_of(cat)
+    V = asset_v()
+    n = 0
+    for t in tools + [{'u': cat['url']}]:
+        p = fpath(t['u'])
+        s = open(p, encoding='utf-8', errors='ignore').read()
+        if 'id="cxsb"' in s or 'id="gxsb"' in s or '</main>' not in s:
+            continue
+        m = re.search(r'<main([^>]*)>', s)
+        k = s.rfind('</main>')
+        if not m:
+            continue
+        hub_page = t['u'] == cat['url']
+        cls = re.search(r'class="([^"]*)"', m.group(1))
+        newmain = '<main class="%s gxsb-on cx-on%s"%s>' % (cls.group(1) if cls else 'wrap', '' if hub_page else ' cx-tool', re.sub(r'\s*class="[^"]*"', '', m.group(1)))
+        body = s[m.end():k]
+        s = (s[:m.start()] + newmain + '<nav class="gxsb-c" id="cxsb-c" aria-label="%s 도구"></nav><div class="gxsb-w"><div class="gxsb-m">' % E(cat['name'])
+             + body + '</div><aside class="gxsb" id="cxsb" aria-label="%s 사이드바" data-cat="%s" data-v="%s"></aside></div>' % (E(cat['name']), cat['key'], V) + s[k:])
+        if '/assets/cx/cx.css' not in s:
+            s = s.replace('</head>', heads(V) + '</head>', 1)
+        s = re.sub(r'(<head[^>]*>)', r'\1' + EARLY, s, count=1)
+        if '/assets/cx/cx.js' not in s:
+            s = s.replace('</body>', '<script src="/assets/cx/cx.js?v=%s" defer></script>\n</body>' % V, 1)
+        open(p, 'w', encoding='utf-8').write(s)
+        n += 1
+    print('cx inject:', cat['key'], n, 'pages')
+
+
+for c in CATS:
+    (hub if mode == 'hub' else inject)(c)

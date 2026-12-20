@@ -1,0 +1,59 @@
+/* 카테고리 개편 (2026-12-20) — 기출(/assets/gx/gx.css)과 같은 모양. 사이드바 칸(gs-*)은 gx.css 를 그대로 쓴다 */
+.hl-rv{opacity:1!important;transform:none!important}
+/* 검색·분류 줄 (기출 gxn 과 같음) */
+.gxn{margin:0 0 14px;border:1px solid #E1E3F2;border-radius:16px;background:#fff}
+.gxn-q{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #ECEEF8}
+.gxn-q b{flex:none;font-size:15px;color:#1B1E3A}
+.gxn-in{flex:1;min-width:0;height:36px;border:0;border-radius:18px;background:#F2F3FA;padding:0 14px;font:inherit;font-size:14px;color:#1B1E3A;outline:0}
+.gxn-in:focus{box-shadow:0 0 0 2px #AEB3E6}
+.gxn-r{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid #F0F1F8;font-size:14px}.gxn-r:last-child{border-bottom:0}
+.gxn-r>b{flex:none;min-width:58px;white-space:nowrap;font-size:13px;color:#1B1E3A}
+.gxn-s{display:flex;gap:6px 14px;flex-wrap:wrap;min-width:0}
+.gxn-s a{white-space:nowrap;color:#2B2E5A;text-decoration:none;padding:3px 0}.gxn-s a:hover{color:#4A4FB8}
+.gxn-g{flex:none;font-style:normal;font-size:11.5px;color:#5A5FA8;background:#EEF0FB;border-radius:6px;padding:2px 7px;align-self:center;white-space:nowrap}
+.gxn-res{display:none;padding:2px 12px 8px}.gxn-res.on{display:block}
+.gxn-res a{display:flex;gap:8px;padding:8px 0;border-top:1px dashed #D3D6EC;color:#1B1E3A;text-decoration:none;font-size:14px}.gxn-res a small{margin-left:auto;color:#6E7398;font-size:12px}
+.gxn-res p{margin:8px 0;font-size:13px;color:#4D5480}
+@media(max-width:699px){.gxn-s{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:20px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.gxn-s::-webkit-scrollbar{display:none}.gxn-s>*{flex:none}.gxn-r{font-size:13.5px}.gxn-r>b{min-width:50px;font-size:12.5px}}
+/* 목록 (기출 gxh 와 같음) */
+.cx-hub .gxh-b{display:block;margin:0 0 12px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#DFE5FF,#EFE7FF);color:#1B1E3A;text-decoration:none;font-size:14.5px}
+.gxh-t{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.gxh-t>button{min-height:34px;padding:0 12px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:13.5px;color:#1B1E3A;cursor:pointer}
+.gxh-t>button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}
+.cx-srt{display:flex;border:1px solid #E1E3F2;border-radius:8px;overflow:hidden}
+.cx-srt button{min-height:32px;border:0;background:#fff;font:inherit;font-size:12.5px;color:#4D5480;padding:0 10px;cursor:pointer}.cx-srt button.on{background:#ECEDFC;color:#3A3C92;font-weight:700}
+.cx-i{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid #ECEEF8;text-decoration:none;color:#1B1E3A}
+.cx-i .lg{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:7px;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.02em;overflow:hidden}.cx-i .lg svg{display:block}
+.cx-i>span:not(.fm):not(.lg){flex:1;min-width:0;font-size:14.5px;line-height:1.45}.cx-i b{font-weight:700}
+.cx-i .ar{color:#6E7398;margin:0 2px}.cx-i em{font-style:normal;font-size:12px;font-weight:800;color:#5254C2;white-space:nowrap;margin-left:4px}
+.cx-i .fm{flex:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid #E1E3F2;color:#4D5480;white-space:nowrap}
+.cx-i:hover b{color:#3A3C92;text-decoration:underline}
+.gxh-none{display:none;padding:12px 0;font-size:14px;color:#4D5480}.gxh-none.on{display:block}
+.cx-pg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}.cx-pg button{min-width:36px;min-height:36px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:13px;cursor:pointer}.cx-pg button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}
+@media(max-width:560px){.gxn-q b{display:none}.cx-i .fm{display:none}.cx-i em{display:block;margin:2px 0 0}}
+/* 도구 페이지: 사이드바는 넓은 화면에서만 오른쪽, 그보다 좁으면 본문 아래 */
+main.cx-tool .gxsb-w{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1360px){main.cx-tool .gxsb-w{grid-template-columns:minmax(0,1fr) 290px}}
+@media(max-width:1359px){main.cx-tool .gxsb{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 10px;margin-top:14px;align-items:start}}
+html.cx-w .gxsb .gs-vis,html.cx-w .gxsb>.gs-box:nth-child(2){display:none!important}
+/* 다음 단계 묶음 · 진행 막대 */
+.cx-next{background:#ECEDFC;border:1px solid #D6D9F2;border-radius:16px;padding:14px 16px;margin:14px 0}
+.cx-next h2{margin:0 0 8px;font-size:16px;color:#3A3C92}
+.cx-next ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:q}
+.cx-next li{counter-increment:q}
+.cx-next li a,.cx-next li>span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E1E3F2;border-radius:10px;padding:9px 11px;font-size:14px;color:#1B1E3A;text-decoration:none}
+.cx-next li a:before,.cx-next li>span:before{content:counter(q);flex:none;width:20px;height:20px;border-radius:6px;background:#E6E7F5;color:#3A3C92;font-size:11px;display:grid;place-items:center}
+.cx-next li.now>span{border-color:#AEB3E6;font-weight:700}.cx-next li.now>span:before{background:#6E71C8;color:#fff}
+.cx-next li.done a{opacity:.6}.cx-next li.done a:before{content:'✓';background:#6E71C8;color:#fff}
+.cx-next li a em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;color:#5254C2;white-space:nowrap}
+.cx-prog{background:#fff;border:1px solid #AEB3E6;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px}
+.cx-prog b{color:#3A3C92}.cx-prog .bar{height:6px;border-radius:3px;background:#E6E7F5;margin-top:6px;overflow:hidden}.cx-prog .bar i{display:block;height:100%;background:#6E71C8}
+.cx-prog a{float:right;font-size:12.5px;color:#3A3C92;text-decoration:none;border:1px solid #C9CDE6;border-radius:8px;padding:2px 9px;background:#fff}
+/* 새 창(?w=1): 설명·자주 묻는 질문·도움말 글은 접어 두기 (글은 그대로 페이지 안에) */
+html.cx-w .cx-fold{padding-top:0;padding-bottom:0}
+html.cx-w .cx-fold>.cx-fh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:#1B1E3A;cursor:pointer;padding:0}
+html.cx-w .cx-fold>.cx-fh:after{content:'▸';color:#6E7398}html.cx-w .cx-fold.open>.cx-fh:after{content:'▾'}
+html.cx-w .cx-fold:not(.open)>*:not(.cx-fh){display:none!important}
+.cx-fh{display:none}
+html.cx-w .dock,html.cx-w #hl-dock{display:none!important}
+.gx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B1E3A;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60}
