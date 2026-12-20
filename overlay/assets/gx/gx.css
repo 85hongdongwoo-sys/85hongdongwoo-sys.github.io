@@ -1,5 +1,5 @@
 /* 홍라이프 기출 사이드바 + 일정/공지/추천/출석 페이지 (2026-12-20, 시안 gichul_mock 기준 · 포인트 강조 낮춘 버전) */
-:root{--gx-ink:#1B1E3A;--gx-tx:#2E3148;--gx-sub:#4D5480;--gx-mut:#6E7398;--gx-line:#E1E3F2;--gx-line2:#ECEEF8;--gx-bd:#C9CDE6;--gx-hi:#5254C2;--gx-hi-d:#3A3C92;--gx-hi-bg:#ECEDFC;--gx-hot:#B85A74;--gx-hot-bg:#FBEEF1;--gx-go:#3A8A72;--gx-go-bg:#E9F5EF;--gx-sky:#4A7AB2;--gx-sky-bg:#EBF3FC;--gx-warm:#A8763E;--gx-warm-bg:#FDF4E8}
+:root{--gx-ink:#1B1E3A;--gx-tx:#2E3148;--gx-sub:#4D5480;--gx-mut:#6E7398;--gx-line:#E1E3F2;--gx-line2:#ECEEF8;--gx-bd:#C9CDE6;--gx-hi:#5254C2;--gx-hi-d:#3A3C92;--gx-hi-bg:#ECEDFC;--gx-hot:#A8445F;--gx-hot-bg:#FBEEF1;--gx-go:#3A8A72;--gx-go-bg:#E9F5EF;--gx-sky:#4A7AB2;--gx-sky-bg:#EBF3FC;--gx-warm:#A8763E;--gx-warm-bg:#FDF4E8}
 /* 2단: 본문 + 오른쪽 사이드바 */
 main.gxsb-on,main.wrap.gxsb-on,main.wrap.wide.gxsb-on{max-width:1290px}
 .gxsb-w{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
@@ -28,7 +28,7 @@ main.gxsb-on,main.wrap.gxsb-on,main.wrap.wide.gxsb-on{max-width:1290px}
 .gs-f{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#E6E8FF;font:inherit;font-size:12px;cursor:pointer;padding:4px 2px;line-height:1.25;text-align:center;text-decoration:none;min-width:0;overflow-wrap:anywhere}
 .gs-f svg{color:#C9CCFF;flex:none}.gs-f:hover{background:rgba(255,255,255,.14);color:#fff}
 .gs-f.on{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5);color:#fff}
-.gs-f em{position:absolute;top:2px;right:3px;font-style:normal;font-size:9.5px;line-height:14px;padding:0 4px;border-radius:5px;background:#C0607A;color:#fff}
+.gs-f em{position:absolute;top:2px;right:3px;font-style:normal;font-size:9.5px;line-height:14px;padding:0 4px;border-radius:5px;background:#A8445F;color:#fff}
 .gs-f.calc svg{color:#A9E3D2}
 .gs-tabs{display:flex;border-bottom:1px solid var(--gx-line2);margin:-4px 0 6px;gap:2px}
 .gs-tabs button{flex:1;height:34px;border:0;background:none;color:var(--gx-sub);font:inherit;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;padding:0 4px}
