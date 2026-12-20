@@ -348,10 +348,11 @@ def hub_extra():
 .gxh-i{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid #ECEEF8;text-decoration:none;color:#1B1E3A}
 .gxh-i i{flex:none;width:42px;height:42px;border-radius:10px;color:#fff;font-style:normal;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
 .gxh-i span{min-width:0;font-size:14.5px;line-height:1.4}.gxh-i b{font-weight:700}.gxh-i em{font-style:normal;font-size:12px;font-weight:800;color:#2F8F72}.gxh-i small{display:block;font-size:12px;color:#4D5480}
-.gxh-w{display:grid;gap:14px}.gxh-w>section{margin:0}@media(min-width:900px){.gxh-w{grid-template-columns:minmax(0,1fr) 290px;align-items:start}}
+.gxh-w{display:grid;gap:14px}.gxh-w>section{margin:0}
 .gxh-a{border:1px solid #E1E3F2;border-radius:16px;background:#fff;padding:12px 14px}.gxh-a h3{margin:2px 0 6px;font-size:15px}.gxh-a h3+div,.gxh-a>div{margin-bottom:12px}
 .gxh-a a{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px dashed #D3D6EC;color:#1B1E3A;text-decoration:none;font-size:14px}.gxh-a a em{font-style:normal;font-weight:800;color:#B4234A;white-space:nowrap}
-.gxh-none{display:none;padding:12px 0;font-size:14px;color:#4D5480}</style>'''
+.gxh-none{display:none;padding:12px 0;font-size:14px;color:#4D5480}
+#gx-list.hl-rv{opacity:1!important;transform:none!important}</style>'''
             '<div class="gxh-w"><section class="card" id="gx-list"><a class="gxh-b" href="%s"><b>새로 올라온 기출</b> · %s ▶</a>'
             '<div class="gxh-t"><button type="button" class="on" data-f="">전체</button><button type="button" data-f="공무원">공무원</button>'
             '<button type="button" data-f="자격증">자격증</button><button type="button" data-f="대입">대입</button><span style="flex:1"></span>'
@@ -362,7 +363,7 @@ def hub_extra():
             's.querySelector(".gxh-none").style.display=n?"none":"block";s.querySelector(".gxh-yl").textContent=kw?"‘"+kw+"’ 기출":y?y+"년 기출":"최신순"}'
             's.querySelectorAll(".gxh-t button").forEach(function(b){b.addEventListener("click",function(){f=b.dataset.f;s.querySelectorAll(".gxh-t button").forEach(function(o){o.classList.toggle("on",o===b)});go()})});go();'
             'document.querySelectorAll("#gxn .gxn-s a").forEach(function(a){var h=decodeURIComponent(a.getAttribute("href"));if((y&&h.indexOf("y="+y+"#")>=0)||(kw&&h.indexOf("k="+kw+"#")>=0))a.classList.add("on")});})();</script>'
-            % (new['url'], new['title'], li, ASIDE))
+            % (new['url'], new['title'], li, ''))   # 오른쪽 칸은 기출 사이드바(#gxsb)가 대신함 (2026-12-20)
 
 
 # 기출 사이드바 (2026-12-20): PC는 본문 오른쪽, 휴대폰은 본문 아래 + 본문 위 기능 칩 줄. 내용은 /assets/gx/sb.js 가 그린다
@@ -388,7 +389,7 @@ def _gx_cat(url):
     m = re.match(r'/ipsi/g/([^/.]+)', url)
     return _SLC.get(m.group(1), '공무원') if m else '공무원'
 def sidebar(s, url):
-    if 'id="gxsb"' in s or not (url.startswith('/ipsi/g/') or url.startswith('/ipsi/gichul/') or url.endswith('-gichul.html')):
+    if 'id="gxsb"' in s or not (url == '/ipsi/' or url.startswith('/ipsi/g/') or url.startswith('/ipsi/gichul/') or url.endswith('-gichul.html')):
         return s
     i = s.find('id="gxn"')
     j = s.find('</script>', i) + len('</script>') if i > 0 else -1
