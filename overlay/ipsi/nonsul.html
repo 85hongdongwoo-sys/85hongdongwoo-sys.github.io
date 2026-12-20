@@ -42,11 +42,11 @@ button{font:inherit}
 .nt-tm .sb{height:30px;padding:0 9px}
 /* 좌우(휴대폰은 위아래) 나누기 */
 .split{flex:1;min-height:0;display:flex}
-.qp{flex:0 0 var(--lw,46%);min-width:0;overflow:auto;padding:12px 6px 40px 14px;-webkit-overflow-scrolling:touch}
+.qp{flex:0 0 var(--lw,40%);min-width:0;overflow:auto;padding:12px 6px 40px 14px;-webkit-overflow-scrolling:touch}
 .gut{flex:none;width:12px;display:flex;align-items:center;justify-content:center;cursor:col-resize;touch-action:none;background:#ECEDF6;border-left:1px solid #E1E3F2;border-right:1px solid #E1E3F2;outline:0}
 .gut i{display:block;width:4px;height:44px;border-radius:2px;background:#B9BCD6}.gut:hover i,.gut:focus-visible i,.gut.on i{background:#7A7EA0}
 .ap{flex:1;min-width:0;overflow:auto;padding:12px 14px 40px 8px;-webkit-overflow-scrolling:touch}
-@media(max-width:899px){.split{flex-direction:column}.qp{flex:0 0 var(--th,40%);min-height:0;padding:10px 10px 24px}.gut{width:auto;height:16px;cursor:row-resize;border:0;border-top:1px solid #E1E3F2;border-bottom:1px solid #E1E3F2}.gut i{width:44px;height:4px}.ap{padding:8px 10px 40px}}
+@media(max-width:899px){.split{flex-direction:column}.qp{flex:0 0 var(--th,26%);min-height:0;padding:10px 10px 24px}.gut{width:auto;height:16px;cursor:row-resize;border:0;border-top:1px solid #E1E3F2;border-bottom:1px solid #E1E3F2}.gut i{width:44px;height:4px}.ap{padding:8px 10px 40px}}
 .bx{background:#fff;border:1px solid #E1E3F2;border-radius:14px;padding:14px 16px;margin:0 0 12px}
 .lb{margin:0 0 6px;font-size:12.5px;font-weight:500;color:#5E6286}.lb small{font-weight:400;color:#6A6F90}
 .pr{font-size:15.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -244,16 +244,16 @@ var PREF=ls('ns:paper')==='grid'?'grid':'line';
 var st={m:'pen',p:PREF,t:'',s:[],x:[],c:0,r:0,lw:0,alt:{},left:null,done:false,g:null};
 var WIDE=window.matchMedia('(min-width:900px)');
 /* ---------- 좌우(위아래) 크기 조절 ---------- */
-var split=$('split'),gut=$('gut'),lay=ls('ns:lay')||{};lay.lw=clamp(+lay.lw||46,25,75);lay.th=clamp(+lay.th||40,15,80);
+var split=$('split'),gut=$('gut'),lay=ls('ns:lay2')||{};lay.lw=clamp(+lay.lw||40,25,75);lay.th=clamp(+lay.th||26,12,80);  // 답안 칸 넓게 (2026-12-20): PC 문제 40%, 휴대폰 문제 26%
 function applyLay(){split.style.setProperty('--lw',lay.lw+'%');split.style.setProperty('--th',lay.th+'%')}
 applyLay();
 var gd=null;
 gut.addEventListener('pointerdown',function(e){e.preventDefault();gd=1;gut.classList.add('on');try{gut.setPointerCapture(e.pointerId)}catch(_){}});
 gut.addEventListener('pointermove',function(e){if(!gd)return;var r=split.getBoundingClientRect();if(WIDE.matches)lay.lw=clamp((e.clientX-r.left)/r.width*100,25,75);else lay.th=clamp((e.clientY-r.top)/r.height*100,15,80);applyLay()});
-function gEnd(){if(!gd)return;gd=null;gut.classList.remove('on');ls('ns:lay',lay)}
+function gEnd(){if(!gd)return;gd=null;gut.classList.remove('on');ls('ns:lay2',lay)}
 gut.addEventListener('pointerup',gEnd);gut.addEventListener('pointercancel',gEnd);
-gut.addEventListener('dblclick',function(){lay.lw=46;lay.th=40;applyLay();ls('ns:lay',lay)});
-gut.addEventListener('keydown',function(e){var d={ArrowLeft:-3,ArrowUp:-3,ArrowRight:3,ArrowDown:3}[e.key];if(!d)return;e.preventDefault();if(WIDE.matches)lay.lw=clamp(lay.lw+d,25,75);else lay.th=clamp(lay.th+d,15,80);applyLay();ls('ns:lay',lay)});
+gut.addEventListener('dblclick',function(){lay.lw=46;lay.th=40;applyLay();ls('ns:lay2',lay)});
+gut.addEventListener('keydown',function(e){var d={ArrowLeft:-3,ArrowUp:-3,ArrowRight:3,ArrowDown:3}[e.key];if(!d)return;e.preventDefault();if(WIDE.matches)lay.lw=clamp(lay.lw+d,25,75);else lay.th=clamp(lay.th+d,15,80);applyLay();ls('ns:lay2',lay)});
 /* ---------- 타이머 ---------- */
 var run=false,tick=null,ended=false;
 function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),x=s%60;return(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
