@@ -16,8 +16,12 @@ E = lambda s: html.escape(s or '', quote=True)
 APPS = json.load(open(os.path.join(HERE, 'apps.json'), encoding='utf-8'))          # 주소 → [앱 이름, 한 줄, 그림, 색1, 색2]
 GBASE = json.load(open(os.path.join(HERE, 'glyph_base.json'), encoding='utf-8'))   # 메인 앱 그림
 GNAMED = json.load(open(os.path.join(HERE, 'glyph_named.json'), encoding='utf-8')) # 겹치지 않게 새로 그린 그림(앱 이름 기준)
-PAL = [('#3182F6', '#14286A'), ('#6366F1', '#4338CA'), ('#7C3AED', '#4F46E5'), ('#0EA5E9', '#0369A1'), ('#EC4899', '#BE185D'),
-       ('#F97316', '#C2410C'), ('#14B8A6', '#0F766E'), ('#EF4444', '#B91C1C'), ('#A855F7', '#7E22CE'), ('#5254C2', '#3A3C92')]
+PAL = [  # 채도·밝기를 고루 섞은 색 (선명 · 진한 · 차분 · 밝은)
+    ('#3182F6', '#14286A'), ('#EF4444', '#991B1B'), ('#F97316', '#9A3412'), ('#EC4899', '#9D174D'), ('#A855F7', '#6B21A8'), ('#14B8A6', '#115E59'),
+    ('#1E3A8A', '#0B1A4A'), ('#7F1D1D', '#450A0A'), ('#4C1D95', '#2E1065'), ('#134E4A', '#042F2E'), ('#831843', '#500724'), ('#3730A3', '#1E1B4B'),
+    ('#64748B', '#334155'), ('#8B7E74', '#5B4F47'), ('#7C8BA1', '#4A5568'), ('#9A7B9C', '#5E4A60'), ('#6B8E8E', '#3F5F5F'), ('#A1887F', '#6D4C41'),
+    ('#F472B6', '#DB2777'), ('#60A5FA', '#2563EB'), ('#FDA4AF', '#E11D48'), ('#C084FC', '#9333EA'), ('#FB923C', '#EA580C'), ('#38BDF8', '#0284C7'),
+    ('#F87171', '#DC2626'), ('#818CF8', '#4F46E5'), ('#2DD4BF', '#0D9488'), ('#E879F9', '#A21CAF')]
 
 
 def fpath(u):
@@ -137,10 +141,25 @@ BASES = {
  'book': '<path d="M10 12h13a5 5 0 0 1 5 5v25a4 4 0 0 0-4-4H10z" fill="#fff"/><path d="M42 12H31a5 5 0 0 0-5 5v25a4 4 0 0 1 4-4h12z" fill="#fff" opacity=".8"/>',
  'home': '<path d="M26 9l18 15v20H8V24z" fill="#fff"/>' + _r(21, 30, 10, 14, 1, 'C1'),
 }
-MARKS = [('합치|합하|이어 붙|모으', '+'), ('나누|분할|쪼개|자르|자름', '÷'), ('압축|용량|줄이', '↓'), ('풀기|해제|꺼내|추출|뽑', '↑'), ('변환|바꾸|→|에서', '→'),
- ('잠금|암호', '■'), ('서명|도장', '서'), ('삭제|지우|제거', '×'), ('회전|돌리|뒤집', '↻'), ('여백|크기|규격|맞추', '□'), ('찾|검색|비교', '?'),
- ('편집|고치|수정', '편'), ('보기|뷰어|미리', '○'), ('글자 수|세기|개수|통계', '#'), ('번호|순서|순위', '1'), ('색|컬러', '●'), ('워터마크|넣기|붙이', '▲'),
- ('인쇄|출력', 'P'), ('수식|계산|합계', '='), ('차트|그래프', '◆'), ('정리|정렬', '≡'), ('복구|살리', '♥'), ('만들|생성|작성', '★'), ('양식|서식', '◇')]
+MARKS = [('합치|합하|이어 붙|모으', 'plus'), ('나누|분할|쪼개|자르|자름', 'cut'), ('압축|용량|줄이', 'down'), ('풀기|해제|꺼내|추출|뽑', 'up'), ('변환|바꾸|→|에서', 'right'),
+ ('잠금|암호', 'lock'), ('서명|도장', 'sign'), ('삭제|지우|제거', 'x'), ('회전|돌리|뒤집', 'rot'), ('여백|크기|규격|맞추', 'frame'), ('찾|검색|비교', 'find'),
+ ('편집|고치|수정', 'edit'), ('보기|뷰어|미리', 'eye'), ('글자 수|세기|개수|통계', 'hash'), ('번호|순서|순위', 'bars'), ('색|컬러', 'drop'), ('워터마크|넣기|붙이', 'tri'),
+ ('인쇄|출력', 'print'), ('수식|계산|합계', 'eq'), ('차트|그래프', 'dia'), ('정리|정렬', 'lines'), ('복구|살리', 'heart'), ('만들|생성|작성', 'star'), ('양식|서식', 'sq')]
+# 오른쪽 아래 작은 표시 — 글자 없이 그림만 (흰 동그라미 안, 색은 C1)
+_B = lambda d, w=2.2: '<path d="%s" fill="none" stroke="C1" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"/>' % (d, w)
+_F = lambda d: '<path d="%s" fill="C1"/>' % d
+BADGE = {'plus': _B('M43 38v10M38 43h10'), 'cut': _B('M38 48l10-10M38 38l3 3', 2) + '<circle cx="39" cy="47" r="1.8" fill="C1"/>', 'down': _B('M43 38v9M39 44l4 4 4-4'),
+         'up': _B('M43 48v-9M39 42l4-4 4 4'), 'right': _B('M38 43h9M44 39l4 4-4 4'), 'lock': _F('M39 42h8v6h-8z') + _B('M40.5 42v-2a2.5 2.5 0 0 1 5 0v2', 1.6),
+         'sign': _B('M38 47c2-4 3 1 5-2s3 1 5-1', 1.8), 'x': _B('M39 39l8 8M47 39l-8 8'), 'rot': _B('M47 42a4.5 4.5 0 1 1-1.5-3.4M47 37.5v3h-3', 1.8),
+         'frame': _B('M38.5 38.5h9v9h-9z', 1.8), 'find': _B('M42 42m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M44.5 44.5l3 3', 1.8),
+         'edit': _B('M39 47l1-3 6-6 2 2-6 6z', 1.6), 'eye': _B('M37.5 43c2.5-4 8.5-4 11 0-2.5 4-8.5 4-11 0z', 1.6) + '<circle cx="43" cy="43" r="1.6" fill="C1"/>',
+         'hash': _B('M41 38.5l-1 9M46 38.5l-1 9M38.5 41.5h9M38 45h9', 1.5), 'bars': _F('M38.5 44h2.4v4h-2.4zM41.8 41h2.4v7h-2.4zM45.1 38.5h2.4v9.5h-2.4z'),
+         'drop': _F('M43 37.5c3 3.5 4.5 5.5 4.5 7.3a4.5 4.5 0 0 1-9 0c0-1.8 1.5-3.8 4.5-7.3z'), 'tri': _F('M43 38l5 9h-10z'),
+         'print': _F('M39.5 41h7v4h-7z') + _B('M40.5 41v-2.5h5V41M40.5 45v2.5h5V45', 1.4), 'eq': _B('M38.5 41h9M38.5 45h9'), 'dia': _F('M43 37.5l5.5 5.5-5.5 5.5-5.5-5.5z'),
+         'lines': _B('M38.5 39.5h9M38.5 43h9M38.5 46.5h6', 1.6), 'heart': _F('M43 48s-5-3-5-6.2a2.7 2.7 0 0 1 5-1.4 2.7 2.7 0 0 1 5 1.4c0 3.2-5 6.2-5 6.2z'),
+         'star': _F('M43 37.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z'), 'sq': _F('M39.5 39.5h7v7h-7z'),
+         'dot': '<circle cx="43" cy="43" r="3.2" fill="C1"/>', 'ring': '<circle cx="43" cy="43" r="3.4" fill="none" stroke="C1" stroke-width="1.8"/>',
+         'half': _F('M43 38.5a4.5 4.5 0 0 1 0 9z'), 'two': '<circle cx="40.5" cy="43" r="2" fill="C1"/><circle cx="45.5" cy="43" r="2" fill="C1"/>'}
 _used = set()
 def auto_logo(u, title, h):
     d = u.split('/')[1]
@@ -158,16 +177,20 @@ def auto_logo(u, title, h):
             'zip' if re.search('ZIP|압축|7z|RAR|TAR|GZ', t) else 'qr' if d == 'qr' or 'QR' in t or '바코드' in t else 'chart' if re.search('차트|그래프', t) else
             'img' if d == 'image' or re.search('사진|이미지|PNG|JPG|WEBP', t) else 'txt' if d == 'text' else 'gov' if d == 'gov' else 'shop' if d == 'shop' else
             'cube' if '3D' in t or 'STL' in t else 'pen' if d == 'design' else 'cal' if '달력' in t or '일정' in t else 'doc')
-    mark = next((m for k, m in MARKS if re.search(k, t)), '')
-    if not mark:
-        mark = re.sub(r'[^\w가-힣]', '', short(t)[0])[:1]
-    for k in range(len(PAL) * 3):
-        c = PAL[(h + k) % len(PAL)]
-        key = (base, mark, c, k // len(PAL))
-        if key not in _used:
-            _used.add(key); break
-    ring = ['', '<circle cx="43" cy="43" r="10.5" fill="none" stroke="#fff" stroke-width="1.6"/>', '<circle cx="43" cy="43" r="12" fill="#fff" opacity=".35"/>'][k // len(PAL)]
-    badge = ring + '<circle cx="43" cy="43" r="9" fill="#fff"/><text x="43" y="47.2" text-anchor="middle" font-size="12" font-weight="900" fill="C1" font-family="system-ui,sans-serif">%s</text>' % E(mark)
+    marks = [m for k, m in MARKS if re.search(k, t)][:1] or ['', 'dot', 'ring', 'half', 'two', 'sq', 'tri', 'dia']  # 하는 일을 모르면 표시 없이, 겹치면 무늬만 바꿈
+    found = None
+    for mk in marks:
+        for k in range(len(PAL)):
+            c = PAL[(h + k) % len(PAL)]
+            if (base, mk, c) not in _used:
+                found = (mk, c); break
+        if found:
+            break
+    if not found:
+        found = (marks[-1], PAL[h % len(PAL)])
+    mark, c = found
+    _used.add((base, mark, c))
+    badge = ('<circle cx="43" cy="43" r="9" fill="#fff"/>' + BADGE[mark]) if mark else ''
     return c, BASES[base] + badge
 
 
