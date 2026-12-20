@@ -124,6 +124,8 @@ jobs:
         run: python3 build/patch_home_slim.py _site
       - name: RSS 새로 쓰기 (사이트맵 최근 수정 150쪽, 네이버 수집용)
         run: python3 build/patch_rss.py _site || true
+      - name: 분류 이름 '시험·기출'로 통일 (메뉴·분류 줄·카드·경로·/ipsi/ 제목)
+        run: python3 build/patch_label_gichul.py _site || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
