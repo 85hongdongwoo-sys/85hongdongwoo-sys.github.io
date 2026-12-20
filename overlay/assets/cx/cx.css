@@ -23,7 +23,9 @@
 .cx-srt{display:flex;border:1px solid #E1E3F2;border-radius:8px;overflow:hidden}
 .cx-srt button{min-height:32px;border:0;background:#fff;font:inherit;font-size:12.5px;color:#4D5480;padding:0 10px;cursor:pointer}.cx-srt button.on{background:#ECEDFC;color:#3A3C92;font-weight:700}
 .cx-i{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid #ECEEF8;text-decoration:none;color:#1B1E3A}
-.cx-i .lg{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:7px;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.02em;overflow:hidden}.cx-i .lg svg{display:block}
+/* 로고는 무조건 정사각형 */
+.cx-i .lg{flex:0 0 42px!important;display:grid!important;place-items:center;width:42px!important;height:42px!important;min-width:42px;max-width:42px;min-height:42px;max-height:42px;aspect-ratio:1/1;box-sizing:border-box;padding:0!important;margin:0;border-radius:7px;color:#fff;font-weight:800;font-size:14px;line-height:1;letter-spacing:-.02em;overflow:hidden;align-self:center}
+.cx-i .lg svg{width:42px!important;height:42px!important;max-width:none!important;flex:none}.cx-i .lg svg{display:block}
 .cx-i>span:not(.fm):not(.lg){flex:1;min-width:0;font-size:14.5px;line-height:1.45}.cx-i b{font-weight:700}
 .cx-i .ar{color:#6E7398;margin:0 2px}.cx-i em{font-style:normal;font-size:12px;font-weight:800;color:#5254C2;white-space:nowrap;margin-left:4px}
 .cx-i .fm{flex:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid #E1E3F2;color:#4D5480;white-space:nowrap}

@@ -39,8 +39,8 @@ def meta(s):
 
 
 def short(title):
-    n = re.split(r'\s[\(—–-]\s?|\s\(', title)[0].strip()
-    rest = title[len(n):].strip(' ()—–-')
+    n = re.split(r'\s[\(—–-]\s?|\s\(|,\s|\s·\s|\s\|\s', title)[0].strip()
+    rest = title[len(n):].strip(' ()—–-,·|')
     return n, rest
 
 
@@ -48,7 +48,7 @@ def label(title):
     """분류 줄에 쓸 짧고 쉬운 이름: '이력서 만들기' → '이력서'"""
     n = re.sub(r'\([^)]*\)', '', short(title)[0]).strip()
     for _ in range(2):
-        n = re.sub(r'\s*(양식 작성|양식 만들기|수식 만들기|만들기|양식|작성|도우미)$', '', n).strip()
+        n = re.sub(r'\s*(양식 작성|양식 만들기|수식 만들기|만들기|양식|작성|도우미|무료)$', '', n).strip()
     return n or short(title)[0]
 
 
