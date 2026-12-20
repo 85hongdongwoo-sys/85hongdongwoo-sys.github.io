@@ -374,9 +374,7 @@ ASIDE = ('<aside class="gxh-a"><h3>📅 다가오는 시험</h3><div id="gxh-up"
     ''.join('<a href="%s"><span>%s</span></a>' % (x['url'], x['title']) for x in ROUNDS))
 
 
-HUBCSS = '''<style>.top.hub{padding:6px 2px 10px!important;text-align:left!important;min-height:0!important}.top.hub .hub-art{display:none!important}
-.top.hub h1{font-size:22px!important;margin:2px 0 2px!important}.top.hub .lead{font-size:14px!important;margin:0!important;max-width:none!important}.top.hub .crumb{margin:0!important;font-size:12.5px}
-#gx-calc .note{margin:-4px 0 4px}#gx-calc .tlist{display:block!important;margin:0;padding:0;list-style:none}#gx-calc li{margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important}
+HUBCSS = '''<style>#gx-calc .note{margin:-4px 0 4px}#gx-calc .tlist{display:block!important;margin:0;padding:0;list-style:none}#gx-calc li{margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important}
 #gx-calc li a{display:block!important;padding:10px 2px!important;border-top:1px dashed #D3D6EC;border-radius:0!important;background:none!important;box-shadow:none!important;min-height:0!important;color:#1B1E3A}
 #gx-calc .th,#gx-calc .pg,#gx-calc li span{display:none!important}#gx-calc li b{font-size:14.5px;font-weight:700}#gx-calc h2 small{display:none}</style>'''
 
