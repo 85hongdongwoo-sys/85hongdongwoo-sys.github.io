@@ -82,7 +82,7 @@ def _old_cards(url):
 # 바로 풀기가 있는 다른 기출 모음 페이지 (첫 화면 목록용)
 MORE = [
   dict(url='/ipsi/hanneung-gichul.html', cat='자격증', title='한국사능력검정시험 심화 57~81회 문제·정답', date='공식 정답', ico='한능', col='#4A8577', y=2026),
-  dict(url='/ipsi/gumjeong-gichul.html', cat='대입', title='검정고시 고졸·중졸·초졸 문제·정답', date='공식 정답', ico='검정', col='#8A6A5E', y=2026),
+  dict(url='/ipsi/g/gumjeong-go.html', cat='대입', title='검정고시 고졸·중졸·초졸 문제·정답', date='공식 정답', ico='검정', col='#8A6A5E', y=2026),
   dict(url='/ipsi/jagyeok-gichul.html', cat='자격증', title='공인중개사·주택관리사·사회복지사1급 문제·정답', date='공식 정답', ico='자격', col='#6E68A0', y=2026),
   dict(url='/ipsi/gichul/', cat='대입', title='수능·모의평가 기출 전체 (2005~2027학년도)', date='평가원 공식', ico='수능', col='#4E5370', y=2027),
 ]
@@ -122,8 +122,8 @@ ROWS = [
   ('대입', [(n, '/ipsi/g/%s.html' % sl) for n, sl in [('수능', 'suneung'), ('9월 모평', 'mopyeong9'), ('6월 모평', 'mopyeong6')] + [
              ('%s %s' % (g, '예비시행' if m == 'yebi' else m + '월'), '%s-%s' % ({'고1': 'go1', '고2': 'go2'}[g], m)) for g in ('고1', '고2') for m in ('3', '6', '9', '10', '11', 'yebi')] + [
              ('%s 검정고시%s' % (l, '' if r == '' else ' 2회'), 'gumjeong-%s%s' % (c, r)) for l, c in (('고졸', 'go'), ('중졸', 'jung'), ('초졸', 'cho')) for r in ('', '-2')] + [('경찰대 1차', 'police-univ')] if _IPSL.get(sl)] + (
-             [] if _IPSL.get('gumjeong-go') else [('검정고시', '/ipsi/gumjeong-gichul.html')])  # 검정고시는 우리 저장소 PDF가 생기기 전까지 옛 페이지
-           or [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/'), ('검정고시', '/ipsi/gumjeong-gichul.html')]),
+             [])  # 검정고시: 우리 저장소 PDF로 만든 /ipsi/g/gumjeong-*.html 만 (바깥 링크만 거는 옛 페이지로는 잇지 않음, 2026-12-20)
+           or [('수능·모의평가', '/ipsi/gichul/'), ('고1 모의고사', '/ipsi/gichul/go1/'), ('고2 모의고사', '/ipsi/gichul/go2/')]),
 ]
 if _NS:  # 대입 줄: 수능·9월·6월 모평 다음에 '논술' (대학 논술 기출 목록)
     _dr = dict(ROWS)['대입']
@@ -499,3 +499,42 @@ for dp, _, fs in os.walk(base):
         open(p, 'w', encoding='utf-8').write(s)
         n += 1
 print('gichul nav: %d pages' % n)
+
+
+# 검정고시 (2026-12-20): 평가원 문제지를 우리 저장소(gichul-gong)에 올리고 /ipsi/g/gumjeong-*.html 로 옮김.
+# 바깥(평가원) 링크만 걸던 옛 페이지(/ipsi/gumjeong-gichul.html, /ipsi/gumjung/)는 새 페이지로 넘기고, 사이트 안 링크·검색 목록·사이트맵도 새 주소로.
+if os.path.exists(os.path.join(root, 'ipsi', 'g', 'gumjeong-go.html')):
+    GJ = {'/ipsi/gumjeong-gichul.html': '/ipsi/g/gumjeong-go.html', '/ipsi/gumjung/': '/ipsi/g/gumjeong-go.html',
+          '/ipsi/gumjung/index.html': '/ipsi/g/gumjeong-go.html', '/ipsi/gumjung/gojol.html': '/ipsi/g/gumjeong-go.html',
+          '/ipsi/gumjung/jungjol.html': '/ipsi/g/gumjeong-jung.html', '/ipsi/gumjung/chojol.html': '/ipsi/g/gumjeong-cho.html'}
+    _gre = re.compile(r'(href="|"u":\s*"|<loc>https://honglife\.co\.kr)(%s)(?=["<#?])' % '|'.join(re.escape(k) for k in sorted(GJ, key=len, reverse=True)))
+    STUB = ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">'
+            '<link rel="canonical" href="https://honglife.co.kr%s"><meta http-equiv="refresh" content="0;url=%s"><title>검정고시 기출 — 홍라이프 도구</title>'
+            '<script>location.replace(%r+location.hash)</script></head><body><p><a href="%s">검정고시 기출 (고졸·중졸·초졸) 바로 가기</a></p></body></html>')
+    ng = 0
+    for old, new in GJ.items():
+        fp = os.path.join(root, old.lstrip('/'))
+        if old.endswith('/'):
+            continue
+        if os.path.exists(fp):
+            open(fp, 'w', encoding='utf-8').write(STUB % (new, new, new, new)); ng += 1
+    for dp, _, fs in os.walk(root):
+        for f in fs:
+            if not f.endswith(('.html', '.json', '.xml')):
+                continue
+            p = os.path.join(dp, f)
+            try:
+                s = open(p, encoding='utf-8').read()
+            except Exception:
+                continue
+            if '/ipsi/gumj' not in s:
+                continue
+            if f == 'sitemap.xml':
+                s2 = re.sub(r'\s*<url>\s*<loc>https://honglife\.co\.kr/ipsi/(gumjeong-gichul\.html|gumjung/[^<]*)</loc>.*?</url>', '', s, flags=re.S)
+            elif 'http-equiv="refresh"' in s[:600]:
+                continue
+            else:
+                s2 = _gre.sub(lambda m: m.group(1) + GJ[m.group(2)], s)
+            if s2 != s:
+                open(p, 'w', encoding='utf-8').write(s2); ng += 1
+    print('gumjeong: old pages → /ipsi/g/gumjeong-*.html, %d files' % ng)
