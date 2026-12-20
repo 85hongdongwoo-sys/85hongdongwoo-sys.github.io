@@ -7,9 +7,9 @@ NEW = '시험·기출'
 OLD = '(?:시험·자격증|입시·시험|시험·공부)'
 rules = [
     # 메뉴·분류 줄·드로어: <a href="/ipsi/" ...>시험·자격증</a> 또는 ...<em>90</em>
-    (re.compile(r'(<a href="/ipsi/"[^>]*>\s*)' + OLD + r'(?=\s*(?:<em>|</a>))'), r'\g<1>' + NEW),
+    (re.compile(r'(<a\b[^>]*\shref="/ipsi/"[^>]*>\s*)' + OLD + r'(?=\s*(?:<em>|</a>))'), r'\g<1>' + NEW),
     # 분류 카드: <a href="/ipsi/" ...> ... <b>시험·자격증</b> (같은 a 안)
-    (re.compile(r'(<a href="/ipsi/"[^>]*>(?:(?!</a>).){0,400}?<b>)' + OLD + r'(</b>)', re.S), r'\g<1>' + NEW + r'\g<2>'),
+    (re.compile(r'(<a\b[^>]*\shref="/ipsi/"[^>]*>(?:(?!</a>).){0,400}?<b>)' + OLD + r'(</b>)', re.S), r'\g<1>' + NEW + r'\g<2>'),
     # 경로 JSON-LD
     (re.compile(r'("name":\s*")' + OLD + r'(",\s*"item":\s*"https://honglife\.co\.kr/ipsi/")'), r'\g<1>' + NEW + r'\g<2>'),
     # 검색 분류
