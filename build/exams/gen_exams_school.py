@@ -28,7 +28,7 @@ SRCH = ('<script>(function(){var q=document.getElementById("ns-q");if(!q)return;
 
 
 def rel(*skip):
-    items = [('/ipsi/gichul/nonsul.html', '대학 논술 기출문제', '2026학년도 인문·사회 문제·모범답안·첨삭'),
+    items = [('/ipsi/gichul/nonsul.html', '대학 논술 기출문제', '2026학년도 인문·사회 문제·모범답안'),
              ('/ipsi/gichul/sagwan.html', '사관학교·경찰대 1차 시험 기출', '경찰대 영어·수학 문제·정답 바로 풀기'),
              ('/ipsi/gichul/police-fire.html', '경찰·소방·해경·군무원 기출', '채용 필기시험 문제·정답 공식 공개처'),
              ('/ipsi/gichul/lawyer.html', '변호사시험 기출 (제1~15회)', '법무부 공식, 법조윤리 포함'),
@@ -52,18 +52,18 @@ def nonsul():
     rest = [u[0] for u in D['univ'] if u[0] not in have]
     cards = ''.join(f'<li data-n="{E(r[1])}"><a href="/ipsi/g/nonsul-{r[0]}.html"><b>{E(r[1])} 논술 기출 2026</b><span>{E(r[3])} · {r[2]}문항 · 문제·모범답안 · ▶ 답안 쓰기</span></a></li>' for r in IX)
     title = f'대학 논술 기출문제 모음 · {len(IX)}개 대학 2026학년도 인문·사회 문제·모범답안'
-    desc = (f'대학 논술 기출 2026학년도 {len(IX)}개 대학 {tot}문항 — 인문·사회 논술 문제지, 채점 기준, 문항별 모범 답안을 홍라이프에서 바로 보고, 답안을 직접 써서 첨삭받아요.')
+    desc = (f'대학 논술 기출 2026학년도 {len(IX)}개 대학 {tot}문항 — 인문·사회 논술 문제지, 채점 기준, 문항별 모범 답안을 홍라이프에서 바로 보고, 답안을 직접 써 볼 수 있어요.')
     cr, crld = crumb(('대학 논술 기출', ''))
     ans = (f'<b>{len(IX)}개 대학</b>의 2026학년도 인문·사회 논술 <b>{tot}문항</b>을 홍라이프에 올렸어요. 대학을 누르면 문제지 PDF, 논제·채점 기준 요약, 문항별 <b>▶ 답안 쓰기</b>가 있는 페이지가 열려요.')
     qa = [('논술 기출문제는 어디서 나온 건가요?', '대학이 해마다 3월 무렵 대입정보포털 어디가에 올리는 <b>선행학습 영향평가 자료</b>예요. 지난해 논술 문제, 출제 의도, 채점 기준이 들어 있어서 해당 쪽을 홍라이프에 그대로 올렸어요.'),
-          ('모범 답안과 첨삭도 있나요?', '네. 문항마다 채점 기준에 맞춘 모범 답안을 정리했고, ▶ 답안 쓰기 창에서 펜이나 키보드로 쓴 답안을 첨삭받거나 채점 기준표로 스스로 채점할 수 있어요.'),
+          ('모범 답안도 있나요?', '네. 문항마다 채점 기준에 맞춘 모범 답안을 정리했고, ▶ 답안 쓰기 창에서 펜이나 키보드로 쓴 답안을 모범 답안과 비교하고 채점 기준표로 스스로 채점할 수 있어요.'),
           ('다른 학년도나 자연 계열은 없나요?', '지금은 2026학년도 인문·사회 계열부터 올렸어요. 자연 계열(수리·과학 논술)과 다른 학년도는 이어서 넣을 예정이에요.'),
           ('논술 기출을 인쇄해서 써도 되나요?', '개인 공부용으로 받아 인쇄하는 건 괜찮아요. 저작권은 각 대학에 있으니 다른 사람에게 나눠 주거나 팔면 안 돼요.')]
     main = (XCSS + f'<header class="top hub">{cr}<h1>대학 논술 기출문제 모음</h1>'
             '<p class="lead">2026학년도 수시 논술 인문·사회 기출을 대학별로 모았어요. 문제지와 채점 기준, 모범 답안을 보고 답안을 직접 써 봐요.</p>'
             f'<p class="gc-ans">{ans}</p></header>'
             '<section class="card"><h2>대학별 논술 기출 (2026학년도 인문·사회)</h2>'
-            '<ul class="lk"><li><a href="/ipsi/g/nonsul.html"><b>대학 논술 기출 전체 목록</b><span>대학별·계열별로 찾기 · 문제·모범답안·첨삭</span></a></li></ul>'
+            '<ul class="lk"><li><a href="/ipsi/g/nonsul.html"><b>대학 논술 기출 전체 목록</b><span>대학별·계열별로 찾기 · 문제·모범답안</span></a></li></ul>'
             '<input id="ns-q" class="ns-q" type="search" placeholder="대학 이름으로 찾기 (예: 중앙대)" aria-label="대학 이름으로 찾기" style="margin-top:12px">'
             f'<ul class="lk" id="ns-l">{cards}</ul>'
             + (f'<p class="gc-src" style="margin-top:12px">정리 중인 대학: {E("·".join(rest))} — 인문·사회 논술 자료가 정리되면 여기에 더해요.</p>' if rest else '') + '</section>'
@@ -206,7 +206,7 @@ def register(paths):
     if add: open(sm, 'w', encoding='utf-8').write(s.replace('</urlset>', add + '</urlset>', 1))
     idx = os.path.join(root, 'index.html'); s = open(idx, encoding='utf-8').read()
     TRIP = '"u":"/trip/"}'
-    ent = [{"t": "대학 논술 기출문제 모음", "d": "2026학년도 인문·사회 문제·모범답안·첨삭", "k": "논술 기출 논술 기출문제 대학 논술 수리논술 인문논술 약술형 논술 선행학습 영향평가 논술 예시답안 중앙대 논술 경희대 논술 성균관대 논술 한양대 논술 연세대 논술", "c": "입시·시험", "u": "/ipsi/gichul/nonsul.html"},
+    ent = [{"t": "대학 논술 기출문제 모음", "d": "2026학년도 인문·사회 문제·모범답안", "k": "논술 기출 논술 기출문제 대학 논술 수리논술 인문논술 약술형 논술 선행학습 영향평가 논술 예시답안 중앙대 논술 경희대 논술 성균관대 논술 한양대 논술 연세대 논술", "c": "입시·시험", "u": "/ipsi/gichul/nonsul.html"},
            {"t": "사관학교·경찰대 1차 시험 기출", "d": "육사·해사·공사·국간사·경찰대 기출문제·정답", "k": "사관학교 기출 육사 기출 해사 기출 공사 기출 국군간호사관학교 기출 경찰대 기출 사관학교 1차 시험 경찰대 1차 시험 정답", "c": "입시·시험", "u": "/ipsi/gichul/sagwan.html"},
            {"t": "경찰·소방·해경·군무원 기출", "d": "채용 필기시험 문제·정답 공식 공개처", "k": "경찰 기출 순경 기출 경찰공무원 기출문제 소방 기출 소방공무원 기출문제 해양경찰 기출 해경 기출 군무원 기출 가답안 확정답안", "c": "입시·시험", "u": "/ipsi/gichul/police-fire.html"}]
     ent += [{"t": "변호사시험 기출문제 (제1~15회)", "d": "선택형·사례형·기록형, 법조윤리 기출 법무부 공식", "k": "변호사시험 기출 변시 기출 변호사시험 기출문제 선택형 사례형 기록형 법조윤리 기출 로스쿨", "c": "입시·시험", "u": "/ipsi/gichul/lawyer.html"},
@@ -216,7 +216,7 @@ def register(paths):
         open(idx, 'w', encoding='utf-8').write(s.replace(TRIP, TRIP + ',' + ','.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in ent), 1))
     p = os.path.join(root, 'ipsi', 'index.html'); s = open(p, encoding='utf-8').read()
     if 'id="exam-list"' in s and '/ipsi/gichul/nonsul.html' not in s:
-        li = ('<li><a href="/ipsi/gichul/nonsul.html"><b>대학 논술 기출문제</b><span>2026학년도 인문·사회 문제·모범답안·첨삭</span></a></li>'
+        li = ('<li><a href="/ipsi/gichul/nonsul.html"><b>대학 논술 기출문제</b><span>2026학년도 인문·사회 문제·모범답안</span></a></li>'
               '<li><a href="/ipsi/gichul/sagwan.html"><b>사관학교·경찰대 1차 시험 기출</b><span>육사·해사·공사·국간사 공동 시험, 경찰대 2020~2027</span></a></li>'
               '<li><a href="/ipsi/gichul/police-fire.html"><b>경찰·소방·해경·군무원 기출</b><span>채용 필기 문제·정답 공식 공개처</span></a></li>')
         li += ('<li><a href="/ipsi/gichul/lawyer.html"><b>변호사시험 기출 (제1~15회)</b><span>선택형·사례형·기록형, 법조윤리 — 법무부 공식</span></a></li>'

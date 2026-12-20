@@ -12,18 +12,18 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2PPV7NV8CP');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<title>논술 답안 쓰기·첨삭 — 대학 기출 논술 답안 연습 (무료) | 홍라이프 도구</title>
-<meta name="description" content="대학 논술 기출 문제를 왼쪽에 펴 놓고 오른쪽 답안지(줄 답안지·원고지 중 선택)에 펜이나 키보드로 답안을 써요. 제출하면 내가 쓴 답안지 위에 빨간 펜 첨삭과 점수가 표시되고, 모범 답안·채점 기준도 볼 수 있는 무료 논술 연습 창이에요.">
+<title>논술 답안 쓰기·모범 답안 — 대학 기출 논술 답안 연습 (무료) | 홍라이프 도구</title>
+<meta name="description" content="대학 논술 기출 문제를 왼쪽에 펴 놓고 오른쪽 답안지(줄 답안지·원고지 중 선택)에 펜이나 키보드로 답안을 써요. 제출하면 모범 답안과 채점 기준이 나란히 떠서 스스로 점수를 매길 수 있는 무료 논술 연습 창이에요.">
 <link rel="canonical" href="https://honglife.co.kr/ipsi/nonsul.html">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="홍라이프 도구">
-<meta property="og:title" content="논술 답안 쓰기·첨삭 — 대학 기출 논술 답안 연습 | 홍라이프 도구">
-<meta property="og:description" content="문제지를 보며 답안지에 펜·키보드로 쓰고, 답안지 위에 빨간 펜 첨삭과 점수를 받는 무료 논술 연습 창.">
+<meta property="og:title" content="논술 답안 쓰기·모범 답안 — 대학 기출 논술 답안 연습 | 홍라이프 도구">
+<meta property="og:description" content="문제지를 보며 답안지에 펜·키보드로 쓰고, 모범 답안과 채점 기준으로 스스로 채점하는 무료 논술 연습 창.">
 <meta property="og:url" content="https://honglife.co.kr/ipsi/nonsul.html">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"논술 답안 쓰기·첨삭","url":"https://honglife.co.kr/ipsi/nonsul.html","description":"대학 논술 기출을 보며 줄 답안지(또는 원고지)에 펜·키보드로 쓰고, 답안지 위 빨간 펜 첨삭·점수·모범 답안으로 확인하는 무료 연습 창","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"논술 답안 쓰기·모범 답안","url":"https://honglife.co.kr/ipsi/nonsul.html","description":"대학 논술 기출을 보며 줄 답안지(또는 원고지)에 펜·키보드로 쓰고, 답안지 위 빨간 펜 첨삭·점수·모범 답안으로 확인하는 무료 연습 창","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true}</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#F3F4FA;color:#1B1E3A;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
@@ -194,7 +194,7 @@ details.md .in{padding:0 16px 14px}
    <div class="paper ink-on" id="paper"><div class="pbox" id="pbox"><canvas id="cv" aria-label="답안지 (펜으로 쓰기)"></canvas></div><div class="more"><button type="button" class="sb" id="more">줄 더하기</button></div></div>
   </div>
   <textarea class="paper-kb" id="kb" hidden placeholder="여기에 답안을 쓰세요. 띄어쓰기 포함 글자 수가 위에 나와요." aria-label="답안 (키보드로 쓰기)"></textarea>
-  <div class="ft"><span class="saved" id="saved"></span><button type="button" class="sb" id="b-back" hidden>첨삭 결과 보기</button><button type="button" class="sb pri big" id="submit">제출하고 첨삭받기</button></div>
+  <div class="ft"><span class="saved" id="saved"></span><button type="button" class="sb" id="b-back" hidden>채점 결과 보기</button><button type="button" class="sb pri big" id="submit">제출하고 모범 답안 보기</button></div>
  </div>
  <div class="bx msg" id="r-msg" hidden></div>
  <div class="bx" id="r-ocr" hidden><h3>읽은 글자 확인</h3><p class="note">답안지 한 줄이 한 줄로 옮겨졌어요. 알아보기 어려운 글자는 <mark style="background:#E9E3FA;color:#463E7A">[?]</mark>로 표시돼요. 줄을 지우거나 합치지 말고 글자만 고친 뒤 첨삭을 받으세요.</p>
@@ -393,13 +393,13 @@ function view(v){$('w-view').hidden=v!=='w';$('g-view').hidden=v!=='g';$('r-ocr'
 var busy=false,KF=0;
 function post(body){var h={'Content-Type':'application/json'},t=tok();if(t)h.Authorization='Bearer '+t;return fetch(API,{method:'POST',headers:h,body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j=j||{};j._s=r.status;return j})})}
 /* ---------- 회원 로그인 (AI 첨삭·손글씨 읽기만 회원 전용) ---------- */
-var AUTH='https://hl-rate.85hongdongwoo.workers.dev/auth/',ME=null,NSON=null,PROVN={kakao:'카카오',google:'구글',naver:'네이버'};
+var AUTH='https://hl-rate.85hongdongwoo.workers.dev/auth/',ME=null,NSON=false,PROVN={kakao:'카카오',google:'구글',naver:'네이버'};
 function tok(){try{return localStorage.getItem('hl:tok')||''}catch(e){return''}}
 function setTok(t){try{if(t)localStorage.setItem('hl:tok',t);else localStorage.removeItem('hl:tok')}catch(e){}}
 function aget(path,method){var t=tok(),h={};if(t)h.Authorization='Bearer '+t;return fetch(AUTH+path,{method:method||'GET',headers:h}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j=j||{};j._s=r.status;return j})})}
 function paintMe(){var on=!!ME;$('me-in').hidden=on||NSON===false;$('me-nick').hidden=!on;$('me-dot').hidden=!on;$('me-out').hidden=!on;if(!on)menu(false);
  if(on){$('me-nick').querySelector('.me-nm').textContent=ME.nick+' 님';$('me-nick').querySelector('.me-av').textContent=Array.from(ME.nick)[0]||'회';$('me-nick').setAttribute('aria-label',ME.nick+' 님 메뉴');$('me-nick').title=ME.nick+' 님 ('+(PROVN[ME.p]||'')+' 로그인)';$('me-via').textContent=ME.nick+' 님 · '+(PROVN[ME.p]||'')+' 로그인 · AI 첨삭 하루 1번'}}
-function meLoad(){return aget('me').then(function(j){if(typeof j.ns==='boolean')NSON=j.ns;else if(j._s===404||j._s>=500)NSON=false;if(j.ok){ME={nick:j.nick||'회원',p:j.provider}}else{ME=null;if(j._s===401&&tok())setTok('')}paintMe();return ME},function(){NSON=false;paintMe();return ME})}
+function meLoad(){return aget('me').then(function(j){NSON=false;if(j.ok){ME={nick:j.nick||'회원',p:j.provider}}else{ME=null;if(j._s===401&&tok())setTok('')}paintMe();return ME},function(){NSON=false;paintMe();return ME})}
 function menu(o){$('me-menu').hidden=!o;$('me-nick').setAttribute('aria-expanded',o?'true':'false')}
 $('me-nick').onclick=function(e){e.stopPropagation();menu($('me-menu').hidden)};
 document.addEventListener('click',function(e){if(!$('me-menu').hidden&&!$('me').contains(e.target))menu(false)});
@@ -431,7 +431,7 @@ function wait(t){msg('<span class="spin"></span>'+esc(t))}
 function unbusy(){busy=false;$('submit').disabled=false;$('ocr-go').disabled=false}
 function fail(j,lines){unbusy();var h;
  if(j.err==='self')h='<b>스스로 채점해요.</b> 아래 채점 기준을 체크하면 답안지 위에 점수가 매겨져요. AI 첨삭은 로그인하면 하루 1번 무료로 받을 수 있어요.';
- else if(j._s===503||j.err==='off')h='<b>첨삭은 준비 중이에요.</b> 아래 채점 기준을 체크하면 답안지 위에 점수가 매겨져요. 모범 답안도 바로 볼 수 있어요.';
+ else if(j._s===503||j.err==='off')h='<b>모범 답안과 비교해 보세요.</b> 아래 채점 기준을 체크하면 답안지 위에 점수가 매겨져요. 모범 답안도 바로 볼 수 있어요.';
  else if(j._s===429)h=esc(j.msg||'오늘은 더 받을 수 없어요.')+' 대신 채점 기준으로 스스로 채점해 보세요.';
  else h=esc(j.msg||'첨삭 서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요.')+' 지금은 채점 기준으로 스스로 채점할 수 있어요.';
  st.g={m:st.m,p:st.p,kf:KF,lines:lines||null,off:1,self:(st.g&&st.g.self)||[]};st.done=true;save();view('g');msg(h);selfOpen()}
