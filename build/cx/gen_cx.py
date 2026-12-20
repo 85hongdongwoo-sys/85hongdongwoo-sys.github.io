@@ -83,6 +83,53 @@ def name_of(t):
     n, rest = short(t['title'])
     return n, rest or (t['desc'][:40] + ('…' if len(t['desc']) > 40 else ''))
 
+# ---- 아직 그림이 없는 도구: 도구 종류(바탕 그림) + 하는 일(오른쪽 아래 표시) + 색으로 겹치지 않게 그린다 ----
+_W = '#fff'
+def _p(d, w=3.2): return '<path d="%s" fill="none" stroke="#fff" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"/>' % (d, w)
+def _r(x, y, w, h, r=3, c=_W): return '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"/>' % (x, y, w, h, r, c)
+BASES = {
+ 'doc': _r(13, 9, 26, 34) + _p('M19 19h14M19 26h14M19 33h9', 2.4).replace('#fff', 'C1'),
+ 'sheet': _r(10, 11, 32, 30, 3) + _p('M10 21h32M10 31h32M21 11v30M32 11v30', 1.6).replace('#fff', 'C1'),
+ 'pdf': _r(13, 9, 26, 34) + '<text x="26" y="31" text-anchor="middle" font-size="9.5" font-weight="900" fill="C1" font-family="system-ui,sans-serif">PDF</text>',
+ 'hwp': _r(13, 9, 26, 34) + '<text x="26" y="32" text-anchor="middle" font-size="12" font-weight="900" fill="C1" font-family="system-ui,sans-serif">한</text>',
+ 'img': _r(9, 13, 34, 26, 4) + '<path d="M14 34l7-9 5 6 4-4 7 7z" fill="C1"/><circle cx="34" cy="20" r="3" fill="C1"/>',
+ 'vid': _r(9, 14, 34, 24, 4) + '<path d="M22 20v12l10-6z" fill="C1"/>',
+ 'aud': _p('M12 26v4M18 20v16M24 14v28M30 20v16M36 23v10M42 26v4', 3.2),
+ 'zip': _r(12, 12, 28, 30, 3) + _p('M26 12v8M26 22v4M26 28v4', 2.4).replace('#fff', 'C1') + _r(22, 32, 8, 6, 2, 'C1'),
+ 'txt': '<text x="26" y="36" text-anchor="middle" font-size="24" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">가</text>',
+ 'qr': _r(10, 10, 12, 12, 2) + _r(30, 10, 12, 12, 2) + _r(10, 30, 12, 12, 2) + _r(30, 30, 5, 5, 1) + _r(37, 37, 5, 5, 1),
+ 'chart': _r(12, 28, 7, 14, 2) + _r(23, 20, 7, 22, 2) + _r(34, 12, 7, 30, 2),
+ 'gov': '<path d="M26 8l18 9H8z" fill="#fff"/>' + _r(11, 19, 5, 18, 1) + _r(19, 19, 5, 18, 1) + _r(28, 19, 5, 18, 1) + _r(36, 19, 5, 18, 1) + _r(8, 39, 36, 5, 1),
+ 'shop': '<path d="M10 20l4-10h24l4 10z" fill="#fff"/>' + _r(12, 22, 28, 20, 2) + _r(22, 30, 8, 12, 1, 'C1'),
+ 'pen': '<path d="M12 40l4-12 18-18 8 8-18 18z" fill="#fff"/><path d="M12 40l4-12 8 8z" fill="C1"/>',
+ 'cube': '<path d="M26 8l16 9v18l-16 9-16-9V17z" fill="#fff"/><path d="M26 26l16-9M26 26v18M26 26L10 17" stroke="C1" stroke-width="2" fill="none"/>',
+ 'cal': _r(10, 12, 32, 30, 4) + _r(10, 12, 32, 8, 4, 'C1') + _p('M18 8v8M34 8v8', 3),
+}
+MARKS = [('합치|합하|이어 붙|모으', '+'), ('나누|분할|쪼개|자르|자름', '÷'), ('압축|용량|줄이', '↓'), ('풀기|해제|꺼내|추출|뽑', '↑'), ('변환|바꾸|→|에서', '→'),
+ ('잠금|암호', '■'), ('서명|도장', '서'), ('삭제|지우|제거', '×'), ('회전|돌리|뒤집', '↻'), ('여백|크기|규격|맞추', '□'), ('찾|검색|비교', '?'),
+ ('편집|고치|수정', '편'), ('보기|뷰어|미리', '○'), ('글자 수|세기|개수|통계', '#'), ('번호|순서|순위', '1'), ('색|컬러', '●'), ('워터마크|넣기|붙이', '▲'),
+ ('인쇄|출력', 'P'), ('수식|계산|합계', '='), ('차트|그래프', '◆'), ('정리|정렬', '≡'), ('복구|살리', '♥'), ('만들|생성|작성', '★'), ('양식|서식', '◇')]
+_used = set()
+def auto_logo(u, title, h):
+    d = u.split('/')[1]
+    t = title
+    base = ('hwp' if 'HWP' in t or '한글 파일' in t else 'pdf' if d == 'pdf' else 'sheet' if d in ('excel', 'sheet') else
+            'vid' if re.search('영상|동영상|비디오|GIF|움짤|쇼츠', t) else 'aud' if re.search('오디오|MP3|소리|음성|음량|노래|녹음|BPM|코드|튜너|메트로놈|MIDI|드럼|피아노|기타', t) else
+            'zip' if re.search('ZIP|압축|7z|RAR|TAR|GZ', t) else 'qr' if d == 'qr' or 'QR' in t or '바코드' in t else 'chart' if re.search('차트|그래프', t) else
+            'img' if d == 'image' or re.search('사진|이미지|PNG|JPG|WEBP', t) else 'txt' if d == 'text' else 'gov' if d == 'gov' else 'shop' if d == 'shop' else
+            'cube' if '3D' in t or 'STL' in t else 'pen' if d == 'design' else 'cal' if '달력' in t or '일정' in t else 'doc')
+    mark = next((m for k, m in MARKS if re.search(k, t)), '')
+    if not mark:
+        mark = re.sub(r'[^\w가-힣]', '', short(t)[0])[:1]
+    for k in range(len(PAL) * 3):
+        c = PAL[(h + k) % len(PAL)]
+        key = (base, mark, c, k // len(PAL))
+        if key not in _used:
+            _used.add(key); break
+    ring = ['', '<circle cx="43" cy="43" r="10.5" fill="none" stroke="#fff" stroke-width="1.6"/>', '<circle cx="43" cy="43" r="12" fill="#fff" opacity=".35"/>'][k // len(PAL)]
+    badge = ring + '<circle cx="43" cy="43" r="9" fill="#fff"/><text x="43" y="47.2" text-anchor="middle" font-size="12" font-weight="900" fill="C1" font-family="system-ui,sans-serif">%s</text>' % E(mark)
+    return c, BASES[base] + badge
+
 
 def logo(t, nm, s=42):
     """앱 로고: 바탕은 CSS 그라데이션(가볍게), 그림은 겹치지 않게 그린 것 · 메인 앱 그림, 없으면 이름 두 글자"""
@@ -90,6 +137,8 @@ def logo(t, nm, s=42):
     h = int(hashlib.md5(t['u'].encode()).hexdigest()[:6], 16)
     c1, c2 = (a[3], a[4]) if a else PAL[h % len(PAL)]
     g = GNAMED.get(nm) or (GBASE.get(a[2]) if a else None)
+    if not g:
+        (c1, c2), g = auto_logo(t['u'], t['title'], h)
     if g:
         inner = '<svg width="%d" height="%d" viewBox="0 0 56 56" aria-hidden="true">%s</svg>' % (s, s, g.replace('C1', c2))
     else:  # 아직 그림을 안 그린 도구: 이름 두 글자 (나중에 하나씩 그림으로 바꾼다)
