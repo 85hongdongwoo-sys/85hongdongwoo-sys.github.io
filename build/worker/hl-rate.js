@@ -260,12 +260,106 @@ async function gx(req, env, ctx, url, origin, ip) {
   return json({ err: 'path' }, 404, origin);
 }
 
+// ---------- 법령 조문·개정 프록시 (2026-12-20) — 국가법령정보센터 Open API(DRF) ----------
+// 비밀 값: LAW_OC (Settings → Variables and Secrets, 종류 Secret). 값은 응답·로그에 절대 넣지 않음.
+// GET /law/art?law=법령명&jo=조[&sub=가지]  → { ok, law, id, jo, sub, title, text, eff }   (현행 조문, KV 하루 캐시)
+// GET /law/hist?laws=법령명,법령명(최대 12)   → { ok, items:[{law, kind:'예정'|'개정', name, ef, anc, rr}] } (시행예정 + 최근 개정, KV 하루 캐시)
+// 허용: honglife.co.kr 에서 부른 요청만(Origin) · 한 IP 분당 60회(인스턴스 메모리)
+const LAW_ALLOW = ['https://honglife.co.kr', 'https://www.honglife.co.kr'];
+const DRF = 'https://www.law.go.kr/DRF/';
+const LAW_DAY = 60 * 60 * 24;
+const lawHits = new Map();
+function lawLimit(ip) {
+  const m = Math.floor(Date.now() / 60000), k = ip + ':' + m, n = (lawHits.get(k) || 0) + 1;
+  lawHits.set(k, n);
+  if (lawHits.size > 5000) for (const key of lawHits.keys()) if (!key.endsWith(':' + m)) lawHits.delete(key);
+  return n > 60;
+}
+const lawName = s => String(s || '').replace(/[^\uAC00-\uD7A3A-Za-z0-9·ㆍ\s]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+const lawKey = s => s.replace(/\s+/g, '');
+async function drf(env, file, q) {
+  const u = new URL(DRF + file);
+  u.searchParams.set('OC', env.LAW_OC); u.searchParams.set('type', 'JSON');
+  for (const k of Object.keys(q)) u.searchParams.set(k, q[k]);
+  const r = await fetch(u.toString(), { headers: { 'User-Agent': 'honglife-law/1.0' }, cf: { cacheTtl: 3600 } });
+  if (!r.ok) throw new Error('drf ' + r.status);
+  const t = await r.text();
+  try { return JSON.parse(t); } catch (e) { throw new Error('drf json'); }
+}
+// 응답 모양이 목록마다 달라서, 원하는 키를 가진 객체를 모두 찾아 모은다
+function lawWalk(o, key, out) {
+  out = out || [];
+  if (Array.isArray(o)) o.forEach(x => lawWalk(x, key, out));
+  else if (o && typeof o === 'object') { if (key in o) out.push(o); for (const k of Object.keys(o)) lawWalk(o[k], key, out); }
+  return out;
+}
+const lawStr = v => Array.isArray(v) ? v.map(lawStr).join('\n') : v && typeof v === 'object' ? Object.values(v).map(lawStr).join('\n') : String(v == null ? '' : v);
+async function lawId(env, name) {
+  const ck = 'law:id:' + lawKey(name), c = await env.RATE.get(ck, { type: 'json' });
+  if (c) return c;
+  const want = lawKey(name), pick = rows => rows.find(x => lawKey(x['법령명한글']) === want) || rows.find(x => lawKey(x['법령약칭명'] || '') === want) || null;
+  let hit = pick(lawWalk(await drf(env, 'lawSearch.do', { target: 'law', query: name, display: '20' }), '법령명한글'));
+  // 띄어쓰기가 달라 못 찾으면 앞 글자 몇 개로 다시 찾고 띄어쓰기 없이 비교
+  if (!hit && want.length > 4) hit = pick(lawWalk(await drf(env, 'lawSearch.do', { target: 'law', query: want.slice(0, 6), display: '100' }), '법령명한글'));
+  if (!hit) return null;
+  const v = { id: String(hit['법령ID']), mst: String(hit['법령일련번호'] || ''), name: hit['법령명한글'], ef: String(hit['시행일자'] || '') };
+  await env.RATE.put(ck, JSON.stringify(v), { expirationTtl: LAW_DAY * 7 });
+  return v;
+}
+async function lawApi(req, env, url, origin, ip) {
+  const H = { 'Access-Control-Allow-Origin': LAW_ALLOW.includes(origin) ? origin : LAW_ALLOW[0], 'Vary': 'Origin' };
+  const out = (o, st, cache) => new Response(JSON.stringify(o), { status: st || 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache || 'no-store', ...H } });
+  if (req.method !== 'GET') return out({ ok: false, err: 'method' }, 405);
+  if (!LAW_ALLOW.includes(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin)) return out({ ok: false, err: 'origin' }, 403);
+  if (!env.LAW_OC) return out({ ok: false, err: 'nokey' }, 503);
+  if (lawLimit(ip)) return out({ ok: false, err: 'rate' }, 429);
+  try {
+    if (url.pathname === '/law/art') {
+      const name = lawName(url.searchParams.get('law')), jo = parseInt(url.searchParams.get('jo'), 10), sub = parseInt(url.searchParams.get('sub') || '0', 10) || 0;
+      if (!name || !(jo >= 1 && jo <= 9999) || !(sub >= 0 && sub <= 99)) return out({ ok: false, err: 'bad' }, 400);
+      const ck = 'law:art:' + lawKey(name) + ':' + jo + ':' + sub, c = await env.RATE.get(ck, { type: 'json' });
+      if (c) return out(c, 200, 'public, max-age=3600');
+      const L = await lawId(env, name);
+      if (!L) return out({ ok: false, err: 'notfound' }, 404, 'public, max-age=3600');
+      const JO = String(jo).padStart(4, '0') + String(sub).padStart(2, '0');
+      const j = await drf(env, 'lawService.do', { target: 'lawjosub', ID: L.id, JO });
+      const a = lawWalk(j, '조문내용')[0] || {};
+      const hang = lawWalk(a, '항내용').map(h => [lawStr(h['항내용'])].concat(lawWalk(h, '호내용').map(x => lawStr(x['호내용'])) ).join('\n'));
+      const text = [lawStr(a['조문내용'])].concat(hang).join('\n').replace(/\n{2,}/g, '\n').trim().slice(0, 4000);
+      const v = { ok: !!text, law: L.name, id: L.id, jo, sub, title: lawStr(a['조문제목'] || ''), text, eff: lawStr(a['조문시행일자'] || L.ef) };
+      await env.RATE.put(ck, JSON.stringify(v), { expirationTtl: LAW_DAY });
+      return out(v, 200, 'public, max-age=3600');
+    }
+    if (url.pathname === '/law/hist') {
+      const names = String(url.searchParams.get('laws') || '').split(',').map(lawName).filter(Boolean).slice(0, 12);
+      if (!names.length) return out({ ok: false, err: 'bad' }, 400);
+      const ck = 'law:hist:' + names.map(lawKey).join(','), c = await env.RATE.get(ck, { type: 'json' });
+      if (c) return out(c, 200, 'public, max-age=3600');
+      const items = [];
+      for (const name of names) {
+        for (const [nw, kind] of [['2', '예정'], ['1,3', '개정']]) {
+          const j = await drf(env, 'lawSearch.do', { target: 'eflaw', query: name, nw, display: '5', sort: 'efdes' });
+          lawWalk(j, '법령명한글').filter(x => lawKey(x['법령명한글']) === lawKey(name)).slice(0, kind === '예정' ? 3 : 2).forEach(x => items.push({
+            law: name, kind, name: x['법령명한글'], ef: String(x['시행일자'] || ''), anc: String(x['공포일자'] || ''), rr: x['제개정구분명'] || '' }));
+        }
+      }
+      const v = { ok: true, items, at: new Date().toISOString().slice(0, 10) };
+      await env.RATE.put(ck, JSON.stringify(v), { expirationTtl: LAW_DAY });
+      return out(v, 200, 'public, max-age=3600');
+    }
+    return out({ ok: false, err: 'path' }, 404);
+  } catch (e) {
+    return out({ ok: false, err: 'upstream' }, 502);
+  }
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin, isMemberPath(url.pathname)) });
     if (url.pathname.startsWith('/auth/')) return auth(req, env, url, origin);
     const ip = req.headers.get('CF-Connecting-IP') || '0';
+    if (url.pathname.startsWith('/law/')) return lawApi(req, env, url, origin, ip);
     if (url.pathname === '/v' || url.pathname.startsWith('/v/') || url.pathname === '/req' || url.pathname.startsWith('/req/')) return gx(req, env, ctx, url, origin, ip);
 
     // 별점 읽기
