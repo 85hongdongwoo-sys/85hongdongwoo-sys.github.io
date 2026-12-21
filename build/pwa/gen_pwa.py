@@ -39,6 +39,15 @@ def short_of(title):
     return out if len(out) >= 3 else clip(t, 12)
 
 
+LNDIR = os.path.join(root, 'assets', 'app')
+
+
+def lnicon(p):
+    """도구 폴더(첫 칸)에 맞는 그림 아이콘 이름 (assets/app/ln-<이름>-512.png 가 있을 때만)"""
+    d = p.strip('/').split('/')[0] if '/' in p.strip('/') else ''
+    return d if d and os.path.isfile(os.path.join(LNDIR, 'ln-' + d + '-512.png')) else ''
+
+
 sm = open(os.path.join(root, 'sitemap.xml'), encoding='utf-8').read()
 paths = [u[len(SITE):] or '/' for u in re.findall(r'<loc>(https://honglife\.co\.kr[^<]*)</loc>', sm)]
 outdir = os.path.join(root, 'app', 'm')
@@ -64,15 +73,21 @@ for p in paths:
                  {"src": f"/assets/app/{k}-m512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
     else:
         short, icons = short_of(title), SITE_ICONS
-    man = {"id": p, "name": name, "short_name": short, "start_url": p + "?source=pwa", "scope": "/",
+        ln = lnicon(p)
+        if ln:
+            icons = [{"src": f"/assets/app/ln-{ln}-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                     {"src": f"/assets/app/ln-{ln}-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                     {"src": f"/assets/app/ln-{ln}-m512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
+    # 이 도구 하나만 앱으로: 범위(scope)를 이 페이지로 좁혀, 설치한 앱에서는 이 도구만 열리고 다른 페이지는 브라우저로 연다
+    man = {"id": p, "name": name, "short_name": short, "start_url": p + "?source=pwa", "scope": p,
            "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#14286A", "lang": "ko",
-           "description": f"홍라이프 도구 — {name}", "icons": icons,
-           "shortcuts": [{"name": "홍라이프 도구 홈", "short_name": "홈", "url": "/?source=pwa",
-                          "icons": [{"src": "/assets/brand/icon-192.png", "sizes": "192x192"}]}]}
+           "description": name, "icons": icons}
     json.dump(man, open(os.path.join(outdir, k + '.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     s = s.replace('<link rel="manifest" href="/manifest.webmanifest">', f'<link rel="manifest" href="/app/m/{k}.webmanifest">', 1)
     s = s.replace('<meta name="apple-mobile-web-app-title" content="홍라이프">',
                   f'<meta name="apple-mobile-web-app-title" content="{html.escape(short)}">', 1)
+    if p not in A and lnicon(p):
+        s = re.sub(r'<link rel="apple-touch-icon"[^>]*>', f'<link rel="apple-touch-icon" href="/assets/app/ln-{lnicon(p)}-192.png">', s, count=1)
     if p in A:
         s = re.sub(r'<link rel="apple-touch-icon"[^>]*>', f'<link rel="apple-touch-icon" href="/assets/app/{k}-180.png">', s, count=1)
         if 'name="hl-app"' not in s:
