@@ -63,3 +63,6 @@ html.cx-w .dock,html.cx-w #hl-dock{display:none!important}
 
 /* 사이드바: 다른 카테고리로 가는 칸 */
 .cx-hubs>b{display:block;font-size:13px;margin:0 0 6px;color:#1B1E3A}.cx-hubs div{display:flex;flex-wrap:wrap;gap:6px}.cx-hubs a{font-size:12.5px;padding:5px 10px;border:1px solid #C9CDE6;border-radius:14px;color:#2E3148;text-decoration:none;background:#fff}.cx-hubs a.on{background:#ECEDFC;border-color:#AEB3E6;font-weight:700;color:#3A3C92}
+
+/* 새 창(?w=1)에서 접힌 "이 도구를 앱으로 설치" 제목 줄: 설치 버튼용 흰 글씨가 덮어쓰지 않게 */
+html.cx-w #hl-inst>.cx-fh{color:#1B1E3A;background:none;box-shadow:none;border-radius:0;padding:0;min-height:48px;font-size:15px;font-weight:700;justify-content:space-between}
