@@ -127,8 +127,8 @@ for i, x in enumerate(info):
     x['sim'] = round(float(best[i]) * 100); x['to'] = info[bestj[i]]['u'] if bestj[i] >= 0 else None
 pairs.sort(key=lambda p: -p[2])
 
-# 5) 검색에 남길 페이지 고르기: 이미 남긴 페이지 모두와 5% 미만으로만 겹치는 페이지만 남긴다 (우선순위 순)
-LIMIT = 0.05
+# 5) 검색에 남길 페이지 고르기: 이미 남긴 페이지 모두와 10% 미만으로만 겹치는 페이지만 남긴다 (우선순위 순)
+LIMIT = 0.10  # 2026-12-21 사용자 결정: 5% → 10%
 GUIDES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'guides')
 PRI_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'priority.txt')
 PRI = {l.strip(): n for n, l in enumerate(open(PRI_F, encoding='utf-8')) if l.startswith('/')} if os.path.isfile(PRI_F) else {}

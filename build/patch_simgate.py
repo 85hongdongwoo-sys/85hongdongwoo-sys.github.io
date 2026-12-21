@@ -1,7 +1,7 @@
-"""유사도 5% 미만 페이지만 검색에 남긴다 (배포 마지막 단계).
-data-sim 브랜치 sim.json 의 keep 목록(이미 남긴 페이지 모두와 겹침 5% 미만)에 없는 페이지는
+"""유사도 10% 미만 페이지만 검색에 남긴다 (배포 마지막 단계).
+data-sim 브랜치 sim.json 의 keep 목록(이미 남긴 페이지 모두와 겹침 10% 미만)에 없는 페이지는
 robots noindex,follow + hl-sim-hold 표시를 달고, sitemap*.xml·rss.xml 에서 뺀다.
-다음 유사도 측정 때 hl-sim-hold 페이지도 다시 재므로, 고쳐서 5% 미만이 되면 자동으로 풀린다.
+다음 유사도 측정 때 hl-sim-hold 페이지도 다시 재므로, 고쳐서 10% 미만이 되면 자동으로 풀린다.
 사용: python3 build/patch_simgate.py _site sim.json"""
 import json, os, re, sys
 root, simf = sys.argv[1], sys.argv[2]
