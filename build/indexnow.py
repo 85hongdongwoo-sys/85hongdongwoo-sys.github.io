@@ -25,6 +25,9 @@ def changed():
     return urls + [f'https://{HOST}/', f'https://{HOST}/rss.xml']
 
 mode = os.environ.get('MODE', 'changed')
+# build/indexnow_prefix.txt 를 바꿔 올리면(push) 그 안의 경로(예: /ipsi/)로 시작하는 사이트맵 주소를 모두 보낸다
+if mode == 'changed' and 'build/indexnow_prefix.txt' in subprocess.run(['git', 'diff', '--name-only', 'HEAD~1', 'HEAD'], capture_output=True, text=True).stdout.split():
+    mode = 'prefix:' + open('build/indexnow_prefix.txt', encoding='utf-8').read().split()[0]
 extra = os.environ.get('URLS', '').split()
 if extra:
     urls = [u if u.startswith('http') else f'https://{HOST}/' + u.lstrip('/') for u in extra]
