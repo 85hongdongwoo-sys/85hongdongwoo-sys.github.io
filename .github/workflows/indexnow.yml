@@ -10,7 +10,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ['overlay/**', 'build/newcats/**']
+    paths: ['overlay/**', 'build/newcats/**', 'build/indexnow_prefix.txt']
 permissions:
   contents: read
 jobs:
