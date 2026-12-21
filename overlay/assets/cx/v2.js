@@ -13,6 +13,7 @@
  var tool=document.getElementById('tool'),hd=$('header.top',M);
  var PAL=[['#FF9A7B','#C94C7C'],['#45C1A0','#1E7A57'],['#FFB86B','#E0567A'],['#6A6EE0','#2F3590'],['#4FB3D9','#1F6FA8'],['#B08AF0','#6D3FC0']];
  function pal(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PAL[h%PAL.length]}
+ function th(h){h=(h||'').split('#')[0].split('?')[0].replace(/^\//,'');if(!h||/\/$/.test(h))h+='index';return '/assets/art/hl/lt/'+h.replace(/\.html$/,'').replace(/\//g,'__')+'.webp'}
  function dirOf(h){return ((h||'').split('/')[1]||'doc').replace(/\.html$/,'')}
 
  /* ---------- 두 번째 페이지 (도구 하나) ---------- */
@@ -31,7 +32,7 @@
    '<div class="h2bt"><a class="p" href="#tool">→ 바로 쓰기</a><a class="s" href="#hl-inst">앱으로 설치</a></div>'+
    '<div class="h2sb"><button type="button" data-fav>☆ 즐겨찾기</button><button type="button" data-share>↗ 친구에게 보내기</button></div>'+
    (sf?'<p class="h2sf">🔒 '+E(sf.textContent.trim())+'</p>':'')+'</div>'+
-   '<div class="h2f h2fd" style="--a:'+pal(P)[0]+';--b:'+pal(P)[1]+'"><span class="pl">'+E((cr&&$$('a',cr).pop()||{}).textContent||'도구')+'</span><h3>'+E(nm)+'</h3><p>'+E(short)+'</p>'+('<img class="ar" src="'+ART+'" alt="">')+'<a class="ft" href="#tool"><span class="lg"><img src="'+ART+'" alt=""></span><div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div></a></div></section>');
+   '<div class="h2f h2fd" style="--a:'+pal(P)[0]+';--b:'+pal(P)[1]+'"><span class="pl">'+E((cr&&$$('a',cr).pop()||{}).textContent||'도구')+'</span><h3>'+E(nm)+'</h3><p>'+E(short)+'</p>'+'<img class="pt" src="'+th(P)+'" alt="" onerror="this.remove()">'+('<img class="ar" src="'+ART+'" alt="">')+'<a class="ft" href="#tool"><span class="lg"><img src="'+ART+'" alt=""></span><div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div></a></div></section>');
   // h1·소개 글은 그대로 옮겨서 검색에 보이는 글자가 줄지 않게
   var box=$('.h2nm',H);if(h1)box.appendChild(h1);if(ld){ld.className='ld';box.appendChild(ld)}
   hd.parentNode.insertBefore(H,hd);hd.hidden=true;
@@ -66,13 +67,32 @@
   var SIDE=[['#EFFAF5','#C3E7D7','#1E7A57'],['#FFF8E8','#F6DFA6','#A0661A']];
   var fe=D.slice(0,5);
   var h='<section class="h2top h2v" data-k="'+E(K)+'"><div class="hd"><h2>추천 도구<small>많이 찾는 도구부터</small></h2></div><div class="h2g">'+
-   '<a class="h2f" href="'+E(fe[0].h)+'" style="--a:'+pal(fe[0].h)[0]+';--b:'+pal(fe[0].h)[1]+'"><span class="pl sw">'+E(fe[0].c||'추천')+'</span><span class="dt">'+fe.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</span><h3 class="sw">'+E(fe[0].n)+'</h3><p class="sw">'+E(fe[0].d)+'</p><img class="ar sw" src="/assets/art/hl/ln-'+E((fe[0].h.split('/')[1]||'doc'))+'.svg" alt="" onerror="this.src=\'/assets/art/hl/ln-doc.svg\'"><div class="ft sw">'+fe[0].lg+'<div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div></div></a>'+
-   '<div class="h2s">'+D.slice(1,3).map(function(x,i){var s=SIDE[i];return '<a class="h2c" href="'+E(x.h)+'" style="--bg:'+s[0]+';--bd:'+s[1]+';--fg:'+s[2]+'"><span class="ar">→</span><div class="r">'+x.lg+'<span>'+E(x.c)+'</span></div><b>'+E(x.n)+'</b><small>'+E(x.d)+'</small></a>'}).join('')+'</div></div>'+
-   '<div class="h2rw">'+D.slice(3,9).map(function(x){return '<a href="'+E(x.h)+'">'+x.lg+'<div><b>'+E(x.n)+'</b><span>'+E(x.d||x.c)+'</span></div><em>열기</em></a>'}).join('')+'</div></section>';
+   '<a class="h2f" href="'+E(fe[0].h)+'" style="--a:'+pal(fe[0].h)[0]+';--b:'+pal(fe[0].h)[1]+'"><span class="pl sw">'+E('추천 1 · '+(fe[0].c||'도구'))+'</span><span class="dt">'+fe.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</span><h3 class="sw">'+E(fe[0].n)+'</h3><p class="sw">'+E(fe[0].d)+'</p><span class="shot sw"><img class="pt" src="'+E(th(fe[0].h))+'" alt="" onerror="this.closest(\'.h2f\').classList.add(\'noth\')"></span><span class="bi sw">'+fe[0].lg+'</span><div class="ft sw">'+fe[0].lg+'<div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div></div></a>'+
+   '<div class="h2s">'+D.slice(1,3).map(function(x,i){var s=SIDE[i];return '<a class="h2c" href="'+E(x.h)+'" style="--bg:'+s[0]+';--bd:'+s[1]+';--fg:'+s[2]+'"><img class="pt" src="'+E(th(x.h))+'" alt="" loading="lazy" onerror="this.remove()"><div class="r">'+x.lg+'<span>'+E(x.c)+'</span></div><b>'+E(x.n)+'</b><small>'+E(x.d)+'</small></a>'}).join('')+'</div></div>'+
+   '<div class="h2rw">'+D.slice(3,9).map(function(x,i){return '<a href="'+E(x.h)+'"><i class="n">'+(i+4)+'</i>'+x.lg+'<div><b>'+E(x.n)+'</b><span>'+E(x.d||x.c)+'</span></div><em>열기</em></a>'}).join('')+'</div></section>';
   var T=el(h);list.parentNode.insertBefore(T,list);
   // 큰 카드: 5개를 4.5초마다 부드럽게 넘김 (마우스를 올리면 멈춤)
   var f=$('.h2f',T),k=0,stop=false;f.onmouseenter=function(){stop=true};f.onmouseleave=function(){stop=false};
-  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(stop||document.hidden)return;k=(k+1)%fe.length;var x=fe[k];f.classList.add('fd');setTimeout(function(){f.href=x.h;f.style.setProperty('--a',pal(x.h)[0]);f.style.setProperty('--b',pal(x.h)[1]);$('.pl',f).textContent=x.c||'추천';$('h3',f).textContent=x.n;$('p',f).textContent=x.d;var im=$('img.ar',f);im.src='/assets/art/hl/ln-'+(x.h.split('/')[1]||'doc')+'.svg';var ft=$('.ft',f);ft.innerHTML=x.lg+'<div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div>';$$('.dt i',f).forEach(function(d,i){d.classList.toggle('on',i===k)});f.classList.remove('fd')},350)},4500);
+  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(stop||document.hidden)return;k=(k+1)%fe.length;var x=fe[k];f.classList.add('fd');setTimeout(function(){f.href=x.h;f.style.setProperty('--a',pal(x.h)[0]);f.style.setProperty('--b',pal(x.h)[1]);$('.pl',f).textContent='추천 '+(k+1)+' · '+(x.c||'도구');$('h3',f).textContent=x.n;$('p',f).textContent=x.d;f.classList.remove('noth');var im=$('img.pt',f);im.src=th(x.h);$('.bi',f).innerHTML=x.lg;var ft=$('.ft',f);ft.innerHTML=x.lg+'<div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div>';$$('.dt i',f).forEach(function(d,i){d.classList.toggle('on',i===k)});f.classList.remove('fd')},350)},4500);
   $$('.h2c,.h2rw a',T).forEach(reveal);
+
+  // 전체 도구 카드 위쪽에 도구 화면 그림 (휴대폰 화면 전체가 보이게, 아이콘이 가리지 않게)
+  L.forEach(function(a){if(a.querySelector('.th'))return;var s=document.createElement('span');s.className='th';var i=new Image();i.loading='lazy';i.alt='';i.onerror=function(){s.remove();a.classList.remove('hasth')};i.src=th(a.getAttribute('href'));s.appendChild(i);a.insertBefore(s,a.firstChild);a.classList.add('hasth')});
+  // 전체 도구 카드: 분류 색 표시 + HOT(추천 앞쪽 3개) · NEW(최근 보강) 표시
+  var hot={};D.slice(0,3).forEach(function(x){hot[x.h]=1});
+  L.forEach(function(a){var f=a.querySelector('.fm');if(f)a.setAttribute('data-c',f.textContent.trim());if(hot[a.getAttribute('href')])a.setAttribute('data-b','HOT')});
+  fetch('/assets/cx/'+K+'.json?v='+((A&&A.getAttribute('data-v'))||'')).then(function(r){return r.json()}).then(function(J){var nw={};(J.recent||[]).forEach(function(x){nw[x[0]]=1});L.forEach(function(a){if(nw[a.getAttribute('href')]&&!a.getAttribute('data-b'))a.setAttribute('data-b','NEW')})}).catch(function(){});
+  // 모음으로 찾아보기: 목록에 잘 안 보이던 모음 페이지
+  var CO={office:[['/design/','디자인·3D 도구 모음','3D 방 꾸미기·카드뉴스·포스터·차트','/design/room-planner.html'],['/driver/','드라이버 다운로드 모음','프린터·그래픽카드 설치 방법','/dev/'],['/gov/','공문서·민원 도우미','위임장·주민센터 준비물','/gov/']],
+   living:[['/gov/','공문서·민원 도우미','위임장 인쇄·대리 발급 예시','/gov/'],['/life/subsidy/eitc.html','근로장려금·자녀장려금','자격·금액·신청 기간 정리','/life/subsidy.html'],['/life/invest/pension-tax-credit.html','연금저축·IRP 세액공제','한도와 환급액 계산','/life/invest/pension-tax-credit.html']],
+   cartrip:[['/drive/update/','자동차 내비 업데이트 모음','현대·기아·제네시스·테슬라 등','/drive/update/'],['/drive/','자동차·지도 도구','택시비·중간지점·노선 내비','/drive/parking.html'],['/trip/','홍라이프 여행픽','여행 특가·여행 경비','/trip/']],
+   learn:[['/study/meal/seoul.html','지역별 학교 급식 랭킹','이번 주 인기 메뉴 TOP 20','/study/meal/seoul.html']],
+   aidev:[['/driver/','드라이버 다운로드 모음','프린터·그래픽카드 설치 방법','/dev/']],
+   fun:[['/game/','게임 계산기 모음','메이플·로아·가챠 확률','/game/'],['/test/','심리 테스트 모음','번아웃·애착유형·소비성향','/test/']]}[K]||[];
+  var CB=['#FFF1EE','#EAF8F2','#FFF8E8','#EEF0FF','#EAF5FC','#F7F0FD'];
+  if(CO.length){var cs=el('<section class="h2col h2v" data-k="'+E(K)+'"><h2>모음으로 찾아보기 <small>목록에 다 안 보이던 도구 묶음</small></h2><div>'+CO.map(function(c,i){return '<a href="'+E(c[0])+'" style="--cb:'+CB[i%CB.length]+'"><span class="im"><img src="'+E(th(c[3]))+'" alt="" loading="lazy" onerror="this.src=\'/assets/art/hl/ln-'+E(dirOf(c[0]))+'.svg\';this.className=\'ic\'"></span><b>'+E(c[1])+'</b><small>'+E(c[2])+'</small></a>'}).join('')+'</div></section>');list.parentNode.insertBefore(cs,list.nextSibling);$$('a',cs).forEach(reveal)}
+  // 디자인·3D 도구: 문서·파일·디자인 첫 화면에 사진 카드로 따로 모아 보여 주기
+  var DS=L.filter(function(a){var f=a.querySelector('.fm');return f&&f.textContent.trim()==='디자인'}).map(it);
+  if(DS.length>=6){var dz=el('<section class="h2ds h2v" data-k="'+E(K)+'"><div class="hd"><h2>디자인·3D 도구 <small>'+DS.length+'개 · 3D 방 꾸미기·카드뉴스·포스터</small></h2><a href="/design/">전체 보기 →</a></div><div class="rw">'+DS.map(function(x,i){return '<a href="'+E(x.h)+'" style="--cb:'+CB[i%CB.length]+'"><span class="im"><img src="'+E(th(x.h))+'" alt="" loading="lazy" onerror="this.parentNode.innerHTML=\''+x.lg.replace(/'/g,"\\'").replace(/"/g,'&quot;')+'\'"></span><b>'+E(x.n)+'</b><small>'+E(x.d)+'</small></a>'}).join('')+'</div></section>');list.parentNode.insertBefore(dz,list.nextSibling)}
  }
 })();

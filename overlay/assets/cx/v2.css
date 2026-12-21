@@ -88,3 +88,70 @@ html.h2app .h2keep.h2cl>*:not(.h2tg){display:none!important}
 .h2f{display:flex;flex-direction:column}
 .h2f .ft{position:static;margin-top:auto;padding-top:14px;max-width:56%}
 @media(max-width:560px){.h2f .ft{max-width:72%}}
+/* 도구 화면 그림(휴대폰 모양) — 반듯하게 */
+.h2f img.pt{position:absolute;right:18px;bottom:-14px;width:118px;border-radius:16px;box-shadow:0 14px 26px -12px rgba(0,0,40,.45);z-index:1}
+.h2f img.pt~img.ar{display:none}
+.h2top .h2f img.pt{width:132px;right:26px}
+.h2c img.pt{position:absolute;right:12px;bottom:-10px;width:60px;border-radius:9px;box-shadow:0 8px 16px -10px rgba(0,0,40,.45)}
+.h2c{overflow:hidden}.h2c b,.h2c small{max-width:calc(100% - 70px)}
+@media(max-width:560px){.h2f img.pt{width:92px}.h2top .h2f img.pt{width:96px}}
+/* 모음으로 찾아보기 */
+.h2col{margin:0 0 22px}.h2col h2,.h2ds h2{font-size:19px;font-weight:500;margin:0 0 10px;color:#1B1E3A}.h2col h2 small,.h2ds h2 small{font-size:12.5px;color:#8A8FB3;font-weight:400;margin-left:6px}
+.h2col>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.h2col a{display:block;border:1px solid #E6E7F2;border-radius:16px;overflow:hidden;background:#fff;text-decoration:none;color:#1B1E3A}
+.h2col .im,.h2ds .im{display:flex;align-items:flex-start;justify-content:center;height:130px;background:var(--cb);overflow:hidden;padding-top:14px}
+.h2col .im img,.h2ds .im img{width:96px;border-radius:12px;box-shadow:0 8px 18px -10px rgba(0,0,40,.35)}.h2col .im img.ic{width:64px;box-shadow:none;margin-top:18px}
+.h2col b,.h2ds b{display:block;font-weight:500;font-size:15px;padding:10px 12px 0}.h2col small,.h2ds small{display:block;font-size:12px;color:#6E7398;padding:2px 12px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 디자인·3D 도구 가로 넘김 */
+.h2ds{margin:0 0 22px}.h2ds .hd{display:flex;justify-content:space-between;align-items:baseline}.h2ds .hd a{font-size:13px;color:#3A3C92;text-decoration:none}
+.h2ds .rw{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.h2ds .rw a{flex:none;width:170px;scroll-snap-align:start;border:1px solid #E6E7F2;border-radius:16px;overflow:hidden;background:#fff;text-decoration:none;color:#1B1E3A}
+.h2ds .im{height:150px}.h2ds .im .lg{margin-top:30px}
+.h2col a,.h2ds .rw a{transition:transform .18s ease,box-shadow .18s ease}.h2col a:hover,.h2ds .rw a:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(40,40,120,.35)}
+@media(max-width:900px){.h2col>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.h2col>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.h2col .im{height:110px}.h2col .im img{width:80px}html.h2hub #cxl>a.cx-i .th{height:104px}}
+/* 전체 도구 카드 (시안 그대로): 분류 색 · 무료 · HOT/NEW */
+html.h2hub #cxl>a.cx-i .fm{background:#F1F2FA;color:#4D5480}
+html.h2hub #cxl>a.cx-i::after{content:'무료';display:inline-block;margin:9px 0 0 4px;font-size:11px;padding:2px 7px;border-radius:7px;background:#EAF8F2;color:#1E7A57;vertical-align:top}
+html.h2hub #cxl>a.cx-i[data-b]::before{content:attr(data-b);position:absolute;z-index:3;right:10px;top:12px;font-size:10.5px;padding:2px 7px;border-radius:7px;font-weight:500;background:#E6F7EE;color:#1E7A57}
+html.h2hub #cxl>a.cx-i[data-b=HOT]::before{background:#FDECEF;color:#C0395A}
+html.h2hub #cxl>a.cx-i[data-c=양식] .fm{background:#F3EEFE;color:#6D3FC0}html.h2hub #cxl>a.cx-i[data-c=엑셀] .fm{background:#E8F7EE;color:#1E7A45}html.h2hub #cxl>a.cx-i[data-c=PDF] .fm{background:#FDECEE;color:#C2384F}html.h2hub #cxl>a.cx-i[data-c=한글] .fm{background:#E7F3FC;color:#1F6FA8}html.h2hub #cxl>a.cx-i[data-c=민원] .fm{background:#FFF4E3;color:#A0661A}html.h2hub #cxl>a.cx-i[data-c=변환] .fm{background:#E9F7F7;color:#18727A}html.h2hub #cxl>a.cx-i[data-c=글자] .fm{background:#F1F0FB;color:#4E4AA8}html.h2hub #cxl>a.cx-i[data-c=이미지] .fm{background:#FFF0E8;color:#C0582A}html.h2hub #cxl>a.cx-i[data-c=디자인] .fm{background:#FCEEF6;color:#B03F84}
+.h2rw i.n{font-style:normal;width:16px;flex:none;text-align:center;font-size:14px;color:#8A8FB3}.h2rw a:first-child i.n{color:#F0697A}
+.h2c .rk{font-size:11px;padding:2px 7px;border-radius:7px;background:#fff;color:var(--fg);border:1px solid var(--bd)}.h2c .rk::after{content:'위'}
+/* 전체 도구 카드 그림: '디자인·3D 도구' 줄과 같은 모양 — 휴대폰 그림을 가운데 반듯하게, 큰 아이콘은 숨김 */
+html.h2hub #cxl>a.cx-i.hasth{padding-top:0;overflow:hidden}
+html.h2hub #cxl>a.cx-i .th{display:flex!important;justify-content:center!important;align-items:flex-start!important;height:140px;margin:0 -13px 10px!important;padding:14px 0 0!important;background:#F3F4FA;overflow:hidden;position:relative!important;width:auto!important}
+html.h2hub #cxl>a.cx-i[data-c=양식] .th{background:#F3EEFE}html.h2hub #cxl>a.cx-i[data-c=엑셀] .th{background:#E8F7EE}html.h2hub #cxl>a.cx-i[data-c=PDF] .th{background:#FDECEE}html.h2hub #cxl>a.cx-i[data-c=한글] .th{background:#E7F3FC}html.h2hub #cxl>a.cx-i[data-c=민원] .th{background:#FFF4E3}html.h2hub #cxl>a.cx-i[data-c=변환] .th{background:#E9F7F7}html.h2hub #cxl>a.cx-i[data-c=글자] .th{background:#F1F0FB}html.h2hub #cxl>a.cx-i[data-c=이미지] .th{background:#FFF0E8}html.h2hub #cxl>a.cx-i[data-c=디자인] .th{background:#FCEEF6}
+/* 확대: 휴대폰 틀을 빼고 화면 가운데(그림 부분)만 크게 */
+html.h2hub #cxl>a.cx-i .th{padding:0!important;align-items:stretch!important}
+html.h2hub #cxl>a.cx-i .th img{display:block;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover;object-position:50% 58%;transform:scale(1.45);transform-origin:50% 58%;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
+html.h2hub #cxl>a.cx-i.hasth .lg{display:none!important}
+@media(max-width:560px){html.h2hub #cxl>a.cx-i .th{height:120px}html.h2hub #cxl>a.cx-i .th img{width:84px!important}}
+@media(max-width:560px){html.h2hub #cxl>a.cx-i .th img{transform:scale(1.6)}}
+
+/* 추천 도구 큰 카드: 글자 잘 보이게 + 그림 없는 도구는 큰 아이콘 */
+html.h2hub .h2top .h2f{background:linear-gradient(100deg,rgba(12,12,40,.26),rgba(12,12,40,.04) 62%),linear-gradient(140deg,var(--a),var(--b))}
+.h2f .pl{align-self:flex-start;max-width:calc(100% - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:2;background:rgba(0,0,30,.16)}
+.h2f h3,.h2f p,.h2f .pl,.h2f .ft b,.h2f .ft span{text-shadow:0 1px 3px rgba(0,0,30,.32)}
+.h2f .dt{z-index:3}
+.h2top .h2f img.pt{width:118px}
+.h2f .bi{display:none}
+.h2f.noth img.pt{display:none}
+.h2f.noth .bi{display:flex;position:absolute;right:30px;top:50%;transform:translateY(-38%);width:124px;height:124px;border-radius:30px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);align-items:center;justify-content:center;z-index:1}
+.h2f.noth .bi .lg{width:86px;height:86px;border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -10px rgba(0,0,40,.5)}
+.h2f.noth .bi .lg svg{width:66px;height:66px}
+@media(max-width:560px){.h2top .h2f img.pt{width:92px}.h2f.noth .bi{width:88px;height:88px;border-radius:22px;right:18px;top:auto;bottom:18px;transform:none}.h2f.noth .bi .lg{width:62px;height:62px;border-radius:18px}.h2f.noth .bi .lg svg{width:46px;height:46px}}
+
+/* 추천 도구 큰 카드: 도구 화면을 반듯하게 크게 (기울이지 않음) */
+html.h2hub .h2top .h2f h3,html.h2hub .h2top .h2f p{max-width:54%}
+html.h2hub .h2top .h2f .pl{max-width:54%}
+html.h2hub .h2top .h2f .ft{max-width:54%}
+html.h2hub .h2top .h2f .shot{position:absolute;right:18px;top:18px;bottom:18px;width:42%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 16px 30px -16px rgba(0,0,40,.55);z-index:1}
+html.h2hub .h2top .h2f .shot img.pt{position:static;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;transform:scale(1.3);border-radius:0;box-shadow:none}
+html.h2hub .h2top .h2f.noth .shot{display:none}
+html.h2hub .h2top .h2f .dt{top:28px;right:28px;padding:5px 8px;border-radius:10px;background:rgba(0,0,30,.38)}
+@media(max-width:560px){html.h2hub .h2top .h2f .shot{width:40%;right:14px;top:14px;bottom:14px}html.h2hub .h2top .h2f h3,html.h2hub .h2top .h2f p,html.h2hub .h2top .h2f .pl,html.h2hub .h2top .h2f .ft{max-width:56%}html.h2hub .h2top .h2f .dt{top:22px;right:22px}html.h2hub .h2top .h2f .shot img.pt{transform:scale(1.18);object-position:50% 45%}}
+
+html.h2hub .h2top .h2f .dt{top:auto;bottom:28px;right:calc(18px + 21% - 42px)}
+@media(max-width:560px){html.h2hub .h2top .h2f .dt{top:auto;bottom:22px;right:calc(14px + 20% - 42px)}}
+html.h2hub .h2top .h2f.noth .dt{top:22px;bottom:auto;right:22px}
