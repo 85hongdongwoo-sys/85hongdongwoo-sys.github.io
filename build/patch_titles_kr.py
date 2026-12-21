@@ -9,6 +9,82 @@ import html, pathlib, re, sys
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 
 T = {
+    # 2026-12-21 batch (25): 노출 없는 페이지만 — 소프트웨어형 도구 25개 (PDF 6, 한글 파일 7, 사진 4, 영상·소리 3, 영어 5)
+    'pdf/split-half.html': (
+        'PDF 반으로 나누기, 펼친 책 스캔 한 쪽씩 자르기',
+        '두 면이 한 쪽에 들어간 스캔 PDF를 가운데에서 잘라 한 면씩 나눠요. 왼쪽·오른쪽이나 위·아래로 나누고 책 넘기는 방향과 표지 제외도 골라요. 화질은 그대로이고 파일은 서버로 보내지 않아요.'),
+    'pdf/grayscale.html': (
+        'PDF 흑백 변환 사이트, 프로그램 설치 없이',
+        '컬러 PDF를 회색조나 검정·흰색 두 색으로 바꿔요. 해상도와 밝기·대비를 골라 흑백 인쇄용이나 제출용 서류를 만들어요. 쪽은 이미지로 바뀌고 파일은 서버로 보내지 않아요.'),
+    'pdf/metadata.html': (
+        'PDF 작성자 정보 삭제, 속성 변경도 무료',
+        'PDF에 남은 제목·작성자·만든 프로그램·날짜를 확인하고, 원하는 값으로 고치거나 모두 지워 새 PDF로 저장해요. 제출 전에 실명이나 회사 이름을 지울 때 써요. 파일은 서버로 보내지 않아요.'),
+    'pdf/attachments.html': (
+        'PDF 첨부파일 열기·저장, 추가와 삭제까지',
+        'PDF에 붙어 있는 엑셀·XML·도면 같은 첨부파일을 이름·크기와 함께 보고 하나씩 또는 ZIP으로 저장해요. 내 파일을 PDF에 붙이거나 첨부를 모두 지울 수도 있어요. 파일은 서버로 보내지 않아요.'),
+    'pdf/pdf-to-ppt.html': (
+        'PDF PPT 변환 무료 사이트, 모양 그대로',
+        'PDF를 쪽마다 슬라이드 한 장인 PPTX로 바꿔요. 쪽을 그림으로 넣어 모양은 그대로지만 슬라이드 글자는 고칠 수 없고, 뽑은 글자는 발표자 노트에 담아요. 16:9·4:3 비율도 고르고 파일은 서버로 보내지 않아요.'),
+    'pdf/word-count.html': (
+        'PDF 글자수 세기, 공백 포함·제외 쪽별로',
+        'PDF 글자 수를 공백 포함·제외로 세고 단어 수·줄 수까지 쪽마다 표로 보여 줘요. 쪽 범위를 적으면 본문만 따로 합계를 내고 표는 CSV로 받아요. 글자가 그림으로 된 스캔 PDF는 셀 수 없어요. 파일은 서버로 보내지 않아요.'),
+    'pdf/hwp-to-txt.html': (
+        '한글 파일 텍스트 추출, HWP를 TXT로 무료',
+        'HWP·HWPX 문서에서 글자만 뽑아 TXT로 받거나 복사해요. 공백 포함·제외 글자 수와 200자 원고지 매수도 보여 주고 여러 파일은 이어 붙여요. 한컴오피스 없이 기기 안에서 처리해요.'),
+    'pdf/hwp-to-image.html': (
+        '한글 파일 JPG 변환 사이트, 한컴 없이 무료',
+        'HWP·HWPX 문서를 쪽마다 JPG나 PNG 그림으로 저장해요. 크기(보통·선명·인쇄용)와 쪽 범위를 고르고 여러 쪽은 ZIP으로 받아요. 한컴오피스 없이 기기 안에서 처리해요.'),
+    'pdf/excel-to-hwp.html': (
+        '엑셀 한글 변환 사이트, 표를 HWP로 무료',
+        '엑셀·CSV 파일이나 복사한 표를 한글(HWP·HWPX) 문서의 표로 만들어요. 시트를 고르고 표 위 제목과 굵은 머리글을 넣어요. 한컴오피스 없이 기기 안에서 만들어요.'),
+    'pdf/hwp-table-to-excel.html': (
+        '한글 표 엑셀 변환, HWP 표를 xlsx로 무료',
+        'HWP·HWPX 본문에 있는 표를 찾아 엑셀(xlsx)이나 CSV로 저장해요. 표마다 시트가 하나씩 생기고 칸 안 줄바꿈도 남아요. 한컴오피스 없이 기기 안에서 처리해요.'),
+    'pdf/hwp-compare.html': (
+        '한글 문서 비교 프로그램 무료, 설치 없이',
+        'HWP·HWPX 파일 두 개의 글을 줄 단위로 비교해 넣은 줄과 지운 줄을 색으로 표시해요. 띄어쓰기 차이는 무시할 수 있고 결과를 TXT로 받아요. 한컴오피스 없이 기기 안에서 처리해요.'),
+    'pdf/hwp-privacy-check.html': (
+        '한글 파일 개인정보 검사, 주민번호 찾기',
+        'HWP·HWPX 문서에서 주민등록번호·전화번호·이메일·카드번호·계좌번호처럼 보이는 글을 찾아 앞뒤 글과 함께 보여 줘요. 여러 파일을 한 번에 검사하고 문서는 서버로 보내지 않아요.'),
+    'pdf/hwp-shortcuts.html': (
+        '한글 단축키 모음 표, 안 먹힐 때 확인법까지',
+        '한컴오피스 한글 단축키를 파일·쪽·표·글자·문단·편집으로 나눠 기능 이름으로 찾아요. 필요한 표는 인쇄할 수 있고, 단축키가 안 먹을 때 확인할 설정도 정리했어요.'),
+    'image/gif-optimize.html': (
+        'GIF 용량 줄이기 사이트, 움짤 압축 무료',
+        '카톡이나 커뮤니티에 안 올라가는 GIF를 가볍게 줄여요. 손실 정도·색 수·크기·장면 건너뛰기를 고르고 줄이기 전후 용량과 움짤을 바로 비교해요. 파일은 서버로 보내지 않아요.'),
+    'image/gif-split.html': (
+        'GIF 프레임 추출 사이트, 움짤을 사진으로',
+        '움짤(GIF)·움직이는 WEBP·APNG를 장면별 그림으로 나눠요. 모든 장면이나 원하는 범위를 골라 PNG·JPG·WEBP로 만들고 ZIP으로 한 번에 받아요. 파일은 서버로 보내지 않아요.'),
+    'image/avif.html': (
+        'JPG AVIF 변환 사이트, PNG·HEIC도 무료',
+        'JPG·PNG·WEBP·HEIC 사진을 용량이 작은 AVIF로 바꿔요. 화질을 고르고 원본과 용량을 비교해요. 받은 AVIF가 안 열리면 JPG·PNG로도 바꿔요. 사진은 서버로 보내지 않아요.'),
+    'image/trim.html': (
+        '이미지 여백 제거 사이트, 자동으로 딱 맞게',
+        '로고·스캔·캡처 둘레의 흰색·투명·단색 여백을 자동으로 찾아 잘라요. 허용 오차와 남길 여백을 정하고 여러 장은 ZIP으로 한 번에 받아요. 파일은 서버로 보내지 않아요.'),
+    'convert/video-fastcut.html': (
+        '무손실 영상 자르기 사이트, 화질 그대로',
+        '동영상을 다시 인코딩하지 않고 키프레임 단위로 잘라 화질·음질이 원본 그대로예요. 실제로 잘리는 지점을 미리 보여 줘요. MP4·MOV·MKV·WEBM을 지원하고 파일은 서버로 보내지 않아요.'),
+    'convert/video-filter.html': (
+        '영상 밝기 조절 사이트, 색보정·필터 무료',
+        '어둡게 찍힌 영상을 밝히고 대비·채도·색온도를 막대로 조절해요. 흑백·세피아·빈티지 필터도 입혀 원본과 비교한 뒤 MP4·WEBM으로 저장해요. 파일은 서버로 보내지 않아요.'),
+    'convert/audio-reverse.html': (
+        '음성 역재생 사이트, 노래 거꾸로 듣기',
+        '소리 파일을 거꾸로 재생되게 바꿔요. 전체·원하는 구간·부메랑 중에서 골라 바로 들어 보고 MP3·WAV·FLAC으로 저장해요. 동영상 소리도 되고 파일은 서버로 보내지 않아요.'),
+    'en/pdf/rotate.html': (
+        'Rotate PDF and Save Free Online: No Upload',
+        'Rotate all pages or just the ones you click by 90° or 180° and save a new PDF that stays the right way up. Text and quality are unchanged, nothing is uploaded.'),
+    'en/pdf/watermark.html': (
+        'Add Watermark to PDF Free Online: Text or Logo, No Upload',
+        'Put CONFIDENTIAL, DRAFT or your own logo on every page or selected pages. Choose diagonal, tiled, centered or bottom placement, size, opacity and color.'),
+    'en/image/resize.html': (
+        'Image Resizer Free Online: Exact Pixels, No Upload',
+        'Resize photos to exact pixels or by percent, with presets for Instagram, YouTube thumbnails and online shops. Resize many at once and save them as a ZIP.'),
+    'en/convert/audio-cut.html': (
+        'Trim Audio Online Free: MP3 Cutter with Fade In and Out',
+        'Click the waveform to set start and end, preview the part you want, add a fade and save it as MP3 or WAV. Works with MP3, WAV, M4A, OGG and WEBM, no upload.'),
+    'en/convert/video-mp3.html': (
+        'MP4 to MP3 Free Online: Extract Audio, No Upload',
+        'Turn your own MP4, WEBM, MOV or MKV videos into MP3 or WAV. Keep the whole track or just a range and choose the quality. Your video is never uploaded.'),
     # 2026-12-20 batch (25): 노출 없는 페이지만 — 소프트웨어형 13, 엑셀 함수 6, 문서 양식 6
     'pdf/fonts-links.html': (
         'PDF 폰트 확인, 설치 없이 글꼴 포함 여부까지',
