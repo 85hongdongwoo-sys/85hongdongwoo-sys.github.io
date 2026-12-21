@@ -68,8 +68,8 @@ OFFICE = {
     # 사이드바 남색 12칸: (이름, 주소 또는 '' = 준비 중, 계산기 색 여부)
     'grid': [('양식 전체', '/office/?f=양식', 1), ('엑셀 수식', '/office/?f=엑셀', 1), ('PDF 합치기', '/pdf/merge.html', 0),
              ('사진 용량', '/image/compress.html', 0), ('한글 열기', '/pdf/hwp-viewer.html', 0), ('글자 수', '/text/char-count.html', 0),
-             ('공지', '/ipsi/g/support.html#c=공지', 0), ('질문', '/ipsi/g/support.html#c=질문', 0), ('도구 요청', '/ipsi/g/support.html#c=문제 요청', 0),
-             ('기능 개선', '/ipsi/g/support.html#c=기능 개선', 0), ('출석체크', '/ipsi/g/stamp.html', 0), ('내가 만든 것', '', 0)],
+             ('공지', '/support.html#c=공지', 0), ('질문', '/support.html#c=질문', 0), ('도구 요청', '/support.html#c=문제 요청', 0),
+             ('기능 개선', '/support.html#c=기능 개선', 0), ('출석체크', '/ipsi/g/stamp.html', 0), ('내가 만든 것', '', 0)],
     # 접이식 바로가기 (공식 사이트)
     'acc': [('제출처', [('정부24', '민원서류 발급·신청', 'https://www.gov.kr'), ('대법원 전자가족관계등록', '가족관계증명서 발급', 'https://efamily.scourt.go.kr'),
                       ('국세청 홈택스', '연말정산·세금계산서', 'https://www.hometax.go.kr')]),
@@ -84,8 +84,8 @@ OFFICE = {
 }
 
 # ---------------- 2단계 (2026-12-21): 나머지 카테고리 ----------------
-COMMON = [('공지', '/ipsi/g/support.html#c=공지', 0), ('질문', '/ipsi/g/support.html#c=질문', 0), ('도구 요청', '/ipsi/g/support.html#c=문제 요청', 0),
-          ('기능 개선', '/ipsi/g/support.html#c=기능 개선', 0), ('출석체크', '/ipsi/g/stamp.html', 0), ('내 기록', '', 0)]
+COMMON = [('공지', '/support.html#c=공지', 0), ('질문', '/support.html#c=질문', 0), ('도구 요청', '/support.html#c=문제 요청', 0),
+          ('기능 개선', '/support.html#c=기능 개선', 0), ('출석체크', '/ipsi/g/stamp.html', 0), ('내 기록', '', 0)]
 GAMES = ['/life/balance-game.html', '/life/bingo.html', '/life/block-puzzle.html', '/life/charades.html', '/life/chess.html', '/life/chess-clock.html',
          '/life/color-test.html', '/life/cube-timer.html', '/life/dice.html', '/life/dungeon-map.html', '/life/jigsaw.html', '/life/liar-game.html',
          '/life/maze.html', '/life/merge-2048.html', '/life/minesweeper.html', '/life/number-memory.html', '/life/omok.html', '/life/snake.html',
