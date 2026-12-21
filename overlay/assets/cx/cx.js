@@ -60,9 +60,12 @@ getJ('/assets/cx/'+KEY+'.json?v='+V).then(function(D){
  }
  /* 카테고리 첫 화면: 분류 버튼 · 정렬 · 8개씩 · 검색 */
  var L=$('#cxl');if(L){var LD=$('#cxld');if(LD){try{L.insertAdjacentHTML('beforeend',JSON.parse(LD.textContent).join(''))}catch(e){}LD.remove()}var items=$$('.cx-i',L),f=QS.get('f')||'',srt=0,pg=0,PP=12,order0=items.slice(),abc=items.slice().sort(function(a,b){return a.querySelector('b').textContent.localeCompare(b.querySelector('b').textContent,'ko')});
+  function pgBtns(np,pg){var B=function(i,t,c){return '<button type="button" data-p="'+i+'"'+(c?' class="'+c+'"':'')+'>'+t+'</button>'},o='',ks=[],i,last=-1;
+   if(np<=7){for(i=0;i<np;i++)ks.push(i)}else{ks=[0];for(i=Math.max(1,pg-2);i<=Math.min(np-2,pg+2);i++)ks.push(i);ks.push(np-1)}
+   if(pg>0)o+=B(pg-1,'‹ 이전','nav');ks.forEach(function(k){if(k-last>1)o+='<span class="gap">…</span>';o+=B(k,k+1,k===pg?'on':'');last=k});if(pg<np-1)o+=B(pg+1,'다음 ›','nav');return o}
   function draw(){var src=srt?abc:order0;src.forEach(function(x){L.appendChild(x)});var vis=src.filter(function(x){return !f||x.getAttribute('data-c')===f});
    var np=Math.ceil(vis.length/PP);if(pg>=np)pg=0;items.forEach(function(x){x.style.display='none'});vis.slice(pg*PP,pg*PP+PP).forEach(function(x){x.style.display=''});
-   $('#cxnone').classList.toggle('on',!vis.length);$('#cxpg').innerHTML=np>1?Array.from({length:np},function(_,i){return '<button type="button" data-p="'+i+'"'+(i===pg?' class="on"':'')+'>'+(i+1)+'</button>'}).join(''):'';
+   $('#cxnone').classList.toggle('on',!vis.length);$('#cxpg').innerHTML=np>1?pgBtns(np,pg):'';
    $$('#cxf>button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)})}
   $('#cxf').addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(b){f=b.getAttribute('data-f');pg=0;draw();try{history.replaceState(null,'',f?'?f='+encodeURIComponent(f):location.pathname)}catch(_){}}});
   $('#cxs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;srt=+b.getAttribute('data-s');$$('#cxs button').forEach(function(x){x.classList.toggle('on',x===b)});pg=0;draw()});

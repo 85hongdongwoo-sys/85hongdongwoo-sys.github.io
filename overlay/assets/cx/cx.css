@@ -32,7 +32,7 @@ main.cx-on>.gxn{margin-top:4px}
 .cx-i .fm{flex:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid #E1E3F2;color:#4D5480;white-space:nowrap}
 .cx-i:hover b{color:#3A3C92;text-decoration:underline}
 .gxh-none{display:none;padding:12px 0;font-size:14px;color:#4D5480}.gxh-none.on{display:block}
-.cx-pg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}.cx-pg button{min-width:36px;min-height:36px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:13px;cursor:pointer}.cx-pg button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}
+.cx-pg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}.cx-pg button{min-width:36px;min-height:36px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:13px;cursor:pointer}.cx-pg button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}.cx-pg button.nav{padding:0 12px;color:#3A3F78}.cx-pg .gap{align-self:center;color:#8A8FB0;padding:0 2px;font-size:13px}
 @media(max-width:560px){.gxn-q b{display:none}.cx-i .fm{display:none}.cx-i em{display:block;margin:2px 0 0}}
 /* 도구 페이지: 사이드바는 넓은 화면에서만 오른쪽, 그보다 좁으면 본문 아래 */
 main.cx-tool .gxsb-w{grid-template-columns:minmax(0,1fr)}
