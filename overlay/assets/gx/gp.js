@@ -68,26 +68,26 @@ if(cal&&window.GX_EV){(function(){
 var sform=document.querySelector('[data-sform]');
 if(sform){(function(){
   var M=document.querySelector('main'),cat='',PUB=[],STN=['접수','처리 중','완료'],T0=Date.now(),tsTok='';
-  var NO=(window.GX_NOTICE||[]);
+  var NO=(window.GX_NOTICE||[]),BRD=window.GX_BOARD||'',CLAB=window.GX_CLAB||{};function clab(c){return CLAB[c]||c}
   function draw(){var qq=q(M,'[data-sq]').value.trim(),mine=lsG('gx_req_mine',[]),ids={};mine.forEach(function(x){ids[x.id]=1});
     var L=NO.map(function(x){return{c:x.c,t:x.t,d:x.d,pin:x.pin,b:x.b}}).concat(PUB.map(function(x){return{c:x.c,t:x.ti,d:x.d,st:x.st,me:ids[x.id]}}));
     L=L.filter(function(x){return(!cat||x.c===cat)&&(!qq||x.t.indexOf(qq)>=0)});
     q(M,'[data-sl]').innerHTML=L.length?L.map(function(x){var t=esc(x.t)+(x.me?' <small style="color:#3A8A72">· 내가 쓴 요청</small>':'');
-      return '<div class="gp-sp"><i class="cat'+(x.pin?' pin':'')+'">'+esc(x.c)+'</i>'+(x.b?'<details><summary>'+t+'</summary><p>'+esc(x.b)+'</p></details>':'<span>'+t+'</span>')+(x.c==='공지'?'':'<i class="s'+(x.st|0)+'">'+STN[x.st|0]+'</i>')+'<small>'+esc(String(x.d).slice(5).replace('-','.'))+'</small></div>'}).join(''):'<p class="gp-empty">'+(cat?'‘'+esc(cat)+'’ 글이 아직 없어요.':'글이 없어요.')+'</p>'}
+      return '<div class="gp-sp"><i class="cat'+(x.pin?' pin':'')+'">'+esc(clab(x.c))+'</i>'+(x.b?'<details><summary>'+t+'</summary><p>'+esc(x.b)+'</p></details>':'<span>'+t+'</span>')+(x.c==='공지'?'':'<i class="s'+(x.st|0)+'">'+STN[x.st|0]+'</i>')+'<small>'+esc(String(x.d).slice(5).replace('-','.'))+'</small></div>'}).join(''):'<p class="gp-empty">'+(cat?'‘'+esc(clab(cat))+'’ 글이 아직 없어요.':'글이 없어요.')+'</p>'}
   function setCat(c){cat=c||'';qa(M,'[data-sc] button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-c')===cat)});if(cat&&cat!=='공지'){var o=[].slice.call(sform.c.options).filter(function(o){return o.value===cat})[0];if(o)sform.c.value=cat}draw()}
   qa(M,'[data-sc] button').forEach(function(b){b.onclick=function(){setCat(b.getAttribute('data-c'));try{history.replaceState(null,'',cat?'#c='+cat:location.pathname)}catch(e){}}});
   q(M,'[data-sq]').oninput=draw;
   function fromHash(){var h=decodeURIComponent(location.hash);var mm=h.match(/c=(.+)$/);setCat(mm?mm[1]:'')}
   window.addEventListener('hashchange',fromHash);fromHash();
-  getJ(API+'/req/list').then(function(J){PUB=(J&&J.items)||[];draw()}).catch(function(){});
+  getJ(API+'/req/list').then(function(J){PUB=((J&&J.items)||[]).filter(function(x){var tl=/^\[도구\]/.test(x.ti||'');return BRD==='tools'?tl:!tl});draw()}).catch(function(){});
   if(TS_KEY){window.gxTs=function(t){tsTok=t};var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;document.head.appendChild(s);
     q(sform,'[data-ts]').innerHTML='<div class="cf-turnstile" data-sitekey="'+esc(TS_KEY)+'" data-callback="gxTs" style="margin-top:10px"></div>'}
   sform.onsubmit=function(ev){ev.preventDefault();var msg=q(sform,'[data-fmsg]'),bt=q(sform,'button[type=submit]');
     var d={c:sform.c.value,e:sform.e.value.trim(),s:sform.s.value.trim(),t:sform.t.value.trim(),m:sform.m.value.trim(),hp:sform.hp.value,el:Date.now()-T0,tk:tsTok};
-    if(!d.e&&!d.s){msg.textContent='시험이나 과목·문항 중 하나는 적어 주세요';return}
+    if(!d.e&&!d.s){msg.textContent=BRD==='tools'?'도구 이름이나 쓰던 곳 중 하나는 적어 주세요':'시험이나 과목·문항 중 하나는 적어 주세요';return}
     if(d.t.length<5){msg.textContent='내용을 5자 이상 적어 주세요';return}
     if(TS_KEY&&!tsTok){msg.textContent='봇 확인 상자를 먼저 눌러 주세요';return}
-    bt.disabled=true;msg.textContent='보내는 중…';
+    if(BRD==='tools')d.e=('[도구] '+d.e).slice(0,40);bt.disabled=true;msg.textContent='보내는 중…';
     fetch(API+'/req',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return[r.status,j]})}).then(function(a){var j=a[1];bt.disabled=false;
       if(j&&j.ok){var mine=lsG('gx_req_mine',[]);mine.unshift({id:j.id,d:TODAY});lsS('gx_req_mine',mine.slice(0,30));sform.t.value='';msg.textContent='접수됐어요. 목록에서 처리 상태를 볼 수 있어요.';
         PUB.unshift({id:j.id,c:d.c,ti:j.ti,st:0,d:TODAY});setCat('')}
