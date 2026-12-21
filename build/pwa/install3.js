@@ -79,6 +79,12 @@
     if (document.getElementById('hl-inst')) return;
     if (location.pathname === '/' || /^\/en\//.test(location.pathname)) return;
     var at = document.querySelector('.card.tool') || document.querySelector('.card.rn,.card.hl');
+    /* 도구 칸 이름이 다른 도구(키보드 ASMR·기분 기록·이름 궁합 등): 설명(.card.guide) 바로 앞에 넣기. 분류 첫 화면·드라이버·업데이트 안내·법령 조문은 도구가 아니라 뺌 */
+    if (!at) {
+      var g = document.querySelector('.card.guide');
+      if (g && g.previousElementSibling && !document.querySelector('.top.hub') && document.querySelector('link[rel="manifest"][href^="/app/m/"]') &&
+          !/^\/(driver|drive\/update|ipsi\/g\/law)\//.test(location.pathname)) at = g.previousElementSibling;
+    }
     if (!at) return;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var me = isIOS ? 'i' : isAnd ? 'a' : 'p';
