@@ -30,7 +30,17 @@ if extra:
     urls = [u if u.startswith('http') else f'https://{HOST}/' + u.lstrip('/') for u in extra]
     mode = 'urls'
 else:
-    urls = live_sitemap() if mode == 'all' else changed()
+    if mode.startswith('prefix:'):  # 예) prefix:/ipsi/ — 그 경로로 시작하는 사이트맵 주소만 (첫 화면·목록 → 최신 연도 순)
+        pre = mode.split(':', 1)[1]
+        def _rank(u):
+            p = u.split(HOST, 1)[1]
+            if p.count('/') <= 3 and not re.search(r'/20\d\d', p): return 0
+            if re.search(r'202[67]', p): return 1
+            if re.search(r'202[45]', p): return 2
+            return 3
+        urls = sorted([u for u in live_sitemap() if u.split(HOST, 1)[1].startswith(pre)], key=_rank)
+    else:
+        urls = live_sitemap() if mode == 'all' else changed()
 urls = list(dict.fromkeys(u for u in urls if u.startswith(f'https://{HOST}/')))
 if mode == 'urls':  # 직접 지정한 주소는 실제로 열리는지(200·검색 제외 없음) 먼저 확인하고 정상인 것만 보낸다
     ok = []
