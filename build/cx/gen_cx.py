@@ -286,9 +286,25 @@ def nav_html(cat, by):
             '<div class="gxn-res" id="cxres"></div>%s</nav><!--cxn-end-->') % (E(cat['name']), cat['url'], E(cat['name']), E(cat['q']), rows)
 
 
-def hub(cat):
+def hub(cat, only=None):
     tools = tools_of(cat)
-    build_json(cat, tools)
+    allby = {t['u']: t for t in tools}
+    if only:  # 옛 분류 첫 화면(/excel/ 등): 주소·제목은 그대로, 틀·사이드바는 카테고리와 같게, 목록은 그 폴더 도구만
+        old = read(only['url'])
+        o_title, o_desc, o_h1 = meta(old)
+        o_t = re.search(r'<title>(.*?)</title>', old, re.S)
+        o_lead = re.search(r'<p class="lead"[^>]*>(.*?)</p>', old, re.S)
+        o_intro = html.unescape(re.sub(r'<[^>]+>', '', o_lead.group(1))).strip() if o_lead else ''
+        if not o_intro:  # 설명이 중간에 끊긴 경우 마지막 문장까지만
+            k = max(o_desc.rfind('.'), o_desc.rfind('요'))
+            o_intro = o_desc[:k + 1] if k > 20 else o_desc
+        tools = [t for t in tools if t['u'].startswith(only['url'])]
+        if not tools:
+            return
+        cat = dict(cat, url=only['url'], title=html.unescape(o_t.group(1)).strip() if o_t else cat['title'],
+                   desc=o_desc or cat['desc'], intro=o_intro or cat['intro'], sub=o_h1 or o_title, guide=None)
+    else:
+        build_json(cat, tools)
     V = asset_v()
     tpl = None
     for u in ('/doc/estimate.html', '/doc/resume.html', '/pdf/merge.html'):
@@ -348,14 +364,19 @@ def hub(cat):
     rg = recent_guides()
     new = next(((u, h) for u, h, _ in rg if u in by), None)
     flt = ''.join('<button type="button" data-f="%s">%s</button>' % (E(f), E(f)) for f in cat['filters'] if any(t['c'] == f for t in tools))
+    if cat.get('sub'):
+        crumb = '<a href="%s">%s</a> › %s' % (HUBURL[cat['key']], E(cat['name']), E(cat['sub']))
+        h1 = E(cat['sub'])
+    else:
+        crumb, h1 = E(cat['name']), E(cat['name']) + ' <b>도구</b>'
     main = ('<main class="wrap wide cx-hub" data-cat="%s">'
-            '<header class="top hub"><p class="crumb"><a href="/">홈</a> › %s</p><h1>%s <b>도구</b></h1><p class="lead">%s</p></header>'
+            '<header class="top hub"><p class="crumb"><a href="/">홈</a> › %s</p><h1>%s</h1><p class="lead">%s</p></header>'
             '%s'
             '<section class="card" id="cx-list">%s'
             '<div class="gxh-t" id="cxf"><button type="button" class="on" data-f="">전체</button>%s<span style="flex:1"></span>'
             '<span class="cx-srt" id="cxs"><button type="button" class="on" data-s="0">추천순</button><button type="button" data-s="1">가나다순</button></span></div>'
             '<div class="gxh-l" id="cxl">%s</div><p class="gxh-none" id="cxnone">이 분류 도구는 준비 중이에요. 도구 요청을 남기면 먼저 만들어요.</p><div class="cx-pg" id="cxpg"></div></section>'
-            '%s</main>') % (cat['key'], E(cat['name']), E(cat['name']), E(cat['intro']), nav_html(cat, by),
+            '%s</main>') % (cat['key'], crumb, h1, E(cat['intro']), nav_html(cat, allby),
                           ('<a class="gxh-b" href="%s"><b>새로 보강된 도구</b> · %s ▶</a>' % (new[0], E(new[1]))) if new else '', flt, li,
                           ('<section class="card cx-guide"><h2>%s 도구 쓰는 법</h2>%s</section>' % (E(cat['name']), ''.join('<p>%s</p>' % E(x) for x in cat['guide']))) if cat.get('guide') else '')
     out = fpath(cat['url'])
@@ -371,13 +392,29 @@ def hub(cat):
     print('cx hub:', cat['url'], len(tools), 'tools')
 
 
+HUBURL = {c['key']: c['url'] for c in CATS}
+# 옛 분류 첫 화면 → 같은 틀로 (이동 페이지·여행픽처럼 따로 만든 첫 화면은 뺌)
+OLD_SKIP = {'trip', 'car', 'games', 'saju/ilju'}
+
+
+def old_hubs(cat):
+    out = []
+    for d in list(cat['dirs']) + list(cat.get('subdirs', {})):
+        u = '/%s/' % d
+        s = read(u)
+        if d in OLD_SKIP or not s or 'http-equiv="refresh"' in s.lower():
+            continue
+        out.append({'url': u})
+    return out
+
+
 def inject(cat):
     global BY
     tools = tools_of(cat)
     BY = {t['u']: t for t in tools}
     V = asset_v()
     n = 0
-    for t in tools + [{'u': cat['url']}]:
+    for t in tools + [{'u': cat['url']}] + [{'u': o['url']} for o in old_hubs(cat)]:
         p = fpath(t['u'])
         s = open(p, encoding='utf-8', errors='ignore').read()
         if 'id="cxsb"' in s or 'id="gxsb"' in s or '</main>' not in s:
@@ -386,7 +423,7 @@ def inject(cat):
         k = s.rfind('</main>')
         if not m:
             continue
-        hub_page = t['u'] == cat['url']
+        hub_page = t['u'] == cat['url'] or 'cx-hub' in s[:s.find('<main') + 200]
         cls = re.search(r'class="([^"]*)"', m.group(1))
         newmain = '<main class="%s gxsb-on cx-on%s"%s>' % (cls.group(1) if cls else 'wrap', '' if hub_page else ' cx-tool', re.sub(r'\s*class="[^"]*"', '', m.group(1)))
         body = s[m.end():k]
@@ -438,3 +475,7 @@ if mode == 'menu':
 else:
     for c in CATS:
         (hub if mode == 'hub' else inject)(c)
+        if mode == 'hub':
+            for o in old_hubs(c):
+                hub(c, o)
+                print('cx old hub:', o['url'])
