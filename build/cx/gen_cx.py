@@ -355,8 +355,9 @@ def hub(cat):
             '<div class="gxh-t" id="cxf"><button type="button" class="on" data-f="">전체</button>%s<span style="flex:1"></span>'
             '<span class="cx-srt" id="cxs"><button type="button" class="on" data-s="0">추천순</button><button type="button" data-s="1">가나다순</button></span></div>'
             '<div class="gxh-l" id="cxl">%s</div><p class="gxh-none" id="cxnone">이 분류 도구는 준비 중이에요. 도구 요청을 남기면 먼저 만들어요.</p><div class="cx-pg" id="cxpg"></div></section>'
-            '</main>') % (cat['key'], E(cat['name']), E(cat['name']), E(cat['intro']), nav_html(cat, by),
-                          ('<a class="gxh-b" href="%s"><b>새로 보강된 도구</b> · %s ▶</a>' % (new[0], E(new[1]))) if new else '', flt, li)
+            '%s</main>') % (cat['key'], E(cat['name']), E(cat['name']), E(cat['intro']), nav_html(cat, by),
+                          ('<a class="gxh-b" href="%s"><b>새로 보강된 도구</b> · %s ▶</a>' % (new[0], E(new[1]))) if new else '', flt, li,
+                          ('<section class="card cx-guide"><h2>%s 도구 쓰는 법</h2>%s</section>' % (E(cat['name']), ''.join('<p>%s</p>' % E(x) for x in cat['guide']))) if cat.get('guide') else '')
     out = fpath(cat['url'])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(head + main + tail)
