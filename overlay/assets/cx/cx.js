@@ -82,4 +82,6 @@ getJ('/assets/cx/'+KEY+'.json?v='+V).then(function(D){
 }).catch(function(){});
 /* 목록·검색 결과·분류 줄에서 누르면 새 창 (주소는 그대로) */
 document.addEventListener('click',function(e){var a=e.target.closest('.cx-hub #cxl a.cx-i,.cx-hub #cxres a,.cx-hub .gxn-s a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;if(openW(a.getAttribute('href')))e.preventDefault()});
+/* 새 틀 (2026-12-22): 도구 페이지 위쪽 소개·색 카드, 분류 첫 화면 추천 카드·카드 목록, 앱 모드 — 시험·기출 제외 */
+if(!/^\/ipsi\//.test(location.pathname)){var l2=document.createElement('link');l2.rel='stylesheet';l2.href='/assets/cx/v2.css?v='+V;document.head.appendChild(l2);var s2=document.createElement('script');s2.src='/assets/cx/v2.js?v='+V;document.head.appendChild(s2)}
 })();
