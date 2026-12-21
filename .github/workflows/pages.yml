@@ -49,6 +49,7 @@ jobs:
           python3 build/deepen_pages.py _site || true   # 노출 있는 기존 페이지 보강 (목차·예시·표·FAQ)
           python3 build/unique/inject.py _site || true   # 서로 비슷한 페이지에 회사·프로그램별 고유 본문 (유사도 낮추기)
           python3 build/patch_archive.py _site || true   # 압축 풀기 2쪽: 알집·반디집 없이 푸는 법, 형식 안내
+          python3 build/patch_heart.py _site || true   # 특수문자 모음에 움직이는 하트·글자 하트 추가 + 이름 바꿈 (2026-12-21)
           python3 build/patch_datemod.py _site https://honglife.co.kr
           python3 build/patch_noindex_thin.py _site || true
           python3 build/remove_thin.py _site || true   # 얇은 값 페이지 삭제(404) — 애드센스 footprint 정리, 사이트맵 페이지는 보존
@@ -132,6 +133,8 @@ jobs:
         run: python3 build/patch_rss.py _site || true
       - name: 분류 이름 '시험·기출'로 통일 (메뉴·분류 줄·카드·경로·/ipsi/ 제목)
         run: python3 build/patch_label_gichul.py _site || true
+      - name: 하트 특수기호·특수문자 모음 — 다른 페이지의 링크 이름도 새 이름으로
+        run: python3 build/patch_heart.py _site names || true
       - uses: actions/configure-pages@v5
       - name: 계산기 사이트(honglifecalc.com)로 가는 링크 끊기 — 같은 도구가 있으면 도구 사이트로 (2026-12-21)
         run: python3 build/cut_calc_links.py _site
