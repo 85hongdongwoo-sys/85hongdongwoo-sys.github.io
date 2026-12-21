@@ -2,156 +2,6 @@
  "queue": [
   {
    "book": "christmas",
-   "id": "chr12",
-   "title": "Wrapped with Love",
-   "fact": "Some people wrap gifts in cloth instead of paper so it can be used again.",
-   "board": "Christmas and Winter Coloring Pages",
-   "bg": "#fbe9e7",
-   "ink": "#7a1f1a",
-   "acc": "#2e7d5b",
-   "kw": "Christmas",
-   "link": "https://arttripstudio.com/shop/c/kids-color-christmas",
-   "col": "https://arttripstudio.com/kidsc/christmas/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "ocean",
-   "id": "oce12",
-   "title": "Whale and Dolphin",
-   "fact": "Dolphins and whales breathe air, just like us.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#e0f2f7",
-   "ink": "#0d4a5e",
-   "acc": "#f2994a",
-   "kw": "Ocean Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-ocean",
-   "col": "https://arttripstudio.com/kidsc/ocean/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "go",
-   "id": "go12",
-   "title": "Submarine",
-   "fact": "Submarines fill tanks with water to sink and air to rise.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e8f0fe",
-   "ink": "#1a3a7a",
-   "acc": "#e94e3c",
-   "kw": "Transportation",
-   "link": "https://arttripstudio.com/shop/c/kids-color-go",
-   "col": "https://arttripstudio.com/kidsc/go/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "farm",
-   "id": "far12",
-   "title": "Barn Cat",
-   "fact": "Barn cats help keep mice away.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fff4dc",
-   "ink": "#6b3a12",
-   "acc": "#c0392b",
-   "kw": "Farm Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-farm",
-   "col": "https://arttripstudio.com/kidsc/farm/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "hearts",
-   "id": "hea12",
-   "title": "Bee Mine",
-   "fact": "Bees visit flowers to collect nectar to make honey.",
-   "board": "Valentine's Day Printables",
-   "bg": "#ffe8ee",
-   "ink": "#7a1a3a",
-   "acc": "#d6336c",
-   "kw": "Valentine",
-   "link": "https://arttripstudio.com/shop/c/kids-color-hearts",
-   "col": "https://arttripstudio.com/kidsc/hearts/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "zoo",
-   "id": "zoo12",
-   "title": "Elephant Friend",
-   "fact": "Elephants can remember friends for many years.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#f6efd9",
-   "ink": "#5a3d10",
-   "acc": "#e07b39",
-   "kw": "Zoo Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-zoo",
-   "col": "https://arttripstudio.com/kidsc/zoo/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "sweets",
-   "id": "swe12",
-   "title": "Candy Shop",
-   "fact": "Cotton candy is made by spinning melted sugar.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#fff0f3",
-   "ink": "#6b2346",
-   "acc": "#f28c38",
-   "kw": "Dessert",
-   "link": "https://arttripstudio.com/shop/c/kids-color-sweets",
-   "col": "https://arttripstudio.com/kidsc/sweets/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "pets",
-   "id": "pet12",
-   "title": "Fetch!",
-   "fact": "Dogs have a sense of smell many times stronger than ours.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fdeef4",
-   "ink": "#5b2a48",
-   "acc": "#3d8bd4",
-   "kw": "Pet",
-   "link": "https://arttripstudio.com/shop/c/kids-color-pets",
-   "col": "https://arttripstudio.com/kidsc/pets/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "weather",
-   "id": "wea12",
-   "title": "Rain Cloud",
-   "fact": "Dark clouds are full of water and may bring rain.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e6f4ff",
-   "ink": "#163d6b",
-   "acc": "#f5a623",
-   "kw": "Weather",
-   "link": "https://arttripstudio.com/shop/c/kids-color-weather",
-   "col": "https://arttripstudio.com/kidsc/weather/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "robots",
-   "id": "rob12",
-   "title": "Our Star",
-   "fact": "The Sun is the closest star to Earth.",
-   "board": "Space Coloring Pages for Kids",
-   "bg": "#1f2a5a",
-   "ink": "#fff6e0",
-   "acc": "#f2b134",
-   "kw": "Robot",
-   "link": "https://arttripstudio.com/shop/c/kids-color-robots",
-   "col": "https://arttripstudio.com/kidsc/robots/p12.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "christmas",
    "id": "chr13",
    "title": "Snowman Friend",
    "fact": "The world's tallest snowman was over 37 metres high.",
@@ -2521,6 +2371,56 @@
    "book": "robots",
    "id": "rob11",
    "date": "2026-12-20"
+  },
+  {
+   "book": "christmas",
+   "id": "chr12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "ocean",
+   "id": "oce12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "go",
+   "id": "go12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "farm",
+   "id": "far12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "hearts",
+   "id": "hea12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "zoo",
+   "id": "zoo12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "sweets",
+   "id": "swe12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "pets",
+   "id": "pet12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "weather",
+   "id": "wea12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "robots",
+   "id": "rob12",
+   "date": "2026-12-21"
   }
  ]
 }
