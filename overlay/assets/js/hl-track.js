@@ -7,8 +7,11 @@
   /* 방문자 수(사이드바 '현재·오늘·어제'): 사이드바 없는 페이지까지 사이트 전체 방문을 센다 (같은 사람은 하루 1명, 로봇 제외는 서버에서) */
   try {
     var _t = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), _f = 0;
-    try { if (localStorage.getItem('gx_vd') !== _t) { localStorage.setItem('gx_vd', _t); _f = 1; } } catch (e) {}
-    if (!document.querySelector('#cxsb, #gxsb, .gxsb')) fetch('https://hl-rate.85hongdongwoo.workers.dev/v?n=' + _f, { credentials: 'omit', keepalive: true }).catch(function () {});
+    /* 사이드바가 있는 페이지는 사이드바가 직접 센다 — 여기서 '오늘 첫 방문' 표시(gx_vd)를 먼저 써 버리면 사이드바가 새 방문을 못 세므로 건드리지 않는다 (2026-12-21 고침) */
+    if (!document.querySelector('#cxsb, #gxsb, .gxsb')) {
+      try { if (localStorage.getItem('gx_vd') !== _t) { localStorage.setItem('gx_vd', _t); _f = 1; } } catch (e) {}
+      fetch('https://hl-rate.85hongdongwoo.workers.dev/v?n=' + _f, { credentials: 'omit', keepalive: true }).catch(function () {});
+    }
   } catch (e) {}
   function ev(n, o) { try { if (window.gtag) gtag('event', n, Object.assign({ page_path: P }, o || {})); } catch (e) {} }
   function inTool(el) { return el && el.closest && el.closest('#tool, .tool, .hk-tool, [data-tool]'); }
