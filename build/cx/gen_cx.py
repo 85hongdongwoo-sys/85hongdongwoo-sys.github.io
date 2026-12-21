@@ -379,9 +379,10 @@ def hub(cat, only=None):
             '%s</main>') % (cat['key'], crumb, h1, E(cat['intro']), nav_html(cat, allby),
                           ('<a class="gxh-b" href="%s"><b>새로 보강된 도구</b> · %s ▶</a>' % (new[0], E(new[1]))) if new else '', flt, li,
                           ('<section class="card cx-guide"><h2>%s 도구 쓰는 법</h2>%s</section>' % (E(cat['name']), ''.join('<p>%s</p>' % E(x) for x in cat['guide']))) if cat.get('guide') else '')
+    page = hub_look(head + main + tail, cat)
     out = fpath(cat['url'])
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'w', encoding='utf-8').write(head + main + tail)
+    open(out, 'w', encoding='utf-8').write(page)
     smf = os.path.join(root, 'sitemap.xml')
     if os.path.isfile(smf):
         sm = open(smf, encoding='utf-8').read()
@@ -393,6 +394,49 @@ def hub(cat, only=None):
 
 
 HUBURL = {c['key']: c['url'] for c in CATS}
+# 위쪽 머리말을 시험·기출(/ipsi/)과 똑같이: 흐르는 연한 배경 + 가운데 흰 네모 속 회색 선 그림 + 가운데 제목 (2026-12-21)
+ART_NEW = {'office': 'ln-doc', 'living': 'ln-life', 'cartrip': 'ln-drive', 'learn': 'ln-study', 'aidev': 'ln-ai', 'fun': 'ln-test'}
+_FLOW = '<div class="hl-flow" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>'
+_ARTCSS = ('.top.hub .hub-art{display:block;width:84px;height:63px;padding:16px 20px;box-sizing:content-box;background:#fff;'
+           'border:1px solid rgba(20,30,60,.08);border-radius:24px;box-shadow:0 10px 24px -14px rgba(16,24,48,.28);margin:6px auto 12px}'
+           '.top.hub h1{font-size:clamp(24px,5vw,32px)!important;line-height:1.25}'
+           '.top.hub .lead{font-size:15px!important;line-height:1.65}')
+
+
+def _flow_css():
+    """patch_site.py 의 분류 첫 화면 CSS 중 배경·머리말 부분만 (목록 카드 꾸밈은 빼서 기출 목록 모양 유지)"""
+    src = open(os.path.join(HERE, '..', 'patch_site.py'), encoding='utf-8').read()
+    m = re.search(r'HUBCSS = """<style id="hl-hub-css">(.*?)</style>"""', src, re.S)
+    keep = []
+    if m:
+        lines = m.group(1).split('\n')
+        k = 0
+        while k < len(lines):
+            ln = lines[k]
+            if ln.startswith(('body{', '.hl-flow', '@keyframes hlf', '@media (prefers-reduced-motion', '.brandbar', 'main.wrap', 'header.top.hub')):
+                keep.append(ln)
+            k += 1
+    return '<style id="hl-hub-css">' + '\n'.join(keep) + _ARTCSS + '</style>'
+
+
+_FCSS = None
+
+
+def hub_look(s, cat):
+    global _FCSS
+    if _FCSS is None:
+        _FCSS = _flow_css()
+    d = cat['url'].strip('/')
+    art = ART_NEW.get(cat['key']) if not cat.get('sub') else 'ln-' + d
+    if not art or not os.path.isfile(os.path.join(root, 'assets', 'art', 'hl', art + '.svg')):
+        art = ART_NEW.get(cat['key'])
+    if 'hl-hub-css' not in s:
+        s = s.replace('</head>', _FCSS + '</head>', 1)
+    if 'class="hl-flow"' not in s:
+        s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + _FLOW, s, count=1)
+    if art and 'class="hub-art"' not in s:
+        s = s.replace('<header class="top hub">', '<header class="top hub"><img class="hub-art" src="/assets/art/hl/%s.svg" alt="" width="120" height="90">' % art, 1)
+    return s
 # 옛 분류 첫 화면 → 같은 틀로 (이동 페이지·여행픽처럼 따로 만든 첫 화면은 뺌)
 OLD_SKIP = {'trip', 'car', 'games', 'saju/ilju'}
 
