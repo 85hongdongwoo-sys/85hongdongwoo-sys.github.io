@@ -509,9 +509,31 @@ def menu():
                 continue
             nav = s[i:j]
             new = re.sub(r'<a href="(/excel/|/sheet/|/doc/|/pdf/|/image/|/design/)"', lambda m: '<a href="%s"' % MENU[m.group(1)], nav)
-            if new != nav:
-                open(p, 'w', encoding='utf-8').write(s[:i] + new + s[j:]); n += 1
+            s2 = s[:i] + new + s[j:]
+            s2 = CATBAR_RE.sub(lambda m: m.group(1) + catbar_links(p) + m.group(2), s2, count=1)
+            if s2 != s:
+                open(p, 'w', encoding='utf-8').write(s2); n += 1
     print('cx menu:', n, 'pages')
+
+
+# 맨 위 분류 줄(catbar): 옛 분류(엑셀·문서·양식…) 대신 새 카테고리 7개 (2026-12-21)
+CATBAR_RE = re.compile(r'(<div class="catbar"[^>]*><div class="in2">).*?(</div></div>)', re.S)
+DIR2KEY = {'ipsi': 'ipsi'}
+for _c in CATS:
+    DIR2KEY[_c['url'].strip('/')] = _c['key']
+    for _d in list(_c['dirs']) + list(_c.get('subdirs', {})):
+        DIR2KEY.setdefault(_d.split('/')[0], _c['key'])
+KEY2URL = dict([('ipsi', '/ipsi/')] + [(c['key'], c['url']) for c in CATS])
+
+
+def catbar_links(p):
+    rel = os.path.relpath(p, root).replace(os.sep, '/')
+    cur = DIR2KEY.get(rel.split('/')[0]) if '/' in rel else None
+    out = ''
+    for nm, u in HUBS:
+        k = next((kk for kk, uu in KEY2URL.items() if uu == u), '')
+        out += '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == cur else '', E(nm))
+    return out
 
 
 if mode == 'menu':
