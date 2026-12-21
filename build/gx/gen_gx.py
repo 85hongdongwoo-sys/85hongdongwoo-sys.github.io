@@ -181,9 +181,9 @@ def ico(d, s=24):
     return '<svg width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg>' % (s, s, d)
 
 
-def banner(crumb, tag, h1t, lead, btn, d):
-    return ('<header class="gp-bn"><span class="gp-ic">%s</span><div class="gp-tx"><p class="crumb"><a href="/">홈</a> › <a href="/ipsi/">시험·자격증</a> › %s</p>'
-            '<small>%s</small><h1>%s</h1><p>%s</p></div>%s</header>') % (ico(d), crumb, tag, h1t, lead, btn)
+def banner(crumb, tag, h1t, lead, btn, d, parent='<a href="/ipsi/">시험·자격증</a> › '):
+    return ('<header class="gp-bn"><span class="gp-ic">%s</span><div class="gp-tx"><p class="crumb"><a href="/">홈</a> › %s%s</p>'
+            '<small>%s</small><h1>%s</h1><p>%s</p></div>%s</header>') % (ico(d), parent, crumb, tag, h1t, lead, btn)
 
 
 def guide(title, secs, faq, src):
@@ -266,6 +266,34 @@ page('/ipsi/g/support.html', '기출 공지·요청 — 해설 요청·문제 �
          ('처리 상태', '<p>요청은 ‘접수’로 올라가고, 작업을 시작하면 ‘처리 중’, 올라가면 ‘완료’로 바뀌어요. 같은 요청이 여러 번 오면 먼저 처리해요.</p>'),
          ('개인정보', '<p>목록에는 분류·제목(시험·과목)·상태·날짜만 보여요. 적은 내용과 이메일은 운영자 화면에서만 보이고, 1년이 지나면 자동으로 지워져요. 같은 기기에서 짧은 시간에 너무 많이 보내면 잠시 막혀요.</p>')],
          FAQ_SUP, ['홍라이프 기출 운영 공지']),
+     foot_fix='요청 게시판에 남긴 글은 운영자에게 전달되고, 다른 도구의 파일·입력 내용은 서버로 전송되지 않아요.')
+
+# 도구 공지·요청 (카테고리 첫 화면 오른쪽 12칸의 공지·질문·도구 요청·기능 개선 — 기출 게시판과 글 목록을 나눔, 2026-12-21)
+TNOTICE = rj(os.path.join(H, 'notice_tools.json'), []) or []
+FAQ_TSUP = [('로그인해야 글을 남길 수 있나요?', '아니요. 분류·도구 이름·내용만 적으면 로그인 없이 남길 수 있어요.'),
+            ('남긴 글은 누가 볼 수 있나요?', '목록에는 분류·제목·처리 상태·날짜만 공개돼요. 적은 내용과 이메일은 운영자만 봐요.'),
+            ('없는 도구를 만들어 달라고 해도 되나요?', '네. ‘도구 요청’으로 남기면 요청이 많은 것부터 만들어요. 처리 상태가 ‘접수 → 처리 중 → 완료’로 바뀌어요.'),
+            ('기출 문제 요청은 어디에 남기나요?', '시험 기출은 시험·기출 공지·요청 게시판(/ipsi/g/support.html)에 남겨 주세요.')]
+page('/support.html', '홍라이프 도구 공지·요청 — 질문·도구 요청·기능 개선 남기기',
+     '홍라이프 도구 공지사항과 요청 게시판. 문서·파일·디자인, 생활·건강, 자동차·여행, 공부, AI·개발·PC, 게임·테스트 도구에 대한 질문, 새 도구 요청, 기능 개선을 로그인 없이 남기고 처리 상태를 확인해요.',
+     banner('공지·요청', '공지·요청', '도구 <b>공지</b>와 요청', '도구를 쓰다 궁금한 점, 있었으면 하는 도구, 불편한 점을 로그인 없이 남겨 주세요. 처리 상태를 여기서 볼 수 있어요.', '<a class="gp-bt" href="#gp-form">글 쓰기</a>', 'M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6', parent='') +
+     '<section class="card"><div class="gp-chips" data-sc><button type="button" class="on" data-c="">전체</button><button type="button" data-c="공지">공지</button><button type="button" data-c="질문">질문</button><button type="button" data-c="문제 요청">도구 요청</button><button type="button" data-c="기능 개선">기능 개선</button></div>'
+     '<div class="gp-row"><input class="gp-inp" data-sq type="search" placeholder="제목으로 찾기" aria-label="제목으로 찾기"><span class="gp-ck"><i class="s0">접수</i><i class="s1">처리 중</i><i class="s2">완료</i></span></div><div data-sl></div></section>'
+     '<section class="card" id="gp-form"><h2>글 쓰기 <small style="font-size:12.5px;color:#4D5480;font-weight:400">로그인 없이</small></h2><form data-sform autocomplete="off"><div class="gp-fg">'
+     '<label class="gp-lb">분류<select class="gp-sel gp-w" name="c"><option value="질문">질문</option><option value="문제 요청">도구 요청</option><option value="기능 개선">기능 개선</option></select></label>'
+     '<label class="gp-lb">도구 이름<input class="gp-inp gp-w" name="e" maxlength="34" placeholder="예: PDF 합치기"></label>'
+     '<label class="gp-lb">쓰던 곳·상황<input class="gp-inp gp-w" name="s" maxlength="40" placeholder="예: 휴대폰에서 저장이 안 돼요"></label>'
+     '<label class="gp-lb full">내용<textarea class="gp-inp gp-w gp-ta" name="t" maxlength="1000" placeholder="궁금한 점이나 필요한 도구를 적어 주세요 (내용은 운영자만 봐요)"></textarea></label>'
+     '<label class="gp-lb full">답장 받을 이메일 <small>(선택 · 운영자만 봐요)</small><input class="gp-inp gp-w" name="m" type="email" maxlength="80" placeholder="비워 두어도 돼요"></label>'
+     '<label class="gp-hp" aria-hidden="true">홈페이지<input name="hp" tabindex="-1" autocomplete="off"></label></div><div data-ts></div>'
+     '<div class="gp-go"><span data-fmsg role="status" aria-live="polite"></span><button type="submit" class="gp-bt2 p">보내기</button></div></form></section>'
+     '<script>window.GX_BOARD="tools";window.GX_CLAB={"문제 요청":"도구 요청"};window.GX_NOTICE=%s;</script>' % json.dumps(TNOTICE, ensure_ascii=False, separators=(',', ':')),
+     FAQ_TSUP,
+     guide('도구 공지·요청 게시판 이용 안내', [
+         ('무엇을 남길 수 있나요', '<ul><li><b>질문</b> — 도구 쓰는 법, 결과가 이상할 때</li><li><b>도구 요청</b> — 있었으면 하는 새 도구</li><li><b>기능 개선</b> — 불편한 점, 더 있었으면 하는 기능</li></ul>'),
+         ('처리 상태', '<p>글은 ‘접수’로 올라가고, 작업을 시작하면 ‘처리 중’, 반영되면 ‘완료’로 바뀌어요. 같은 요청이 여러 번 오면 먼저 처리해요.</p>'),
+         ('개인정보', '<p>목록에는 분류·제목(도구 이름·상황)·상태·날짜만 보여요. 적은 내용과 이메일은 운영자 화면에서만 보이고, 1년이 지나면 자동으로 지워져요. 같은 기기에서 짧은 시간에 너무 많이 보내면 잠시 막혀요.</p>')],
+         FAQ_TSUP, ['홍라이프 도구 운영 공지']),
      foot_fix='요청 게시판에 남긴 글은 운영자에게 전달되고, 다른 도구의 파일·입력 내용은 서버로 전송되지 않아요.')
 
 # 추천·제휴
