@@ -2,156 +2,6 @@
  "queue": [
   {
    "book": "christmas",
-   "id": "chr13",
-   "title": "Snowman Friend",
-   "fact": "The world's tallest snowman was over 37 metres high.",
-   "board": "Christmas and Winter Coloring Pages",
-   "bg": "#fbe9e7",
-   "ink": "#7a1f1a",
-   "acc": "#2e7d5b",
-   "kw": "Christmas",
-   "link": "https://arttripstudio.com/shop/c/kids-color-christmas",
-   "col": "https://arttripstudio.com/kidsc/christmas/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "ocean",
-   "id": "oce13",
-   "title": "Octopus and Crab",
-   "fact": "An octopus can change colour in the blink of an eye.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#e0f2f7",
-   "ink": "#0d4a5e",
-   "acc": "#f2994a",
-   "kw": "Ocean Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-ocean",
-   "col": "https://arttripstudio.com/kidsc/ocean/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "go",
-   "id": "go13",
-   "title": "Hot-Air Balloon",
-   "fact": "Hot-air balloons fly because hot air is lighter than cool air.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e8f0fe",
-   "ink": "#1a3a7a",
-   "acc": "#e94e3c",
-   "kw": "Transportation",
-   "link": "https://arttripstudio.com/shop/c/kids-color-go",
-   "col": "https://arttripstudio.com/kidsc/go/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "farm",
-   "id": "far13",
-   "title": "Apple Orchard",
-   "fact": "There are thousands of kinds of apples.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fff4dc",
-   "ink": "#6b3a12",
-   "acc": "#c0392b",
-   "kw": "Farm Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-farm",
-   "col": "https://arttripstudio.com/kidsc/farm/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "hearts",
-   "id": "hea13",
-   "title": "Penguin Pal",
-   "fact": "Some penguins give a pebble to the one they love.",
-   "board": "Valentine's Day Printables",
-   "bg": "#ffe8ee",
-   "ink": "#7a1a3a",
-   "acc": "#d6336c",
-   "kw": "Valentine",
-   "link": "https://arttripstudio.com/shop/c/kids-color-hearts",
-   "col": "https://arttripstudio.com/kidsc/hearts/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "zoo",
-   "id": "zoo13",
-   "title": "Tall Giraffe",
-   "fact": "A giraffe's tongue can be about 50 centimetres long.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#f6efd9",
-   "ink": "#5a3d10",
-   "acc": "#e07b39",
-   "kw": "Zoo Animals",
-   "link": "https://arttripstudio.com/shop/c/kids-color-zoo",
-   "col": "https://arttripstudio.com/kidsc/zoo/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "sweets",
-   "id": "swe13",
-   "title": "Pizza Night",
-   "fact": "Americans eat billions of pizzas every year.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#fff0f3",
-   "ink": "#6b2346",
-   "acc": "#f28c38",
-   "kw": "Dessert",
-   "link": "https://arttripstudio.com/shop/c/kids-color-sweets",
-   "col": "https://arttripstudio.com/kidsc/sweets/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "pets",
-   "id": "pet13",
-   "title": "Bunny Snack",
-   "fact": "Rabbits jump and twist in the air when they are happy.",
-   "board": "Animal Coloring Pages for Kids",
-   "bg": "#fdeef4",
-   "ink": "#5b2a48",
-   "acc": "#3d8bd4",
-   "kw": "Pet",
-   "link": "https://arttripstudio.com/shop/c/kids-color-pets",
-   "col": "https://arttripstudio.com/kidsc/pets/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "weather",
-   "id": "wea13",
-   "title": "Snow Day",
-   "fact": "Fresh snow can be great for building snow forts.",
-   "board": "Printable Coloring Pages for Kids",
-   "bg": "#e6f4ff",
-   "ink": "#163d6b",
-   "acc": "#f5a623",
-   "kw": "Weather",
-   "link": "https://arttripstudio.com/shop/c/kids-color-weather",
-   "col": "https://arttripstudio.com/kidsc/weather/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "robots",
-   "id": "rob13",
-   "title": "Robot Dreams",
-   "fact": "Some robots can learn to recognise faces.",
-   "board": "Space Coloring Pages for Kids",
-   "bg": "#1f2a5a",
-   "ink": "#fff6e0",
-   "acc": "#f2b134",
-   "kw": "Robot",
-   "link": "https://arttripstudio.com/shop/c/kids-color-robots",
-   "col": "https://arttripstudio.com/kidsc/robots/p13.jpg",
-   "bw": "",
-   "n": 20
-  },
-  {
-   "book": "christmas",
    "id": "chr14",
    "title": "Jingle Bells",
    "fact": "'Jingle Bells' was written in the 1850s.",
@@ -2420,6 +2270,56 @@
   {
    "book": "robots",
    "id": "rob12",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "christmas",
+   "id": "chr13",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "ocean",
+   "id": "oce13",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "go",
+   "id": "go13",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "farm",
+   "id": "far13",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "hearts",
+   "id": "hea13",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "zoo",
+   "id": "zoo13",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "sweets",
+   "id": "swe13",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "pets",
+   "id": "pet13",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "weather",
+   "id": "wea13",
+   "date": "2026-12-21"
+  },
+  {
+   "book": "robots",
+   "id": "rob13",
    "date": "2026-12-21"
   }
  ]
