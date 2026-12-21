@@ -59,7 +59,7 @@ getJ('/assets/cx/'+KEY+'.json?v='+V).then(function(D){
   getJ(API+'/v?n='+first).then(function(x){if(!x||typeof x.today!=='number')return;if(Math.max(+x.today||0,+x.yday||0)<100)return;var b=$('.gs-vis',A);['now','today','yday'].forEach(function(k){b.querySelector('[data-v="'+k+'"]').textContent=(+x[k]||0).toLocaleString()});b.hidden=false}).catch(function(){});
  }
  /* 카테고리 첫 화면: 분류 버튼 · 정렬 · 8개씩 · 검색 */
- var L=$('#cxl');if(L){var items=$$('.cx-i',L),f=QS.get('f')||'',srt=0,pg=0,PP=12,order0=items.slice(),abc=items.slice().sort(function(a,b){return a.querySelector('b').textContent.localeCompare(b.querySelector('b').textContent,'ko')});
+ var L=$('#cxl');if(L){var LD=$('#cxld');if(LD){try{L.insertAdjacentHTML('beforeend',JSON.parse(LD.textContent).join(''))}catch(e){}LD.remove()}var items=$$('.cx-i',L),f=QS.get('f')||'',srt=0,pg=0,PP=12,order0=items.slice(),abc=items.slice().sort(function(a,b){return a.querySelector('b').textContent.localeCompare(b.querySelector('b').textContent,'ko')});
   function draw(){var src=srt?abc:order0;src.forEach(function(x){L.appendChild(x)});var vis=src.filter(function(x){return !f||x.getAttribute('data-c')===f});
    var np=Math.ceil(vis.length/PP);if(pg>=np)pg=0;items.forEach(function(x){x.style.display='none'});vis.slice(pg*PP,pg*PP+PP).forEach(function(x){x.style.display=''});
    $('#cxnone').classList.toggle('on',!vis.length);$('#cxpg').innerHTML=np>1?Array.from({length:np},function(_,i){return '<button type="button" data-p="'+i+'"'+(i===pg?' class="on"':'')+'>'+(i+1)+'</button>'}).join(''):'';

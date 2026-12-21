@@ -16,6 +16,7 @@ E = lambda s: html.escape(s or '', quote=True)
 APPS = json.load(open(os.path.join(HERE, 'apps.json'), encoding='utf-8'))          # 주소 → [앱 이름, 한 줄, 그림, 색1, 색2]
 GBASE = json.load(open(os.path.join(HERE, 'glyph_base.json'), encoding='utf-8'))   # 메인 앱 그림
 GNAMED = json.load(open(os.path.join(HERE, 'glyph_named.json'), encoding='utf-8')) # 겹치지 않게 새로 그린 그림(앱 이름 기준)
+STATIC_N = 24
 PAL = [  # 채도·밝기를 고루 섞은 색 (선명 · 진한 · 차분 · 밝은)
     ('#3182F6', '#14286A'), ('#EF4444', '#991B1B'), ('#F97316', '#9A3412'), ('#EC4899', '#9D174D'), ('#A855F7', '#6B21A8'), ('#14B8A6', '#115E59'),
     ('#1E3A8A', '#0B1A4A'), ('#7F1D1D', '#450A0A'), ('#4C1D95', '#2E1065'), ('#134E4A', '#042F2E'), ('#831843', '#500724'), ('#3730A3', '#1E1B4B'),
@@ -332,10 +333,18 @@ def hub(cat):
                 pri.setdefault(u, len(pri))
     tools = sorted(tools, key=lambda t: (pri.get(t['u'], 10000 + (0 if t['u'] in APPS else 5000)), t['u']))
     li = ''
-    for t in tools:
+    rest = []
+    for n, t in enumerate(tools):
         nm, ds = name_of(t)
-        li += ('<a class="gxh-i cx-i" href="%s" data-c="%s" data-k="%s">%s<span><b>%s</b> <span class="ar">→</span> %s <em>▶ 바로 쓰기</em></span><span class="fm">%s</span></a>' % (
+        one = ('<a class="gxh-i cx-i" href="%s" data-c="%s" data-k="%s">%s<span><b>%s</b> <span class="ar">→</span> %s <em>▶ 바로 쓰기</em></span><span class="fm">%s</span></a>' % (
             t['u'], E(t['c']), E(nm + ' ' + t['title']), logo(t, nm), E(nm), E(ds), E(t['c'])))
+        # 처음 화면 몫만 글로 두고 나머지는 목록 자료로(화면에서 바로 펼침) — 기존 분류 모음과 글이 겹치지 않게
+        if n < STATIC_N:
+            li += one
+        else:
+            rest.append(one)
+    if rest:
+        li += '<script type="application/json" id="cxld">%s</script>' % json.dumps(rest, ensure_ascii=False).replace('</', '<\\/')
     rg = recent_guides()
     new = next(((u, h) for u, h, _ in rg if u in by), None)
     flt = ''.join('<button type="button" data-f="%s">%s</button>' % (E(f), E(f)) for f in cat['filters'] if any(t['c'] == f for t in tools))
