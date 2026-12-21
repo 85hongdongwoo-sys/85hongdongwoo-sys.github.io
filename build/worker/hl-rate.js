@@ -139,7 +139,7 @@ async function auth(req, env, url, origin) {
 // KV 쓰기를 줄이려고 숫자는 워커 메모리에 모았다가 GX_FLUSH_MS(기본 2분)마다 한 번에 KV 에 더한다. 방문자는 IP+UA 해시로만 구분(저장 안 함).
 // 키: vd:<한국 날짜> 오늘 방문(브라우저 하루 1번) · vm:<5분 칸> 그 5분 안 고유 방문 · vtop {주소:풀이 수} · rq:<id> 요청 전문(1년) · rqidx 공개 목록(제목·분류·상태·날짜)
 // 선택: TURNSTILE_SECRET (있으면 요청 쓰기에 Cloudflare Turnstile 확인)
-const GXM = { b: -1, seen: new Set(), dseen: new Set(), sseen: new Set(), day: '', vm: {}, vd: {}, sv: {}, last: Date.now(), cache: null };
+const GXM = { timer: false, b: -1, seen: new Set(), dseen: new Set(), sseen: new Set(), day: '', vm: {}, vd: {}, sv: {}, last: Date.now(), cache: null };
 const GX_CAT = ['문제 요청', '해설 요청', '기능 개선', '질문'];
 const gxClean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 function gxTick() {
@@ -161,12 +161,21 @@ async function gxFlush(env) {
   }
 }
 function gxMaybeFlush(env, ctx) {
-  const ms = env.GX_FLUSH_MS != null ? +env.GX_FLUSH_MS : 120000;
-  if (Date.now() - GXM.last < ms) return null;
+  // 2026-12-21 고침: 예전엔 '다음 요청이 2분 뒤 같은 서버에 올 때'만 저장해서, 손님이 뜸하면 서버가 꺼지며 모아 둔 숫자가 사라졌다.
+  // 이제는 숫자가 생기면 늦어도 GX_FLUSH_MS(기본 20초, 최대 25초) 안에 반드시 저장한다 (응답 뒤에도 waitUntil 로 서버를 붙잡아 둠).
+  const ms = Math.min(env.GX_FLUSH_MS != null ? +env.GX_FLUSH_MS : 20000, 25000);
   if (!Object.keys(GXM.vm).length && !Object.keys(GXM.vd).length && !Object.keys(GXM.sv).length) return null;
-  const p = gxFlush(env);
-  if (ctx && ctx.waitUntil) ctx.waitUntil(p);
-  return p;
+  if (Date.now() - GXM.last >= ms) {
+    const p = gxFlush(env);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+    return p;
+  }
+  if (!GXM.timer && ctx && ctx.waitUntil) {
+    GXM.timer = true;
+    const wait = Math.max(1000, ms - (Date.now() - GXM.last));
+    ctx.waitUntil(new Promise(r => setTimeout(r, wait)).then(() => { GXM.timer = false; return gxFlush(env); }).catch(() => { GXM.timer = false; }));
+  }
+  return null;
 }
 async function gxAdminList(env) {
   const idx = (await env.RATE.get('rqidx', { type: 'json' })) || [];
