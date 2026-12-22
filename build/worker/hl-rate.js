@@ -177,6 +177,66 @@ function gxMaybeFlush(env, ctx) {
   }
   return null;
 }
+// ---------- 방문자 수·풀이 횟수 D1 집계 (2026-12-22) ----------
+// D1(변수 이름 DB)이 연결돼 있으면 이쪽을 쓴다. D1 은 한 번에 하나씩 차례로 쓰기 때문에 여러 서버가 숫자를 덮어써 사라지는 일이 없다.
+// '오늘·어제' = 방문 횟수: 같은 브라우저라도 30분 넘게 쉬었다 오거나 날짜가 바뀌면 한 번 더 센다 (구글 애널리틱스 '세션'과 같은 기준).
+// '현재' = 최근 5분 안에 페이지를 본 브라우저 수. 표는 처음 쓸 때 저절로 만든다. D1 이 실패하면 예전 KV 방식으로 센다.
+const GX_SESSION = 30 * 60e3;
+let GXD_INIT = null;
+const kstStart = ms => Date.parse(kstDay(ms) + 'T00:00:00+09:00');
+function gxdInit(env) {
+  if (!GXD_INIT) GXD_INIT = (async () => {
+    await env.DB.batch([
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS gx_seen (h TEXT PRIMARY KEY, t INTEGER NOT NULL)'),
+      env.DB.prepare('CREATE INDEX IF NOT EXISTS gx_seen_t ON gx_seen(t)'),
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS gx_day (day TEXT PRIMARY KEY, n INTEGER NOT NULL)'),
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS gx_top (u TEXT PRIMARY KEY, n INTEGER NOT NULL)'),
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS gx_solved (k TEXT PRIMARY KEY, day TEXT NOT NULL)'),
+    ]);
+    // 처음 한 번: KV 에 모여 있던 인기 기출 풀이 수를 옮겨 온다
+    const c = await env.DB.prepare('SELECT COUNT(*) AS c FROM gx_top').first('c');
+    if (!c) {
+      const t = (await env.RATE.get('vtop', { type: 'json' })) || {};
+      const st = Object.entries(t).filter(x => x[1] > 0).map(([u, n]) => env.DB.prepare('INSERT OR IGNORE INTO gx_top (u, n) VALUES (?1, ?2)').bind(u, n));
+      if (st.length) await env.DB.batch(st);
+    }
+  })().catch(e => { GXD_INIT = null; throw e; });
+  return GXD_INIT;
+}
+async function gxdVisit(env, ctx, h) {
+  await gxdInit(env);
+  const now = Date.now(), day = kstDay(now), since = Math.max(now - GX_SESSION, kstStart(now));
+  // 이어지는 방문이면 마지막 시각만 고친다
+  const a = await env.DB.prepare('UPDATE gx_seen SET t = ?2 WHERE h = ?1 AND t >= ?3').bind(h, now, since).run();
+  if (!a.meta.changes) {
+    // 처음 왔거나 30분 넘게 쉬었다 옴(또는 날짜 바뀜) → 새 방문 1
+    const b = await env.DB.prepare('INSERT INTO gx_seen (h, t) VALUES (?1, ?2) ON CONFLICT(h) DO UPDATE SET t = excluded.t WHERE gx_seen.t < ?3').bind(h, now, since).run();
+    if (b.meta.changes) await env.DB.prepare('INSERT INTO gx_day (day, n) VALUES (?1, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1').bind(day).run();
+  }
+  if (Math.random() < 0.01) ctx.waitUntil(env.DB.batch([   // 가끔 오래된 줄 정리
+    env.DB.prepare('DELETE FROM gx_seen WHERE t < ?1').bind(now - 2 * 864e5),
+    env.DB.prepare('DELETE FROM gx_solved WHERE day < ?1').bind(kstDay(now - 864e5)),
+  ]).catch(() => {}));
+  const yd = kstDay(now - 864e5);
+  const [cur, rows, kt, ky] = await Promise.all([
+    env.DB.prepare('SELECT COUNT(*) AS c FROM gx_seen WHERE t >= ?1').bind(now - 300000).first('c'),
+    env.DB.prepare('SELECT day, n FROM gx_day WHERE day IN (?1, ?2)').bind(day, yd).all(),
+    env.RATE.get('vd:' + day, { cacheTtl: 300 }), env.RATE.get('vd:' + yd, { cacheTtl: 300 }),   // D1 로 바꾸기 전 KV 에 센 숫자(바꾼 날·다음 날만 남아 있음)
+  ]);
+  const m = {}; for (const r of rows.results || []) m[r.day] = r.n;
+  return { now: Math.max(1, +cur || 0), today: Math.max(1, (m[day] || 0) + (+kt || 0)), yday: (m[yd] || 0) + (+ky || 0) };
+}
+async function gxdSolve(env, h, u) {
+  await gxdInit(env);
+  const day = kstDay();
+  const a = await env.DB.prepare('INSERT OR IGNORE INTO gx_solved (k, day) VALUES (?1, ?2)').bind(day + '|' + h, day).run();
+  if (a.meta.changes) await env.DB.prepare('INSERT INTO gx_top (u, n) VALUES (?1, 1) ON CONFLICT(u) DO UPDATE SET n = n + 1').bind(u).run();
+}
+async function gxdTop(env) {
+  await gxdInit(env);
+  const r = await env.DB.prepare('SELECT u, n FROM gx_top ORDER BY n DESC LIMIT 20').all();
+  return (r.results || []).map(x => [x.u, x.n]);
+}
 async function gxAdminList(env) {
   const idx = (await env.RATE.get('rqidx', { type: 'json' })) || [];
   return Promise.all(idx.slice(0, 150).map(async x => (await env.RATE.get('rq:' + x.id, { type: 'json' })) || x));
@@ -189,6 +249,7 @@ async function gx(req, env, ctx, url, origin, ip) {
     if (/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua)) return json({ err: 'bot' }, 200, origin);
     const vid = (url.searchParams.get('id') || '').replace(/[^a-z0-9]/gi, '').slice(0, 32);  // 브라우저별 번호(hl_vid) — 있으면 이걸로, 없으면 IP+UA (2026-12-22)
     const h = vid.length >= 8 ? 'i:' + vid : await sha(ip + '|' + ua);
+    if (env.DB) { try { return json(await gxdVisit(env, ctx, h), 200, origin); } catch (e) { /* D1 실패 → 아래 KV 방식 */ } }
     if (!GXM.seen.has(h)) { GXM.seen.add(h); GXM.vm[t.b] = (GXM.vm[t.b] || 0) + 1; }
     if (url.searchParams.get('n') === '1' && !GXM.dseen.has(h)) { GXM.dseen.add(h); GXM.vd[t.day] = (GXM.vd[t.day] || 0) + 1; }
     const fl = gxMaybeFlush(env, ctx); if (fl && env.GX_SYNC) await fl;
@@ -205,12 +266,14 @@ async function gx(req, env, ctx, url, origin, ip) {
     let d; try { d = JSON.parse(await req.text()); } catch (e) { return json({ err: 'json' }, 400, origin); }
     const u = String(d && d.url || '');
     if (!/^\/ipsi\/[a-z0-9\-\/._]{1,150}\.html$/.test(u) || u.includes('..') || u === '/ipsi/omr.html') return json({ err: 'url' }, 400, origin);
+    if (env.DB) { try { await gxdSolve(env, await sha(ip + '|' + u), u); return json({ ok: true }, 200, origin); } catch (e) { /* D1 실패 → 아래 KV 방식 */ } }
     const t = gxTick(), h = await sha(ip + '|' + u);
     if (!GXM.sseen.has(h)) { GXM.sseen.add(h); GXM.sv[u] = (GXM.sv[u] || 0) + 1; }
     const fl = gxMaybeFlush(env, ctx); if (fl && env.GX_SYNC) await fl;
     return json({ ok: true }, 200, origin);
   }
   if (path === '/v/top' && req.method === 'GET') {
+    if (env.DB) { try { return json({ top: await gxdTop(env) }, 200, origin, 'public, max-age=120'); } catch (e) { /* D1 실패 → 아래 KV 방식 */ } }
     const t = (await env.RATE.get('vtop', { type: 'json', cacheTtl: 60 })) || {};
     for (const u of Object.keys(GXM.sv)) t[u] = (t[u] || 0) + GXM.sv[u];
     return json({ top: Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, 20) }, 200, origin, 'public, max-age=120');
