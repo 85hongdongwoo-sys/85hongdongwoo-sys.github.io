@@ -161,6 +161,8 @@ def er():
 # ── 3) 전기차 충전소 (충전소별로 묶음) ──
 ZC = {'서울': ['11'], '부산': ['26'], '대구': ['27'], '인천': ['28'], '광주': ['29'], '대전': ['30'], '울산': ['31'], '세종': ['36'], '경기': ['41'], '강원': ['51', '42'],
       '충북': ['43'], '충남': ['44'], '전북': ['52', '45'], '전남': ['46'], '경북': ['47'], '경남': ['48'], '제주': ['50']}
+# 충전 방식 비트: 1 DC콤보, 2 차데모, 4 AC3상, 8 AC완속, 16 NACS(테슬라)
+EVT = {'01': 2, '02': 8, '03': 6, '04': 1, '05': 3, '06': 7, '07': 4, '08': 1, '09': 16, '10': 17}
 def ev():
     rows = []
     for s, zs in ZC.items():
@@ -171,10 +173,11 @@ def ev():
             for x in it:
                 sid = x.get('statId'); la, lo = f(x.get('lat')), f(x.get('lng'))
                 if not sid or not la or not lo: continue
-                a = st.setdefault(sid, [x.get('statNm', ''), la, lo, x.get('addr', ''), x.get('busiNm', ''), x.get('useTime', ''), 0, 0, 0, 0, x.get('parkingFree', ''), x.get('limitYn', '')])
+                a = st.setdefault(sid, [x.get('statNm', ''), la, lo, x.get('addr', ''), x.get('busiNm', ''), x.get('useTime', ''), 0, 0, 0, 0, x.get('parkingFree', ''), x.get('limitYn', ''), 0])
                 fast = (x.get('chgerType') not in ('02', '08')) or (str(x.get('output') or '0').isdigit() and int(x.get('output') or 0) >= 50)
                 ok = str(x.get('stat')) == '2'
                 a[6] += 1; a[7] += ok
+                a[12] |= EVT.get(str(x.get('chgerType') or '').zfill(2), 0)
                 if fast: a[8] += 1; a[9] += ok
             if not st: log('ev', s, z, '받은 항목', len(it), '→ 충전소 0곳')
             if st: break
@@ -183,7 +186,7 @@ def ev():
             except Exception as e: log('ev', s, '이전 자료도 없음', e)
             continue
         rows += [(s, v) for v in st.values()]
-    write_split('ev', rows, ['name', 'lat', 'lng', 'addr', 'op', 'time', 'total', 'avail', 'fast', 'fastAvail', 'parkFree', 'limit'])
+    write_split('ev', rows, ['name', 'lat', 'lng', 'addr', 'op', 'time', 'total', 'avail', 'fast', 'fastAvail', 'parkFree', 'limit', 'ty'])
 
 # ── 4) 주차장 (표준데이터) ──
 def parking():
