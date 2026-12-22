@@ -6,7 +6,7 @@
 NEW_NAMES = {
     '/gov/resident-copy-poa.html': '위임장척척',
     '/gov/marriage-report.html': '신고서콕',
-    '/life/invest.html': '투자계산기 29종',
+    '/life/invest.html': '청약·줍줍 일정 + 투자계산기',
 }
 
 OFFICE = {
@@ -281,7 +281,7 @@ INVEST = {
                 ('전세 계약 전', [IV + 'safe', '/doc/lease-checklist.html', '/legal/small-tenant.html', '/gov/fixed-date.html']),
                 ('연말 절세', [IV + 'pen', '/life/invest/pension-tax-credit.html', '/life/invest/us-stock-tax.html', IV + 'yet']),
                 ('청약 준비', [IV + 'apt', IV + 'score', IV + 'buy'])],
-    'grid': [('투자계산기 29종', '/life/invest.html', 1), ('주담대 한도', IV + 'dsr', 1), ('배당금', IV + 'div', 0),
+    'grid': [('청약·줍줍 + 투자계산기', '/life/invest.html', 1), ('주담대 한도', IV + 'dsr', 1), ('배당금', IV + 'div', 0),
              ('청약 가점', IV + 'score', 0), ('전세 안전도', IV + 'safe', 0), ('아파트 실거래가', '/life/apt-price.html', 0)] + COMMON,
     'acc': [('공식 조회', [('청약홈', '청약 공고·가점', 'https://www.applyhome.co.kr'), ('국토부 실거래가 공개시스템', '아파트 매매·전월세 실거래', 'https://rt.molit.go.kr'),
                          ('국세청 홈택스', '양도세·연말정산', 'https://www.hometax.go.kr')]),
@@ -289,7 +289,7 @@ INVEST = {
                          ('대법원 법원경매정보', '경매 물건·배당', 'https://www.courtauction.go.kr')])],
     'month': {1: ['연말정산 환급', '월세 세액공제'], 2: ['연말정산'], 3: ['배당금'], 4: ['배당금'], 5: ['종합소득세', '해외주식 양도세'], 6: ['재산세'],
               7: ['재산세'], 9: ['재산세'], 11: ['종부세', '해외주식 절세'], 12: ['연금저축 납입', '해외주식 절세', '종부세']},
-    'chips': [('투자계산기 29종', '/life/invest.html'), ('배당금', IV + 'div'), ('적금 이자', IV + 'int'), ('주담대 한도', IV + 'dsr'), ('청약 가점', IV + 'score')],
+    'chips': [('청약·줍줍 + 투자계산기', '/life/invest.html'), ('배당금', IV + 'div'), ('적금 이자', IV + 'int'), ('주담대 한도', IV + 'dsr'), ('청약 가점', IV + 'score')],
 }
 
 OFFICE['exclude'] = GAMES + CARTRIP + INVEST_U
