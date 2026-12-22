@@ -6,6 +6,7 @@
 NEW_NAMES = {
     '/gov/resident-copy-poa.html': '위임장척척',
     '/gov/marriage-report.html': '신고서콕',
+    '/life/invest.html': '투자계산기 29종',
 }
 
 OFFICE = {
@@ -214,6 +215,84 @@ FUN = {
     'chips': [('심리 테스트', '/test/'), ('일주', '/saju/ilju/'), ('블록 퍼즐', '/life/block-puzzle.html'), ('빙고판', '/life/bingo.html')],
 }
 
-OFFICE['exclude'] = GAMES + CARTRIP
-CATS = [OFFICE, LIVING, CARTRIP_CAT, LEARN, AIDEV, FUN]
+
+# 투자·부동산 (2026-12-22): 생활·문서에서 투자·부동산 도구를 따로 모음. 투자계산기(/life/invest.html)의 탭 29개는 #탭 주소로 하나씩 보여 준다
+IV = '/life/invest.html#'
+INVEST_ANCH = [  # (주소, 이름, 한 줄, 분류)
+    (IV + 'sell', '주식 팔면 얼마', '코스피·코스닥 매도 세금·수수료 뒤 실수령', '주식'),
+    (IV + 'us', '미국주식 팔면 얼마', '미국주식·ETF 양도세·환율 반영 실수령', '주식'),
+    (IV + 'div', '배당금 실수령', '배당소득세 떼고 받는 돈', '주식'),
+    (IV + 'avg', '물타기 평단', '추가 매수 후 평균 단가', '주식'),
+    (IV + 'risk', '몇 주 살까', '손절가·비중으로 매수 수량', '주식'),
+    (IV + 'ipo', '공모주 청약', '균등·비례 배정 주수와 수익', '주식'),
+    (IV + 'fin', '금융소득 2천만 원', '종합과세 넘는지 확인', '세금'),
+    (IV + 'int', '예금·적금 이자', '세후 이자와 만기 금액', '예적금·연금'),
+    (IV + 'grow', '매달 모으면', '적립식 복리로 모이는 돈', '예적금·연금'),
+    (IV + 'gold', '금 사는 방법', '금 통장·KRX·실물 세금·수수료 비교', '예적금·연금'),
+    (IV + 'pen', '연금저축·IRP 환급', '세액공제로 돌려받는 돈', '예적금·연금'),
+    (IV + 'fire', '은퇴 자금', '몇 살에 얼마 있어야 은퇴할까', '예적금·연금'),
+    (IV + 'nps', '국민연금 언제 받을까', '조기·연기 수령 비교', '예적금·연금'),
+    (IV + 'sev', '퇴직금 세금', 'IRP로 받으면 줄어드는 세금', '예적금·연금'),
+    (IV + 'buy', '집 살 때 현금', '취득세·중개비·대출 뒤 필요한 현금', '부동산'),
+    (IV + 'rent', '전세·월세·매수 비교', '한 달 비용으로 비교', '부동산'),
+    (IV + 'yield', '월세 수익률', '보증금·월세로 수익률', '부동산'),
+    (IV + 'ptax', '재산세·종부세', '올해 보유세 얼마', '세금'),
+    (IV + 'safe', '전세 안전도', '보증금 돌려받을 수 있을까', '부동산'),
+    (IV + 'dsr', '주담대 한도', '연봉으로 나오는 대출 한도(DSR)', '대출'),
+    (IV + 'refi', '대출 갈아타기', '갈아타면 아끼는 이자', '대출'),
+    (IV + 'apt', '청약·줍줍 일정', '지금 넣을 수 있는 청약', '청약·경매'),
+    (IV + 'score', '청약 가점', '무주택·부양가족·통장 가점', '청약·경매'),
+    (IV + 'auc', '경매 수익', '낙찰부터 매도까지 남는 돈', '청약·경매'),
+    (IV + 'dist', '경매 배당', '누가 얼마 받는지 순서대로', '청약·경매'),
+    (IV + 'gift', '증여세', '세금 없이 줄 수 있는 한도', '세금'),
+    (IV + 'yet', '연말정산 환급', '올해 돌려받을 돈', '세금'),
+    (IV + 'nhis', '건보 피부양자', '피부양자 유지 기준 확인', '세금'),
+]
+INVEST_PAGES = [
+    ('/life/invest.html', '주식'), ('/life/invest/us-stock-tax.html', '주식'), ('/sheet/stock-log.html', '주식'),
+    ('/life/invest/pension-tax-credit.html', '예적금·연금'), ('/sheet/savings.html', '예적금·연금'),
+    ('/life/apt-price.html', '부동산'), ('/life/pyeong.html', '부동산'), ('/sheet/rental.html', '부동산'),
+    ('/sheet/loan-schedule.html', '대출'),
+    ('/doc/lease-checklist.html', '계약·서류'), ('/doc/rent-receipt.html', '계약·서류'), ('/gov/fixed-date.html', '계약·서류'),
+    ('/legal/small-tenant.html', '계약·서류'), ('/gov/free-residence.html', '계약·서류'), ('/gov/residence-confirm.html', '계약·서류'),
+]
+INVEST_U = [u for u, _ in INVEST_PAGES] + ['/life/invest.html']
+INVEST = {
+    'key': 'invest', 'url': '/invest/', 'name': '투자·부동산',
+    'title': '투자·부동산 도구 — 주식 세금·배당·적금 이자·주담대 한도·청약 가점·전세 안전도 무료 | 홍라이프 도구',
+    'desc': '주식·미국주식 팔면 얼마 남는지, 배당금 실수령, 예금·적금 이자, 연금저축 환급, 집 살 때 필요한 현금, 주택담보대출 한도, 청약 가점, 전세 안전도, 재산세까지 투자·부동산 계산을 한곳에 모았어요.',
+    'intro': '주식·예적금·연금 계산부터 집 살 때 현금, 대출 한도, 청약·경매, 전월세 계약 서류까지 투자·부동산 도구를 모았어요. 결과는 참고용이고 세율·한도는 공개된 기준으로 계산해요.',
+    'q': '예: 배당금, 적금 이자, 주담대 한도, 청약 가점',
+    'dirs': {},
+    'extra': INVEST_PAGES,
+    'anchors': INVEST_ANCH,
+    'filters': ['주식', '예적금·연금', '부동산', '대출', '청약·경매', '세금', '계약·서류'],
+    'rows': [
+        ('주식', [(None, ['/life/invest.html', IV + 'sell', IV + 'us', IV + 'div', IV + 'avg', IV + 'risk', IV + 'ipo', '/life/invest/us-stock-tax.html', '/sheet/stock-log.html'])]),
+        ('예적금·연금', [(None, [IV + 'int', IV + 'grow', IV + 'gold', IV + 'pen', IV + 'fire', IV + 'nps', IV + 'sev', '/life/invest/pension-tax-credit.html', '/sheet/savings.html'])]),
+        ('부동산', [(None, [IV + 'buy', IV + 'rent', IV + 'yield', IV + 'safe', '/life/apt-price.html', '/life/pyeong.html', '/sheet/rental.html'])]),
+        ('대출', [(None, [IV + 'dsr', IV + 'refi', '/sheet/loan-schedule.html'])]),
+        ('청약·경매', [(None, [IV + 'apt', IV + 'score', IV + 'auc', IV + 'dist'])]),
+        ('세금', [(None, [IV + 'fin', IV + 'ptax', IV + 'gift', IV + 'yet', IV + 'nhis'])]),
+        ('계약·서류', [(None, ['/doc/lease-checklist.html', '/doc/rent-receipt.html', '/gov/fixed-date.html', '/legal/small-tenant.html', '/gov/free-residence.html', '/gov/residence-confirm.html'])]),
+    ],
+    'bundles': [('주식 팔기 전', [IV + 'sell', IV + 'us', IV + 'fin', '/life/invest/us-stock-tax.html']),
+                ('집 사기 전', [IV + 'buy', IV + 'dsr', IV + 'ptax', '/life/apt-price.html']),
+                ('전세 계약 전', [IV + 'safe', '/doc/lease-checklist.html', '/legal/small-tenant.html', '/gov/fixed-date.html']),
+                ('연말 절세', [IV + 'pen', '/life/invest/pension-tax-credit.html', '/life/invest/us-stock-tax.html', IV + 'yet']),
+                ('청약 준비', [IV + 'apt', IV + 'score', IV + 'buy'])],
+    'grid': [('투자계산기 29종', '/life/invest.html', 1), ('주담대 한도', IV + 'dsr', 1), ('배당금', IV + 'div', 0),
+             ('청약 가점', IV + 'score', 0), ('전세 안전도', IV + 'safe', 0), ('아파트 실거래가', '/life/apt-price.html', 0)] + COMMON,
+    'acc': [('공식 조회', [('청약홈', '청약 공고·가점', 'https://www.applyhome.co.kr'), ('국토부 실거래가 공개시스템', '아파트 매매·전월세 실거래', 'https://rt.molit.go.kr'),
+                         ('국세청 홈택스', '양도세·연말정산', 'https://www.hometax.go.kr')]),
+            ('관련 기관', [('금융감독원 금융상품통합비교', '예적금·대출 금리 비교', 'https://finlife.fss.or.kr'), ('주택도시보증공사(HUG)', '전세보증금 반환보증', 'https://www.khug.or.kr'),
+                         ('대법원 법원경매정보', '경매 물건·배당', 'https://www.courtauction.go.kr')])],
+    'month': {1: ['연말정산 환급', '월세 세액공제'], 2: ['연말정산'], 3: ['배당금'], 4: ['배당금'], 5: ['종합소득세', '해외주식 양도세'], 6: ['재산세'],
+              7: ['재산세'], 9: ['재산세'], 11: ['종부세', '해외주식 절세'], 12: ['연금저축 납입', '해외주식 절세', '종부세']},
+    'chips': [('투자계산기 29종', '/life/invest.html'), ('배당금', IV + 'div'), ('적금 이자', IV + 'int'), ('주담대 한도', IV + 'dsr'), ('청약 가점', IV + 'score')],
+}
+
+OFFICE['exclude'] = GAMES + CARTRIP + INVEST_U
+LIVING['exclude'] = LIVING['exclude'] + INVEST_U
+CATS = [OFFICE, LIVING, INVEST, CARTRIP_CAT, LEARN, AIDEV, FUN]
 HUBS = [('시험·기출', '/ipsi/')] + [(c['name'], c['url']) for c in CATS]

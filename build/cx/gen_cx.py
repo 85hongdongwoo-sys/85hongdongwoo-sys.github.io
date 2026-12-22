@@ -79,6 +79,11 @@ def tools_of(cat):
                 add('/%s/%s' % (d, fn), label)
     for u, label in cat.get('extra', []):
         add(u, label)
+    for u, nm, one, label in cat.get('anchors', []):  # 한 페이지 안의 탭(#)을 도구 하나로
+        if u in seen or not read(u.split('#')[0]):
+            continue
+        seen.add(u)
+        out.append({'u': u, 'c': label, 'title': '%s (%s)' % (nm, one), 'desc': one, 'nm': nm})
     if cat['key'] == 'office' and os.path.isfile(fpath('/shorts/')):
         title, desc, _ = meta(read('/shorts/'))
         seen.add('/shorts/')
@@ -98,6 +103,8 @@ def auto_rows(cat, tools):
 
 
 def name_of(t):
+    if t.get('nm'):
+        return t['nm'], t['desc']
     a = APPS.get(t['u'])
     if a:
         return a[0], short(t['title'])[0]
@@ -395,7 +402,7 @@ def hub(cat, only=None):
 
 HUBURL = {c['key']: c['url'] for c in CATS}
 # 위쪽 머리말을 시험·기출(/ipsi/)과 똑같이: 흐르는 연한 배경 + 가운데 흰 네모 속 회색 선 그림 + 가운데 제목 (2026-12-21)
-ART_NEW = {'office': 'ln-doc', 'living': 'ln-life', 'cartrip': 'ln-drive', 'learn': 'ln-study', 'aidev': 'ln-ai', 'fun': 'ln-test'}
+ART_NEW = {'office': 'ln-doc', 'living': 'ln-life', 'invest': 'ln-invest', 'cartrip': 'ln-drive', 'learn': 'ln-study', 'aidev': 'ln-ai', 'fun': 'ln-test'}
 _FLOW = '<div class="hl-flow" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>'
 _ARTCSS = ('.top.hub .hub-art{display:block;width:84px;height:63px;padding:16px 20px;box-sizing:content-box;background:#fff;'
            'border:1px solid rgba(20,30,60,.08);border-radius:24px;box-shadow:0 10px 24px -14px rgba(16,24,48,.28);margin:6px auto 12px}'
@@ -459,6 +466,8 @@ def inject(cat):
     V = asset_v()
     n = 0
     for t in tools + [{'u': cat['url']}] + [{'u': o['url']} for o in old_hubs(cat)]:
+        if '#' in t['u']:
+            continue
         p = fpath(t['u'])
         s = open(p, encoding='utf-8', errors='ignore').read()
         if 'id="cxsb"' in s or 'id="gxsb"' in s or '</main>' not in s:
