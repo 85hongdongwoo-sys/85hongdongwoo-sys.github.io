@@ -50,6 +50,7 @@ jobs:
           python3 build/unique/inject.py _site || true   # 서로 비슷한 페이지에 회사·프로그램별 고유 본문 (유사도 낮추기)
           python3 build/patch_archive.py _site || true   # 압축 풀기 2쪽: 알집·반디집 없이 푸는 법, 형식 안내
           python3 build/patch_heart.py _site || true   # 특수문자 모음에 움직이는 하트·글자 하트 추가 + 이름 바꿈 (2026-12-21)
+          python3 build/patch_omok.py _site || true   # 오목 → 홍오목 개편: 렌주·4단계 컴퓨터·미리 보기 두기·힌트·복기·크게 보기 (2026-12-22)
           python3 build/patch_datemod.py _site https://honglife.co.kr
           python3 build/patch_noindex_thin.py _site || true
           python3 build/remove_thin.py _site || true   # 얇은 값 페이지 삭제(404) — 애드센스 footprint 정리, 사이트맵 페이지는 보존
