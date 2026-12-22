@@ -199,3 +199,5 @@ html.h2hub #cxl>a.cx-i.hasth .lg.cvlg svg{width:30px;height:30px}
 @media(max-width:560px){.h2sim .cvs{height:104px}.h2sim a>b,.h2sim a>span:not(.cvs){padding:0 10px}.h2sim .cvs .cv .pp{width:68%;right:8px}.h2sim .cvs .ic{width:28px;height:28px;left:8px;bottom:8px}.h2sim .cvs .ic img{width:20px}}
 html .h2hero .h2f .shot .sc img.pt{top:50%!important;transform:translateY(-50%)!important}
 .h2sim a>span:not(.cvs){padding-bottom:14px}
+
+.cv .q{display:none}.cv.noimg .q{flex:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:9px 12px 0;font-size:11.5px;line-height:1.45;color:#3A3F66!important;font-weight:500}

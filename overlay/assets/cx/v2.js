@@ -14,7 +14,7 @@
  var PAL=[['#FF9A7B','#C94C7C'],['#45C1A0','#1E7A57'],['#FFB86B','#E0567A'],['#6A6EE0','#2F3590'],['#4FB3D9','#1F6FA8'],['#B08AF0','#6D3FC0']];
  function pal(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PAL[h%PAL.length]}
  function kwd(n){n=(n||'').replace(/\(.*?\)/g,'').replace(/\s*(양식|만들기|작성|계산기|계산|무료|온라인|도구|변환기?)\s*/g,' ').trim();var w=n.split(/\s+/);var k=w.slice(0,2).join(' ');if(k.length>7)k=w[0];return k.slice(0,9)}
- function th(h){h=(h||'').split('#')[0].split('?')[0].replace(/^\//,'');if(!h||/\/$/.test(h))h+='index';return '/assets/art/hl/lt/'+h.replace(/\.html$/,'').replace(/\//g,'__')+'.webp'}
+ function th(h){h=(h||'').split('?')[0];var an=h.split('#');h=an[0].replace(/^\//,'');if(!h||/\/$/.test(h))h+='index';return '/assets/art/hl/lt/'+h.replace(/\.html$/,'').replace(/\//g,'__')+(an[1]?'__'+an[1]:'')+'.webp'}
  function dirOf(h){return ((h||'').split('/')[1]||'doc').replace(/\.html$/,'')}
 
  /* ---------- 두 번째 페이지 (도구 하나) ---------- */
@@ -81,7 +81,7 @@
   var TINT=['#FFF1EE','#EAF8F2','#FFF6E6','#EEF0FF','#EAF5FC','#F5EEFD'];function hh(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
   function kw(n){n=n.replace(/\(.*?\)/g,'').replace(/\s*(양식|만들기|작성|계산기|계산|무료|온라인|도구|변환기?)\s*/g,' ').trim();var w=n.split(/\s+/);var k=w.slice(0,2).join(' ');if(k.length>7)k=w[0];return k.slice(0,9)}
   L.forEach(function(a){if(a.querySelector('.th'))return;var h=a.getAttribute('href')||'',b=a.querySelector('b'),n=b?b.textContent.trim():'',c=hh(h)%6,lay=(function(r){return r<7?3:r-7})(hh(h+'#l')%10),P=PAL[c],lg=a.querySelector('.lg');
-   var t=document.createElement('span');t.className='th cvw';t.innerHTML='<span class="cv L'+lay+'" style="--a:'+P[0]+';--b:'+P[1]+';--t:'+TINT[c]+'"><span class="pp"><span class="ph">'+E(kw(n)||n)+'</span><span class="sc"><img alt="" loading="lazy" src="'+E(th(h))+'"></span><i></i><i style="width:78%"></i><i style="width:60%"></i></span></span>';
+   var dk=a.getAttribute('data-k')||'',one=(dk.match(/\(([^()]+)\)\s*$/)||[])[1]||'';var t=document.createElement('span');t.className='th cvw';t.innerHTML='<span class="cv L'+lay+'" style="--a:'+P[0]+';--b:'+P[1]+';--t:'+TINT[c]+'"><span class="pp"><span class="ph">'+E(kw(n)||n)+'</span><span class="sc"><img alt="" loading="lazy" src="'+E(th(h))+'"></span><span class="q">'+E(one)+'</span><i></i><i style="width:78%"></i><i style="width:60%"></i></span></span>';
    var im=t.querySelector('img');im.onerror=function(){t.firstChild.classList.add('noimg');im.remove()};a.insertBefore(t,a.firstChild);if(lg){t.appendChild(lg);lg.classList.add('cvlg')}a.classList.add('hasth')});
   // 전체 도구 카드: 분류 색 표시 + HOT(추천 앞쪽 3개) · NEW(최근 보강) 표시
   var hot={};D.slice(0,3).forEach(function(x){hot[x.h]=1});
