@@ -31,11 +31,15 @@ G["shot"]='<path d="M12 21v-6a3 3 0 0 1 3-3h6M35 12h6a3 3 0 0 1 3 3v6M44 35v6a3 
 G["clip"]='<rect x="15" y="14" width="26" height="31" rx="4" fill="#fff"/><rect x="22" y="10" width="12" height="8" rx="3" fill="C1" stroke="#fff" stroke-width="2"/><path d="M20 26h16M20 32h16M20 38h10" stroke="C1" stroke-width="2.8" stroke-linecap="round"/>'
 G["tti"]='<circle cx="28" cy="28" r="16" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M28 12L41.9 36 14.1 36z" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="28" cy="12" r="4" fill="#fff"/><circle cx="41.9" cy="36" r="4" fill="#fff"/><circle cx="14.1" cy="36" r="4" fill="#fff"/><path d="M28 32.5s-4.4-2.7-4.4-5.6a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.9-4.4 5.6-4.4 5.6z" fill="C1"/>'
 G["cap"]='<path d="M8 23l20-9 20 9-20 9z" fill="#fff"/><path d="M17 28v8c0 3 5 6 11 6s11-3 11-6v-8l-11 5z" fill="#fff" opacity=".85"/>'
+G["omok"]='<rect x="11" y="11" width="34" height="34" rx="5" fill="#E9BE78"/><path d="M17 17v22M28 17v22M39 17v22M17 17h22M17 28h22M17 39h22" stroke="#5A4020" stroke-width="1.4"/><circle cx="17" cy="28" r="5.2" fill="#111"/><circle cx="28" cy="28" r="5.2" fill="#fff" stroke="#999" stroke-width=".8"/><circle cx="28" cy="17" r="5.2" fill="#111"/><circle cx="39" cy="39" r="5.2" fill="#fff" stroke="#999" stroke-width=".8"/>'
+G["jg"]='<path d="M21 11h14l10 10v14l-10 10H21L11 35V21z" fill="#FFF6E2" stroke="#fff" stroke-width="2"/><text x="28" y="35.5" text-anchor="middle" font-size="19" font-weight="800" fill="C1" font-family="serif">將</text>'
 def logo(c1, c2, g, i, s=56):
     return (f'<svg width="{s}" height="{s}" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="h2g{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
             f'<stop offset="1" stop-color="{c2}"/></linearGradient></defs><rect width="56" height="56" rx="15" fill="url(#h2g{i})"/>{G[g].replace("C1", c2)}</svg>')
 # (이름, 한 줄, 설명, 이럴 때 2개, 분류, 주소, 색1, 색2, 그림)
 TOOLS = [
+ ("홍오목","컴퓨터·친구와 오목 두기","컴퓨터 4단계, 한 기기 둘이 두기, 링크로 친구 초대까지. 렌주 규칙·힌트·복기도 돼요.",["심심할 때 혼자 한 판","멀리 있는 친구와 대국"],"게임","/life/omok.html","#8A5A2B","#3A2C1A","omok","/assets/art/games/omok-card.webp"),
+ ("홍장기","컴퓨터·친구와 장기 두기","상차림 고르고 장군·멍군 음성 안내. 컴퓨터 4단계, 링크로 친구와 온라인 대국.",["부모님과 한 판","친구와 온라인 장기"],"게임","/life/janggi.html","#C81E1E","#3A2C1A","jg","/assets/art/games/janggi-card.webp"),
  ("착붙PDF","PDF 여러 개를 한 파일로 합치기","끌어다 놓고 순서만 바꾸면 한 파일로. 파일마다 쪽 범위도 고를 수 있어요.",["보고서 여러 개 한 번에 제출","스캔한 서류 하나로 묶기"],"PDF","/pdf/merge.html","#3182F6","#14286A","pdf"),
  ("누끼컷","사진 배경 바로 지우기","사람·상품 사진 배경을 자동으로 지우고 투명 PNG나 원하는 색 배경으로 저장해요.",["쇼핑몰 상품 사진","증명사진·프로필 배경"],"이미지","/image/remove-bg.html","#7C3AED","#4F46E5","cut"),
  ("쏙줄","사진 용량 목표 KB로 줄이기","300KB 이하처럼 원하는 용량을 정하면 화질은 최대한 지키며 맞춰 줘요. 여러 장은 ZIP으로.",["메일·카톡 첨부 용량 초과","제출 사이트 용량 제한"],"이미지","/image/compress.html","#0EA5E9","#3182F6","shrink"),
@@ -49,7 +53,9 @@ TOOLS = [
  ("한장이력","이력서 한 장으로 깔끔하게","칸만 채우면 한 장짜리 이력서가 완성돼요. PDF·인쇄로 바로.",["알바·경력직 지원","급하게 낼 이력서"],"문서","/doc/resume.html","#8B5CF6","#6D28D9","doc"),
  ("일주노트","내 일주와 성향 풀이","생일을 넣으면 내 일주(日柱)와 성향 풀이를 쉽게 보여줘요.",["내 성향 가볍게 보기","친구와 비교"],"재미","/saju/ilju/","#EC4899","#9D174D","moon"),
 ]
-NEW = [("콕달력","날짜 콕 눌러 메모하는 2027 달력·PC 설치","/calendar/memo.html","#4F46E5","#14286A","cal"),
+NEW = [("홍오목","오목 · 컴퓨터 4단계·친구와 온라인","/life/omok.html","#8A5A2B","#3A2C1A","omok"),
+ ("홍장기","장기 · 장군·멍군 음성·친구와 온라인","/life/janggi.html","#C81E1E","#3A2C1A","jg"),
+ ("콕달력","날짜 콕 눌러 메모하는 2027 달력·PC 설치","/calendar/memo.html","#4F46E5","#14286A","cal"),
  ("워드↔한글","워드는 한글로, 한글은 워드로 · 표·그림까지","/pdf/word-hwp.html","#2563EB","#14286A","doc"),
  ("예비군콕","전역 연도로 예비군 몇년차·올해 훈련","/calendar/reserve-year.html","#3B4FD8","#14286A","rv"),
  ("띠짝꿍","출생연도로 띠 궁합·12띠 궁합표","/calendar/tti-match.html","#7C3AED","#14286A","tti"),
@@ -65,8 +71,10 @@ PCAPPS = [("콕달력","날짜별 메모 달력 프로그램","/calendar/memo.ht
  ("집중시계","뽀모도로 PC 타이머","/calendar/focus-timer.html","#3182F6","#4F46E5","focus")]
 PCSET = {t[2] for t in PCAPPS}
 def card(i, t):
-    n, one, d, use, c, u, c1, c2, g = t
-    return (f'<a class="h2c" href="{u}"><div class="h2lg">{logo(c1,c2,g,i)}</div><b class="h2n">{n}</b><p class="h2o">{one}</p>'
+    n, one, d, use, c, u, c1, c2, g = t[:9]
+    im = t[9] if len(t) > 9 else ''
+    top = (f'<div class="h2im" style="background-image:url({im})">{logo(c1,c2,g,i,48)}</div>' if im else f'<div class="h2lg">{logo(c1,c2,g,i)}</div>')
+    return (f'<a class="h2c{" h2ci" if im else ""}" href="{u}">{top}<b class="h2n">{n}</b><p class="h2o">{one}</p>'
             f'<p class="h2d">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in use)}</ul>'
             f'<div class="h2t"><span class="f">무료</span><span>설치 없음</span></div><div class="h2ct">{c}<em>바로 쓰기 →</em></div></a>')
 BY = {t[0]: (i, t) for i, t in enumerate(TOOLS)}
@@ -142,6 +150,7 @@ body main.wrap.wide{max-width:1320px}
 .h2c{background:#fff;border:1px solid #E5E8EF;border-radius:20px;padding:20px;display:flex;flex-direction:column;transition:.15s}.h2c:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,40,106,.1);border-color:#C7D2FE}
 .h2lg svg{display:block;filter:drop-shadow(0 4px 8px rgba(20,40,106,.15))}.h2n{font-size:19px;font-weight:800;margin:14px 0 4px;letter-spacing:-.3px;color:#0F172A}
 .h2o{margin:0 0 8px;color:#0F172A;font-size:14.5px;font-weight:600;line-height:1.45}.h2d{margin:0 0 10px;color:#64748B;font-size:13.5px;line-height:1.6}
+.h2im{position:relative;aspect-ratio:16/9;border-radius:14px;background:#E7BD7A center/cover no-repeat;margin:0 0 12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.h2im svg{position:absolute;left:10px;bottom:10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .h2c ul{list-style:none;margin:0 0 14px;padding:10px 12px;background:#F7F9FC;border-radius:12px;flex:1}.h2c li{font-size:13px;color:#334155;padding:2px 0 2px 18px;position:relative}.h2c li:before{content:"✓";position:absolute;left:0;color:#4F46E5;font-weight:800}
 .h2t{display:flex;gap:6px}.h2t span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:#F1F4F9;color:#475569}.h2t .f{background:#E8F1FF;color:#1D5FD1}
 .h2ct{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#94A3B8}.h2ct em{font-style:normal;color:#3182F6;font-weight:700}
