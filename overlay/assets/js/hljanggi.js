@@ -82,7 +82,7 @@ function aiMove(s,lv){var ms=legal(s);if(!ms.length)return null;
 
 /* ---------- 그리기 ---------- */
 var DPR=1,S=600,SH=660,cell=60,ox=30,oy=30,wood=null;
-function flip(){return isAI()&&me()===HAN}
+function flip(){return (isAI()||isNet())&&me()===HAN}
 function vx(x){return flip()?8-x:x}function vy(y){return flip()?9-y:y}
 function px(x){return ox+vx(x)*cell}function py(y){return oy+vy(y)*cell}
 function fit(){var G=$('#jg-game'),full=G.classList.contains('jg-full');var w=Math.min(cv.parentNode.clientWidth||560,600);if(full){var used=0;['#jgT','#jgB'].forEach(function(q){used+=$(q).offsetHeight+16});used+=$('.jg-fbar').offsetHeight+30;w=Math.min(window.innerWidth-20,(window.innerHeight-used)*0.9,720)}w=Math.max(220,Math.floor(w));
@@ -114,22 +114,23 @@ var AC=null;function tock(cap){if(!$('#jg-snd').checked)return;try{AC=AC||new (w
 var KV=null;function say(t){if(!$('#jg-voice').checked||!window.speechSynthesis)return;try{var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=1.05;if(!KV){var vs=speechSynthesis.getVoices()||[];KV=vs.filter(function(v){return /^ko/i.test(v.lang)})[0]||null}if(KV)u.voice=KV;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- 진행 ---------- */
-function isAI(){return $('#jg-mode').value==='ai'}function me(){return +$('#jg-me').value}function lv(){return +$('#jg-lv').value}
+function isAI(){return $('#jg-mode').value==='ai'}function isNet(){return $('#jg-mode').value==='net'}var NET=null,netMe=1,netHost=false,SETS=null;function me(){return isNet()?netMe:+$('#jg-me').value}function locked(){return (isAI()&&turn!==me())||(isNet()&&(!NET||!NET.connected()||turn!==me()))}function lv(){return +$('#jg-lv').value}
 function sn(s){return s===CHO?'초':'한'}
 function chip(s){return '<i class="jg-chip jg-'+(s===CHO?'c':'h')+'">'+sn(s)+'</i>'}
 function msg(t){$('#jg-st').innerHTML=t}
 function capturedBy(s){var o=[];hist.forEach(function(h){if(h.cap&&h.cap.s!==s&&h.s===s)o.push(h.cap)});return o}
-function panels(){var ai=isAI(),m=me(),bot=ai?m:CHO,top=3-bot;
+function panels(){var ai=isAI(),net=isNet(),m=me(),bot=ai||net?m:CHO,top=3-bot;
  function pl(el,s,who){var on=!over&&review<0&&turn===s;el.className='jg-pl'+(on?' on':'');var cap=capturedBy(s).map(function(p){return '<i class="jg-mini jg-'+(p.s===CHO?'c':'h')+'">'+HANGUL[p.t][p.s===CHO?0:1]+'</i>'}).join('');
   var tg=over?(winner===s?'승리':''):(on?(ai&&s!==m&&thinking?'<i class="jg-sp"></i>생각 중':(inCheck(s)?'장군!':'차례')):'');
   el.innerHTML='<span class="jg-av jg-'+(s===CHO?'c':'h')+'">'+sn(s)+'</span><span class="jg-pi"><span class="jg-nm">'+who+'</span><span class="jg-sb">'+sn(s)+' · '+score(s).toFixed(1).replace('.0','')+'점'+(cap?' · '+cap:'')+'</span></span>'+(tg?'<span class="jg-tg'+(tg==='장군!'?' red':'')+'">'+tg+'</span>':'')}
- pl($('#jgT'),top,ai?'컴퓨터 ('+LV[lv()]+')':sn(top));pl($('#jgB'),bot,ai?'나':sn(bot))}
+ pl($('#jgT'),top,ai?'컴퓨터 ('+LV[lv()]+')':net?'친구'+(NET&&NET.connected()?'':' (기다리는 중)'):sn(top));pl($('#jgB'),bot,ai||net?'나':sn(bot))}
 function status(){$('#jg-rec').textContent=isAI()?LV[lv()]+' 전적 '+REC.lv[lv()][0]+'승 '+REC.lv[lv()][1]+'패'+(REC.streak>1?' · '+REC.streak+'연승':''):'';panels();if(over||review>=0)return;
- var ch=inCheck(turn);if(isAI())msg(turn===me()?chip(turn)+(ch?'<b class="red">장군이에요! 궁을 지키세요</b>':'내 차례예요. 움직일 기물을 누르세요'):chip(turn)+'컴퓨터가 생각 중…');else msg(chip(turn)+sn(turn)+' 차례예요'+(ch?' — <b class="red">장군!</b>':''));
- $('#jg-undo').disabled=!hist.length;$('#jg-hint').disabled=thinking||(isAI()&&turn!==me())}
+ var ch=inCheck(turn);if(isNet()){if(!NET||!NET.connected())msg('친구와 연결되면 시작해요');else msg(turn===me()?chip(turn)+(ch?'<b class="red">장군이에요! 궁을 지키세요</b>':'내 차례예요. 움직일 기물을 누르세요'):chip(turn)+'친구 차례예요'+(ch?' — <b class="red">장군!</b>':''))}else if(isAI())msg(turn===me()?chip(turn)+(ch?'<b class="red">장군이에요! 궁을 지키세요</b>':'내 차례예요. 움직일 기물을 누르세요'):chip(turn)+'컴퓨터가 생각 중…');else msg(chip(turn)+sn(turn)+' 차례예요'+(ch?' — <b class="red">장군!</b>':''));
+ $('#jg-undo').disabled=!hist.length||(isNet()&&!(NET&&NET.connected()));$('#jg-hint').disabled=thinking||locked()||isNet()}
 function banner(t,s){var b=$('#jg-ban');b.querySelector('b').textContent=t;b.querySelector('span').textContent=s;b.hidden=false}
 function finish(w,why){over=true;winner=w;var t,s=why;
  if(isAI()){if(w===me()){REC.lv[lv()][0]++;REC.streak++;REC.best=Math.max(REC.best,REC.streak);t='이겼어요! 🎉';result='w';say('외통! 이겼어요')}else if(w){REC.lv[lv()][1]++;REC.streak=0;t='컴퓨터가 이겼어요';result='l';say('컴퓨터가 이겼어요')}else{t='비겼어요';result=null}store.set('jgrec',REC)}
+ else if(isNet()){t=w===me()?'이겼어요! 🎉':'친구가 이겼어요';s=why+' ‘한 판 더’를 누르면 진영을 바꿔 다시 둬요.';say(w===me()?'외통! 이겼어요':'친구가 이겼어요')}
  else{t=w?sn(w)+'이 이겼어요!':'비겼어요';say(t)}
  msg((w?chip(w):'')+t);banner(t,s);$('#jg-rv').hidden=false;status()}
 function play(m){var p=at(m[0],m[1]);var wasCheck=inCheck(turn);var cap=doMove(m);hist.push({m:m,cap:cap,s:turn,p:p});last=m;anim={x:m[2],y:m[3],fx:m[0],fy:m[1],t:performance.now()};sel=null;moves=[];hint=null;tock(!!cap);
@@ -139,33 +140,55 @@ function play(m){var p=at(m[0],m[1]);var wasCheck=inCheck(turn);var cap=doMove(m
  if(hist.length>=200){var a2=score(CHO),b2=score(HAN);finish(a2>b2?CHO:HAN,'200수가 지나 점수로 판정했어요 ('+a2+' 대 '+b2+').');draw();return}
  status();draw()}
 function aiTurn(){if(over||!isAI()||turn===me())return;thinking=true;status();var my=++token;setTimeout(function(){if(my!==token)return;var m=aiMove(turn,lv());thinking=false;if(my!==token)return;if(m)play(m);status()},260)}
-function reset(){token++;thinking=false;var ai=isAI(),m=me();var mySet=$('#jg-myset').value,aiS=$('#jg-aiset').value;var keys=Object.keys(SETUP);if(aiS==='random')aiS=keys[Math.floor(Math.random()*4)];
+function reset(forced){token++;thinking=false;var ai=isAI()||isNet(),m=me();var mySet=$('#jg-myset').value,aiS=$('#jg-aiset').value;var keys=Object.keys(SETUP);if(aiS==='random')aiS=keys[Math.floor(Math.random()*4)];
  var cs=ai?(m===CHO?mySet:aiS):mySet,hs=ai?(m===HAN?mySet:aiS):$('#jg-aiset').value==='random'?mySet:$('#jg-aiset').value;
- setup(cs,hs);turn=CHO;hist=[];over=false;sel=null;moves=[];last=null;review=-1;hint=null;anim=null;result=null;winner=0;$('#jg-ban').hidden=true;$('#jg-rv').hidden=true;$('#jg-rvbar').hidden=true;save();sync();fit();status();draw();aiTurn()}
+ if(forced&&forced.cs){cs=forced.cs;hs=forced.hs}SETS={cs:cs,hs:hs};setup(cs,hs);turn=CHO;hist=[];over=false;sel=null;moves=[];last=null;review=-1;hint=null;anim=null;result=null;winner=0;$('#jg-ban').hidden=true;$('#jg-rv').hidden=true;$('#jg-rvbar').hidden=true;save();sync();fit();status();draw();aiTurn()}
 function cellAt(e){var r=cv.getBoundingClientRect();var mx=(e.clientX-r.left)*(S/r.width),my=(e.clientY-r.top)*(SH/r.height);var X=Math.round((mx-ox)/cell),Y=Math.round((my-oy)/cell);if(X<0||Y<0||X>8||Y>9)return null;return [flip()?8-X:X,flip()?9-Y:Y]}
-cv.addEventListener('click',function(e){if(review>=0)exitReview();if(over||thinking)return;if(isAI()&&turn!==me())return;var q=cellAt(e);if(!q)return;var p=at(q[0],q[1]);
- if(sel){var mv=moves.filter(function(m){return m[2]===q[0]&&m[3]===q[1]})[0];if(mv){play(mv);aiTurn();return}}
+cv.addEventListener('click',function(e){if(review>=0)exitReview();if(over||thinking)return;if(locked())return;var q=cellAt(e);if(!q)return;var p=at(q[0],q[1]);
+ if(sel){var mv=moves.filter(function(m){return m[2]===q[0]&&m[3]===q[1]})[0];if(mv){play(mv);netMove(mv);aiTurn();return}}
  if(p&&p.s===turn){sel=q;moves=legal(turn).filter(function(m){return m[0]===q[0]&&m[1]===q[1]});if(!moves.length)msg(chip(turn)+'이 기물은 지금 움직일 수 없어요'+(inCheck(turn)?' (장군을 먼저 막아야 해요)':''));else status()}else{sel=null;moves=[]}draw()});
-function undo(){if(!hist.length)return;token++;thinking=false;if(review>=0)exitReview();if(over&&isAI()&&result){if(result==='w'){REC.lv[lv()][0]--;REC.streak=Math.max(0,REC.streak-1)}else REC.lv[lv()][1]--;store.set('jgrec',REC)}result=null;
- var n=1;if(isAI())n=hist[hist.length-1].s===me()?1:2;for(var i=0;i<n&&hist.length;i++){var h=hist.pop();undoMove(h.m,h.cap);turn=h.s}
+function undo(){if(isNet()){netUndoReq();return}undoN()}
+function undoN(cnt){if(!hist.length)return;token++;thinking=false;if(review>=0)exitReview();if(over&&isAI()&&result){if(result==='w'){REC.lv[lv()][0]--;REC.streak=Math.max(0,REC.streak-1)}else REC.lv[lv()][1]--;store.set('jgrec',REC)}result=null;
+ var n=cnt||1;if(isAI())n=hist[hist.length-1].s===me()?1:2;for(var i=0;i<n&&hist.length;i++){var h=hist.pop();undoMove(h.m,h.cap);turn=h.s}
  last=hist.length?hist[hist.length-1].m:null;over=false;winner=0;sel=null;moves=[];hint=null;anim=null;$('#jg-ban').hidden=true;$('#jg-rv').hidden=true;if(isAI()&&turn!==me()){status();draw();aiTurn();return}status();draw()}
-function doHint(){if(over||thinking||(isAI()&&turn!==me()))return;var m=aiMove(turn,2);if(m){hint=m;sel=null;moves=[];var p=at(m[0],m[1]);msg(chip(turn)+'보라색 점선: '+NAME[p.t]+'을(를) 옮겨 보세요');say(NAME[p.t]+'을 움직여 보세요');draw()}}
+function doHint(){if(over||thinking||locked()||isNet())return;var m=aiMove(turn,2);if(m){hint=m;sel=null;moves=[];var p=at(m[0],m[1]);msg(chip(turn)+'보라색 점선: '+NAME[p.t]+'을(를) 옮겨 보세요');say(NAME[p.t]+'을 움직여 보세요');draw()}}
 function enterReview(){review=hist.length;$('#jg-rvbar').hidden=false;$('#jg-ban').hidden=true;var r=$('#jg-rvr');r.max=hist.length;r.value=hist.length;rvText();panels();draw()}
 function exitReview(){review=-1;$('#jg-rvbar').hidden=true;draw();status()}
 function rvText(){$('#jg-rvn').textContent=review+' / '+hist.length+'수';var h=hist[review-1];msg(h?chip(h.s)+review+'수: '+NAME[h.p.t]+(h.cap?' — '+NAME[h.cap.t]+' 잡음':''):'첫 수 전')}
 function step(d){review=Math.max(0,Math.min(hist.length,review+d));$('#jg-rvr').value=review;rvText();draw()}
-function save(){OPT={mode:$('#jg-mode').value,lv:lv(),me:me(),mySet:$('#jg-myset').value,aiSet:$('#jg-aiset').value,hanja:$('#jg-hanja').checked,snd:$('#jg-snd').checked,voice:$('#jg-voice').checked};store.set('jgopt',OPT)}
-function sync(){var ai=isAI();$('#jg-lvf').style.display=ai?'':'none';$('#jg-mef').style.display=ai?'':'none';$('#jg-myl').textContent=ai?'내 상차림':'초 상차림';$('#jg-ail').textContent=ai?'컴퓨터 상차림':'한 상차림'}
+function save(){OPT={mode:isNet()?'ai':$('#jg-mode').value,lv:lv(),me:me(),mySet:$('#jg-myset').value,aiSet:$('#jg-aiset').value,hanja:$('#jg-hanja').checked,snd:$('#jg-snd').checked,voice:$('#jg-voice').checked};store.set('jgopt',OPT)}
+function sync(){var ai=isAI(),net=isNet();$('#jg-lvf').style.display=ai?'':'none';$('#jg-mef').style.display=ai||(net&&!(NET&&NET.connected()))?'':'none';$('#jg-myl').textContent=ai||net?'내 상차림':'초 상차림';$('#jg-ail').textContent=ai?'컴퓨터 상차림':net?'친구 상차림':'한 상차림';$('#jg-net').hidden=!net;if(net&&!NET)netMe=+$('#jg-me').value}
+/* ---------- 친구와 온라인 ---------- */
+function ns(t){$('#jg-ns').innerHTML=t}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function newGame(){if(isNet()&&NET&&NET.connected()){netMe=3-netMe;reset();NET.send({t:'new',you:3-netMe,cs:SETS.cs,hs:SETS.hs});ns('새 판이에요. 이번엔 내가 '+sn(netMe)+'이에요.');say('새 판이에요');return}reset()}
+function netMove(m){if(isNet()&&NET)NET.send({t:'mv',m:m})}
+function netUndoReq(){if(!NET||!NET.connected()||!hist.length||over)return;NET.send({t:'undo?'});ns('친구에게 무르기를 부탁했어요…')}
+function lastOwn(s){for(var i=hist.length-1;i>=0;i--)if(hist[i].s===s)return hist.length-i;return 0}
+function onNet(d){if(!d||!d.t)return;
+ if(d.t==='hi'||d.t==='new'){netMe=d.you;reset({cs:d.cs,hs:d.hs});ns(d.t==='hi'?'<b>연결됐어요.</b> 친구 방에 들어왔어요. 나는 '+sn(netMe)+'이에요.':'친구가 새 판을 시작했어요. 나는 '+sn(netMe)+'이에요.');say(d.t==='hi'?'연결됐어요':'새 판이에요');if(d.t==='hi')full(true)}
+ else if(d.t==='mv'){if(turn===me()||over||!d.m)return;var ok=legal(turn).some(function(x){return x[0]===d.m[0]&&x[1]===d.m[1]&&x[2]===d.m[2]&&x[3]===d.m[3]});if(ok)play(d.m)}
+ else if(d.t==='undo?'){var k=lastOwn(3-me());if(!k){NET.send({t:'undo-no'});return}if(window.confirm('친구가 무르기를 부탁했어요. 들어줄까요?')){NET.send({t:'undo!',k:k});undoN(k)}else NET.send({t:'undo-no'})}
+ else if(d.t==='undo!'){undoN(d.k);ns('친구가 무르기를 들어줬어요.')}
+ else if(d.t==='undo-no'){ns('친구가 무르기를 거절했어요.')}
+ else if(d.t==='full'){ns('이미 두 사람이 두고 있는 방이에요.')}
+ sync();status()}
+var NH={onOpen:function(){if(netHost){reset();NET.send({t:'hi',you:3-netMe,cs:SETS.cs,hs:SETS.hs});ns('<b>친구가 들어왔어요!</b> 나는 '+sn(netMe)+'이에요.');say('친구가 들어왔어요');full(true)}sync();status()},onData:onNet,onClose:function(){ns('친구와 연결이 끊겼어요. 방을 다시 만들어 주세요.');NET=null;sync();status()},onError:function(e){ns(esc(e.message))}};
+function hostRoom(){if(!window.HLNet){ns('연결 도구를 불러오지 못했어요.');return}if(NET){NET.close();NET=null}netHost=true;netMe=+$('#jg-me').value;ns('방을 만드는 중…');$('#jg-host').disabled=true;
+ HLNet.host('hljanggi',NH).then(function(api){NET=api;$('#jg-link').value=HLNet.link(api.code);$('#jg-lk').hidden=false;ns('<b>방을 만들었어요.</b> 이제 ‘② 친구에게 링크 보내기’를 눌러 링크를 보내세요. 친구가 열면 바로 시작해요.');$('#jg-host').disabled=false;$('#jg-host').textContent='방 다시 만들기';status()}).catch(function(e){ns(esc(e.message));$('#jg-host').disabled=false})}
+function joinRoom(code){netHost=false;ns('친구 방에 들어가는 중…');HLNet.join('hljanggi',code,NH).then(function(api){NET=api;sync();status()}).catch(function(e){ns(esc(e.message)+' <button type="button" class="jg-minib" id="jg-retry">다시 연결</button>');var b=$('#jg-retry');if(b)b.onclick=function(){joinRoom(code)}})}
+
 function full(on){$('#jg-game').classList.toggle('jg-full',on);document.documentElement.classList.toggle('jg-lock',on);fit()}
 /* 처음 값 */
 $('#jg-mode').value=OPT.mode==='pvp'?'pvp':'ai';$('#jg-lv').value=String(Math.max(0,Math.min(3,OPT.lv|0)));$('#jg-me').value=OPT.me===2?'2':'1';if(SETUP[OPT.mySet])$('#jg-myset').value=OPT.mySet;if(OPT.aiSet==='random'||SETUP[OPT.aiSet])$('#jg-aiset').value=OPT.aiSet;$('#jg-hanja').checked=OPT.hanja!==false;$('#jg-snd').checked=OPT.snd!==false;$('#jg-voice').checked=OPT.voice!==false;
-$('#jg-new').onclick=reset;$('#jg-again').onclick=reset;$('#jg-undo').onclick=undo;$('#jg-hint').onclick=doHint;$('#jg-rv').onclick=enterReview;$('#jg-banrv').onclick=enterReview;$('#jg-rvx').onclick=exitReview;
+$('#jg-new').onclick=newGame;$('#jg-again').onclick=newGame;$('#jg-undo').onclick=undo;$('#jg-hint').onclick=doHint;$('#jg-rv').onclick=enterReview;$('#jg-banrv').onclick=enterReview;$('#jg-rvx').onclick=exitReview;
 $('#jg-rvp').onclick=function(){step(-1)};$('#jg-rvn2').onclick=function(){step(1)};$('#jg-rvs').onclick=function(){step(-999)};$('#jg-rve').onclick=function(){step(999)};$('#jg-rvr').oninput=function(){review=+this.value;rvText();draw()};
-$('#jg-full').onclick=function(){full(true)};$('#jg-fx').onclick=function(){full(false)};$('#jg-fnew').onclick=reset;$('#jg-fundo').onclick=undo;$('#jg-fhint').onclick=doHint;
+$('#jg-full').onclick=function(){full(true)};$('#jg-fx').onclick=function(){full(false)};$('#jg-fnew').onclick=newGame;$('#jg-fundo').onclick=undo;$('#jg-fhint').onclick=doHint;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#jg-game').classList.contains('jg-full'))full(false)});
-['#jg-mode','#jg-me','#jg-myset','#jg-aiset'].forEach(function(s){$(s).addEventListener('change',reset)});$('#jg-lv').addEventListener('change',function(){save();status()});
+['#jg-mode','#jg-me','#jg-myset','#jg-aiset'].forEach(function(s){$(s).addEventListener('change',function(){if(s==='#jg-mode'&&!isNet()&&NET){NET.close();NET=null}if(s==='#jg-me'&&isNet()&&!(NET&&NET.connected()))netMe=+$('#jg-me').value;sync();if(isNet()&&NET&&NET.connected()&&s!=='#jg-mode'){reset();NET.send({t:'new',you:3-netMe,cs:SETS.cs,hs:SETS.hs});return}reset()})});$('#jg-lv').addEventListener('change',function(){save();status()});
 ['#jg-hanja','#jg-snd','#jg-voice'].forEach(function(s){$(s).addEventListener('change',function(){save();draw()})});
 window.addEventListener('resize',fit);
+$('#jg-host').onclick=hostRoom;$('#jg-share').onclick=function(){HLNet.share($('#jg-link').value,'홍장기 같이 둬요').then(function(r){if(r==='copied')ns('링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.')})};$('#jg-copy').onclick=function(){HLNet.copy($('#jg-link').value).then(function(r){ns(r==='fail'?'복사하지 못했어요. 링크를 길게 눌러 복사해 주세요.':'링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.')})};
 window.HLJanggi={board:function(){return B},legal:legal,aiMove:aiMove,play:function(m){play(m);aiTurn()},turn:function(){return turn},over:function(){return over},hist:function(){return hist},inCheck:inCheck,setTurn:function(t){turn=t},clear:function(){B=new Array(W*H).fill(null)},put:function(x,y,t,s){put(x,y,t?{t:t,s:s}:null)},draw:draw,status:status};
-reset();
+var RM=window.HLNet&&HLNet.roomParam();if(RM){$('#jg-mode').value='net';sync();reset();joinRoom(RM)}else reset();
 })();
