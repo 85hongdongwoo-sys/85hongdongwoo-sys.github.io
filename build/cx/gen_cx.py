@@ -491,7 +491,8 @@ def inject(cat):
             s = s.replace('</head>', heads(V) + '</head>', 1)
         s = re.sub(r'(<head[^>]*>)', r'\1' + EARLY, s, count=1)
         if '/assets/cx/cx.js' not in s:
-            s = s.replace('</body>', '<script src="/assets/cx/cx.js?v=%s" defer></script>\n</body>' % V, 1)
+            _i = s.rfind('</body>')
+            s = s[:_i] + '<script src="/assets/cx/cx.js?v=%s" defer></script>\n' % V + s[_i:]
         open(p, 'w', encoding='utf-8').write(s)
         n += 1
     print('cx inject:', cat['key'], n, 'pages')
