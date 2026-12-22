@@ -128,22 +128,26 @@ if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addE
 function nm(p){return p===1?'흑':'백'}
 function dot(p){return '<i class="om-dot om-'+(p===1?'b':'w')+'"></i>'}
 function isAI(){return $('#mode').value==='ai'}
-function me(){return +$('#me').value}
+function isNet(){return $('#mode').value==='net'}
+var NET=null,netMe=1,netHost=false;
+function me(){return isNet()?netMe:+$('#me').value}
+function locked(){return (isAI()&&turn!==me())||(isNet()&&(!NET||!NET.connected()||turn!==me()))}
 function lv(){return +$('#lv').value}
 function recText(){if(!isAI())return '';var r=REC.lv[lv()];return LV[lv()]+' 전적 '+r[0]+'승 '+r[1]+'패'+(REC.streak>1?' · '+REC.streak+'연승':'')+(REC.best>1?' · 최고 '+REC.best+'연승':'')}
 function msg(t){$('#st').innerHTML=t}
-function players(){var ai=isAI(),m=me(),top=ai?3-m:2,bot=ai?m:1;
+function players(){var ai=isAI(),net=isNet(),m=me(),top=ai||net?3-m:2,bot=ai||net?m:1;
  function pl(el,p,who,sub){var on=!over&&review<0&&turn===p;el.className='om-pl'+(on?' on':'');var tg=over?(winLine&&hist.length&&hist[hist.length-1][2]===p?'승리':''):(on?(ai&&p!==m&&thinking?'<i class="om-sp"></i>생각 중':'차례'):'');
   el.innerHTML='<span class="om-av">'+dot(p)+'</span><span><span class="om-nm">'+who+'</span><br><span class="om-sb">'+sub+'</span></span>'+(tg?'<span class="om-tg">'+tg+'</span>':'')}
  var cnt=function(p){return hist.filter(function(h){return h[2]===p}).length};
- pl($('#plT'),top,ai?'컴퓨터':nm(top),(ai?LV[lv()]+' · ':'')+nm(top)+(top===1?' (먼저)':'')+' · '+cnt(top)+'수');
- pl($('#plB'),bot,ai?'나':nm(bot),nm(bot)+(bot===1?' (먼저)':'')+' · '+cnt(bot)+'수'+(ai&&REC.streak>1?' · '+REC.streak+'연승':''))}
+ pl($('#plT'),top,ai?'컴퓨터':net?'친구'+(NET&&NET.connected()?'':' (기다리는 중)'):nm(top),(ai?LV[lv()]+' · ':'')+nm(top)+(top===1?' (먼저)':'')+' · '+cnt(top)+'수');
+ pl($('#plB'),bot,ai||net?'나':nm(bot),nm(bot)+(bot===1?' (먼저)':'')+' · '+cnt(bot)+'수'+(ai&&REC.streak>1?' · '+REC.streak+'연승':''))}
 function status(){$('#rec').textContent=recText();players();if(over)return;if(review>=0)return;
- if(isAI())msg(turn===me()?dot(turn)+'내 차례예요'+($('#confirm').checked?' <small>(한 번 더 누르면 놓여요)</small>':''):dot(turn)+'컴퓨터가 생각 중…');else msg(dot(turn)+nm(turn)+' 차례예요');
- $('#undo').disabled=!hist.length||thinking;$('#hint').disabled=over||thinking||(isAI()&&turn!==me())}
+ if(isAI())msg(turn===me()?dot(turn)+'내 차례예요'+($('#confirm').checked?' <small>(한 번 더 누르면 놓여요)</small>':''):dot(turn)+'컴퓨터가 생각 중…');else if(isNet()){if(!NET||!NET.connected())msg('친구와 연결되면 시작해요');else msg(turn===me()?dot(turn)+'내 차례예요'+($('#confirm').checked?' <small>(한 번 더 누르면 놓여요)</small>':''):dot(turn)+'친구 차례예요')}else msg(dot(turn)+nm(turn)+' 차례예요');
+ $('#undo').disabled=!hist.length||thinking||(isNet()&&!(NET&&NET.connected()));$('#hint').disabled=over||thinking||locked()||isNet()}
 function banner(t,sub){var b=$('#om-ban');b.querySelector('b').textContent=t;b.querySelector('span').textContent=sub||'';b.hidden=false}
 function finish(p,line){over=true;winLine=line;var t,s='';
  if(isAI()){if(p===me()){REC.lv[lv()][0]++;REC.streak++;if(REC.streak>REC.best)REC.best=REC.streak;t='이겼어요! 🎉';s=LV[lv()]+' 컴퓨터를 '+hist.length+'수 만에 이겼어요.';result='w';fanfare(true);say('축하해요. 이겼어요!')}else{REC.lv[lv()][1]++;REC.streak=0;t='컴퓨터가 이겼어요';s='‘복기’로 어디서 밀렸는지 되짚어 보세요.';result='l';fanfare(false);say('아쉬워요. 컴퓨터가 이겼어요.')}store.set('omokrec2',REC)}
+ else if(isNet()){if(p===me()){t='이겼어요! 🎉';s='친구를 '+hist.length+'수 만에 이겼어요.';fanfare(true);say('축하해요. 이겼어요!')}else{t='친구가 이겼어요';s='‘한 판 더’를 누르면 돌 색을 바꿔 다시 둬요.';fanfare(false);say('친구가 이겼어요')}}
  else{t=nm(p)+'이 이겼어요!';s=hist.length+'수 만에 끝났어요.';fanfare(true);say(nm(p)+'이 이겼어요!')}
  msg(dot(p)+t);banner(t,s);$('#rv').hidden=false;status()}
 function place(x,y){if(over||B[y][x])return false;var f=forbidden(x,y,turn);if(f){msg(dot(turn)+'여기는 흑 금수('+f+') 자리예요. 다른 곳에 두세요.');say('금수 자리예요');return false}
@@ -154,41 +158,65 @@ function place(x,y){if(over||B[y][x])return false;var f=forbidden(x,y,turn);if(f
 function lineOf(x,y,p){for(var i=0;i<4;i++){var d=DIRS[i],a=0,b=0;while(inb(x+d[0]*(a+1),y+d[1]*(a+1))&&B[y+d[1]*(a+1)][x+d[0]*(a+1)]===p)a++;while(inb(x-d[0]*(b+1),y-d[1]*(b+1))&&B[y-d[1]*(b+1)][x-d[0]*(b+1)]===p)b++;var n=a+b+1;if(exactFor(p)?n===5:n>=5){var L=[];for(var k=-b;k<=a;k++)L.push([x+d[0]*k,y+d[1]*k]);return L}}return null}
 function aiTurn(){if(over||!isAI()||turn===me())return;thinking=true;status();var my=++token;setTimeout(function(){if(my!==token)return;var m=aiMove(turn,lv());thinking=false;if(my!==token)return;if(m)place(m[0],m[1]);status()},hist.length<2?200:280)}
 function reset(){token++;thinking=false;B=[];for(var y=0;y<N;y++){B.push([]);for(var x=0;x<N;x++)B[y].push(0)}hist=[];turn=1;over=false;winLine=null;ghost=null;hint=null;review=-1;anim=null;result=null;cur={x:7,y:7};$('#om-ban').hidden=true;$('#rv').hidden=true;$('#rvbar').hidden=true;save();status();draw();aiTurn()}
-function human(x,y){if(review>=0){exitReview()}if(over||thinking)return;if(isAI()&&turn!==me())return;if(B[y][x])return;
+function human(x,y){if(review>=0){exitReview()}if(over||thinking)return;if(locked())return;if(B[y][x])return;
  if($('#confirm').checked&&!(ghost&&ghost.x===x&&ghost.y===y)){var f=forbidden(x,y,turn);if(f){msg(dot(turn)+'여기는 흑 금수('+f+') 자리예요.');say('금수 자리예요');return}ghost={x:x,y:y};draw();return}
- if(place(x,y))aiTurn()}
+ if(place(x,y)){netMove(x,y);aiTurn()}}
 function xy(e){var r=cv.getBoundingClientRect();var mx=(e.clientX-r.left)*(S/r.width),my=(e.clientY-r.top)*(S/r.height);var x=Math.round((mx-OFF)/M),y=Math.round((my-OFF)/M);return inb(x,y)?{x:x,y:y}:null}
 cv.addEventListener('click',function(e){kbd=false;var p=xy(e);if(p){cur=p;human(p.x,p.y)}});
-cv.addEventListener('mousemove',function(e){if(coarse)return;var p=xy(e);var k=p&&!B[p.y][p.x]&&!over&&!(isAI()&&turn!==me())?p:null;if((k&&hover&&k.x===hover.x&&k.y===hover.y)||(!k&&!hover))return;hover=k;draw()});
+cv.addEventListener('mousemove',function(e){if(coarse)return;var p=xy(e);var k=p&&!B[p.y][p.x]&&!over&&!locked()?p:null;if((k&&hover&&k.x===hover.x&&k.y===hover.y)||(!k&&!hover))return;hover=k;draw()});
 cv.addEventListener('mouseleave',function(){hover=null;draw()});
-cv.addEventListener('keydown',function(e){var k=e.key;kbd=true;if(k==='ArrowLeft')cur.x=Math.max(0,cur.x-1);else if(k==='ArrowRight')cur.x=Math.min(N-1,cur.x+1);else if(k==='ArrowUp')cur.y=Math.max(0,cur.y-1);else if(k==='ArrowDown')cur.y=Math.min(N-1,cur.y+1);else if(k==='Enter'||k===' '){ghost=null;if(!over&&!thinking&&!(isAI()&&turn!==me())&&place(cur.x,cur.y))aiTurn()}else return;e.preventDefault();draw()});
+cv.addEventListener('keydown',function(e){var k=e.key;kbd=true;if(k==='ArrowLeft')cur.x=Math.max(0,cur.x-1);else if(k==='ArrowRight')cur.x=Math.min(N-1,cur.x+1);else if(k==='ArrowUp')cur.y=Math.max(0,cur.y-1);else if(k==='ArrowDown')cur.y=Math.min(N-1,cur.y+1);else if(k==='Enter'||k===' '){ghost=null;if(!over&&!thinking&&!locked()&&place(cur.x,cur.y)){netMove(cur.x,cur.y);aiTurn()}}else return;e.preventDefault();draw()});
 cv.addEventListener('focus',draw);cv.addEventListener('blur',draw);
-function undo(){if(!hist.length||thinking&&false)return;token++;thinking=false;if(review>=0)exitReview();
+function undo(){if(isNet()){netUndoReq();return}undoN();}
+function undoN(cnt){if(!hist.length)return;token++;thinking=false;if(review>=0)exitReview();
  if(over&&isAI()&&result){if(result==='w'){REC.lv[lv()][0]--;REC.streak=Math.max(0,REC.streak-1)}else REC.lv[lv()][1]--;store.set('omokrec2',REC);result=null}
- var n=1;if(isAI()){n=hist[hist.length-1][2]===me()?1:2}
+ var n=cnt||1;if(isAI()){n=hist[hist.length-1][2]===me()?1:2}
  for(var i=0;i<n&&hist.length;i++){var h=hist.pop();B[h[1]][h[0]]=0;turn=h[2]}
  over=false;winLine=null;ghost=null;hint=null;anim=null;$('#om-ban').hidden=true;$('#rv').hidden=true;
  if(isAI()&&turn!==me()){status();draw();aiTurn();return}status();draw()}
-function doHint(){if(over||thinking||(isAI()&&turn!==me()))return;var m=aiMove(turn,2);if(m){hint=m;ghost=null;msg(dot(turn)+'보라색 점선 자리를 추천해요 ('+String.fromCharCode(65+m[0])+(N-m[1])+')');say('여기를 추천해요');draw()}}
+function doHint(){if(over||thinking||locked())return;var m=aiMove(turn,2);if(m){hint=m;ghost=null;msg(dot(turn)+'보라색 점선 자리를 추천해요 ('+String.fromCharCode(65+m[0])+(N-m[1])+')');say('여기를 추천해요');draw()}}
 function enterReview(){review=hist.length;players();$('#rvbar').hidden=false;$('#om-ban').hidden=true;var r=$('#rvr');r.max=hist.length;r.value=hist.length;rvText();draw()}
 function exitReview(){review=-1;$('#rvbar').hidden=true;draw();status()}
 function rvText(){$('#rvn').textContent=review+' / '+hist.length+'수';var h=hist[review-1];msg(h?dot(h[2])+review+'수: '+nm(h[2])+' '+String.fromCharCode(65+h[0])+(N-h[1]):'첫 수 전')}
 function step(d){review=Math.max(0,Math.min(hist.length,review+d));$('#rvr').value=review;rvText();draw()}
-function save(){OPT={mode:$('#mode').value,lv:lv(),me:me(),rule:rule(),num:$('#num').checked,confirm:$('#confirm').checked,snd:$('#snd').checked,voice:$('#voice').checked};store.set('omokopt',OPT)}
-function sync(){$('#lvf').style.display=isAI()?'':'none';$('#mef').style.display=isAI()?'':'none'}
+function save(){OPT={mode:isNet()?'ai':$('#mode').value,lv:lv(),me:me(),rule:rule(),num:$('#num').checked,confirm:$('#confirm').checked,snd:$('#snd').checked,voice:$('#voice').checked};store.set('omokopt',OPT)}
+function sync(){$('#lvf').style.display=isAI()?'':'none';$('#mef').style.display=isAI()||(isNet()&&!(NET&&NET.connected()))?'':'none';$('#om-net').hidden=!isNet();if(isNet()&&!NET)netMe=+$('#me').value}
+/* ---------- 친구와 온라인 ---------- */
+function ns(t){$('#om-ns').innerHTML=t}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function newGame(){if(isNet()&&NET&&NET.connected()){netMe=3-netMe;NET.send({t:'new',you:3-netMe,rule:rule()});reset();ns('새 판이에요. 이번엔 내가 '+nm(netMe)+'이에요.');say('새 판이에요');return}reset()}
+function netMove(x,y){if(isNet()&&NET)NET.send({t:'mv',x:x,y:y})}
+function netUndoReq(){if(!NET||!NET.connected()||!hist.length||over)return;NET.send({t:'undo?'});ns('친구에게 무르기를 부탁했어요…')}
+function lastOwn(p){for(var i=hist.length-1;i>=0;i--)if(hist[i][2]===p)return hist.length-i;return 0}
+function onNet(d){if(!d||!d.t)return;
+ if(d.t==='hi'){netMe=d.you;$('#rule').value=d.rule;reset();ns('<b>연결됐어요.</b> 친구 방에 들어왔어요. 나는 '+nm(netMe)+'이에요.');say('연결됐어요');full(true)}
+ else if(d.t==='mv'){if(turn===me()||over)return;place(d.x,d.y)}
+ else if(d.t==='new'){netMe=d.you;if(d.rule)$('#rule').value=d.rule;reset();ns('친구가 새 판을 시작했어요. 나는 '+nm(netMe)+'이에요.');say('새 판이에요')}
+ else if(d.t==='undo?'){var k=lastOwn(3-me());if(!k){NET.send({t:'undo-no'});return}if(window.confirm('친구가 무르기를 부탁했어요. 들어줄까요?')){NET.send({t:'undo!',k:k});undoN(k)}else NET.send({t:'undo-no'})}
+ else if(d.t==='undo!'){undoN(d.k);ns('친구가 무르기를 들어줬어요.')}
+ else if(d.t==='undo-no'){ns('친구가 무르기를 거절했어요.')}
+ else if(d.t==='full'){ns('이미 두 사람이 두고 있는 방이에요.')}
+ sync();status()}
+var NH={onOpen:function(){if(netHost){NET.send({t:'hi',you:3-netMe,rule:rule()});reset();ns('<b>친구가 들어왔어요!</b> 나는 '+nm(netMe)+'이에요.');say('친구가 들어왔어요');full(true)}sync();status()},onData:onNet,onClose:function(){ns('친구와 연결이 끊겼어요. 방을 다시 만들어 주세요.');NET=null;sync();status()},onError:function(e){ns(esc(e.message))}};
+function hostRoom(){if(!window.HLNet){ns('연결 도구를 불러오지 못했어요.');return}if(NET){NET.close();NET=null}netHost=true;netMe=+$('#me').value;ns('방을 만드는 중…');$('#om-host').disabled=true;
+ HLNet.host('hlomok',NH).then(function(api){NET=api;var u=HLNet.link(api.code);$('#om-link').value=u;$('#om-lk').hidden=false;ns('<b>방을 만들었어요.</b> 이제 ‘② 친구에게 링크 보내기’를 눌러 링크를 보내세요. 친구가 열면 바로 시작해요.');$('#om-host').disabled=false;$('#om-host').textContent='방 다시 만들기';status()}).catch(function(e){ns(esc(e.message));$('#om-host').disabled=false})}
+function joinRoom(code){netHost=false;ns('친구 방에 들어가는 중…');HLNet.join('hlomok',code,NH).then(function(api){NET=api;sync();status()}).catch(function(e){ns(esc(e.message)+' <button type="button" class="om-mini" id="om-retry">다시 연결</button>');var b=$('#om-retry');if(b)b.onclick=function(){joinRoom(code)}})}
+
 /* 처음 값 */
 $('#mode').value=OPT.mode==='pvp'?'pvp':'ai';$('#lv').value=String(Math.max(0,Math.min(3,OPT.lv|0)));$('#me').value=OPT.me===2?'2':'1';$('#rule').value=/^(free|exact|renju)$/.test(OPT.rule)?OPT.rule:'free';$('#num').checked=!!OPT.num;$('#confirm').checked=!!OPT.confirm;$('#snd').checked=OPT.snd!==false;$('#voice').checked=OPT.voice!==false;sync();
-$('#new').onclick=reset;$('#undo').onclick=undo;$('#hint').onclick=doHint;$('#rv').onclick=enterReview;$('#rvx').onclick=exitReview;$('#rvp').onclick=function(){step(-1)};$('#rvn2').onclick=function(){step(1)};$('#rvs').onclick=function(){step(-999)};$('#rve').onclick=function(){step(999)};
+$('#new').onclick=newGame;$('#undo').onclick=undo;$('#hint').onclick=doHint;$('#rv').onclick=enterReview;$('#rvx').onclick=exitReview;$('#rvp').onclick=function(){step(-1)};$('#rvn2').onclick=function(){step(1)};$('#rvs').onclick=function(){step(-999)};$('#rve').onclick=function(){step(999)};
 function full(on){var G=$('#om-game');G.classList.toggle('om-full',on);document.documentElement.classList.toggle('om-lock',on);fit();if(on)cv.focus({preventScroll:true})}
-$('#full').onclick=function(){full(true)};$('#fx').onclick=function(){full(false)};$('#fnew').onclick=reset;$('#fundo').onclick=undo;$('#fhint').onclick=doHint;
+$('#full').onclick=function(){full(true)};$('#fx').onclick=function(){full(false)};$('#fnew').onclick=newGame;$('#fundo').onclick=undo;$('#fhint').onclick=doHint;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#om-game').classList.contains('om-full'))full(false)});
 $('#rvr').oninput=function(){review=+this.value;rvText();draw()};
-$('#again').onclick=reset;$('#banrv').onclick=enterReview;
-['#mode','#me','#rule'].forEach(function(s){$(s).addEventListener('change',function(){sync();reset()})});
+$('#again').onclick=newGame;$('#banrv').onclick=enterReview;
+['#mode','#me','#rule'].forEach(function(s){$(s).addEventListener('change',function(){if(s==='#mode'&&!isNet()&&NET){NET.close();NET=null}if(s==='#me'&&isNet()&&!(NET&&NET.connected()))netMe=+$('#me').value;if(isNet()&&NET&&NET.connected()&&s!=='#mode'){NET.send({t:'new',you:3-netMe,rule:rule()})}sync();reset()})});
 $('#lv').addEventListener('change',function(){save();status()});
 ['#num','#snd','#voice'].forEach(function(s){$(s).addEventListener('change',function(){save();draw()})});
 $('#confirm').addEventListener('change',function(){ghost=null;save();status();draw()});
 window.addEventListener('resize',fit);
 window.HLOmok={place:function(x,y){ghost=null;if(place(x,y))aiTurn()},board:function(){return B},over:function(){return over},hist:function(){return hist},aiMove:function(p,l){return aiMove(p,l==null?lv():l)},forbidden:forbidden,set:function(stones,t){reset();token++;stones.forEach(function(s){B[s[1]][s[0]]=s[2];hist.push(s)});turn=t;draw()}};
-MEMO={};B=null;fit();reset();
+$('#om-host').onclick=hostRoom;$('#om-share').onclick=function(){HLNet.share($('#om-link').value,'홍오목 같이 둬요').then(function(r){if(r==='copied')ns('링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.')})};$('#om-copy').onclick=function(){HLNet.copy($('#om-link').value).then(function(r){ns(r==='fail'?'복사하지 못했어요. 링크를 길게 눌러 복사해 주세요.':'링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.')})};
+MEMO={};B=null;fit();
+var RM=window.HLNet&&HLNet.roomParam();if(RM){$('#mode').value='net';sync();reset();joinRoom(RM)}else reset();
 })();
