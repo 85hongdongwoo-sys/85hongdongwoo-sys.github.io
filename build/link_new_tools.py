@@ -31,6 +31,7 @@ TOOLS = {
     'neon':      ('/image/neon-sign.html', '네온사인 간판 만들기', '네온 글자 → 정사각 이미지 저장'),
     'kakao':     ('/life/kakao-chat-analysis.html', '카톡 대화 분석기', '단톡방 통계·수다왕, 무료·전 기기'),
     'moneyapps': ('/life/money-apps.html', '돈 버는 앱 추천·앱테크 계산기', '걷기·설문·퀴즈 앱 11개 비교, 한 달 수익 계산'),
+    'janggi':    ('/life/janggi.html', '홍장기 · 장기 게임', '컴퓨터 4단계·둘이 두기, 장군·멍군 음성'),
     'notepad':   ('/life/online-notepad.html', '온라인 메모장', '자동저장·여러 메모·찾기바꾸기, 무료'),
 }
 
@@ -71,6 +72,9 @@ TARGETS = {
     'test/love-style.html':        ['kakao'],
     'test/attachment.html':        ['kakao'],
     'test/conflict.html':          ['kakao'],
+    'life/omok.html':              ['janggi'],
+    'life/chess.html':             ['janggi'],
+    'life/chess-clock.html':       ['janggi'],
     'life/big-timer.html':         ['notepad'],
     'life/keyboard-asmr.html':     ['notepad'],
 }
