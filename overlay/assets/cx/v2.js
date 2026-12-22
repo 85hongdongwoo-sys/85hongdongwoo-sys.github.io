@@ -43,7 +43,7 @@
   fb.onclick=function(){var i=F.indexOf(P);if(i>=0)F.splice(i,1);else F.unshift(P);try{localStorage.setItem('hl_fav',JSON.stringify(F.slice(0,50)))}catch(e){}fv()};
   $('[data-share]',H).onclick=function(){var u=location.origin+P;if(navigator.share){navigator.share({title:nm,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){this.textContent='✓ 링크 복사됨'}.bind(this)).catch(function(){})}};
   // 설치 안내 칸(#hl-inst)이 없는 페이지에서는 '앱으로 설치' 버튼을 숨김 (눌러도 아무 데도 안 가는 것 방지)
-  var ck=function(){setTimeout(function(){if(!document.getElementById('hl-inst')){var b=$('.h2bt .s',H);if(b)b.hidden=true}},800)};if(document.readyState==='complete')ck();else window.addEventListener('load',ck);
+  var ck=function(){setTimeout(function(){if(!document.getElementById('hl-inst')){var b=$('.h2bt .dl',H)||$('.h2bt .s',H);if(b)b.hidden=true}},800)};if(document.readyState==='complete')ck();else window.addEventListener('load',ck);
   // 함께 쓰면 좋은 도구 → 아이콘 카드
   var rel=$('.card.rel',M);
   if(rel){var L=$$('li a',rel).slice(0,6);if(L.length){
@@ -100,4 +100,32 @@
   var DS=L.filter(function(a){var f=a.querySelector('.fm');return f&&f.textContent.trim()==='디자인'}).map(it);
   if(DS.length>=6){var dz=el('<section class="h2ds h2v" data-k="'+E(K)+'"><div class="hd"><h2>디자인·3D 도구 <small>'+DS.length+'개 · 3D 방 꾸미기·카드뉴스·포스터</small></h2><a href="/design/">전체 보기 →</a></div><div class="rw">'+DS.map(function(x,i){return '<a href="'+E(x.h)+'" style="--cb:'+CB[i%CB.length]+'"><span class="im"><img src="'+E(th(x.h))+'" alt="" loading="lazy" onerror="this.parentNode.innerHTML=\''+x.lg.replace(/'/g,"\\'").replace(/"/g,'&quot;')+'\'"></span><b>'+E(x.n)+'</b><small>'+E(x.d)+'</small></a>'}).join('')+'</div></section>');list.parentNode.insertBefore(dz,list.nextSibling)}
  }
+// 2번째 페이지 블랙망고식: 앱 받기·정보 줄·미리보기(STEP)·이런 분께 (2026-12-22)
+function bmDetail(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var H=$('.h2hero');if(!H){if((bmDetail.n=(bmDetail.n||0)+1)<25)setTimeout(bmDetail,150);return}if(H.dataset.bm)return;H.dataset.bm=1;
+var M=$('main');
+// 1) 앱 받기 버튼 (기기에 맞는 설치를 바로)
+var bt=$('.h2bt',H);var go=$('.h2bt .p',H),ins=$('.h2bt .s',H);
+if(ins){ins.className='dl';ins.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>앱 받기';
+ ins.onclick=function(e){var b=$$('#hl-inst button');if(!b.length)return;e.preventDefault();var ua=navigator.userAgent;var k=/iPhone|iPad|iPod/.test(ua)?1:/Android/.test(ua)?0:2;(b[k]||b[0]).click()};
+ bt.insertBefore(ins,go);go.className='p2';go.textContent='바로 쓰기'}
+// 2) 정보 줄: 분류 · 쓰는 곳 · 가격
+var cr=$('.cr',H),cat=cr?($$('a',cr).pop()||{}).textContent:'';
+var meta=document.createElement('div');meta.className='bmmeta';
+meta.innerHTML=(cat?'<span><b>분류</b>'+E(cat)+'</span>':'')+'<span><b>쓰는 곳</b>웹 · 안드로이드 · 아이폰 · PC</span><span><b>가격</b>무료 · 가입 없음</span>';
+var nm=$('.h2id',H);nm.parentNode.insertBefore(meta,nm.nextSibling);
+// 3) 이런 분께 필요해요 ('~할 때 써요' 글에서)
+var wp=$$('p',M).filter(function(p){return /때 써요/.test(p.textContent)})[0];
+var who=[];if(wp){var s=wp.textContent.split(/때 써요/)[0];who=s.split(/,\s*|때\s+|\s+또는\s+/).map(function(x){return x.replace(/^\s*(이럴|이런|회사에서|주로)?\s*/,'$1 ').trim()}).filter(function(x){return x.length>4}).slice(0,3).map(function(x){return /때$/.test(x)?x:x+' 때'})}
+// 4) 미리보기·이용 방법 (사용 방법 단계 그림)
+var st=$$('.xp-step',M);
+var html='';
+if(st.length){html+='<section class="bmprev"><div class="hd"><h2>미리보기 · 이렇게 써요</h2><span>'+st.length+'단계</span></div><div class="rw">'+st.map(function(s,i){var im=$('img',s),t=$('.xp-stt',s);var tt=t?t.textContent.replace(/^\d+단계/,'').trim():'';return '<a href="#xp-2" class="it"><span class="im"><img src="'+E(im?im.getAttribute('src'):'')+'" alt="" loading="lazy"></span><b>STEP '+(i<9?'0':'')+(i+1)+'</b><span class="tt">'+E(tt)+'</span></a>'}).join('')+'</div></section>'}
+if(who.length){html+='<section class="bmwho"><h2>이런 분께 필요해요</h2><ul>'+who.map(function(w){return '<li>'+E(w)+'</li>'}).join('')+'</ul></section>'}
+if(html){var d=document.createElement('div');d.className='bmx';d.innerHTML=html;H.parentNode.insertBefore(d,H.nextSibling)}
+
+}
+if(!/^\/ipsi\//.test(location.pathname)&&!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bmDetail,0)});else setTimeout(bmDetail,0)}
 })();
