@@ -122,6 +122,8 @@ function showForb(){var ai=$('#mode').value==='ai';return !ai||+$('#me').value==
 var AC=null;function tick(p){if(!$('#snd').checked)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(p===1?520:640,t);o.frequency.exponentialRampToValueAtTime(180,t+.07);f.type='lowpass';f.frequency.value=1800;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(f);f.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.13)}catch(e){}}
 function fanfare(win){if(!$('#snd').checked)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var notes=win?[523,659,784,1047]:[392,330,262];notes.forEach(function(f,i){var t=AC.currentTime+i*.12,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
 
+var KV=null;function say(t){if(!$('#voice')||!$('#voice').checked||!window.speechSynthesis)return;try{var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=1.05;if(!KV){var vs=speechSynthesis.getVoices()||[];KV=vs.filter(function(v){return /^ko/i.test(v.lang)})[0]||null}if(KV)u.voice=KV;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',function(){KV=null});
 /* ---------- 진행 ---------- */
 function nm(p){return p===1?'흑':'백'}
 function dot(p){return '<i class="om-dot om-'+(p===1?'b':'w')+'"></i>'}
@@ -141,19 +143,19 @@ function status(){$('#rec').textContent=recText();players();if(over)return;if(re
  $('#undo').disabled=!hist.length||thinking;$('#hint').disabled=over||thinking||(isAI()&&turn!==me())}
 function banner(t,sub){var b=$('#om-ban');b.querySelector('b').textContent=t;b.querySelector('span').textContent=sub||'';b.hidden=false}
 function finish(p,line){over=true;winLine=line;var t,s='';
- if(isAI()){if(p===me()){REC.lv[lv()][0]++;REC.streak++;if(REC.streak>REC.best)REC.best=REC.streak;t='이겼어요! 🎉';s=LV[lv()]+' 컴퓨터를 '+hist.length+'수 만에 이겼어요.';result='w';fanfare(true)}else{REC.lv[lv()][1]++;REC.streak=0;t='컴퓨터가 이겼어요';s='‘복기’로 어디서 밀렸는지 되짚어 보세요.';result='l';fanfare(false)}store.set('omokrec2',REC)}
- else{t=nm(p)+'이 이겼어요!';s=hist.length+'수 만에 끝났어요.';fanfare(true)}
+ if(isAI()){if(p===me()){REC.lv[lv()][0]++;REC.streak++;if(REC.streak>REC.best)REC.best=REC.streak;t='이겼어요! 🎉';s=LV[lv()]+' 컴퓨터를 '+hist.length+'수 만에 이겼어요.';result='w';fanfare(true);say('축하해요. 이겼어요!')}else{REC.lv[lv()][1]++;REC.streak=0;t='컴퓨터가 이겼어요';s='‘복기’로 어디서 밀렸는지 되짚어 보세요.';result='l';fanfare(false);say('아쉬워요. 컴퓨터가 이겼어요.')}store.set('omokrec2',REC)}
+ else{t=nm(p)+'이 이겼어요!';s=hist.length+'수 만에 끝났어요.';fanfare(true);say(nm(p)+'이 이겼어요!')}
  msg(dot(p)+t);banner(t,s);$('#rv').hidden=false;status()}
-function place(x,y){if(over||B[y][x])return false;var f=forbidden(x,y,turn);if(f){msg(dot(turn)+'여기는 흑 금수('+f+') 자리예요. 다른 곳에 두세요.');return false}
+function place(x,y){if(over||B[y][x])return false;var f=forbidden(x,y,turn);if(f){msg(dot(turn)+'여기는 흑 금수('+f+') 자리예요. 다른 곳에 두세요.');say('금수 자리예요');return false}
  B[y][x]=turn;hist.push([x,y,turn]);anim={i:hist.length-1,t:performance.now()};ghost=null;hint=null;tick(turn);
  var r=info(x,y,turn);if(r.five){var line=lineOf(x,y,turn);finish(turn,line);draw();return true}
  if(hist.length===N*N){over=true;msg('비겼어요');banner('비겼어요','판이 꽉 찼어요.');draw();return true}
- turn=3-turn;status();draw();return true}
+ if(r.o4||r.f4>=2)say(r.f4>=2?'사사':'열린 사');else if(r.f4)say('사');else if(r.o3>=2)say('삼삼');else if(r.o3)say('삼');turn=3-turn;status();draw();return true}
 function lineOf(x,y,p){for(var i=0;i<4;i++){var d=DIRS[i],a=0,b=0;while(inb(x+d[0]*(a+1),y+d[1]*(a+1))&&B[y+d[1]*(a+1)][x+d[0]*(a+1)]===p)a++;while(inb(x-d[0]*(b+1),y-d[1]*(b+1))&&B[y-d[1]*(b+1)][x-d[0]*(b+1)]===p)b++;var n=a+b+1;if(exactFor(p)?n===5:n>=5){var L=[];for(var k=-b;k<=a;k++)L.push([x+d[0]*k,y+d[1]*k]);return L}}return null}
 function aiTurn(){if(over||!isAI()||turn===me())return;thinking=true;status();var my=++token;setTimeout(function(){if(my!==token)return;var m=aiMove(turn,lv());thinking=false;if(my!==token)return;if(m)place(m[0],m[1]);status()},hist.length<2?200:280)}
 function reset(){token++;thinking=false;B=[];for(var y=0;y<N;y++){B.push([]);for(var x=0;x<N;x++)B[y].push(0)}hist=[];turn=1;over=false;winLine=null;ghost=null;hint=null;review=-1;anim=null;result=null;cur={x:7,y:7};$('#om-ban').hidden=true;$('#rv').hidden=true;$('#rvbar').hidden=true;save();status();draw();aiTurn()}
 function human(x,y){if(review>=0){exitReview()}if(over||thinking)return;if(isAI()&&turn!==me())return;if(B[y][x])return;
- if($('#confirm').checked&&!(ghost&&ghost.x===x&&ghost.y===y)){var f=forbidden(x,y,turn);if(f){msg(dot(turn)+'여기는 흑 금수('+f+') 자리예요.');return}ghost={x:x,y:y};draw();return}
+ if($('#confirm').checked&&!(ghost&&ghost.x===x&&ghost.y===y)){var f=forbidden(x,y,turn);if(f){msg(dot(turn)+'여기는 흑 금수('+f+') 자리예요.');say('금수 자리예요');return}ghost={x:x,y:y};draw();return}
  if(place(x,y))aiTurn()}
 function xy(e){var r=cv.getBoundingClientRect();var mx=(e.clientX-r.left)*(S/r.width),my=(e.clientY-r.top)*(S/r.height);var x=Math.round((mx-OFF)/M),y=Math.round((my-OFF)/M);return inb(x,y)?{x:x,y:y}:null}
 cv.addEventListener('click',function(e){kbd=false;var p=xy(e);if(p){cur=p;human(p.x,p.y)}});
@@ -167,15 +169,15 @@ function undo(){if(!hist.length||thinking&&false)return;token++;thinking=false;i
  for(var i=0;i<n&&hist.length;i++){var h=hist.pop();B[h[1]][h[0]]=0;turn=h[2]}
  over=false;winLine=null;ghost=null;hint=null;anim=null;$('#om-ban').hidden=true;$('#rv').hidden=true;
  if(isAI()&&turn!==me()){status();draw();aiTurn();return}status();draw()}
-function doHint(){if(over||thinking||(isAI()&&turn!==me()))return;var m=aiMove(turn,2);if(m){hint=m;ghost=null;msg(dot(turn)+'보라색 점선 자리를 추천해요 ('+String.fromCharCode(65+m[0])+(N-m[1])+')');draw()}}
+function doHint(){if(over||thinking||(isAI()&&turn!==me()))return;var m=aiMove(turn,2);if(m){hint=m;ghost=null;msg(dot(turn)+'보라색 점선 자리를 추천해요 ('+String.fromCharCode(65+m[0])+(N-m[1])+')');say('여기를 추천해요');draw()}}
 function enterReview(){review=hist.length;players();$('#rvbar').hidden=false;$('#om-ban').hidden=true;var r=$('#rvr');r.max=hist.length;r.value=hist.length;rvText();draw()}
 function exitReview(){review=-1;$('#rvbar').hidden=true;draw();status()}
 function rvText(){$('#rvn').textContent=review+' / '+hist.length+'수';var h=hist[review-1];msg(h?dot(h[2])+review+'수: '+nm(h[2])+' '+String.fromCharCode(65+h[0])+(N-h[1]):'첫 수 전')}
 function step(d){review=Math.max(0,Math.min(hist.length,review+d));$('#rvr').value=review;rvText();draw()}
-function save(){OPT={mode:$('#mode').value,lv:lv(),me:me(),rule:rule(),num:$('#num').checked,confirm:$('#confirm').checked,snd:$('#snd').checked};store.set('omokopt',OPT)}
+function save(){OPT={mode:$('#mode').value,lv:lv(),me:me(),rule:rule(),num:$('#num').checked,confirm:$('#confirm').checked,snd:$('#snd').checked,voice:$('#voice').checked};store.set('omokopt',OPT)}
 function sync(){$('#lvf').style.display=isAI()?'':'none';$('#mef').style.display=isAI()?'':'none'}
 /* 처음 값 */
-$('#mode').value=OPT.mode==='pvp'?'pvp':'ai';$('#lv').value=String(Math.max(0,Math.min(3,OPT.lv|0)));$('#me').value=OPT.me===2?'2':'1';$('#rule').value=/^(free|exact|renju)$/.test(OPT.rule)?OPT.rule:'free';$('#num').checked=!!OPT.num;$('#confirm').checked=!!OPT.confirm;$('#snd').checked=OPT.snd!==false;sync();
+$('#mode').value=OPT.mode==='pvp'?'pvp':'ai';$('#lv').value=String(Math.max(0,Math.min(3,OPT.lv|0)));$('#me').value=OPT.me===2?'2':'1';$('#rule').value=/^(free|exact|renju)$/.test(OPT.rule)?OPT.rule:'free';$('#num').checked=!!OPT.num;$('#confirm').checked=!!OPT.confirm;$('#snd').checked=OPT.snd!==false;$('#voice').checked=OPT.voice!==false;sync();
 $('#new').onclick=reset;$('#undo').onclick=undo;$('#hint').onclick=doHint;$('#rv').onclick=enterReview;$('#rvx').onclick=exitReview;$('#rvp').onclick=function(){step(-1)};$('#rvn2').onclick=function(){step(1)};$('#rvs').onclick=function(){step(-999)};$('#rve').onclick=function(){step(999)};
 function full(on){var G=$('#om-game');G.classList.toggle('om-full',on);document.documentElement.classList.toggle('om-lock',on);fit();if(on)cv.focus({preventScroll:true})}
 $('#full').onclick=function(){full(true)};$('#fx').onclick=function(){full(false)};$('#fnew').onclick=reset;$('#fundo').onclick=undo;$('#fhint').onclick=doHint;
@@ -184,7 +186,7 @@ $('#rvr').oninput=function(){review=+this.value;rvText();draw()};
 $('#again').onclick=reset;$('#banrv').onclick=enterReview;
 ['#mode','#me','#rule'].forEach(function(s){$(s).addEventListener('change',function(){sync();reset()})});
 $('#lv').addEventListener('change',function(){save();status()});
-['#num','#snd'].forEach(function(s){$(s).addEventListener('change',function(){save();draw()})});
+['#num','#snd','#voice'].forEach(function(s){$(s).addEventListener('change',function(){save();draw()})});
 $('#confirm').addEventListener('change',function(){ghost=null;save();status();draw()});
 window.addEventListener('resize',fit);
 window.HLOmok={place:function(x,y){ghost=null;if(place(x,y))aiTurn()},board:function(){return B},over:function(){return over},hist:function(){return hist},aiMove:function(p,l){return aiMove(p,l==null?lv():l)},forbidden:forbidden,set:function(stones,t){reset();token++;stones.forEach(function(s){B[s[1]][s[0]]=s[2];hist.push(s)});turn=t;draw()}};
