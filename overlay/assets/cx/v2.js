@@ -32,7 +32,7 @@
    '<div class="h2bt"><a class="p" href="#tool">→ 바로 쓰기</a><a class="s" href="#hl-inst">앱으로 설치</a></div>'+
    '<div class="h2sb"><button type="button" data-fav>☆ 즐겨찾기</button><button type="button" data-share>↗ 친구에게 보내기</button></div>'+
    (sf?'<p class="h2sf">🔒 '+E(sf.textContent.trim())+'</p>':'')+'</div>'+
-   '<div class="h2f h2fd" style="--a:'+pal(P)[0]+';--b:'+pal(P)[1]+'"><span class="pl">'+E((cr&&$$('a',cr).pop()||{}).textContent||'도구')+'</span><h3>'+E(nm)+'</h3><p>'+E(short)+'</p>'+'<img class="pt" src="'+th(P)+'" alt="" onerror="this.remove()">'+('<img class="ar" src="'+ART+'" alt="">')+'<a class="ft" href="#tool"><span class="lg"><img src="'+ART+'" alt=""></span><div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div></a></div></section>');
+   '<div class="h2f h2fd" style="--a:'+pal(P)[0]+';--b:'+pal(P)[1]+'"><span class="pl">'+E((cr&&$$('a',cr).pop()||{}).textContent||'도구')+'</span><h3>'+E(nm)+'</h3><p>'+E(short)+'</p>'+'<span class="shot"><img class="pt" src="'+th(P)+'" alt="" onerror="this.closest(\'.h2f\').classList.add(\'noth\')"></span>'+('<img class="ar" src="'+ART+'" alt="">')+'<a class="ft" href="#tool"><span class="lg"><img src="'+ART+'" alt=""></span><div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div></a></div></section>');
   // h1·소개 글은 그대로 옮겨서 검색에 보이는 글자가 줄지 않게
   var box=$('.h2nm',H);if(h1)box.appendChild(h1);if(ld){ld.className='ld';box.appendChild(ld)}
   hd.parentNode.insertBefore(H,hd);hd.hidden=true;
@@ -77,7 +77,11 @@
   $$('.h2c,.h2rw a',T).forEach(reveal);
 
   // 전체 도구 카드 위쪽에 도구 화면 그림 (휴대폰 화면 전체가 보이게, 아이콘이 가리지 않게)
-  L.forEach(function(a){if(a.querySelector('.th'))return;var s=document.createElement('span');s.className='th';var i=new Image();i.loading='lazy';i.alt='';i.onerror=function(){s.remove();a.classList.remove('hasth')};i.src=th(a.getAttribute('href'));s.appendChild(i);a.insertBefore(s,a.firstChild);a.classList.add('hasth')});
+  var TINT=['#FFF1EE','#EAF8F2','#FFF6E6','#EEF0FF','#EAF5FC','#F5EEFD'];function hh(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+  function kw(n){n=n.replace(/\(.*?\)/g,'').replace(/\s*(양식|만들기|작성|계산기|계산|무료|온라인|도구|변환기?)\s*/g,' ').trim();var w=n.split(/\s+/);var k=w.slice(0,2).join(' ');if(k.length>7)k=w[0];return k.slice(0,9)}
+  L.forEach(function(a){if(a.querySelector('.th'))return;var h=a.getAttribute('href')||'',b=a.querySelector('b'),n=b?b.textContent.trim():'',c=hh(h)%6,lay=hh(h+'#l')%4,P=PAL[c],lg=a.querySelector('.lg');
+   var t=document.createElement('span');t.className='th cvw';t.innerHTML='<span class="cv L'+lay+'" style="--a:'+P[0]+';--b:'+P[1]+';--t:'+TINT[c]+'"><span class="pp"><span class="ph">'+E(kw(n)||n)+'</span><span class="sc"><img alt="" loading="lazy" src="'+E(th(h))+'"></span><i></i><i style="width:78%"></i><i style="width:60%"></i></span></span>';
+   var im=t.querySelector('img');im.onerror=function(){t.firstChild.classList.add('noimg');im.remove()};a.insertBefore(t,a.firstChild);if(lg){t.appendChild(lg);lg.classList.add('cvlg')}a.classList.add('hasth')});
   // 전체 도구 카드: 분류 색 표시 + HOT(추천 앞쪽 3개) · NEW(최근 보강) 표시
   var hot={};D.slice(0,3).forEach(function(x){hot[x.h]=1});
   L.forEach(function(a){var f=a.querySelector('.fm');if(f)a.setAttribute('data-c',f.textContent.trim());if(hot[a.getAttribute('href')])a.setAttribute('data-b','HOT')});
