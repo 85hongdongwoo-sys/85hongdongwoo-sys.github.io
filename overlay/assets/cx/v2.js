@@ -10,7 +10,7 @@
  function art(d,cb){var i=new Image();i.onload=function(){cb('/assets/art/hl/ln-'+d+'.svg')};i.onerror=function(){cb('/assets/art/hl/ln-doc.svg')};i.src='/assets/art/hl/ln-'+d+'.svg'}
  var app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
  function reveal(n){if(!('IntersectionObserver' in window)){return}n.classList.add('h2up');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{rootMargin:'0px 0px -40px 0px'});o.observe(n)}
- var tool=document.getElementById('tool'),hd=$('header.top',M);
+ var tool=document.getElementById('tool')||(M&&M.classList.contains('cx-tool')?$('.card.tool',M)||$('section.card',M):null),hd=$('header.top',M);
  var PAL=[['#FF9A7B','#C94C7C'],['#45C1A0','#1E7A57'],['#FFB86B','#E0567A'],['#6A6EE0','#2F3590'],['#4FB3D9','#1F6FA8'],['#B08AF0','#6D3FC0']];
  function pal(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PAL[h%PAL.length]}
  function kwd(n){n=(n||'').replace(/\(.*?\)/g,'').replace(/\s*(양식|만들기|작성|계산기|계산|무료|온라인|도구|변환기?)\s*/g,' ').trim();var w=n.split(/\s+/);var k=w.slice(0,2).join(' ');if(k.length>7)k=w[0];return k.slice(0,9)}
@@ -21,9 +21,8 @@
  if(tool&&hd&&!hd.classList.contains('hub')){
   var h1=$('h1',hd),ld=$('.lead',hd),cr=$('.crumb',hd),sf=$('.safe',hd);
   var nm=h1?h1.textContent.replace(/\s+/g,' ').trim():document.title;
-  var tx=tool.textContent,ch=['무료','가입 없음'];
+  var tx=[].slice.call(tool.querySelectorAll('button,a[download],a.btn')).map(function(b){return b.textContent}).filter(function(t){return /받기|저장|내보내기|다운/.test(t)}).join(' '),ch=['무료','가입 없음'];
   [['PDF','PDF'],['워드','워드'],['엑셀','엑셀'],['HWP','한글'],['PNG','PNG'],['SVG','SVG'],['JPG','JPG'],['.ics','캘린더']].forEach(function(f){if(tx.indexOf(f[0])>=0&&ch.length<5)ch.push(f[1]+' 저장')});
-  if(ch.length<4)ch.push('휴대폰·PC');
   var shot=$('.xp-shot img',M),shotSrc=shot?(shot.currentSrc||shot.getAttribute('src')):'';
   if(shot&&shot.getAttribute('srcset')){var m=shot.getAttribute('srcset').match(/(\S+)\s+816w/);if(m)shotSrc=m[1]}
   var lead=ld?ld.textContent.trim():'';var m1=lead.match(/^.*?[.요](?=\s|$)/);var short=(m1?m1[0]:lead);if(short.length>90)short=short.slice(0,89)+'…';
@@ -33,7 +32,7 @@
    '<div class="h2bt"><a class="p" href="#tool">→ 바로 쓰기</a><a class="s" href="#hl-inst">앱으로 설치</a></div>'+
    '<div class="h2sb"><button type="button" data-fav>☆ 즐겨찾기</button><button type="button" data-share>↗ 친구에게 보내기</button></div>'+
    (sf?'<p class="h2sf">🔒 '+E(sf.textContent.trim())+'</p>':'')+'</div>'+
-   '<div class="h2f h2fd" style="--a:'+pal(P)[0]+';--b:'+pal(P)[1]+'"><span class="pl">'+E((cr&&$$('a',cr).pop()||{}).textContent||'도구')+'</span><h3>'+E(nm)+'</h3><p>'+E(short)+'</p>'+'<span class="shot"><span class="ph">'+E(kwd(nm)||nm)+'</span><span class="sc"><img class="pt" src="'+th(P)+'" alt="" onerror="this.closest(\'.h2f\').classList.add(\'noth\')"></span></span>'+('<img class="ar" src="'+ART+'" alt="">')+'<a class="ft" href="#tool"><span class="lg"><img src="'+ART+'" alt=""></span><div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div></a></div></section>');
+   '<div class="h2f h2fd" style="--a:'+pal(P)[0]+';--b:'+pal(P)[1]+'"><span class="pl">'+E((cr&&$$('a',cr).pop()||{}).textContent||'도구')+'</span><h3>'+E(nm)+'</h3><p>'+E(short)+'</p>'+'<span class="shot"><span class="ph">'+E(kwd(nm)||nm)+'</span><span class="sc"><img class="pt" src="'+th(P)+'" alt="" onerror="this.closest(\'.h2f\').classList.add(\'noth\')"><span class="nf"><img src="'+ART+'" alt=""><em>'+E(short)+'</em></span></span></span>'+('<img class="ar" src="'+ART+'" alt="">')+'<a class="ft" href="#tool"><span class="lg"><img src="'+ART+'" alt=""></span><div><b>바로 쓰기 →</b><span>무료 · 가입 없음</span></div></a></div></section>');
   // h1·소개 글은 그대로 옮겨서 검색에 보이는 글자가 줄지 않게
   var box=$('.h2nm',H);if(h1)box.appendChild(h1);if(ld){ld.className='ld';box.appendChild(ld)}
   hd.parentNode.insertBefore(H,hd);hd.hidden=true;
@@ -109,7 +108,7 @@ var M=$('main');
 // 1) 앱 받기 버튼 (기기에 맞는 설치를 바로)
 var bt=$('.h2bt',H);var go=$('.h2bt .p',H),ins=$('.h2bt .s',H);
 if(ins){ins.className='dl';ins.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>앱 받기';
- ins.onclick=function(e){var b=$$('#hl-inst button');if(!b.length)return;e.preventDefault();var ua=navigator.userAgent;var k=/iPhone|iPad|iPod/.test(ua)?1:/Android/.test(ua)?0:2;(b[k]||b[0]).click()};
+ ins.onclick=function(e){var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);var b=$('#hl-inst button.'+(ios?'i':and?'a':'p'))||$('#hl-inst button.me');if(!b)return;e.preventDefault();e.stopPropagation();b.click()};
  bt.insertBefore(ins,go);go.className='p2';go.textContent='바로 쓰기'}
 // 2) 정보 줄: 분류 · 쓰는 곳 · 가격
 var cr=$('.cr',H),cat=cr?($$('a',cr).pop()||{}).textContent:'';
@@ -118,7 +117,7 @@ meta.innerHTML=(cat?'<span><b>분류</b>'+E(cat)+'</span>':'')+'<span><b>쓰는 
 var nm=$('.h2id',H);nm.parentNode.insertBefore(meta,nm.nextSibling);
 // 3) 이런 분께 필요해요 ('~할 때 써요' 글에서)
 var wp=$$('p',M).filter(function(p){return /때 써요/.test(p.textContent)})[0];
-var who=[];if(wp){var s=wp.textContent.split(/때 써요/)[0];who=s.split(/,\s*|때\s+|\s+또는\s+/).map(function(x){return x.replace(/^\s*(이럴|이런|회사에서|주로)?\s*/,'$1 ').trim()}).filter(function(x){return x.length>4}).slice(0,3).map(function(x){return /때$/.test(x)?x:x+' 때'})}
+var who=[];if(wp){var s=wp.textContent.split(/때 써요/)[0];s=s.split(/[.?!]\s+/).pop();who=s.split(/때[,\s]+|\s+또는\s+/).map(function(x){return x.replace(/^\s*(이럴|이런|주로)\s*/,'').replace(/[,\s]+$/,'').trim()}).filter(function(x){var o=(x.match(/[(\[「‘“]/g)||[]).length,c=(x.match(/[)\]」’”]/g)||[]).length;return x.length>4&&x.length<=45&&o===c&&!/때$/.test(x)&&!/때문에$/.test(x)}).slice(0,3).map(function(x){return x+' 때'})}
 // 4) 미리보기·이용 방법 (사용 방법 단계 그림)
 var st=$$('.xp-step',M);
 var html='';

@@ -158,22 +158,22 @@ html.h2hub .h2top .h2f.noth .dt{top:22px;bottom:auto;right:22px}
 
 /* 전체 도구 카드: 종이 위에 실제 앱 화면, 아이콘은 왼쪽 아래 */
 html.h2hub #cxl>a.cx-i .th.cvw{position:relative;padding:0;background:none}
-.cv{position:absolute;inset:0;overflow:hidden;display:block;background:var(--t)}
-.cv i{font-style:normal}
-.cv.L1{background:var(--t) radial-gradient(circle,rgba(0,0,40,.07) 1.2px,transparent 1.4px) 0 0/14px 14px}
-.cv.L2{background:linear-gradient(160deg,var(--t) 0,var(--t) 55%,color-mix(in srgb,var(--a) 35%,var(--t)) 55%)}
-.cv.L3{background:linear-gradient(140deg,var(--b),#1B1E3A)}
-.cv .pp{position:absolute;top:16px;bottom:-8px;width:62%;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px 10px 0 0;box-shadow:0 12px 26px -12px rgba(0,0,40,.35);padding:9px 0 0;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
-.cv.L1 .pp,.cv.L3 .pp{left:auto;right:12px;transform:none;width:60%}
-.cv.L3 .pp{box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
-.cv .ph{display:block;flex:none;font-weight:600;font-size:12.5px;color:var(--b)!important;text-align:center;margin:0 10px;border-bottom:2px solid var(--b);padding-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cv .sc{position:relative;flex:1;overflow:hidden;display:block}
+:where(#cxl,.h2sim) .cv{position:absolute;inset:0;overflow:hidden;display:block;background:var(--t)}
+:where(#cxl,.h2sim) .cv i{font-style:normal}
+:where(#cxl,.h2sim) .cv.L1{background:var(--t) radial-gradient(circle,rgba(0,0,40,.07) 1.2px,transparent 1.4px) 0 0/14px 14px}
+:where(#cxl,.h2sim) .cv.L2{background:linear-gradient(160deg,var(--t) 0,var(--t) 55%,color-mix(in srgb,var(--a) 35%,var(--t)) 55%)}
+:where(#cxl,.h2sim) .cv.L3{background:linear-gradient(140deg,var(--b),#1B1E3A)}
+:where(#cxl,.h2sim) .cv .pp{position:absolute;top:16px;bottom:-8px;width:62%;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px 10px 0 0;box-shadow:0 12px 26px -12px rgba(0,0,40,.35);padding:9px 0 0;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
+:where(#cxl,.h2sim) .cv.L1 .pp,:where(#cxl,.h2sim) .cv.L3 .pp{left:auto;right:12px;transform:none;width:60%}
+:where(#cxl,.h2sim) .cv.L3 .pp{box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+:where(#cxl,.h2sim) .cv .ph{display:block;flex:none;font-weight:600;font-size:12.5px;color:var(--b)!important;text-align:center;margin:0 10px;border-bottom:2px solid var(--b);padding-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(#cxl,.h2sim) .cv .sc{position:relative;flex:1;overflow:hidden;display:block}
 html.h2hub #cxl>a.cx-i .th.cvw .cv .sc img{display:block!important;position:absolute!important;left:-7%!important;width:114%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill!important;top:50%!important;transform:translateY(-54%)!important;border-radius:0!important}
-.cv .pp i{display:none;height:6px;border-radius:3px;background:#E6E8F2;margin:7px 12px}
-.cv.noimg .sc{display:none}.cv.noimg .pp i{display:block}.cv.noimg .pp i:first-of-type{margin-top:10px}
+:where(#cxl,.h2sim) .cv .pp i{display:none;height:6px;border-radius:3px;background:#E6E8F2;margin:7px 12px}
+:where(#cxl,.h2sim) .cv.noimg .sc{display:none}:where(#cxl,.h2sim) .cv.noimg .pp i{display:block}:where(#cxl,.h2sim) .cv.noimg .pp i:first-of-type{margin-top:10px}
 html.h2hub #cxl>a.cx-i.hasth .lg.cvlg{display:flex!important;position:absolute;left:12px;bottom:12px;width:38px;height:38px;border-radius:11px;box-shadow:0 0 0 2px #fff,0 6px 12px -6px rgba(0,0,40,.4);z-index:2;margin:0}
 html.h2hub #cxl>a.cx-i.hasth .lg.cvlg svg{width:30px;height:30px}
-@media(max-width:560px){html.h2hub #cxl>a.cx-i .th.cvw .cv .pp{width:70%;top:30px;left:auto;right:8px;transform:none}.cv .ph{font-size:11px}html.h2hub #cxl>a.cx-i.hasth .lg.cvlg{left:8px;bottom:8px;width:30px;height:30px}html.h2hub #cxl>a.cx-i.hasth .lg.cvlg svg{width:23px;height:23px}}
+@media(max-width:560px){html.h2hub #cxl>a.cx-i .th.cvw .cv .pp{width:70%;top:30px;left:auto;right:8px;transform:none}:where(#cxl,.h2sim) .cv .ph{font-size:11px}html.h2hub #cxl>a.cx-i.hasth .lg.cvlg{left:8px;bottom:8px;width:30px;height:30px}html.h2hub #cxl>a.cx-i.hasth .lg.cvlg svg{width:23px;height:23px}}
 
 /* 2번째 페이지 색 카드: 휴대폰 대신 종이 위 실제 앱 화면 */
 .h2hero .h2f .shot{position:absolute;right:18px;top:18px;bottom:-10px;width:40%;max-width:230px;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 16px 30px -14px rgba(0,0,40,.55);z-index:1}
@@ -200,7 +200,7 @@ html.h2hub #cxl>a.cx-i.hasth .lg.cvlg svg{width:30px;height:30px}
 html .h2hero .h2f .shot .sc img.pt{top:50%!important;transform:translateY(-50%)!important}
 .h2sim a>span:not(.cvs){padding-bottom:14px}
 
-.cv .q{display:none}.cv.noimg .q{flex:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:9px 12px 0;font-size:11.5px;line-height:1.45;color:#3A3F66!important;font-weight:500}
+:where(#cxl,.h2sim) .cv .q{display:none}:where(#cxl,.h2sim) .cv.noimg .q{flex:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:9px 12px 0;font-size:11.5px;line-height:1.45;color:#3A3F66!important;font-weight:500}
 
 /* 2번째 페이지 블랙망고식 */
 .h2hero .h2bt{display:flex;gap:8px;flex-wrap:wrap}
@@ -232,3 +232,9 @@ main.cx-tool #cxn .gxn-q{display:flex;align-items:center;gap:8px}
 .h2hero .h2f.h2fd .shot{left:50%;right:auto;transform:translateX(-50%);width:58%;max-width:250px;top:52px}
 .h2hero .h2f.h2fd .pl{margin:0 auto}
 @media(max-width:560px){.h2hero .h2f.h2fd{min-height:190px!important;height:190px}.h2hero .h2f.h2fd .shot{width:56%;top:46px}.h2hero .h2bt button.ic{padding:9px 10px}.h2hero .h2bt .dl,.h2hero .h2bt .p2{flex:1 1 40%}}
+/* 그림 없는 도구: 종이 안에 아이콘·한 줄 설명 */
+.h2hero .h2f .nf{display:none}
+.h2hero .h2f.h2fd.noth .shot{display:flex!important}
+.h2hero .h2f.noth .nf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;padding:12px 14px;text-align:center}
+.h2hero .h2f.noth .nf img{width:64px;height:64px;border-radius:18px}
+.h2hero .h2f.noth .nf em{font-style:normal;font-size:13px;line-height:1.5;color:#4D5480;font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
