@@ -307,6 +307,7 @@ _DZ = ['card-news', 'youtube-thumbnail', 'sns-profile', 'poster', 'banner', 'sti
        'panorama-viewer', 'dxf-viewer']
 DESIGN = {
     'key': 'design', 'url': '/design/', 'name': '디자인',
+    'exclude': ['/design/room-3d-app.html'],  # 전체 화면 3D 앱: 분류 줄·사이드바를 넣으면 3D 화면이 찌그러짐 (2026-12-22)
     'title': '디자인 도구 — 카드뉴스·유튜브 썸네일·포스터·3D 방 꾸미기·그래프·그라데이션 무료 | 홍라이프 도구',
     'desc': '카드뉴스·유튜브 썸네일·포스터·현수막 같은 그래픽, 3D 방·사무실 꾸미기와 3D 프린팅 파일, 그래프·마인드맵·조직도, 그라데이션·패턴 같은 웹 디자인 도구를 모았어요.',
     'intro': '카드뉴스·썸네일·포스터 같은 그래픽부터 3D 방 꾸미기, 3D 프린팅 파일, 그래프·도식, 웹 디자인 소스까지 모았어요. 설치 없이 브라우저에서 바로 만들어요.',
