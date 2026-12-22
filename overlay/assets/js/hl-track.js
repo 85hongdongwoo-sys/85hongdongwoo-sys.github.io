@@ -10,7 +10,7 @@
     /* 사이드바가 있는 페이지는 사이드바가 직접 센다 — 여기서 '오늘 첫 방문' 표시(gx_vd)를 먼저 써 버리면 사이드바가 새 방문을 못 세므로 건드리지 않는다 (2026-12-21 고침) */
     if (!document.querySelector('#cxsb, #gxsb, .gxsb')) {
       try { if (localStorage.getItem('gx_vd') !== _t) { localStorage.setItem('gx_vd', _t); _f = 1; } } catch (e) {}
-      fetch('https://hl-rate.85hongdongwoo.workers.dev/v?n=' + _f, { credentials: 'omit', keepalive: true }).catch(function () {});
+      fetch('https://hl-rate.85hongdongwoo.workers.dev/v?n=' + _f + (function(){try{var v=localStorage.getItem('hl_vid');if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('hl_vid',v)}return '&id='+v}catch(e){return ''}})(), { credentials: 'omit', keepalive: true }).catch(function () {});
     }
   } catch (e) {}
   function ev(n, o) { try { if (window.gtag) gtag('event', n, Object.assign({ page_path: P }, o || {})); } catch (e) {} }
