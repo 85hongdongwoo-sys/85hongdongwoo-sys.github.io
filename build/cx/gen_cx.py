@@ -533,11 +533,12 @@ for _c in CATS:
     for _d in list(_c['dirs']) + list(_c.get('subdirs', {})):
         DIR2KEY.setdefault(_d.split('/')[0], _c['key'])
 KEY2URL = dict([('ipsi', '/ipsi/')] + [(c['key'], c['url']) for c in CATS])
+PAGE2KEY = {u: c['key'] for c in CATS if c['key'] == 'invest' for u, _ in c.get('extra', [])}  # 다른 폴더에서 빌려 온 투자 도구는 투자·부동산으로 표시
 
 
 def catbar_links(p):
     rel = os.path.relpath(p, root).replace(os.sep, '/')
-    cur = DIR2KEY.get(rel.split('/')[0]) if '/' in rel else None
+    cur = PAGE2KEY.get('/' + rel) or (DIR2KEY.get(rel.split('/')[0]) if '/' in rel else None)
     out = ''
     for nm, u in HUBS:
         k = next((kk for kk, uu in KEY2URL.items() if uu == u), '')
