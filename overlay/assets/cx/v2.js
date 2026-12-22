@@ -88,7 +88,7 @@
   L.forEach(function(a){var f=a.querySelector('.fm');if(f)a.setAttribute('data-c',f.textContent.trim());if(hot[a.getAttribute('href')])a.setAttribute('data-b','HOT')});
   fetch('/assets/cx/'+K+'.json?v='+((A&&A.getAttribute('data-v'))||'')).then(function(r){return r.json()}).then(function(J){var nw={};(J.recent||[]).forEach(function(x){nw[x[0]]=1});L.forEach(function(a){if(nw[a.getAttribute('href')]&&!a.getAttribute('data-b'))a.setAttribute('data-b','NEW')})}).catch(function(){});
   // 모음으로 찾아보기: 목록에 잘 안 보이던 모음 페이지
-  var CO={office:[['/design/','디자인·3D 도구 모음','3D 방 꾸미기·카드뉴스·포스터·차트','/design/room-planner.html'],['/driver/','드라이버 다운로드 모음','프린터·그래픽카드 설치 방법','/dev/'],['/gov/','공문서·민원 도우미','위임장·주민센터 준비물','/gov/']],
+  var CO={office:[['/driver/','드라이버 다운로드 모음','프린터·그래픽카드 설치 방법','/dev/'],['/gov/','공문서·민원 도우미','위임장·주민센터 준비물','/gov/']],
    living:[['/gov/','공문서·민원 도우미','위임장 인쇄·대리 발급 예시','/gov/'],['/life/subsidy/eitc.html','근로장려금·자녀장려금','자격·금액·신청 기간 정리','/life/subsidy.html'],['/life/invest/pension-tax-credit.html','연금저축·IRP 세액공제','한도와 환급액 계산','/life/invest/pension-tax-credit.html']],
    cartrip:[['/drive/update/','자동차 내비 업데이트 모음','현대·기아·제네시스·테슬라 등','/drive/update/'],['/drive/','자동차·지도 도구','택시비·중간지점·노선 내비','/drive/parking.html'],['/trip/','홍라이프 여행픽','여행 특가·여행 경비','/trip/']],
    learn:[['/study/meal/seoul.html','지역별 학교 급식 랭킹','이번 주 인기 메뉴 TOP 20','/study/meal/seoul.html']],
@@ -128,4 +128,11 @@ if(html){var d=document.createElement('div');d.className='bmx';d.innerHTML=html;
 
 }
 if(!/^\/ipsi\//.test(location.pathname)&&!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bmDetail,0)});else setTimeout(bmDetail,0)}
+
+function hlTidy(n){var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var M=$('main.cx-tool');if(!M)return;var H=$('.h2hero'),N=$('#cxn',M);if((!H||!N)&&(n||0)<25){setTimeout(function(){hlTidy((n||0)+1)},150);return}
+if(N&&!N.dataset.fold){var q=$('.gxn-q',N);if(q){N.dataset.fold=1;N.classList.add('fold');var t=document.createElement('button');t.type='button';t.className='cxn-tg';t.textContent='분류 전체 보기 ▾';t.onclick=function(){var o=N.classList.toggle('fold');t.textContent=o?'분류 전체 보기 ▾':'분류 접기 ▴'};q.appendChild(t)}}
+if(!H)return;var bt=$('.h2bt',H),sb=$('.h2sb',H);if(bt&&sb){$$('button',sb).forEach(function(b){b.classList.add('ic');if(!b.hasAttribute('data-fav'))b.textContent='↗ 공유';else b.textContent=(/★|됨|담김/.test(b.textContent)?'★ 담김':'☆ 담기');bt.appendChild(b)});sb.remove()}
+$$('.h2chip span',H).forEach(function(s){if(/^(무료|가입 없음)$/.test(s.textContent.trim()))s.remove()})}
+if(!/^\/ipsi\//.test(location.pathname)){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(hlTidy,0)});else setTimeout(hlTidy,0)}
 })();

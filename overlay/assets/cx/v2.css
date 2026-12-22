@@ -221,3 +221,14 @@ html .h2hero .h2f .shot .sc img.pt{top:50%!important;transform:translateY(-50%)!
 .bmwho li{position:relative;padding-left:26px;font-size:14px;color:#2A2E52;line-height:1.5}
 .bmwho li:before{content:'✓';position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#E8F6EF;color:#1E7A57;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
 @media(max-width:560px){.bmprev .it{width:72%}.bmprev .im{height:150px}.h2hero .h2bt .dl,.h2hero .h2bt .p2{flex:1;justify-content:center}}
+
+/* 2번째 페이지 정리 */
+main.cx-tool #cxn.fold .gxn-r{display:none}
+main.cx-tool #cxn .gxn-q{display:flex;align-items:center;gap:8px}
+.cxn-tg{flex:none;border:1px solid #E1E3F2;background:#fff;color:#4D5480;border-radius:10px;padding:8px 12px;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.h2hero .h2bt{align-items:center}
+.h2hero .h2bt button.ic{border:1px solid #E1E3F2;background:#fff;color:#4D5480;border-radius:12px;padding:10px 12px;font-size:13.5px;font-family:inherit;cursor:pointer}
+.h2hero .h2f.h2fd h3,.h2hero .h2f.h2fd p,.h2hero .h2f.h2fd .ft,.h2hero .h2f.h2fd img.ar{display:none!important}
+.h2hero .h2f.h2fd .shot{left:50%;right:auto;transform:translateX(-50%);width:58%;max-width:250px;top:52px}
+.h2hero .h2f.h2fd .pl{margin:0 auto}
+@media(max-width:560px){.h2hero .h2f.h2fd{min-height:190px!important;height:190px}.h2hero .h2f.h2fd .shot{width:56%;top:46px}.h2hero .h2bt button.ic{padding:9px 10px}.h2hero .h2bt .dl,.h2hero .h2bt .p2{flex:1 1 40%}}
