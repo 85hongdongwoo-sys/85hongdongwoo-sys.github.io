@@ -38,8 +38,8 @@ def logo(c1, c2, g, i, s=56):
             f'<stop offset="1" stop-color="{c2}"/></linearGradient></defs><rect width="56" height="56" rx="15" fill="url(#h2g{i})"/>{G[g].replace("C1", c2)}</svg>')
 # (이름, 한 줄, 설명, 이럴 때 2개, 분류, 주소, 색1, 색2, 그림)
 TOOLS = [
- ("홍오목","컴퓨터·친구와 오목 두기","컴퓨터 4단계, 한 기기 둘이 두기, 링크로 친구 초대까지. 렌주 규칙·힌트·복기도 돼요.",["심심할 때 혼자 한 판","멀리 있는 친구와 대국"],"게임","/life/omok.html","#8A5A2B","#3A2C1A","omok","/assets/art/games/omok-card.webp?v=4"),
- ("홍장기","컴퓨터·친구와 장기 두기","상차림 고르고 장군·멍군 음성 안내. 컴퓨터 4단계, 링크로 친구와 온라인 대국.",["부모님과 한 판","친구와 온라인 장기"],"게임","/life/janggi.html","#C81E1E","#3A2C1A","jg","/assets/art/games/janggi-card.webp?v=4"),
+ ("홍오목","컴퓨터·친구와 오목 두기","컴퓨터 4단계, 한 기기 둘이 두기, 링크로 친구 초대까지. 렌주 규칙·힌트·복기도 돼요.",["심심할 때 혼자 한 판","멀리 있는 친구와 대국"],"게임","/life/omok.html","#8A5A2B","#3A2C1A","omok","/assets/art/games/omok-card.webp?v=5"),
+ ("홍장기","컴퓨터·친구와 장기 두기","상차림 고르고 장군·멍군 음성 안내. 컴퓨터 4단계, 링크로 친구와 온라인 대국.",["부모님과 한 판","친구와 온라인 장기"],"게임","/life/janggi.html","#C81E1E","#3A2C1A","jg","/assets/art/games/janggi-card.webp?v=5"),
  ("착붙PDF","PDF 여러 개를 한 파일로 합치기","끌어다 놓고 순서만 바꾸면 한 파일로. 파일마다 쪽 범위도 고를 수 있어요.",["보고서 여러 개 한 번에 제출","스캔한 서류 하나로 묶기"],"PDF","/pdf/merge.html","#3182F6","#14286A","pdf"),
  ("누끼컷","사진 배경 바로 지우기","사람·상품 사진 배경을 자동으로 지우고 투명 PNG나 원하는 색 배경으로 저장해요.",["쇼핑몰 상품 사진","증명사진·프로필 배경"],"이미지","/image/remove-bg.html","#7C3AED","#4F46E5","cut"),
  ("쏙줄","사진 용량 목표 KB로 줄이기","300KB 이하처럼 원하는 용량을 정하면 화질은 최대한 지키며 맞춰 줘요. 여러 장은 ZIP으로.",["메일·카톡 첨부 용량 초과","제출 사이트 용량 제한"],"이미지","/image/compress.html","#0EA5E9","#3182F6","shrink"),
@@ -150,7 +150,7 @@ body main.wrap.wide{max-width:1320px}
 .h2c{background:#fff;border:1px solid #E5E8EF;border-radius:20px;padding:20px;display:flex;flex-direction:column;transition:.15s}.h2c:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,40,106,.1);border-color:#C7D2FE}
 .h2lg svg{display:block;filter:drop-shadow(0 4px 8px rgba(20,40,106,.15))}.h2n{font-size:19px;font-weight:800;margin:14px 0 4px;letter-spacing:-.3px;color:#0F172A}
 .h2o{margin:0 0 8px;color:#0F172A;font-size:14.5px;font-weight:600;line-height:1.45}.h2d{margin:0 0 10px;color:#64748B;font-size:13.5px;line-height:1.6}
-.h2im{position:relative;aspect-ratio:16/9;border-radius:14px;background:#E7BD7A center/cover no-repeat;margin:0 0 12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.h2im svg{position:absolute;left:10px;bottom:10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.h2im{position:relative;aspect-ratio:16/9;border-radius:14px;background:#E7BD7A center/cover no-repeat;margin:0 0 12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.h2im svg{position:absolute;right:10px;bottom:10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .h2c ul{list-style:none;margin:0 0 14px;padding:10px 12px;background:#F7F9FC;border-radius:12px;flex:1}.h2c li{font-size:13px;color:#334155;padding:2px 0 2px 18px;position:relative}.h2c li:before{content:"✓";position:absolute;left:0;color:#4F46E5;font-weight:800}
 .h2t{display:flex;gap:6px}.h2t span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:#F1F4F9;color:#475569}.h2t .f{background:#E8F1FF;color:#1D5FD1}
 .h2ct{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#94A3B8}.h2ct em{font-style:normal;color:#3182F6;font-weight:700}
