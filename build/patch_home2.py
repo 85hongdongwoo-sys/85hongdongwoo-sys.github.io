@@ -73,7 +73,7 @@ PCSET = {t[2] for t in PCAPPS}
 def card(i, t):
     n, one, d, use, c, u, c1, c2, g = t[:9]
     im = t[9] if len(t) > 9 else ''
-    top = (f'<div class="h2im" style="background-image:url({im})"><img class="h2lo" src="/assets/brand/symbol-small.svg" width="48" height="48" alt="홍라이프"></div>' if im else f'<div class="h2lg">{logo(c1,c2,g,i)}</div>')
+    top = (f'<div class="h2im" style="background-image:url({im})">{logo(c1,c2,g,i,48)}</div>' if im else f'<div class="h2lg">{logo(c1,c2,g,i)}</div>')
     return (f'<a class="h2c{" h2ci" if im else ""}" href="{u}">{top}<b class="h2n">{n}</b><p class="h2o">{one}</p>'
             f'<p class="h2d">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in use)}</ul>'
             f'<div class="h2t"><span class="f">무료</span><span>설치 없음</span></div><div class="h2ct">{c}<em>바로 쓰기 →</em></div></a>')
@@ -150,7 +150,7 @@ body main.wrap.wide{max-width:1320px}
 .h2c{background:#fff;border:1px solid #E5E8EF;border-radius:20px;padding:20px;display:flex;flex-direction:column;transition:.15s}.h2c:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,40,106,.1);border-color:#C7D2FE}
 .h2lg svg{display:block;filter:drop-shadow(0 4px 8px rgba(20,40,106,.15))}.h2n{font-size:19px;font-weight:800;margin:14px 0 4px;letter-spacing:-.3px;color:#0F172A}
 .h2o{margin:0 0 8px;color:#0F172A;font-size:14.5px;font-weight:600;line-height:1.45}.h2d{margin:0 0 10px;color:#64748B;font-size:13.5px;line-height:1.6}
-.h2im{position:relative;aspect-ratio:16/9;border-radius:14px;background:#E7BD7A center/cover no-repeat;margin:0 0 12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.h2im .h2lo{position:absolute;right:10px;bottom:10px;border-radius:11px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.h2im{position:relative;aspect-ratio:16/9;border-radius:14px;background:#E7BD7A center/cover no-repeat;margin:0 0 12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.h2im svg{position:absolute;right:10px;bottom:10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .h2c ul{list-style:none;margin:0 0 14px;padding:10px 12px;background:#F7F9FC;border-radius:12px;flex:1}.h2c li{font-size:13px;color:#334155;padding:2px 0 2px 18px;position:relative}.h2c li:before{content:"✓";position:absolute;left:0;color:#4F46E5;font-weight:800}
 .h2t{display:flex;gap:6px}.h2t span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:#F1F4F9;color:#475569}.h2t .f{background:#E8F1FF;color:#1D5FD1}
 .h2ct{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#94A3B8}.h2ct em{font-style:normal;color:#3182F6;font-weight:700}
