@@ -33,6 +33,10 @@ G["tti"]='<circle cx="28" cy="28" r="16" fill="none" stroke="#fff" stroke-opacit
 G["cap"]='<path d="M8 23l20-9 20 9-20 9z" fill="#fff"/><path d="M17 28v8c0 3 5 6 11 6s11-3 11-6v-8l-11 5z" fill="#fff" opacity=".85"/>'
 G["omok"]='<rect x="11" y="11" width="34" height="34" rx="5" fill="#E9BE78"/><path d="M17 17v22M28 17v22M39 17v22M17 17h22M17 28h22M17 39h22" stroke="#5A4020" stroke-width="1.4"/><circle cx="17" cy="28" r="5.2" fill="#111"/><circle cx="28" cy="28" r="5.2" fill="#fff" stroke="#999" stroke-width=".8"/><circle cx="28" cy="17" r="5.2" fill="#111"/><circle cx="39" cy="39" r="5.2" fill="#fff" stroke="#999" stroke-width=".8"/>'
 G["jg"]='<path d="M21 11h14l10 10v14l-10 10H21L11 35V21z" fill="#FFF6E2" stroke="#fff" stroke-width="2"/><text x="28" y="35.5" text-anchor="middle" font-size="19" font-weight="800" fill="C1" font-family="serif">將</text>'
+G["chart"]='<rect x="13" y="30" width="7" height="13" rx="1.5" fill="#fff"/><rect x="24.5" y="21" width="7" height="22" rx="1.5" fill="#fff"/><rect x="36" y="13" width="7" height="30" rx="1.5" fill="#fff"/>'
+G["ppt"]='<rect x="10" y="14" width="36" height="24" rx="3" fill="#fff"/><path d="M28 38v6M21 44h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 31l6-6 5 4 7-8" stroke="C1" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+G["ban"]='<rect x="8" y="18" width="40" height="16" rx="3" fill="#fff"/><path d="M14 34v10M42 34v10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M15 26h26" stroke="C1" stroke-width="2.6" stroke-linecap="round"/>'
+G["prof"]='<circle cx="28" cy="22" r="8" fill="#fff"/><path d="M14 44c1.5-8 7-12 14-12s12.5 4 14 12z" fill="#fff"/>'
 def logo(c1, c2, g, i, s=56):
     return (f'<svg width="{s}" height="{s}" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="h2g{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
             f'<stop offset="1" stop-color="{c2}"/></linearGradient></defs><rect width="56" height="56" rx="15" fill="url(#h2g{i})"/>{G[g].replace("C1", c2)}</svg>')
@@ -40,6 +44,13 @@ def logo(c1, c2, g, i, s=56):
 TOOLS = [
  ("홍오목","컴퓨터·친구와 오목 두기","컴퓨터 4단계, 한 기기 둘이 두기, 링크로 친구 초대까지. 렌주 규칙·힌트·복기도 돼요.",["심심할 때 혼자 한 판","멀리 있는 친구와 대국"],"게임","/life/omok.html","#8A5A2B","#3A2C1A","omok","/assets/art/games/omok-card.webp?v=8"),
  ("홍장기","컴퓨터·친구와 장기 두기","상차림 고르고 장군·멍군 음성 안내. 컴퓨터 4단계, 링크로 친구와 온라인 대국.",["부모님과 한 판","친구와 온라인 장기"],"게임","/life/janggi.html","#C81E1E","#3A2C1A","jg","/assets/art/games/janggi-card.webp?v=8"),
+ ("카드뉴스","인스타 카드뉴스 만들기","템플릿 466종에서 고르고 글만 바꾸면 끝. 1080×1350·1080×1080으로 저장해요.",["가게 홍보 카드뉴스","정보 정리 게시물"],"디자인","/design/card-news.html","#7B6CF6","#3B2FA8","pic","/assets/art/tools/cardnews-card.webp?v=1"),
+ ("유튜브 썸네일","썸네일·쇼츠 표지 만들기","템플릿 498종, 쇼츠 1080×1920까지. 글자·사진만 바꿔 바로 저장해요.",["새 영상 썸네일","쇼츠 표지"],"디자인","/design/youtube-thumbnail.html","#E5484D","#8E1E2B","play","/assets/art/tools/ytthumb-card.webp?v=1"),
+ ("포스터","포스터·전단지 만들기","템플릿 432종. A4·A3 인쇄용 PDF와 인스타 크기로 저장해요.",["행사·모임 안내","가게 전단지"],"디자인","/design/poster.html","#F2994A","#9A4A12","pic","/assets/art/tools/poster-card.webp?v=1"),
+ ("SNS 프로필","채널 배너·프로필 사진 만들기","유튜브 배너 2560×1440, 인스타·카카오 프로필 크기에 맞춰 만들어요.",["유튜브 채널 꾸미기","프로필 사진 바꾸기"],"디자인","/design/sns-profile.html","#2DB4A8","#0F6B63","prof","/assets/art/tools/sns-card.webp?v=1"),
+ ("배너","현수막·X배너 만들기","5000×900 현수막, X배너를 벡터 PDF로. 웹 배너 크기도 있어요.",["개업·행사 현수막","매장 X배너"],"디자인","/design/banner.html","#D6453A","#7A1E18","ban","/assets/art/tools/banner-card.webp?v=1"),
+ ("그래프","그래프·차트 만들기","차트 템플릿 606종. 숫자만 넣으면 막대·원·KPI 그래프를 PNG·SVG로.",["보고서 그래프","발표 자료 차트"],"디자인","/design/chart-maker.html","#3182F6","#123E8C","chart","/assets/art/tools/chart-card.webp?v=1"),
+ ("개요 PPT","개요만 쓰면 PPT 완성","메모처럼 쓰면 표지·목차·내용 슬라이드가 나와요. 테마 480종, PPTX로 저장.",["급한 발표 자료","회의 보고 슬라이드"],"문서","/doc/outline-ppt.html","#8B5CF6","#4C1D95","ppt","/assets/art/tools/ppt-card.webp?v=1"),
  ("착붙PDF","PDF 여러 개를 한 파일로 합치기","끌어다 놓고 순서만 바꾸면 한 파일로. 파일마다 쪽 범위도 고를 수 있어요.",["보고서 여러 개 한 번에 제출","스캔한 서류 하나로 묶기"],"PDF","/pdf/merge.html","#3182F6","#14286A","pdf"),
  ("누끼컷","사진 배경 바로 지우기","사람·상품 사진 배경을 자동으로 지우고 투명 PNG나 원하는 색 배경으로 저장해요.",["쇼핑몰 상품 사진","증명사진·프로필 배경"],"이미지","/image/remove-bg.html","#7C3AED","#4F46E5","cut"),
  ("쏙줄","사진 용량 목표 KB로 줄이기","300KB 이하처럼 원하는 용량을 정하면 화질은 최대한 지키며 맞춰 줘요. 여러 장은 ZIP으로.",["메일·카톡 첨부 용량 초과","제출 사이트 용량 제한"],"이미지","/image/compress.html","#0EA5E9","#3182F6","shrink"),
