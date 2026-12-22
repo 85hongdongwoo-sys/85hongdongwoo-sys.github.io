@@ -187,7 +187,8 @@ async function gx(req, env, ctx, url, origin, ip) {
   if (path === '/v' && req.method === 'GET') {             // 방문 기록 + {now, today, yday}
     const t = gxTick();
     if (/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua)) return json({ err: 'bot' }, 200, origin);
-    const h = await sha(ip + '|' + ua);
+    const vid = (url.searchParams.get('id') || '').replace(/[^a-z0-9]/gi, '').slice(0, 32);  // 브라우저별 번호(hl_vid) — 있으면 이걸로, 없으면 IP+UA (2026-12-22)
+    const h = vid.length >= 8 ? 'i:' + vid : await sha(ip + '|' + ua);
     if (!GXM.seen.has(h)) { GXM.seen.add(h); GXM.vm[t.b] = (GXM.vm[t.b] || 0) + 1; }
     if (url.searchParams.get('n') === '1' && !GXM.dseen.has(h)) { GXM.dseen.add(h); GXM.vd[t.day] = (GXM.vd[t.day] || 0) + 1; }
     const fl = gxMaybeFlush(env, ctx); if (fl && env.GX_SYNC) await fl;
