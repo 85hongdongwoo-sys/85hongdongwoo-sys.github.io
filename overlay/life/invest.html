@@ -2108,7 +2108,7 @@ document.querySelectorAll('input[inputmode]').forEach(el=>{
 });
 Object.values(calcs).forEach(f=>f());
 let start=(location.hash||'').slice(1);
-if(!calcs[start]){ try{ start=localStorage.getItem('hl-tab')||'sell'; }catch(e){ start='sell'; } }
+if(!calcs[start]){ start='apt'; }  /* 주소에 탭 이름이 없으면 늘 청약·줍줍 일정부터 (2026-12-22) */
 showTab(start);
 </script>
 
