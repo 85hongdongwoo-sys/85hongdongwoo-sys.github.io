@@ -180,7 +180,7 @@ function gxMaybeFlush(env, ctx) {
 // ---------- 방문자 수·풀이 횟수 D1 집계 (2026-12-22) ----------
 // D1(변수 이름 DB)이 연결돼 있으면 이쪽을 쓴다. D1 은 한 번에 하나씩 차례로 쓰기 때문에 여러 서버가 숫자를 덮어써 사라지는 일이 없다.
 // '오늘·어제' = 방문 횟수: 같은 브라우저라도 30분 넘게 쉬었다 오거나 날짜가 바뀌면 한 번 더 센다 (구글 애널리틱스 '세션'과 같은 기준).
-// '현재' = 최근 5분 안에 페이지를 본 브라우저 수. 표는 처음 쓸 때 저절로 만든다. D1 이 실패하면 예전 KV 방식으로 센다.
+// '현재' = 최근 1분 안에 페이지를 본 브라우저 수. 표는 처음 쓸 때 저절로 만든다. D1 이 실패하면 예전 KV 방식으로 센다.
 const GX_SESSION = 30 * 60e3;
 let GXD_INIT = null;
 const kstStart = ms => Date.parse(kstDay(ms) + 'T00:00:00+09:00');
@@ -219,7 +219,7 @@ async function gxdVisit(env, ctx, h) {
   ]).catch(() => {}));
   const yd = kstDay(now - 864e5);
   const [cur, rows, kt, ky] = await Promise.all([
-    env.DB.prepare('SELECT COUNT(*) AS c FROM gx_seen WHERE t >= ?1').bind(now - 300000).first('c'),
+    env.DB.prepare('SELECT COUNT(*) AS c FROM gx_seen WHERE t >= ?1').bind(now - 60000).first('c'),
     env.DB.prepare('SELECT day, n FROM gx_day WHERE day IN (?1, ?2)').bind(day, yd).all(),
     env.RATE.get('vd:' + day, { cacheTtl: 300 }), env.RATE.get('vd:' + yd, { cacheTtl: 300 }),   // D1 로 바꾸기 전 KV 에 센 숫자(바꾼 날·다음 날만 남아 있음)
   ]);
