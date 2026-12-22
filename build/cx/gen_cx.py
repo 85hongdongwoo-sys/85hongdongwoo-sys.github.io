@@ -517,7 +517,7 @@ def menu():
             if j < 0:
                 continue
             nav = s[i:j]
-            new = re.sub(r'<a href="(/excel/|/sheet/|/doc/|/pdf/|/image/|/design/)"', lambda m: '<a href="%s"' % MENU[m.group(1)], nav)
+            new = re.sub(r'<a href="(/excel/|/sheet/|/doc/|/pdf/|/image/|/design/)"', lambda m: '<a href="%s"' % MENU.get(m.group(1), m.group(1)), nav)
             s2 = s[:i] + new + s[j:]
             s2 = CATBAR_RE.sub(lambda m: m.group(1) + catbar_links(p) + m.group(2), s2, count=1)
             if s2 != s:
