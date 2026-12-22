@@ -76,6 +76,6 @@ feed('notice','[data-p="notice"]',function(x){return '<li>'+(x.h?'<i class="gs-h
 feed('news','[data-p="news"]',function(x){return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow" title="'+esc(x.t)+(x.s?' — '+esc(x.s):'')+'">'+esc(x.t)+'</a><small>'+esc((x.d||'').slice(5).replace('-','.'))+'</small></li>'});
 // 방문자 수: 실제 집계만. 워커가 답하지 않으면 칸을 숨긴 채로 둔다
 var first=0;try{if(localStorage.getItem('gx_vd')!==TODAY){localStorage.setItem('gx_vd',TODAY);first=1}}catch(e){}
-getJ(API+'/v?n='+first).then(function(x){if(!x||typeof x.today!=='number')return;if(Math.max(+x.today||0,+x.yday||0)<100)return;var b=q('.gs-vis');
+getJ(API+'/v?n='+first+(function(){try{var v=localStorage.getItem('hl_vid');if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('hl_vid',v)}return '&id='+v}catch(e){return ''}})()).then(function(x){if(!x||typeof x.today!=='number')return;if(Math.max(+x.today||0,+x.yday||0)<100)return;var b=q('.gs-vis');
   ['now','today','yday'].forEach(function(k){b.querySelector('[data-v="'+k+'"]').textContent=(+x[k]||0).toLocaleString()});b.hidden=false}).catch(function(){});
 })();
