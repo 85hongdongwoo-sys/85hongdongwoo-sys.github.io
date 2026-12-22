@@ -6,24 +6,24 @@
 NEW_NAMES = {
     '/gov/resident-copy-poa.html': '위임장척척',
     '/gov/marriage-report.html': '신고서콕',
-    '/life/invest.html': '청약·줍줍 일정 + 투자계산기',
+    '/life/invest.html': '투자계산기 29종',
 }
 
 OFFICE = {
     'key': 'office',
     'url': '/office/',
-    'name': '문서·파일·디자인',
-    'title': '문서·파일·디자인 도구 — 양식·엑셀·PDF·한글·변환·이미지 무료 | 홍라이프 도구',
+    'name': '문서·파일',
+    'title': '문서·파일 도구 — 양식·엑셀·PDF·한글·변환·이미지 무료 | 홍라이프 도구',
     'desc': '견적서·이력서 같은 문서 양식, 엑셀 수식, PDF 합치기·압축, 한글(HWP) 열기, 영상·압축 변환, 글자 수, 사진 용량·배경 지우기, 카드뉴스까지 사무 일에 쓰는 무료 도구를 한곳에 모았어요.',
     'intro': '양식 만들기부터 엑셀 수식, PDF·한글 변환, 사진 편집까지 사무 일에 쓰는 도구를 모았어요. 대부분 설치 없이 브라우저에서 바로 쓰고, 파일은 이 기기 안에서만 처리돼요.',
     'q': '예: 견적서, VLOOKUP, PDF 합치기, 글자 수',
     # 폴더 → 분류 버튼 이름
     'dirs': {'doc': '양식', 'excel': '엑셀', 'sheet': '엑셀', 'pdf': 'PDF', 'gov': '민원', 'convert': '변환',
-             'text': '글자', 'image': '이미지', 'qr': '이미지', 'design': '디자인', 'shop': '가게 안내판'},
+             'text': '글자', 'image': '이미지', 'qr': '이미지', 'shop': '가게 안내판'},
     # 한글(HWP) 도구는 PDF 폴더에 있어도 '한글'로
     'override': {'/pdf/hwp-viewer.html': '한글', '/pdf/hwp-to-pdf.html': '한글', '/pdf/word-hwp.html': '한글',
                  '/doc/gongmun-checker.html': '한글', '/doc/gongmun-format.html': '한글'},
-    'filters': ['양식', '엑셀', 'PDF', '한글', '민원', '변환', '글자', '이미지', '디자인', '가게 안내판'],
+    'filters': ['양식', '엑셀', 'PDF', '한글', '민원', '변환', '글자', '이미지', '가게 안내판'],
     # 분류 줄: (줄 이름, [(묶음 이름 또는 None, [주소...])...]) — 이름은 각 페이지 제목에서 짧게 뽑는다
     'rows': [
         ('양식', [('취업', ['/doc/resume.html', '/doc/career-description.html', '/doc/cover-letter-count.html', '/doc/resume-en.html']),
@@ -46,8 +46,6 @@ OFFICE = {
         ('이미지', [('바꾸기', ['/image/heic-jpg.html', '/image/png-jpg.html', '/image/webp-jpg.html']),
                   ('편집', ['/image/compress.html', '/image/remove-bg.html', '/image/crop.html']),
                   ('증명', ['/image/id-photo.html', '/image/id-photo-bg.html']), ('QR', ['/qr/qr-code.html'])]),
-        ('디자인', [('그래픽', ['/design/card-news.html', '/design/youtube-thumbnail.html', '/design/poster.html', '/shorts/']),
-                  ('인쇄', ['/design/banner.html', '/design/sticker-sheet.html']), ('차트', ['/design/chart-maker.html', '/design/mindmap.html'])]),
         ('가게 안내판', [('안내판', ['/shop/business-hours.html', '/shop/table-qr.html']), ('양식', ['/doc/menu-board.html', '/doc/price-tag.html']),
                      ('손님 응대', ['/shop/review-reply.html'])]),
     ],
@@ -281,7 +279,7 @@ INVEST = {
                 ('전세 계약 전', [IV + 'safe', '/doc/lease-checklist.html', '/legal/small-tenant.html', '/gov/fixed-date.html']),
                 ('연말 절세', [IV + 'pen', '/life/invest/pension-tax-credit.html', '/life/invest/us-stock-tax.html', IV + 'yet']),
                 ('청약 준비', [IV + 'apt', IV + 'score', IV + 'buy'])],
-    'grid': [('청약·줍줍 + 투자계산기', '/life/invest.html', 1), ('주담대 한도', IV + 'dsr', 1), ('배당금', IV + 'div', 0),
+    'grid': [('투자계산기 29종', '/life/invest.html', 1), ('주담대 한도', IV + 'dsr', 1), ('배당금', IV + 'div', 0),
              ('청약 가점', IV + 'score', 0), ('전세 안전도', IV + 'safe', 0), ('아파트 실거래가', '/life/apt-price.html', 0)] + COMMON,
     'acc': [('공식 조회', [('청약홈', '청약 공고·가점', 'https://www.applyhome.co.kr'), ('국토부 실거래가 공개시스템', '아파트 매매·전월세 실거래', 'https://rt.molit.go.kr'),
                          ('국세청 홈택스', '양도세·연말정산', 'https://www.hometax.go.kr')]),
@@ -289,10 +287,54 @@ INVEST = {
                          ('대법원 법원경매정보', '경매 물건·배당', 'https://www.courtauction.go.kr')])],
     'month': {1: ['연말정산 환급', '월세 세액공제'], 2: ['연말정산'], 3: ['배당금'], 4: ['배당금'], 5: ['종합소득세', '해외주식 양도세'], 6: ['재산세'],
               7: ['재산세'], 9: ['재산세'], 11: ['종부세', '해외주식 절세'], 12: ['연금저축 납입', '해외주식 절세', '종부세']},
-    'chips': [('청약·줍줍 + 투자계산기', '/life/invest.html'), ('배당금', IV + 'div'), ('적금 이자', IV + 'int'), ('주담대 한도', IV + 'dsr'), ('청약 가점', IV + 'score')],
+    'chips': [('투자계산기 29종', '/life/invest.html'), ('배당금', IV + 'div'), ('적금 이자', IV + 'int'), ('주담대 한도', IV + 'dsr'), ('청약 가점', IV + 'score')],
 }
 
-OFFICE['exclude'] = GAMES + CARTRIP + INVEST_U
+# 디자인 (2026-12-22): 문서·파일에서 디자인 도구를 따로 모음, 위 메뉴에서 문서·파일 바로 옆
+def _dz(n):
+    if n in ('card-news', 'youtube-thumbnail', 'sns-profile', 'poster', 'banner', 'sticker-sheet', 'identicon'):
+        return '그래픽·SNS'
+    if n in ('chart-maker', 'mindmap', 'org-chart', 'sankey', 'radar-chart', 'korea-map', 'world-map', 'calendar-heatmap'):
+        return '차트·도식'
+    if n in ('box-shadow', 'cubic-bezier', 'gradient', 'pattern', 'svg-wave', 'blob-shape', 'noise-texture', 'type-scale', 'text-to-path', 'font-info', 'colorblind-sim', 'lottie-preview'):
+        return '웹 디자인'
+    if n.startswith('room') or n in ('interior-materials', 'panorama-viewer', 'dxf-viewer'):
+        return '인테리어'
+    return '3D·프린팅'
+_DZ = ['card-news', 'youtube-thumbnail', 'sns-profile', 'poster', 'banner', 'sticker-sheet', 'identicon', 'chart-maker', 'mindmap', 'org-chart', 'sankey',
+       'radar-chart', 'korea-map', 'world-map', 'calendar-heatmap', 'box-shadow', 'cubic-bezier', 'gradient', 'pattern', 'svg-wave', 'blob-shape', 'noise-texture',
+       'type-scale', 'text-to-path', 'font-info', 'colorblind-sim', 'lottie-preview', 'room-3d', 'room-3d-app', 'room-planner', 'interior-materials',
+       'panorama-viewer', 'dxf-viewer']
+DESIGN = {
+    'key': 'design', 'url': '/design/', 'name': '디자인',
+    'title': '디자인 도구 — 카드뉴스·유튜브 썸네일·포스터·3D 방 꾸미기·그래프·그라데이션 무료 | 홍라이프 도구',
+    'desc': '카드뉴스·유튜브 썸네일·포스터·현수막 같은 그래픽, 3D 방·사무실 꾸미기와 3D 프린팅 파일, 그래프·마인드맵·조직도, 그라데이션·패턴 같은 웹 디자인 도구를 모았어요.',
+    'intro': '카드뉴스·썸네일·포스터 같은 그래픽부터 3D 방 꾸미기, 3D 프린팅 파일, 그래프·도식, 웹 디자인 소스까지 모았어요. 설치 없이 브라우저에서 바로 만들어요.',
+    'q': '예: 카드뉴스, 유튜브 썸네일, 3D 방, 그래프',
+    'dirs': {'design': '3D·프린팅'},
+    'override': dict([('/design/%s.html' % n, _dz(n)) for n in _DZ]),
+    'extra': [('/shorts/', '그래픽·SNS')],
+    'filters': ['그래픽·SNS', '인테리어', '3D·프린팅', '차트·도식', '웹 디자인'],
+    'rows': [
+        ('그래픽·SNS', [(None, ['/design/card-news.html', '/design/youtube-thumbnail.html', '/design/sns-profile.html', '/design/poster.html', '/design/banner.html', '/design/sticker-sheet.html', '/shorts/'])]),
+        ('인테리어', [(None, ['/design/room-3d.html', '/design/room-planner.html', '/design/interior-materials.html', '/design/panorama-viewer.html', '/design/dxf-viewer.html'])]),
+        ('3D·프린팅', [(None, ['/design/3d-viewer.html', '/design/3d-convert.html', '/design/3d-text.html', '/design/3d-print-cost.html', '/design/lithophane.html', '/design/stl-repair.html', '/design/paper-net.html'])]),
+        ('차트·도식', [(None, ['/design/chart-maker.html', '/design/mindmap.html', '/design/org-chart.html', '/design/sankey.html', '/design/radar-chart.html', '/design/korea-map.html'])]),
+        ('웹 디자인', [(None, ['/design/gradient.html', '/design/pattern.html', '/design/box-shadow.html', '/design/svg-wave.html', '/design/text-to-path.html', '/design/font-info.html'])]),
+    ],
+    'bundles': [('SNS 홍보 이미지', ['/design/card-news.html', '/design/youtube-thumbnail.html', '/design/sns-profile.html']),
+                ('가게 홍보물', ['/design/poster.html', '/design/banner.html', '/design/sticker-sheet.html']),
+                ('이사·인테리어', ['/design/room-planner.html', '/design/room-3d.html', '/design/interior-materials.html']),
+                ('3D 프린팅 준비', ['/design/3d-viewer.html', '/design/stl-repair.html', '/design/3d-print-cost.html'])],
+    'grid': [('카드뉴스', '/design/card-news.html', 1), ('유튜브 썸네일', '/design/youtube-thumbnail.html', 1), ('3D 방 꾸미기', '/design/room-3d.html', 0),
+             ('포스터', '/design/poster.html', 0), ('그래프', '/design/chart-maker.html', 0), ('그라데이션', '/design/gradient.html', 0)] + COMMON,
+    'acc': [('무료 소스', [('눈누', '상업용 무료 한글 글꼴', 'https://noonnu.cc'), ('공유마당', '저작권 만료·기증 저작물', 'https://gongu.copyright.or.kr')]),
+            ('관련 기관', [('한국저작권위원회', '저작권 등록·상담', 'https://www.copyright.or.kr')])],
+    'month': {1: ['새해 카드뉴스'], 3: ['이사 배치'], 5: ['가정의 달 포스터'], 9: ['추석 인사 카드'], 12: ['연말 카드뉴스', '송년회 포스터']},
+    'chips': [('카드뉴스', '/design/card-news.html'), ('유튜브 썸네일', '/design/youtube-thumbnail.html'), ('3D 방 꾸미기', '/design/room-3d.html'), ('그래프', '/design/chart-maker.html')],
+}
+
+OFFICE['exclude'] = GAMES + CARTRIP + INVEST_U + ['/shorts/']
 LIVING['exclude'] = LIVING['exclude'] + INVEST_U
-CATS = [OFFICE, LIVING, INVEST, CARTRIP_CAT, LEARN, AIDEV, FUN]
+CATS = [OFFICE, DESIGN, LIVING, INVEST, CARTRIP_CAT, LEARN, AIDEV, FUN]
 HUBS = [('시험·기출', '/ipsi/')] + [(c['name'], c['url']) for c in CATS]

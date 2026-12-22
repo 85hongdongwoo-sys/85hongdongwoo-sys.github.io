@@ -84,7 +84,7 @@ def tools_of(cat):
             continue
         seen.add(u)
         out.append({'u': u, 'c': label, 'title': '%s (%s)' % (nm, one), 'desc': one, 'nm': nm})
-    if cat['key'] == 'office' and os.path.isfile(fpath('/shorts/')):
+    if False and cat['key'] == 'office' and os.path.isfile(fpath('/shorts/')):
         title, desc, _ = meta(read('/shorts/'))
         seen.add('/shorts/')
         out.append({'u': '/shorts/', 'c': '디자인', 'title': '쇼츠 만들기 (영상 → 세로 쇼츠, 자동 자막)', 'desc': desc})
@@ -402,7 +402,7 @@ def hub(cat, only=None):
 
 HUBURL = {c['key']: c['url'] for c in CATS}
 # 위쪽 머리말을 시험·기출(/ipsi/)과 똑같이: 흐르는 연한 배경 + 가운데 흰 네모 속 회색 선 그림 + 가운데 제목 (2026-12-21)
-ART_NEW = {'office': 'ln-doc', 'living': 'ln-life', 'invest': 'ln-invest', 'cartrip': 'ln-drive', 'learn': 'ln-study', 'aidev': 'ln-ai', 'fun': 'ln-test'}
+ART_NEW = {'office': 'ln-doc', 'design': 'ln-design', 'living': 'ln-life', 'invest': 'ln-invest', 'cartrip': 'ln-drive', 'learn': 'ln-study', 'aidev': 'ln-ai', 'fun': 'ln-test'}
 _FLOW = '<div class="hl-flow" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>'
 _ARTCSS = ('.top.hub .hub-art{display:block;width:84px;height:63px;padding:16px 20px;box-sizing:content-box;background:#fff;'
            'border:1px solid rgba(20,30,60,.08);border-radius:24px;box-shadow:0 10px 24px -14px rgba(16,24,48,.28);margin:6px auto 12px}'
@@ -453,7 +453,7 @@ def old_hubs(cat):
     for d in list(cat['dirs']) + list(cat.get('subdirs', {})):
         u = '/%s/' % d
         s = read(u)
-        if d in OLD_SKIP or not s or 'http-equiv="refresh"' in s.lower():
+        if d in OLD_SKIP or u == cat['url'] or not s or 'http-equiv="refresh"' in s.lower():
             continue
         out.append({'url': u})
     return out
@@ -498,7 +498,7 @@ def inject(cat):
 
 
 MENU = {'/excel/': '/office/?f=엑셀', '/sheet/': '/office/?f=엑셀', '/doc/': '/office/?f=양식', '/pdf/': '/office/?f=PDF',
-        '/image/': '/office/?f=이미지', '/design/': '/office/?f=디자인'}
+        '/image/': '/office/?f=이미지'}
 
 
 def menu():
