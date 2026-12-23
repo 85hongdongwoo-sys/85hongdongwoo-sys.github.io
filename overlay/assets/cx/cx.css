@@ -84,51 +84,51 @@ html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft,html.h2hub .h2top .h2f[href
 html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 
 /* 2026-12-23 디자인 도구: 목록·추천 큰 카드에 새 카드 그림 */
-html.h2hub #cxl>a.cx-i.hasth[href="/design/card-news.html"] .th{background:#111 url(/assets/art/tools/cardnews-card.webp) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/card-news.html"] .th{background:#111 url(/assets/art/tools/cardnews-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
 html.h2hub #cxl>a.cx-i.hasth[href="/design/card-news.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/card-news.html"] .lg.cvlg{display:none!important}
-html.h2hub .h2top .h2f[href="/design/card-news.html"]{background:#111 url(/assets/art/tools/cardnews-card.webp) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/card-news.html"]{background:#111 url(/assets/art/tools/cardnews-card.webp?v=2) 50% 0%/cover no-repeat!important}
 html.h2hub .h2top .h2f[href="/design/card-news.html"]::before,html.h2hub .h2top .h2f[href="/design/card-news.html"]::after{display:none!important}
 html.h2hub .h2top .h2f[href="/design/card-news.html"] .shot,html.h2hub .h2top .h2f[href="/design/card-news.html"] h3,html.h2hub .h2top .h2f[href="/design/card-news.html"] p,html.h2hub .h2top .h2f[href="/design/card-news.html"] .bi,html.h2hub .h2top .h2f[href="/design/card-news.html"] .pl,html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft,html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-html.h2hub #cxl>a.cx-i.hasth[href="/design/youtube-thumbnail.html"] .th{background:#111 url(/assets/art/tools/ytthumb-card.webp) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/youtube-thumbnail.html"] .th{background:#111 url(/assets/art/tools/ytthumb-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
 html.h2hub #cxl>a.cx-i.hasth[href="/design/youtube-thumbnail.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/youtube-thumbnail.html"] .lg.cvlg{display:none!important}
-html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"]{background:#111 url(/assets/art/tools/ytthumb-card.webp) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"]{background:#111 url(/assets/art/tools/ytthumb-card.webp?v=2) 50% 0%/cover no-repeat!important}
 html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"]::before,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"]::after{display:none!important}
 html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .shot,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] h3,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] p,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .bi,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .pl,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-html.h2hub #cxl>a.cx-i.hasth[href="/design/sns-profile.html"] .th{background:#111 url(/assets/art/tools/sns-card.webp) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sns-profile.html"] .th{background:#111 url(/assets/art/tools/sns-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
 html.h2hub #cxl>a.cx-i.hasth[href="/design/sns-profile.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/sns-profile.html"] .lg.cvlg{display:none!important}
-html.h2hub .h2top .h2f[href="/design/sns-profile.html"]{background:#111 url(/assets/art/tools/sns-card.webp) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/sns-profile.html"]{background:#111 url(/assets/art/tools/sns-card.webp?v=2) 50% 0%/cover no-repeat!important}
 html.h2hub .h2top .h2f[href="/design/sns-profile.html"]::before,html.h2hub .h2top .h2f[href="/design/sns-profile.html"]::after{display:none!important}
 html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .shot,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] h3,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] p,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .bi,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .pl,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-html.h2hub #cxl>a.cx-i.hasth[href="/design/poster.html"] .th{background:#111 url(/assets/art/tools/poster-card.webp) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/poster.html"] .th{background:#111 url(/assets/art/tools/poster-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
 html.h2hub #cxl>a.cx-i.hasth[href="/design/poster.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/poster.html"] .lg.cvlg{display:none!important}
-html.h2hub .h2top .h2f[href="/design/poster.html"]{background:#111 url(/assets/art/tools/poster-card.webp) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/poster.html"]{background:#111 url(/assets/art/tools/poster-card.webp?v=2) 50% 0%/cover no-repeat!important}
 html.h2hub .h2top .h2f[href="/design/poster.html"]::before,html.h2hub .h2top .h2f[href="/design/poster.html"]::after{display:none!important}
 html.h2hub .h2top .h2f[href="/design/poster.html"] .shot,html.h2hub .h2top .h2f[href="/design/poster.html"] h3,html.h2hub .h2top .h2f[href="/design/poster.html"] p,html.h2hub .h2top .h2f[href="/design/poster.html"] .bi,html.h2hub .h2top .h2f[href="/design/poster.html"] .pl,html.h2hub .h2top .h2f[href="/design/poster.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/poster.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/design/poster.html"] .ft,html.h2hub .h2top .h2f[href="/design/poster.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/design/poster.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-html.h2hub #cxl>a.cx-i.hasth[href="/design/banner.html"] .th{background:#111 url(/assets/art/tools/banner-card.webp) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/banner.html"] .th{background:#111 url(/assets/art/tools/banner-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
 html.h2hub #cxl>a.cx-i.hasth[href="/design/banner.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/banner.html"] .lg.cvlg{display:none!important}
-html.h2hub .h2top .h2f[href="/design/banner.html"]{background:#111 url(/assets/art/tools/banner-card.webp) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/banner.html"]{background:#111 url(/assets/art/tools/banner-card.webp?v=2) 50% 0%/cover no-repeat!important}
 html.h2hub .h2top .h2f[href="/design/banner.html"]::before,html.h2hub .h2top .h2f[href="/design/banner.html"]::after{display:none!important}
 html.h2hub .h2top .h2f[href="/design/banner.html"] .shot,html.h2hub .h2top .h2f[href="/design/banner.html"] h3,html.h2hub .h2top .h2f[href="/design/banner.html"] p,html.h2hub .h2top .h2f[href="/design/banner.html"] .bi,html.h2hub .h2top .h2f[href="/design/banner.html"] .pl,html.h2hub .h2top .h2f[href="/design/banner.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/banner.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/design/banner.html"] .ft,html.h2hub .h2top .h2f[href="/design/banner.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/design/banner.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-html.h2hub #cxl>a.cx-i.hasth[href="/design/chart-maker.html"] .th{background:#111 url(/assets/art/tools/chart-card.webp) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/chart-maker.html"] .th{background:#111 url(/assets/art/tools/chart-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
 html.h2hub #cxl>a.cx-i.hasth[href="/design/chart-maker.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/chart-maker.html"] .lg.cvlg{display:none!important}
-html.h2hub .h2top .h2f[href="/design/chart-maker.html"]{background:#111 url(/assets/art/tools/chart-card.webp) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/chart-maker.html"]{background:#111 url(/assets/art/tools/chart-card.webp?v=2) 50% 0%/cover no-repeat!important}
 html.h2hub .h2top .h2f[href="/design/chart-maker.html"]::before,html.h2hub .h2top .h2f[href="/design/chart-maker.html"]::after{display:none!important}
 html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .shot,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] h3,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] p,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .bi,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .pl,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-html.h2hub #cxl>a.cx-i.hasth[href="/doc/outline-ppt.html"] .th{background:#111 url(/assets/art/tools/ppt-card.webp) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/outline-ppt.html"] .th{background:#111 url(/assets/art/tools/ppt-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
 html.h2hub #cxl>a.cx-i.hasth[href="/doc/outline-ppt.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/doc/outline-ppt.html"] .lg.cvlg{display:none!important}
-html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]{background:#111 url(/assets/art/tools/ppt-card.webp) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]{background:#111 url(/assets/art/tools/ppt-card.webp?v=2) 50% 0%/cover no-repeat!important}
 html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]::before,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]::after{display:none!important}
 html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .shot,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] h3,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] p,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .bi,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .pl,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft .lg,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
@@ -386,3 +386,7 @@ html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"]{background:#111 url(/asse
 html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"]::before{display:none!important}
 html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .shot,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] h3,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] p,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .bi,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .pl,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .dt{right:24px!important;top:22px!important}
+
+/* 2026-12-24 큰 그림 카드: 그림이 안 잘리게 카드 비율을 그림에 맞춤 (PC 2:1, 휴대폰 16:9 전체) */
+html.h2hub .h2top .h2f.imgh{height:auto!important;min-height:0!important;aspect-ratio:2/1;background-size:cover!important;background-position:50% 30%!important}
+@media(max-width:560px){html.h2hub .h2top .h2f.imgh{aspect-ratio:16/9;background-size:100% auto!important;background-position:0 0!important}}
