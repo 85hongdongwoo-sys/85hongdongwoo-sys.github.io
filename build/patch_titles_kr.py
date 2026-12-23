@@ -9,6 +9,82 @@ import html, pathlib, re, sys
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 
 T = {
+    # 2026-12-23 batch (25): 노출 없는 페이지만 — 3D·도면·뷰어 등 소프트웨어형 20, 영어 글자·개발 도구 5
+    'convert/docx-viewer.html': (
+        '워드 파일 열기 사이트, 설치 없이 DOCX 뷰어',
+        '워드 프로그램이 없는 컴퓨터나 휴대폰에서 .docx 문서를 바로 열어 봐요. 표·그림·머리글·각주를 실제 쪽처럼 보여 주고 글자 복사, 인쇄, PDF 저장도 돼요. 문서는 서버로 보내지 않아요.'),
+    'convert/ext/heic.html': (
+        'HEIC 파일 열기·확장자 변환, 설치 없이',
+        '아이폰 사진에 쓰이는 .heic 파일이 무엇인지, 설치 없이 여는 방법과 JPG·PNG로 바꾸는 도구를 정리했어요. 내 파일이 진짜 HEIC인지도 바로 확인해요. 파일은 서버로 보내지 않아요.'),
+    'convert/pair/pdf-to-png.html': (
+        'PDF를 PNG로 변환 사이트, 무료·설치 없이',
+        'PDF를 쪽마다 PNG 이미지로 저장해요. 배경은 흰색이나 투명으로 고르고, 쪽 크기와 해상도(72·150·200·300dpi)로 저장될 픽셀 크기도 미리 계산해요. 회원가입 없이 브라우저에서 해요.'),
+    'design/3d-viewer.html': (
+        'STL 뷰어 사이트, 설치 없이 3D 파일 열기',
+        'STL·OBJ·GLB·glTF·PLY 파일을 브라우저에서 열어 돌려 보고 확대해요. 가로·세로·높이, 겉넓이, 부피, 삼각형 수를 재고 구멍 없이 닫힌 모델인지도 확인해요. 파일은 서버로 올라가지 않아요.'),
+    'design/3d-convert.html': (
+        'STL OBJ 변환 사이트, GLB·PLY도 설치 없이',
+        'STL·OBJ·GLB·PLY를 어느 방향으로든 바꾸고, 3D 프린팅(Z축 위, mm)과 glTF(Y축 위, m)의 축·단위도 맞춰요. 바꾼 파일의 삼각형 수와 크기를 다시 확인해 보여 줘요. 파일은 서버로 올라가지 않아요.'),
+    'design/stl-repair.html': (
+        'STL 수리 사이트, 구멍·뒤집힌 면 고치기',
+        '3D 프린팅용 STL·OBJ·PLY·GLB 모델에서 구멍, 뒤집힌 면, 세 면이 붙은 모서리, 겹친 삼각형을 찾아 색으로 표시하고, 고친 STL을 다시 점검해 저장해요. 파일은 서버로 올라가지 않아요.'),
+    'design/dxf-viewer.html': (
+        'DXF 뷰어 무료, 캐드 없이 도면 열기',
+        'DXF 도면을 설치 없이 열어 레이어를 켜고 끄고, 두 점 사이 거리와 닫힌 도형의 넓이·둘레를 재요. 보이는 레이어만 SVG·PNG로 저장해요. DWG는 캐드에서 DXF로 저장한 뒤 열어요.'),
+    'design/gcode-viewer.html': (
+        'G코드 뷰어, 3D 프린터 예상 출력 시간까지',
+        '슬라이서에서 만든 G-code를 열어 층별 이동 경로와 입체 미리보기를 보여 줘요. 층 수, 출력 크기, 필라멘트 길이·무게, 이송 속도로 계산한 예상 출력 시간을 알려 줘요. 파일은 서버로 보내지 않아요.'),
+    'design/panorama-viewer.html': (
+        '360 사진 뷰어, 파노라마 사진 둘러보기',
+        '360도 카메라나 휴대폰 파노라마로 찍은 2:1 사진을 그 안에 선 것처럼 끌어서 둘러보고 확대해요. 자동 회전, 전체 화면, 지금 장면 PNG 저장도 돼요. 사진은 서버로 보내지 않아요.'),
+    'design/lottie-preview.html': (
+        '로티(Lottie) 미리보기, JSON 재생·GIF 저장',
+        '로티 JSON과 .lottie 파일을 바로 재생해요. 속도·장면·배경색을 바꿔 보고, 쓰인 색을 바꿔 새 JSON으로 저장하거나 PNG·ZIP·GIF로 내보내요. 파일은 서버로 보내지 않아요.'),
+    'design/mesh-simplify.html': (
+        'STL 용량 줄이기, 폴리곤 수 줄이기 사이트',
+        '3D 스캔처럼 무거운 STL·OBJ·PLY·GLB 모델의 삼각형 수를 원하는 비율이나 개수로 줄여요. 전후 삼각형 수·용량·크기·부피를 비교하고 STL·OBJ·PLY·GLB로 저장해요. 파일은 서버로 올라가지 않아요.'),
+    'design/font-info.html': (
+        '폰트 정보 확인, 라이선스 문구·한글 지원까지',
+        'TTF·OTF·WOFF 글꼴의 이름·버전·제작사, 파일에 적힌 저작권·라이선스 문구, 임베딩 허용 여부를 보여 줘요. 완성형 2,350자·현대 한글 11,172자 지원율과 빠진 글자도 찾아요.'),
+    'design/chart-maker.html': (
+        '그래프 만들기 사이트, 템플릿 606종 무료',
+        '엑셀 표를 붙여 넣으면 막대·원·산점도·히트맵·트리맵 같은 그래프가 제목·출처·평균선까지 들어가 완성돼요. 템플릿 606종 중 골라 PNG·SVG로 받아요. 회원가입 없이 무료예요.'),
+    'design/mindmap.html': (
+        '마인드맵 프로그램 무료, 설치 없이 바로',
+        '첫 줄에 중심 주제, 아래에 들여쓰기로 생각을 적으면 양쪽으로 가지가 뻗는 마인드맵을 바로 그려요. 가지마다 색이 다르고 PNG·SVG 그림과 마크다운 개요로 받아요. 적은 내용은 서버로 보내지 않아요.'),
+    'design/org-chart.html': (
+        '조직도 만들기 사이트, 무료 PNG·SVG 저장',
+        "회사·학교·동아리 조직을 들여쓰기 목록으로 적으면 위에서 아래로 내려가는 조직도를 자동으로 그려요. '직책 | 이름' 두 줄 상자, 색 테마와 상자 모양을 고르고 PNG·SVG로 받아요."),
+    'life/gpx-viewer.html': (
+        'GPX 파일 열기, 거리·고도 그래프 보기',
+        '등산 앱·러닝 시계에서 내보낸 GPX·KML·KMZ·TCX 파일의 경로 모양, 총거리, 누적 오르막·내리막, 최고·최저 고도, 평균 속도, 거리별 고도 그래프를 보여 줘요. 위치 기록은 서버로 보내지 않아요.'),
+    'dev/markdown.html': (
+        '마크다운 에디터 무료, 설치 없이 미리보기',
+        '마크다운을 쓰면 옆에 결과가 바로 보여요. 표·체크리스트·코드 블록(GFM)을 지원하고 HTML 복사, .md·.html 저장이 돼요. 쓰던 글은 이 브라우저에만 임시 저장되고 서버로 보내지 않아요.'),
+    'study/sgf-viewer.html': (
+        '바둑 기보 뷰어, SGF 파일 수순 재생',
+        'SGF 기보 파일을 열거나 붙여 넣으면 9·13·19줄 판에 한 수씩 재생해요. 대국 정보, 해설, 변화도, 따낸 돌 수를 보여 주고 지금 판을 PNG로 저장해요. EUC-KR로 저장된 옛 한글 기보도 읽어요.'),
+    'study/whiteboard.html': (
+        '화이트보드 사이트, 온라인 칠판 무료',
+        '펜·형광펜·지우개·도형·화살표·글자 도구로 마우스·터치·펜 판서를 해요. 흰 칠판·검은 칠판·모눈·줄 노트·오선 배경, 여러 쪽, 전체 화면, PNG 저장을 지원해요. 그린 내용은 이 기기에만 남아요.'),
+    'convert/ext/csv.html': (
+        'CSV 파일 열기, 한글 깨짐 없이 엑셀로',
+        'CSV 파일이 무엇인지, 설치 없이 여는 방법과 엑셀 변환, 한글 깨짐(EUC-KR↔UTF-8) 고치기, 여러 파일 합치기 도구를 정리했어요. 내 파일이 진짜 CSV인지도 바로 확인해요.'),
+    'en/text/case-convert.html': (
+        'Case Converter: Uppercase to Lowercase and Title Case, Free',
+        'Switch text to UPPERCASE, lowercase, Title Case or Sentence case, or to camelCase, snake_case and kebab-case for code. No sign up; text stays in your browser.'),
+    'en/text/sort-lines.html': (
+        'Sort Lines Alphabetically Online, Free and No Sign Up',
+        'Sort a list A to Z or Z to A, in natural number order (2 before 10), by length or by column, and drop duplicates and blank lines. The list stays on your device.'),
+    'en/dev/regex.html': (
+        'Regex Tester Online: Highlight Matches and Groups, Free',
+        'Type a JavaScript regex and flags to highlight every match with its position and capture groups, preview replacements and pick ready-made patterns.'),
+    'en/text/trim-spaces.html': (
+        'Remove Extra Spaces From Text Online, Free',
+        'Trim line ends, merge double spaces, turn tabs and full-width spaces into normal ones and strip zero-width and non-breaking spaces. Text stays in your browser.'),
+    'en/text/url-encode.html': (
+        'URL Decoder and Encoder Online: Percent-Encoding, Free',
+        'Decode %20 and other percent-encoded URLs into readable text, or encode text with encodeURIComponent or encodeURI. Query parameters are listed in a table.'),
     # 2026-12-22 batch (25): 노출 없는 페이지만 — 소프트웨어형 도구 위주 (한글 파일 2, 사진 7, 영상·소리·변환 6, 문서 4, 영어 2, 생활 도구 4)
     'pdf/hwp-password.html': (
         '한글 파일 암호 해제·설정 사이트, 설치 없이',
