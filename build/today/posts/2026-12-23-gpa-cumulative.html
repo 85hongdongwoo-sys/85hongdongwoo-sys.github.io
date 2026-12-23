@@ -1,0 +1,62 @@
+<!--meta {"title": "누적 학점 계산 방법, 계절학기까지 넣으면?", "desc": "학기 평점을 그냥 평균 내면 누적 평점이 틀리는 이유와, 계절학기·P 과목을 넣어 누적 학점을 계산하는 순서, 목표 평점까지 필요한 점수를 예시로 정리했어요.", "h1": "<b>누적 학점 계산</b>, 학기 평점 평균 내면 될까?", "lead": "안 돼요. 누적 평점은 학기 평점을 더해 학기 수로 나누는 게 아니라, 모든 과목의 점수 합을 평점이 들어간 학점 합으로 나눠요. 학점이 적은 계절학기를 한 학기처럼 세면 평점이 실제보다 높게 나와요.", "tool": "/study/gpa.html", "tool_label": "학점 계산기", "kw": "누적 학점 계산"} -->
+<section class="card guide">
+<h2>결론: 학기 수가 아니라 학점으로 나눠요</h2>
+<p>2학기 성적이 나오고 겨울 계절학기까지 듣고 나면 ‘내 누적 평점이 얼마지?’ 하고 학기 평점 세 개를 더해 3으로 나누는 경우가 많아요. 이렇게 하면 3학점짜리 계절학기가 18학점 학기와 똑같은 무게로 계산돼요.</p>
+<p>맞는 방법은 간단해요. <b>과목마다 ‘학점 × 등급 점수’를 모두 더한 뒤, 평점이 들어간 학점의 합으로 한 번만 나누면</b> 돼요. 아래 예시에서는 두 방법이 0.22점이나 차이 나요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-23-gpa-cumulative/3.webp" width="816" height="451" loading="lazy" alt="학기 평점 3.50, 3.84, 4.50을 그냥 평균 내면 3.94지만, 점수 합 126.5를 34학점으로 나누면 3.72라는 비교 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. 같은 성적인데 계산 방법에 따라 3.94와 3.72로 갈려요.</figcaption></figure>
+</section>
+
+<section class="card guide">
+<h2>왜 학기 평균은 틀릴까?</h2>
+<p>평균은 ‘얼마나 많이 들었는지’를 함께 따져야 해요. 18학점을 들은 학기는 과목이 여섯 개쯤이고, 계절학기는 한 과목뿐이에요. 한 과목 A+가 여섯 과목 성적과 같은 힘을 가지면 안 되겠죠.</p>
+<ul>
+<li><b>점수 합</b>은 과목마다 학점에 등급 점수를 곱해서 더한 값이에요. 4.5 만점에서 3학점 A+는 3 × 4.5 = 13.5예요.</li>
+<li><b>나누는 학점</b>에는 P·NP 과목을 넣지 않아요. F는 0점으로 넣어요. 그래서 이수 학점과 나누는 학점이 다를 수 있어요.</li>
+<li><b>성적표 속 학기 평점</b>은 보통 소수 둘째 자리까지만 보여서, 학기 평점 × 학점으로 되돌리면 조금씩 어긋날 수 있어요. 가장 정확한 건 과목 줄을 그대로 넣는 거예요.</li>
+</ul>
+<p>계절학기 성적도 보통 누적 평점에 함께 들어가지만, 학점 인정 범위나 재수강 처리는 학교마다 규정이 달라요. 계산 원리는 학점 가중 평균이고, 세부 규칙은 소속 대학 학칙과 학사 공지를 따르세요.</p>
+</section>
+
+<section class="card guide">
+<h2>학기별 누적 평점 표로 보기</h2>
+<p>학기마다 ‘평점 들어간 학점’과 ‘점수 합’ 두 숫자만 적어 두면, 다음 학기에도 더하기 한 번으로 누적 평점을 낼 수 있어요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-23-gpa-cumulative/4.webp" width="816" height="402" loading="lazy" alt="1학기 18학점 63점 3.50, 2학기 13학점 50점 3.84, 겨울 계절 3학점 13.5점 4.50, 누적 34학점 126.5점 3.72인 정리표" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. 누적 점수 합 ÷ 누적 학점 = 누적 평점이에요.</figcaption></figure>
+<p>상황마다 어떤 숫자를 봐야 하는지도 달라요.</p>
+<div class="scroll"><table style="min-width:520px"><thead><tr><th>상황</th><th>봐야 할 평점</th><th>계산할 때 넣는 과목</th></tr></thead><tbody>
+<tr><td>이번 학기 성적 확인</td><td>학기 평점</td><td>이번 학기 과목만</td></tr>
+<tr><td>졸업·대학원·취업 서류</td><td>누적 평점</td><td>입학부터 지금까지 모든 과목(계절학기 포함)</td></tr>
+<tr><td>전공 평점 계산</td><td>전공 평점</td><td>전공 과목만 골라서 같은 방식으로</td></tr>
+<tr><td>장학금 신청</td><td>공지에 적힌 기준</td><td>학기 평점인지 누적 평점인지 먼저 확인</td></tr>
+<tr><td>재수강 후</td><td>누적 평점</td><td>지워진 옛 성적은 빼고 새 성적만</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card guide">
+<h2>목표 학점까지 다음 학기에 몇 점?</h2>
+<p>누적 평점을 올리고 싶을 때는 거꾸로 계산하면 돼요. 필요한 학기 평점 = (목표 평점 × 전체 학점 − 지금 점수 합) ÷ 다음 학기 학점이에요.</p>
+<p>예시처럼 지금 34학점, 점수 합 126.5(3.72)이고 다음 학기에 18학점을 들으면, 누적 3.80이 되려면 학기 평점 <b>약 3.95</b>가 필요해요. 누적 4.0은 학기 평점 4.53이 필요해서 4.5 만점으로는 한 학기 만에 닿을 수 없어요. 이미 들은 학점이 많을수록 한 학기로 바꿀 수 있는 폭이 작아져요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-23-gpa-cumulative/5.webp" width="816" height="407" loading="lazy" alt="다음 학기 18학점일 때 누적 3.75는 3.81, 3.80은 3.95, 3.90은 4.24가 필요하고 4.00은 4.53이 필요해 불가능하다는 막대그래프" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. 목표를 0.1점 올릴 때마다 필요한 학기 평점이 크게 뛰어요.</figcaption></figure>
+</section>
+
+<section class="card guide">
+<h2>누적 학점 계산하는 순서</h2>
+<ol>
+<li class="td-step"><b>만점 고르기.</b> 학교가 4.5 만점인지 4.3 만점인지 먼저 골라요. 성적 목록이 그에 맞게 바뀌어요.</li>
+<li class="td-step"><b>지난 학기 과목 넣기.</b> ‘+ 과목 추가’로 줄을 늘리고, 과목명 앞에 ‘1학기’처럼 학기를 적어 두면 나중에 고치기 쉬워요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-23-gpa-cumulative/2.webp" width="816" height="1120" loading="lazy" alt="학점 계산기 화면. 만점 선택 칸, 반영 체크, 교양체육 과목의 성적 P에 번호 표시가 붙어 있다" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. 줄마다 학점과 성적을 고르고, P 과목은 성적에서 P를 골라요.</figcaption></figure>
+<ol start="3">
+<li class="td-step"><b>이번 학기와 계절학기 넣기.</b> 2학기 과목과 겨울 계절학기 과목을 같은 목록에 이어서 넣어요.</li>
+<li class="td-step"><b>재수강 정리.</b> 재수강으로 지워진 옛 성적 줄은 지우지 말고 ‘반영’ 체크만 풀어요.</li>
+<li class="td-step"><b>결과 읽기.</b> 평균 평점 칸이 곧 누적 평점이에요. 학기 이름 칸에 ‘2026년 누적’처럼 적고 엑셀로 받아 두면 다음 학기에 이어 쓸 수 있어요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-23-gpa-cumulative/1.webp" width="692" height="1048" loading="lazy" alt="1학기 6과목, 2학기 6과목, 겨울 계절 경제학을 넣은 학점 계산기 결과. 평균 평점 3.72, 전공 평점 3.83, 이수 학점 35학점, 백분율 82.7점" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 세 학기 과목을 한 번에 넣은 결과예요. 이수 학점 35학점에는 P 1학점이 들어가 있어요.</figcaption></figure>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>계절학기 학점도 누적 평점에 반영돼요?</summary><p>보통 정규 학기와 똑같이 과목 학점과 성적이 누적 평점에 들어가요. 다만 처리 방식은 학교마다 다를 수 있으니, 성적표에 찍힌 성적 그대로 넣으세요.</p></details>
+<details><summary>누적 평점이 학교 포털과 0.01 다르게 나와요.</summary><p>소수점을 반올림하는지 버리는지가 학교마다 달라서 생기는 차이예요. 이 계산기는 소수 둘째 자리까지 남기고 버려요. 차이가 더 크면 재수강 과목이나 P 과목이 빠졌는지 확인해 보세요.</p></details>
+<details><summary>전공 평점도 누적으로 계산할 수 있나요?</summary><p>네. 전공 과목 줄의 ‘전공’ 칸에 체크하면 전공 평점 칸에 전공 과목만 모은 누적 평점이 따로 나와요. 예시에서는 3.83이에요.</p></details>
+<details><summary>F 받은 과목은 어떻게 넣어요?</summary><p>성적에서 F를 고르면 0점으로 평점에 들어가고 이수 학점에서는 빠져요. 나중에 재수강해서 성적이 바뀌면 옛 F 줄의 ‘반영’ 체크를 풀고 새 줄을 넣으면 돼요.</p></details>
+</section>
