@@ -66,3 +66,19 @@ html.cx-w .dock,html.cx-w #hl-dock{display:none!important}
 
 /* 새 창(?w=1)에서 접힌 "이 도구를 앱으로 설치" 제목 줄: 설치 버튼용 흰 글씨가 덮어쓰지 않게 */
 html.cx-w #hl-inst>.cx-fh{color:#1B1E3A;background:none;box-shadow:none;border-radius:0;padding:0;min-height:48px;font-size:15px;font-weight:700;justify-content:space-between}
+
+/* 2026-12-23 홍오목·홍장기: 목록·추천 큰 카드에 최종 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/life/omok.html"] .th{background:#111 url(/assets/art/games/omok-card.webp?v=8) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/omok.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/life/omok.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"]{background:#111 url(/assets/art/games/omok-card.webp?v=8) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"]::before,html.h2hub .h2top .h2f[href="/life/omok.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"] .shot,html.h2hub .h2top .h2f[href="/life/omok.html"] h3,html.h2hub .h2top .h2f[href="/life/omok.html"] p,html.h2hub .h2top .h2f[href="/life/omok.html"] .bi,html.h2hub .h2top .h2f[href="/life/omok.html"] .pl,html.h2hub .h2top .h2f[href="/life/omok.html"] .ft .lg,html.h2hub .h2top .h2f[href="/life/omok.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"] .ft,html.h2hub .h2top .h2f[href="/life/omok.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/janggi.html"] .th{background:#111 url(/assets/art/games/janggi-card.webp?v=8) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/janggi.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/life/janggi.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"]{background:#111 url(/assets/art/games/janggi-card.webp?v=8) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"]::before,html.h2hub .h2top .h2f[href="/life/janggi.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"] .shot,html.h2hub .h2top .h2f[href="/life/janggi.html"] h3,html.h2hub .h2top .h2f[href="/life/janggi.html"] p,html.h2hub .h2top .h2f[href="/life/janggi.html"] .bi,html.h2hub .h2top .h2f[href="/life/janggi.html"] .pl,html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft .lg,html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft,html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
