@@ -342,3 +342,47 @@ html.h2hub #cxl>a.cx-i.imgc .th::after{width:30px!important;height:30px!importan
 html.h2hub .h2top .h2f.imgh{background-position:12% 0!important;background-size:auto 100%!important}
 html.h2hub .h2top .h2f.imgh::after{width:46px!important;height:46px!important;right:14px!important;bottom:14px!important}
 }
+
+/* 2026-12-24 디자인 인테리어·그래픽 카드 6개 (플로우 실사, 그림 크게) */
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sticker-sheet.html"] .th{background:#111 url(/assets/art/tools/sticker-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sticker-sheet.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/sticker-sheet.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sticker-sheet.html"] .th::after,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__sticker-sheet.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"]{background:#111 url(/assets/art/tools/sticker-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .shot,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] h3,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] p,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .bi,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .pl,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-3d.html"] .th{background:#111 url(/assets/art/tools/room3dold-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-3d.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/room-3d.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-3d.html"] .th::after,html.h2hub .h2top .h2f[href="/design/room-3d.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__room-3d.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/room-3d.html"]{background:#111 url(/assets/art/tools/room3dold-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/room-3d.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room-3d.html"] .shot,html.h2hub .h2top .h2f[href="/design/room-3d.html"] h3,html.h2hub .h2top .h2f[href="/design/room-3d.html"] p,html.h2hub .h2top .h2f[href="/design/room-3d.html"] .bi,html.h2hub .h2top .h2f[href="/design/room-3d.html"] .pl,html.h2hub .h2top .h2f[href="/design/room-3d.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room-3d.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-planner.html"] .th{background:#111 url(/assets/art/tools/planner-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-planner.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/room-planner.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-planner.html"] .th::after,html.h2hub .h2top .h2f[href="/design/room-planner.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__room-planner.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/room-planner.html"]{background:#111 url(/assets/art/tools/planner-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/room-planner.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room-planner.html"] .shot,html.h2hub .h2top .h2f[href="/design/room-planner.html"] h3,html.h2hub .h2top .h2f[href="/design/room-planner.html"] p,html.h2hub .h2top .h2f[href="/design/room-planner.html"] .bi,html.h2hub .h2top .h2f[href="/design/room-planner.html"] .pl,html.h2hub .h2top .h2f[href="/design/room-planner.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room-planner.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/interior-materials.html"] .th{background:#111 url(/assets/art/tools/material-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/interior-materials.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/interior-materials.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/interior-materials.html"] .th::after,html.h2hub .h2top .h2f[href="/design/interior-materials.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__interior-materials.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/interior-materials.html"]{background:#111 url(/assets/art/tools/material-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/interior-materials.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .shot,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] h3,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] p,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .bi,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .pl,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/panorama-viewer.html"] .th{background:#111 url(/assets/art/tools/pano-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/panorama-viewer.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/panorama-viewer.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/panorama-viewer.html"] .th::after,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__panorama-viewer.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"]{background:#111 url(/assets/art/tools/pano-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .shot,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] h3,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] p,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .bi,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .pl,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/dxf-viewer.html"] .th{background:#111 url(/assets/art/tools/dxf-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/dxf-viewer.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/dxf-viewer.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/dxf-viewer.html"] .th::after,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__dxf-viewer.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"]{background:#111 url(/assets/art/tools/dxf-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .shot,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] h3,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] p,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .bi,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .pl,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .dt{right:24px!important;top:22px!important}
