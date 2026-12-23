@@ -133,3 +133,12 @@ html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]::before,html.h2hub .h2top .
 html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .shot,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] h3,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] p,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .bi,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .pl,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft .lg,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* 2026-12-23 경유왕 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/life/route-navi.html"] .th{background:#111 url(/assets/art/tools/route-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/route-navi.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/life/route-navi.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"]{background:#111 url(/assets/art/tools/route-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"]::before,html.h2hub .h2top .h2f[href="/life/route-navi.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"] .shot,html.h2hub .h2top .h2f[href="/life/route-navi.html"] h3,html.h2hub .h2top .h2f[href="/life/route-navi.html"] p,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .bi,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .pl,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft .lg,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
