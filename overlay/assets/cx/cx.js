@@ -85,3 +85,23 @@ document.addEventListener('click',function(e){var a=e.target.closest('.cx-hub #c
 /* 새 틀 (2026-12-22): 도구 페이지 위쪽 소개·색 카드, 분류 첫 화면 추천 카드·카드 목록, 앱 모드 — 시험·기출 제외 */
 if(!/^\/ipsi\//.test(location.pathname)){var l2=document.createElement('link');l2.rel='stylesheet';l2.href='/assets/cx/v2.css?v='+V;document.head.appendChild(l2);var s2=document.createElement('script');s2.src='/assets/cx/v2.js?v='+V;document.head.appendChild(s2)}
 })();
+
+/* 2026-12-23 카드 속 작은 그림: 그림 부분만 찾아서 칸에 꽉 차게 확대 */
+(function(){
+function fit(im){try{
+ if(!im.naturalWidth)return;var W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;
+ var g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);var d=g.getImageData(0,0,W,H).data;
+ var x0=Math.round(W*.1),x1=Math.round(W*.9),y0=Math.round(H*.22),y1=Math.round(H*.9);
+ var bi=(Math.round(H*.24)*W+Math.round(W*.5))*4,br=d[bi],bg=d[bi+1],bb=d[bi+2],segs=[],cur=null,gap=0;
+ for(var y=y0;y<y1;y++){var mn=1e9,mx=-1;for(var x=x0;x<x1;x++){var i=(y*W+x)*4;if(Math.abs(d[i]-br)+Math.abs(d[i+1]-bg)+Math.abs(d[i+2]-bb)>40){if(x<mn)mn=x;mx=x}}
+  if(mx>=0){if(cur&&gap<10){cur.y1=y;cur.x0=Math.min(cur.x0,mn);cur.x1=Math.max(cur.x1,mx)}else{cur={y0:y,y1:y,x0:mn,x1:mx};segs.push(cur)}gap=0}else gap++}
+ if(!segs.length)return;segs.sort(function(a,b){return (b.y1-b.y0)*(b.x1-b.x0)-(a.y1-a.y0)*(a.x1-a.x0)});var q=segs[0];
+ if(q.x1-q.x0<W*.2)return;var s=im.style;
+ s.setProperty('--bw',q.x1-q.x0+10);s.setProperty('--bh',q.y1-q.y0+10);s.setProperty('--ih',H);
+ s.setProperty('--cx',((q.x0+q.x1)/2/W*100).toFixed(1)+'%');s.setProperty('--cy',((q.y0+q.y1)/2/H*100).toFixed(1)+'%');
+ im.parentNode.style.background='rgb('+br+','+bg+','+bb+')';im.classList.add('zf');
+}catch(e){}}
+function run(){document.querySelectorAll('#cxl .th.cvw .sc img,.h2sim .cvs .sc img').forEach(function(im){if(im.classList.contains('zf'))return;if(im.complete)fit(im);else im.addEventListener('load',function(){fit(im)},{once:true})})}
+if(document.readyState!='loading')run();else document.addEventListener('DOMContentLoaded',run);
+setTimeout(run,1500);setTimeout(run,4000);
+})();
