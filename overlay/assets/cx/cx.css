@@ -142,3 +142,12 @@ html.h2hub .h2top .h2f[href="/life/route-navi.html"]::before,html.h2hub .h2top .
 html.h2hub .h2top .h2f[href="/life/route-navi.html"] .shot,html.h2hub .h2top .h2f[href="/life/route-navi.html"] h3,html.h2hub .h2top .h2f[href="/life/route-navi.html"] p,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .bi,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .pl,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft .lg,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* pdfmerge 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/pdf/merge.html"] .th{background:#111 url(/assets/art/tools/pdfmerge-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/pdf/merge.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/pdf/merge.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"]{background:#111 url(/assets/art/tools/pdfmerge-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"]::before,html.h2hub .h2top .h2f[href="/pdf/merge.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"] .shot,html.h2hub .h2top .h2f[href="/pdf/merge.html"] h3,html.h2hub .h2top .h2f[href="/pdf/merge.html"] p,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .bi,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .pl,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft .lg,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
