@@ -271,3 +271,45 @@ html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .shot,html.h2hub .h
 html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .dt{right:24px!important;top:22px!important}
+
+/* 2026-12-23 문서·파일 추천 5개 카드 그림(플로우 실사) */
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/resume.html"] .th{background:#111 url(/assets/art/tools/resume-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/resume.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"]{background:#111 url(/assets/art/tools/resume-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"] .shot,html.h2hub .h2top .h2f[href="/doc/resume.html"] h3,html.h2hub .h2top .h2f[href="/doc/resume.html"] p,html.h2hub .h2top .h2f[href="/doc/resume.html"] .bi,html.h2hub .h2top .h2f[href="/doc/resume.html"] .pl,html.h2hub .h2top .h2f[href="/doc/resume.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"] .ft,html.h2hub .h2top .h2f[href="/doc/resume.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/resume.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/career-description.html"] .th{background:#111 url(/assets/art/tools/career-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/career-description.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"]{background:#111 url(/assets/art/tools/career-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"] .shot,html.h2hub .h2top .h2f[href="/doc/career-description.html"] h3,html.h2hub .h2top .h2f[href="/doc/career-description.html"] p,html.h2hub .h2top .h2f[href="/doc/career-description.html"] .bi,html.h2hub .h2top .h2f[href="/doc/career-description.html"] .pl,html.h2hub .h2top .h2f[href="/doc/career-description.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"] .ft,html.h2hub .h2top .h2f[href="/doc/career-description.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/cover-letter-count.html"] .th{background:#111 url(/assets/art/tools/coverletter-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/cover-letter-count.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"]{background:#111 url(/assets/art/tools/coverletter-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .shot,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] h3,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] p,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .bi,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .pl,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .ft,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/resume-en.html"] .th{background:#111 url(/assets/art/tools/resumeen-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/resume-en.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"]{background:#111 url(/assets/art/tools/resumeen-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .shot,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] h3,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] p,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .bi,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .pl,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .ft,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/employment-cert.html"] .th{background:#111 url(/assets/art/tools/empcert-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/employment-cert.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"]{background:#111 url(/assets/art/tools/empcert-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .shot,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] h3,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] p,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .bi,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .pl,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .ft,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .dt{right:24px!important;top:22px!important}
