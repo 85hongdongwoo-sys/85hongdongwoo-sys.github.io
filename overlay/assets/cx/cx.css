@@ -237,3 +237,37 @@ html.h2hub .h2top .h2f .shot img.pt{transform:none!important;object-fit:contain!
 html.h2hub .h2top .h2f .dt{top:26px!important;bottom:auto!important;right:calc(42% + 34px)!important;background:rgba(0,0,30,.28)!important}
 @media(max-width:560px){html.h2hub .h2top .h2f .dt{top:20px!important;right:calc(40% + 26px)!important}}
 html.h2hub .h2top .h2f[href="/design/banner.html"] .dt,html.h2hub .h2top .h2f[href="/design/card-news.html"] .dt,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .dt,html.h2hub .h2top .h2f[href="/design/poster.html"] .dt,html.h2hub .h2top .h2f[href="/design/room3d/"] .dt,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .dt,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .dt,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .dt,html.h2hub .h2top .h2f[href="/image/compress.html"] .dt,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .dt,html.h2hub .h2top .h2f[href="/life/janggi.html"] .dt,html.h2hub .h2top .h2f[href="/life/omok.html"] .dt,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .dt,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .dt{right:24px!important;top:22px!important}
+
+/* 2026-12-23 공부: 학점셈·면접질문·공부로그·오답노트 카드 그림(플로우 실사) — 홍오목처럼 큰 카드 꽉 채움 */
+html.h2hub #cxl>a.cx-i.hasth[href="/study/gpa.html"] .th{background:#111 url(/assets/art/tools/gpa-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/gpa.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"]{background:#111 url(/assets/art/tools/gpa-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"] .shot,html.h2hub .h2top .h2f[href="/study/gpa.html"] h3,html.h2hub .h2top .h2f[href="/study/gpa.html"] p,html.h2hub .h2top .h2f[href="/study/gpa.html"] .bi,html.h2hub .h2top .h2f[href="/study/gpa.html"] .pl,html.h2hub .h2top .h2f[href="/study/gpa.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"] .ft,html.h2hub .h2top .h2f[href="/study/gpa.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/study/gpa.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/interview-questions.html"] .th{background:#111 url(/assets/art/tools/interview-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/interview-questions.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"]{background:#111 url(/assets/art/tools/interview-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .shot,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] h3,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] p,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .bi,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .pl,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .ft,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/study-time-log.html"] .th{background:#111 url(/assets/art/tools/studylog-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/study-time-log.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"]{background:#111 url(/assets/art/tools/studylog-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .shot,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] h3,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] p,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .bi,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .pl,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .ft,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/wrong-answer-note.html"] .th{background:#111 url(/assets/art/tools/wrongnote-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/wrong-answer-note.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"]{background:#111 url(/assets/art/tools/wrongnote-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .shot,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] h3,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] p,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .bi,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .pl,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .dt{right:24px!important;top:22px!important}
