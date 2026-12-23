@@ -133,9 +133,7 @@ if _cur:
                    + '</div></section>')
 
 HTML = TRUST + SEASON_HTML + f'''<section class="h2" id="h2-feat" aria-label="지금 주목받는 도구"><div class="h2h"><div><h2>지금 주목받는 도구</h2><p>이번 주 먼저 소개하는 도구예요</p></div></div>
-<div class="h2fg"><a class="h2fb" href="/life/route-navi.html"><span class="h2ep">에디터 픽</span>
-<div class="h2fl"><div class="h2fbl">{logo("#06B6D4","#0369A1","route",300,64)}</div><small>셔틀·통학·방문 동선</small><strong>정류장 30곳도<br><b>경유왕 하나로</b></strong><p>지도에서 찍기 · 순서대로 저장 · 한 번에 길안내</p><span class="h2cta">무료로 써 보기 →</span></div>
-<div class="h2ph" aria-hidden="true"><div class="h2nt"></div><div class="h2sc"><div class="h2st"><b>경유왕</b><span>☰</span></div><div class="h2mp"><svg viewBox="0 0 220 120" width="100%" height="100%"><rect width="220" height="120" fill="#E8F1FB"/><path d="M0 80 C60 70 80 30 140 40 S200 90 220 70" stroke="#fff" stroke-width="10" fill="none"/><path d="M20 95 L60 60 L105 72 L140 38 L185 58" stroke="#3182F6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>{pins}</svg></div><div class="h2tl">{tl}</div><div class="h2go">▶ 길안내 시작</div></div></div></a>
+<div class="h2fg"><a class="h2fb h2fbi" href="/design/room3d/" aria-label="3D 집꾸미기 — 우리 집 평형 그대로 가구 배치"><span class="h2ep">에디터 픽</span><span class="h2fbc">무료로 써 보기 →</span><img class="h2fbic" src="/assets/art/icons/design__room3d.svg?v=1" alt="" width="64" height="64"></a>
 <div class="h2fs">{small("말로셀",0)}{small("누끼컷",1)}
 <a class="h2bx" href="/life/money-apps.html"><div class="h2bxh"><b>💰 이번 주 돈 버는 앱</b><span>11개 비교</span></div><div class="h2bxb"><small>걷기·퀴즈·설문으로 용돈</small><strong>한 달 얼마 버는지<br><em>바로 계산</em>해 보세요</strong><span class="h2bb">앱테크 계산기 열기 →</span></div><div class="h2bxf">만보기 · 퀴즈 · 설문 · 챌린지<i>보기 →</i></div></a></div></div></section>
 <section class="h2" id="h2-new" aria-label="새로 나온 도구"><div class="h2h"><div><h2>새로 나온 도구</h2><p>매일 새 도구가 올라와요</p></div></div><div class="h2nw">{"".join(f'<a href="{u}">{logo(a,b,g,400+k,44)}<div><b>{n}</b><span>{d}</span></div><em{' class="pc"' if u in PCSET else ''}>{'⬇ PC' if u in PCSET else 'NEW'}</em></a>' for k,(n,d,u,a,b,g) in enumerate(NEW))}</div></section>
@@ -148,6 +146,7 @@ body main.wrap.wide{max-width:1320px}
 .h2 a{text-decoration:none;color:inherit}
 .h2fg{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}
 .h2fb{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#14286A 0%,#2F55D4 55%,#6D5BF0 100%);color:#fff!important;min-height:446px;display:grid;grid-template-columns:1fr 290px;padding:34px 34px 0;gap:10px}
+.h2fbi{display:block!important;min-height:0!important;padding:0!important;aspect-ratio:16/9;background:#111 url(/assets/art/tools/room3d-card.webp?v=1) 0 0/cover no-repeat!important}.h2fbi .h2fbc{position:absolute;left:28px;bottom:26px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;padding:9px 15px;border-radius:11px;font-size:14px;font-weight:600;backdrop-filter:blur(4px)}.h2fbi .h2fbic{position:absolute;right:22px;bottom:22px;width:64px;height:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
 .h2ep{position:absolute;left:16px;top:16px;background:rgba(15,23,42,.55);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:800}
 .h2fl{align-self:center;padding-bottom:30px}.h2fbl svg,.h2fbl img.h2ic{border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.25);display:block}.h2fl small{display:block;margin:18px 0 8px;opacity:.8;font-weight:600;font-size:14px}
 .h2fl strong{display:block;font-size:34px;line-height:1.25;font-weight:600;letter-spacing:-.6px}.h2fl strong b{font-weight:900}.h2fl p{margin:14px 0 22px;opacity:.85}
@@ -177,7 +176,7 @@ body main.wrap.wide{max-width:1320px}
 .h2t{display:flex;gap:6px}.h2t span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:#F1F4F9;color:#475569}.h2t .f{background:#E8F1FF;color:#1D5FD1}
 .h2ct{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#94A3B8}.h2ct em{font-style:normal;color:#3182F6;font-weight:700}
 @media(max-width:1100px){.h2fg{grid-template-columns:1fr}.h2g{grid-template-columns:repeat(3,1fr)}.h2nw{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.h2g{grid-template-columns:repeat(2,1fr)}.h2nw{grid-template-columns:1fr 1fr}.h2fb{grid-template-columns:1fr;padding:56px 22px 0}.h2ph{justify-self:center;width:250px;height:330px}.h2mp{height:96px}.h2tl div:nth-child(3){display:none}.h2fl strong{font-size:27px}}
+@media(max-width:760px){.h2fbi{padding:0!important}.h2fbi .h2ep{display:none}.h2fbi .h2fbc{left:16px;bottom:14px;padding:7px 12px;font-size:13px}.h2fbi .h2fbic{width:44px;height:44px;right:14px;bottom:14px}.h2g{grid-template-columns:repeat(2,1fr)}.h2nw{grid-template-columns:1fr 1fr}.h2fb{grid-template-columns:1fr;padding:56px 22px 0}.h2ph{justify-self:center;width:250px;height:330px}.h2mp{height:96px}.h2tl div:nth-child(3){display:none}.h2fl strong{font-size:27px}}
 @media(max-width:460px){.h2g,.h2nw{grid-template-columns:1fr}.h2c{padding:16px}}
 </style>'''
 
