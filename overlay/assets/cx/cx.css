@@ -160,3 +160,12 @@ html.h2hub .h2top .h2f[href="/image/remove-bg.html"]::before,html.h2hub .h2top .
 html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .shot,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] h3,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] p,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .bi,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .pl,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft .lg,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft span{display:none!important}
 html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
 html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* compress 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/image/compress.html"] .th{background:#111 url(/assets/art/tools/compress-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/image/compress.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/image/compress.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"]{background:#111 url(/assets/art/tools/compress-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"]::before,html.h2hub .h2top .h2f[href="/image/compress.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"] .shot,html.h2hub .h2top .h2f[href="/image/compress.html"] h3,html.h2hub .h2top .h2f[href="/image/compress.html"] p,html.h2hub .h2top .h2f[href="/image/compress.html"] .bi,html.h2hub .h2top .h2f[href="/image/compress.html"] .pl,html.h2hub .h2top .h2f[href="/image/compress.html"] .ft .lg,html.h2hub .h2top .h2f[href="/image/compress.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"] .ft,html.h2hub .h2top .h2f[href="/image/compress.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
