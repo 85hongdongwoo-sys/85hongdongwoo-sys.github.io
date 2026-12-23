@@ -87,7 +87,7 @@ COMMON = [('공지', '/support.html#c=공지', 0), ('질문', '/support.html#c=�
           ('기능 개선', '/support.html#c=기능 개선', 0), ('출석체크', '/ipsi/g/stamp.html', 0), ('내 기록', '', 0)]
 GAMES = ['/life/balance-game.html', '/life/bingo.html', '/life/block-puzzle.html', '/life/charades.html', '/life/chess.html', '/life/chess-clock.html',
          '/life/color-test.html', '/life/cube-timer.html', '/life/dice.html', '/life/dungeon-map.html', '/life/jigsaw.html', '/life/liar-game.html',
-         '/life/maze.html', '/life/merge-2048.html', '/life/minesweeper.html', '/life/number-memory.html', '/life/omok.html', '/life/snake.html',
+         '/life/maze.html', '/life/merge-2048.html', '/life/minesweeper.html', '/life/number-memory.html', '/life/omok.html', '/life/janggi.html', '/life/snake.html',
          '/life/sudoku.html', '/life/word-search.html', '/life/lunch-menu.html', '/text/ladder.html', '/text/roulette.html', '/text/random-pick.html',
          '/text/lotto.html', '/dev/reaction-time.html', '/dev/cps-test.html']
 CARTRIP = ['/life/route-navi.html', '/life/travel-checklist.html', '/sheet/travel-itinerary.html', '/sheet/trip-settle.html', '/sheet/fuel-log.html',
@@ -205,12 +205,13 @@ FUN = {
     'subdirs': {'saju/ilju': '사주·운세'},
     'filters': ['심리 테스트', '사주·운세', '게임', '모임 놀이', '게임 계산기'],
     'bundles': [('송년회 놀이', ['/life/bingo.html', '/life/charades.html', '/life/liar-game.html', '/text/ladder.html'])],
-    'grid': [('심리 테스트', '/test/', 1), ('일주 풀이', '/saju/ilju/', 1), ('블록 퍼즐', '/life/block-puzzle.html', 0),
-             ('빙고판', '/life/bingo.html', 0), ('몸으로 말해요', '/life/charades.html', 0), ('지뢰 찾기', '/life/minesweeper.html', 0)] + COMMON,
+    'first': ['/life/omok.html', '/life/janggi.html'],  # 2026-12-23: 홍오목·홍장기를 생활에서 게임으로, 추천 맨 앞에
+    'grid': [('홍오목', '/life/omok.html', 1), ('홍장기', '/life/janggi.html', 1), ('심리 테스트', '/test/', 1), ('일주 풀이', '/saju/ilju/', 1), ('블록 퍼즐', '/life/block-puzzle.html', 0),
+             ('빙고판', '/life/bingo.html', 0)] + COMMON,
     'acc': [('도움 받는 곳', [('국가정신건강정보포털', '마음 건강 정보', 'https://www.mentalhealth.go.kr'), ('청소년상담 1388', '청소년 고민 상담', 'https://www.cyber1388.kr')]),
             ('이용 안내', [('테스트·운세 안내', '진단·예언이 아니에요', '/fun/')]), ('관련', [('홍라이프 시험·기출', '공부할 땐 기출로', '/ipsi/')])],
     'month': {12: ['송년회 놀이', '빙고판'], 1: ['새해 운세', '일주'], 2: ['설 가족 게임'], 3: ['새 학기 친해지기']},
-    'chips': [('심리 테스트', '/test/'), ('일주', '/saju/ilju/'), ('블록 퍼즐', '/life/block-puzzle.html'), ('빙고판', '/life/bingo.html')],
+    'chips': [('홍오목', '/life/omok.html'), ('홍장기', '/life/janggi.html'), ('심리 테스트', '/test/'), ('일주', '/saju/ilju/')],
 }
 
 

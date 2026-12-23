@@ -88,6 +88,9 @@ def tools_of(cat):
         title, desc, _ = meta(read('/shorts/'))
         seen.add('/shorts/')
         out.append({'u': '/shorts/', 'c': '디자인', 'title': '쇼츠 만들기 (영상 → 세로 쇼츠, 자동 자막)', 'desc': desc})
+    first = cat.get('first') or []
+    if first:  # 추천순 맨 앞에 둘 도구
+        out.sort(key=lambda t: first.index(t['u']) if t['u'] in first else len(first))
     return out
 
 
