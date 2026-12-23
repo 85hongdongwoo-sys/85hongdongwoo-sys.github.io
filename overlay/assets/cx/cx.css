@@ -219,3 +219,15 @@ html a[href="/qr/qr-code.html"] .lg{background:url(/assets/art/icons/qr__qr-code
 html a[href="/text/char-count.html"] .lg{background:url(/assets/art/icons/text__char-count.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/text/char-count.html"] .lg>*{opacity:0!important}
 html a[href="/life/route-navi.html"] .lg{background:url(/assets/art/icons/life__route-navi.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/life/route-navi.html"] .lg>*{opacity:0!important}
 html a[href="/doc/resume.html"] .lg{background:url(/assets/art/icons/doc__resume.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/resume.html"] .lg>*{opacity:0!important}
+
+/* 3D 집꾸미기 카드 그림·아이콘 */
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .th{background:#111 url(/assets/art/tools/room3d-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"]{background:#111 url(/assets/art/tools/room3d-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .shot,html.h2hub .h2top .h2f[href="/design/room3d/"] h3,html.h2hub .h2top .h2f[href="/design/room3d/"] p,html.h2hub .h2top .h2f[href="/design/room3d/"] .bi,html.h2hub .h2top .h2f[href="/design/room3d/"] .pl,html.h2hub .h2top .h2f[href="/design/room3d/"] .ft .lg,html.h2hub .h2top .h2f[href="/design/room3d/"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .ft,html.h2hub .h2top .h2f[href="/design/room3d/"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .th::after,html.h2hub .h2top .h2f[href="/design/room3d/"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__room3d.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/room3d/"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html a[href="/design/room3d/"] .lg{background:url(/assets/art/icons/design__room3d.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/design/room3d/"] .lg>*{opacity:0!important}
