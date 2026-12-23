@@ -105,3 +105,11 @@ function run(){document.querySelectorAll('#cxl .th.cvw .sc img,.h2sim .cvs .sc i
 if(document.readyState!='loading')run();else document.addEventListener('DOMContentLoaded',run);
 setTimeout(run,1500);setTimeout(run,4000);
 })();
+/* 2026-12-24 그림 카드 표시(imgc·imgh): 카드 그림(-card.webp)이 깔린 카드만 골라 손질 */
+(function(){
+ function isImg(e){try{return /-card\.webp/.test(getComputedStyle(e).backgroundImage)}catch(x){return false}}
+ function mark(){document.querySelectorAll('#cxl>a.cx-i').forEach(function(a){var t=a.querySelector('.th');if(t)a.classList.toggle('imgc',isImg(t))});
+  document.querySelectorAll('.h2top .h2f').forEach(function(f){f.classList.toggle('imgh',isImg(f))})}
+ function start(){mark();var f=document.querySelector('.h2top .h2f');if(f&&window.MutationObserver)new MutationObserver(mark).observe(f,{attributes:true,attributeFilter:['href','style']});}
+ [300,1200,3000].forEach(function(t){setTimeout(start,t)});
+})();

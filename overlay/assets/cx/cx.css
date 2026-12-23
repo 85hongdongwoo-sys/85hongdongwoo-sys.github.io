@@ -329,3 +329,16 @@ html.h2hub .h2top .h2f[href="/design/room3d/"] .dt{right:24px!important;top:22px
 :where(#cxl,.h2sim) .cv .sc{container-type:size}
 html.h2hub #cxl>a.cx-i .th.cvw .cv .pp{width:80%!important;top:12px!important;right:8px!important}
 html.h2hub #cxl>a.cx-i .th.cvw .cv .sc img.zf,html .h2sim .cvs .cv .sc img.zf{left:50%!important;top:calc(50% - 4px)!important;width:auto!important;height:min(calc(165cqh * var(--ih) / var(--bh)),calc(86cqw * var(--ih) / var(--bw)))!important;transform:translate(calc(-1 * var(--cx)),calc(-1 * var(--cy)))!important}
+
+/* 2026-12-24 그림 카드 손질: HOT 표시는 왼쪽 아래로, 큰 카드의 '바로 쓰기' 글자는 빼고(카드 전체가 링크) 아이콘은 크게, 휴대폰에서 글자 안 잘리게 */
+html.h2hub #cxl>a.cx-i.imgc::before{top:112px!important;right:auto!important;bottom:auto!important;left:10px!important;z-index:4}
+html.h2hub #cxl>a.cx-i.imgc .th{background-position:0 50%!important;background-size:auto 100%!important}
+html.h2hub .h2top .h2f.imgh .ft{display:none!important}
+html.h2hub .h2top .h2f.imgh::after{width:56px!important;height:56px!important;right:18px!important;bottom:18px!important;border-radius:16px}
+@media(max-width:560px){
+html.h2hub #cxl>a.cx-i.imgc::before{top:94px!important;left:8px!important}
+html.h2hub .h2top .h2f.imgh .dt{top:auto!important;bottom:18px!important;left:20px!important;right:auto!important}
+html.h2hub #cxl>a.cx-i.imgc .th::after{width:30px!important;height:30px!important;right:6px!important;bottom:6px!important}
+html.h2hub .h2top .h2f.imgh{background-position:12% 0!important;background-size:auto 100%!important}
+html.h2hub .h2top .h2f.imgh::after{width:46px!important;height:46px!important;right:14px!important;bottom:14px!important}
+}
