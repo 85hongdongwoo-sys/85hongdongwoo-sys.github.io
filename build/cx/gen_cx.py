@@ -353,6 +353,8 @@ def hub(cat, only=None):
     tail = '\n' + (fm.group(0) if fm else '') + '\n' + '\n'.join(keep) + '\n<script src="/assets/cx/cx.js?v=%s" defer></script>\n</body>\n</html>\n' % V
     by = {t['u']: t for t in tools}
     pri = {}
+    for u in (cat.get('first') or []):  # 추천 맨 앞 (cats.py 'first')
+        pri.setdefault(u, len(pri))
     for _, groups in (cat.get('rows') or auto_rows(cat, tools)):
         for _, us in groups:
             for u in us:
