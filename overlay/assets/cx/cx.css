@@ -390,3 +390,35 @@ html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .dt{right:24px!important;
 /* 2026-12-24 큰 그림 카드: 그림이 안 잘리게 카드 비율을 그림에 맞춤 (PC 2:1, 휴대폰 16:9 전체) */
 html.h2hub .h2top .h2f.imgh{height:auto!important;min-height:0!important;aspect-ratio:2/1;background-size:cover!important;background-position:50% 30%!important}
 @media(max-width:560px){html.h2hub .h2top .h2f.imgh{aspect-ratio:16/9;background-size:100% auto!important;background-position:0 0!important}}
+
+/* 2026-12-24 새 아이콘 30개 (문서·파일) */
+html a[href="/doc/career-description.html"] .lg{background:url(/assets/art/icons/doc__career-description.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/career-description.html"] .lg>*{opacity:0!important}
+html a[href="/doc/cover-letter-count.html"] .lg{background:url(/assets/art/icons/doc__cover-letter-count.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/cover-letter-count.html"] .lg>*{opacity:0!important}
+html a[href="/doc/resume-en.html"] .lg{background:url(/assets/art/icons/doc__resume-en.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/resume-en.html"] .lg>*{opacity:0!important}
+html a[href="/doc/employment-cert.html"] .lg{background:url(/assets/art/icons/doc__employment-cert.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/employment-cert.html"] .lg>*{opacity:0!important}
+html a[href="/doc/career-cert.html"] .lg{background:url(/assets/art/icons/doc__career-cert.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/career-cert.html"] .lg>*{opacity:0!important}
+html a[href="/doc/resignation.html"] .lg{background:url(/assets/art/icons/doc__resignation.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/resignation.html"] .lg>*{opacity:0!important}
+html a[href="/doc/leave-request.html"] .lg{background:url(/assets/art/icons/doc__leave-request.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/leave-request.html"] .lg>*{opacity:0!important}
+html a[href="/doc/payslip.html"] .lg{background:url(/assets/art/icons/doc__payslip.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/payslip.html"] .lg>*{opacity:0!important}
+html a[href="/doc/statement.html"] .lg{background:url(/assets/art/icons/doc__statement.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/statement.html"] .lg>*{opacity:0!important}
+html a[href="/doc/invoice.html"] .lg{background:url(/assets/art/icons/doc__invoice.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/invoice.html"] .lg>*{opacity:0!important}
+html a[href="/doc/receipt.html"] .lg{background:url(/assets/art/icons/doc__receipt.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/receipt.html"] .lg>*{opacity:0!important}
+html a[href="/excel/countif.html"] .lg{background:url(/assets/art/icons/excel__countif.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/countif.html"] .lg>*{opacity:0!important}
+html a[href="/excel/sumif.html"] .lg{background:url(/assets/art/icons/excel__sumif.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/sumif.html"] .lg>*{opacity:0!important}
+html a[href="/excel/if-nested.html"] .lg{background:url(/assets/art/icons/excel__if-nested.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/if-nested.html"] .lg>*{opacity:0!important}
+html a[href="/excel/duplicate.html"] .lg{background:url(/assets/art/icons/excel__duplicate.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/duplicate.html"] .lg>*{opacity:0!important}
+html a[href="/sheet/payroll.html"] .lg{background:url(/assets/art/icons/sheet__payroll.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/sheet/payroll.html"] .lg>*{opacity:0!important}
+html a[href="/sheet/household.html"] .lg{background:url(/assets/art/icons/sheet__household.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/sheet/household.html"] .lg>*{opacity:0!important}
+html a[href="/sheet/attendance.html"] .lg{background:url(/assets/art/icons/sheet__attendance.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/sheet/attendance.html"] .lg>*{opacity:0!important}
+html a[href="/sheet/inventory.html"] .lg{background:url(/assets/art/icons/sheet__inventory.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/sheet/inventory.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/split.html"] .lg{background:url(/assets/art/icons/pdf__split.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/split.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/compress.html"] .lg{background:url(/assets/art/icons/pdf__compress.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/compress.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/delete.html"] .lg{background:url(/assets/art/icons/pdf__delete.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/delete.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/pdf-sign.html"] .lg{background:url(/assets/art/icons/pdf__pdf-sign.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/pdf-sign.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/edit.html"] .lg{background:url(/assets/art/icons/pdf__edit.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/edit.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/ocr.html"] .lg{background:url(/assets/art/icons/pdf__ocr.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/ocr.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/encrypt.html"] .lg{background:url(/assets/art/icons/pdf__encrypt.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/encrypt.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/jpg-to-pdf.html"] .lg{background:url(/assets/art/icons/pdf__jpg-to-pdf.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/jpg-to-pdf.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/pdf-to-jpg.html"] .lg{background:url(/assets/art/icons/pdf__pdf-to-jpg.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/pdf-to-jpg.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/pdf-to-word.html"] .lg{background:url(/assets/art/icons/pdf__pdf-to-word.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/pdf-to-word.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/hwp-viewer.html"] .lg{background:url(/assets/art/icons/pdf__hwp-viewer.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/hwp-viewer.html"] .lg>*{opacity:0!important}
