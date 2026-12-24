@@ -637,7 +637,20 @@ function prodUI(){const box=FP.querySelector('#fprod');if(!box||!sel)return;cons
  const go=()=>{const w=Math.round(dimW(sel)*100),d=Math.round(dimD(sel)*100),h=cpHTML(cpPick(t,w,d),w,d);box.innerHTML=h;const c=document.getElementById('cpl');if(c)c.innerHTML=h};
  if(CPD)go();else cpLoad().then(()=>{if(sel)go();else box.innerHTML='<p class="note">상품을 불러오지 못했어요.</p>'})}
 /* 그리기 */
-let _t=performance.now(),_fs=[];(function loop(){const t=performance.now(),dt=Math.min(.1,(t-_t)/1000);if(_fs.length<90){_fs.push(t-_t);if(_fs.length===90&&!window.__noAuto){const m=_fs.slice(30).sort((a,b)=>a-b)[30];if(m>45&&(window.__Q.lv||0)<2)lowQ(2)}}_t=t;if(WALK)walkStep(dt);CO.render();place();placeHD();if(hl&&sel)hl.update();requestAnimationFrame(loop)})();
+/* 2026-12-24 렉 줄이기: 움직일 때만 그리고(가만히 있으면 쉼), 움직이는 동안은 그림자 다듬기(AO)를 끄고 멈추면 한 장 곱게 다시 그림. 느린 컴퓨터는 자동으로 화질 낮춤 */
+let _t=performance.now(),_fs=[],_act=_t+3500,_press=0,_was=true,_fine=false;const _aoWant=()=>!((window.__Q.lv||0)>1||coarse);
+window.__kick=(ms=1200)=>{_act=Math.max(_act,performance.now()+ms)};
+['pointerdown','touchstart'].forEach(e=>addEventListener(e,()=>{_press++;__kick()},{passive:true,capture:true}));
+['pointerup','pointercancel','touchend'].forEach(e=>addEventListener(e,()=>{_press=Math.max(0,_press-1);__kick()},{passive:true,capture:true}));
+['pointermove','wheel','keydown','keyup','click','input','change'].forEach(e=>addEventListener(e,()=>__kick(),{passive:true,capture:true}));
+addEventListener('resize',()=>__kick());if(oc.addEventListener)oc.addEventListener('change',()=>__kick(400));
+{const M=THREE.DefaultLoadingManager,a=M.onLoad,b=M.onProgress;M.onLoad=(...x)=>{a&&a(...x);__kick(800)};M.onProgress=(...x)=>{b&&b(...x);__kick(800)}}
+setInterval(()=>__kick(300),4000);
+(function loop(){const t=performance.now();const on=WALK||_press>0||t<_act;
+ if(on){const dt=Math.min(.1,(t-_t)/1000);if(_was&&_fs.length<90){_fs.push(t-_t);if(_fs.length===90&&!window.__noAuto){const m=_fs.slice(30).sort((a,b)=>a-b)[30];if(m>40&&(window.__Q.lv||0)<2)lowQ(2);else if(m>24&&(window.__Q.lv||0)<1)lowQ(1)}}
+  _t=t;_was=true;_fine=false;if(WALK)walkStep(dt);ao.enabled=false;CO.render();place();placeHD();if(hl&&sel)hl.update()}
+ else{_was=false;if(!_fine){_fine=true;ao.enabled=_aoWant();CO.render();place();placeHD();if(hl&&sel)hl.update()}}
+ requestAnimationFrame(loop)})();
 window.__dbg={R,S,sun,HEMI,cam,oc,WK,setWall,setFloor,KEY,walkStep,okAt,get sel(){return sel},show,addFurn,ROOMS,THREE};
 setTimeout(()=>window.__ready=true,1500);
 </script><p id="credit" style="position:fixed;right:8px;bottom:2px;margin:0;font-size:10px;color:#8a8fae;z-index:9">소파 3D 모델: Wayfair / Khronos glTF Sample Assets (CC BY 4.0) · 바닥 재질: Poly Haven(CC0)·three.js 예제(MIT)</p><section class="seo"><style>.seo{max-width:960px;margin:24px auto 40px;padding:0 16px;font-size:15px;line-height:1.7;color:#1B1E3A}.seo h2{font-size:20px;margin:28px 0 8px;font-weight:600}.seo h3{font-size:16px;margin:16px 0 4px;font-weight:600}.seo p,.seo li{color:#333D4B}.seo details{border-bottom:1px solid #E1E3F2;padding:10px 0}.seo summary{cursor:pointer;font-weight:500}</style>
