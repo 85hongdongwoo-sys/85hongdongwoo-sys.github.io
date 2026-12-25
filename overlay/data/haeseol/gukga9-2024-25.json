@@ -1,0 +1,425 @@
+{
+ "exam": "gukga9",
+ "year": "2024",
+ "subj": "25",
+ "name": "2024 국가직 9급 영어",
+ "model": "gemini-3-flash-preview",
+ "made": "2026-12-25",
+ "agree": 20,
+ "used": [
+  "gemini-3-flash-preview"
+ ],
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "1. 밑줄 친 부분에 들어갈 말로 적절한 것은?\nObviously, no aspect of the language arts stands alone either \nin learning or in teaching. Listening, speaking, reading, writing, \nviewing, and visually representing are ___________________.\n① distinct\n② distorted\n③ interrelated\n④ independent\n[2～ 5] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.",
+   "area": "독해",
+   "why": "첫 문장에서 언어 예술의 어떤 측면도 독립적으로 존재하지 않는다고 했으므로, 듣기, 말하기, 읽기 등이 서로 연결되어 있다는 내용이 와야 해요.",
+   "wrong": [
+    "① '별개의'라는 뜻으로, 앞 문장의 내용과 반대되는 표현이에요.",
+    "② '왜곡된'이라는 뜻으로, 문맥상 어울리지 않아요.",
+    "null",
+    "④ '독립적인'이라는 뜻으로, 첫 문장의 'stands alone'과 같은 의미라 빈칸에 들어갈 수 없어요."
+   ],
+   "key": [
+    "interrelated",
+    "context clue"
+   ],
+   "summary": "언어 예술의 각 요소는 독립적이지 않고 서로 밀접하게 연관되어 학습되고 가르쳐집니다.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[2～ 5] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n2. The money was so cleverly concealed that we were forced to \nabandon our search for it.\n① spent\n② hidden\n③ invested\n④ delivered",
+   "area": "문법·어휘",
+   "why": "conceal은 '숨기다'라는 뜻으로, 돈이 교묘하게 숨겨져 있어서 찾는 것을 포기했다는 문맥에 가장 적절해요.",
+   "wrong": [
+    "① '소비된'이라는 뜻으로, 숨겨졌다는 문맥과 거리가 멀어요.",
+    "null",
+    "③ '투자된'이라는 뜻으로, 찾기를 포기했다는 결과와 연결되지 않아요.",
+    "④ '배달된'이라는 뜻으로, 문맥상 어색해요."
+   ],
+   "key": [
+    "conceal",
+    "hidden"
+   ],
+   "summary": "돈이 너무 교묘하게 숨겨져 있어서 찾는 것을 포기할 수밖에 없었습니다.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[2～ 5] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n3. To appease critics, the wireless industry has launched a $ 12 \nmillion public-education campaign on the drive-time radio.\n① soothe\n② counter\n③ enlighten\n④ assimilate",
+   "area": "문법·어휘",
+   "why": "appease는 '달래다', '진정시키다'라는 뜻으로, 비판자들을 달래기 위해 캠페인을 시작했다는 문맥에 맞아요.",
+   "wrong": [
+    "null",
+    "② '대응하다' 또는 '반박하다'라는 뜻이에요.",
+    "③ '계몽하다' 또는 '설명하다'라는 뜻이에요.",
+    "④ '동화시키다' 또는 '흡수하다'라는 뜻이에요."
+   ],
+   "key": [
+    "appease",
+    "soothe"
+   ],
+   "summary": "무선 산업계는 비판자들을 달래기 위해 1,200만 달러 규모의 공익 교육 캠페인을 시작했습니다.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[2～ 5] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n4. Center officials play down the troubles, saying they are typical \nof any start-up operation.\n① discern\n② dissatisfy\n③ underline\n④ underestimate",
+   "area": "문법·어휘",
+   "why": "play down은 '경시하다' 또는 '과소평가하다'라는 뜻으로, 문제를 대수롭지 않게 말하는 상황을 나타내요.",
+   "wrong": [
+    "① '식별하다' 또는 '파악하다'라는 뜻이에요.",
+    "② '불만족스럽게 하다'라는 뜻이에요.",
+    "③ '강조하다' 또는 '밑줄을 긋다'라는 뜻이에요.",
+    "null"
+   ],
+   "key": [
+    "play down",
+    "underestimate"
+   ],
+   "summary": "센터 관계자들은 발생한 문제들이 신규 사업에서 전형적으로 나타나는 일이라며 대수롭지 않게 여깁니다.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[2～ 5] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n5. She worked diligently and had the guts to go for what she \nwanted.\n① was anxious\n② was fortunate\n③ was reputable\n④ was courageous",
+   "area": "문법·어휘",
+   "why": "guts는 '배짱'이나 '용기'를 뜻하는 구어체 표현으로, 원하는 것을 추구할 용기가 있었다는 의미예요.",
+   "wrong": [
+    "① '불안해했다'는 뜻으로, 용기와는 반대되는 감정이에요.",
+    "② '운이 좋았다'는 뜻이에요.",
+    "③ '평판이 좋았다'는 뜻이에요.",
+    "null"
+   ],
+   "key": [
+    "guts",
+    "courageous"
+   ],
+   "summary": "그녀는 부지런히 일했으며 자신이 원하는 것을 추구할 배짱(용기)이 있었습니다.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "6. 밑줄 친 부분 중 어법상 옳지 않은 것은?\n① Despite the belief that the quality of older houses is \nsuperior to ② those of modern houses, the foundations of most \npre-20th-century houses are dramatically shallow ③ compared \nto today’s, and have only stood the test of time due to the \nflexibility of ④ their timber framework or the lime mortar \nbetween bricks and stones.",
+   "area": "문법·어휘",
+   "why": "비교 대상인 'the quality'가 단수이므로, 이를 대신하는 대명사도 복수형인 those가 아니라 단수형인 that이 되어야 해요.",
+   "wrong": [
+    "① 'Despite'는 전치사로 뒤에 명사구가 잘 연결되었어요.",
+    "null",
+    "③ 'compared to'는 '~와 비교하여'라는 뜻의 분사구문으로 적절하게 쓰였어요.",
+    "④ 'their'는 복수 명사인 'pre-20th-century houses'를 가리키는 소유격 대명사로 맞아요."
+   ],
+   "key": [
+    "대명사의 일치",
+    "that vs those"
+   ],
+   "summary": "오래된 집의 품질이 현대식 집보다 우수하다는 믿음과 달리, 실제 기초는 얕지만 목재 구조의 유연성 덕분에 버텨온 것입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "7. 밑줄 친 부분이 어법상 옳지 않은 것은?\n① They are not interested in reading poetry, still more in writing.\n② Once confirmed, the order will be sent for delivery to your \naddress.\n③ Provided that the ferry leaves on time, we should arrive at the \nharbor by morning.\n④ Foreign journalists hope to cover as much news as possible \nduring their short stay in the capital.",
+   "area": "문법·어휘",
+   "why": "부정문 뒤에서 '~은 말할 것도 없이'라는 의미를 전달할 때는 'still more'가 아니라 'still less'를 써야 해요.",
+   "wrong": [
+    "null",
+    "② 'Once confirmed'는 'Once it is confirmed'에서 주어와 be동사가 생략된 분사구문으로 옳아요.",
+    "③ 'Provided that'은 '만약 ~라면'이라는 뜻의 접속사로 조건을 나타낼 때 쓰여요.",
+    "④ 'as much news as possible'은 '가능한 한 많은 뉴스'라는 뜻으로 불가산 명사인 news와 much가 잘 어울려요."
+   ],
+   "key": [
+    "still less",
+    "부정의 강조"
+   ],
+   "summary": "그들은 시를 읽는 데 관심이 없으며, 쓰는 것은 더더욱 관심이 없습니다.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "8. 우리말을 영어로 바르게 옮긴 것은?\n① 지원자 수가 증가하고 있어서 우리는 기쁘다.\n→ We are glad that the number of applicants is increasing.\n② 나는 2년 전에 그에게서 마지막 이메일을 받았다.\n→ I’ve received the last e-mail from him two years ago.\n③ 어젯밤에 그가 잔 침대는 꽤 편안했다.\n→ The bed which he slept last night was quite comfortable.\n④ 그들은 영상으로 새해 인사를 교환했다.\n→ They exchanged New Year’s greetings each other on screen.\n[9～ 11] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.",
+   "area": "문법·어휘",
+   "why": "'The number of + 복수명사'는 단수 취급하므로 동사 is가 오는 것이 문법적으로 완벽해요.",
+   "wrong": [
+    "null",
+    "② 'two years ago'와 같은 명확한 과거 시점은 현재완료(have received)와 함께 쓸 수 없고 과거형(received)을 써야 해요.",
+    "③ 'slept'는 자동사이므로 관계대명사 which 뒤에 전치사 in이 붙거나, in which 또는 where를 써야 해요.",
+    "④ 'exchange'는 타당한 목적어를 취하거나 'exchange A with B' 형식을 써야 하며, 'each other' 앞에 전치사 with가 필요해요."
+   ],
+   "key": [
+    "The number of",
+    "시제 일치",
+    "관계부사"
+   ],
+   "summary": "지원자 수가 증가하고 있어 기쁘다는 내용의 올바른 영작문을 고르는 문제입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[9～ 11] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.\n\n9.\n① How long is the tour?\n② What does the city tour include?\n③ Do you have a list of tour packages?\n④ Can you recommend a good tour guide book?\n2024년도 국가공무원 9급 공채 필기시험 영    어",
+   "area": "작문·실무",
+   "why": "대답에서 구시가지, 국립박물관, 예술의 거리 방문 등 투어의 구체적인 코스를 나열하고 있으므로 포함 사항을 묻는 질문이 적절해요.",
+   "wrong": [
+    "① 투어 시간에 대한 대답이 아니에요.",
+    "null",
+    "③ 여러 투어 상품의 목록을 묻는 질문에 대한 답으로 적절하지 않아요.",
+    "④ 가이드북 추천에 대한 내용이 아니에요."
+   ],
+   "key": [
+    "대화의 흐름",
+    "투어 내용"
+   ],
+   "summary": "시내 투어에 무엇이 포함되는지 묻는 질문에 대해 방문 예정인 장소들을 설명하는 대화입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[9～ 11] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.\n\n10. A: Thank you. We appreciate your order.\nB: You are welcome. Could you send the goods by air freight? \nWe need them fast.\nA: Sure. We’ll send them to your department right away.\nB: Okay. I hope we can get the goods early next week.\nA: If everything goes as planned, you’ll get them by Monday.\nB: Monday sounds good.\nA: Please pay within 2 weeks. Air freight costs will be added \non the invoice.\nB: __________________________________________________\nA: I am afraid the free delivery service is no longer available.\n① I see. When will we be getting the invoice from you?\n② Our department may not be able to pay within two weeks.\n③ Can we send the payment to your business account on Monday?\n④ Wait a minute. I thought the delivery costs were at your expense.",
+   "area": "작문·실무",
+   "why": "A가 항공 운송료가 청구서에 추가될 것이라고 하자, B가 배송비가 무료인 줄 알았다고 반문해야 A의 '무료 배송 서비스는 더 이상 안 된다'는 답변과 이어져요.",
+   "wrong": [
+    "① 청구서를 언제 받는지 묻는 것은 뒤에 이어지는 무료 배송 거절 답변과 맞지 않아요.",
+    "② 지불 기한에 대한 문제는 대화의 핵심 쟁점이 아니에요.",
+    "③ 지불 방식에 대한 제안은 배송비 유료화에 대한 반응으로 어색해요.",
+    "null"
+   ],
+   "key": [
+    "at one's expense",
+    "free delivery"
+   ],
+   "summary": "항공 배송 비용 추가에 대해 고객이 무료 배송으로 알고 있었다고 이의를 제기하자 판매자가 정책 변경을 설명하는 상황입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "[9～ 11] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.\n\n11. A: Have you found your phone?\nB: Unfortunately, no. I’m still looking for it.\nA: Have you contacted the subway’s lost and found office?\nB: _________________________________.\nA: If I were you, I would do that first.\nB: Yeah, you are right. I’ll check with the lost and found \nbefore buying a new phone.\n① I went there to ask about the phone\n② I stopped by the office this morning\n③ I haven’t done that yet, actually\n④ I tried searching everywhere",
+   "area": "독해",
+   "why": "A가 '내가 너라면 그것부터 하겠다'라고 조언하고, B가 '새 전화를 사기 전에 확인해 보겠다'라고 답하는 것으로 보아 B는 아직 분실물 센터에 연락하지 않은 상태입니다. 따라서 '아직 안 했다'는 내용이 들어가는 것이 가장 자연스러워요.",
+   "wrong": [
+    "① 이미 전화를 물어보러 갔었다는 내용이므로 뒤에 이어지는 조언과 어울리지 않아요.",
+    "② 오늘 아침에 사무실에 들렀다는 뜻이라서 아직 안 했다는 맥락에 맞지 않아요.",
+    "null",
+    "④ 모든 곳을 다 찾아봤다는 말은 분실물 센터 연락 여부에 대한 직접적인 대답이 아니에요."
+   ],
+   "key": [
+    "빈칸 추론",
+    "조언과 응답",
+    "가정법"
+   ],
+   "summary": "휴대전화를 잃어버린 상황에서 분실물 센터에 연락해 보라는 조언을 주고받는 대화입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "12. Northeastern Wildlife Exposition에 관한 다음 글의 내용과 일치하는 \n것은?\n① 10세 어린이는 입장료 40불을 지불해야 한다.\n② 공연과 강연의 입장은 선착순이다.\n③ 비가 올 경우에는 행사장을 닫는다.\n④ 입장권은 온라인으로만 구매할 수 있다.",
+   "area": "독해",
+   "why": "지문에서 공연(performances)과 강연(lectures)의 입장은 예약 없이 선착순(first-come, first-served)으로 진행된다는 내용이 명시되어 있습니다. 따라서 ②번이 글의 내용과 일치하는 정답이에요.",
+   "wrong": [
+    "① 연령별 요금 규정에 따라 10세 어린이의 요금은 40불이 아닐 수 있어요.",
+    "null",
+    "③ 우천 시에도 행사가 진행된다는 내용이 지문에 포함되어 있습니다.",
+    "④ 현장 구매가 가능하다는 내용이 있어 온라인 전용이 아니에요."
+   ],
+   "key": [
+    "내용 일치",
+    "선착순(first-come, first-served)",
+    "세부 정보 파악"
+   ],
+   "summary": "Northeastern Wildlife Exposition의 입장료, 입장 방식, 우천 시 운영 여부 등에 대한 안내문입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "13. 다음 글의 내용과 일치하지 않는 것은?\nThe tragedies of the Greek dramatist Sophocles have come to \nbe regarded as the high point of classical Greek drama. Sadly, \nonly seven of the 123 tragedies he wrote have survived, but \nof these perhaps the finest is Oedipus the King. The play \nwas one of three written by Sophocles about Oedipus, the \nmythical king of Thebes (the others being Antigone and \nOedipus at Colonus), known collectively as the Theban plays. \nSophocles conceived each of these as a separate entity, and \nthey were written and produced several years apart and out of \nchronological order. Oedipus the King follows the established \nformal structure and it is regarded as the best example of \nclassical Athenian tragedy.\n① A total of 123 tragedies were written by Sophocles.\n② Antigone is also about the king Oedipus.\n③ The Theban plays were created in time order.\n④ Oedipus the King represents the classical Athenian tragedy.",
+   "area": "독해",
+   "why": "지문 하단에 소포클레스의 비극들이 '시간 순서와 상관없이(out of chronological order)' 쓰이고 제작되었다고 명시되어 있습니다. 따라서 시간 순서대로 제작되었다는 ③번은 지문의 내용과 정반대예요.",
+   "wrong": [
+    "① 소포클레스가 총 123편의 비극을 썼다는 내용은 지문 첫 부분에 나와요.",
+    "② 안티고네가 오이디푸스에 관한 세 편의 연극 중 하나라는 설명이 있습니다.",
+    "null",
+    "④ 오이디푸스 왕이 고전 아테네 비극의 가장 좋은 예로 간주된다는 내용이 마지막에 나옵니다."
+   ],
+   "key": [
+    "내용 불일치",
+    "chronological order",
+    "소포클레스의 비극"
+   ],
+   "summary": "소포클레스의 비극 작품들과 그중 가장 뛰어난 '오이디푸스 왕'의 특징 및 제작 배경을 설명하는 글입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "14. 다음 글의 주제로 적절한 것은?\nIt seems incredible that one man could be responsible for \nopening our eyes to an entire culture, but until British \narchaeologist Arthur Evans successfully excavated the ruins \nof the palace of Knossos on the island of Crete, the great \nMinoan culture of the Mediterranean was more legend than fact. \nIndeed its most famed resident was a creature of mythology: \nthe half-man, half-bull Minotaur, said to have lived under the \npalace of mythical King Minos. But as Evans proved, this \nrealm was no myth. In a series of excavations in the early \nyears of the 20th century, Evans found a trove of artifacts \nfrom the Minoan age, which reached its height from 1900 to \n1450 B.C.: jewelry, carvings, pottery, altars shaped like bull’s \nhorns, and wall paintings showing Minoan life.\n① King Minos’ successful excavations\n② Appreciating artifacts from the Minoan age\n③ Magnificence of the palace on the island of Crete\n④ Bringing the Minoan culture to the realm of reality",
+   "area": "독해",
+   "why": "아서 에반스가 크노소스 궁전 유적을 발굴함으로써 전설로만 여겨졌던 미노아 문명이 역사적 사실임을 증명했다는 것이 글의 핵심입니다. 따라서 미노아 문명을 현실의 영역으로 가져왔다는 ④번이 주제로 가장 적절해요.",
+   "wrong": [
+    "① 에반스가 발굴한 것이지 미노스 왕이 발굴한 것이 아니에요.",
+    "② 유물을 감상하는 법보다는 문명의 실체를 밝혀낸 과정이 중심이에요.",
+    "③ 궁전의 웅장함은 글의 일부 소재일 뿐 전체 주제가 아니에요.",
+    "null"
+   ],
+   "key": [
+    "주제 찾기",
+    "미노아 문명",
+    "발굴(excavation)"
+   ],
+   "summary": "아서 에반스의 발굴을 통해 전설 속의 미노아 문명이 역사적 사실로 드러나게 된 과정을 다루고 있습니다.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "15. 다음 글의 제목으로 적절한 것은?\nCurrency debasement of a good money by a bad money \nversion occurred via coins of a high percentage of precious \nmetal, reissued at lower percentages of gold or silver diluted \nwith a lower value metal. This adulteration drove out the \ngood coin for the bad coin. No one spent the good coin, they \nkept it, hence the good coin was driven out of circulation \nand into a hoard. Meanwhile the issuer, normally a king who \nhad lost his treasure on interminable warfare and other such \ndissolute living, was behind the move. They collected all the \ngood old coins they could, melted them down and reissued \nthem at lower purity and pocketed the balance. It was often \nillegal to keep the old stuff back but people did, while the \nking replenished his treasury, at least for a time.\n① How Bad Money Replaces Good\n② Elements of Good Coins\n③ Why Not Melt Coins?\n④ What Is Bad Money?\n2024년도 국가공무원 9급 공채 필기시험 영    어",
+   "area": "독해",
+   "why": "가치가 낮은 화폐(악화)가 발행되면서 사람들이 가치가 높은 화폐(양화)를 보관하고 유통시키지 않아, 결국 악화가 양화를 대체하게 되는 과정을 설명하고 있습니다. 이는 경제학의 '그레샴의 법칙'을 설명하는 글로 ①번이 가장 적절한 제목이에요.",
+   "wrong": [
+    "null",
+    "② 좋은 동전의 구성 요소에 대한 전문적인 설명이 아니에요.",
+    "③ 동전을 녹이지 말아야 하는 이유를 설득하는 글이 아니에요.",
+    "④ 나쁜 화폐의 정의보다는 화폐가 교체되는 현상에 초점을 맞추고 있어요."
+   ],
+   "key": [
+    "제목 찾기",
+    "화폐 가치 하락(debasement)",
+    "그레샴의 법칙"
+   ],
+   "summary": "금속 함량을 낮춘 화폐 발행이 어떻게 질 좋은 화폐를 시장에서 사라지게 만드는지 그 과정을 설명합니다.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "16. 다음 글의 흐름상 어색한 문장은?\nIn spite of all evidence to the contrary, there are people who \nseriously believe that NASA’s Apollo space program never \nreally landed men on the moon. These people claim that the \nmoon landings were nothing more than a huge conspiracy, \nperpetuated by a government desperately in competition with \nthe Russians and fearful of losing face. ① These conspiracy \ntheorists claim that the United States knew it couldn’t compete \nwith the Russians in the space race and was therefore forced \nto fake a series of successful moon landings. ② Advocates of \na conspiracy cite several pieces of what they consider evidence. \n③ Crucial to their case is the claim that astronauts never could \nhave safely passed through the Van Allen belt, a region of \nradiation trapped in Earth’s magnetic field. ④ They also point \nto the fact that the metal coverings of the spaceship were \ndesigned to block radiation. If the astronauts had truly gone \nthrough the belt, say conspiracy theorists, they would have died.",
+   "area": "독해",
+   "why": "이 글은 달 착륙이 조작되었다고 믿는 음모론자들의 주장을 소개하고 있습니다. ④번은 우주선의 금속 덮개가 방사능을 차단하도록 설계되었다는 '과학적 사실'을 언급하여 음모론의 논거를 약화시키므로 전체 흐름에서 벗어나요.",
+   "wrong": [
+    "① 음모론자들이 미국이 달 착륙을 조작했다고 주장한다는 내용으로 흐름에 맞아요.",
+    "② 음모론자들이 자신들의 증거를 제시한다는 내용으로 자연스럽게 이어집니다.",
+    "③ 밴 앨런대를 통과할 수 없었을 것이라는 음모론자들의 구체적 주장을 담고 있어요.",
+    "null"
+   ],
+   "key": [
+    "흐름상 어색한 문장",
+    "음모론(conspiracy theory)",
+    "논리적 일관성"
+   ],
+   "summary": "나사의 아폴로 계획이 조작되었다고 주장하는 음모론자들의 논거와 그들의 시각을 설명하는 글입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "17. 주어진 문장이 들어갈 위치로 적절한 것은?\nTribal oral history and archaeological evidence suggest that \nsometime between 1500 and 1700 a mudslide destroyed part \nof the village, covering several longhouses and sealing in \ntheir contents.\nFrom the village of Ozette on the westernmost point of \nWashington’s Olympic Peninsula, members of the Makah tribe \nhunted whales. ( ① ) They smoked their catch on racks and \nin smokehouses and traded with neighboring groups from \naround the Puget Sound and nearby Vancouver Island. ( ② ) \nOzette was one of five main villages inhabited by the Makah, \nan Indigenous people who have been based in the region \nfor millennia. ( ③ ) Thousands of artifacts that would not \notherwise have survived, including baskets, clothing, sleeping \nmats, and whaling tools, were preserved under the mud. ( ④ ) \nIn 1970, a storm caused coastal erosion that revealed the \nremains of these longhouses and artifacts.",
+   "area": "독해",
+   "why": "주어진 문장은 산사태가 마을을 덮쳐 유물들을 밀봉했다는 내용입니다. ③번 뒤의 문장에서 '그렇지 않았다면 살아남지 못했을 유물들이 진흙 아래 보존되었다'라고 설명하므로, 보존의 원인을 제공하는 주어진 문장이 ③번에 들어가야 해요.",
+   "wrong": [
+    "① 앞뒤 문장이 마카 부족의 고래 잡이와 무역 활동을 설명하고 있어 흐름이 끊겨요.",
+    "② 마카 부족의 거주 지역에 대한 일반적인 설명 뒤라 산사태 내용이 갑작스러워요.",
+    "null",
+    "④ 1970년 폭풍으로 유물이 발견되었다는 결과론적인 이야기 앞에는 보존 과정이 먼저 나와야 합니다."
+   ],
+   "key": [
+    "문장 삽입",
+    "인과 관계",
+    "유물 보존"
+   ],
+   "summary": "오제트 마을의 마카 부족 역사와 산사태로 인해 진흙 속에 보존되었다가 발견된 유물들에 관한 글입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "18. 주어진 글 다음에 이어질 글의 순서로 적절한 것은?\nInterest in movie and sports stars goes beyond their performances \non the screen and in the arena.\n(A) The doings of skilled baseball, football, and basketball \nplayers out of uniform similarly attract public attention.\n(B) Newspaper columns, specialized magazines, television \nprograms, and Web sites record the personal lives of \ncelebrated Hollywood actors, sometimes accurately.\n(C) Both industries actively promote such attention, which \nexpands audiences and thus increases revenues. But a \nfundamental difference divides them: What sports stars \ndo for a living is authentic in a way that what movie \nstars do is not.\n① (A)－ (C)－ (B) ② (B)－ (A)－ (C)\n③ (B)－ (C)－ (A) ④ (C)－ (A)－ (B)\n[19～ 20] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.",
+   "area": "독해",
+   "why": "주어진 문장에서 스타들에 대한 관심이 연기나 경기 밖으로 확장된다고 언급합니다. (B)에서 먼저 할리우드 배우들의 사생활 기록을 언급하고, (A)에서 '마찬가지로(Similarly)' 스포츠 스타들의 사생활에 대한 관심을 덧붙인 뒤, (C)에서 두 산업의 공통점과 차이점을 정리하는 것이 논리적이에요.",
+   "wrong": [
+    "① (A)의 'Similarly'는 앞에 비교 대상이 있어야 하므로 (B) 뒤에 오는 것이 적절해요.",
+    "null",
+    "③ (C)에서 두 산업을 모두 언급한 뒤 다시 (A)로 돌아가 스포츠 스타만 이야기하는 것은 어색해요.",
+    "④ (C)의 'Both industries'는 (A)와 (B)에서 언급된 배우와 스포츠 스타 산업을 가리키므로 뒤에 와야 합니다."
+   ],
+   "key": [
+    "글의 순서",
+    "연결어(Similarly)",
+    "지시어(Both)"
+   ],
+   "summary": "영화와 스포츠 스타들의 사생활에 대한 대중의 관심과 두 산업이 이를 이용하는 방식 및 차이점을 다룹니다.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[19～ 20] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.\n\n19. ______________________________________________. Nearly \nevery major politician hires media consultants and political \nexperts to provide advice on how to appeal to the public. \nVirtually every major business and special-interest group has \nhired a lobbyist to take its concerns to Congress or to state \nand local governments. In nearly every community, activists \ntry to persuade their fellow citizens on important policy issues. \nThe workplace, too, has always been fertile ground for office \npolitics and persuasion. One study estimates that general \nmanagers spend upwards of 80 % of their time in verbal \ncommunication ― most of it with the intent of persuading \ntheir fellow employees. With the advent of the photocopying \nmachine, a whole new medium for office persuasion was \ninvented― the photocopied memo. The Pentagon alone copies \nan average of 350,000 pages a day, the equivalent of 1,000 \nnovels.\n① Business people should have good persuasion skills\n② Persuasion shows up in almost every walk of life\n③ You will encounter countless billboards and posters\n④ Mass media campaigns are useful for the government",
+   "area": "독해",
+   "why": "글 전체에서 정치인의 미디어 컨설턴트 고용, 기업의 로비스트 고용, 활동가들의 설득, 직장에서 매니저들의 의사소통 등 다양한 분야에서 '설득'이 일어남을 예로 들고 있습니다. 따라서 설득이 삶의 거의 모든 분야에서 나타난다는 ②번이 빈칸에 가장 적절해요.",
+   "wrong": [
+    "① 비즈니스 분야에만 한정된 내용이라 전체를 포괄하지 못해요.",
+    "null",
+    "③ 광고판이나 포스터에 대한 언급은 지문에 나오지 않습니다.",
+    "④ 정부의 매체 캠페인에 국한된 내용이 아니에요."
+   ],
+   "key": [
+    "빈칸 추론",
+    "설득(persuasion)",
+    "일반화"
+   ],
+   "summary": "정치, 경제, 지역 사회, 직장 등 우리 삶의 전반에서 설득이 얼마나 광범위하게 이루어지는지 보여줍니다.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[19～ 20] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.\n\n20. It is important to note that for adults, social interaction mainly \noccurs through the medium of language. Few native-speaker \nadults are willing to devote time to interacting with someone \nwho does not speak the language, with the result that the adult \nforeigner will have little opportunity to engage in meaningful \nand extended language exchanges. In contrast, the young child \nis often readily accepted by other children, and even adults. \nFor young children, language is not as essential to social \ninteraction. So-called ‘parallel play’, for example, is common \namong young children. They can be content just to sit in each \nother’s company speaking only occasionally and playing on \ntheir own. Adults rarely find themselves in situations where \n__________________________________________________.\n① language does not play a crucial role in social interaction\n② their opinions are readily accepted by their colleagues\n③ they are asked to speak another language\n④ communication skills are highly required",
+   "area": "독해",
+   "why": "성인은 언어를 매개로 사회적 상호작용을 하지만, 어린아이들은 언어가 필수적이지 않은 '평행 놀이'를 통해 상호작용합니다. 성인은 아이들과 달리 '언어가 사회적 상호작용에서 중요한 역할을 하지 않는' 상황에 처하는 경우가 거의 없으므로 ①번이 정답입니다.",
+   "wrong": [
+    "null",
+    "② 동료들에게 의견이 수용되는 상황은 언어의 중요성과는 거리가 먼 내용이에요.",
+    "③ 다른 언어를 말하도록 요구받는 상황은 글의 대조 포인트(성인 vs 아이)와 맞지 않아요.",
+    "④ 성인에게 의사소통 기술은 매우 중요하므로 '거의 없다(rarely)'와 어울리지 않아요."
+   ],
+   "key": [
+    "빈칸 추론",
+    "언어와 상호작용",
+    "평행 놀이(parallel play)"
+   ],
+   "summary": "성인과 아이의 사회적 상호작용 방식 차이를 설명하며, 성인에게 언어가 얼마나 필수적인지 강조하는 글입니다.",
+   "status": "ok"
+  }
+ ]
+}
