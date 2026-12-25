@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 시간이 더 걸리는 유형",
+   "max": 40
+  },
+  {
+   "name": "② 트럭 미충족 시 분류 위치",
+   "max": 30
+  },
+  {
+   "name": "③ 트럭 충족 시 분류 위치",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 시간이 더 걸리는 유형",
+   "pts": 40,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "H&S"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 트럭 미충족 시 분류 위치",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "허브"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 트럭 충족 시 분류 위치",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "출발지"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① H&S\n② 허브\n③ 출발지"
+  }
+ ]
+}

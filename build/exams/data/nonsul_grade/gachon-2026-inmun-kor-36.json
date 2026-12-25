@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 과거 시점 시행",
+   "max": 50
+  },
+  {
+   "name": "② 벗음과 연결된 행위 시행",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "id": "k1",
+   "rub": 0,
+   "label": "① 과거 시점 시행",
+   "pts": 50,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "스물 안팎 때는",
+    "스물 안팎 때"
+   ]
+  },
+  {
+   "id": "k2",
+   "rub": 1,
+   "label": "② 벗음과 연결된 시행",
+   "pts": 50,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "비로소 나는 탕에 들어앉아",
+    "탕에 들어앉아"
+   ]
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 스물 안팎 때는\n② 비로소 나는 탕에 들어앉아"
+  }
+ ]
+}

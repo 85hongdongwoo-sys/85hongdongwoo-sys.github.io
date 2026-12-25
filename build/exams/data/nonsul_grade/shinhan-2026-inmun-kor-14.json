@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 공공의 선",
+   "max": 25
+  },
+  {
+   "name": "②·③ 결속, 불신",
+   "max": 25
+  },
+  {
+   "name": "④·⑤ 교량적 사회 자본, 연결적 사회 자본",
+   "max": 25
+  },
+  {
+   "name": "⑥ 경제적 이득",
+   "max": 25
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 공공의 선",
+   "pts": 25,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "공공의 선"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "②·③ 결속, 불신",
+   "pts": 25,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "결속"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "④·⑤ 교량적 사회 자본, 연결적 사회 자본",
+   "pts": 25,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "교량적 사회 자본"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "⑥ 경제적 이득",
+   "pts": 25,
+   "marker": [
+    "⑥"
+   ],
+   "kind": "text",
+   "keys": [
+    "경제적 이득"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 공공의 선\n② 결속\n③ 불신\n④ 교량적 사회 자본\n⑤ 연결적 사회 자본\n⑥ 경제적 이득"
+  }
+ ]
+}

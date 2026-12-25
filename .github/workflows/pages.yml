@@ -1,0 +1,155 @@
+name: Deploy honglife.co.kr
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'   # 매시간: 공공데이터(응급실·대기질 등) 새로고침
+    - cron: '47 23,0-8 * * *'   # 한국 오전 8시~오후 6시 사이 매시 47분: 전기차 충전소만 추가 갱신(30분 간격)
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false   # 공공데이터 첫 수집이 길어 취소되지 않게 차례로 실행
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack tools site (includes redirect pages for old URLs)
+        run: |
+          mkdir -p _site
+          cat tpkg/tools.tar.gz.part* | tar -xzf - -C _site
+          echo "files: $(find _site -type f | wc -l)"
+      - name: Apply overlay (여행픽 page) and add 입시·여행 to the menu
+        run: |
+          python3 build/gx/gen_gx.py || true   # 기출 사이드바 데이터(새 기출·일정) + 일정/공지/추천/출석 페이지
+          python3 build/law/gen_law_page.py || true   # 법령검색 + 조문별 기출 페이지 (조문 원문: data/law/articles.json, law-text.yml 이 매주 받음)
+          cp -r overlay/. _site/
+          python3 build/patch_site.py _site
+          python3 build/patch_xp_steps.py _site || true   # 사용 방법 단계 그림: 새 그림 크기·크게 보이기
+          python3 build/patch_move3d.py _site || true   # 이사 체크리스트·평수: 이사 짐 3D 쌓기 칸 (2026-12-25)
+          python3 build/patch_mockup.py _site || true   # 로고 3D 목업: 디자인·로고 페이지에서 링크 (2026-12-25)
+          python3 build/life_thumbs.py _site || true   # 생활·행정 도구 카드 썸네일을 도구별 화면 그림으로
+          python3 build/patch_jeongsi_add.py _site || true   # 정시 계산기 빠진 대학 추가(진주교대)
+          python3 build/patch_jeongsi_guide.py _site || true   # 정시 계산기에 대학별 2027 요강 정리 탭·목록
+          python3 build/patch_jeongsi_fx.py _site || true   # 2027 수능 성적 발표 후 계산식(최고점·변표·등급)과 탐구 과목 선택
+          python3 build/patch_jeongsi_type.py _site || true   # 정시 계산기 국공립·사립 구분 필터
+          python3 build/link_new_tools.py _site || true   # 유입 많은 기존 도구에서 새 도구로 내부 링크
+          python3 build/patch_office_dl.py _site || true   # 문서 양식 11종에 한글(HWP·HWPX)·워드·엑셀로 받기 버튼
+          python3 build/exams/gen_exams.py _site
+          python3 build/exams/gen_hakpyeong.py --register _site || true   # 고1·고2 모의고사 기출(overlay 정적 페이지) 사이트맵·허브 링크
+          python3 build/exams/gen_exams_more.py _site || true
+          python3 build/link_late.py _site || true   # 시험 허브 생성 뒤 내부 링크
+          python3 build/exams/gen_exams_school.py _site || true
+          python3 build/pwa/gen_pwa.py _site
+          python3 build/pwa/inject_install3.py _site || true   # 모든 도구에 앱 설치 3버튼(안드로이드·아이폰·PC)
+          python3 build/deepen_pages.py _site || true   # 노출 있는 기존 페이지 보강 (목차·예시·표·FAQ)
+          python3 build/unique/inject.py _site || true   # 서로 비슷한 페이지에 회사·프로그램별 고유 본문 (유사도 낮추기)
+          python3 build/patch_archive.py _site || true   # 압축 풀기 2쪽: 알집·반디집 없이 푸는 법, 형식 안내
+          python3 build/patch_heart.py _site || true   # 특수문자 모음에 움직이는 하트·글자 하트 추가 + 이름 바꿈 (2026-12-21)
+          python3 build/patch_omok.py _site || true   # 오목 → 홍오목 개편: 렌주·4단계 컴퓨터·미리 보기 두기·힌트·복기·크게 보기 (2026-12-22)
+          python3 build/patch_datemod.py _site https://honglife.co.kr
+          python3 build/patch_noindex_thin.py _site || true
+          python3 build/remove_thin.py _site || true   # 얇은 값 페이지 삭제(404) — 애드센스 footprint 정리, 사이트맵 페이지는 보존
+          python3 build/patch_track.py _site || true
+      - name: Fetch public data (약국·응급실·충전소·주차장·화장실·대기질·축제·캠핑·주유소·휴게소)
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          OPINET_KEY: ${{ secrets.OPINET_KEY }}
+          EX_KEY: ${{ secrets.EX_KEY }}
+          PUB_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          EV_ONLY: ${{ github.event.schedule == '47 23,0-8 * * *' && '1' || '' }}
+        run: |
+          if [ -n "$OPINET_KEY" ]; then pip install -q pyproj; fi
+          python3 build/pubdata/fetch.py _site
+      - name: 국가교통정보센터 CCTV·돌발상황 넣기 (data-its 브랜치, 3시간마다 갱신)
+        continue-on-error: true
+        run: |
+          mkdir -p _site/data/its
+          if git fetch -q --depth 1 origin data-its; then git archive FETCH_HEAD | tar -x -C _site/data/its; fi
+      - name: 공공데이터 지도 10종에 지역별 현황 표·사용법 글 넣기
+        continue-on-error: true
+        run: python3 build/pubdata/summary.py _site
+      - name: 전국 급식 랭킹 데이터 넣기 (data-meal 브랜치)
+        continue-on-error: true
+        run: |
+          mkdir -p _site/data/meal
+          if git fetch -q --depth 1 origin data-meal; then git archive FETCH_HEAD | tar -x -C _site/data/meal; fi
+          python3 build/meal/render_meal.py _site
+      - name: 잠시 숨기기 (여행 카테고리·유료 미대 컨설팅) — build/hide_sections.py 의 HIDE 로 켜고 꺼요
+        run: |
+          python3 build/hide_sections.py _site
+          python3 build/patch_track.py _site || true
+      - name: 도구 가이드 글을 해당 도구 페이지에 붙이기 (/today/ 주소는 도구로 이동)
+        continue-on-error: true
+        run: python3 build/today/gen_today.py _site
+      - name: 저장·공유 바 (블로그·즐겨찾기·X·스레드 등, 스크롤하면 따라다님)
+        run: python3 build/patch_dock.py _site
+      - name: 도구 공통 설정 UI (설정 창·설정 기억·기본값으로·내 설정·설정 링크·결과 복사)
+        run: python3 build/patch_ux.py _site
+      - name: 홈 새 디자인 (에디터 픽·이름 붙은 도구 카드·새 도구·주제별 모음)
+        run: python3 build/patch_home2.py _site
+      - name: 상단 메뉴 정리 (엑셀 하나로, 시험·자격증)
+        run: python3 build/patch_nav.py _site
+      - name: 검색 결과 제목·설명 바꾸기 (사람들이 실제로 치는 말을 앞에)
+        run: python3 build/patch_titles_kr.py _site
+      - name: 도구 페이지 목차 + 만든 곳·최근 수정 상자
+        run: python3 build/patch_trust.py _site
+      - name: 도구(앱) 부분만 새 디자인 — 도구마다 다른 색상·무늬 (노트 스타일)
+        run: python3 build/patch_apptheme.py _site
+      - name: 별점 낮은 도구 손보기 + 회색 줄이기 (블루바이올렛 톤)
+        run: python3 build/patch_lowrate.py _site || true
+      - name: 입시·시험 첫 화면 정리
+        run: python3 build/patch_ipsi_hub.py _site || true
+      - name: 기출 공통 틀 (검색줄·분류 6줄·연도별 목록)
+        run: python3 build/patch_gichul_nav.py _site || true
+      - name: 카테고리 첫 화면 (기출과 같은 틀) — /office/ /living/ /cartrip/ /learn/ /aidev/ /fun/ (2026-12-21)
+        run: python3 build/cx/gen_cx.py hub _site || true
+      - name: 미대 판독기 — 비어 있던 학과 2026 결과·이유 채우기
+        run: python3 build/patch_midae_fill.py _site || true
+      - name: 미대 판독기 2027 요강 대조 수정(실기 종목·배점·모집군·계산식)
+        run: python3 build/patch_midae_fix.py _site || true
+      - name: 미대 판독기 — 작년 결과가 수능전형 것인지 표시
+        run: python3 build/patch_midae_label.py _site || true
+      - name: 유사도 5% 미만 페이지만 검색에 남기기 (data-sim keep 목록)
+        run: |
+          git fetch -q --depth 1 origin data-sim && git show FETCH_HEAD:sim.json > /tmp/sim.json || echo "no sim data"
+          python3 build/patch_simgate.py _site /tmp/sim.json
+      - name: 문의·약관·개인정보 본문 바로잡기 + 하단 문구 (2026-12-15)
+        run: python3 build/patch_legal2.py _site
+      - name: 도구 페이지 본문 보강 (build/deep2/p) (2026-12-15)
+        run: python3 build/deep2/inject.py _site
+      - name: 카테고리 도구 페이지에 칩 줄·사이드바·새 창(?w=1) 준비 (2026-12-20)
+        run: |
+          python3 build/cx/gen_cx.py inject _site || true
+          python3 build/cx/gen_cx.py menu _site || true   # 위 메뉴 문서·PDF·엑셀·이미지·디자인 → /office/ 분류
+      - name: 첫 화면 줄이기 — 분류 카드 모음 (2026-12-15)
+        run: python3 build/patch_home_slim.py _site
+      - name: RSS 새로 쓰기 (사이트맵 최근 수정 150쪽, 네이버 수집용)
+        run: python3 build/patch_rss.py _site || true
+      - name: 분류 이름 '시험·기출'로 통일 (메뉴·분류 줄·카드·경로·/ipsi/ 제목)
+        run: python3 build/patch_label_gichul.py _site || true
+      - name: 하트 특수기호·특수문자 모음 — 다른 페이지의 링크 이름도 새 이름으로
+        run: python3 build/patch_heart.py _site names || true
+      - uses: actions/configure-pages@v5
+      - name: 계산기 사이트(honglifecalc.com)로 가는 링크 끊기 — 같은 도구가 있으면 도구 사이트로 (2026-12-21)
+        run: python3 build/cut_calc_links.py _site
+      - name: 정리용 페이지 빼기 — 계산기 사이트로 넘기던 옛 주소·글 짧은 검색 제외 페이지 (2026-12-25)
+        run: python3 build/prune_pages.py _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: 업로드 파일이 GitHub에 등록될 때까지 잠깐 기다리기
+        run: sleep 45
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000

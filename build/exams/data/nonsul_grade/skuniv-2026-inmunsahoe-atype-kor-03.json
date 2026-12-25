@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 부정적 공간을 나타내는 단어",
+   "max": 50
+  },
+  {
+   "name": "② 평화와 공존의 연",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 부정적 공간을 나타내는 단어",
+   "pts": 50,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "어둠"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 평화와 공존의 연",
+   "pts": 50,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "첫 어절: 새들, 마지막 어절: 사양하라",
+    "새들 ~ 사양하라."
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 어둠\n② 첫 어절: 새들, 마지막 어절: 사양하라."
+  }
+ ]
+}

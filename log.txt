@@ -1,0 +1,14 @@
+models ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-omni-1.2-flash', 'gemini-omni-1.1-flash', 'gemini-flash-latest', 'gemini-omni-flash-preview', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest']
+model gemini-3.8-flash
+  HTTP 429 gemini-3.8-flash {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing deta
+  → 다음 모델 gemini-3.7-flash
+  HTTP 429 gemini-3.7-flash {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing deta
+  → 다음 모델 gemini-3.6-flash
+스스로 푼 결과: 20 / 20 일치
+저장 /home/runner/work/85hongdongwoo-sys.github.io/85hongdongwoo-sys.github.io/build/haeseol/../../overlay/data/haeseol/gukga9-2025-9.json 해설 20 / 20

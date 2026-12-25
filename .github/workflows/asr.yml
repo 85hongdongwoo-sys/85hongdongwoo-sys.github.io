@@ -1,0 +1,28 @@
+name: Check narration pronunciation
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: narr-out, path: narr }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install faster-whisper==1.1.1 'av<14' requests
+      - run: |
+          python - <<'PY'
+          import glob,os
+          from faster_whisper import WhisperModel
+          m=WhisperModel('medium',device='cpu',compute_type='int8')
+          out=[]
+          for f in sorted(glob.glob('narr/*.wav')):
+              segs,_=m.transcribe(f,language='ko',beam_size=5)
+              out.append(os.path.basename(f)+'\t'+' '.join(s.text.strip() for s in segs))
+          open('asr.txt','w').write('\n'.join(out)+'\n'); print('\n'.join(out))
+          PY
+      - run: |
+          mkdir o && cp asr.txt o/ && cd o && git init -q -b asr-out && git add . && git -c user.name=bot -c user.email=noreply@github.com commit -qm asr
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git asr-out

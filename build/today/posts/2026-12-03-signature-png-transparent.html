@@ -1,0 +1,100 @@
+<!--meta {"title": "서명 만들기 무료 — 투명 배경 PNG 사인, 손으로 그려 바로 저장 | 종이 서명 사진도 투명하게", "desc": "서명은 화면에 직접 그린 뒤 여백을 잘라 투명 배경 PNG로 저장하면 어느 문서에 얹어도 깔끔해요. 글 안 서명 칸에서 바로 만들어 보고, 종이 서명 사진 배경 지우기와 PDF에 넣는 순서까지 알려 드려요.", "h1": "서명 만들기, <b>투명 배경 PNG</b>로 한 번에", "lead": "계약서나 신청서 PDF에 사인을 넣어야 하는데 프린터도 스캐너도 없을 때가 많아요. 서명 그림 하나를 투명 배경으로 만들어 두면 서류 어디에 올려도 표 선을 가리지 않아요. 아래 칸에 바로 그려 보고, 어떤 크기로 받아야 하는지도 함께 볼게요.", "tool": "/image/signature.html", "tool_label": "손글씨 서명 만들기 도구 열기 (투명 PNG)", "kw": "서명 만들기"} -->
+<section class="card guide">
+<h2>여기서 바로 그려 보는 서명 칸</h2>
+<p>네모 칸 안에 마우스나 손가락으로 이름을 써 보세요. 손을 떼면 서명이 있는 부분만 남기고 둘레 빈 곳을 잘라 낸 미리보기가 아래에 나와요. 바둑판 무늬가 비치면 배경이 투명하다는 뜻이에요. 그림은 이 화면 안에서만 만들어지고 어디로도 보내지 않아요.</p>
+<div class="td-mini">
+<div class="grid g2"><div class="f"><label for="sgCol">펜 색</label><select id="sgCol"><option value="#111111">검정</option><option value="#1f3fbf">파랑</option></select></div>
+<div class="f"><label for="sgW">저장할 가로 크기</label><select id="sgW"><option value="300">300px (작게)</option><option value="600" selected>600px (문서용)</option><option value="1200">1200px (인쇄용)</option></select></div></div>
+<canvas id="sgPad" width="640" height="220" style="display:block;width:100%;height:auto;margin-top:10px;background:#fff;border:1px dashed #9aa3af;border-radius:10px;touch-action:none;cursor:crosshair" aria-label="서명 그리는 칸"></canvas>
+<p style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn sm ghost" id="sgClr">지우고 다시</button><button type="button" class="btn sm" id="sgSave" disabled>투명 PNG로 받기</button></p>
+<div id="sgOut" class="out" style="margin-top:12px">칸 안에 서명을 그리면 여기에 미리보기와 크기가 나와요.</div>
+</div>
+<p class="note">펜 색은 그리기 전에 골라 주세요. 바꾸면 그다음 획부터 새 색이 칠해져요. 여기서는 가장 기본 기능만 담았고, 굵기 조절과 흰 배경 JPG 저장은 아래 도구에서 할 수 있어요.</p>
+</section>
+
+<section class="card guide">
+<h2>서명 그림은 왜 ‘투명’이어야 할까</h2>
+<p>사진처럼 흰 바탕이 붙은 서명을 서류에 올리면, 서명란의 밑줄이나 표 테두리 위에 하얀 네모가 덮여요. 화면에서는 티가 덜 나도 인쇄하면 줄이 끊겨 보여요.</p>
+<ul>
+<li><b>PNG는 빈 곳을 비워 둘 수 있어요.</b> JPG는 모든 칸에 색이 있어야 하는 형식이라 투명을 담지 못해요. 그래서 서명 그림은 PNG로 받아요.</li>
+<li><b>둘레 여백도 잘라 두는 게 좋아요.</b> 그린 칸을 통째로 저장하면 서명보다 빈 곳이 훨씬 커서, 문서에 넣을 때 위치와 크기를 맞추기 번거로워요.</li>
+<li><b>가로 픽셀이 인쇄 크기를 정해요.</b> 인쇄 해상도를 300dpi(1인치, 즉 2.54cm에 300점)로 잡으면 가로 600px 서명은 종이에서 약 5cm 폭으로 또렷하게 나와요.</li>
+</ul>
+<p>투명 배경을 받지 못하는 사이트도 가끔 있어요. 그럴 때만 흰 바탕 JPG로 받으면 돼요.</p>
+</section>
+
+<section class="card guide">
+<h2>어디에 쓸지에 따라 고르는 크기와 형식</h2>
+<div class="scroll"><table style="min-width:540px"><thead><tr><th>쓰는 곳</th><th>가로 크기</th><th>형식</th><th>300dpi 인쇄 때 폭</th></tr></thead><tbody>
+<tr><td>카톡으로 보내는 확인 사인</td><td>300px</td><td>투명 PNG</td><td>약 2.5cm</td></tr>
+<tr><td>근로계약서·임대차 계약서 PDF</td><td>600px</td><td>투명 PNG</td><td>약 5.1cm</td></tr>
+<tr><td>학교·학원 신청서, 동의서</td><td>600px</td><td>투명 PNG</td><td>약 5.1cm</td></tr>
+<tr><td>상장·수료증처럼 크게 찍는 곳</td><td>1200px</td><td>투명 PNG</td><td>약 10.2cm</td></tr>
+<tr><td>투명 파일을 거부하는 접수 사이트</td><td>600px</td><td>흰색 JPG</td><td>약 5.1cm</td></tr>
+</tbody></table></div>
+<p>서명란보다 큰 그림을 줄여 넣으면 또렷하고, 작은 그림을 키우면 가장자리가 흐려져요. 고민되면 600px이 무난해요.</p>
+</section>
+
+<section class="card guide">
+<h2>손글씨 서명 만들기 도구로 저장하는 순서</h2>
+<ol>
+<li class="td-step"><b>펜 색과 굵기를 먼저 골라요.</b> 펜 색은 검정·파랑·빨강, 굵기는 가늘게·보통·굵게 중에서 골라요. 그린 뒤에 바꾸면 ‘지우고 다시’를 눌러 새로 그려야 해요.</li>
+<li class="td-step"><b>칸 안에 서명해요.</b> 마우스나 손가락으로 쓰고, 손을 뗄 때마다 아래 미리보기가 바뀌어요. 마음에 들 때까지 몇 번이고 다시 그려도 돼요.</li>
+<li class="td-step"><b>저장 크기와 배경을 골라요.</b> 가로 600px(문서용)·1200px(인쇄용)·300px(작게) 중 하나, 배경은 투명(PNG)이나 흰색(JPG)을 골라요.</li>
+<li class="td-step"><b>‘서명 저장하기’를 눌러요.</b> 둘레 빈 곳이 잘린 그림이 ‘서명_날짜시각.png’ 같은 이름으로 내려받아져요.</li>
+</ol>
+<p>종이에 펜으로 쓴 서명을 쓰고 싶다면 같은 도구의 ‘종이 서명 사진’ 탭을 눌러요. 흰 종이에 쓴 서명을 밝은 곳에서 찍어 올리면, ‘배경 지우는 정도’보다 밝은 종이 부분은 투명하게 지우고 펜 획만 남겨요. ‘서명 색’에서 검정이나 파랑을 고르면 획 색도 고르게 맞춰져요.</p>
+<p class="note">도구 기능은 홍라이프 손글씨 서명 만들기 화면과 설명을 직접 확인해서 적었어요. 이 글은 법률 상담을 대신하지 않아요.</p>
+</section>
+
+<section class="card guide">
+<h2>서명 그림을 쓸 때 꼭 지킬 두 가지</h2>
+<ul>
+<li><b>내 서명만 만들어요.</b> 다른 사람의 서명을 따라 그려 만들거나 허락 없이 쓰면 형법 제239조(사인 등의 위조·부정사용)로 처벌받을 수 있어요.</li>
+<li><b>함부로 올려 두지 않아요.</b> 서명 그림은 누구나 복사해 붙일 수 있어요. 단체 대화방이나 공유 폴더에 남겨 두지 말고, 필요할 때 다시 만드는 편이 안전해요.</li>
+</ul>
+<p>또 이 그림은 손글씨 사인을 옮긴 ‘이미지’일 뿐, 인증서로 본인을 확인하는 전자서명과는 달라요. 효력이 중요한 계약이라면 상대방이 이런 이미지 서명을 받아 주는지 먼저 물어보세요.</p>
+<p class="note">출처: 형법 제239조, 헌법재판소 2006헌가7 결정(형법 제239조 제1항 위헌제청).</p>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>서명 만들기 투명 PNG, 그림판으로는 안 되나요?</summary><p>윈도우 그림판은 흰 바탕째 저장돼서 서류에 올리면 하얀 네모가 생겨요. 투명하게 쓰려면 배경을 비우고 PNG로 저장해 주는 도구가 필요해요. 이미 흰 바탕으로 만든 서명이 있다면 ‘흰 배경 투명하게’ 도구로 바탕만 지울 수 있어요.</p></details>
+<details><summary>휴대폰에서도 서명을 만들 수 있나요?</summary><p>네, 손가락으로 그리면 돼요. 칸이 작으면 휴대폰을 가로로 돌리면 더 크게 쓸 수 있어요. 받은 PNG는 휴대폰 ‘다운로드’ 폴더나 파일 앱에 저장돼요.</p></details>
+<details><summary>만든 서명을 PDF 계약서에 넣으려면요?</summary><p>‘PDF 서명 넣기’ 도구에서 PDF를 열고 ‘이미지 올리기’로 받은 PNG를 고른 뒤, 서명란으로 끌어다 놓고 크기를 맞추면 돼요. 그 도구 안에서 바로 그려 넣을 수도 있어요.</p></details>
+<details><summary>파란 펜으로 그렸는데 검정으로 바꿀 수 있나요?</summary><p>이미 그린 획은 색이 바뀌지 않아요. 펜 색을 검정으로 고르고 다시 그려 주세요. 종이 서명 사진이라면 ‘서명 색’을 검정으로 고르면 획 전체가 한 번에 바뀌어요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/pdf/pdf-sign.html"><b>PDF 서명 넣기</b><span>만든 서명을 계약서 서명란에 끌어다 놓기</span></a></li>
+<li><a href="/image/white-to-transparent.html"><b>흰 배경 투명하게</b><span>흰 바탕이 붙은 서명·도장 그림을 투명 PNG로</span></a></li>
+<li><a href="/image/seal.html"><b>도장 만들기</b><span>서명 대신 이름 도장 그림이 필요할 때</span></a></li>
+<li><a href="/pdf/fill-text.html"><b>PDF 빈칸 채우기</b><span>서명 옆 이름·날짜 칸을 글자로 채울 때</span></a></li>
+<li><a href="/doc/email-signature.html"><b>이메일 서명 만들기</b><span>메일 끝에 붙는 이름·연락처 서명은 이쪽</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},cv=$("sgPad"),ctx=cv.getContext("2d"),O=$("sgOut"),S=$("sgSave"),drawing=false,last=null,has=false,url=null;
+ctx.lineCap="round";ctx.lineJoin="round";
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+function down(e){e.preventDefault();drawing=true;last=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}ctx.fillStyle=$("sgCol").value;ctx.beginPath();ctx.arc(last.x,last.y,1.8,0,Math.PI*2);ctx.fill();has=true}
+function move(e){if(!drawing)return;e.preventDefault();var p=pos(e);ctx.strokeStyle=$("sgCol").value;ctx.lineWidth=3.6;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p}
+function up(){if(!drawing)return;drawing=false;render()}
+cv.addEventListener("pointerdown",down);cv.addEventListener("pointermove",move);cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",up);
+function box(){var d=ctx.getImageData(0,0,cv.width,cv.height).data,w=cv.width,h=cv.height,x0=w,y0=h,x1=-1,y1=-1;for(var y=0;y<h;y++)for(var x=0;x<w;x++){if(d[(y*w+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}}
+function render(){
+ if(url){URL.revokeObjectURL(url);url=null}
+ var b=has?box():null;
+ if(!b){S.disabled=true;O.textContent="칸 안에 서명을 그리면 여기에 미리보기와 크기가 나와요.";return}
+ var m=14,sw=b.w+m*2,sh=b.h+m*2,W=parseInt($("sgW").value,10)||600,H=Math.max(1,Math.round(sh*W/sw));
+ var c2=document.createElement("canvas");c2.width=W;c2.height=H;var g=c2.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(cv,b.x-m,b.y-m,sw,sh,0,0,W,H);
+ var cm=(W/300*2.54).toFixed(1);
+ O.innerHTML='<div style="background:repeating-conic-gradient(#e5e7eb 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px;padding:8px;text-align:center"><img id="sgImg" alt="잘라 낸 서명 미리보기" style="max-width:100%;height:auto;max-height:140px"></div><p style="margin:8px 0 0">저장 크기 <b>'+W+'×'+H+'px</b>, 투명 배경 PNG예요. 300dpi로 인쇄하면 가로 약 <b>'+cm+'cm</b>로 나와요.</p>';
+ c2.toBlob(function(bl){if(!bl)return;url=URL.createObjectURL(bl);var im=$("sgImg");if(im)im.src=url;S.disabled=false},"image/png");
+}
+$("sgClr").onclick=function(){ctx.clearRect(0,0,cv.width,cv.height);has=false;render()};
+$("sgW").onchange=render;
+S.onclick=function(){if(!url)return;var d=new Date(),p=function(n){return(n<10?"0":"")+n},a=document.createElement("a");a.href=url;a.download="서명_"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"_"+p(d.getHours())+p(d.getMinutes())+".png";document.body.appendChild(a);a.click();a.remove()};
+})();
+</script>

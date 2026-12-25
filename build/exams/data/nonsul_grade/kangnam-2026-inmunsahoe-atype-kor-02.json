@@ -1,0 +1,33 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "비유 표현 5어절",
+   "max": 100,
+   "kind": "form"
+  }
+ ],
+ "elements": [],
+ "form": {
+  "need_markers": false,
+  "pts": 100,
+  "rub": 0
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "탁을 가지러 집으로 가는 사람"
+  },
+  {
+   "lv": "하",
+   "score": 15,
+   "text": "탁을 가지러 집으로 가는 사람\n이 문제는 여러 측면에서 생각해 볼 수 있다. 각자의 입장에 따라 다르게 볼 수 있으므로 서로의 의견을 존중하는 태도가 필요하다."
+  }
+ ]
+}

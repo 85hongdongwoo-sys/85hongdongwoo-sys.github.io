@@ -1,0 +1,20 @@
+name: 평가원 기출 원본 전부 받기 (수능·모평·임용·검정고시)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: build/exams
+      - run: python3 build/exams/fetch_kice_all.py
+      - name: 릴리스에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view gichul-kice >/dev/null 2>&1 || gh release create gichul-kice -t "평가원 기출 원본 (자동 수집)" -n "수능·모의평가·임용·검정고시 공식 파일 묶음"
+          for f in out/*.zip out/manifest.json; do gh release upload gichul-kice "$f" --clobber; done

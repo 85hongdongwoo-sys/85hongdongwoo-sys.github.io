@@ -1,0 +1,86 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "①② 끝음절이 같은 단어",
+   "max": 60
+  },
+  {
+   "name": "③ 원근 대비 두 문장",
+   "max": 40
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "id": "k1",
+   "rub": 0,
+   "label": "①",
+   "pts": 30,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "꿀물",
+    "똥물"
+   ]
+  },
+  {
+   "id": "k2",
+   "rub": 0,
+   "label": "②",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "똥물",
+    "꿀물"
+   ]
+  },
+  {
+   "id": "k3",
+   "rub": 1,
+   "label": "③ 첫 어절",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "해필이면"
+   ],
+   "scope": "all"
+  },
+  {
+   "id": "k4",
+   "rub": 1,
+   "label": "③ 마지막 어절",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "먹게나"
+   ],
+   "scope": "all"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 꿀물\n② 똥물\n③ 첫 문장의 첫 어절: 해필이면, 둘째 문장의 마지막 어절: 먹게나."
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 뇌",
+   "max": 20
+  },
+  {
+   "name": "② 코끼리의 문제",
+   "max": 20
+  },
+  {
+   "name": "③ 사회 생물학",
+   "max": 20
+  },
+  {
+   "name": "④ 진화",
+   "max": 20
+  },
+  {
+   "name": "⑤ 성호르몬",
+   "max": 20
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 뇌",
+   "pts": 20,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "뇌"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 코끼리의 문제",
+   "pts": 20,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "코끼리의 문제"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 사회 생물학",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "사회 생물학"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ 진화",
+   "pts": 20,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "진화"
+   ],
+   "id": "k4"
+  },
+  {
+   "rub": 4,
+   "label": "⑤ 성호르몬",
+   "pts": 20,
+   "marker": [
+    "⑤"
+   ],
+   "kind": "text",
+   "keys": [
+    "성호르몬"
+   ],
+   "id": "k5"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 뇌\n② 코끼리의 문제\n③ 사회 생물학\n④ 진화\n⑤ 성호르몬"
+  }
+ ]
+}

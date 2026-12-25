@@ -1,0 +1,6 @@
+/
+/ipsi/
+/drive/
+/excel/
+/life/
+/doc/

@@ -1,0 +1,16 @@
+name: 평가원 채점결과 PDF 텍스트
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get -qq install -y poppler-utils >/dev/null
+      - run: |
+          mkdir o && cd o
+          for i in 1 2 3 4 5; do curl -sL -A "Mozilla/5.0" -e "https://eiec.kdi.re.kr/policy/materialView.do?num=291139" "https://eiec.kdi.re.kr/policy/callDownload.do?num=291139&filenum=$i&dtime=20261215034842" -o f$i.pdf; file f$i.pdf; pdftotext -layout f$i.pdf f$i.txt || true; done
+          ls -la
+          git init -q -b csat-out && git add . && git -c user.name=bot -c user.email=noreply@github.com commit -qm c
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git csat-out

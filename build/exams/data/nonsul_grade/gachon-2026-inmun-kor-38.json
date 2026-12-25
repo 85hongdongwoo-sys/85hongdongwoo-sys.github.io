@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 내력 변화",
+   "max": 30
+  },
+  {
+   "name": "② 견딜 수 있는 외력",
+   "max": 40
+  },
+  {
+   "name": "③ 더 크게 커지는 응력",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 내력 변화",
+   "pts": 30,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "작아진다"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 견딜 수 있는 외력",
+   "pts": 40,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "작아진다"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 더 크게 커지는 응력",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "압축 응력"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 작아진다\n② 작아진다\n③ 압축 응력"
+  }
+ ]
+}

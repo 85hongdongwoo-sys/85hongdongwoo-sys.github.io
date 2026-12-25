@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 원인 개념",
+   "max": 30
+  },
+  {
+   "name": "② 급증 시점 예측",
+   "max": 70
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 원인 개념",
+   "pts": 30,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "전환"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 급증 시점 예측",
+   "pts": 70,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "늦어질"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 전환\n② 늦어질"
+  }
+ ]
+}

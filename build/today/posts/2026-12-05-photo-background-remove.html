@@ -1,0 +1,125 @@
+<!--meta {"title": "사진 배경 제거 무료 사이트 — 누끼 따기 설치 없이, 투명 PNG·흰 배경 JPG 저장까지", "desc": "사진 배경 제거는 설치 없이 브라우저에서 돼요. 사람·물건은 AI 배경 제거로, 도장·로고처럼 한 가지 색 배경은 색으로 지우면 더 깔끔해요. 투명 PNG와 흰 배경 JPG 중 무엇으로 저장할지도 정리했어요.", "h1": "사진 배경 제거, <b>내 사진에 맞는 방법</b>부터 고르기", "lead": "상품 사진을 흰 바탕에 올리거나, 발표 자료에 사람만 오려 넣고 싶을 때 ‘누끼 따기’를 찾게 돼요. 그런데 모든 사진을 같은 방법으로 지우면 오히려 결과가 거칠어져요. 배경이 어떤 모양인지에 따라 방법을 나누고, 저장 형식까지 한 번에 정리해 볼게요.", "tool": "/image/remove-bg.html", "tool_label": "사진 배경 제거 (누끼 따기, 투명 PNG)", "kw": "사진 배경 제거"} -->
+<section class="card guide">
+<h2>한 가지 색 배경이라면, 여기서 바로 지워 보세요</h2>
+<p>벽이나 종이처럼 배경이 거의 한 가지 색인 사진은 굳이 AI를 쓰지 않아도 돼요. 사진 네 모서리의 색을 배경색으로 보고, 테두리에서부터 그 색과 비슷한 부분을 따라 들어가며 지워요. 아래 칸에는 연습용 예시 그림이 먼저 들어 있어요. 내 사진을 고르면 그 사진으로 바뀌어요.</p>
+<div class="td-mini">
+<div class="grid g2">
+<div class="f"><label for="bxFile">사진 고르기 (JPG·PNG·WEBP)</label><input id="bxFile" type="file" accept="image/*" style="max-width:100%"></div>
+<div class="f"><label for="bxTol">비슷한 색 허용 범위 <b id="bxTolV">18</b>%</label><input id="bxTol" type="range" min="2" max="60" value="18" style="width:100%"></div>
+</div>
+<p style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn sm ghost" id="bxEx">예시 그림으로 해 보기</button><button type="button" class="btn sm ghost" id="bxClr">비우기</button></p>
+<div id="bxOut" class="out" style="margin-top:12px">사진을 고르거나 예시 그림으로 해 보세요.</div>
+</div>
+<p class="note">사진은 이 화면 안에서만 계산하고 어디에도 보내지 않아요. 긴 변이 1,200px보다 큰 사진은 계산하기 전에 1,200px로 줄여요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-photo-background-remove/1.webp" width="672" height="466" loading="lazy" alt="회청색 배경 위 주황색 탁상시계 예시 그림의 배경을 지우고 체크무늬·흰색·검정 바탕에 놓아 본 결과" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 예시 그림을 허용 범위 18%로 지운 결과 — 시계 안쪽 흰 판은 테두리와 이어져 있지 않아서 그대로 남아요.</figcaption></figure>
+<p>결과를 흰색과 검정 바탕에 번갈아 놓아 보는 게 중요해요. 지운 자리에 옛 배경색이 얇게 남아 있으면 둘 중 한쪽에서 꼭 테두리처럼 드러나거든요. 테두리가 보이면 허용 범위를 조금씩 올려 보세요. 너무 올리면 물건 가장자리까지 함께 지워져요.</p>
+</section>
+
+<section class="card guide">
+<h2>누끼 따기, 왜 사진마다 결과가 다를까요</h2>
+<p>배경을 지우는 방법은 크게 두 가지예요. 하나는 <b>색으로 지우기</b>예요. ‘이 색과 비슷하면 배경’이라고 정해 두고 지우니까 빠르고, 도장·서명·로고처럼 배경이 한 색이면 경계가 아주 깔끔해요. 대신 무늬 있는 벽지나 나무 바닥처럼 색이 섞인 배경 앞에서는 어디까지가 배경인지 알 수 없어요.</p>
+<p>다른 하나는 <b>AI로 지우기</b>예요. 사진을 본 사람의 눈이 먼저 가는 대상을 찾도록 학습한 모델이 모양·위치·주변과의 대비를 함께 보고 ‘대상일 확률’을 칸마다 계산해요. 그래서 배경이 복잡해도 사람이나 물건을 잘 골라내요. 다만 무엇을 남길지 사람이 정해 줄 수는 없어서, 눈에 띄는 물체가 둘이면 둘 다 남기기도 해요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-photo-background-remove/2.webp" width="816" height="489" loading="lazy" alt="색으로 지우기와 AI로 지우기의 잘 되는 사진과 어려운 사진을 나란히 비교한 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. 배경이 한 가지 색이면 색으로, 사람·물건·복잡한 배경이면 AI로 지우는 쪽이 잘 맞아요.</figcaption></figure>
+<p>참고로 컴퓨터나 휴대폰에 들어 있는 기능으로도 할 수 있어요. 윈도우 11 그림판에는 도구 모음에 ‘배경 제거’ 단추가 생겼고(2023년 9월부터 순차 배포), 아이폰 사진 앱에는 ‘사진 배경에서 피사체 분리하기’ 기능이 있어요. 프로그램이 없는 컴퓨터이거나, 경계를 붓으로 손보고 저장 형식을 고르고 싶을 때 웹 도구가 편해요.</p>
+</section>
+
+<section class="card guide">
+<h2>상황별로 고르는 사진 배경 제거 방법</h2>
+<div class="scroll"><table style="min-width:580px"><thead><tr><th>이런 사진이에요</th><th>어울리는 방법</th><th>저장 형식</th></tr></thead><tbody>
+<tr><td>쇼핑몰에 올릴 상품 사진</td><td>AI 배경 제거 → 배경을 흰색으로</td><td>JPG (흰 배경, 용량 작음)</td></tr>
+<tr><td>발표 자료·카드뉴스에 얹을 사람 사진</td><td>AI 배경 제거 → 머리카락 부분은 붓으로 손보기</td><td>PNG (투명)</td></tr>
+<tr><td>흰 종이에 찍은 도장, 흰 바탕 로고</td><td>흰 배경 투명하게 (색으로 지우기)</td><td>PNG (투명)</td></tr>
+<tr><td>단색 벽 앞에서 찍은 물건</td><td>이 글의 미니 도구 또는 흰 배경 투명하게</td><td>PNG (투명)</td></tr>
+<tr><td>이력서·사원증 사진 배경을 하늘색으로</td><td>증명사진 배경색 바꾸기</td><td>JPG</td></tr>
+<tr><td>여권·주민등록증 사진</td><td>배경을 바꾸지 말고 흰 배경에서 다시 촬영</td><td>—</td></tr>
+</tbody></table></div>
+<p class="note">공식 신분증 사진은 배경을 합성하거나 보정하면 반려될 수 있어서, 홍라이프 증명사진 배경색 바꾸기 도구도 이력서·사원증·프로필 같은 용도에만 쓰도록 안내하고 있어요.</p>
+</section>
+
+<section class="card guide">
+<h2>사진 배경 제거 도구로 누끼 따는 순서</h2>
+<ol>
+<li class="td-step"><b>사진을 넣어요.</b> 배경 제거 도구의 칸에 사진을 놓거나 눌러서 골라요. JPG·PNG·WEBP와 아이폰 HEIC 사진도 들어가요. 처음 한 번은 배경 분리 모델을 내려받느라 진행 막대가 잠깐 보이고, 그다음부터는 몇 초면 끝나요.</li>
+<li class="td-step"><b>지워진 곳을 확인해요.</b> 체크무늬로 보이는 곳이 투명해진 부분이에요. ‘원본과 비교’ 막대를 오른쪽으로 끌면 그 지점까지 원본이 겹쳐 보여서 잘려 나간 손잡이나 머리끝을 찾기 쉬워요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-photo-background-remove/3.webp" width="816" height="786" loading="lazy" alt="배경 제거 도구에서 머그컵만 남고 배경이 체크무늬로 바뀐 결과 화면과 원본과 비교 막대" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. ② 결과 화면, ③ 원본과 비교 막대 — 흐릿한 김은 배경으로 판단돼 함께 지워졌어요.</figcaption></figure>
+<ol start="3">
+<li class="td-step"><b>경계를 다듬어요.</b> ‘경계 선명도’를 올리면 테두리가 또렷해지고, 내리면 머리카락처럼 가는 부분이 부드럽게 남아요. 남은 배경은 ‘지우개’ 붓으로, 덜 남은 부분은 ‘되살리기’ 붓으로 칠해요.</li>
+<li class="td-step"><b>배경을 고르고 저장해요.</b> 투명이 필요하면 배경을 체크무늬(투명)로 두고 ‘PNG 저장’을, 흰 바탕 상품 사진이면 흰색을 골라 ‘JPG 저장’을 눌러요. 스티커처럼 쓰려면 ‘저장할 때 대상에 맞게 여백 자르기’를 켜요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-photo-background-remove/4.webp" width="816" height="984" loading="lazy" alt="배경 제거 도구의 배경 색 고르기, 경계 선명도, 손보기 붓, PNG 저장과 JPG 저장 단추" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. ④ 배경 색, ⑤ 지우개·되살리기 붓, ⑥ PNG 저장</figcaption></figure>
+<p class="note">도구 기능은 홍라이프 배경 제거 화면과 설명을 직접 확인해서 적었어요. 이 도구는 U²-Net 경량 모델을 브라우저 안에서 돌려서 사진이 서버로 가지 않아요. 그림판·아이폰 기능은 Windows 참가자 프로그램 블로그(2023년 9월 7일)와 Apple iPhone 사용 설명서를 참고했어요.</p>
+</section>
+
+<section class="card guide">
+<h2>투명 PNG와 흰 배경 JPG, 저장하고 나서 생기는 차이</h2>
+<p>배경을 지운 다음 어떤 형식으로 저장하느냐에 따라 쓰임이 달라져요. JPG는 투명을 담지 못해서, 투명으로 두고 JPG로 저장하면 그 자리가 흰색으로 채워져요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-photo-background-remove/5.webp" width="816" height="376" loading="lazy" alt="같은 탁상시계를 투명 PNG, 흰 배경 JPG, 색 배경 PNG로 저장했을 때 모양과 용도를 비교한 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. 같은 결과도 저장 형식에 따라 다른 곳에 쓰여요.</figcaption></figure>
+<ul>
+<li><b>투명 PNG</b> — 다른 사진이나 디자인 위에 얹을 때 써요. 화질을 깎지 않고 저장해서 용량이 가장 커요. 너무 크면 투명은 그대로 두고 PNG 용량 줄이기로 줄이면 돼요.</li>
+<li><b>흰 배경 JPG</b> — 상품 대표 사진, 문서·메신저 첨부처럼 투명이 필요 없는 곳에 좋아요. 용량이 작아요.</li>
+<li><b>그림자</b> — 물건 아래 그림자는 대개 배경으로 판단돼 사라져요. 새 바탕에서 물건이 떠 보이면 그림자를 새로 넣어 주는 편이 자연스러워요.</li>
+</ul>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>사진 배경 제거 사이트, 정말 무료인가요? 사진이 올라가지 않나요?</summary><p>홍라이프 배경 제거는 회원가입 없이 무료로 쓰고, 배경 분리 모델을 내 브라우저로 한 번 내려받아 내 기기에서 계산해요. 사진 파일은 서버로 보내지 않아요.</p></details>
+<details><summary>흰 배경 JPG로 저장했더니 테두리에 회색 선이 보여요.</summary><p>원래 배경색이 반투명한 가장자리에 섞여 남은 거예요. ‘경계 선명도’를 조금 올리고 ‘가장자리 부드럽게’를 0~1px로 낮추면 대부분 사라져요. 저장 전에 배경을 검정으로 바꿔 보면 남은 선을 미리 찾을 수 있어요.</p></details>
+<details><summary>사진 배경 제거 어플을 깔지 않고 휴대폰에서도 되나요?</summary><p>네. 휴대폰 브라우저에서 같은 주소로 열면 돼요. 지우개·되살리기 붓은 손가락으로 칠할 수 있어요. 다만 모델을 처음 내려받을 때 데이터가 쓰이니 와이파이에서 시작하면 좋아요.</p></details>
+<details><summary>물건 두 개 중 하나만 남기고 싶어요.</summary><p>AI는 눈에 띄는 대상을 모두 남기려고 해요. 결과에서 필요 없는 쪽을 지우개 붓으로 칠해 지우거나, 먼저 사진 자르기로 남길 물건만 보이게 잘라서 넣으면 더 편해요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/image/white-to-transparent.html"><b>흰 배경 투명하게</b><span>도장·로고·스캔 그림처럼 배경이 한 색일 때, AI 없이 깔끔하게</span></a></li>
+<li><a href="/image/id-photo-bg.html"><b>증명사진 배경색 바꾸기</b><span>이력서·사원증 사진 배경을 흰색·하늘색·회색으로</span></a></li>
+<li><a href="/image/png-compress.html"><b>PNG 용량 줄이기</b><span>투명 배경은 그대로 두고 파일만 가볍게</span></a></li>
+<li><a href="/image/crop.html"><b>사진 자르기</b><span>남길 물건만 보이게 먼저 잘라 두기</span></a></li>
+<li><a href="/image/png-jpg.html"><b>PNG JPG 변환</b><span>투명 PNG를 흰 바탕 JPG로 바꿀 때</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},O=$("bxOut"),T=$("bxTol"),src=null,MAX=1200;
+function example(){var c=document.createElement("canvas");c.width=640;c.height=440;var x=c.getContext("2d");
+ x.fillStyle="#DFE6EE";x.fillRect(0,0,640,440);
+ var s=7;for(var i=0;i<4000;i++){s=(s*16807)%2147483647;var px=s%640;s=(s*16807)%2147483647;var py=s%440;x.fillStyle=(i%2)?"rgba(255,255,255,.25)":"rgba(120,135,150,.12)";x.fillRect(px,py,2,2)}
+ x.fillStyle="#C9542B";x.beginPath();x.arc(258,118,34,0,7);x.fill();x.beginPath();x.arc(382,118,34,0,7);x.fill();
+ x.fillStyle="#3A3F47";x.fillRect(252,330,18,46);x.fillRect(370,330,18,46);
+ x.fillStyle="#E8834A";x.beginPath();x.arc(320,230,118,0,7);x.fill();
+ x.fillStyle="#FFFFFF";x.beginPath();x.arc(320,230,92,0,7);x.fill();
+ x.strokeStyle="#3A3F47";x.lineCap="round";x.lineWidth=8;x.beginPath();x.moveTo(320,230);x.lineTo(320,166);x.stroke();x.lineWidth=6;x.beginPath();x.moveTo(320,230);x.lineTo(368,254);x.stroke();
+ x.fillStyle="#3A3F47";for(var k=0;k<12;k++){var a=k*Math.PI/6;x.beginPath();x.arc(320+Math.cos(a)*78,230+Math.sin(a)*78,k%3?3:5,0,7);x.fill()}
+ return c}
+function fromImg(img){var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,k=Math.min(1,MAX/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c}
+function hex(r,g,b){return "#"+[r,g,b].map(function(v){return ("0"+v.toString(16)).slice(-2)}).join("").toUpperCase()}
+function run(){
+ var tol=parseInt(T.value,10);if(!isFinite(tol))tol=18;$("bxTolV").textContent=tol;
+ if(!src){O.textContent="사진을 고르거나 예시 그림으로 해 보세요.";return}
+ var W=src.width,H=src.height,id=src.getContext("2d").getImageData(0,0,W,H),d=id.data,N=W*H;
+ var cs=[0,W-1,(H-1)*W,(H-1)*W+W-1],r=0,g=0,b=0;cs.forEach(function(p){r+=d[p*4];g+=d[p*4+1];b+=d[p*4+2]});r=Math.round(r/4);g=Math.round(g/4);b=Math.round(b/4);
+ var lim=tol/100*441.7,soft=lim*1.6,dist=new Float32Array(N),st=new Uint8Array(N),q=new Int32Array(N),qh=0,qt=0,i;
+ for(i=0;i<N;i++){var dr=d[i*4]-r,dg=d[i*4+1]-g,db=d[i*4+2]-b;dist[i]=Math.sqrt(dr*dr+dg*dg+db*db)}
+ function push(p){if(!st[p]&&dist[p]<=lim){st[p]=1;q[qt++]=p}}
+ for(i=0;i<W;i++){push(i);push((H-1)*W+i)}for(i=0;i<H;i++){push(i*W);push(i*W+W-1)}
+ while(qh<qt){var p=q[qh++],x=p%W,y=(p-x)/W;if(x>0)push(p-1);if(x<W-1)push(p+1);if(y>0)push(p-W);if(y<H-1)push(p+W)}
+ var out=new ImageData(new Uint8ClampedArray(d),W,H),o=out.data,gone=0;
+ for(i=0;i<N;i++){if(st[i]){o[i*4+3]=0;gone++;continue}
+  var xx=i%W,yy=(i-xx)/W,nb=(xx>0&&st[i-1])||(xx<W-1&&st[i+1])||(yy>0&&st[i-W])||(yy<H-1&&st[i+W]);
+  if(nb&&dist[i]<soft){o[i*4+3]=Math.round(255*(dist[i]-lim)/(soft-lim))}}
+ var rc=document.createElement("canvas");rc.width=W;rc.height=H;rc.getContext("2d").putImageData(out,0,0);var url=rc.toDataURL("image/png");
+ var pct=(gone/N*100).toFixed(1),bgs=[["체크무늬(투명)","background:#fff url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2716%27%20height=%2716%27%3E%3Crect%20width=%278%27%20height=%278%27%20fill=%27%23d9dde3%27/%3E%3Crect%20x=%278%27%20y=%278%27%20width=%278%27%20height=%278%27%20fill=%27%23d9dde3%27/%3E%3C/svg%3E)"],["흰색 바탕","background:#fff"],["검정 바탕","background:#111"]];
+ var cells=bgs.map(function(v){return '<div style="text-align:center;min-width:0"><div style="'+v[1]+';border:1px solid #d1d5db;border-radius:8px;padding:6px"><img src="'+url+'" alt="배경을 지운 결과, '+v[0]+'" style="display:block;width:100%;height:auto"></div><div style="font-size:13px;margin-top:4px">'+v[0]+'</div></div>'}).join("");
+ O.innerHTML='<p style="margin:0 0 8px">가로 '+W+' × 세로 '+H+'px 중 <b>'+pct+'%</b>를 투명하게 지웠어요. 배경색으로 본 색은 <span style="display:inline-block;width:14px;height:14px;vertical-align:-2px;border:1px solid #9ca3af;border-radius:3px;background:'+hex(r,g,b)+'"></span> <b>'+hex(r,g,b)+'</b>이에요.</p>'+
+ '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'+cells+'</div>'+
+ (gone<N*0.02?'<p style="margin:8px 0 0">거의 지워지지 않았어요. 배경이 한 가지 색이 아니거나 사진 모서리에 물건이 걸쳐 있을 수 있어요. 이런 사진은 AI 배경 제거가 맞아요.</p>':'')+
+ (gone>N*0.97?'<p style="margin:8px 0 0">거의 다 지워졌어요. 허용 범위를 낮춰 보세요.</p>':'')+
+ '<p style="margin:10px 0 0"><a class="btn sm" href="'+url+'" download="background-removed.png">투명 PNG로 받기</a></p>';
+}
+$("bxFile").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){src=fromImg(im);URL.revokeObjectURL(u);run()};im.onerror=function(){O.textContent="이 사진은 브라우저에서 열 수 없어요. JPG·PNG·WEBP로 골라 주세요.";URL.revokeObjectURL(u)};im.src=u});
+$("bxEx").addEventListener("click",function(){src=example();run()});
+$("bxClr").addEventListener("click",function(){src=null;$("bxFile").value="";run()});
+T.addEventListener("input",run);
+src=example();run();
+})();
+</script>

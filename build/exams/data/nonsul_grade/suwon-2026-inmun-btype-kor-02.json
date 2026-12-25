@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "㉠ 정답",
+   "max": 50
+  },
+  {
+   "name": "㉡ 정답",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "㉠ 정답",
+   "pts": 50,
+   "marker": [
+    "㉠"
+   ],
+   "kind": "text",
+   "keys": [
+    "적색광"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "㉡ 정답",
+   "pts": 50,
+   "marker": [
+    "㉡"
+   ],
+   "kind": "text",
+   "keys": [
+    "발아가 억제됨",
+    "저해됨·감소함"
+   ],
+   "note": "부분 점수 있음(채점 기준 참고)",
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "㉠: 적색광\n㉡: 발아가 억제됨\n(근거) 적색광을 받은 상추씨는 Pr이 Pfr로 바뀌어 발아가 촉진되고, 근적외선을 받으면 Pfr이 Pr로 돌아가 발아가 억제된다."
+  }
+ ]
+}

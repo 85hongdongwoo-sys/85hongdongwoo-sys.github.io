@@ -1,0 +1,93 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 행동",
+   "max": 28
+  },
+  {
+   "name": "② 신중",
+   "max": 22
+  },
+  {
+   "name": "③ 대조",
+   "max": 30
+  },
+  {
+   "name": "④ 인용",
+   "max": 20
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 행동",
+   "pts": 28,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "행동",
+    "자신이 행동으로 옮길 수 있는 말"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 신중",
+   "pts": 22,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "신중",
+    "신중하게 말할 때 신뢰가 쌓임"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 대조",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "대조"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ 인용",
+   "pts": 20,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "인용"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 행동\n② 신중\n③ 대조\n④ 인용"
+  }
+ ]
+}

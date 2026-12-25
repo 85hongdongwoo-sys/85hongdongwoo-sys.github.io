@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 마코프 특성",
+   "max": 40
+  },
+  {
+   "name": "② 경시되는 대상",
+   "max": 30
+  },
+  {
+   "name": "③ 중시되는 대상",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 마코프 특성",
+   "pts": 40,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "현재"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 경시되는 대상",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "미래"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 중시되는 대상",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "현재"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 현재\n② 미래\n③ 현재"
+  }
+ ]
+}

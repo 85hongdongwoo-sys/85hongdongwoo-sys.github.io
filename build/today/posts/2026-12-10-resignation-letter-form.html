@@ -1,0 +1,109 @@
+<!--meta {"title": "사직서 양식 다운로드, 퇴사일 실수 없이 쓰는 법", "desc": "사직서는 언제 내고 사유는 어떻게 적어야 할지가 제일 헷갈려요. 퇴사 희망일까지 남은 날, 근무 기간, 사직서 본문 문장을 글 안 계산기로 바로 만들어 볼 수 있어요.", "h1": "사직서 양식, <b>날짜부터 정하면</b> 반은 끝나요", "lead": "그만두겠다고 말은 했는데 막상 종이 한 장을 쓰려니 손이 멈추죠. 사직서에서 실수가 가장 많은 곳은 문장이 아니라 날짜예요. 언제 내고, 언제부로 그만두는지를 먼저 정해 두면 나머지 칸은 금방 채워져요.", "tool": "/doc/resignation.html", "tool_label": "사직서 양식 작성 (PDF)", "kw": "사직서 양식"} -->
+<section class="card guide">
+<h2>먼저 날짜와 문장을 맞춰 봐요</h2>
+<p>입사일, 사직서를 낼 날, 마지막으로 일할 날(퇴사 희망일)을 넣어 보세요. 근무 기간과 남은 날수, 그리고 사직서 본문에 그대로 옮겨 쓸 문장이 한 번에 나와요.</p>
+<div class="td-mini">
+<div class="grid g2">
+<div class="f"><label for="rsJoin">입사일</label><input id="rsJoin" type="date" value="2023-04-03"></div>
+<div class="f"><label for="rsSub">사직서 낼 날 (제출일)</label><input id="rsSub" type="date" value="2026-12-14"></div>
+<div class="f"><label for="rsLeave">퇴사 희망일</label><input id="rsLeave" type="date" value="2027-01-15"></div>
+<div class="f"><label for="rsWhy">사직 사유</label><select id="rsWhy"><option>개인 사정</option><option selected>이직</option><option>학업</option><option>건강상의 이유</option><option>가족 돌봄</option><option>계약 기간 만료</option></select></div>
+</div>
+<div id="rsOut" class="out" style="margin-top:12px">날짜를 넣으면 여기에 결과가 나와요.</div>
+<p style="margin:8px 0 0"><button type="button" class="btn sm" id="rsCopy">본문 문장 복사</button> <span id="rsMsg" class="note"></span></p>
+</div>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-resignation-letter-form/1.webp" width="672" height="496" loading="lazy" alt="입사일 2023년 4월 3일, 제출일 2026년 12월 14일, 퇴사 희망일 2027년 1월 15일을 넣은 계산 결과 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 예시 결과 — 근무 기간 3년 9개월 13일, 제출일부터 퇴사 희망일까지 32일이에요.</figcaption></figure>
+<p class="note">날짜는 이 화면 안에서만 계산하고 어디에도 보내지 않아요. 근무 기간은 입사일과 퇴사 희망일을 모두 일한 날로 쳐서 셌어요.</p>
+</section>
+
+<section class="card guide">
+<h2>왜 30일 전에 내라고 할까요?</h2>
+<p>사직서는 ‘이날부로 근로계약을 끝내겠다’는 뜻을 회사에 알리는 종이예요. 회사가 받아들여 날짜에 합의하면 그날 끝나요. 문제는 회사가 받아 주지 않을 때예요.</p>
+<ul>
+<li><b>회사가 받아 줬거나 날짜를 미리 정해 둔 경우</b> — 받아 준 날 또는 정해 둔 날에 효력이 생겨요.</li>
+<li><b>받아 주지 않았고 정해 둔 것도 없는 경우</b> — 회사가 사직 통고를 받은 날부터 1개월이 지나야 효력이 생겨요.</li>
+<li><b>임금을 월급처럼 일정 기간 단위로 받는 경우</b> — 통고를 받은 그 기간(당기)이 끝나고, 그다음 한 기간이 더 지나야 효력이 생겨요. 그래서 1개월보다 길어질 수 있어요.</li>
+</ul>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-resignation-letter-form/2.webp" width="816" height="413" loading="lazy" alt="회사가 수리한 경우, 수리하지 않은 경우, 기간 단위로 임금을 받는 경우의 퇴직 효력 시점을 비교한 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. 같은 날 사직서를 내도 회사가 받아 주는지에 따라 끝나는 날이 달라져요.</figcaption></figure>
+<p>그래서 많은 사람이 퇴사 희망일보다 30일쯤 앞서 사직서를 내요. 회사 취업규칙이나 근로계약서에 통보 기간이 따로 적혀 있으면 그것도 꼭 함께 보세요.</p>
+<p class="note">출처: 법제처 찾기쉬운 생활법령정보 ‘근로관계의 종료 — 퇴직의 효력 발생’(민법 제660조). 이 글은 일반 정보이고 법률·노무 상담을 대신하지 않아요.</p>
+</section>
+
+<section class="card guide">
+<h2>상황별로 이렇게 정리해 두세요</h2>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>내 상황</th><th>사유 칸</th><th>날짜 정할 때</th></tr></thead><tbody>
+<tr><td>다른 회사로 옮겨요</td><td>이직</td><td>새 회사 입사일과 겹치지 않게, 그 전날까지로 맞춰 두면 깔끔해요</td></tr>
+<tr><td>공부나 시험 준비를 해요</td><td>학업</td><td>개강일·시험일에서 거꾸로 세어 인수인계 기간을 넉넉히 잡아요</td></tr>
+<tr><td>계약직 계약이 끝나요</td><td>계약 기간 만료</td><td>계약서에 적힌 종료일을 그대로 적어요</td></tr>
+<tr><td>몸이 안 좋아 쉬어야 해요</td><td>건강상의 이유</td><td>병가나 휴직 제도가 있는지 먼저 회사에 물어봐요</td></tr>
+<tr><td>딱히 말하고 싶지 않아요</td><td>개인 사정</td><td>면담에서 합의한 날짜를 적어요</td></tr>
+</tbody></table></div>
+<p>사유는 짧고 사실대로 적는 게 기본이에요. 이미 면담에서 말한 이유가 있다면 같은 표현을 쓰세요. 서류끼리 말이 어긋나면 나중에 설명할 일이 생겨요.</p>
+</section>
+
+<section class="card guide">
+<h2>사직서 양식 작성 도구로 PDF 받는 순서</h2>
+<p>회사에 정해진 양식이 있으면 그 양식을 쓰는 게 먼저예요. 없다면 홍라이프 ‘사직서 양식 작성’ 도구에서 칸만 채워 바로 A4 PDF로 받을 수 있어요.</p>
+<ol>
+<li class="td-step"><b>회사와 내 정보를 적어요.</b> 회사명, 수신(보통 대표이사), 소속, 직위, 성명을 넣어요. 사번은 적으면 성명 옆에 붙고, 비우면 빠져요.</li>
+<li class="td-step"><b>입사일과 퇴사 희망일을 넣어요.</b> 퇴사 희망일은 처음에 오늘부터 30일 뒤로 채워져 있으니, 회사와 이야기한 날짜로 바꿔요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-resignation-letter-form/3.webp" width="816" height="484" loading="lazy" alt="사직서 도구의 입사일, 퇴사 희망일, 사직 사유, 사유 직접 입력 칸에 1번부터 4번 표시가 붙은 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. ① 입사일, ② 퇴사 희망일, ③ 사직 사유, ④ 사유 직접 입력 칸</figcaption></figure>
+<ol start="3">
+<li class="td-step"><b>사유를 골라요.</b> 개인 사정·학업·이직·건강상의 이유·가족 돌봄·계약 기간 만료 중에서 골라요. 목록에 없으면 ‘직접 입력’을 고르고 옆 칸에 적어요. 둘 다 비우면 ‘개인 사정’으로 들어가요.</li>
+<li class="td-step"><b>안내 상자와 미리보기를 확인해요.</b> 근무 기간과 제출일부터 퇴사 희망일까지 남은 날수가 나와요. 30일보다 짧으면 안내 상자가 주의 색으로 바뀌어요.</li>
+<li class="td-step"><b>‘PDF 받기’를 눌러요.</b> 이미지가 필요하면 ‘이미지’ 버튼을 눌러요. 인쇄한 뒤 이름 옆에 서명하거나 도장을 찍으면 돼요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-resignation-letter-form/4.webp" width="680" height="1150" loading="lazy" alt="근무 기간과 남은 날수 안내, PDF 받기 버튼, 사직서 미리보기가 보이는 도구 화면" style="display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. ⑤ 근무 기간·남은 날수 안내, ⑥ 사직서 미리보기 — 표 일곱 줄, 본문, 제출일, 서명 줄, 수신이 들어가요.</figcaption></figure>
+<p class="note">도구 기능은 홍라이프 사직서 양식 작성 화면과 설명을 직접 확인해서 적었어요.</p>
+</section>
+
+<section class="card guide">
+<h2>덧붙일 말은 두 문장이면 충분해요</h2>
+<p>도구에는 본문 아래에 ‘덧붙일 말’을 넣는 칸이 있어요. 여기에는 감사 인사와 인수인계 약속 정도만 적는 게 좋아요. 서운했던 일이나 불만은 종이보다 면담에서 말하는 편이 나아요. 사직서는 회사에 오래 남는 기록이니까요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-10-resignation-letter-form/5.webp" width="816" height="355" loading="lazy" alt="사직서 덧붙일 말의 무난한 예와 피하면 좋은 예를 나란히 비교한 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. 왼쪽처럼 짧고 담백하게 쓰면 충분해요. 오른쪽 같은 내용은 면담에서 따로 이야기하세요.</figcaption></figure>
+<p>낸 사직서는 사본을 한 장 남겨 두세요. 사진으로 찍어 두기만 해도 언제, 어떤 날짜로 냈는지 확인할 수 있어요.</p>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>사직서 양식 hwp나 word 파일로도 받을 수 있나요?</summary><p>이 도구는 PDF와 이미지로 만들어요. 회사가 한글·워드 파일을 꼭 요구한다면 회사 양식을 받아 쓰는 게 가장 확실해요. PDF를 워드로 바꾸는 도구도 있지만 글자 위주로 옮겨져서 표 모양이 단순해질 수 있어요.</p></details>
+<details><summary>사직서는 퇴사 며칠 전에 내야 하나요?</summary><p>회사가 받아 주면 합의한 날에 끝나요. 받아 주지 않으면 통고를 받은 날부터 1개월이 지나야 효력이 생기고, 월급처럼 기간 단위로 임금을 받으면 더 길어질 수 있어요. 그래서 보통 30일쯤 여유를 두고 내요. 회사 규정에 정한 기간이 있다면 그것도 확인하세요.</p></details>
+<details><summary>사직서 양식 무료 다운로드로 받은 걸 그대로 내도 되나요?</summary><p>회사에 정해진 양식이 없다면 괜찮아요. 소속·성명·입사일·퇴사 희망일·사유·제출일·서명이 빠지지 않았는지만 확인하세요. 정해진 양식이 있다면 그 양식을 쓰는 게 먼저예요.</p></details>
+<details><summary>도장이 없으면 어떻게 하나요?</summary><p>도구의 서명 줄에 ‘(서명 또는 인)’이라고 적혀 있어요. 도장이 없으면 그 자리에 직접 서명하면 돼요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/doc/resignation.html"><b>사직서 양식 작성</b><span>칸을 채워 A4 사직서 PDF·이미지로 받을 때</span></a></li>
+<li><a href="/sheet/severance.html"><b>퇴직금 계산표 엑셀</b><span>평균임금과 재직일수로 퇴직금을 미리 따져 볼 때</span></a></li>
+<li><a href="/sheet/annual-leave.html"><b>연차·휴가 관리표</b><span>퇴사 전에 남은 연차를 정리할 때</span></a></li>
+<li><a href="/doc/career-cert.html"><b>경력증명서 양식</b><span>이직할 곳에 낼 경력증명서를 준비할 때</span></a></li>
+<li><a href="/calendar/dday.html"><b>D-day 계산기</b><span>마지막 출근일까지 며칠 남았는지 셀 때</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},J=$("rsJoin"),S=$("rsSub"),L=$("rsLeave"),W=$("rsWhy"),O=$("rsOut"),C=$("rsCopy"),M=$("rsMsg"),line="";
+function p(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d)?null:d}
+function k(d){return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일"}
+function days(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5)}
+function span(a,b){var y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate()+1;if(d<=0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}var s=(y?y+"년 ":"")+(m?m+"개월 ":"")+(d?d+"일":"");return s.trim()||"0일"}
+function run(){
+ var j=p(J.value),s=p(S.value),l=p(L.value);line="";M.textContent="";
+ if(!s||!l){O.textContent="제출일과 퇴사 희망일을 넣으면 결과가 나와요.";return}
+ if(l<s){O.textContent="퇴사 희망일이 제출일보다 앞서 있어요. 날짜를 다시 확인해 주세요.";return}
+ var g=days(s,l),late=new Date(l.getFullYear(),l.getMonth(),l.getDate()-30),h="";
+ if(j){h+=j>l?"<p style=\"margin:0 0 6px\">입사일이 퇴사 희망일보다 늦어요. 입사일을 확인해 주세요.</p>":"<p style=\"margin:0 0 6px\">근무 기간: <b>"+span(j,l)+"</b></p>"}
+ h+="<p style=\"margin:0 0 6px\">제출일부터 퇴사 희망일까지 <b>"+g+"일</b>"+(g<30?" — 30일보다 짧아요. 회사와 날짜를 꼭 합의해 두세요.":"이에요.")+"</p>";
+ if(g>=30)h+="<p style=\"margin:0 0 6px\">30일 여유를 두려면 늦어도 <b>"+k(late)+"</b>까지 내면 돼요.</p>";
+ var w=W.value,c=w.charCodeAt(w.length-1),jo=(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28&&(c-0xAC00)%28!==8)?"으로":"로";
+ line="본인은 "+w+jo+" 인하여 "+k(l)+"부로 사직하고자 하오니 허락하여 주시기 바랍니다.";
+ h+="<p style=\"margin:0\">본문 문장<br><span style=\"display:block;margin-top:4px;padding:8px 10px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px\">"+line+"</span></p>";
+ O.innerHTML="<div style=\"word-break:keep-all;overflow-wrap:anywhere\">"+h+"</div>";
+}
+C.addEventListener("click",function(){if(!line){M.textContent="날짜를 먼저 넣어 주세요.";return}
+ var done=function(){M.textContent="복사했어요."},fail=function(){M.textContent="복사가 막혀 있어요. 문장을 길게 눌러 복사해 주세요."};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(line).then(done,fail)}else{fail()}}catch(e){fail()}});
+[J,S,L,W].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run)});run();
+})();
+</script>

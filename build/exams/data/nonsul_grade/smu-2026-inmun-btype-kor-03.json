@@ -1,0 +1,125 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 모방",
+   "max": 18
+  },
+  {
+   "name": "② 학습",
+   "max": 22
+  },
+  {
+   "name": "③ 영정",
+   "max": 18
+  },
+  {
+   "name": "④ 원화",
+   "max": 22
+  },
+  {
+   "name": "⑤ 방",
+   "max": 10
+  },
+  {
+   "name": "⑥ 모",
+   "max": 10
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 모방",
+   "pts": 18,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "모방"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 학습",
+   "pts": 22,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "학습"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 영정",
+   "pts": 18,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "영정"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ 원화",
+   "pts": 22,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "원화"
+   ],
+   "id": "k4"
+  },
+  {
+   "rub": 4,
+   "label": "⑤ 방",
+   "pts": 10,
+   "marker": [
+    "⑤"
+   ],
+   "kind": "text",
+   "keys": [
+    "방"
+   ],
+   "id": "k5"
+  },
+  {
+   "rub": 5,
+   "label": "⑥ 모",
+   "pts": 10,
+   "marker": [
+    "⑥"
+   ],
+   "kind": "text",
+   "keys": [
+    "모"
+   ],
+   "id": "k6"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 모방\n② 학습\n③ 영정\n④ 원화\n⑤ 방\n⑥ 모"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "증가함수 판단",
+   "max": 20
+  },
+  {
+   "name": "최솟값",
+   "max": 30
+  },
+  {
+   "name": "최댓값",
+   "max": 30
+  },
+  {
+   "name": "차 계산",
+   "max": 20
+  }
+ ],
+ "elements": [
+  {
+   "rub": 0,
+   "part": "",
+   "label": "증가함수 판단",
+   "pts": 20,
+   "concepts": [
+    [
+     "증가"
+    ],
+    [
+     "증가"
+    ]
+   ],
+   "pol": [
+    0,
+    0
+   ],
+   "window": 3,
+   "hint": "채점 기준: 밑 2>1이므로 증가함수임을 밝혔는가",
+   "id": "e1"
+  },
+  {
+   "rub": 1,
+   "part": "",
+   "label": "최솟값",
+   "pts": 30,
+   "concepts": [
+    [
+     "x=0"
+    ],
+    [
+     "m=log"
+    ]
+   ],
+   "pol": [
+    0,
+    0
+   ],
+   "window": 3,
+   "partial": true,
+   "hint": "채점 기준: x=0에서 m=log₂k",
+   "id": "e2"
+  },
+  {
+   "rub": 2,
+   "part": "",
+   "label": "최댓값",
+   "pts": 30,
+   "concepts": [
+    [
+     "x=k"
+    ],
+    [
+     "M=log"
+    ]
+   ],
+   "pol": [
+    0,
+    0
+   ],
+   "window": 3,
+   "partial": true,
+   "hint": "채점 기준: x=k에서 M=log₂2k",
+   "id": "e3"
+  },
+  {
+   "rub": 3,
+   "part": "",
+   "label": "차 계산",
+   "pts": 20,
+   "concepts": [
+    [
+     "M-m=log"
+    ]
+   ],
+   "pol": [
+    0
+   ],
+   "window": 3,
+   "partial": false,
+   "hint": "채점 기준: M−m=log₂(2k/k)=1",
+   "id": "e4"
+  }
+ ],
+ "form": {
+  "limit_min": 170,
+  "limit_max": 230,
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "밑 2가 1보다 크므로 y = log₂(x+k)는 x가 커질수록 y도 커지는 증가함수이다. 따라서 닫힌구간 [0, k]에서 x = 0일 때 최솟값 m = log₂k, x = k일 때 최댓값 M = log₂(2k)를 갖는다. 그러므로 M − m = log₂(2k) − log₂k = log₂(2k/k) = log₂2 = 1이다."
+  },
+  {
+   "lv": "중",
+   "score": 30,
+   "text": "밑 2가 1보다 크므로 y = log₂(x+k)는 x가 커질수록 y도 커지는 증가함수이다. 그러므로 M − m = log₂(2k) − log₂k = log₂(2k/k) = log₂2 = 1이다."
+  },
+  {
+   "lv": "하",
+   "score": 15,
+   "text": "이 문제는 여러 측면에서 생각해 볼 수 있다. 각자의 입장에 따라 다르게 볼 수 있으므로 서로의 의견을 존중하는 태도가 필요하다."
+  }
+ ]
+}

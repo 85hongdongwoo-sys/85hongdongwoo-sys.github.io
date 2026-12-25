@@ -1,0 +1,366 @@
+{
+"/pdf/merge.html": [
+"착붙PDF",
+"PDF 여러 개를 한 파일로 합치기",
+"pdf",
+"#3182F6",
+"#14286A"
+],
+"/image/remove-bg.html": [
+"누끼컷",
+"사진 배경 바로 지우기",
+"cut",
+"#7C3AED",
+"#4F46E5"
+],
+"/image/compress.html": [
+"쏙줄",
+"사진 용량 목표 KB로 줄이기",
+"shrink",
+"#0EA5E9",
+"#3182F6"
+],
+"/excel/formula-maker.html": [
+"말로셀",
+"말로 쓰면 엑셀 수식 완성",
+"find",
+"#22C55E",
+"#15803D"
+],
+"/excel/age-formula.html": [
+"나이셈",
+"만 나이 엑셀 수식 만들기",
+"age",
+"#16A34A",
+"#0F766E"
+],
+"/excel/vlookup.html": [
+"찾아줘셀",
+"VLOOKUP 수식 클릭으로 완성",
+"find",
+"#10B981",
+"#047857"
+],
+"/doc/estimate.html": [
+"척척견적",
+"견적서 PDF·엑셀로 만들기",
+"won",
+"#F97316",
+"#EA580C"
+],
+"/qr/qr-code.html": [
+"큐알공방",
+"QR코드 예쁘게 만들기",
+"qr",
+"#14286A",
+"#334155"
+],
+"/text/char-count.html": [
+"글자저울",
+"글자 수·바이트 세기",
+"text",
+"#6366F1",
+"#4338CA"
+],
+"/life/route-navi.html": [
+"경유왕",
+"정류장 30곳도 한 번에 길안내",
+"route",
+"#06B6D4",
+"#0369A1"
+],
+"/doc/resume.html": [
+"한장이력",
+"이력서 한 장으로 깔끔하게",
+"doc",
+"#8B5CF6",
+"#6D28D9"
+],
+"/saju/ilju/": [
+"일주노트",
+"내 일주와 성향 풀이",
+"moon",
+"#EC4899",
+"#9D174D"
+],
+"/calendar/memo.html": [
+"콕달력",
+"날짜 콕 눌러 메모하는 2027 달력·PC 설치",
+"cal",
+"#4F46E5",
+"#14286A"
+],
+"/pdf/word-hwp.html": [
+"워드↔한글",
+"워드는 한글로, 한글은 워드로 · 표·그림까지",
+"doc",
+"#2563EB",
+"#14286A"
+],
+"/calendar/reserve-year.html": [
+"예비군콕",
+"전역 연도로 예비군 몇년차·올해 훈련",
+"rv",
+"#3B4FD8",
+"#14286A"
+],
+"/calendar/tti-match.html": [
+"띠짝꿍",
+"출생연도로 띠 궁합·12띠 궁합표",
+"tti",
+"#7C3AED",
+"#14286A"
+],
+"/life/sticky-memo.html": [
+"딱붙메모",
+"바탕화면 포스트잇 메모 프로그램",
+"doc",
+"#4F46E5",
+"#14286A"
+],
+"/image/screen-capture.html": [
+"착캡처",
+"캡처 후 화살표·모자이크",
+"shot",
+"#7C3AED",
+"#4F46E5"
+],
+"/text/clipboard-history.html": [
+"복사함",
+"복사한 글 기록·다시 붙여넣기",
+"clip",
+"#3182F6",
+"#14286A"
+],
+"/life/leave-widget.html": [
+"칼퇴시계 PC",
+"퇴근 카운트다운 위젯",
+"clock",
+"#4F46E5",
+"#14286A"
+],
+"/calendar/dday-widget.html": [
+"디데이판",
+"바탕화면 디데이 위젯",
+"cal",
+"#7C3AED",
+"#14286A"
+],
+"/calendar/focus-timer.html": [
+"집중시계",
+"뽀모도로 PC 타이머",
+"focus",
+"#3182F6",
+"#4F46E5"
+],
+"/convert/video-cut.html": [
+"컷칼",
+"동영상 원하는 구간만 자르기",
+"play",
+"#EF4444",
+"#B91C1C"
+],
+"/convert/video-merge.html": [
+"이어붙",
+"여러 영상을 하나로 합치기",
+"play",
+"#F97316",
+"#C2410C"
+],
+"/convert/video-compress.html": [
+"쏙영상",
+"동영상 용량 줄이기",
+"shrink",
+"#0EA5E9",
+"#0369A1"
+],
+"/convert/video-gif.html": [
+"움짤공방",
+"영상 구간을 GIF로",
+"cut",
+"#A855F7",
+"#7E22CE"
+],
+"/convert/video-mp3.html": [
+"소리쏙",
+"영상에서 MP3만 뽑기",
+"text",
+"#14B8A6",
+"#0F766E"
+],
+"/convert/video-speed.html": [
+"배속기",
+"빨리 감기·슬로 모션",
+"play",
+"#6366F1",
+"#4338CA"
+],
+"/shop/table-qr.html": [
+"테이블QR",
+"테이블 번호판 + 주문 QR",
+"qr",
+"#14286A",
+"#334155"
+],
+"/shop/review-reply.html": [
+"리뷰답장",
+"사장님 리뷰 답글 문구",
+"text",
+"#F97316",
+"#B45309"
+],
+"/shop/business-hours.html": [
+"영업시간판",
+"요일별 영업시간 안내판",
+"store",
+"#22C55E",
+"#15803D"
+],
+"/shop/coupon-codes.html": [
+"쿠폰뚝딱",
+"중복 없는 할인 코드 대량 생성",
+"won",
+"#EC4899",
+"#BE185D"
+],
+"/shop/keyword-combo.html": [
+"키워드믹서",
+"지역×업종 검색어 조합",
+"find",
+"#3182F6",
+"#1D4ED8"
+],
+"/shop/size-chart.html": [
+"사이즈표공방",
+"상세페이지 실측 사이즈표",
+"doc",
+"#8B5CF6",
+"#6D28D9"
+],
+"/excel/blank-rows.html": [
+"빈줄싹",
+"엑셀 빈 행·빈 열 한 번에 삭제",
+"find",
+"#10B981",
+"#047857"
+],
+"/pdf/split.html": [
+"쪼개PDF",
+"PDF 쪽 범위로 나누기",
+"pdf",
+"#3182F6",
+"#14286A"
+],
+"/doc/statement.html": [
+"척척명세",
+"거래명세서 PDF",
+"doc",
+"#F97316",
+"#EA580C"
+],
+"/shop/smartstore-orders.html": [
+"주문정리",
+"스마트스토어 주문 엑셀 정리",
+"store",
+"#22C55E",
+"#15803D"
+],
+"/shop/staff-attendance.html": [
+"출근부",
+"직원 출퇴근 기록부",
+"age",
+"#6366F1",
+"#4338CA"
+],
+"/doc/business-card.html": [
+"명함공방",
+"인쇄용 명함 PDF",
+"doc",
+"#0EA5E9",
+"#0369A1"
+],
+"/life/money-apps.html": [
+"용돈캐치",
+"돈 버는 앱 11개 비교·수익 계산",
+"won",
+"#F97316",
+"#B45309"
+],
+"/life/sms-budget.html": [
+"문자가계부",
+"카드 문자 붙여 넣으면 자동 정리",
+"doc",
+"#3182F6",
+"#1D4ED8"
+],
+"/shop/unit-price.html": [
+"단가저울",
+"100g당 가장 싼 상품 찾기",
+"loan",
+"#22C55E",
+"#15803D"
+],
+"/life/split-bill.html": [
+"N빵척척",
+"모임·여행 정산",
+"won",
+"#EC4899",
+"#BE185D"
+],
+"/sheet/household.html": [
+"월가계부",
+"월별 가계부 엑셀",
+"age",
+"#14286A",
+"#334155"
+],
+"/life/subsidy.html": [
+"지원금찾기",
+"조건으로 정부 지원금 찾기",
+"find",
+"#8B5CF6",
+"#6D28D9"
+],
+"/study/gpa.html": [
+"학점셈",
+"학점(GPA) 계산",
+"cap",
+"#6366F1",
+"#4338CA"
+],
+"/study/timetable.html": [
+"시간표공방",
+"학교·학원 시간표",
+"age",
+"#3182F6",
+"#1D4ED8"
+],
+"/study/study-time-log.html": [
+"공부로그",
+"과목별 공부 시간 기록",
+"text",
+"#22C55E",
+"#15803D"
+],
+"/study/wrong-answer-note.html": [
+"오답노트",
+"틀린 문제 모아 정리",
+"doc",
+"#EF4444",
+"#B91C1C"
+],
+"/study/word-test.html": [
+"단어시험",
+"단어 시험지 만들기",
+"text",
+"#F97316",
+"#B45309"
+],
+"/study/interview-questions.html": [
+"면접질문",
+"면접 예상 질문 연습",
+"cap",
+"#8B5CF6",
+"#6D28D9"
+]
+}

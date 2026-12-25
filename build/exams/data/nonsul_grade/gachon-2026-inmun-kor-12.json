@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 시선 속도법 관측 대상",
+   "max": 50
+  },
+  {
+   "name": "② 통과법 관측 대상",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 시선 속도법 관측 대상",
+   "pts": 50,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "파장"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 통과법 관측 대상",
+   "pts": 50,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "밝기"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 파장\n② 밝기"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① ㉡",
+   "max": 25
+  },
+  {
+   "name": "② ㉣",
+   "max": 25
+  },
+  {
+   "name": "③ ㉤",
+   "max": 25
+  },
+  {
+   "name": "④ ㉥",
+   "max": 25
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① ㉡",
+   "pts": 25,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉡"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② ㉣",
+   "pts": 25,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉣"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ ㉤",
+   "pts": 25,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉤"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ ㉥",
+   "pts": 25,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉥"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① ㉡\n② ㉣\n③ ㉤\n④ ㉥"
+  }
+ ]
+}

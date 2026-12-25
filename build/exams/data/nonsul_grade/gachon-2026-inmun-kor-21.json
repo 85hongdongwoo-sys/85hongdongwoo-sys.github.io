@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① A의 최대 무독성량",
+   "max": 40
+  },
+  {
+   "name": "② B의 일일 섭취 허용량",
+   "max": 60
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① A의 최대 무독성량",
+   "pts": 40,
+   "marker": [
+    "①"
+   ],
+   "kind": "num",
+   "keys": [
+    "0.1"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② B의 일일 섭취 허용량",
+   "pts": 60,
+   "marker": [
+    "②"
+   ],
+   "kind": "num",
+   "keys": [
+    "1"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 0.1\n② 1"
+  }
+ ]
+}

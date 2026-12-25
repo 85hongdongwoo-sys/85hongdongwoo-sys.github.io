@@ -1,0 +1,118 @@
+<!--meta {"title": "엑셀 pdf 변환 안잘리게 — 한 페이지에 꽉차게, 시트 한번에 저장하는 법 | 무료", "desc": "엑셀을 PDF로 바꿀 때 오른쪽 열이 잘리면 '너비 1페이지, 높이 자동'으로 맞추면 돼요. 몇 %로 줄고 몇 쪽이 나오는지 글 안에서 미리 계산하고, 여러 시트를 한 번에 저장하는 옵션까지 정리했어요.", "h1": "엑셀 pdf 변환, <b>안 잘리게 한 페이지 너비로</b>", "lead": "견적서나 명단을 PDF로 저장했더니 마지막 두 열만 다음 쪽으로 넘어가 있던 적 있으시죠. 표가 종이보다 넓어서 생기는 일이라, 줄이는 비율만 정해 주면 바로 풀려요. 내 표가 몇 %로 줄어드는지부터 계산해 볼게요.", "tool": "/convert/xlsx-to-pdf.html", "tool_label": "엑셀을 PDF로 변환", "kw": "엑셀 pdf 변환"} -->
+<section class="card guide">
+<h2>내 표는 A4에 몇 %로 들어갈까요</h2>
+<p>엑셀에서 열 머리글(A, B, C…) 경계선을 마우스로 누르고 있으면 ‘너비: 12.63 (100 픽셀)’처럼 열 너비가 보여요. 그 픽셀 숫자와 열 개수, 줄 수를 넣으면 A4 세로·가로에서 얼마나 줄어들고 몇 쪽이 되는지 어림해 드려요.</p>
+<div class="td-mini">
+<div class="grid g2">
+<div class="f"><label for="xpCols">열 개수</label><input id="xpCols" type="text" inputmode="numeric" value="8"></div>
+<div class="f"><label for="xpW">열 하나의 평균 너비 (픽셀)</label><input id="xpW" type="text" inputmode="numeric" value="100"></div>
+<div class="f"><label for="xpRows">줄 수 (머리글 포함)</label><input id="xpRows" type="text" inputmode="numeric" value="80"></div>
+<div class="f"><label for="xpRH">줄 높이 (픽셀)</label><input id="xpRH" type="text" inputmode="numeric" value="20"></div>
+<div class="f"><label for="xpFont">지금 글자 크기 (pt)</label><input id="xpFont" type="text" inputmode="decimal" value="11"></div>
+<div class="f"><label for="xpMg">여백 한쪽 (cm)</label><input id="xpMg" type="text" inputmode="decimal" value="1.8"></div>
+</div>
+<div id="xpOut" class="out" style="margin-top:12px">숫자를 넣으면 여기에 결과가 나와요.</div>
+</div>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-08-excel-pdf-fit-page/1.webp" width="672" height="580" loading="lazy" alt="열 8개, 열 너비 100픽셀, 80줄인 표를 넣었을 때 A4 세로와 가로의 축소 비율과 쪽 수 계산 결과" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 열 8개 × 100픽셀, 80줄 예시 — A4 세로에서 너비를 맞추면 82%, 글자는 약 9pt가 돼요.</figcaption></figure>
+<p class="note">화면의 96픽셀을 종이 1인치(2.54cm)로 보고 셈한 어림값이에요. 여백은 위아래·좌우가 같다고 보고, 머리글·바닥글 칸은 따로 빼지 않았어요. 내 파일의 여백은 ‘페이지 레이아웃 → 여백’에서 볼 수 있어요. 숫자는 이 화면 안에서만 계산해요.</p>
+</section>
+
+<section class="card guide">
+<h2>PDF로 바꾸면 왜 오른쪽 열이 잘릴까요</h2>
+<p>엑셀 화면은 옆으로 끝없이 넓어질 수 있지만, PDF는 A4 한 장의 폭이 정해져 있어요. 엑셀은 PDF를 만들 때 ‘인쇄’와 똑같이 종이 단위로 쪽을 나눠요. 그래서 표 폭이 종이 폭보다 조금만 넓어도 넘친 열은 지워지는 게 아니라 <b>다음 쪽으로 따로 떨어져</b> 나가요. 1쪽에는 이름과 연락처만, 2쪽에는 금액 열만 있는 이상한 PDF가 되는 이유예요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-08-excel-pdf-fit-page/2.webp" width="816" height="350" loading="lazy" alt="100% 그대로 저장하면 오른쪽 열이 2쪽으로 넘어가고, 너비를 1페이지로 맞추면 한 쪽 안에 모든 열이 들어가는 비교 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. 왼쪽은 100% 그대로 저장한 경우, 오른쪽은 너비만 1페이지로 맞춘 경우예요.</figcaption></figure>
+<p>해결 방법은 두 가지예요. 표를 종이 폭만큼 <b>줄이거나</b>, 종이를 <b>가로로 눕혀</b> 폭을 넓히는 거예요. 열이 아주 많다면 PDF에 꼭 필요 없는 열을 빼는 것도 좋은 방법이에요. 마이크로소프트 도움말도 크게 줄이면 읽기 어려워질 수 있으니 가로 방향이나 큰 용지를 먼저 생각해 보라고 안내해요.</p>
+</section>
+
+<section class="card guide">
+<h2>엑셀 pdf 변환, 상황별로 고르는 설정</h2>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>이런 상황이에요</th><th>이렇게 맞춰요</th><th>결과</th></tr></thead><tbody>
+<tr><td>오른쪽 한두 열만 다음 쪽으로 넘어가요</td><td>너비 1페이지, 높이 자동</td><td>열은 모두 한 쪽 폭에 들어가고, 줄이 많으면 아래로 여러 쪽이 돼요</td></tr>
+<tr><td>열이 많아 세로로 맞추면 글자가 너무 작아요</td><td>용지 방향을 가로로 바꾼 뒤 너비 1페이지</td><td>폭이 넓어져서 덜 줄어들어요</td></tr>
+<tr><td>짧은 표를 꽉 차게 한 장에 담고 싶어요</td><td>한 페이지에 시트 맞추기 (너비·높이 모두 1페이지)</td><td>무조건 한 장이지만, 줄이 많으면 글자가 아주 작아져요</td></tr>
+<tr><td>시트가 여러 개인데 PDF 하나로 받고 싶어요</td><td>저장할 때 옵션에서 ‘전체 통합 문서’</td><td>모든 시트가 한 파일에 차례로 들어가요</td></tr>
+<tr><td>엑셀 프로그램이 없거나 휴대폰이에요</td><td>브라우저에서 바로 변환하는 도구 사용</td><td>열 너비와 글자 크기를 알아서 맞춰 A4 PDF로 만들어요</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card guide">
+<h2>엑셀 프로그램에서 안 잘리게 저장하는 순서</h2>
+<p>설치된 엑셀이 있다면 메뉴 몇 번으로 끝나요. 아래는 윈도우용 엑셀 기준이에요.</p>
+<ul>
+<li><b>페이지 레이아웃 탭 → 크기 조정 그룹.</b> ‘너비’를 1페이지, ‘높이’를 자동으로 바꿔요. 한 장에 다 넣고 싶을 때만 높이도 1페이지로 바꿔요.</li>
+<li><b>Ctrl+P로 미리 보기.</b> 오른쪽 미리 보기에서 쪽 수와 글자 크기를 눈으로 확인해요. 같은 화면의 배율 목록에도 ‘한 페이지에 시트 맞추기’가 있어요.</li>
+<li><b>파일 → 다른 이름으로 저장(또는 복사본 저장) → 파일 형식 PDF.</b> 용량이 중요하면 ‘최소 크기(온라인 게시)’를 골라요.</li>
+<li><b>옵션 단추.</b> 여기서 넣을 범위를 고를 수 있어요. 시트를 모두 넣으려면 ‘전체 통합 문서’를 고르고, 지정해 둔 인쇄 영역을 무시하고 싶으면 ‘인쇄 영역 무시’에 체크해요.</li>
+</ul>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-08-excel-pdf-fit-page/3.webp" width="816" height="316" loading="lazy" alt="크기 조정에서 너비 1페이지 높이 자동, 미리 보기, PDF 형식 저장, 옵션에서 전체 통합 문서를 고르는 네 단계 순서 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. 엑셀 프로그램에서 저장하는 네 단계를 그림으로 정리했어요.</figcaption></figure>
+<p>한 가지 주의할 점이 있어요. 크기 조정은 <b>시트마다 따로</b> 저장돼요. 전체 통합 문서로 저장할 때는 시트를 하나씩 눌러 너비 1페이지를 각각 맞춰 두세요.</p>
+<p class="note">출처: 마이크로소프트 지원 ‘워크시트 크기 조정’, ‘PDF로 저장 또는 변환’, ‘PDF 옵션 자세히’ 도움말을 확인해서 적었어요. 메뉴 이름은 엑셀 버전에 따라 조금 다를 수 있어요.</p>
+</section>
+
+<section class="card guide">
+<h2>엑셀 없이 ‘엑셀을 PDF로 변환’ 도구로 하는 순서</h2>
+<p>엑셀이 깔려 있지 않은 컴퓨터나 휴대폰이라면 홍라이프 도구를 써 보세요. 파일은 서버로 보내지 않고 브라우저 안에서 PDF로 바뀌어요.</p>
+<ol>
+<li class="td-step"><b>파일을 놓아요.</b> xlsx·xls·csv 파일을 칸에 끌어 놓거나 눌러서 골라요. 엑셀 파일이면 시트 목록이 나오고, 모든 칸이 빈 줄은 빼고 읽어요.</li>
+<li class="td-step"><b>시트와 용지를 골라요.</b> 용지를 ‘자동’으로 두면 열이 많을 때 A4 가로로 바뀌어요. 글자 크기를 ‘폭에 맞춰 자동’으로 두면 표 폭에 맞춰 6~10pt 사이에서 정해져요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-08-excel-pdf-fit-page/4.webp" width="816" height="876" loading="lazy" alt="엑셀을 PDF로 변환 도구의 시트, 용지, 글자 크기, 제목, 머리글 줄 설정과 넣을 열 단추, 쪽 수 안내 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. ② 시트·용지·글자 크기 설정, ③ 넣을 열 단추, ④ 줄 수·용지·글자 크기·쪽 수 안내</figcaption></figure>
+<ol start="3">
+<li class="td-step"><b>뺄 열을 눌러요.</b> 머리글 이름이 단추로 나와요. 휴대전화·주소처럼 보내면 안 되는 열을 누르면 PDF에서 빠지고, 다시 누르면 들어가요.</li>
+<li class="td-step"><b>안내 줄을 확인해요.</b> ‘13줄 · A4 세로 · 글자 10.0pt · 1쪽’처럼 몇 쪽이 될지 미리 보여 줘요. 글자가 너무 작으면 열을 더 빼 보세요.</li>
+<li class="td-step"><b>‘PDF로 받기’를 눌러요.</b> 엑셀 파일과 같은 이름의 PDF가 받아지고, 쪽마다 아래에 ‘1 / 3’ 같은 쪽 번호가 들어가요. 첫 줄을 머리글로 골랐다면 쪽이 넘어갈 때마다 머리글이 다시 나와요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-08-excel-pdf-fit-page/5.webp" width="816" height="466" loading="lazy" alt="엑셀을 PDF로 변환 도구의 파일 놓는 칸과 PDF로 받기 단추" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. ① 파일 놓는 칸과 ⑤ ‘PDF로 받기’ 단추</figcaption></figure>
+<p class="note">이 도구는 엑셀의 칸 색·테두리·병합 같은 서식은 옮기지 않고 깔끔한 표 모양으로 다시 그려요. 서식을 그대로 살려야 하면 엑셀 프로그램에서 저장하는 쪽이 맞아요. 도구 기능은 홍라이프 도구 화면과 설명을 직접 확인해서 적었어요.</p>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>엑셀 pdf 변환할 때 한 페이지에 꽉차게 하려면요?</summary><p>페이지 레이아웃의 크기 조정에서 너비와 높이를 모두 1페이지로 두면 시트 전체가 한 장에 들어가요. 표가 짧으면 보기 좋지만, 줄이 많으면 글자가 아주 작아지니 위 계산기의 ‘한 장에 모두’ 줄에서 글자 크기를 먼저 확인해 보세요.</p></details>
+<details><summary>엑셀 pdf 변환, 시트 여러 개를 한번에 할 수 있나요?</summary><p>엑셀 프로그램에서는 PDF로 저장할 때 옵션에서 ‘전체 통합 문서’를 고르면 모든 시트가 한 파일로 나와요. 홍라이프 도구는 시트를 하나씩 골라 PDF로 만드니, 여러 개를 받은 뒤 PDF 합치기 도구로 이으면 돼요.</p></details>
+<details><summary>너비를 맞췄는데도 일부만 나와요.</summary><p>인쇄 영역이 지정돼 있으면 그 범위만 PDF에 들어가요. 저장할 때 옵션에서 ‘인쇄 영역 무시’에 체크하거나, 페이지 레이아웃의 인쇄 영역에서 지정을 해제해 보세요.</p></details>
+<details><summary>PDF 용량이 너무 커요.</summary><p>엑셀에서 저장할 때 ‘최소 크기(온라인 게시)’를 고르면 용량이 줄어요. 이미 만든 PDF라면 PDF 압축 도구로 한 번 더 줄일 수 있어요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/pdf/merge.html"><b>PDF 합치기</b><span>시트별로 받은 PDF를 한 파일로 이을 때</span></a></li>
+<li><a href="/pdf/compress.html"><b>PDF 압축</b><span>메일·제출 용량 제한에 걸렸을 때</span></a></li>
+<li><a href="/pdf/page-numbers.html"><b>PDF 페이지 번호 넣기</b><span>합친 PDF에 쪽 번호를 새로 넣을 때</span></a></li>
+<li><a href="/doc/excel-to-word.html"><b>엑셀 표를 워드 표로</b><span>표를 보고서 문서 안에 넣어야 할 때</span></a></li>
+<li><a href="/convert/csv-to-xlsx.html"><b>CSV를 엑셀로</b><span>내려받은 CSV가 한글이 깨져 보일 때</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},O=$("xpOut"),PX=96/2.54;
+function num(v){var n=parseFloat(String(v||"").replace(/[^0-9.]/g,""));return isFinite(n)?n:0}
+function pct(s){return Math.floor(s*1000)/10+"%"}
+function pt(f){return (Math.round(f*10)/10).toFixed(1)+"pt"}
+function run(){
+ var c=Math.round(num($("xpCols").value)),w=num($("xpW").value),r=Math.round(num($("xpRows").value)),rh=num($("xpRH").value)||20,f=num($("xpFont").value)||11,mg=num($("xpMg").value);
+ if(!c||!w||!r){O.textContent="열 개수, 열 너비, 줄 수를 넣으면 A4 세로·가로 결과를 보여 드려요.";return}
+ if(mg>=10){O.textContent="여백이 너무 커요. 한쪽 여백은 10cm보다 작게 넣어 주세요.";return}
+ var tw=c*w,th=r*rh,res=[],names=["A4 세로","A4 가로"],dims=[[21,29.7],[29.7,21]];
+ for(var k=0;k<2;k++){
+  var aw=(dims[k][0]-2*mg)*PX,ah=(dims[k][1]-2*mg)*PX;
+  var across=Math.ceil(tw/aw-1e-9),down=Math.ceil(th/ah-1e-9);
+  var s1=Math.min(1,aw/tw),p1=Math.max(1,Math.ceil(th*s1/ah-1e-9));
+  var s2=Math.min(1,aw/tw,ah/th);
+  res.push({n:names[k],across:across,p0:across*down,s1:s1,p1:p1,f1:f*s1,s2:s2,f2:f*s2});
+ }
+ var rows="";
+ res.forEach(function(x){
+  rows+="<tr><td><b>"+x.n+"</b></td><td>"+(x.across>1?x.p0+"쪽 (열이 "+x.across+"쪽으로 나뉨)":x.p0+"쪽 (잘림 없음)")+"</td><td>"+pct(x.s1)+" · "+x.p1+"쪽 · 글자 "+pt(x.f1)+"</td><td>"+pct(x.s2)+" · 1쪽 · 글자 "+pt(x.f2)+"</td></tr>";
+ });
+ var a=res[0],b=res[1],tip;
+ if(a.f1>=8)tip="<b>A4 세로에서 ‘너비 1페이지, 높이 자동’</b>이면 충분해요. 글자가 "+pt(a.f1)+"로 읽기 괜찮은 크기예요.";
+ else if(b.f1>=8)tip="세로로는 글자가 "+pt(a.f1)+"까지 작아져요. <b>용지를 가로로 바꾸고 너비 1페이지</b>로 맞추면 "+pt(b.f1)+"가 돼요.";
+ else tip="가로로 눕혀도 글자가 "+pt(b.f1)+"까지 작아져요. PDF에 꼭 필요 없는 <b>열을 빼고</b> 다시 계산해 보세요.";
+ O.innerHTML='<p style="margin:0 0 8px">표 크기는 가로 '+Math.round(tw).toLocaleString("ko-KR")+'픽셀, 세로 '+Math.round(th).toLocaleString("ko-KR")+'픽셀이에요.</p>'+
+ '<div class="scroll"><table style="min-width:460px"><thead><tr><th>용지</th><th>100% 그대로</th><th>너비 1페이지·높이 자동</th><th>한 장에 모두</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+ '<p style="margin:8px 0 0">'+tip+' 이 글에서는 인쇄했을 때 8pt 이상을 읽기 편한 기준으로 잡았어요.</p>';
+}
+["xpCols","xpW","xpRows","xpRH","xpFont","xpMg"].forEach(function(id){$(id).addEventListener("input",run)});
+run();
+})();
+</script>
