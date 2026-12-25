@@ -25,6 +25,9 @@ for fp in sorted(glob.glob(os.path.join(HDIR, '*.json'))):
     if not any(x.get('status') == 'ok' for x in d.get('items', [])):
         continue
     HS.setdefault('%s-%s' % (d['exam'], d['year']), []).append(d)
+_ORDER = ['국어', '영어', '한국사', '행정법총론', '행정학개론']
+for _k in HS:
+    HS[_k].sort(key=lambda d: (_ORDER.index(d.get('sname') or d['name'].split()[-1]) if (d.get('sname') or d['name'].split()[-1]) in _ORDER else 99))
 
 CSS = ('<style id="hs-css">.hs-sec .note{margin-bottom:12px}.hs-sub{font-size:16px;margin:18px 0 8px}'
        '.hs-q{border:1px solid #C9CDE6;border-radius:10px;margin:8px 0;background:#fff}'
@@ -222,6 +225,51 @@ for fp in glob.glob(os.path.join(gdir, '*', '*.html')):
     if s != o:
         open(fp, 'w', encoding='utf-8').write(s)
 
+
+# ── AI 해설 모음 (/ipsi/g/haeseol.html) — 기출 도구 칸 'AI 해설' 버튼이 여는 곳 ──
+tpl = os.path.join(root, 'ipsi', 'g', 'gukga9.html')
+if HS and os.path.exists(tpl):
+    t = open(tpl, encoding='utf-8').read()
+    rows, tot_ok, tot_n = [], 0, 0
+    def _sort(k):
+        return (-int(HS[k][0]['year']), k)
+    for ex in sorted(HS, key=_sort):
+        lst = HS[ex]; e0 = lst[0]
+        ok = sum(1 for d in lst for x in d['items'] if x.get('status') == 'ok'); n = sum(len(d['items']) for d in lst)
+        tot_ok += ok; tot_n += n
+        subs = '·'.join(d.get('sname') or d['name'].split()[-1] for d in lst)
+        title = re.sub(r'\s*\S+$', '', e0['name']) if not e0.get('sname') else e0['name'].replace(' ' + e0['sname'], '')
+        kind = '수능' if e0['exam'].startswith('suneung') else '공무원'
+        graph = any(x.get('graph') for d in lst for x in d['items'])
+        rows.append('<a class="hz-r" data-k="%s" data-s="%s" href="/ipsi/g/%s/%s.html#haeseol"><span><b>%s</b><small>%s</small></span><em>%d/%d문항%s</em></a>' % (
+            kind, E(subs), E(e0['exam']), E(e0['year']), E(title), E(subs), ok, n, ' · 그래프' if graph else ''))
+    kinds = ['전체', '공무원', '수능', '국어', '영어', '한국사', '행정법', '행정학', '수학']
+    body = ('<header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/ipsi/">시험·기출</a> › AI 해설</p>'
+            '<h1>AI 해설 <b>기출</b></h1><p class="lead">문항마다 정답 이유·다른 선택지·한 줄 정리가 붙은 기출이에요. 수학은 그래프와 단계별 풀이까지 보여 줘요. 회차를 누르면 그 페이지의 해설로 바로 가요.</p></header>'
+            '<section class="card tool" id="tool"><style>.hz-c{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.hz-c button{border:1px solid #C9CDE6;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:#3F4499;cursor:pointer}'
+            '.hz-c button.on{background:#EEF0FF;border-color:#8B90F0}.hz-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-top:1px dashed #DADDF0;text-decoration:none;color:inherit}'
+            '.hz-r span{min-width:0}.hz-r b{display:block;font-weight:500;overflow-wrap:anywhere}.hz-r small{display:block;font-size:12px;color:#5B5F86;overflow-wrap:anywhere}.hz-r em{font-style:normal;font-size:12.5px;color:#4A4FB8;white-space:nowrap}'
+            '.hz-sum{font-size:14px;color:#4D5480;margin:0 0 6px}</style>'
+            '<div class="gl-hd"><b>AI 해설</b><span>· %d개 회차 · %d문항 해설</span></div>' % (len(rows), tot_ok) +
+            '<div class="hz-c">' + ''.join('<button type="button"%s data-f="%s">%s</button>' % (' class="on"' if k == '전체' else '', k, k) for k in kinds) + '</div>'
+            '<div id="hz-list">' + ''.join(rows) + '</div>'
+            '<p class="note" style="margin-top:10px">해설은 AI가 정답을 모르는 상태로 먼저 풀어 공식 최종정답과 같은 답을 낸 문항만 골라 만들었어요. 그림·표가 빠져 확인하지 못한 문항은 해설 없이 정답만 보여요. 해설은 날마다 늘어나요.</p>'
+            '<script>(function(){var bs=document.querySelectorAll(".hz-c button"),rs=document.querySelectorAll(".hz-r");bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});var f=b.getAttribute("data-f");'
+            'rs.forEach(function(r){r.hidden=!(f==="전체"||r.getAttribute("data-k")===f||r.getAttribute("data-s").indexOf(f)>=0)})}})})();</script></section>')
+    a = t.find('<header class="top">'); b = t.find('</section>', t.find('<section class="card tool" id="tool">')) + 10
+    t = t[:a] + body + t[b:]
+    t = re.sub(r'<details class="gxd">.*?</details>', '', t, flags=re.S)
+    title, desc = 'AI 해설 기출 — 공무원·수능 문항별 해설 모음 | 홍라이프 도구', '국가직·지방직 9급, 수능 수학 기출 문항별 AI 해설 모음 — 정답 이유, 다른 선택지, 한 줄 정리, 수학 그래프·단계별 풀이.'
+    t = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % title, t, count=1)
+    for k in ('name="description"', 'property="og:description"'):
+        t = re.sub(r'(<meta %s content=")[^"]*' % re.escape(k), lambda m: m.group(1) + desc, t, count=1)
+    t = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + title, t, count=1)
+    for k in ('<link rel="canonical" href="', '<meta property="og:url" content="'):
+        t = re.sub(re.escape(k) + r'[^"]*', lambda m: k + B + '/ipsi/g/haeseol.html', t, count=1)
+    t = re.sub(r'<script type="application/ld\+json">.*?</script>', '', t, flags=re.S)
+    open(os.path.join(root, 'ipsi', 'g', 'haeseol.html'), 'w', encoding='utf-8').write(t)
+    print('haeseol hub rows', len(rows), tot_ok)
+
 # ── 3) 면책 안내 ──
 DIS = '''<p>홍라이프 도구는 생활·업무·시험 준비에 쓰는 계산기와 도구, 기출문제를 무료로 제공해요. 정확하게 만들려고 계속 확인하고 고치지만, 아래 내용을 꼭 알고 써 주세요.</p>
 <h2>계산 결과는 참고용이에요</h2>
@@ -314,6 +362,8 @@ if os.path.exists(sp):
     drop = set(B + u for u in noidx)
     n0 = sm.count('<url>')
     sm = re.sub(r'<url>\s*<loc>([^<]+)</loc>.*?</url>\s*', lambda m: '' if m.group(1) in drop else m.group(0), sm, flags=re.S)
+    if HS and '<loc>%s/ipsi/g/haeseol.html</loc>' % B not in sm:
+        sm = sm.replace('</urlset>', '<url><loc>%s/ipsi/g/haeseol.html</loc><lastmod>2026-12-25</lastmod></url>\n</urlset>' % B, 1)
     if '<loc>%s/disclaimer.html</loc>' % B not in sm:
         sm = sm.replace('</urlset>', '<url><loc>%s/disclaimer.html</loc><lastmod>2026-12-25</lastmod></url>\n</urlset>' % B, 1)
     open(sp, 'w', encoding='utf-8').write(sm)
