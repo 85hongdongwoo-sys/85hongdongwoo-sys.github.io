@@ -49,7 +49,7 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 .omr-canvas .omr-loading{color:#fff;padding:40px 0;font-size:14px}
 .omr-pdf iframe{width:100%;height:82vh;border:1px solid #D9DDE3;border-radius:12px;background:#fff;display:block}
 .omr-split.has-pdf #omr-panel{flex:0 0 272px;min-width:252px}
-.omr-split.has-pdf .omr-pdf{flex:1 1 auto}
+.omr-split.has-pdf .omr-pdf{flex:1 1 0;min-width:0}.omr-split{max-width:100%}.omr-split.has-pdf #omr-panel{flex-shrink:0;max-width:60%}.omr-canvas canvas{max-width:100%!important;height:auto!important}body:has(.omr-split.has-pdf) .hl-dk{display:none!important}
 .omr-split.has-pdf #omr-grid{grid-template-columns:1fr;gap:1px}
 .omr-split.has-pdf .omr-b{width:23px;height:23px;font-size:11.5px}
 .omr-split.has-pdf .omr-row .qn{width:24px;font-size:13px}
