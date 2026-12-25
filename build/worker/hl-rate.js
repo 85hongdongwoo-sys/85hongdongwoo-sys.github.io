@@ -182,7 +182,7 @@ function gxMaybeFlush(env, ctx) {
 // '오늘·어제' = 방문 횟수: 같은 브라우저라도 30분 넘게 쉬었다 오거나 날짜가 바뀌면 한 번 더 센다 (구글 애널리틱스 '세션'과 같은 기준).
 // '현재' = 최근 1분 안에 페이지를 본 브라우저 수. 표는 처음 쓸 때 저절로 만든다. D1 이 실패하면 예전 KV 방식으로 센다.
 const GX_SESSION = 30 * 60e3;
-let GXD_INIT = null;
+let GXD_INIT = null, GXD_V = null;
 const kstStart = ms => Date.parse(kstDay(ms) + 'T00:00:00+09:00');
 function gxdInit(env) {
   if (!GXD_INIT) GXD_INIT = (async () => {
@@ -192,9 +192,10 @@ function gxdInit(env) {
       env.DB.prepare('CREATE TABLE IF NOT EXISTS gx_day (day TEXT PRIMARY KEY, n INTEGER NOT NULL)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS gx_top (u TEXT PRIMARY KEY, n INTEGER NOT NULL)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS gx_solved (k TEXT PRIMARY KEY, day TEXT NOT NULL)'),
+      env.DB.prepare('CREATE INDEX IF NOT EXISTS gx_top_n ON gx_top(n)'),   // 인기 순위 20개만 읽게 (2026-12-25 D1 읽기 한도 초과)
     ]);
     // 처음 한 번: KV 에 모여 있던 인기 기출 풀이 수를 옮겨 온다
-    const c = await env.DB.prepare('SELECT COUNT(*) AS c FROM gx_top').first('c');
+    const c = await env.DB.prepare('SELECT 1 AS c FROM gx_top LIMIT 1').first('c');   // 표 전체를 세지 않고 1줄만 확인
     if (!c) {
       const t = (await env.RATE.get('vtop', { type: 'json' })) || {};
       const st = Object.entries(t).filter(x => x[1] > 0).map(([u, n]) => env.DB.prepare('INSERT OR IGNORE INTO gx_top (u, n) VALUES (?1, ?2)').bind(u, n));
@@ -218,13 +219,16 @@ async function gxdVisit(env, ctx, h) {
     env.DB.prepare('DELETE FROM gx_solved WHERE day < ?1').bind(kstDay(now - 864e5)),
   ]).catch(() => {}));
   const yd = kstDay(now - 864e5);
+  if (GXD_V && now - GXD_V.at < 10000 && GXD_V.day === day) return GXD_V.v;   // 10초 동안은 숫자를 다시 읽지 않음
   const [cur, rows, kt, ky] = await Promise.all([
     env.DB.prepare('SELECT COUNT(*) AS c FROM gx_seen WHERE t >= ?1').bind(now - 60000).first('c'),
     env.DB.prepare('SELECT day, n FROM gx_day WHERE day IN (?1, ?2)').bind(day, yd).all(),
     env.RATE.get('vd:' + day, { cacheTtl: 300 }), env.RATE.get('vd:' + yd, { cacheTtl: 300 }),   // D1 로 바꾸기 전 KV 에 센 숫자(바꾼 날·다음 날만 남아 있음)
   ]);
   const m = {}; for (const r of rows.results || []) m[r.day] = r.n;
-  return { now: Math.max(1, +cur || 0), today: Math.max(1, (m[day] || 0) + (+kt || 0)), yday: (m[yd] || 0) + (+ky || 0) };
+  const v = { now: Math.max(1, +cur || 0), today: Math.max(1, (m[day] || 0) + (+kt || 0)), yday: (m[yd] || 0) + (+ky || 0) };
+  GXD_V = { at: now, day, v };
+  return v;
 }
 async function gxdSolve(env, h, u) {
   await gxdInit(env);
@@ -232,10 +236,14 @@ async function gxdSolve(env, h, u) {
   const a = await env.DB.prepare('INSERT OR IGNORE INTO gx_solved (k, day) VALUES (?1, ?2)').bind(day + '|' + h, day).run();
   if (a.meta.changes) await env.DB.prepare('INSERT INTO gx_top (u, n) VALUES (?1, 1) ON CONFLICT(u) DO UPDATE SET n = n + 1').bind(u).run();
 }
+let GXD_TOP = null;
 async function gxdTop(env) {
+  if (GXD_TOP && Date.now() - GXD_TOP.at < 120000) return GXD_TOP.v;   // 2분 동안은 서버 기억에서
   await gxdInit(env);
   const r = await env.DB.prepare('SELECT u, n FROM gx_top ORDER BY n DESC LIMIT 20').all();
-  return (r.results || []).map(x => [x.u, x.n]);
+  const v = (r.results || []).map(x => [x.u, x.n]);
+  GXD_TOP = { at: Date.now(), v };
+  return v;
 }
 async function gxAdminList(env) {
   const idx = (await env.RATE.get('rqidx', { type: 'json' })) || [];
