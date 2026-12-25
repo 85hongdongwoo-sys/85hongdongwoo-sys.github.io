@@ -140,6 +140,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: 계산기 사이트(honglifecalc.com)로 가는 링크 끊기 — 같은 도구가 있으면 도구 사이트로 (2026-12-21)
         run: python3 build/cut_calc_links.py _site
+      - name: 정리용 페이지 빼기 — 계산기 사이트로 넘기던 옛 주소·글 짧은 검색 제외 페이지 (2026-12-25)
+        run: python3 build/prune_pages.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
