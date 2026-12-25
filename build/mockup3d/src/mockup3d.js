@@ -59,8 +59,10 @@ function paint(aspect){const W=tex.width,H=tex.height,col=pc();
   let dh=H*s,dw=ar*dh; // 실제 면 기준 크기(세로 칸 단위)
   if(!wrap){const f=Math.min(1,W*0.95*k/(dw*sx),H*0.95/dh);dw*=f;dh*=f}
   const one=(x,y)=>{tg.save();tg.translate(x,y);tg.scale(sx,1);tg.rotate(rot);tg.drawImage(src,-dw/2,-dh/2,dw,dh);tg.restore()};
+  const clip=prod!=='mug';if(clip){tg.save();tg.beginPath();tg.rect(40,40,W-80,H-80);tg.clip()} // 가장자리 40px 안쪽에만 그려 소매·옆면 번짐 막기
   if(wrap){const n=Math.max(1,Math.floor(W/(dw*sx*1.35)));for(let i=0;i<n;i++)one((i+0.5)*W/n,H*cy)}
   else one(prod==='mug'?W*(0.25+cx*0.5):W*cx,H*cy);
+  if(clip)tg.restore();
   if(prod!=='mug'){tg.strokeStyle=col;tg.lineWidth=8;tg.strokeRect(0,0,W,H)} // 가장자리는 제품 색: 소매·옆면에 그림이 번지지 않게
   T.needsUpdate=true;}
 let printAspect=1,body=null,bodyMat=null;const MUGROT=Math.PI/2+0.35; // 인쇄 가운데가 앞(카메라 쪽)으로
