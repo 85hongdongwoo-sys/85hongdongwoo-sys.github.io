@@ -108,6 +108,18 @@ CSS = r'''<style>
 .kc-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1E2160;color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;opacity:0;transition:opacity .25s;z-index:10000;pointer-events:none}.kc-toast.on{opacity:1}
 .kc-t{overflow-x:auto}.kc-t table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px}.kc-t th,.kc-t td{border:1px solid var(--line);padding:8px 10px;text-align:left}.kc-t th{background:var(--soft);font-weight:600}
 @media(max-width:760px){.kc-g{grid-template-columns:1fr}.kc-why{grid-template-columns:1fr}.kc textarea{height:130px}}
+/* 사이트 공통 입력칸 크기 덮어쓰기 + 이 페이지 큰 카드·아이콘 */
+.kc input[type=number],.kc input[type=text],.kc input:not([type]){height:auto!important;min-height:0!important;line-height:1.3!important;box-shadow:none!important}
+.kc .kc-ck input.n,.kc .kc-rw input.n{width:54px!important;padding:5px 6px!important;font-size:13px!important;border-radius:8px!important}
+.kc .kc-ck input.t{width:130px!important;padding:5px 9px!important;font-size:13px!important;border-radius:8px!important}
+.kc .kc-rw input.s{padding:7px 10px!important;font-size:13px!important}
+.kc input[type=radio]{width:15px!important;height:15px!important;margin:0!important;accent-color:var(--vi)}
+.kc-drum.done i{opacity:.28}
+.h2hero .h2f{background:#111 url(/assets/art/tools/fairdraw-card.webp?v=1) 50% 0%/cover no-repeat!important;position:relative}
+html body .h2hero .h2f.h2f::before{display:none!important}html body .h2hero .h2f.h2f>*,html body .h2hero .h2f.h2f .shot{display:none!important}
+.h2hero .h2f::after{content:"";position:absolute;right:16px;bottom:16px;width:52px;height:52px;background:url(/assets/art/icons/text__fair-draw.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+.h2hero .h2ic{background:none!important;box-shadow:none!important}.h2hero .h2ic img{content:url(/assets/art/icons/text__fair-draw.svg?v=1);width:100%!important;height:100%!important}
+@media(max-width:560px){.h2hero .h2f{aspect-ratio:16/9;height:auto!important;min-height:0!important;background-size:100% auto!important}}
 </style>'''
 
 JS = r'''<script>(function(){
@@ -148,8 +160,8 @@ function nowSeed(){var d=new Date(),p=function(x){return ('0'+x).slice(-2)};retu
 function drumFill(names){var d=$('#kcDrum');$$('i',d).forEach(function(e){e.remove()});names.slice(0,9).forEach(function(n,i){var e=document.createElement('i');e.textContent=n;e.style.left=(8+((i*37)%70))+'%';e.style.top=(12+((i*53)%68))+'%';e.style.animationDelay=(i*.13)+'s';d.appendChild(e)})}
 function go(){var b=chips();if(!b.ok.length)return;var seed=$('#kcSeed').value.trim();if(!seed){seed=nowSeed();$('#kcSeed').value=seed}
  var nw=Math.max(1,Math.min(100,+$('#kcWin').value||1)),nr=Math.max(0,Math.min(50,+$('#kcRes').value||0));if(nw>b.ok.length)nw=b.ok.length;
- var meta={};b.ok.forEach(function(o){meta[o.id]=o});var d=$('#kcDrum');d.classList.add('spin');$('#kcDrumT').textContent='추첨 상자를 돌리는 중…';drumFill(b.ok.map(function(o){return o.id}));$('#kcTk').innerHTML='';
- draw(b.ok.map(function(o){return o.id}),seed,nw,nr).then(function(r){setTimeout(function(){d.classList.remove('spin');$('#kcDrumT').textContent='🎉 '+r.win.length+'명 당첨!';
+ var meta={};b.ok.forEach(function(o){meta[o.id]=o});var d=$('#kcDrum');d.classList.remove('done');d.classList.add('spin');$('#kcDrumT').textContent='추첨 상자를 돌리는 중…';drumFill(b.ok.map(function(o){return o.id}));$('#kcTk').innerHTML='';
+ draw(b.ok.map(function(o){return o.id}),seed,nw,nr).then(function(r){setTimeout(function(){d.classList.remove('spin');d.classList.add('done');$('#kcDrumT').textContent='🎉 '+r.win.length+'명 당첨!';
   var h='';r.win.forEach(function(w,i){var m=meta[w.id];h+='<div style="animation-delay:'+(i*.12)+'s"><em class="'+(i===0?'g1':'')+'">'+(nw>1?(i+1)+'등':'당첨')+'</em><span>'+esc(w.id)+'</span><small>'+(m.tags?'태그 '+m.tags+'명 · ':'')+m.no+(S.tab==='paste'?'번째 댓글':'번째 줄')+'</small></div>'});
   r.res.forEach(function(w,i){var m=meta[w.id];h+='<div style="animation-delay:'+((r.win.length+i)*.12)+'s"><em class="rs">예비 '+(i+1)+'</em><span>'+esc(w.id)+'</span><small>'+m.no+(S.tab==='paste'?'번째 댓글':'번째 줄')+'</small></div>'});
   $('#kcTk').innerHTML=h;S.last={v:1,tool:'콕추첨 honglife.co.kr/text/fair-draw.html',alg:'HMAC-SHA256(key=공개 번호, msg=아이디), 오름차순',seed:seed,win:nw,reserve:nr,rules:b.R,ids:r.rank.map(function(x){return x.id}).sort(),listHash:r.listHash,result:{win:r.win.map(function(x){return x.id}),reserve:r.res.map(function(x){return x.id})},at:new Date().toISOString()};
@@ -184,6 +196,7 @@ $('#kcGo').onclick=go;$('#kcImg').onclick=saveImg;$('#kcFile').onclick=saveFile;
 $$('#kcRtabs button').forEach(function(b){b.onclick=function(){$$('#kcRtabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});$('#kcPaneR').hidden=b.dataset.t!=='r';$('#kcPaneV').hidden=b.dataset.t!=='v'}});
 $('#kcDrop').onclick=function(){$('#kcVfile').click()};$('#kcVfile').onchange=function(){var f=this.files[0];if(f)f.text().then(function(t){try{verify(JSON.parse(t))}catch(e){verify(null)}})};
 $('#kcDrop').addEventListener('dragover',function(e){e.preventDefault()});$('#kcDrop').addEventListener('drop',function(e){e.preventDefault();var f=e.dataTransfer.files[0];if(f)f.text().then(function(t){try{verify(JSON.parse(t))}catch(x){verify(null)}})});
+(function fh(n){var f=document.querySelector('.h2hero .h2f');if(f){[].forEach.call(f.querySelectorAll('.shot,h3,p,.pl,.ft,.ar'),function(e){e.remove()})}if(n<20)setTimeout(function(){fh(n+1)},250)})(0);
 $('#kcSeed').value='';$('#kcSeed').placeholder='예: '+nowSeed()+' 라이브';chips();
 })();</script>'''
 
