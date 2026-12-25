@@ -121,7 +121,7 @@ var who=[];if(wp){var s=wp.textContent.split(/때 써요/)[0];s=s.split(/[.?!]\s
 // 4) 미리보기·이용 방법 (사용 방법 단계 그림)
 var st=$$('.xp-step',M);
 var html='';
-if(st.length){html+='<section class="bmprev"><div class="hd"><h2>미리보기 · 이렇게 써요</h2><span>'+st.length+'단계</span></div><div class="rw">'+st.map(function(s,i){var im=$('img',s),t=$('.xp-stt',s);var tt=t?t.textContent.replace(/^\d+단계/,'').trim():'';return '<a href="#xp-2" class="it"><span class="im"><img src="'+E(im?im.getAttribute('src'):'')+'" alt="" loading="lazy"></span><b>STEP '+(i<9?'0':'')+(i+1)+'</b><span class="tt">'+E(tt)+'</span></a>'}).join('')+'</div></section>'}
+
 if(who.length){html+='<section class="bmwho"><h2>이런 분께 필요해요</h2><ul>'+who.map(function(w){return '<li>'+E(w)+'</li>'}).join('')+'</ul></section>'}
 if(html){var d=document.createElement('div');d.className='bmx';d.innerHTML=html;H.parentNode.insertBefore(d,H.nextSibling)}
 

@@ -32,6 +32,7 @@ jobs:
           python3 build/law/gen_law_page.py || true   # 법령검색 + 조문별 기출 페이지 (조문 원문: data/law/articles.json, law-text.yml 이 매주 받음)
           cp -r overlay/. _site/
           python3 build/patch_site.py _site
+          python3 build/patch_xp_steps.py _site || true   # 사용 방법 단계 그림: 새 그림 크기·크게 보이기
           python3 build/life_thumbs.py _site || true   # 생활·행정 도구 카드 썸네일을 도구별 화면 그림으로
           python3 build/patch_jeongsi_add.py _site || true   # 정시 계산기 빠진 대학 추가(진주교대)
           python3 build/patch_jeongsi_guide.py _site || true   # 정시 계산기에 대학별 2027 요강 정리 탭·목록

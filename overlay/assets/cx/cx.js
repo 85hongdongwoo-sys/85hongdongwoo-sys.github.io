@@ -6,6 +6,7 @@ var API='https://hl-rate.85hongdongwoo.workers.dev';
 var A=document.getElementById('cxsb'),C=document.getElementById('cxsb-c'),M=document.querySelector('main.cx-on')||document.querySelector('main.cx-hub');
 var KEY=(A&&A.getAttribute('data-cat'))||(M&&M.getAttribute('data-cat'))||'office',V=(A&&A.getAttribute('data-v'))||'';
 var HERE=location.pathname,QS=new URLSearchParams(location.search),W=QS.get('w')==='1';
+var APP=!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function getJ(u){return fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
@@ -16,8 +17,8 @@ function gi(n){return /공지/.test(n)?IC.nt:/질문/.test(n)?IC.qa:/요청/.tes
 /* 새 창으로 열기: 기출 '바로 풀기'와 같은 방식. 주소(href)는 그대로라 검색엔진은 진짜 링크로 따라간다 */
 function openW(href,name,extra){var u=href+(href.indexOf('?')>=0?'&':'?')+'w=1'+(extra||'');var w=window.open(u,name||'cxtool','width='+Math.min(1400,screen.availWidth)+',height='+screen.availHeight);if(w){try{w.focus()}catch(_){}return true}return false}
 
-/* 새 창(?w=1): 도구 아래 설명·자주 묻는 질문·도움말 글을 한 줄씩 접는다 */
-if(W){var tool=$('#tool');var nodes=tool?[].slice.call(tool.parentNode.children):[];var after=false;
+/* 새 창(?w=1)·앱으로 열었을 때: 도구 아래 설명·자주 묻는 질문·도움말 글을 한 줄씩 접는다 */
+if(W||APP){var tool=$('#tool');var nodes=tool?[].slice.call(tool.parentNode.children):[];var after=false;
  nodes.forEach(function(n){if(n===tool){after=true;return}if(!after||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.classList.contains('cx-next'))return;
   if(n.classList.contains('hl-tg')){$$('section',n).forEach(fold);return}if(n.tagName==='SECTION'||n.tagName==='DIV')fold(n)});}
 function fold(n){if(n.classList.contains('cx-fold'))return;var h=n.querySelector('h2');var t=h?h.textContent.trim():'더 보기';
