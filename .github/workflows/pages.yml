@@ -133,6 +133,8 @@ jobs:
           python3 build/cx/gen_cx.py menu _site || true   # 위 메뉴 문서·PDF·엑셀·이미지·디자인 → /office/ 분류
       - name: 첫 화면 줄이기 — 분류 카드 모음 (2026-12-15)
         run: python3 build/patch_home_slim.py _site
+      - name: 애드센스 준비 — 기출 AI 해설 넣기·해설 없는 기출 noindex·면책 안내·계산 기준·출처 (2026-12-25)
+        run: python3 build/patch_adsense_ready.py _site
       - name: RSS 새로 쓰기 (사이트맵 최근 수정 150쪽, 네이버 수집용)
         run: python3 build/patch_rss.py _site || true
       - name: 분류 이름 '시험·기출'로 통일 (메뉴·분류 줄·카드·경로·/ipsi/ 제목)

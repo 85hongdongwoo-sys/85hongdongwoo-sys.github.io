@@ -31,6 +31,7 @@ def pick_model():
 
 
 MODELS = []
+STATE = {'out': False}
 
 
 def ask(model, system, user):
@@ -48,6 +49,8 @@ def ask(model, system, user):
             print('  HTTP', e.code, model, e.read().decode()[:120])
             if e.code == 429 and len(MODELS) > 1:
                 MODELS.pop(0); model = MODELS[0]; print('  → 다음 모델', model); time.sleep(5); continue
+            if e.code == 429 and t >= 2:
+                STATE['out'] = True; print('  무료 사용량 끝'); return None
             time.sleep(30 * (t % 4 + 1))
         except Exception as e:
             print('  err', str(e)[:200]); time.sleep(15)
@@ -85,8 +88,31 @@ EXPLAIN = '''너는 한국 공무원·수능 기출 해설을 쓰는 선생님�
 
 
 def main():
-    exam, year, subj, answers, name = sys.argv[1:6]
-    model = pick_model(); print('model', model)
+    if sys.argv[1] == '--batch':
+        return batch(int(sys.argv[2]) if len(sys.argv) > 2 else 10)
+    run(*sys.argv[1:6])
+
+
+def batch(limit):
+    todo = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'todo.json'), encoding='utf-8'))
+    pick_model(); done = 0
+    for t in todo:
+        fn = os.path.join(OUT, '%s-%s-%s.json' % (t['exam'], t['year'], t['subj']))
+        if os.path.exists(fn):
+            continue
+        if STATE['out'] or done >= limit:
+            break
+        print('==', t['name'])
+        try:
+            r = run(t['exam'], t['year'], t['subj'], t['key'], t['name'], pick=False)
+        except Exception as e:
+            print('  실패', str(e)[:200]); continue
+        if r: print('MADE', r); done += 1
+    print('이번에 만든 과목', done)
+
+
+def run(exam, year, subj, answers, name, pick=True):
+    model = pick_model() if pick else MODELS[0]; print('model', model)
     n = len(answers)
     items = split_items(pdf_text('/gichul-gong/%s/%s/%s.pdf' % (exam, year, subj)), n)
     picks = {}
@@ -109,16 +135,19 @@ def main():
             except Exception: pass
         time.sleep(8)
     out = {'exam': exam, 'year': year, 'subj': subj, 'name': name, 'model': model, 'made': time.strftime('%Y-%m-%d'),
-           'agree': len(agree), 'used': MODELS[:1], 'items': []}
+           'agree': len(agree), 'used': MODELS[:1] or [model], 'items': []}
     for i in range(1, n + 1):
         d = {'n': i, 'answer': int(answers[i - 1]), 'ai_pick': picks.get(i), 'text': items[i - 1]}
         if i in exp: d.update({k: exp[i].get(k) for k in ('area', 'why', 'wrong', 'key', 'summary')}); d['status'] = 'ok'
         else: d['status'] = 'hold'
         out['items'].append(d)
+    if not exp:
+        print('  해설 0개 — 저장 안 함'); return None
     os.makedirs(OUT, exist_ok=True)
     fn = os.path.join(OUT, '%s-%s-%s.json' % (exam, year, subj))
     json.dump(out, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('저장', fn, '해설', len(exp), '/', n)
+    return fn
 
 
 if __name__ == '__main__':

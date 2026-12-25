@@ -1,0 +1,40 @@
+name: haeseol-batch
+# 기출 AI 해설을 무료 사용량 안에서 하루 조금씩 만들어 overlay/data/haeseol/ 에 올려요 (build/haeseol/todo.json 순서)
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 매일 18:23 KST (구글 무료 사용량이 17시 KST쯤 새로 채워진 뒤)
+  workflow_dispatch:
+    inputs:
+      limit: {description: '이번에 만들 과목 수', default: '10'}
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build/haeseol
+            overlay/data/haeseol
+      - run: pip install -q pypdf
+      - run: |
+          ls overlay/data/haeseol/ > /tmp/before.txt 2>/dev/null || true
+          python3 build/haeseol/gemini_haeseol.py --batch "${{ inputs.limit || '10' }}" 2>&1 | tee log.txt; true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: 새 해설 파일을 main 에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          grep -E "^==|MADE|이번에|사용량|실패|일치" log.txt | tail -60 | tr '\n' '|' | fold -w 900 | while read -r l; do echo "::warning::$l"; done
+          for f in overlay/data/haeseol/*.json; do
+            b=$(basename "$f"); grep -qx "$b" /tmp/before.txt && continue
+            base64 -w0 "$f" > /tmp/c.b64
+            printf '{"message":"haeseol: %s","content":"%s"}' "$b" "$(cat /tmp/c.b64)" > /tmp/body.json
+            gh api -X PUT "repos/${{ github.repository }}/contents/overlay/data/haeseol/$b" --input /tmp/body.json --jq .commit.sha || echo "::warning::upload fail $b"
+            sleep 2
+          done
+          true
