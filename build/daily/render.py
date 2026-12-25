@@ -20,6 +20,7 @@ ARTS.sort(key=lambda a: (a['date'], a['cat']), reverse=True)
 CSS = ('<style id="dn-css">.dn-fig{margin:0 0 14px}.dn-fig img,.dn-fig svg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#EEF0FF}'
        '.dn-fig figcaption{font-size:12px;color:#6B6F94;margin-top:6px}.dn-meta{font-size:13px;color:#5B5F86;margin:6px 0 0}.dn-pt li{margin:6px 0;line-height:1.7}'
        '.dn-rel{display:flex;flex-wrap:wrap;gap:8px}.dn-rel a{border:1px solid #C9CDE6;border-radius:999px;padding:6px 12px;text-decoration:none;font-size:14px;color:#3F4499;background:#fff}'
+       '.dn-art p{line-height:1.85;margin:0 0 14px}.dn-lead{font-size:16.5px}.dn-box{background:#F4F5FF;border:1px solid #DADDF0;border-radius:12px;padding:12px 16px;margin:16px 0}.dn-box h2{margin-top:0}'
        '.dn-src li{font-size:13px;overflow-wrap:anywhere}.dn-list a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px dashed #DADDF0;text-decoration:none;color:inherit}'
        '.dn-list img,.dn-list svg{width:96px;height:54px;object-fit:cover;border-radius:8px;background:#EEF0FF}.dn-list b{display:block;font-weight:500;line-height:1.45;overflow-wrap:anywhere}.dn-list small{font-size:12px;color:#5B5F86}</style>')
 COL = {'ipsi': '#4A4FB8', 'office': '#3E6FB8', 'design': '#7A4FB8', 'living': '#2F8F84', 'invest': '#3D5AA8', 'cartrip': '#2F79A8', 'learn': '#5B62C8', 'aidev': '#4B3FA8', 'fun': '#8A4FB0'}
@@ -72,17 +73,21 @@ for a in ARTS:
 for a in ARTS:
     u = url(a)
     same = [x for x in cats[a['cat']] if x is not a][:4]
+    def _bd(a):
+        if a.get('body'):
+            return '<p class="dn-lead"><b>%s</b></p>' % E(a.get('lead', '')) + ''.join(('<h2>%s</h2>' % E(b['h']) if b.get('h') else '') + '<p>%s</p>' % E(b.get('p', '')) for b in a['body'])
+        return '<h2>무슨 일인가요</h2><p>%s</p><p>%s</p>' % (E(a.get('what', '')), E(a.get('forme', '')))
     body = ('<header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/news/">오늘의 소식</a> › <a href="/news/%s/">%s</a></p>'
-            '<h1>%s</h1><p class="lead">%s</p><p class="dn-meta">%s · 홍라이프 도구 %s 소식</p></header>'
-            '<section class="card guide"><figure class="dn-fig">%s<figcaption>%s</figcaption></figure>'
-            '<h2>무슨 일인가요</h2><p>%s</p><h2>핵심 정리</h2><ul class="dn-pt">%s</ul>'
-            '<h2>나에게는 무슨 의미인가요</h2><p>%s</p>'
+            '<h1>%s</h1><p class="lead">%s</p><p class="dn-meta">%s · 홍라이프 도구 %s팀</p></header>'
+            '<section class="card guide dn-art"><figure class="dn-fig">%s<figcaption>%s</figcaption></figure>%s'
+            '<div class="dn-box"><h2>알아둘 점</h2><ul class="dn-pt">%s</ul></div>'
             '<h2>함께 쓰면 좋은 도구</h2><div class="dn-rel">%s</div></section>'
             '<section class="card faq"><h2>자주 묻는 질문</h2>%s</section>'
-            '<section class="card guide"><h2>원문 기사</h2><p class="note">이 글은 아래 기사들을 읽고 홍라이프 도구가 새로 정리한 글이에요. 자세한 내용은 원문에서 확인하세요.</p><ul class="dn-src">%s</ul>%s</section>') % (
-        a['cat'], E(a['catname']), E(a['title']), E(a.get('summary', '')), kdate(a['date']), E(a['catname']),
-        pic(a), ('AI로 만든 그림이에요' if a.get('img_by') == 'ai' else ('사진: <a href="%s" target="_blank" rel="noopener nofollow">%s</a> (기사 내용과 직접 관련 없는 참고 사진)' % (E(a.get('img_page', '')), E(a.get('img_credit', ''))) if a.get('img') else '')), E(a.get('what', '')), ''.join('<li>%s</li>' % E(p) for p in a.get('points', [])),
-        E(a.get('forme', '')), ''.join('<a href="%s">%s</a>' % (E(l[1]), E(l[0])) for l in a.get('links', [])),
+            '<section class="card guide"><h2>원문 기사</h2><p class="note">이 기사는 아래 보도를 바탕으로 홍라이프 도구가 새로 작성했어요. 자세한 내용은 원문에서 확인하세요.</p><ul class="dn-src">%s</ul>%s</section>') % (
+        a['cat'], E(a['catname']), E(a['title']), E(a.get('subtitle') or a.get('summary', '')), kdate(a['date']), E(a['catname']),
+        pic(a), ('AI로 만든 그림이에요' if a.get('img_by') == 'ai' else ('사진: <a href="%s" target="_blank" rel="noopener nofollow">%s</a> (기사 내용과 직접 관련 없는 참고 사진)' % (E(a.get('img_page', '')), E(a.get('img_credit', ''))) if a.get('img') else '')),
+        _bd(a), ''.join('<li>%s</li>' % E(p) for p in a.get('points', [])),
+        ''.join('<a href="%s">%s</a>' % (E(l[1]), E(l[0])) for l in a.get('links', [])),
         ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(f.get('q', '')), E(f.get('a', ''))) for f in a.get('faq', [])),
         ''.join('<li><a href="%s" target="_blank" rel="noopener nofollow">%s</a>%s</li>' % (E(s['u']), E(s['t']), (' · ' + E(s['s'])) if s.get('s') else '') for s in a.get('sources', [])),
         ('<h2>%s 소식 더 보기</h2><div class="dn-list">%s</div>' % (E(a['catname']), ''.join('<a href="%s">%s<span><b>%s</b><small>%s</small></span></a>' % (url(x), pic(x, 1), E(x['title']), kdate(x['date'])) for x in same))) if same else '')
