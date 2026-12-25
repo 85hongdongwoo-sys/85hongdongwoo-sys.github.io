@@ -675,6 +675,7 @@ MOVED = [('driver', '/driver/', '드라이버 다운로드 모음', '프린터·
          ('life', '/life/fridge-recipe.html', '냉장고 털기 · 있는 재료로 요리 추천', '재료를 누르면 바로 만들 수 있는 집밥과 한 가지만 더 있으면 되는 요리, 단계별 타이머', '냉장고 털기 냉장고 재료 요리 있는 재료로 요리 재료로 요리 찾기 오늘 뭐 해먹지 집밥 레시피 자취 요리 간단 요리 반찬 만들기 레시피 추천', '생활·행정'),
          ('life', '/life/christmas.html', '크리스마스 D-day · 선물 예산 계산기 (2026)', '12월 25일(금)까지 남은 날 카운트다운 + 사람별 선물 예산 나누기', '크리스마스 D-day 크리스마스 디데이 크리스마스까지 며칠 크리스마스 카운트다운 선물 예산 크리스마스 선물 계산기 연말 선물 2026 크리스마스 요일 어드벤트 캘린더', '생활·행정'),
          ('life', '/life/split-bill.html', 'N빵 정산 계산기 (모임·여행 더치페이)', '누가 누구에게 얼마 보낼지 송금 횟수 최소로 정리', 'N빵 계산기 엔빵 더치페이 정산 모임 정산 여행 정산 회비 정산 술값 나누기 정산 앱 누가 누구에게', '생활·행정'),
+         ('design', '/design/mockup.html', '로고 목업 만들기 (머그컵·티셔츠·에코백·명함 3D)', '로고를 올려 제품에 입혀 3D로 돌려 보고 2000×2000 PNG·4각도 저장', '목업 로고 목업 목업 만들기 머그컵 목업 티셔츠 목업 에코백 목업 명함 목업 3D 목업 무료 목업 사이트 로고 시안 굿즈 시안 단체티 시안 쇼핑몰 대표 사진 mockup', '디자인'),
          ('design', '/design/room-3d.html', '3D 방·사무실 꾸미기 (가구 400여 종 배치·차박 세팅)', '실제 치수 가구를 내 방·사무실 크기에 놓아 보는 3D 인테리어 시뮬레이터', '3D 방 꾸미기 가구 배치 시뮬레이터 원룸 인테리어 시뮬레이션 방 꾸미기 게임 자취방 꾸미기 사무실 배치 사무실 인테리어 사무실 레이아웃 책상 배치 차박 세팅 인테리어 3D', '디자인'),
          ('life', '/life/invest.html', '청약·줍줍 일정 + 투자계산기', '오늘 넣을 수 있는 청약·무순위 줍줍 3일마다 업데이트, 주식 세금·대출·연금 계산', '청약 일정 줍줍 무순위 청약 투자계산기 주식 세금 대출 한도 청약 가점', '생활·행정'),
          ('life', '/life/invest/us-stock-tax.html', '해외주식 양도세 계산·연말 절세 (2026)', '1년 순이익 −250만 원 × 22%, 결제일 기준, 연말 절세 3가지, RIA 계좌', '해외주식 양도세 미국주식 양도소득세 계산 250만원 공제 22% 연말 절세 해외주식 결제일 RIA 계좌 국내시장 복귀계좌 해외주식 세금 신고', '생활·행정'),
@@ -713,7 +714,7 @@ for cat, u, n, d, kw, cn in MOVED:
     if os.path.exists(p):
         s = open(p, encoding='utf-8').read()
         if f'href="{u}"' not in s:
-            art = {'/design/room-3d.html': 'room3d', '/life/route-navi.html': 'bus', '/drive/bus-share.html': 'bus', '/life/toilet.html': 'life', '/life/air-quality.html': 'life'}.get(u)
+            art = {'/design/room-3d.html': 'room3d', '/design/mockup.html': 'design', '/life/route-navi.html': 'bus', '/drive/bus-share.html': 'bus', '/life/toilet.html': 'life', '/life/air-quality.html': 'life'}.get(u)
             if not art:
                 art = next((k for k, rx in KW if re.search(rx, n) and os.path.exists(os.path.join(root, 'assets/art/hl', f'cs-{k}.svg'))), cat)
             _pcb = ' <em style="font-style:normal;font-size:11px;font-weight:800;color:#3730A3;background:#EEF2FF;border-radius:6px;padding:1px 6px;vertical-align:2px">⬇ PC</em>' if u in PC_APPS else ''

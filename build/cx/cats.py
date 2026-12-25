@@ -293,7 +293,7 @@ INVEST = {
 
 # 디자인 (2026-12-22): 문서·파일에서 디자인 도구를 따로 모음, 위 메뉴에서 문서·파일 바로 옆
 def _dz(n):
-    if n in ('card-news', 'youtube-thumbnail', 'sns-profile', 'poster', 'banner', 'sticker-sheet', 'identicon'):
+    if n in ('card-news', 'youtube-thumbnail', 'sns-profile', 'poster', 'banner', 'sticker-sheet', 'identicon', 'mockup'):
         return '그래픽·SNS'
     if n in ('chart-maker', 'mindmap', 'org-chart', 'sankey', 'radar-chart', 'korea-map', 'world-map', 'calendar-heatmap'):
         return '차트·도식'
@@ -302,7 +302,7 @@ def _dz(n):
     if n.startswith('room') or n in ('interior-materials', 'panorama-viewer', 'dxf-viewer'):
         return '인테리어'
     return '3D·프린팅'
-_DZ = ['card-news', 'youtube-thumbnail', 'sns-profile', 'poster', 'banner', 'sticker-sheet', 'identicon', 'chart-maker', 'mindmap', 'org-chart', 'sankey',
+_DZ = ['card-news', 'mockup', 'youtube-thumbnail', 'sns-profile', 'poster', 'banner', 'sticker-sheet', 'identicon', 'chart-maker', 'mindmap', 'org-chart', 'sankey',
        'radar-chart', 'korea-map', 'world-map', 'calendar-heatmap', 'box-shadow', 'cubic-bezier', 'gradient', 'pattern', 'svg-wave', 'blob-shape', 'noise-texture',
        'type-scale', 'text-to-path', 'font-info', 'colorblind-sim', 'lottie-preview', 'room-3d', 'room-3d-app', 'room-planner', 'interior-materials',
        'panorama-viewer', 'dxf-viewer']
@@ -319,14 +319,14 @@ DESIGN = {
     'first': ['/design/room3d/'],
     'filters': ['그래픽·SNS', '인테리어', '3D·프린팅', '차트·도식', '웹 디자인'],
     'rows': [
-        ('그래픽·SNS', [(None, ['/design/card-news.html', '/design/youtube-thumbnail.html', '/design/sns-profile.html', '/design/poster.html', '/design/banner.html', '/design/sticker-sheet.html', '/shorts/'])]),
+        ('그래픽·SNS', [(None, ['/design/card-news.html', '/design/youtube-thumbnail.html', '/design/mockup.html', '/design/sns-profile.html', '/design/poster.html', '/design/banner.html', '/design/sticker-sheet.html', '/shorts/'])]),
         ('인테리어', [(None, ['/design/room3d/', '/design/room-3d.html', '/design/room-planner.html', '/design/interior-materials.html', '/design/panorama-viewer.html', '/design/dxf-viewer.html'])]),
         ('3D·프린팅', [(None, ['/design/3d-viewer.html', '/design/3d-convert.html', '/design/3d-text.html', '/design/3d-print-cost.html', '/design/lithophane.html', '/design/stl-repair.html', '/design/paper-net.html'])]),
         ('차트·도식', [(None, ['/design/chart-maker.html', '/design/mindmap.html', '/design/org-chart.html', '/design/sankey.html', '/design/radar-chart.html', '/design/korea-map.html'])]),
         ('웹 디자인', [(None, ['/design/gradient.html', '/design/pattern.html', '/design/box-shadow.html', '/design/svg-wave.html', '/design/text-to-path.html', '/design/font-info.html'])]),
     ],
     'bundles': [('SNS 홍보 이미지', ['/design/card-news.html', '/design/youtube-thumbnail.html', '/design/sns-profile.html']),
-                ('가게 홍보물', ['/design/poster.html', '/design/banner.html', '/design/sticker-sheet.html']),
+                ('가게 홍보물', ['/design/mockup.html', '/design/poster.html', '/design/banner.html', '/design/sticker-sheet.html']),
                 ('이사·인테리어', ['/design/room3d/', '/design/room-planner.html', '/design/room-3d.html', '/design/interior-materials.html']),
                 ('3D 프린팅 준비', ['/design/3d-viewer.html', '/design/stl-repair.html', '/design/3d-print-cost.html'])],
     'grid': [('카드뉴스', '/design/card-news.html', 1), ('유튜브 썸네일', '/design/youtube-thumbnail.html', 1), ('3D 집꾸미기', '/design/room3d/', 1),

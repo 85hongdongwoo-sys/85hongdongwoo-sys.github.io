@@ -1,0 +1,21 @@
+<div id="mk3"><nav class="prods" id="mk-prods"></nav><div class="mk3-main">
+<section><div class="stage" id="mk-stage"><div class="angles" id="mk-angles"></div></div></section>
+<aside class="side">
+<h2>1. 그림 올리기</h2>
+<label class="drop">여기를 눌러 <b>로고·그림 고르기</b><br><small>PNG(배경 투명)가 가장 깔끔해요 · JPG·WebP도 돼요</small><input type="file" id="mk-file" accept="image/png,image/jpeg,image/webp"></label>
+<h2>2. 크기·위치</h2>
+<label class="sl"><span>크기</span><input type="range" id="mk-sz" min="10" max="100" value="55"></label>
+<label class="sl"><span>가로</span><input type="range" id="mk-px" min="0" max="100" value="50"></label>
+<label class="sl"><span>세로</span><input type="range" id="mk-py" min="0" max="100" value="45"></label>
+<label class="sl"><span>회전</span><input type="range" id="mk-rot" min="-180" max="180" value="0"></label>
+<div class="row" id="mk-wraprow"><label><input type="checkbox" id="mk-wrap"> 머그컵 한 바퀴 둘러 감기</label></div>
+<h2>3. 색 고르기</h2>
+<div class="tgt" role="tablist"><button data-tg="p" aria-pressed="true">제품 색</button><button data-tg="b" aria-pressed="false">배경 색</button></div>
+<div class="wheel"><canvas id="mk-wh" width="440" height="440" aria-label="색상환: 눌러서 색 고르기"></canvas>
+<div class="wv"><label class="sl"><span>밝기</span><input type="range" id="mk-wv" min="0" max="100" value="100"></label>
+<div class="cur"><i id="mk-wcur"></i><input id="mk-whex" maxlength="7" aria-label="색 코드" value="#ffffff"></div>
+<p class="wl">자주 쓰는 색</p><div class="sw" id="mk-pc"></div><p class="wl">최근에 쓴 색</p><div class="sw" id="mk-rc"></div></div></div>
+<div class="tools"><button class="save" id="mk-save">정사각형 그림으로 저장 (2000px)</button><button class="save" id="mk-save4">4각도 한 번에 저장</button><button id="mk-spin" aria-pressed="false">빙글빙글 돌리기</button></div>
+<p class="note">저장 그림은 2000×2000px 정사각형이라 쇼핑몰 대표 사진으로 바로 쓸 수 있어요.</p>
+</aside>
+</div></div>
