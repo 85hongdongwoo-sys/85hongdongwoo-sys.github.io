@@ -52,7 +52,7 @@ def toks(t):
 def same(a, b):
     ta, tb = toks(a), toks(b)
     if any(len(w) >= 4 and w.isdigit() for w in ta & tb): return True
-    return len(ta & tb) / max(1, len(ta | tb)) >= 0.3
+    return len(ta & tb) / max(1, len(ta | tb)) >= 0.35
 
 
 def body(url):
@@ -108,7 +108,7 @@ PROMPT = '''너는 생활 도구 사이트 '홍라이프 도구'의 [{cat}] 분�
 JSON 하나만 출력:
 {{"title":"검색에 잘 걸리는 짧은 제목(30자 안팎, 핵심 키워드 앞쪽)","summary":"한 줄 요약(60자 안팎)",
 "what":"무슨 일인지 3~4문장","points":["핵심 정리 3~5개, 각 1문장"],"forme":"독자에게 무슨 의미인지·어떻게 하면 되는지 2~3문장",
-"faq":[{{"q":"자주 물을 질문","a":"원문 근거 답 1~2문장"}},{{"q":"…","a":"…"}}],"keywords":["검색 키워드 4~6개"]}}
+"faq":[{{"q":"자주 물을 질문","a":"원문 근거 답 1~2문장"}},{{"q":"…","a":"…"}}],"keywords":["검색 키워드 4~6개"],"img_query":"대표 사진 검색어 영어 2~4단어(예: exam hall desk, highway toll gate)"}}
 [원문]
 {src}'''
 
@@ -139,6 +139,28 @@ def make_image(title, path):
     except Exception as e:
         print('  img err', str(e)[:100])
     return False
+
+
+def commons_photo(q, path):
+    """위키미디어 공용(자유 라이선스) 사진 1장 — 출처·라이선스 표시 정보도 같이 (AI 그림이 안 될 때)"""
+    try:
+        u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({
+            'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': q + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': 12,
+            'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1280})
+        r = json.loads(get(u))
+        pages = sorted((r.get('query') or {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
+        for p in pages:
+            ii = (p.get('imageinfo') or [{}])[0]; md = ii.get('extmetadata', {})
+            lic = re.sub('<.*?>', '', (md.get('LicenseShortName') or {}).get('value', ''))
+            if not re.search(r'CC0|CC BY|Public domain|PD', lic, re.I) or re.search(r'NC|ND', lic): continue
+            if ii.get('width', 0) < 800 or ii.get('width', 1) < ii.get('height', 0): continue
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path.replace('.png', '.jpg'), 'wb').write(get(ii.get('thumburl') or ii['url'], 40))
+            art = re.sub('<.*?>', '', (md.get('Artist') or {}).get('value', '')).strip()[:60]
+            return dict(credit='%s · %s · 위키미디어 공용' % (art or '작자 미상', lic), page=ii.get('descriptionurl', ''))
+    except Exception as e:
+        print('  commons fail', str(e)[:80])
+    return None
 
 
 def nums(t):
@@ -178,7 +200,10 @@ def one(cat):
     groups.sort(key=lambda g: -len(g))
     for g in groups[:4]:
         texts, used = [], []
-        for it in g[:5]:
+        seenu = set()
+        for it in g[:6]:
+            if it['u'] in seenu: continue
+            seenu.add(it['u'])
             b = body(it['u'])
             if len(b) > 500:
                 texts.append(b); used.append(it)
@@ -190,11 +215,15 @@ def one(cat):
         bad = check(art, src)
         if bad:
             print('  숫자 확인 실패', bad[:5], '→ 다른 사건'); continue
-        art.update(cat=cat, catname=name, date=TODAY, links=links, sources=[dict(t=u['t'], u=u['u'], s=u['s']) for u in used], model=MODELS[0])
+        art.update(cat=cat, catname=name, date=TODAY, links=links, sources=[dict(t=u['t'], u=u['u'], s=u['s']) for u in {x['u']: x for x in used}.values()], model=MODELS[0])
         os.makedirs(d, exist_ok=True)
         ip = os.path.join(OUT, '..', '..', 'assets', 'daily', cat, TODAY + '.png')
         if make_image(art['title'], ip):
-            art['img'] = '/assets/daily/%s/%s.png' % (cat, TODAY)
+            art['img'] = '/assets/daily/%s/%s.png' % (cat, TODAY); art['img_by'] = 'ai'
+        else:
+            ph = commons_photo(art.get('img_query') or 'news', ip)
+            if ph:
+                art['img'] = '/assets/daily/%s/%s.jpg' % (cat, TODAY); art['img_by'] = 'commons'; art.update(img_credit=ph['credit'], img_page=ph['page'])
         json.dump(art, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('MADE', cat, art['title']); return
     print(cat, '오늘은 쉼 (쓸 만한 사건 없음)')

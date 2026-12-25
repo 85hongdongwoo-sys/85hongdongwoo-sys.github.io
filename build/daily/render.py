@@ -81,7 +81,7 @@ for a in ARTS:
             '<section class="card faq"><h2>자주 묻는 질문</h2>%s</section>'
             '<section class="card guide"><h2>원문 기사</h2><p class="note">이 글은 아래 기사들을 읽고 홍라이프 도구가 새로 정리한 글이에요. 자세한 내용은 원문에서 확인하세요.</p><ul class="dn-src">%s</ul>%s</section>') % (
         a['cat'], E(a['catname']), E(a['title']), E(a.get('summary', '')), kdate(a['date']), E(a['catname']),
-        pic(a), 'AI로 만든 그림이에요' if a.get('img') else '', E(a.get('what', '')), ''.join('<li>%s</li>' % E(p) for p in a.get('points', [])),
+        pic(a), ('AI로 만든 그림이에요' if a.get('img_by') == 'ai' else ('사진: <a href="%s" target="_blank" rel="noopener nofollow">%s</a> (기사 내용과 직접 관련 없는 참고 사진)' % (E(a.get('img_page', '')), E(a.get('img_credit', ''))) if a.get('img') else '')), E(a.get('what', '')), ''.join('<li>%s</li>' % E(p) for p in a.get('points', [])),
         E(a.get('forme', '')), ''.join('<a href="%s">%s</a>' % (E(l[1]), E(l[0])) for l in a.get('links', [])),
         ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(f.get('q', '')), E(f.get('a', ''))) for f in a.get('faq', [])),
         ''.join('<li><a href="%s" target="_blank" rel="noopener nofollow">%s</a>%s</li>' % (E(s['u']), E(s['t']), (' · ' + E(s['s'])) if s.get('s') else '') for s in a.get('sources', [])),
