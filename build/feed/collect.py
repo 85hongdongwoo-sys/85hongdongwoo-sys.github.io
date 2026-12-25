@@ -72,11 +72,25 @@ def norm(t):
     return re.sub(r'[^0-9A-Za-z가-힣]', '', t)[:40]
 
 
+def toks(t):
+    return set(re.findall(r'[가-힣A-Za-z]{2,}|\d{3,}', re.sub(r',(?=\d{3})', '', t)))
+
+
+def same_topic(a, b):
+    """뉴스 탭: 같은 사건을 여러 언론사가 쓴 기사는 하나만 (2026-12-26) — 큰 숫자(8901 등)가 같거나 단어가 많이 겹치면 같은 기사"""
+    ta, tb = toks(a), toks(b)
+    if any(len(w) >= 4 and w.isdigit() for w in ta & tb):
+        return True
+    return len(ta & tb) / max(1, len(ta | tb)) >= 0.4
+
+
 def merge(old, new, kind, today):
     seen, out = set(), []
     for x in new + old:          # 새것 먼저
         k = norm(x['t'])
         if not k or k in seen:
+            continue
+        if kind == 'news' and any(same_topic(x['t'], y['t']) for y in out):
             continue
         seen.add(k)
         x = dict(x)
