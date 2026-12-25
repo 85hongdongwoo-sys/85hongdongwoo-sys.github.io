@@ -1,0 +1,100 @@
+<!--meta {"title": "엑셀 중복 제거 방법 — 함수(UNIQUE)·메뉴·중복 개수 세기까지 한 번에 | 붙여 넣고 바로 확인", "desc": "엑셀 중복 제거는 데이터 탭 '중복된 항목 제거'가 가장 빠르고, 원본을 지키려면 UNIQUE 함수를 써요. 지우기 전에 어떤 줄이 사라질지, 중복 개수는 몇 개인지 글 안에서 바로 확인해 보세요.", "h1": "엑셀 중복 제거, <b>지우기 전에 확인하고</b> 깔끔하게 정리하기", "lead": "고객 명단, 주문 목록, 설문 응답을 모으다 보면 같은 이름이 두세 번씩 섞여 있죠. 메뉴로 한 번에 지울 수도 있고, 함수로 중복 없는 목록을 따로 뽑을 수도 있어요. 먼저 아래 칸에 목록을 붙여 넣고 몇 개가 겹치는지부터 보세요.", "tool": "/excel/duplicate.html", "tool_label": "중복 찾기 도구 열기 (붙여 넣기·엑셀 파일 검사)", "kw": "엑셀 중복 제거"} -->
+<section class="card guide">
+<h2>붙여 넣고 바로 보기: 중복 몇 개, 남는 목록은?</h2>
+<p>엑셀에서 한 열을 복사해 아래에 붙여 넣으세요. 한 줄이 값 하나예요. 붙여 넣은 내용은 이 화면 안에서만 계산하고 어디에도 보내지 않아요.</p>
+<div class="td-mini">
+<div class="f"><label for="xdIn">목록 (한 줄에 하나)</label>
+<textarea id="xdIn" rows="7" style="width:100%;box-sizing:border-box;font:inherit" placeholder="예:&#10;김민준&#10;이서연&#10;김민준">김민준
+이서연
+박도윤
+김민준
+최하은
+이서연&#32;
+김민준</textarea></div>
+<div class="f" style="margin-top:8px"><label for="xdView">보여 줄 결과</label><select id="xdView"><option value="uniq" selected>중복 없는 목록</option><option value="dup">겹친 값과 횟수</option><option value="once">한 번만 나온 값</option><option value="gone">지워질 줄</option></select></div>
+<div class="f" style="margin-top:8px"><label>비교 방법</label>
+<label style="display:block;font-weight:400"><input type="checkbox" id="xdTrim" checked> 앞뒤 공백 무시</label>
+<label style="display:block;font-weight:400"><input type="checkbox" id="xdCase"> 영문 대소문자 구분</label>
+<label style="display:block;font-weight:400"><input type="checkbox" id="xdBlank" checked> 빈 줄 빼기</label></div>
+<div id="xdOut" class="out" style="margin-top:12px">목록을 붙여 넣으면 여기에 결과가 나와요.</div>
+<p style="margin:8px 0 0"><button type="button" class="btn sm" id="xdCopy">결과 복사</button> <button type="button" class="btn sm ghost" id="xdClear">비우기</button></p>
+</div>
+<p class="note">예시의 ‘이서연 ’은 끝에 공백이 하나 붙어 있어요. ‘앞뒤 공백 무시’를 끄면 다른 사람으로 세는 걸 볼 수 있어요. 엑셀도 공백이 붙은 값은 다른 값으로 봐요.</p>
+</section>
+
+<section class="card guide">
+<h2>엑셀이 ‘같은 값’을 가려내는 기준</h2>
+<p>중복 제거가 생각대로 안 되는 이유는 대부분 눈에 안 보이는 차이 때문이에요. 엑셀은 칸에 든 글자를 하나하나 비교해서, 완전히 같아야 중복으로 봐요.</p>
+<ul>
+<li><b>공백 하나도 다른 글자예요.</b> 다른 프로그램에서 복사해 온 명단은 이름 뒤에 공백이 붙어 있는 일이 많아요. TRIM 함수로 먼저 다듬으면 해결돼요.</li>
+<li><b>영문 대소문자는 같다고 봐요.</b> ‘Apple’과 ‘apple’은 같은 값으로 처리돼요. 구분해야 한다면 메뉴 대신 EXACT 함수를 쓴 수식이 필요해요.</li>
+<li><b>여러 열을 고르면 ‘줄 전체’를 비교해요.</b> 이름과 전화번호 열을 함께 고르면 두 칸이 모두 같은 줄만 지워요. 동명이인을 남기고 싶을 때 이렇게 하세요.</li>
+<li><b>남는 건 위쪽에 먼저 나온 줄이에요.</b> 아래에서 다시 나온 줄이 지워지니, 최신 기록을 남기고 싶다면 날짜 내림차순으로 먼저 정렬하세요.</li>
+</ul>
+<p class="note">메뉴 위치와 UNIQUE 함수 쓰임은 마이크로소프트 지원 문서 ‘고유 값 필터링 또는 중복 값 제거’와 ‘UNIQUE 함수’를 기준으로 했어요.</p>
+</section>
+
+<section class="card guide">
+<h2>엑셀 중복 제거 방법 3가지, 언제 무엇을 쓸까</h2>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>방법</th><th>어떻게</th><th>원본</th><th>잘 맞는 경우</th></tr></thead><tbody>
+<tr><td><b>중복된 항목 제거</b> (메뉴)</td><td>범위 선택 → 데이터 탭 → 중복된 항목 제거 → 비교할 열 체크</td><td>바로 지워져요</td><td>한 번 정리하고 끝낼 명단</td></tr>
+<tr><td><b>UNIQUE 함수</b></td><td>빈 칸에 <code>=UNIQUE(A2:A100)</code></td><td>그대로 남아요</td><td>원본이 계속 늘어나는 목록, 드롭다운 항목</td></tr>
+<tr><td><b>COUNTIF로 표시만</b></td><td>옆 칸에 <code>=COUNTIF($A$2:$A$100,A2)&gt;1</code></td><td>그대로 남아요</td><td>무엇이 겹치는지 눈으로 먼저 확인할 때</td></tr>
+</tbody></table></div>
+<p>UNIQUE는 마이크로소프트 365와 엑셀 2021 이후 버전에 있는 함수예요. 그보다 오래된 엑셀이라면 메뉴를 쓰거나, 아래 ‘중복 제거 수식’ 도구가 만들어 주는 옛 버전용 수식을 쓰면 돼요.</p>
+<p><b>중복 제거 후 개수 세기</b>도 자주 찾으시죠. 고유한 값이 몇 개인지만 알고 싶다면 365·2021에서는 <code>=COUNTA(UNIQUE(A2:A100))</code>, 모든 버전에서는 <code>=SUMPRODUCT((A2:A100&lt;&gt;"")/COUNTIF(A2:A100,A2:A100&amp;""))</code>를 쓰면 돼요. 위 미니 도구 결과 첫 줄에도 같은 숫자가 나와요.</p>
+</section>
+
+<section class="card guide">
+<h2>중복 찾기 도구로 지우기 전에 확인하는 순서</h2>
+<ol>
+<li class="td-step"><b>엑셀에서 표를 복사해요.</b> 머리글 줄까지 함께 복사해도 돼요. 열 사이 칸 나눔이 그대로 따라와요.</li>
+<li class="td-step"><b>중복 찾기 도구의 ‘목록 붙여 넣고 바로 찾기’ 칸에 붙여 넣어요.</b> 엑셀·CSV 파일을 끌어다 놓아도 돼요. 파일은 내 기기 안에서만 읽어요.</li>
+<li class="td-step"><b>비교할 열 번호를 적어요.</b> 1,3처럼 적으면 1열과 3열이 모두 같은 줄만 중복으로 봐요. 비우면 줄 전체를 비교해요.</li>
+<li class="td-step"><b>‘두 번째부터 (지울 줄)’로 바꿔 지워질 줄을 확인해요.</b> 남길 줄이 잘못 잡혔다면 엑셀에서 정렬 순서를 바꾼 뒤 다시 붙여 넣으세요.</li>
+<li class="td-step"><b>‘엑셀로 받기’를 눌러요.</b> 원본 옆에 상태·나온 횟수 열이 붙고 중복 줄이 색칠된 파일과, 중복 없는 목록 시트를 함께 받을 수 있어요.</li>
+</ol>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>중복된 항목 제거를 했는데 되돌릴 수 있나요?</summary><p>바로 Ctrl+Z를 누르면 되돌아가요. 저장하고 파일을 닫은 뒤에는 되돌리기 어려우니, 지우기 전에 시트를 복사해 두는 습관이 안전해요.</p></details>
+<details><summary>엑셀 중복 제거 함수를 썼더니 #SPILL! 오류가 나요.</summary><p>UNIQUE 결과는 아래 칸으로 펼쳐지는데, 그 자리에 이미 값이 있으면 이 오류가 나요. 수식 아래쪽 칸을 비워 두세요. 표(Ctrl+T) 안에서는 펼쳐지지 않으니 표 바깥에 넣으세요.</p></details>
+<details><summary>엑셀 중복 제거 단축키가 있나요?</summary><p>따로 정해진 한 번 누르기 단축키는 없어요. 대신 Alt 키를 누르면 리본 메뉴마다 글자가 떠서, 그 글자를 차례로 누르면 마우스 없이 데이터 탭의 중복된 항목 제거까지 갈 수 있어요.</p></details>
+<details><summary>두 시트를 비교해서 겹치는 사람만 찾고 싶어요.</summary><p><code>=COUNTIF(시트2!$A:$A,A2)&gt;0</code>을 옆 칸에 넣으면 시트2에도 있는 이름에 TRUE가 떠요. 필터로 TRUE만 골라 보면 돼요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/excel/unique.html"><b>중복 제거 수식 (UNIQUE)</b><span>정렬·빈칸 제외·옛 엑셀용 수식까지</span></a></li>
+<li><a href="/excel/countif.html"><b>COUNTIF·COUNTIFS 수식 만들기</b><span>조건에 맞는 칸 개수 세기</span></a></li>
+<li><a href="/excel/conditional-format.html"><b>조건부 서식 규칙 만들기</b><span>원하는 조건의 행에 색칠</span></a></li>
+<li><a href="/excel/filter.html"><b>필터 수식 만들기 (FILTER)</b><span>조건에 맞는 줄만 따로 뽑기</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var I=document.getElementById("xdIn"),V=document.getElementById("xdView"),T=document.getElementById("xdTrim"),C=document.getElementById("xdCase"),B=document.getElementById("xdBlank"),O=document.getElementById("xdOut"),txt="";
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function show(s){return s===""?"(빈 줄)":esc(s)}
+function go(){var raw=I.value.replace(/\r/g,"").split("\n");if(raw.length&&raw[raw.length-1]==="")raw.pop();
+ var rows=[];raw.forEach(function(r,i){var v=T.checked?r.trim():r;if(B.checked&&v.trim()==="")return;rows.push({v:v,n:i+1})});
+ if(!rows.length){O.textContent="목록을 붙여 넣으면 여기에 결과가 나와요.";txt="";return}
+ var cnt={},first={},order=[];rows.forEach(function(r){var k=C.checked?r.v:r.v.toLowerCase();if(!(k in cnt)){cnt[k]=0;first[k]=r.v;order.push(k)}cnt[k]++});
+ var dupKeys=order.filter(function(k){return cnt[k]>1}),gone=rows.length-order.length,list=[],head;
+ head="<b>전체 "+rows.length+"줄 · 고유한 값 "+order.length+"개 · 지워질 줄 "+gone+"개</b>";
+ if(V.value==="uniq"){list=order.map(function(k){return first[k]})}
+ else if(V.value==="dup"){list=dupKeys.map(function(k){return first[k]+"\t"+cnt[k]+"번"})}
+ else if(V.value==="once"){list=order.filter(function(k){return cnt[k]===1}).map(function(k){return first[k]})}
+ else{var seen={};rows.forEach(function(r){var k=C.checked?r.v:r.v.toLowerCase();if(seen[k])list.push(r.n+"번째 줄\t"+r.v);seen[k]=1})}
+ txt=list.join("\n");
+ var body=list.length?'<ol style="margin:8px 0 0;padding-left:22px;max-height:240px;overflow:auto">'+list.map(function(s){var p=s.split("\t");return"<li>"+show(p[0])+(p[1]!=null?' <span style="color:var(--muted)">— '+show(p[1])+"</span>":"")+"</li>"}).join("")+"</ol>":'<p style="margin:8px 0 0">해당하는 값이 없어요.</p>';
+ O.innerHTML=head+body}
+[I,V,T,C,B].forEach(function(e){e.addEventListener("input",go);e.addEventListener("change",go)});
+document.getElementById("xdClear").onclick=function(){I.value="";go();I.focus()};
+document.getElementById("xdCopy").onclick=function(){var b=this;if(!txt){b.textContent="복사할 결과가 없어요";setTimeout(function(){b.textContent="결과 복사"},1500);return}
+ var ok=function(){b.textContent="복사했어요";setTimeout(function(){b.textContent="결과 복사"},1500)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fb();ok()})}else{fb();ok()}
+ function fb(){var t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove()}};
+go();
+})();
+</script>

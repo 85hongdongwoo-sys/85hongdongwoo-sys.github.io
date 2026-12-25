@@ -1,0 +1,108 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① ㉥ 추파",
+   "max": 20
+  },
+  {
+   "name": "② ㉧ 편모슬하",
+   "max": 20
+  },
+  {
+   "name": "③ ㉢ 불사이군",
+   "max": 20
+  },
+  {
+   "name": "④ ㉡ 독수공방",
+   "max": 20
+  },
+  {
+   "name": "⑤ ㉠ 금석맹약",
+   "max": 20
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① ㉥ 추파",
+   "pts": 20,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉥"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② ㉧ 편모슬하",
+   "pts": 20,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉧"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ ㉢ 불사이군",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉢",
+    "충신은 불사이군, 열녀는 불경이부"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ ㉡ 독수공방",
+   "pts": 20,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉡"
+   ],
+   "id": "k4"
+  },
+  {
+   "rub": 4,
+   "label": "⑤ ㉠ 금석맹약",
+   "pts": 20,
+   "marker": [
+    "⑤"
+   ],
+   "kind": "text",
+   "keys": [
+    "㉠"
+   ],
+   "id": "k5"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① ㉥\n② ㉧\n③ ㉢\n④ ㉡\n⑤ ㉠"
+  }
+ ]
+}

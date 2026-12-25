@@ -1,0 +1,78 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 만남의 공간",
+   "max": 40
+  },
+  {
+   "name": "② 관계 발전의 공간",
+   "max": 30
+  },
+  {
+   "name": "③ 이별 통보의 공간",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 만남의 공간",
+   "pts": 40,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "소광통교"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 관계 발전의 공간",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "방",
+    "방(집)",
+    "방집"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 이별 통보의 공간",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "선방",
+    "선방(절)",
+    "선방절"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 소광통교\n② 방\n③ 선방"
+  }
+ ]
+}

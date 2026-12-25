@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>집중시계</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="widget.css"></head>
+<body><div id="card" class="card drag">
+<div class="top"><span class="chip" id="mode">집중</span><span class="task" id="task"></span>
+<span class="acts"><button id="bSet" title="기록·설정" aria-label="기록·설정">⚙</button><button id="bHide" title="숨기기" aria-label="숨기기">–</button></span></div>
+<div class="mid"><div class="big" id="big">25:00</div><div class="ctl"><button id="bRun" class="run" title="시작/멈춤 (Ctrl+Alt+P)" aria-label="시작">▶</button><button id="bSkip" title="다음으로 건너뛰기" aria-label="건너뛰기">⏭</button><button id="bReset" title="처음부터" aria-label="처음부터">↺</button></div></div>
+<div class="track"><i id="bar"></i></div>
+<div class="bot"><span id="today">오늘 0회 · 0분</span><span id="dots"></span></div>
+</div>
+<script src="common.js"></script><script src="sound.js"></script><script src="widget.js"></script></body></html>

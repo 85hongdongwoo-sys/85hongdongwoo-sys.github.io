@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "㉠ 정답",
+   "max": 50
+  },
+  {
+   "name": "㉡ 정답",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "㉠ 정답",
+   "pts": 50,
+   "marker": [
+    "㉠"
+   ],
+   "kind": "text",
+   "keys": [
+    "압축 응력"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "㉡ 정답",
+   "pts": 50,
+   "marker": [
+    "㉡"
+   ],
+   "kind": "text",
+   "keys": [
+    "열팽창 계수"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "㉠: 압축 응력\n㉡: 열팽창 계수\n(근거) 콘크리트는 압축하는 외력에 의한 압축 응력이 크지만 인장 응력은 약하므로, 인장 응력이 크고 열팽창 계수가 비슷한 철근을 함께 쓴다."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 추가 조건",
+   "max": 50
+  },
+  {
+   "name": "② 차이의 측면",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 추가 조건",
+   "pts": 50,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "동치 조건"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 차이의 측면",
+   "pts": 50,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "정도",
+    "정도(강도·가능성)",
+    "정도강도·가능성"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 동치 조건\n② 정도"
+  }
+ ]
+}

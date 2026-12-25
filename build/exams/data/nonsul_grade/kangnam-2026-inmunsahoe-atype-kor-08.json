@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 낙조식",
+   "max": 35
+  },
+  {
+   "name": "② 창조식",
+   "max": 30
+  },
+  {
+   "name": "③ 수문 명칭",
+   "max": 35
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 낙조식",
+   "pts": 35,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "낙조식"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 창조식",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "창조식"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 수문 명칭",
+   "pts": 35,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "발전"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 낙조식\n② 창조식\n③ 발전"
+  }
+ ]
+}

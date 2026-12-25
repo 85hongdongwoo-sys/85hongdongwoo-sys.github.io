@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>칼퇴시계</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="widget.css"></head>
+<body><div id="card" class="card drag">
+  <div class="top"><b id="lbl">퇴근까지</b><span id="badge"></span>
+    <span class="acts"><button id="bSet" title="설정" aria-label="설정">⚙</button><button id="bTop" title="항상 위" aria-label="항상 위">📌</button><button id="bHide" title="숨기기 (화면 오른쪽 아래 ^ 숨겨진 아이콘에서 다시 열어요)" aria-label="숨기기">–</button></span></div>
+  <div class="big" id="big">00:00:00</div>
+  <div class="track"><i id="bar"></i></div>
+  <div class="bot"><span id="at">퇴근 –</span><span id="pct"></span></div>
+</div>
+<script src="common.js"></script><script src="calc.js"></script><script src="widget.js"></script></body></html>

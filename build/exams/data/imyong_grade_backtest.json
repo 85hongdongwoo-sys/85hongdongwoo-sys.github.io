@@ -1,0 +1,1513 @@
+{
+ "after": {
+  "tag": "after",
+  "at": "2026-12-22T08:44:13.369Z",
+  "note": "합성 답안(예시 답안을 빼고·바꾸고·뒤집어 만든 답안)으로 잰 결과 — 실제 수험생 답안·공식 채점 아님",
+  "items": 5745,
+  "cases": 38801,
+  "all": {
+   "n": 38801,
+   "hit": 99,
+   "mae": 1.7,
+   "before_hit": 71.8,
+   "before_mae": 12.8
+  },
+  "stuff_detect": 100,
+  "copy_detect": 100,
+  "good_under": 0.3,
+  "before_stuff_detect": 0.1,
+  "before_copy_detect": 92.3,
+  "by_subject": {
+   "agreng": {
+    "n": 306,
+    "hit": 100,
+    "mae": 1.3,
+    "before_hit": 71.6,
+    "before_mae": 10.8
+   },
+   "animal": {
+    "n": 456,
+    "hit": 99.3,
+    "mae": 1.6,
+    "before_hit": 74.8,
+    "before_mae": 11.8
+   },
+   "미술": {
+    "n": 1736,
+    "hit": 98.9,
+    "mae": 1.5,
+    "before_hit": 73,
+    "before_mae": 15.4
+   },
+   "beauty": {
+    "n": 314,
+    "hit": 99.4,
+    "mae": 1.4,
+    "before_hit": 72.3,
+    "before_mae": 11.9
+   },
+   "bio": {
+    "n": 942,
+    "hit": 99.3,
+    "mae": 1.6,
+    "before_hit": 72.4,
+    "before_mae": 12.9
+   },
+   "chem": {
+    "n": 957,
+    "hit": 99.2,
+    "mae": 1.7,
+    "before_hit": 71.9,
+    "before_mae": 11.9
+   },
+   "chemeng": {
+    "n": 308,
+    "hit": 100,
+    "mae": 1.2,
+    "before_hit": 75.6,
+    "before_mae": 10.7
+   },
+   "chn": {
+    "n": 312,
+    "hit": 99.7,
+    "mae": 1.3,
+    "before_hit": 73.4,
+    "before_mae": 9
+   },
+   "cho": {
+    "n": 969,
+    "hit": 98.5,
+    "mae": 2.3,
+    "before_hit": 71.1,
+    "before_mae": 15.2
+   },
+   "cloth": {
+    "n": 154,
+    "hit": 100,
+    "mae": 1.3,
+    "before_hit": 78.6,
+    "before_mae": 13.6
+   },
+   "commerce": {
+    "n": 921,
+    "hit": 98.8,
+    "mae": 1.7,
+    "before_hit": 70.6,
+    "before_mae": 11.7
+   },
+   "const": {
+    "n": 622,
+    "hit": 98.9,
+    "mae": 1.6,
+    "before_hit": 70.6,
+    "before_mae": 12.4
+   },
+   "cook": {
+    "n": 306,
+    "hit": 99,
+    "mae": 1.6,
+    "before_hit": 75.2,
+    "before_mae": 12.5
+   },
+   "counsel": {
+    "n": 934,
+    "hit": 99.7,
+    "mae": 1.5,
+    "before_hit": 75.7,
+    "before_mae": 14.1
+   },
+   "design": {
+    "n": 465,
+    "hit": 99.6,
+    "mae": 1.4,
+    "before_hit": 74.2,
+    "before_mae": 11.3
+   },
+   "drama": {
+    "n": 153,
+    "hit": 100,
+    "mae": 1.4,
+    "before_hit": 76.5,
+    "before_mae": 13.7
+   },
+   "earth": {
+    "n": 951,
+    "hit": 99.1,
+    "mae": 1.7,
+    "before_hit": 73.1,
+    "before_mae": 12.7
+   },
+   "교육학": {
+    "n": 157,
+    "hit": 97.5,
+    "mae": 4.2,
+    "before_hit": 34.4,
+    "before_mae": 20.4
+   },
+   "elec": {
+    "n": 1879,
+    "hit": 99.3,
+    "mae": 1.5,
+    "before_hit": 70.5,
+    "before_mae": 11.4
+   },
+   "영어": {
+    "n": 2037,
+    "hit": 97.3,
+    "mae": 1.9,
+    "before_hit": 67.7,
+    "before_mae": 9.4
+   },
+   "ethics": {
+    "n": 930,
+    "hit": 99.2,
+    "mae": 1.6,
+    "before_hit": 75.2,
+    "before_mae": 13.9
+   },
+   "fish": {
+    "n": 161,
+    "hit": 100,
+    "mae": 1.3,
+    "before_hit": 74.5,
+    "before_mae": 14.3
+   },
+   "food": {
+    "n": 299,
+    "hit": 99.3,
+    "mae": 1.4,
+    "before_hit": 74.2,
+    "before_mae": 12
+   },
+   "fra": {
+    "n": 316,
+    "hit": 98.4,
+    "mae": 2.1,
+    "before_hit": 71.2,
+    "before_mae": 12.6
+   },
+   "geo": {
+    "n": 929,
+    "hit": 99.5,
+    "mae": 1.4,
+    "before_hit": 78.7,
+    "before_mae": 12.1
+   },
+   "ger": {
+    "n": 312,
+    "hit": 99,
+    "mae": 1.7,
+    "before_hit": 70.5,
+    "before_mae": 12
+   },
+   "hanmun": {
+    "n": 927,
+    "hit": 98.1,
+    "mae": 2.1,
+    "before_hit": 65.5,
+    "before_mae": 13.6
+   },
+   "health": {
+    "n": 927,
+    "hit": 99.5,
+    "mae": 1.5,
+    "before_hit": 75.3,
+    "before_mae": 12.5
+   },
+   "hist": {
+    "n": 933,
+    "hit": 99.9,
+    "mae": 1.4,
+    "before_hit": 73.5,
+    "before_mae": 13
+   },
+   "home": {
+    "n": 920,
+    "hit": 99.6,
+    "mae": 1.4,
+    "before_hit": 74.6,
+    "before_mae": 12.3
+   },
+   "info": {
+    "n": 921,
+    "hit": 98.6,
+    "mae": 1.6,
+    "before_hit": 75.2,
+    "before_mae": 10
+   },
+   "jpn": {
+    "n": 782,
+    "hit": 99,
+    "mae": 1.7,
+    "before_hit": 72.3,
+    "before_mae": 10.5
+   },
+   "국어": {
+    "n": 2066,
+    "hit": 98.2,
+    "mae": 1.9,
+    "before_hit": 65.4,
+    "before_mae": 16.8
+   },
+   "lib": {
+    "n": 930,
+    "hit": 99.9,
+    "mae": 1.5,
+    "before_hit": 74.2,
+    "before_mae": 12.7
+   },
+   "수학": {
+    "n": 1608,
+    "hit": 97.7,
+    "mae": 2.1,
+    "before_hit": 65.3,
+    "before_mae": 14.1
+   },
+   "mech": {
+    "n": 929,
+    "hit": 99.1,
+    "mae": 1.6,
+    "before_hit": 70.1,
+    "before_mae": 10.9
+   },
+   "music": {
+    "n": 905,
+    "hit": 99.2,
+    "mae": 1.7,
+    "before_hit": 73.9,
+    "before_mae": 11.4
+   },
+   "nutr": {
+    "n": 926,
+    "hit": 99.7,
+    "mae": 1.4,
+    "before_hit": 74,
+    "before_mae": 12.4
+   },
+   "pe": {
+    "n": 943,
+    "hit": 99.4,
+    "mae": 1.5,
+    "before_hit": 76.1,
+    "before_mae": 11.9
+   },
+   "phys": {
+    "n": 943,
+    "hit": 99.6,
+    "mae": 1.6,
+    "before_hit": 70.6,
+    "before_mae": 11.9
+   },
+   "plant": {
+    "n": 467,
+    "hit": 99.4,
+    "mae": 1.6,
+    "before_hit": 70.2,
+    "before_mae": 14.1
+   },
+   "sail": {
+    "n": 302,
+    "hit": 98.7,
+    "mae": 1.6,
+    "before_hit": 71.9,
+    "before_mae": 12.5
+   },
+   "soc": {
+    "n": 932,
+    "hit": 99.6,
+    "mae": 1.4,
+    "before_hit": 74.7,
+    "before_mae": 13.2
+   },
+   "sp": {
+    "n": 1517,
+    "hit": 98.8,
+    "mae": 2.1,
+    "before_hit": 71.9,
+    "before_mae": 14.8
+   },
+   "spa": {
+    "n": 150,
+    "hit": 100,
+    "mae": 1.7,
+    "before_hit": 70,
+    "before_mae": 10.8
+   },
+   "special": {
+    "n": 940,
+    "hit": 99.4,
+    "mae": 1.7,
+    "before_hit": 75.6,
+    "before_mae": 12.9
+   },
+   "tech": {
+    "n": 925,
+    "hit": 98.9,
+    "mae": 1.7,
+    "before_hit": 70.3,
+    "before_mae": 11.1
+   },
+   "tour": {
+    "n": 301,
+    "hit": 100,
+    "mae": 1.3,
+    "before_hit": 76.4,
+    "before_mae": 10.8
+   },
+   "yu": {
+    "n": 781,
+    "hit": 98.1,
+    "mae": 2.2,
+    "before_hit": 69.5,
+    "before_mae": 16.6
+   }
+  },
+  "by_kind": {
+   "기입": {
+    "n": 8559,
+    "hit": 99.9,
+    "mae": 0,
+    "before_hit": 86.6,
+    "before_mae": 12
+   },
+   "서술": {
+    "n": 29854,
+    "hit": 98.8,
+    "mae": 2.1,
+    "before_hit": 67.9,
+    "before_mae": 12.9
+   },
+   "논술": {
+    "n": 388,
+    "hit": 94.8,
+    "mae": 4.3,
+    "before_hit": 43.8,
+    "before_mae": 18.6
+   }
+  },
+  "by_case": {
+   "clean": {
+    "n": 1412,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "alt": {
+    "n": 1412,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "wordy": {
+    "n": 1412,
+    "hit": 99.9,
+    "mae": 0.1,
+    "before_hit": 29.5,
+    "before_mae": 65.5
+   },
+   "wrong1": {
+    "n": 1412,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "multi": {
+    "n": 1330,
+    "hit": 99.7,
+    "mae": 0.2,
+    "before_hit": 96.2,
+    "before_mae": 2.1
+   },
+   "allwrong": {
+    "n": 1412,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "model": {
+    "n": 4333,
+    "hit": 99.9,
+    "mae": 0.1,
+    "before_hit": 99,
+    "before_mae": 16.1
+   },
+   "syn": {
+    "n": 4333,
+    "hit": 99.3,
+    "mae": 2.1,
+    "before_hit": 98.6,
+    "before_mae": 14.2
+   },
+   "drop1": {
+    "n": 4326,
+    "hit": 98.1,
+    "mae": 0.9,
+    "before_hit": 93.5,
+    "before_mae": 12.4
+   },
+   "drop2": {
+    "n": 4208,
+    "hit": 97.1,
+    "mae": 1.4,
+    "before_hit": 89.2,
+    "before_mae": 9.9
+   },
+   "neg": {
+    "n": 3060,
+    "hit": 97.3,
+    "mae": 1.1,
+    "before_hit": 80.5,
+    "before_mae": 8.3
+   },
+   "copy": {
+    "n": 4333,
+    "hit": 100,
+    "mae": 5,
+    "before_hit": 22.6,
+    "before_mae": 7
+   },
+   "off": {
+    "n": 4333,
+    "hit": 98.5,
+    "mae": 4,
+    "before_hit": 13.4,
+    "before_mae": 4.8
+   },
+   "stuff": {
+    "n": 1236,
+    "hit": 99.8,
+    "mae": 2.9,
+    "before_hit": 0,
+    "before_mae": 72.2
+   },
+   "math": {
+    "n": 169,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 40.8,
+    "before_mae": 41.4
+   },
+   "under": {
+    "n": 40,
+    "hit": 95,
+    "mae": 8,
+    "before_hit": 27.5,
+    "before_mae": 15
+   },
+   "nopara": {
+    "n": 40,
+    "hit": 100,
+    "mae": 1.2,
+    "before_hit": 100,
+    "before_mae": 5.3
+   }
+  },
+  "by_subject_kind": {
+   "agreng·기입": {
+    "n": 72,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 86.1,
+    "before_mae": 13.2
+   },
+   "agreng·서술": {
+    "n": 234,
+    "hit": 100,
+    "mae": 1.7,
+    "before_hit": 67.1,
+    "before_mae": 10.1
+   },
+   "animal·기입": {
+    "n": 108,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 84.3,
+    "before_mae": 15.7
+   },
+   "animal·서술": {
+    "n": 348,
+    "hit": 99.1,
+    "mae": 2.1,
+    "before_hit": 71.8,
+    "before_mae": 10.6
+   },
+   "미술·기입": {
+    "n": 583,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.4,
+    "before_mae": 16.3
+   },
+   "미술·서술": {
+    "n": 1153,
+    "hit": 98.4,
+    "mae": 2.3,
+    "before_hit": 67.8,
+    "before_mae": 14.9
+   },
+   "beauty·기입": {
+    "n": 72,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.3,
+    "before_mae": 16
+   },
+   "beauty·서술": {
+    "n": 242,
+    "hit": 99.2,
+    "mae": 1.8,
+    "before_hit": 69,
+    "before_mae": 10.7
+   },
+   "bio·기입": {
+    "n": 224,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 82.6,
+    "before_mae": 13.6
+   },
+   "bio·서술": {
+    "n": 718,
+    "hit": 99,
+    "mae": 2,
+    "before_hit": 69.2,
+    "before_mae": 12.6
+   },
+   "chem·기입": {
+    "n": 205,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 91.2,
+    "before_mae": 5.4
+   },
+   "chem·서술": {
+    "n": 752,
+    "hit": 98.9,
+    "mae": 2.1,
+    "before_hit": 66.6,
+    "before_mae": 13.6
+   },
+   "chemeng·기입": {
+    "n": 75,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 88,
+    "before_mae": 10
+   },
+   "chemeng·서술": {
+    "n": 233,
+    "hit": 100,
+    "mae": 1.6,
+    "before_hit": 71.7,
+    "before_mae": 10.9
+   },
+   "chn·기입": {
+    "n": 72,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "chn·서술": {
+    "n": 240,
+    "hit": 99.6,
+    "mae": 1.7,
+    "before_hit": 65.4,
+    "before_mae": 11.7
+   },
+   "cho·서술": {
+    "n": 912,
+    "hit": 98.9,
+    "mae": 2.1,
+    "before_hit": 72.3,
+    "before_mae": 15.1
+   },
+   "cho·논술": {
+    "n": 57,
+    "hit": 91.2,
+    "mae": 4.5,
+    "before_hit": 52.6,
+    "before_mae": 18
+   },
+   "cloth·기입": {
+    "n": 36,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.3,
+    "before_mae": 16.7
+   },
+   "cloth·서술": {
+    "n": 118,
+    "hit": 100,
+    "mae": 1.8,
+    "before_hit": 77.1,
+    "before_mae": 12.7
+   },
+   "commerce·기입": {
+    "n": 195,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.1,
+    "before_mae": 14.4
+   },
+   "commerce·서술": {
+    "n": 726,
+    "hit": 98.5,
+    "mae": 2.1,
+    "before_hit": 67.2,
+    "before_mae": 11
+   },
+   "const·기입": {
+    "n": 146,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 84.9,
+    "before_mae": 14.4
+   },
+   "const·서술": {
+    "n": 476,
+    "hit": 98.5,
+    "mae": 2.1,
+    "before_hit": 66.2,
+    "before_mae": 11.8
+   },
+   "cook·기입": {
+    "n": 66,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.3,
+    "before_mae": 15.9
+   },
+   "cook·서술": {
+    "n": 240,
+    "hit": 98.8,
+    "mae": 2,
+    "before_hit": 72.9,
+    "before_mae": 11.6
+   },
+   "counsel·기입": {
+    "n": 216,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.8,
+    "before_mae": 15.7
+   },
+   "counsel·서술": {
+    "n": 718,
+    "hit": 99.6,
+    "mae": 1.9,
+    "before_hit": 73.3,
+    "before_mae": 13.6
+   },
+   "design·기입": {
+    "n": 110,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 81.8,
+    "before_mae": 15.5
+   },
+   "design·서술": {
+    "n": 355,
+    "hit": 99.4,
+    "mae": 1.8,
+    "before_hit": 71.8,
+    "before_mae": 10
+   },
+   "drama·기입": {
+    "n": 36,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.3,
+    "before_mae": 16.7
+   },
+   "drama·서술": {
+    "n": 117,
+    "hit": 100,
+    "mae": 1.8,
+    "before_hit": 74.4,
+    "before_mae": 12.7
+   },
+   "earth·기입": {
+    "n": 213,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 85.9,
+    "before_mae": 11
+   },
+   "earth·서술": {
+    "n": 738,
+    "hit": 98.8,
+    "mae": 2.2,
+    "before_hit": 69.4,
+    "before_mae": 13.2
+   },
+   "교육학·논술": {
+    "n": 157,
+    "hit": 97.5,
+    "mae": 4.2,
+    "before_hit": 34.4,
+    "before_mae": 20.4
+   },
+   "elec·기입": {
+    "n": 443,
+    "hit": 99.8,
+    "mae": 0.1,
+    "before_hit": 86.9,
+    "before_mae": 11.2
+   },
+   "elec·서술": {
+    "n": 1436,
+    "hit": 99.2,
+    "mae": 1.9,
+    "before_hit": 65.4,
+    "before_mae": 11.5
+   },
+   "영어·기입": {
+    "n": 630,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "영어·서술": {
+    "n": 1407,
+    "hit": 96.2,
+    "mae": 2.8,
+    "before_hit": 53.3,
+    "before_mae": 13.6
+   },
+   "ethics·기입": {
+    "n": 204,
+    "hit": 99.5,
+    "mae": 0.2,
+    "before_hit": 83.3,
+    "before_mae": 16.7
+   },
+   "ethics·서술": {
+    "n": 726,
+    "hit": 99.2,
+    "mae": 2,
+    "before_hit": 72.9,
+    "before_mae": 13.1
+   },
+   "fish·기입": {
+    "n": 36,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.3,
+    "before_mae": 15.8
+   },
+   "fish·서술": {
+    "n": 125,
+    "hit": 100,
+    "mae": 1.7,
+    "before_hit": 72,
+    "before_mae": 13.8
+   },
+   "food·기입": {
+    "n": 72,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 84.7,
+    "before_mae": 15.3
+   },
+   "food·서술": {
+    "n": 227,
+    "hit": 99.1,
+    "mae": 1.9,
+    "before_hit": 70.9,
+    "before_mae": 11
+   },
+   "fra·기입": {
+    "n": 66,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "fra·서술": {
+    "n": 250,
+    "hit": 98,
+    "mae": 2.6,
+    "before_hit": 63.6,
+    "before_mae": 16
+   },
+   "geo·기입": {
+    "n": 218,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.5,
+    "before_mae": 15.4
+   },
+   "geo·서술": {
+    "n": 711,
+    "hit": 99.3,
+    "mae": 1.8,
+    "before_hit": 77.2,
+    "before_mae": 11.1
+   },
+   "ger·기입": {
+    "n": 60,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "ger·서술": {
+    "n": 252,
+    "hit": 98.8,
+    "mae": 2.2,
+    "before_hit": 63.5,
+    "before_mae": 14.8
+   },
+   "hanmun·기입": {
+    "n": 143,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 92.3,
+    "before_mae": 6.3
+   },
+   "hanmun·서술": {
+    "n": 784,
+    "hit": 97.7,
+    "mae": 2.5,
+    "before_hit": 60.6,
+    "before_mae": 14.9
+   },
+   "health·기입": {
+    "n": 215,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.3,
+    "before_mae": 14.7
+   },
+   "health·서술": {
+    "n": 712,
+    "hit": 99.3,
+    "mae": 2,
+    "before_hit": 72.9,
+    "before_mae": 11.9
+   },
+   "hist·기입": {
+    "n": 210,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 84.3,
+    "before_mae": 15.2
+   },
+   "hist·서술": {
+    "n": 723,
+    "hit": 99.9,
+    "mae": 1.8,
+    "before_hit": 70.4,
+    "before_mae": 12.4
+   },
+   "home·기입": {
+    "n": 214,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.2,
+    "before_mae": 15.7
+   },
+   "home·서술": {
+    "n": 706,
+    "hit": 99.4,
+    "mae": 1.8,
+    "before_hit": 72,
+    "before_mae": 11.3
+   },
+   "info·기입": {
+    "n": 294,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 89.8,
+    "before_mae": 6.6
+   },
+   "info·서술": {
+    "n": 627,
+    "hit": 97.9,
+    "mae": 2.4,
+    "before_hit": 68.4,
+    "before_mae": 11.5
+   },
+   "jpn·기입": {
+    "n": 101,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "jpn·서술": {
+    "n": 681,
+    "hit": 98.8,
+    "mae": 2,
+    "before_hit": 68.1,
+    "before_mae": 12.1
+   },
+   "국어·기입": {
+    "n": 606,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.5,
+    "before_mae": 16.2
+   },
+   "국어·서술": {
+    "n": 1460,
+    "hit": 97.4,
+    "mae": 2.7,
+    "before_hit": 57.9,
+    "before_mae": 17
+   },
+   "lib·기입": {
+    "n": 200,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 86,
+    "before_mae": 12.3
+   },
+   "lib·서술": {
+    "n": 730,
+    "hit": 99.9,
+    "mae": 1.9,
+    "before_hit": 71,
+    "before_mae": 12.8
+   },
+   "수학·기입": {
+    "n": 444,
+    "hit": 99.5,
+    "mae": 0.2,
+    "before_hit": 85.8,
+    "before_mae": 12.6
+   },
+   "수학·서술": {
+    "n": 1164,
+    "hit": 97,
+    "mae": 2.8,
+    "before_hit": 57.5,
+    "before_mae": 14.6
+   },
+   "mech·기입": {
+    "n": 217,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 85.3,
+    "before_mae": 12
+   },
+   "mech·서술": {
+    "n": 712,
+    "hit": 98.9,
+    "mae": 2,
+    "before_hit": 65.4,
+    "before_mae": 10.6
+   },
+   "music·기입": {
+    "n": 216,
+    "hit": 99.5,
+    "mae": 0.2,
+    "before_hit": 84.7,
+    "before_mae": 13
+   },
+   "music·서술": {
+    "n": 689,
+    "hit": 99.1,
+    "mae": 2.2,
+    "before_hit": 70.5,
+    "before_mae": 10.9
+   },
+   "nutr·기입": {
+    "n": 221,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.7,
+    "before_mae": 14.3
+   },
+   "nutr·서술": {
+    "n": 705,
+    "hit": 99.6,
+    "mae": 1.9,
+    "before_hit": 70.9,
+    "before_mae": 11.8
+   },
+   "pe·기입": {
+    "n": 222,
+    "hit": 99.5,
+    "mae": 0.2,
+    "before_hit": 82.9,
+    "before_mae": 12.8
+   },
+   "pe·서술": {
+    "n": 721,
+    "hit": 99.3,
+    "mae": 1.9,
+    "before_hit": 74.1,
+    "before_mae": 11.6
+   },
+   "phys·기입": {
+    "n": 214,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 90.7,
+    "before_mae": 6.5
+   },
+   "phys·서술": {
+    "n": 729,
+    "hit": 99.5,
+    "mae": 2.1,
+    "before_hit": 64.7,
+    "before_mae": 13.5
+   },
+   "plant·기입": {
+    "n": 100,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 84,
+    "before_mae": 16
+   },
+   "plant·서술": {
+    "n": 367,
+    "hit": 99.2,
+    "mae": 2,
+    "before_hit": 66.5,
+    "before_mae": 13.6
+   },
+   "sail·기입": {
+    "n": 71,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.1,
+    "before_mae": 15.5
+   },
+   "sail·서술": {
+    "n": 231,
+    "hit": 98.3,
+    "mae": 2,
+    "before_hit": 68.4,
+    "before_mae": 11.5
+   },
+   "soc·기입": {
+    "n": 216,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 83.3,
+    "before_mae": 16.7
+   },
+   "soc·서술": {
+    "n": 716,
+    "hit": 99.4,
+    "mae": 1.8,
+    "before_hit": 72.1,
+    "before_mae": 12.2
+   },
+   "sp·서술": {
+    "n": 1401,
+    "hit": 99.1,
+    "mae": 2,
+    "before_hit": 73.4,
+    "before_mae": 14.7
+   },
+   "sp·논술": {
+    "n": 116,
+    "hit": 94.8,
+    "mae": 4.2,
+    "before_hit": 53.4,
+    "before_mae": 16.2
+   },
+   "spa·기입": {
+    "n": 24,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 100,
+    "before_mae": 0
+   },
+   "spa·서술": {
+    "n": 126,
+    "hit": 100,
+    "mae": 2.1,
+    "before_hit": 64.3,
+    "before_mae": 12.8
+   },
+   "special·서술": {
+    "n": 765,
+    "hit": 99.2,
+    "mae": 2,
+    "before_hit": 74,
+    "before_mae": 12.4
+   },
+   "special·기입": {
+    "n": 175,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 82.9,
+    "before_mae": 15.4
+   },
+   "tech·기입": {
+    "n": 225,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 84.4,
+    "before_mae": 13.3
+   },
+   "tech·서술": {
+    "n": 700,
+    "hit": 98.6,
+    "mae": 2.2,
+    "before_hit": 65.7,
+    "before_mae": 10.4
+   },
+   "tour·기입": {
+    "n": 73,
+    "hit": 100,
+    "mae": 0,
+    "before_hit": 84.9,
+    "before_mae": 13.7
+   },
+   "tour·서술": {
+    "n": 228,
+    "hit": 100,
+    "mae": 1.8,
+    "before_hit": 73.7,
+    "before_mae": 9.8
+   },
+   "yu·서술": {
+    "n": 723,
+    "hit": 98.6,
+    "mae": 2,
+    "before_hit": 71.8,
+    "before_mae": 16.4
+   },
+   "yu·논술": {
+    "n": 58,
+    "hit": 91.4,
+    "mae": 4.9,
+    "before_hit": 41.4,
+    "before_mae": 19.1
+   }
+  },
+  "worst": [
+   [
+    "imyong-chem-2025-b",
+    3,
+    "off",
+    3,
+    71,
+    "65~81"
+   ],
+   [
+    "imyong-math-2027-b",
+    7,
+    "drop2",
+    71.3,
+    6,
+    "0~12"
+   ],
+   [
+    "imyong-kor-2016-b",
+    5,
+    "off",
+    3,
+    63,
+    "56~69"
+   ],
+   [
+    "imyong-math-2026-a",
+    12,
+    "off",
+    3,
+    63,
+    "56~69"
+   ],
+   [
+    "imyong-commerce-2022-b",
+    6,
+    "drop2",
+    71.3,
+    12,
+    "5~18"
+   ],
+   [
+    "imyong-elec-2022-b",
+    "전자 8",
+    "drop1",
+    71.3,
+    12,
+    "5~18"
+   ],
+   [
+    "imyong-cho-2025-ns",
+    "논술",
+    "off",
+    3,
+    62,
+    "53~68"
+   ],
+   [
+    "imyong-info-2023-a",
+    12,
+    "drop2",
+    95,
+    36,
+    "30~58"
+   ],
+   [
+    "imyong-chem-2024-a",
+    10,
+    "drop2",
+    71.3,
+    18,
+    "11~24"
+   ],
+   [
+    "imyong-const-2022-a",
+    12,
+    "drop1",
+    71.3,
+    18,
+    "11~24"
+   ],
+   [
+    "imyong-music-2025-b",
+    6,
+    "drop1",
+    71.3,
+    18,
+    "11~24"
+   ],
+   [
+    "imyong-phys-2027-a",
+    9,
+    "drop1",
+    71.3,
+    18,
+    "11~24"
+   ],
+   [
+    "imyong-special-2027-a",
+    12,
+    "drop1",
+    71.3,
+    18,
+    "11~24"
+   ],
+   [
+    "imyong-edu-2022",
+    "논술",
+    "off",
+    3,
+    54,
+    "48~63"
+   ],
+   [
+    "imyong-yu-2027-ns",
+    "논술",
+    "off",
+    3,
+    54,
+    "48~63"
+   ],
+   [
+    "imyong-elec-2027-a",
+    "전기 4",
+    "multi",
+    50,
+    100,
+    "100~100"
+   ],
+   [
+    "imyong-ethics-2023-a",
+    1,
+    "wordy",
+    100,
+    50,
+    "50~50"
+   ],
+   [
+    "imyong-math-2022-a",
+    1,
+    "wordy",
+    100,
+    50,
+    "50~50"
+   ],
+   [
+    "imyong-math-2023-a",
+    4,
+    "multi",
+    50,
+    100,
+    "100~100"
+   ],
+   [
+    "imyong-music-2027-a",
+    4,
+    "multi",
+    50,
+    100,
+    "100~100"
+   ],
+   [
+    "imyong-pe-2026-a",
+    2,
+    "multi",
+    50,
+    100,
+    "100~100"
+   ],
+   [
+    "imyong-design-2025-b",
+    3,
+    "drop1",
+    63.3,
+    15,
+    "8~21"
+   ],
+   [
+    "imyong-cho-2022-gb",
+    5,
+    "neg",
+    47.5,
+    95,
+    "88~100"
+   ],
+   [
+    "imyong-eng-2017-b",
+    3,
+    "drop1",
+    47.5,
+    0,
+    "0~39"
+   ],
+   [
+    "imyong-eng-2017-b",
+    3,
+    "drop2",
+    47.5,
+    0,
+    "0~39"
+   ],
+   [
+    "imyong-eng-2020-b",
+    11,
+    "drop2",
+    47.5,
+    0,
+    "0~22"
+   ],
+   [
+    "imyong-eng-2023-b",
+    4,
+    "drop2",
+    47.5,
+    0,
+    "0~27"
+   ],
+   [
+    "imyong-eng-2024-b",
+    4,
+    "neg",
+    47.5,
+    95,
+    "87~100"
+   ],
+   [
+    "imyong-eng-2025-a",
+    7,
+    "drop2",
+    47.5,
+    0,
+    "0~28"
+   ],
+   [
+    "imyong-ethics-2023-b",
+    9,
+    "neg",
+    47.5,
+    95,
+    "88~100"
+   ],
+   [
+    "imyong-fra-2026-b",
+    10,
+    "neg",
+    47.5,
+    95,
+    "84~100"
+   ],
+   [
+    "imyong-hanmun-2023-a",
+    9,
+    "neg",
+    47.5,
+    95,
+    "86~100"
+   ],
+   [
+    "imyong-hanmun-2023-b",
+    8,
+    "neg",
+    47.5,
+    95,
+    "87~100"
+   ],
+   [
+    "imyong-hanmun-2023-b",
+    11,
+    "neg",
+    47.5,
+    95,
+    "86~100"
+   ],
+   [
+    "imyong-hanmun-2024-b",
+    10,
+    "neg",
+    47.5,
+    95,
+    "88~100"
+   ],
+   [
+    "imyong-lib-2026-b",
+    5,
+    "neg",
+    47.5,
+    95,
+    "86~100"
+   ],
+   [
+    "imyong-eng-2020-b",
+    10,
+    "drop1",
+    71.3,
+    24,
+    "17~32"
+   ],
+   [
+    "imyong-eng-2020-b",
+    10,
+    "drop2",
+    71.3,
+    24,
+    "17~32"
+   ],
+   [
+    "imyong-eng-2027-b",
+    8,
+    "drop1",
+    71.3,
+    24,
+    "17~54"
+   ],
+   [
+    "imyong-eng-2027-b",
+    8,
+    "drop2",
+    71.3,
+    24,
+    "17~54"
+   ]
+  ]
+ }
+}

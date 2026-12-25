@@ -1,0 +1,34 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "정신적 가치의 파악",
+   "max": 40
+  },
+  {
+   "name": "[B]에서 단어 찾기",
+   "max": 60
+  }
+ ],
+ "elements": [],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "자존심"
+  },
+  {
+   "lv": "하",
+   "score": 15,
+   "text": "자존심\n이 문제는 여러 측면에서 생각해 볼 수 있다. 각자의 입장에 따라 다르게 볼 수 있으므로 서로의 의견을 존중하는 태도가 필요하다."
+  }
+ ]
+}

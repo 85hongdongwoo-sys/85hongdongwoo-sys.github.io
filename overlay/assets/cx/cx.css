@@ -1,0 +1,463 @@
+/* 카테고리 개편 (2026-12-20) — 기출(/assets/gx/gx.css)과 같은 모양. 사이드바 칸(gs-*)은 gx.css 를 그대로 쓴다 */
+.hl-rv{opacity:1!important;transform:none!important}
+/* 검색·분류 줄 (기출 gxn 과 같음) */
+.gxn{margin:0 0 14px;border:1px solid #E1E3F2;border-radius:16px;background:#fff}
+.gxn-q{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #ECEEF8}
+.gxn-q b{flex:none;font-size:15px;color:#1B1E3A}.gxn-q b a{color:inherit;text-decoration:none}
+main.cx-on>.gxn{margin-top:4px}
+.gxn-in{flex:1;min-width:0;height:36px;border:0;border-radius:18px;background:#F2F3FA;padding:0 14px;font:inherit;font-size:14px;color:#1B1E3A;outline:0}
+.gxn-in:focus{box-shadow:0 0 0 2px #AEB3E6}
+.gxn-r{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid #F0F1F8;font-size:14px}.gxn-r:last-child{border-bottom:0}
+.gxn-r>b{flex:none;min-width:58px;white-space:nowrap;font-size:13px;color:#1B1E3A}
+.gxn-s{display:flex;gap:6px 14px;flex-wrap:wrap;min-width:0}
+.gxn-s a{white-space:nowrap;color:#2B2E5A;text-decoration:none;padding:3px 0}.gxn-s a:hover{color:#4A4FB8}
+.gxn-g{flex:none;font-style:normal;font-size:11.5px;color:#5A5FA8;background:#EEF0FB;border-radius:6px;padding:2px 7px;align-self:center;white-space:nowrap}
+.gxn-res{display:none;padding:2px 12px 8px}.gxn-res.on{display:block}
+.gxn-res a{display:flex;gap:8px;padding:8px 0;border-top:1px dashed #D3D6EC;color:#1B1E3A;text-decoration:none;font-size:14px}.gxn-res a small{margin-left:auto;color:#6E7398;font-size:12px}
+.gxn-res p{margin:8px 0;font-size:13px;color:#4D5480}
+@media(max-width:699px){.gxn-s{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:20px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.gxn-s::-webkit-scrollbar{display:none}.gxn-s>*{flex:none}.gxn-r{font-size:13.5px}.gxn-r>b{min-width:50px;font-size:12.5px}}
+/* 목록 (기출 gxh 와 같음) */
+.cx-hub .gxh-b{display:block;margin:0 0 12px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#DFE5FF,#EFE7FF);color:#1B1E3A;text-decoration:none;font-size:14.5px}
+.gxh-t{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.gxh-t>button{min-height:34px;padding:0 12px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:13.5px;color:#1B1E3A;cursor:pointer}
+.gxh-t>button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}
+.cx-srt{display:flex;border:1px solid #E1E3F2;border-radius:8px;overflow:hidden}
+.cx-srt button{min-height:32px;border:0;background:#fff;font:inherit;font-size:12.5px;color:#4D5480;padding:0 10px;cursor:pointer}.cx-srt button.on{background:#ECEDFC;color:#3A3C92;font-weight:700}
+.cx-i{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid #ECEEF8;text-decoration:none;color:#1B1E3A}
+/* 로고는 무조건 정사각형 */
+.cx-i .lg{flex:0 0 42px!important;display:grid!important;place-items:center;width:42px!important;height:42px!important;min-width:42px;max-width:42px;min-height:42px;max-height:42px;aspect-ratio:1/1;box-sizing:border-box;padding:0!important;margin:0;border-radius:7px;color:#fff;font-weight:800;font-size:14px;line-height:1;letter-spacing:-.02em;overflow:hidden;align-self:center}
+.cx-i .lg svg{width:42px!important;height:42px!important;max-width:none!important;flex:none}.cx-i .lg svg{display:block}
+.cx-i>span:not(.fm):not(.lg){flex:1;min-width:0;font-size:14.5px;line-height:1.45}.cx-i b{font-weight:700}
+.cx-i .ar{color:#6E7398;margin:0 2px}.cx-i em{font-style:normal;font-size:12px;font-weight:800;color:#5254C2;white-space:nowrap;margin-left:4px}
+.cx-i .fm{flex:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid #E1E3F2;color:#4D5480;white-space:nowrap}
+.cx-i:hover b{color:#3A3C92;text-decoration:underline}
+.gxh-none{display:none;padding:12px 0;font-size:14px;color:#4D5480}.gxh-none.on{display:block}
+.cx-pg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}.cx-pg button{min-width:36px;min-height:36px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:13px;cursor:pointer}.cx-pg button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}.cx-pg button.nav{padding:0 12px;color:#3A3F78}.cx-pg .gap{align-self:center;color:#8A8FB0;padding:0 2px;font-size:13px}
+@media(max-width:560px){.gxn-q b{display:none}.cx-i .fm{display:none}.cx-i em{display:block;margin:2px 0 0}}
+/* 도구 페이지: 사이드바는 넓은 화면에서만 오른쪽, 그보다 좁으면 본문 아래 */
+main.cx-tool .gxsb-w{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1360px){main.cx-tool .gxsb-w{grid-template-columns:minmax(0,1fr) 290px}}
+@media(max-width:1359px){main.cx-tool .gxsb{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 10px;margin-top:14px;align-items:start}}
+html.cx-w .gxsb .gs-vis,html.cx-w .gxsb>.gs-box:nth-child(2){display:none!important}
+/* 다음 단계 묶음 · 진행 막대 */
+.cx-next{background:#ECEDFC;border:1px solid #D6D9F2;border-radius:16px;padding:14px 16px;margin:14px 0}
+.cx-next h2{margin:0 0 8px;font-size:16px;color:#3A3C92}
+.cx-next ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:q}
+.cx-next li{counter-increment:q}
+.cx-next li a,.cx-next li>span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E1E3F2;border-radius:10px;padding:9px 11px;font-size:14px;color:#1B1E3A;text-decoration:none}
+.cx-next li a:before,.cx-next li>span:before{content:counter(q);flex:none;width:20px;height:20px;border-radius:6px;background:#E6E7F5;color:#3A3C92;font-size:11px;display:grid;place-items:center}
+.cx-next li.now>span{border-color:#AEB3E6;font-weight:700}.cx-next li.now>span:before{background:#6E71C8;color:#fff}
+.cx-next li.done a{opacity:.6}.cx-next li.done a:before{content:'✓';background:#6E71C8;color:#fff}
+.cx-next li a em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;color:#5254C2;white-space:nowrap}
+.cx-prog{background:#fff;border:1px solid #AEB3E6;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px}
+.cx-prog b{color:#3A3C92}.cx-prog .bar{height:6px;border-radius:3px;background:#E6E7F5;margin-top:6px;overflow:hidden}.cx-prog .bar i{display:block;height:100%;background:#6E71C8}
+.cx-prog a{float:right;font-size:12.5px;color:#3A3C92;text-decoration:none;border:1px solid #C9CDE6;border-radius:8px;padding:2px 9px;background:#fff}
+/* 새 창(?w=1): 설명·자주 묻는 질문·도움말 글은 접어 두기 (글은 그대로 페이지 안에) */
+html.cx-w .cx-fold{padding-top:0;padding-bottom:0}
+html.cx-w .cx-fold>.cx-fh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:#1B1E3A;cursor:pointer;padding:0}
+html.cx-w .cx-fold>.cx-fh:after{content:'▸';color:#6E7398}html.cx-w .cx-fold.open>.cx-fh:after{content:'▾'}
+html.cx-w .cx-fold:not(.open)>*:not(.cx-fh){display:none!important}
+.cx-fh{display:none}
+html.cx-w .dock,html.cx-w #hl-dock{display:none!important}
+.gx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B1E3A;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60}
+
+/* 사이드바: 다른 카테고리로 가는 칸 */
+.cx-hubs>b{display:block;font-size:13px;margin:0 0 6px;color:#1B1E3A}.cx-hubs div{display:flex;flex-wrap:wrap;gap:6px}.cx-hubs a{font-size:12.5px;padding:5px 10px;border:1px solid #C9CDE6;border-radius:14px;color:#2E3148;text-decoration:none;background:#fff}.cx-hubs a.on{background:#ECEDFC;border-color:#AEB3E6;font-weight:700;color:#3A3C92}
+
+/* 새 창(?w=1)에서 접힌 "이 도구를 앱으로 설치" 제목 줄: 설치 버튼용 흰 글씨가 덮어쓰지 않게 */
+html.cx-w #hl-inst>.cx-fh{color:#1B1E3A;background:none;box-shadow:none;border-radius:0;padding:0;min-height:48px;font-size:15px;font-weight:700;justify-content:space-between}
+
+/* 2026-12-23 홍오목·홍장기: 목록·추천 큰 카드에 최종 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/life/omok.html"] .th{background:#111 url(/assets/art/games/omok-card.webp?v=8) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/omok.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/life/omok.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"]{background:#111 url(/assets/art/games/omok-card.webp?v=8) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"]::before,html.h2hub .h2top .h2f[href="/life/omok.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"] .shot,html.h2hub .h2top .h2f[href="/life/omok.html"] h3,html.h2hub .h2top .h2f[href="/life/omok.html"] p,html.h2hub .h2top .h2f[href="/life/omok.html"] .bi,html.h2hub .h2top .h2f[href="/life/omok.html"] .pl,html.h2hub .h2top .h2f[href="/life/omok.html"] .ft .lg,html.h2hub .h2top .h2f[href="/life/omok.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"] .ft,html.h2hub .h2top .h2f[href="/life/omok.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/life/omok.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/janggi.html"] .th{background:#111 url(/assets/art/games/janggi-card.webp?v=8) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/janggi.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/life/janggi.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"]{background:#111 url(/assets/art/games/janggi-card.webp?v=8) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"]::before,html.h2hub .h2top .h2f[href="/life/janggi.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"] .shot,html.h2hub .h2top .h2f[href="/life/janggi.html"] h3,html.h2hub .h2top .h2f[href="/life/janggi.html"] p,html.h2hub .h2top .h2f[href="/life/janggi.html"] .bi,html.h2hub .h2top .h2f[href="/life/janggi.html"] .pl,html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft .lg,html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft,html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/life/janggi.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* 2026-12-23 디자인 도구: 목록·추천 큰 카드에 새 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/design/card-news.html"] .th{background:#111 url(/assets/art/tools/cardnews-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/card-news.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/card-news.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/design/card-news.html"]{background:#111 url(/assets/art/tools/cardnews-card.webp?v=2) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/card-news.html"]::before,html.h2hub .h2top .h2f[href="/design/card-news.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/design/card-news.html"] .shot,html.h2hub .h2top .h2f[href="/design/card-news.html"] h3,html.h2hub .h2top .h2f[href="/design/card-news.html"] p,html.h2hub .h2top .h2f[href="/design/card-news.html"] .bi,html.h2hub .h2top .h2f[href="/design/card-news.html"] .pl,html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft,html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/design/card-news.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/youtube-thumbnail.html"] .th{background:#111 url(/assets/art/tools/ytthumb-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/youtube-thumbnail.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/youtube-thumbnail.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"]{background:#111 url(/assets/art/tools/ytthumb-card.webp?v=2) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"]::before,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .shot,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] h3,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] p,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .bi,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .pl,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sns-profile.html"] .th{background:#111 url(/assets/art/tools/sns-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sns-profile.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/sns-profile.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/design/sns-profile.html"]{background:#111 url(/assets/art/tools/sns-card.webp?v=2) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/sns-profile.html"]::before,html.h2hub .h2top .h2f[href="/design/sns-profile.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .shot,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] h3,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] p,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .bi,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .pl,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/poster.html"] .th{background:#111 url(/assets/art/tools/poster-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/poster.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/poster.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/design/poster.html"]{background:#111 url(/assets/art/tools/poster-card.webp?v=2) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/poster.html"]::before,html.h2hub .h2top .h2f[href="/design/poster.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/design/poster.html"] .shot,html.h2hub .h2top .h2f[href="/design/poster.html"] h3,html.h2hub .h2top .h2f[href="/design/poster.html"] p,html.h2hub .h2top .h2f[href="/design/poster.html"] .bi,html.h2hub .h2top .h2f[href="/design/poster.html"] .pl,html.h2hub .h2top .h2f[href="/design/poster.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/poster.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/poster.html"] .ft,html.h2hub .h2top .h2f[href="/design/poster.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/design/poster.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/banner.html"] .th{background:#111 url(/assets/art/tools/banner-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/banner.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/banner.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/design/banner.html"]{background:#111 url(/assets/art/tools/banner-card.webp?v=2) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/banner.html"]::before,html.h2hub .h2top .h2f[href="/design/banner.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/design/banner.html"] .shot,html.h2hub .h2top .h2f[href="/design/banner.html"] h3,html.h2hub .h2top .h2f[href="/design/banner.html"] p,html.h2hub .h2top .h2f[href="/design/banner.html"] .bi,html.h2hub .h2top .h2f[href="/design/banner.html"] .pl,html.h2hub .h2top .h2f[href="/design/banner.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/banner.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/banner.html"] .ft,html.h2hub .h2top .h2f[href="/design/banner.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/design/banner.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/chart-maker.html"] .th{background:#111 url(/assets/art/tools/chart-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/chart-maker.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/chart-maker.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/design/chart-maker.html"]{background:#111 url(/assets/art/tools/chart-card.webp?v=2) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/chart-maker.html"]::before,html.h2hub .h2top .h2f[href="/design/chart-maker.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .shot,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] h3,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] p,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .bi,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .pl,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft .lg,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/outline-ppt.html"] .th{background:#111 url(/assets/art/tools/ppt-card.webp?v=2) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/outline-ppt.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/doc/outline-ppt.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]{background:#111 url(/assets/art/tools/ppt-card.webp?v=2) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]::before,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .shot,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] h3,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] p,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .bi,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .pl,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft .lg,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* 2026-12-23 경유왕 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/life/route-navi.html"] .th{background:#111 url(/assets/art/tools/route-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/route-navi.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/life/route-navi.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"]{background:#111 url(/assets/art/tools/route-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"]::before,html.h2hub .h2top .h2f[href="/life/route-navi.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"] .shot,html.h2hub .h2top .h2f[href="/life/route-navi.html"] h3,html.h2hub .h2top .h2f[href="/life/route-navi.html"] p,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .bi,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .pl,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft .lg,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* pdfmerge 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/pdf/merge.html"] .th{background:#111 url(/assets/art/tools/pdfmerge-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/pdf/merge.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/pdf/merge.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"]{background:#111 url(/assets/art/tools/pdfmerge-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"]::before,html.h2hub .h2top .h2f[href="/pdf/merge.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"] .shot,html.h2hub .h2top .h2f[href="/pdf/merge.html"] h3,html.h2hub .h2top .h2f[href="/pdf/merge.html"] p,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .bi,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .pl,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft .lg,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* removebg 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/image/remove-bg.html"] .th{background:#111 url(/assets/art/tools/removebg-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/image/remove-bg.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/image/remove-bg.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/image/remove-bg.html"]{background:#111 url(/assets/art/tools/removebg-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/image/remove-bg.html"]::before,html.h2hub .h2top .h2f[href="/image/remove-bg.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .shot,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] h3,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] p,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .bi,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .pl,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft .lg,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* compress 카드 그림 */
+html.h2hub #cxl>a.cx-i.hasth[href="/image/compress.html"] .th{background:#111 url(/assets/art/tools/compress-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/image/compress.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/image/compress.html"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"]{background:#111 url(/assets/art/tools/compress-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"]::before,html.h2hub .h2top .h2f[href="/image/compress.html"]::after{display:none!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"] .shot,html.h2hub .h2top .h2f[href="/image/compress.html"] h3,html.h2hub .h2top .h2f[href="/image/compress.html"] p,html.h2hub .h2top .h2f[href="/image/compress.html"] .bi,html.h2hub .h2top .h2f[href="/image/compress.html"] .pl,html.h2hub .h2top .h2f[href="/image/compress.html"] .ft .lg,html.h2hub .h2top .h2f[href="/image/compress.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"] .ft,html.h2hub .h2top .h2f[href="/image/compress.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/image/compress.html"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* 2026-12-23 카드 그림 위 도구 아이콘(오른쪽 아래) */
+html.h2hub #cxl>a.cx-i.hasth[href="/life/omok.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/life/omok.html"] .th::after,html.h2hub .h2top .h2f[href="/life/omok.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/life__omok.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/life/omok.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/janggi.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/life/janggi.html"] .th::after,html.h2hub .h2top .h2f[href="/life/janggi.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/life__janggi.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/life/janggi.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/card-news.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/design/card-news.html"] .th::after,html.h2hub .h2top .h2f[href="/design/card-news.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__card-news.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/card-news.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/youtube-thumbnail.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/design/youtube-thumbnail.html"] .th::after,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__youtube-thumbnail.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/poster.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/design/poster.html"] .th::after,html.h2hub .h2top .h2f[href="/design/poster.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__poster.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/poster.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sns-profile.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/design/sns-profile.html"] .th::after,html.h2hub .h2top .h2f[href="/design/sns-profile.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__sns-profile.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/sns-profile.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/banner.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/design/banner.html"] .th::after,html.h2hub .h2top .h2f[href="/design/banner.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__banner.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/banner.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/chart-maker.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/design/chart-maker.html"] .th::after,html.h2hub .h2top .h2f[href="/design/chart-maker.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__chart-maker.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/chart-maker.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/outline-ppt.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/doc/outline-ppt.html"] .th::after,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/doc__outline-ppt.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/pdf/merge.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/pdf/merge.html"] .th::after,html.h2hub .h2top .h2f[href="/pdf/merge.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/pdf__merge.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/pdf/merge.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/image/remove-bg.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/image/remove-bg.html"] .th::after,html.h2hub .h2top .h2f[href="/image/remove-bg.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/image__remove-bg.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/image/remove-bg.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/image/compress.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/image/compress.html"] .th::after,html.h2hub .h2top .h2f[href="/image/compress.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/image__compress.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/image/compress.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html.h2hub #cxl>a.cx-i.hasth[href="/life/route-navi.html"] .th{position:relative}html.h2hub #cxl>a.cx-i.hasth[href="/life/route-navi.html"] .th::after,html.h2hub .h2top .h2f[href="/life/route-navi.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/life__route-navi.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/life/route-navi.html"]::after{width:48px;height:48px;right:14px;bottom:14px}
+
+/* 2026-12-23 목록·추천 작은 아이콘을 새 아이콘으로 */
+html a[href="/life/omok.html"] .lg{background:url(/assets/art/icons/life__omok.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/life/omok.html"] .lg>*{opacity:0!important}
+html a[href="/life/janggi.html"] .lg{background:url(/assets/art/icons/life__janggi.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/life/janggi.html"] .lg>*{opacity:0!important}
+html a[href="/design/card-news.html"] .lg{background:url(/assets/art/icons/design__card-news.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/design/card-news.html"] .lg>*{opacity:0!important}
+html a[href="/design/youtube-thumbnail.html"] .lg{background:url(/assets/art/icons/design__youtube-thumbnail.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/design/youtube-thumbnail.html"] .lg>*{opacity:0!important}
+html a[href="/design/poster.html"] .lg{background:url(/assets/art/icons/design__poster.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/design/poster.html"] .lg>*{opacity:0!important}
+html a[href="/design/sns-profile.html"] .lg{background:url(/assets/art/icons/design__sns-profile.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/design/sns-profile.html"] .lg>*{opacity:0!important}
+html a[href="/design/banner.html"] .lg{background:url(/assets/art/icons/design__banner.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/design/banner.html"] .lg>*{opacity:0!important}
+html a[href="/design/chart-maker.html"] .lg{background:url(/assets/art/icons/design__chart-maker.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/design/chart-maker.html"] .lg>*{opacity:0!important}
+html a[href="/doc/outline-ppt.html"] .lg{background:url(/assets/art/icons/doc__outline-ppt.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/outline-ppt.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/merge.html"] .lg{background:url(/assets/art/icons/pdf__merge.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/merge.html"] .lg>*{opacity:0!important}
+html a[href="/image/remove-bg.html"] .lg{background:url(/assets/art/icons/image__remove-bg.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/image/remove-bg.html"] .lg>*{opacity:0!important}
+html a[href="/image/compress.html"] .lg{background:url(/assets/art/icons/image__compress.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/image/compress.html"] .lg>*{opacity:0!important}
+html a[href="/excel/formula-maker.html"] .lg{background:url(/assets/art/icons/excel__formula-maker.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/formula-maker.html"] .lg>*{opacity:0!important}
+html a[href="/excel/age-formula.html"] .lg{background:url(/assets/art/icons/excel__age-formula.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/age-formula.html"] .lg>*{opacity:0!important}
+html a[href="/excel/vlookup.html"] .lg{background:url(/assets/art/icons/excel__vlookup.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/vlookup.html"] .lg>*{opacity:0!important}
+html a[href="/doc/estimate.html"] .lg{background:url(/assets/art/icons/doc__estimate.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/estimate.html"] .lg>*{opacity:0!important}
+html a[href="/qr/qr-code.html"] .lg{background:url(/assets/art/icons/qr__qr-code.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/qr/qr-code.html"] .lg>*{opacity:0!important}
+html a[href="/text/char-count.html"] .lg{background:url(/assets/art/icons/text__char-count.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/text/char-count.html"] .lg>*{opacity:0!important}
+html a[href="/life/route-navi.html"] .lg{background:url(/assets/art/icons/life__route-navi.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/life/route-navi.html"] .lg>*{opacity:0!important}
+html a[href="/doc/resume.html"] .lg{background:url(/assets/art/icons/doc__resume.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/resume.html"] .lg>*{opacity:0!important}
+
+/* 3D 집꾸미기 카드 그림·아이콘 */
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .th{background:#111 url(/assets/art/tools/room3d-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .lg.cvlg{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"]{background:#111 url(/assets/art/tools/room3d-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .shot,html.h2hub .h2top .h2f[href="/design/room3d/"] h3,html.h2hub .h2top .h2f[href="/design/room3d/"] p,html.h2hub .h2top .h2f[href="/design/room3d/"] .bi,html.h2hub .h2top .h2f[href="/design/room3d/"] .pl,html.h2hub .h2top .h2f[href="/design/room3d/"] .ft .lg,html.h2hub .h2top .h2f[href="/design/room3d/"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .ft,html.h2hub .h2top .h2f[href="/design/room3d/"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .ft *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .th::after,html.h2hub .h2top .h2f[href="/design/room3d/"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__room3d.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/room3d/"]::after{width:48px;height:48px;right:14px;bottom:14px}
+html a[href="/design/room3d/"] .lg{background:url(/assets/art/icons/design__room3d.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/design/room3d/"] .lg>*{opacity:0!important}
+
+/* 2026-12-23 추천 큰 카드: 오른쪽 미리보기 그림이 잘리지 않게(확대 없이 전체), 넘김 점은 그림 밖(제목 줄 오른쪽)으로 */
+html.h2hub .h2top .h2f .shot img.pt{transform:none!important;object-fit:contain!important;object-position:50% 0!important;background:#fff}
+html.h2hub .h2top .h2f .dt{top:26px!important;bottom:auto!important;right:calc(42% + 34px)!important;background:rgba(0,0,30,.28)!important}
+@media(max-width:560px){html.h2hub .h2top .h2f .dt{top:20px!important;right:calc(40% + 26px)!important}}
+html.h2hub .h2top .h2f[href="/design/banner.html"] .dt,html.h2hub .h2top .h2f[href="/design/card-news.html"] .dt,html.h2hub .h2top .h2f[href="/design/chart-maker.html"] .dt,html.h2hub .h2top .h2f[href="/design/poster.html"] .dt,html.h2hub .h2top .h2f[href="/design/room3d/"] .dt,html.h2hub .h2top .h2f[href="/design/sns-profile.html"] .dt,html.h2hub .h2top .h2f[href="/design/youtube-thumbnail.html"] .dt,html.h2hub .h2top .h2f[href="/doc/outline-ppt.html"] .dt,html.h2hub .h2top .h2f[href="/image/compress.html"] .dt,html.h2hub .h2top .h2f[href="/image/remove-bg.html"] .dt,html.h2hub .h2top .h2f[href="/life/janggi.html"] .dt,html.h2hub .h2top .h2f[href="/life/omok.html"] .dt,html.h2hub .h2top .h2f[href="/life/route-navi.html"] .dt,html.h2hub .h2top .h2f[href="/pdf/merge.html"] .dt{right:24px!important;top:22px!important}
+
+/* 2026-12-23 공부: 학점셈·면접질문·공부로그·오답노트 카드 그림(플로우 실사) — 홍오목처럼 큰 카드 꽉 채움 */
+html.h2hub #cxl>a.cx-i.hasth[href="/study/gpa.html"] .th{background:#111 url(/assets/art/tools/gpa-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/gpa.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"]{background:#111 url(/assets/art/tools/gpa-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"] .shot,html.h2hub .h2top .h2f[href="/study/gpa.html"] h3,html.h2hub .h2top .h2f[href="/study/gpa.html"] p,html.h2hub .h2top .h2f[href="/study/gpa.html"] .bi,html.h2hub .h2top .h2f[href="/study/gpa.html"] .pl,html.h2hub .h2top .h2f[href="/study/gpa.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"] .ft,html.h2hub .h2top .h2f[href="/study/gpa.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/study/gpa.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/study/gpa.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/interview-questions.html"] .th{background:#111 url(/assets/art/tools/interview-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/interview-questions.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"]{background:#111 url(/assets/art/tools/interview-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .shot,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] h3,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] p,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .bi,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .pl,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .ft,html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/study/interview-questions.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/study-time-log.html"] .th{background:#111 url(/assets/art/tools/studylog-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/study-time-log.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"]{background:#111 url(/assets/art/tools/studylog-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .shot,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] h3,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] p,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .bi,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .pl,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .ft,html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/study/study-time-log.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/wrong-answer-note.html"] .th{background:#111 url(/assets/art/tools/wrongnote-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/study/wrong-answer-note.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"]{background:#111 url(/assets/art/tools/wrongnote-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .shot,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] h3,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] p,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .bi,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .pl,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft,html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/study/wrong-answer-note.html"] .dt{right:24px!important;top:22px!important}
+
+/* 2026-12-23 문서·파일 추천 5개 카드 그림(플로우 실사) */
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/resume.html"] .th{background:#111 url(/assets/art/tools/resume-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/resume.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"]{background:#111 url(/assets/art/tools/resume-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"] .shot,html.h2hub .h2top .h2f[href="/doc/resume.html"] h3,html.h2hub .h2top .h2f[href="/doc/resume.html"] p,html.h2hub .h2top .h2f[href="/doc/resume.html"] .bi,html.h2hub .h2top .h2f[href="/doc/resume.html"] .pl,html.h2hub .h2top .h2f[href="/doc/resume.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"] .ft,html.h2hub .h2top .h2f[href="/doc/resume.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/resume.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/career-description.html"] .th{background:#111 url(/assets/art/tools/career-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/career-description.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"]{background:#111 url(/assets/art/tools/career-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"] .shot,html.h2hub .h2top .h2f[href="/doc/career-description.html"] h3,html.h2hub .h2top .h2f[href="/doc/career-description.html"] p,html.h2hub .h2top .h2f[href="/doc/career-description.html"] .bi,html.h2hub .h2top .h2f[href="/doc/career-description.html"] .pl,html.h2hub .h2top .h2f[href="/doc/career-description.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"] .ft,html.h2hub .h2top .h2f[href="/doc/career-description.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/career-description.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/cover-letter-count.html"] .th{background:#111 url(/assets/art/tools/coverletter-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/cover-letter-count.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"]{background:#111 url(/assets/art/tools/coverletter-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .shot,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] h3,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] p,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .bi,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .pl,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .ft,html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/cover-letter-count.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/resume-en.html"] .th{background:#111 url(/assets/art/tools/resumeen-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/resume-en.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"]{background:#111 url(/assets/art/tools/resumeen-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .shot,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] h3,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] p,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .bi,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .pl,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .ft,html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/resume-en.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/employment-cert.html"] .th{background:#111 url(/assets/art/tools/empcert-card.webp?v=1) 0 50%/auto 100% no-repeat!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/doc/employment-cert.html"] .th .cv{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"]{background:#111 url(/assets/art/tools/empcert-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .shot,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] h3,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] p,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .bi,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .pl,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .ft,html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/doc/employment-cert.html"] .dt{right:24px!important;top:22px!important}
+
+/* 2026-12-23 디자인: 3D 집꾸미기 카드 */
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .th{background:#111 url(/assets/art/tools/room3d-card.webp?v=1) 0 50%/cover no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room3d/"] .th::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__room3d.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3}
+html.h2hub .h2top .h2f[href="/design/room3d/"]{background:#111 url(/assets/art/tools/room3d-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .shot,html.h2hub .h2top .h2f[href="/design/room3d/"] h3,html.h2hub .h2top .h2f[href="/design/room3d/"] p,html.h2hub .h2top .h2f[href="/design/room3d/"] .bi,html.h2hub .h2top .h2f[href="/design/room3d/"] .pl,html.h2hub .h2top .h2f[href="/design/room3d/"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .ft,html.h2hub .h2top .h2f[href="/design/room3d/"] .ft *{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .ft b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html.h2hub .h2top .h2f[href="/design/room3d/"] .dt{right:24px!important;top:22px!important}
+
+/* 2026-12-23 카드 속 작은 그림 확대: 그림 부분만 칸에 꽉 차게 (cx.js가 위치 계산) */
+:where(#cxl,.h2sim) .cv .sc{container-type:size}
+html.h2hub #cxl>a.cx-i .th.cvw .cv .pp{width:80%!important;top:12px!important;right:8px!important}
+html.h2hub #cxl>a.cx-i .th.cvw .cv .sc img.zf,html .h2sim .cvs .cv .sc img.zf{left:50%!important;top:calc(50% - 4px)!important;width:auto!important;height:min(calc(165cqh * var(--ih) / var(--bh)),calc(86cqw * var(--ih) / var(--bw)))!important;transform:translate(calc(-1 * var(--cx)),calc(-1 * var(--cy)))!important}
+
+/* 2026-12-24 그림 카드 손질: HOT 표시는 왼쪽 아래로, 큰 카드의 '바로 쓰기' 글자는 빼고(카드 전체가 링크) 아이콘은 크게, 휴대폰에서 글자 안 잘리게 */
+html.h2hub #cxl>a.cx-i.imgc::before{top:112px!important;right:auto!important;bottom:auto!important;left:10px!important;z-index:4}
+html.h2hub #cxl>a.cx-i.imgc .th{background-position:0 50%!important;background-size:auto 100%!important}
+html.h2hub .h2top .h2f.imgh .ft{display:none!important}
+html.h2hub .h2top .h2f.imgh::after{width:56px!important;height:56px!important;right:18px!important;bottom:18px!important;border-radius:16px}
+@media(max-width:560px){
+html.h2hub #cxl>a.cx-i.imgc::before{top:94px!important;left:8px!important}
+html.h2hub .h2top .h2f.imgh .dt{top:auto!important;bottom:18px!important;left:20px!important;right:auto!important}
+html.h2hub #cxl>a.cx-i.imgc .th::after{width:30px!important;height:30px!important;right:6px!important;bottom:6px!important}
+html.h2hub .h2top .h2f.imgh{background-position:12% 0!important;background-size:auto 100%!important}
+html.h2hub .h2top .h2f.imgh::after{width:46px!important;height:46px!important;right:14px!important;bottom:14px!important}
+}
+
+/* 2026-12-24 디자인 인테리어·그래픽 카드 6개 (플로우 실사, 그림 크게) */
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sticker-sheet.html"] .th{background:#111 url(/assets/art/tools/sticker-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sticker-sheet.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/sticker-sheet.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/sticker-sheet.html"] .th::after,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__sticker-sheet.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"]{background:#111 url(/assets/art/tools/sticker-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .shot,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] h3,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] p,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .bi,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .pl,html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/sticker-sheet.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-3d.html"] .th{background:#111 url(/assets/art/tools/room3dold-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-3d.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/room-3d.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-3d.html"] .th::after,html.h2hub .h2top .h2f[href="/design/room-3d.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__room-3d.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/room-3d.html"]{background:#111 url(/assets/art/tools/room3dold-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/room-3d.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room-3d.html"] .shot,html.h2hub .h2top .h2f[href="/design/room-3d.html"] h3,html.h2hub .h2top .h2f[href="/design/room-3d.html"] p,html.h2hub .h2top .h2f[href="/design/room-3d.html"] .bi,html.h2hub .h2top .h2f[href="/design/room-3d.html"] .pl,html.h2hub .h2top .h2f[href="/design/room-3d.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room-3d.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-planner.html"] .th{background:#111 url(/assets/art/tools/planner-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-planner.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/room-planner.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/room-planner.html"] .th::after,html.h2hub .h2top .h2f[href="/design/room-planner.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__room-planner.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/room-planner.html"]{background:#111 url(/assets/art/tools/planner-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/room-planner.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room-planner.html"] .shot,html.h2hub .h2top .h2f[href="/design/room-planner.html"] h3,html.h2hub .h2top .h2f[href="/design/room-planner.html"] p,html.h2hub .h2top .h2f[href="/design/room-planner.html"] .bi,html.h2hub .h2top .h2f[href="/design/room-planner.html"] .pl,html.h2hub .h2top .h2f[href="/design/room-planner.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/room-planner.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/interior-materials.html"] .th{background:#111 url(/assets/art/tools/material-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/interior-materials.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/interior-materials.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/interior-materials.html"] .th::after,html.h2hub .h2top .h2f[href="/design/interior-materials.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__interior-materials.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/interior-materials.html"]{background:#111 url(/assets/art/tools/material-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/interior-materials.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .shot,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] h3,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] p,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .bi,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .pl,html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/interior-materials.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/panorama-viewer.html"] .th{background:#111 url(/assets/art/tools/pano-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/panorama-viewer.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/panorama-viewer.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/panorama-viewer.html"] .th::after,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__panorama-viewer.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"]{background:#111 url(/assets/art/tools/pano-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .shot,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] h3,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] p,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .bi,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .pl,html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/panorama-viewer.html"] .dt{right:24px!important;top:22px!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/dxf-viewer.html"] .th{background:#111 url(/assets/art/tools/dxf-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/dxf-viewer.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/design/dxf-viewer.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/design/dxf-viewer.html"] .th::after,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/design__dxf-viewer.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"]{background:#111 url(/assets/art/tools/dxf-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .shot,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] h3,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] p,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .bi,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .pl,html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/design/dxf-viewer.html"] .dt{right:24px!important;top:22px!important}
+
+/* 2026-12-24 큰 그림 카드: 그림이 안 잘리게 카드 비율을 그림에 맞춤 (PC 2:1, 휴대폰 16:9 전체) */
+html.h2hub .h2top .h2f.imgh{height:auto!important;min-height:0!important;aspect-ratio:2/1;background-size:cover!important;background-position:50% 30%!important}
+@media(max-width:560px){html.h2hub .h2top .h2f.imgh{aspect-ratio:16/9;background-size:100% auto!important;background-position:0 0!important}}
+
+/* 2026-12-24 새 아이콘 30개 (문서·파일) */
+html a[href="/doc/career-description.html"] .lg{background:url(/assets/art/icons/doc__career-description.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/career-description.html"] .lg>*{opacity:0!important}
+html a[href="/doc/cover-letter-count.html"] .lg{background:url(/assets/art/icons/doc__cover-letter-count.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/cover-letter-count.html"] .lg>*{opacity:0!important}
+html a[href="/doc/resume-en.html"] .lg{background:url(/assets/art/icons/doc__resume-en.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/resume-en.html"] .lg>*{opacity:0!important}
+html a[href="/doc/employment-cert.html"] .lg{background:url(/assets/art/icons/doc__employment-cert.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/employment-cert.html"] .lg>*{opacity:0!important}
+html a[href="/doc/career-cert.html"] .lg{background:url(/assets/art/icons/doc__career-cert.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/career-cert.html"] .lg>*{opacity:0!important}
+html a[href="/doc/resignation.html"] .lg{background:url(/assets/art/icons/doc__resignation.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/resignation.html"] .lg>*{opacity:0!important}
+html a[href="/doc/leave-request.html"] .lg{background:url(/assets/art/icons/doc__leave-request.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/leave-request.html"] .lg>*{opacity:0!important}
+html a[href="/doc/payslip.html"] .lg{background:url(/assets/art/icons/doc__payslip.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/payslip.html"] .lg>*{opacity:0!important}
+html a[href="/doc/statement.html"] .lg{background:url(/assets/art/icons/doc__statement.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/statement.html"] .lg>*{opacity:0!important}
+html a[href="/doc/invoice.html"] .lg{background:url(/assets/art/icons/doc__invoice.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/invoice.html"] .lg>*{opacity:0!important}
+html a[href="/doc/receipt.html"] .lg{background:url(/assets/art/icons/doc__receipt.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/receipt.html"] .lg>*{opacity:0!important}
+html a[href="/excel/countif.html"] .lg{background:url(/assets/art/icons/excel__countif.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/countif.html"] .lg>*{opacity:0!important}
+html a[href="/excel/sumif.html"] .lg{background:url(/assets/art/icons/excel__sumif.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/sumif.html"] .lg>*{opacity:0!important}
+html a[href="/excel/if-nested.html"] .lg{background:url(/assets/art/icons/excel__if-nested.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/if-nested.html"] .lg>*{opacity:0!important}
+html a[href="/excel/duplicate.html"] .lg{background:url(/assets/art/icons/excel__duplicate.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/excel/duplicate.html"] .lg>*{opacity:0!important}
+html a[href="/sheet/payroll.html"] .lg{background:url(/assets/art/icons/sheet__payroll.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/sheet/payroll.html"] .lg>*{opacity:0!important}
+html a[href="/sheet/household.html"] .lg{background:url(/assets/art/icons/sheet__household.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/sheet/household.html"] .lg>*{opacity:0!important}
+html a[href="/sheet/attendance.html"] .lg{background:url(/assets/art/icons/sheet__attendance.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/sheet/attendance.html"] .lg>*{opacity:0!important}
+html a[href="/sheet/inventory.html"] .lg{background:url(/assets/art/icons/sheet__inventory.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/sheet/inventory.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/split.html"] .lg{background:url(/assets/art/icons/pdf__split.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/split.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/compress.html"] .lg{background:url(/assets/art/icons/pdf__compress.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/compress.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/delete.html"] .lg{background:url(/assets/art/icons/pdf__delete.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/delete.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/pdf-sign.html"] .lg{background:url(/assets/art/icons/pdf__pdf-sign.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/pdf-sign.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/edit.html"] .lg{background:url(/assets/art/icons/pdf__edit.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/edit.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/ocr.html"] .lg{background:url(/assets/art/icons/pdf__ocr.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/ocr.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/encrypt.html"] .lg{background:url(/assets/art/icons/pdf__encrypt.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/encrypt.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/jpg-to-pdf.html"] .lg{background:url(/assets/art/icons/pdf__jpg-to-pdf.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/jpg-to-pdf.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/pdf-to-jpg.html"] .lg{background:url(/assets/art/icons/pdf__pdf-to-jpg.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/pdf-to-jpg.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/pdf-to-word.html"] .lg{background:url(/assets/art/icons/pdf__pdf-to-word.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/pdf-to-word.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/hwp-viewer.html"] .lg{background:url(/assets/art/icons/pdf__hwp-viewer.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/hwp-viewer.html"] .lg>*{opacity:0!important}
+
+/* 2026-12-25 콕추첨 카드 (플로우 실사) */
+html.h2hub #cxl>a.cx-i.hasth[href="/text/fair-draw.html"] .th{background:#111 url(/assets/art/tools/fairdraw-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/text/fair-draw.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/text/fair-draw.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/text/fair-draw.html"] .th::after,html.h2hub .h2top .h2f[href="/text/fair-draw.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/text__fair-draw.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/text/fair-draw.html"]{background:#111 url(/assets/art/tools/fairdraw-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/text/fair-draw.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .shot,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] h3,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] p,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .bi,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .pl,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .dt{right:24px!important;top:22px!important}
+html a[href="/convert/csv-to-xlsx.html"] .lg{background:url(/assets/art/icons/convert__csv-to-xlsx.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/convert/csv-to-xlsx.html"] .lg>*{opacity:0!important}
+html a[href="/convert/docx-to-pdf.html"] .lg{background:url(/assets/art/icons/convert__docx-to-pdf.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/convert/docx-to-pdf.html"] .lg>*{opacity:0!important}
+html a[href="/convert/unarchive.html"] .lg{background:url(/assets/art/icons/convert__unarchive.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/convert/unarchive.html"] .lg>*{opacity:0!important}
+html a[href="/convert/unzip.html"] .lg{background:url(/assets/art/icons/convert__unzip.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/convert/unzip.html"] .lg>*{opacity:0!important}
+html a[href="/convert/video-compress.html"] .lg{background:url(/assets/art/icons/convert__video-compress.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/convert/video-compress.html"] .lg>*{opacity:0!important}
+html a[href="/convert/video-cut.html"] .lg{background:url(/assets/art/icons/convert__video-cut.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/convert/video-cut.html"] .lg>*{opacity:0!important}
+html a[href="/convert/video-mp3.html"] .lg{background:url(/assets/art/icons/convert__video-mp3.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/convert/video-mp3.html"] .lg>*{opacity:0!important}
+html a[href="/convert/xlsx-to-pdf.html"] .lg{background:url(/assets/art/icons/convert__xlsx-to-pdf.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/convert/xlsx-to-pdf.html"] .lg>*{opacity:0!important}
+html a[href="/convert/zip.html"] .lg{background:url(/assets/art/icons/convert__zip.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/convert/zip.html"] .lg>*{opacity:0!important}
+html a[href="/doc/gongmun-checker.html"] .lg{background:url(/assets/art/icons/doc__gongmun-checker.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/gongmun-checker.html"] .lg>*{opacity:0!important}
+html a[href="/doc/gongmun-format.html"] .lg{background:url(/assets/art/icons/doc__gongmun-format.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/doc/gongmun-format.html"] .lg>*{opacity:0!important}
+html a[href="/gov/basic-livelihood.html"] .lg{background:url(/assets/art/icons/gov__basic-livelihood.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/basic-livelihood.html"] .lg>*{opacity:0!important}
+html a[href="/gov/basic-pension.html"] .lg{background:url(/assets/art/icons/gov__basic-pension.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/basic-pension.html"] .lg>*{opacity:0!important}
+html a[href="/gov/birth-report.html"] .lg{background:url(/assets/art/icons/gov__birth-report.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/birth-report.html"] .lg>*{opacity:0!important}
+html a[href="/gov/death-report.html"] .lg{background:url(/assets/art/icons/gov__death-report.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/death-report.html"] .lg>*{opacity:0!important}
+html a[href="/gov/family-cert-poa.html"] .lg{background:url(/assets/art/icons/gov__family-cert-poa.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/family-cert-poa.html"] .lg>*{opacity:0!important}
+html a[href="/gov/marriage-report.html"] .lg{background:url(/assets/art/icons/gov__marriage-report.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/marriage-report.html"] .lg>*{opacity:0!important}
+html a[href="/gov/passport.html"] .lg{background:url(/assets/art/icons/gov__passport.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/passport.html"] .lg>*{opacity:0!important}
+html a[href="/gov/poa.html"] .lg{background:url(/assets/art/icons/gov__poa.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/poa.html"] .lg>*{opacity:0!important}
+html a[href="/gov/resident-copy-poa.html"] .lg{background:url(/assets/art/icons/gov__resident-copy-poa.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/resident-copy-poa.html"] .lg>*{opacity:0!important}
+html a[href="/gov/seal-poa.html"] .lg{background:url(/assets/art/icons/gov__seal-poa.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/gov/seal-poa.html"] .lg>*{opacity:0!important}
+html a[href="/image/heic-jpg.html"] .lg{background:url(/assets/art/icons/image__heic-jpg.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/image/heic-jpg.html"] .lg>*{opacity:0!important}
+html a[href="/image/png-jpg.html"] .lg{background:url(/assets/art/icons/image__png-jpg.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/image/png-jpg.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/hwp-to-pdf.html"] .lg{background:url(/assets/art/icons/pdf__hwp-to-pdf.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/hwp-to-pdf.html"] .lg>*{opacity:0!important}
+html a[href="/pdf/word-hwp.html"] .lg{background:url(/assets/art/icons/pdf__word-hwp.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/word-hwp.html"] .lg>*{opacity:0!important}
+html a[href="/text/address-en.html"] .lg{background:url(/assets/art/icons/text__address-en.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/text/address-en.html"] .lg>*{opacity:0!important}
+html a[href="/text/diff.html"] .lg{background:url(/assets/art/icons/text__diff.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/text/diff.html"] .lg>*{opacity:0!important}
+html a[href="/text/find-replace.html"] .lg{background:url(/assets/art/icons/text__find-replace.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/text/find-replace.html"] .lg>*{opacity:0!important}
+html a[href="/text/money-hangul.html"] .lg{background:url(/assets/art/icons/text__money-hangul.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/text/money-hangul.html"] .lg>*{opacity:0!important}
+html a[href="/text/spell-helper.html"] .lg{background:url(/assets/art/icons/text__spell-helper.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/text/spell-helper.html"] .lg>*{opacity:0!important}

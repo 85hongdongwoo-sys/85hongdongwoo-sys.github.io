@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 자산의 변화",
+   "max": 70
+  },
+  {
+   "name": "② 부채의 변화",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 자산의 변화",
+   "pts": 70,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "감소하고",
+    "감소하고/줄어들고"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 부채의 변화",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "감소하는",
+    "감소하는/줄어드는"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 감소하고\n② 감소하는"
+  }
+ ]
+}

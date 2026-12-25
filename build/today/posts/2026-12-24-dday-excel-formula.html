@@ -1,0 +1,75 @@
+<!--meta {"title": "엑셀에서 D-day 계산하는 수식, 도구 숫자와 맞추기", "desc": "엑셀에서 D-day를 =목표일-TODAY()로 세는 법, D- 글자 붙이기, 주말·공휴일 뺀 평일 수, 시간까지 세는 수식과 2027년 주요 날짜 D-day를 정리했어요.", "h1": "엑셀에서 <b>D-day 계산</b>, 수식 하나면 돼요", "lead": "엑셀에서는 목표일에서 오늘을 빼는 =A2-TODAY() 하나로 D-day가 나와요. 2026년 12월 24일에 2027년 설날(2월 7일)을 넣으면 45, 위 도구의 D-45와 똑같아요. 글자 붙이기, 평일만 세기, 시간까지 세기도 차례로 볼게요.", "tool": "/calendar/dday.html", "tool_label": "D-day 계산기", "kw": "d-day 계산"} -->
+<section class="card guide">
+<h2>D-day 계산, 엑셀과 도구가 같은 숫자인 이유</h2>
+<p>D-day는 ‘목표일 − 오늘’ 한 번의 뺄셈이에요. 엑셀은 날짜를 속으로 숫자(1900년 1월 1일이 1)로 기억하기 때문에 날짜끼리 빼면 그 사이 날수가 바로 나와요. 위 도구도 오늘은 세지 않고 목표일은 세는 같은 방식이라 두 숫자가 맞아요.</p>
+<p>그래서 엑셀에서 숫자가 하루 어긋난다면 대부분 둘 중 하나예요. 오늘을 1일로 세고 싶었는데 +1을 안 붙였거나, TODAY() 대신 직접 적은 날짜가 어제 날짜로 남아 있는 경우예요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-24-dday-excel-formula/1.webp" width="752" height="1192" loading="lazy" alt="기준일 2026년 12월 24일, 목표일 2027년 2월 7일을 넣어 D-45, 6주 3일, 평일 29일, 주말·공휴일 16일이 나온 D-day 계산기 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 2026년 12월 24일에 설날(2027년 2월 7일)을 고른 결과 — D-45, 평일 29일이에요.</figcaption></figure>
+</section>
+
+<section class="card guide">
+<h2>엑셀 D-day 수식 표 (복사해서 쓰기)</h2>
+<p>A2 칸에 목표일을 2027-02-07처럼 하이픈으로 적었다고 할게요. 결과는 2026년 12월 24일에 열었을 때 값이에요.</p>
+<div class="scroll"><table style="min-width:600px"><thead><tr><th>알고 싶은 것</th><th>수식</th><th>결과</th><th>한 줄 설명</th></tr></thead><tbody>
+<tr><td>남은 날</td><td><code>=A2-TODAY()</code></td><td>45</td><td>가장 기본이에요</td></tr>
+<tr><td>D- 글자 붙이기</td><td><code>="D-"&amp;A2-TODAY()</code></td><td>D-45</td><td>뺄셈이 먼저 계산돼요</td></tr>
+<tr><td>지난 날 (D+)</td><td><code>="D+"&amp;TODAY()-A2</code></td><td>-</td><td>목표일이 지났을 때만 써요</td></tr>
+<tr><td>주·일로</td><td><code>=INT((A2-TODAY())/7)&amp;"주 "&amp;MOD(A2-TODAY(),7)&amp;"일"</code></td><td>6주 3일</td><td>공부 계획 나눌 때 편해요</td></tr>
+<tr><td>평일만 (주말 빼기)</td><td><code>=NETWORKDAYS(TODAY()+1,A2)</code></td><td>31</td><td>내일부터 세야 도구와 같아요</td></tr>
+<tr><td>평일만 (공휴일도 빼기)</td><td><code>=NETWORKDAYS(TODAY()+1,A2,E2:E3)</code></td><td>29</td><td>E열에 공휴일 날짜를 적어 둬요</td></tr>
+<tr><td>오늘 포함해서 세기</td><td><code>=A2-TODAY()+1</code></td><td>46</td><td>‘○일째’처럼 셀 때만 써요</td></tr>
+</tbody></table></div>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-24-dday-excel-formula/3.webp" width="816" height="464" loading="lazy" alt="A2에 2027-02-07을 넣고 남은 날, D- 글자, 주·일, 평일 수를 구하는 엑셀 수식 다섯 줄과 결과 45, D-45, 6주 3일, 31, 29를 정리한 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. 수식 다섯 줄과 결과 — E2:E3에 성탄절과 신정을 넣으면 평일이 31일에서 29일로 줄어요.</figcaption></figure>
+<p>NETWORKDAYS는 시작일과 끝날을 둘 다 세는 함수예요. 그래서 TODAY()를 그대로 넣으면 오늘이 평일일 때 하루가 더 붙어요. 도구처럼 ‘내일부터 목표일까지’를 세려면 시작을 TODAY()+1로 적어 주세요. 구글 스프레드시트도 TODAY·NETWORKDAYS를 같은 이름으로 쓰니 수식을 그대로 붙여 넣으면 돼요.</p>
+</section>
+
+<section class="card guide">
+<h2>결과가 날짜로 보이거나 오류가 날 때</h2>
+<p>수식은 맞는데 엉뚱한 값이 보이는 경우가 많아요. 고치는 방법은 대부분 셀 서식이나 날짜 적는 방식에 있어요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-24-dday-excel-formula/4.webp" width="816" height="360" loading="lazy" alt="같은 수식 =A2-TODAY()가 셀 서식이 날짜일 때는 1900-02-14로, 일반일 때는 45로 보이는 비교 그림" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. 사진 속 1900-02-14는 숫자 45를 날짜로 바꿔 보인 것이라, 서식만 ‘일반’으로 바꾸면 돼요.</figcaption></figure>
+<div class="scroll"><table style="min-width:520px"><thead><tr><th>보이는 증상</th><th>왜 그럴까</th><th>이렇게 고쳐요</th></tr></thead><tbody>
+<tr><td>1900-02-14 같은 날짜가 나와요</td><td>결과 칸 서식이 날짜예요</td><td>셀 서식을 ‘일반’이나 ‘숫자’로 바꿔요</td></tr>
+<tr><td>#VALUE! 오류가 나요</td><td>목표일이 글자로 들어갔어요 (예: 2027.02.07)</td><td>2027-02-07처럼 하이픈으로 다시 적어요</td></tr>
+<tr><td>어제 연 파일과 숫자가 달라요</td><td>TODAY()는 열 때마다 오늘로 바뀌어요</td><td>정상이에요. 날짜를 고정하려면 기준 칸에 Ctrl+; 로 오늘 날짜를 박아 넣어요</td></tr>
+<tr><td>숫자 앞에 - 가 붙어요</td><td>목표일이 이미 지났어요</td><td>D+ 수식(TODAY()-A2)으로 바꿔요</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card guide">
+<h2>2027년 주요 날짜 D-day 표 (2026년 12월 24일 기준)</h2>
+<p>새해 계획표에 바로 옮겨 적을 수 있게 많이 찾는 날짜를 모았어요. 평일 수는 내일(12월 25일)부터 그날까지 토·일요일과 공휴일을 뺀 날이에요. 날짜가 하루 지나면 D- 숫자도 하나씩 줄어요.</p>
+<div class="scroll"><table style="min-width:520px"><thead><tr><th>날짜</th><th>무슨 날</th><th>D-day</th><th>주·일</th><th>평일 수</th></tr></thead><tbody>
+<tr><td>2027년 1월 1일 (금)</td><td>신정</td><td>D-8</td><td>1주 1일</td><td>4일</td></tr>
+<tr><td>2027년 2월 6일 (토)</td><td>설 연휴 첫날</td><td>D-44</td><td>6주 2일</td><td>29일</td></tr>
+<tr><td>2027년 2월 7일 (일)</td><td>설날</td><td>D-45</td><td>6주 3일</td><td>29일</td></tr>
+<tr><td>2027년 3월 1일 (월)</td><td>삼일절</td><td>D-67</td><td>9주 4일</td><td>42일</td></tr>
+<tr><td>2027년 5월 5일 (수)</td><td>어린이날</td><td>D-132</td><td>18주 6일</td><td>87일</td></tr>
+<tr><td>2027년 9월 15일 (수)</td><td>추석</td><td>D-265</td><td>37주 6일</td><td>177일</td></tr>
+<tr><td>2027년 12월 25일 (토)</td><td>성탄절</td><td>D-366</td><td>52주 2일</td><td>246일</td></tr>
+</tbody></table></div>
+<p>내년 성탄절이 D-365가 아니라 D-366인 이유는 오늘이 24일이기 때문이에요. 1년 뒤 같은 날(2027년 12월 24일)이 D-365이고, 그다음 날이라 하루가 더해져요.</p>
+<p class="note">출처: 정책브리핑 「2027년 월력요항」 보도자료(한국천문연구원·우주항공청), 「관공서의 공휴일에 관한 규정」. D-day와 평일 수는 위 도구로 직접 계산해 맞춰 봤어요. 회사마다 쉬는 날이 다를 수 있어요.</p>
+</section>
+
+<section class="card guide">
+<h2>엑셀 없이 도구로 바로 세는 순서</h2>
+<ol>
+<li class="td-step"><b>목표일만 골라요.</b> 기준일 칸에는 오늘이 이미 들어 있어요. 새해·설날·추석처럼 자주 쓰는 날은 아래 단추를 누르면 바로 들어가요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-24-dday-excel-formula/2.webp" width="816" height="452" loading="lazy" alt="D-day 계산기의 목표일 칸, 새해·크리스마스·설날 같은 빠른 선택 단추, 기념일 방식 체크 칸에 1~3번 표시가 붙은 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. ① 목표일 칸, ② 빠른 선택 단추, ③ 첫날을 1일로 셀 때만 켜는 칸이에요.</figcaption></figure>
+<ol start="2">
+<li class="td-step"><b>네 칸을 계획에 옮겨요.</b> 주·일 칸은 주간 계획, 평일 칸은 출근·등교하는 날 기준 계획에 맞아요.</li>
+<li class="td-step"><b>이름을 붙여 저장해요.</b> 여러 날을 저장하면 날짜 순서대로 쌓이고, 다음에 열면 숫자가 그날 기준으로 다시 세어져요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-24-dday-excel-formula/5.webp" width="767" height="612" loading="lazy" alt="2027 새해 D-8, 설날 D-45, 어린이날 여행 D-132, 추석 D-265가 저장된 내 D-day 목록 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. 저장한 D-day 목록 예시 — 목록 전체를 달력 파일(.ics)로 받아 휴대폰 달력에 넣을 수 있어요.</figcaption></figure>
+<ol start="4">
+<li class="td-step"><b>엑셀로 옮길 땐 날짜만 가져가요.</b> 도구에서 확인한 목표일을 A열에 적고 위 표의 수식을 붙이면, 파일을 열 때마다 숫자가 저절로 줄어들어요.</li>
+</ol>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>D-day를 시간까지 세려면?</summary><p>이 도구는 날 단위로만 세요. 시간이 필요하면 엑셀에서 <code>=INT((A2+TIME(9,0,0)-NOW())*24)</code>처럼 목표 시각(예: 오전 9시)을 더한 뒤 NOW()를 빼고 24를 곱하면 남은 시간이 나와요. TODAY()는 날짜만, NOW()는 지금 시각까지 담는 차이가 있어요.</p></details>
+<details><summary>엑셀 D-day 수식에서 오늘을 넣고 세야 하나요?</summary><p>시험·마감·여행처럼 ‘며칠 남았나’를 볼 때는 <code>=A2-TODAY()</code> 그대로 쓰면 돼요. 금연 며칠째, 만난 지 며칠째처럼 첫날을 1일로 세는 경우만 끝에 +1을 붙여요.</p></details>
+<details><summary>다른 D-day 계산기와 하루 차이가 나요.</summary><p>첫날을 넣고 세는지, 빼고 세는지가 달라서예요. 첫날을 넣는 쪽이 하루 많아요. 위 도구에서 ‘기준일을 1일로 세기’를 켜고 끄며 비교해 보면 어느 방식인지 바로 알 수 있어요.</p></details>
+<details><summary>여러 목표일을 엑셀 한 시트에서 관리할 수 있나요?</summary><p>A열에 목표일을 줄줄이 적고 B2에 <code>=A2-TODAY()</code>를 넣은 뒤 아래로 끌어 채우면 줄마다 D-day가 나와요. 정렬 기능으로 B열을 오름차순 정렬하면 가까운 날부터 볼 수 있어요.</p></details>
+</section>

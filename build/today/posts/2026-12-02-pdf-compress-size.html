@@ -1,0 +1,93 @@
+<!--meta {"title": "PDF 용량 줄이기 무료 사이트 — 10MB·5MB 제한 맞추는 법, 글자 그대로 두고 사진만 압축", "desc": "PDF 용량은 글자가 아니라 사진·스캔 그림이 대부분을 차지해요. 글자는 살리고 사진만 다시 압축하면 화질 손해가 적고, 스캔본은 쪽을 150dpi 그림으로 바꾸면 크게 줄어요. 내 파일에 맞는 설정을 글 안에서 바로 알아봐요.", "h1": "PDF 용량 줄이기, <b>제출 한도에 맞춰</b> 무료로", "lead": "‘첨부 파일은 10MB 이하’라는 안내 앞에서 막혔다면, 먼저 내 PDF가 왜 무거운지부터 보면 쉬워요. 아래에 파일을 넣으면 사진이 얼마나 차지하는지, 얼마나 줄여야 하는지, 어떤 설정부터 해 보면 좋은지 알려 드려요. 파일은 이 화면 밖으로 나가지 않아요.", "tool": "/pdf/compress.html", "tool_label": "PDF 압축 도구 열기 (여러 파일 한 번에)", "kw": "pdf 용량 줄이기"} -->
+<section class="card guide">
+<h2>내 PDF, 얼마나 줄여야 할까요?</h2>
+<p>PDF 파일을 고르거나, 파일 없이 용량만 적어도 돼요. 목표 용량은 제출하는 곳이 정한 숫자를 넣으세요.</p>
+<div class="td-mini">
+<div class="f"><label for="pzFile">PDF 파일 (선택)</label><input id="pzFile" type="file" accept="application/pdf,.pdf" style="max-width:100%"></div>
+<div class="grid g2" style="margin-top:8px">
+<div class="f"><label for="pzSize">지금 용량 (MB)</label><input id="pzSize" type="number" min="0" step="0.1" inputmode="decimal" value="18"></div>
+<div class="f"><label for="pzGoal">목표 용량 (MB)</label><input id="pzGoal" type="number" min="0" step="0.1" inputmode="decimal" value="10"></div>
+</div>
+<div class="f" style="margin-top:8px"><label for="pzKind">어떤 PDF인가요?</label><select id="pzKind"><option value="scan" selected>복합기·휴대폰으로 스캔한 서류</option><option value="photo">사진이 많이 들어간 자료 (발표·포트폴리오)</option><option value="text">한글·워드에서 저장한 글자 위주 문서</option></select></div>
+<div id="pzOut" class="out" style="margin-top:12px;word-break:keep-all;overflow-wrap:anywhere">용량을 넣으면 여기에 결과가 나와요.</div>
+</div>
+<p class="note">파일을 고르면 PDF 안의 그림 개수와 그림이 차지하는 대략의 비율을 읽어 ‘어떤 PDF인가요’를 알아서 골라 줘요. 실제 압축은 하지 않아요.</p>
+</section>
+
+<section class="card guide">
+<h2>PDF가 무거운 이유는 대부분 ‘그림’이에요</h2>
+<p>글자는 한 글자에 몇 바이트면 충분해서, 수십 쪽짜리 보고서도 글자만 있으면 1MB를 넘기 어려워요. 반대로 스캔한 서류는 종이 한 장을 통째로 사진처럼 찍은 것이라 몇 쪽만 돼도 수 MB가 되기 쉬워요.</p>
+<ul>
+<li><b>스캔본</b> — 쪽 전체가 그림이에요. 해상도를 낮추면 크게 줄어요.</li>
+<li><b>사진이 든 문서</b> — 글자는 가볍고 사진이 무거워요. 글자는 그대로 두고 사진만 다시 압축하면 읽기 좋은 상태로 줄어요.</li>
+<li><b>글자 위주 문서</b> — 줄일 게 거의 없어요. 이럴 땐 압축보다 쪽을 나눠 보내는 편이 빨라요.</li>
+</ul>
+<p>그래서 ‘PDF 용량 줄이기’는 결국 <b>그림을 얼마나 작게 다시 만드느냐</b>의 문제예요. 해상도를 절반으로 낮추면 픽셀 수는 4분의 1이 되니까, 숫자를 조금만 바꿔도 용량이 크게 달라져요.</p>
+</section>
+
+<section class="card guide">
+<h2>상황별로 고르는 압축 설정</h2>
+<div class="scroll"><table><thead><tr><th>상황</th><th>먼저 해 볼 설정</th><th>그래도 크면</th><th>조심할 점</th></tr></thead><tbody>
+<tr><td>회사·학교 제출용 스캔 서류</td><td>그림 150dpi (읽기 좋게)</td><td>흑백으로 + 그림 100dpi</td><td>도장·서명이 뭉개지지 않았는지 확대해 보기</td></tr>
+<tr><td>사진 많은 발표 자료·포트폴리오</td><td>추천 · 화질과 용량 균형</td><td>강하게 · 사진 작게</td><td>글자·링크는 그대로 남아요</td></tr>
+<tr><td>메일로 보낼 큰 파일</td><td>추천 · 화질과 용량 균형</td><td>쪽을 나눠 두 통으로</td><td>받는 메일 한도도 따로 있어요</td></tr>
+<tr><td>컬러 도장·그래프가 중요한 서류</td><td>약하게 · 사진 고화질</td><td>그림 200dpi (인쇄용)</td><td>흑백은 쓰지 않기</td></tr>
+<tr><td>한글·워드에서 저장한 문서</td><td>압축보다 원본 확인</td><td>PDF 나누기로 쪽 나누기</td><td>그림으로 바꾸면 오히려 커질 수 있어요</td></tr>
+</tbody></table></div>
+<p>메일로 보낼 때 참고: Gmail은 첨부 파일을 최대 25MB까지 보낼 수 있고, 그보다 크면 파일 대신 Google 드라이브 링크가 자동으로 들어가요. 회사·학교 계정은 관리자가 한도를 따로 정할 수 있어요.</p>
+<p class="note">출처: Gmail 고객센터 ‘Gmail 메일로 첨부파일 전송하기’(2026년 12월 확인). 압축 설정 이름은 홍라이프 PDF 압축 도구 화면 기준이에요.</p>
+</section>
+
+<section class="card guide">
+<h2>무료로 PDF 용량 줄이는 순서</h2>
+<ol>
+<li class="td-step"><b>파일을 넣어요.</b> PDF 압축 도구를 열고 파일을 끌어다 놓거나 눌러서 골라요. 여러 개를 한 번에 넣어도 되고, 쪽수와 원본 용량이 바로 보여요. 파일은 서버로 올라가지 않아요.</li>
+<li class="td-step"><b>압축 방법을 골라요.</b> ‘글자 그대로 (사진만 다시 압축)’ 묶음의 약하게·추천·강하게, 또는 스캔본용 ‘쪽 전체를 그림으로’ 묶음의 200·150·100dpi 가운데 하나를 골라요. 위 미니 도구가 알려 준 설정부터 시작하면 돼요.</li>
+<li class="td-step"><b>목표 용량을 적어요.</b> 제출처 한도가 있으면 ‘목표 용량 (선택, MB)’ 칸에 숫자를 적어요. 첫 결과가 더 크면 도구가 화질을 조금씩 낮춰 몇 번 더 만들어 봐요. 더 줄여야 하면 ‘흑백으로 (더 작게)’를 켜요.</li>
+<li class="td-step"><b>결과를 확인하고 받아요.</b> ‘압축해서 받기’를 누르면 원본·압축 후 용량과 줄어든 비율이 나와요. 여러 파일은 ‘모두 ZIP으로 받기’로 한 번에 받아요.</li>
+<li class="td-step"><b>원본은 지우지 마세요.</b> 쪽을 그림으로 바꾼 PDF는 글자 선택·검색·링크가 되지 않아요. 고칠 일이 생기면 원본에서 다시 시작하세요.</li>
+</ol>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>PDF 용량 줄이기 무료 사이트에 서류를 올려도 괜찮을까요?</summary><p>홍라이프 PDF 압축 도구는 파일을 서버로 보내지 않고 지금 쓰는 브라우저 안에서 처리해요. 주민등록번호처럼 민감한 내용이 든 서류라면 이런 방식인지 먼저 확인하는 게 좋아요.</p></details>
+<details><summary>압축했는데 거의 안 줄었어요. 왜 그런가요?</summary><p>한글·워드에서 바로 저장한 글자 위주 PDF는 원래 가벼워서 줄일 게 없어요. 이럴 때 도구는 ‘줄일 게 없어요 (원본 유지)’라고 알려 줘요. 한도를 넘는다면 PDF 나누기로 쪽을 나눠 여러 파일로 내는 방법이 있어요.</p></details>
+<details><summary>PDF 용량 줄이기 10MB 이하로 맞추려면 어떻게 하나요?</summary><p>목표 용량 칸에 10을 적고 압축하면 돼요. 스캔본은 ‘그림 150dpi’로 시작하고, 그래도 넘으면 흑백을 켜거나 100dpi로 내려 보세요. 컬러가 중요한 서류라면 흑백 대신 쪽을 나누는 편이 안전해요.</p></details>
+<details><summary>맥북이나 휴대폰에서도 되나요?</summary><p>설치하는 프로그램이 아니라 웹 페이지라서 맥, 윈도우, 휴대폰 브라우저에서 모두 열려요. 다만 쪽이 아주 많은 스캔본은 휴대폰에서 시간이 오래 걸릴 수 있어 컴퓨터가 더 편해요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/pdf/split.html"><b>PDF 나누기</b><span>압축해도 크면 쪽 범위로 나눠 여러 파일로</span></a></li>
+<li><a href="/pdf/merge.html"><b>PDF 합치기</b><span>여러 서류를 먼저 묶고 한 번에 압축</span></a></li>
+<li><a href="/pdf/grayscale.html"><b>PDF 흑백 변환</b><span>컬러 스캔을 회색조로 바꿔 가볍게</span></a></li>
+<li><a href="/image/compress.html"><b>사진 용량 줄이기</b><span>PDF로 만들기 전에 사진부터 목표 KB로</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var F=document.getElementById("pzFile"),S=document.getElementById("pzSize"),G=document.getElementById("pzGoal"),K=document.getElementById("pzKind"),O=document.getElementById("pzOut"),info="";
+function num(el){var v=parseFloat(el.value);return isFinite(v)&&v>0?v:0}
+function mb(v){return v<1?Math.max(1,Math.round(v*1024))+"KB":(v>=10?v.toFixed(1):v.toFixed(2))+"MB"}
+function run(){var s=num(S),g=num(G),k=K.value,h=info;
+if(!s){O.innerHTML=h+"지금 용량을 MB로 적어 주세요. (파일 탐색기나 ‘정보 가져오기’에서 볼 수 있어요)";return}
+if(!g){O.innerHTML=h+"목표 용량을 MB로 적어 주세요. 제출처 안내에 적힌 숫자를 넣으면 돼요.";return}
+if(s<=g){O.innerHTML=h+"<b>이미 목표 안이에요.</b> 지금 "+mb(s)+"로 "+mb(g)+" 한도를 넘지 않아요. 그대로 내도 돼요.";return}
+var need=Math.round((1-g/s)*100),rec,more;
+if(k==="text"){rec="압축보다 <b>PDF 나누기</b>가 먼저예요";more="글자 위주 문서는 압축해도 거의 줄지 않아요. "+Math.ceil(s/(g*0.9))+"개 파일로 나누면 한 파일이 "+mb(s/Math.ceil(s/(g*0.9)))+"쯤 돼요.";}
+else if(k==="photo"){if(need<=50){rec="<b>추천 · 화질과 용량 균형</b>";more="글자·링크는 그대로 두고 사진만 다시 압축해요."}else if(need<=75){rec="<b>강하게 · 사진 작게</b>";more="사진이 조금 흐려질 수 있으니 받은 뒤 확대해서 확인하세요."}else{rec="<b>강하게 · 사진 작게</b> + 흑백 또는 나누기";more="많이 줄여야 해요. 컬러가 중요하면 흑백 대신 쪽을 나누세요."}}
+else{if(need<=40){rec="<b>그림 200dpi (인쇄용)</b> 또는 <b>추천</b>";more="조금만 줄이면 돼서 화질을 높게 남길 수 있어요."}else if(need<=70){rec="<b>그림 150dpi (읽기 좋게)</b>";more="스캔 서류에 가장 무난한 설정이에요."}else{rec="<b>그림 100dpi (가장 작게)</b> + 흑백으로";more="작은 글씨·도장이 읽히는지 꼭 확대해서 확인하세요."}}
+O.innerHTML=h+"<b>"+need+"% 이상 줄여야 해요</b> ("+mb(s)+" → "+mb(g)+" 이하)<br>먼저 해 볼 설정: "+rec+"<br>"+more;}
+F.onchange=function(){var f=F.files&&F.files[0];info="";if(!f){run();return}
+S.value=Math.max(0.001,f.size/1048576).toFixed(3);
+if(f.size>200*1048576){info="파일이 커서 용량만 읽었어요.<br>";run();return}
+var r=new FileReader();r.onload=function(){try{var t=new TextDecoder("latin1").decode(new Uint8Array(r.result)),re=/\/Subtype\s*\/Image/g,m,n=0,bytes=0;
+while((m=re.exec(t))){n++;var a=t.lastIndexOf(" obj",m.index),b=t.indexOf("stream",m.index);var d=t.slice(a<0?m.index:a,b<0?m.index+400:b),L=/\/Length\s+(\d+)(?!\s+\d+\s+R)/.exec(d);if(L)bytes+=+L[1]}
+var pr=n?Math.min(100,Math.round(bytes/f.size*100)):0;
+if(!/%PDF-/.test(t.slice(0,1024))){info="PDF 파일이 아닌 것 같아요. 용량만 읽었어요.<br>"}
+else{K.value=n===0||(bytes&&pr<20)?"text":(pr>=80?"scan":"photo");info="읽은 파일: 그림 "+n+"개"+(bytes?" · 그림이 약 "+pr+"% 차지":"")+" → ‘"+K.options[K.selectedIndex].text+"’로 골랐어요<br>"}
+}catch(e){info="파일을 읽지 못해서 용량만 넣었어요.<br>"}run()};
+r.onerror=function(){info="파일을 읽지 못해서 용량만 넣었어요.<br>";run()};r.readAsArrayBuffer(f)};
+[S,G].forEach(function(e){e.addEventListener("input",run)});K.onchange=run;run();
+})();
+</script>

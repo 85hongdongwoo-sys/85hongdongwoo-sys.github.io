@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "㉠ 정답",
+   "max": 34
+  },
+  {
+   "name": "㉡ 정답",
+   "max": 33
+  },
+  {
+   "name": "㉢ 정답",
+   "max": 33
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "㉠ 정답",
+   "pts": 34,
+   "marker": [
+    "㉠"
+   ],
+   "kind": "text",
+   "keys": [
+    "탄력적"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "㉡ 정답",
+   "pts": 33,
+   "marker": [
+    "㉡"
+   ],
+   "kind": "text",
+   "keys": [
+    "수요와 공급"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "㉢ 정답",
+   "pts": 33,
+   "marker": [
+    "㉢"
+   ],
+   "kind": "text",
+   "keys": [
+    "무역 분쟁 초래"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "㉠: 탄력적\n㉡: 수요와 공급\n㉢: 무역 분쟁 초래\n(근거) 슬라이드 관세는 관세율을 탄력적으로 부과하고, 할당 관세는 부족분만 수입해 수요와 공급의 균형을 유지하며, 긴급 관세는 잦으면 무역 분쟁을 초래한다."
+  }
+ ]
+}

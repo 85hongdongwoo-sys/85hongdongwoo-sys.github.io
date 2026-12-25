@@ -1,0 +1,116 @@
+<!--meta {"title": "PNG JPG 변환 무료 — 고화질 그대로, 용량이 줄지 늘지 먼저 보고 바꾸기", "desc": "PNG JPG 변환은 설치 없이 브라우저에서 무료로 돼요. 사진은 JPG로 바꾸면 작아지지만 캡처·로고는 오히려 커질 수 있어요. 바꾸기 전에 용량 차이를 글 안에서 바로 비교해 보세요.", "h1": "PNG JPG 변환, <b>바꾸기 전에 용량부터</b> 비교하기", "lead": "업로드 칸이 ‘JPG만 가능’이라고 하거나, PNG 사진 한 장이 10MB 가까이 나와서 곤란했던 적 있으시죠? 그런데 무작정 JPG로 바꾸면 글자가 번지거나, 투명했던 배경이 까맣게 바뀌기도 해요. 어떤 그림을 어느 형식으로 두면 좋은지, 바꾸기 전에 숫자로 먼저 확인해 볼게요.", "tool": "/image/png-jpg.html", "tool_label": "PNG JPG 변환 (PNG를 JPG로, JPG를 PNG로)", "kw": "png jpg 변환"} -->
+<section class="card guide">
+<h2>내 그림은 PNG가 작을까, JPG가 작을까? 바로 재 보기</h2>
+<p>같은 그림이라도 PNG로 저장할 때와 JPG로 저장할 때 용량이 꽤 달라요. 아래 칸에 이미지를 넣으면 두 형식으로 각각 저장해 보고 용량을 나란히 보여 드려요. 이미지가 없으면 ‘예시 두 장으로 비교’를 눌러 보세요. 막대그래프 캡처 같은 그림 한 장, 사진처럼 색이 자잘하게 섞인 그림 한 장을 이 자리에서 그려서 비교해요.</p>
+<div class="td-mini">
+<div class="grid g2">
+<div class="f"><span style="display:block;font-weight:600;font-size:14px;margin-bottom:6px">이미지 (PNG·JPG·WEBP, 6장까지)</span><input id="pjFile" type="file" accept="image/png,image/jpeg,image/webp" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><label for="pjFile" class="btn sm" style="cursor:pointer;display:inline-flex;width:auto;margin:0 8px 0 0">이미지 고르기</label> <span id="pjName" class="note">고른 파일 없음</span></div>
+<div class="f"><label for="pjQ">JPG 품질 <b id="pjQV">90</b>%</label><input id="pjQ" type="range" min="50" max="100" step="5" value="90" style="width:100%"></div>
+<div class="f"><label for="pjBg">투명한 부분을 채울 색 (JPG)</label><select id="pjBg"><option value="#ffffff">흰색</option><option value="#000000">검정</option></select></div>
+</div>
+<p style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn sm ghost" id="pjEx">예시 두 장으로 비교</button><button type="button" class="btn sm ghost" id="pjClr">비우기</button></p>
+<div id="pjOut" class="out" style="margin-top:12px">이미지를 고르거나 예시로 비교해 보세요.</div>
+</div>
+<p class="note">이미지는 이 화면 안에서만 바꾸고 어디에도 보내지 않아요. 용량은 지금 쓰는 브라우저의 저장 방식으로 잰 값이라, 다른 브라우저나 프로그램에서는 조금 다르게 나올 수 있어요.</p>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-png-jpg-convert/1.webp" width="672" height="472" loading="lazy" alt="막대그래프 예시와 사진 같은 예시를 PNG와 JPG 품질 90%로 저장해 용량을 비교한 결과 표" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 1. 예시 두 장 비교 결과 — 그래프는 PNG 쪽이, 사진 같은 그림은 JPG 쪽이 훨씬 작아요(12.8KB 대 15.7KB, 503.4KB 대 81.4KB).</figcaption></figure>
+<p>결과에서 ‘작은 쪽’ 표시가 붙은 형식이 그 그림에 맞는 형식이에요. 업로드 조건 때문에 꼭 JPG여야 하는 게 아니라면, 작은 쪽을 고르면 화질과 용량을 둘 다 챙길 수 있어요.</p>
+</section>
+
+<section class="card guide">
+<h2>용량이 줄기도 하고 늘기도 하는 이유</h2>
+<p>두 형식은 그림을 줄이는 방법이 서로 달라요.</p>
+<ul>
+<li><b>PNG는 하나도 버리지 않아요.</b> 점 하나하나의 색을 그대로 남기면서 ‘흰색이 300칸 이어짐’처럼 되풀이되는 부분을 짧게 적어 둬요. 그래서 단색 면과 선이 많은 화면 캡처·표·로고는 아주 작아지고, 색이 점마다 미세하게 다른 사진은 줄일 거리가 없어 커져요.</li>
+<li><b>JPG는 눈에 덜 띄는 차이를 덜어 내요.</b> 사람 눈이 잘 못 알아채는 아주 작은 색 변화를 버리는 대신 크게 줄여요. 사진에는 잘 맞지만, 글자 테두리처럼 색이 갑자기 바뀌는 곳에는 자잘한 얼룩이 생겨요.</li>
+</ul>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-png-jpg-convert/2.webp" width="816" height="380" loading="lazy" alt="같은 글자 그림을 PNG로 저장한 것과 JPG 품질 50%로 저장한 것을 네 배로 확대해 나란히 놓은 비교" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 2. 같은 글자를 네 배로 확대한 모습 — JPG 품질 50%에서는 글자 둘레에 얼룩이 생겨요.</figcaption></figure>
+<p>그래서 ‘PNG를 JPG로 바꾸면 무조건 작아진다’는 말은 사진일 때만 맞아요. 반대로 JPG를 PNG로 바꾼다고 이미 생긴 얼룩이 사라지지도 않아요. 버린 정보는 되돌아오지 않거든요.</p>
+<p class="note">PNG가 손실 없는 압축이고 JPG(JPEG)가 손실 압축이라는 내용은 W3C PNG 명세와 ITU-T T.81(JPEG 표준)에 따른 것이에요.</p>
+</section>
+
+<section class="card guide">
+<h2>이럴 땐 이렇게: 상황별 형식 고르기</h2>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>상황</th><th>고를 형식</th><th>한 줄 이유</th></tr></thead><tbody>
+<tr><td>휴대폰으로 찍은 사진을 올려야 해요</td><td>JPG (품질 85~90)</td><td>눈에 띄는 차이 없이 용량이 크게 줄어요</td></tr>
+<tr><td>화면 캡처·엑셀 표·그래프를 보내요</td><td>PNG 그대로</td><td>글자가 또렷하고 대개 PNG 쪽이 더 작아요</td></tr>
+<tr><td>배경이 투명한 로고·스티커예요</td><td>PNG 그대로</td><td>JPG는 투명을 담지 못해 배경이 색으로 채워져요</td></tr>
+<tr><td>업로드 칸이 JPG만 받아요</td><td>JPG (흰색 채우기)</td><td>투명 부분은 흰색으로 채우면 문서 바탕과 어울려요</td></tr>
+<tr><td>사진을 여러 번 고쳐서 저장할 거예요</td><td>중간에는 PNG, 마지막에 JPG</td><td>JPG로 저장할 때마다 얼룩이 조금씩 쌓여요</td></tr>
+</tbody></table></div>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-png-jpg-convert/3.webp" width="816" height="310" loading="lazy" alt="투명 배경 별 모양 그림을 JPG로 바꿀 때 흰색으로 채운 결과와 검정으로 채운 결과" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 3. 투명 배경 PNG를 JPG로 바꾸면 빈 곳이 고른 색으로 채워져요. 밝은 문서에는 흰색, 어두운 화면에는 검정이 자연스러워요.</figcaption></figure>
+</section>
+
+<section class="card guide">
+<h2>PNG JPG 변환 도구로 여러 장 한 번에 바꾸는 순서</h2>
+<p>글 안 칸은 비교용이라 한 장씩 받아야 해요. 여러 장을 한꺼번에 바꾸거나 WEBP·HEIC 파일까지 섞여 있다면 홍라이프의 PNG JPG 변환 도구가 편해요.</p>
+<ol>
+<li class="td-step"><b>이미지를 끌어다 놓아요.</b> 여러 장을 한 번에 놓을 수 있어요. 모두 PNG면 ‘JPG로’, 모두 JPG면 ‘PNG로’가 저절로 골라져요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-png-jpg-convert/4.webp" width="816" height="296" loading="lazy" alt="PNG JPG 변환 도구의 이미지 놓는 칸에 1번 표시가 붙은 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 4. PNG JPG 변환 도구 첫 화면 — ① 이미지를 놓는 칸</figcaption></figure>
+<ol start="2">
+<li class="td-step"><b>바꿀 형식을 확인해요.</b> ‘JPG로’, ‘PNG로’, ‘WEBP로’ 중에서 골라요. PNG로 고르면 품질과 색 칸은 숨겨져요.</li>
+<li class="td-step"><b>JPG 품질과 채울 색을 정해요.</b> 품질은 50~100% 사이에서 고르고 처음 값은 90%예요. 투명한 부분은 기본으로 흰색이 채워지고, 검정도 고를 수 있어요.</li>
+<li class="td-step"><b>‘바꿔서 받기’를 누르고 표를 봐요.</b> 장마다 원래 용량과 바꾼 뒤 용량, 늘거나 준 비율이 나와요. 커진 그림은 원본 그대로 쓰는 편이 나아요.</li>
+<li class="td-step"><b>파일을 받아요.</b> 한 장이면 원래 이름에 확장자만 바뀌어 받아지고, 여러 장이면 ‘JPG_5장.zip’처럼 ZIP 하나로 묶여 받아져요.</li>
+</ol>
+<figure style="margin:14px 0 4px"><img src="img/2026-12-05-png-jpg-convert/5.webp" width="816" height="768" loading="lazy" alt="바꿀 형식, JPG 품질 막대, 투명한 부분 색, 바꾼 뒤 용량 표에 2번부터 5번까지 표시가 붙은 도구 화면" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px"><figcaption class="note" style="text-align:center;margin-top:6px">사진 5. ② 바꿀 형식, ③ JPG 품질, ④ 투명한 부분 색, ⑤ 바꾼 뒤 용량 표 — 이 예시의 캡처와 스티커 PNG는 JPG로 바꾸자 오히려 92%, 74% 커졌어요.</figcaption></figure>
+<p class="note">도구 기능은 홍라이프 PNG JPG 변환 화면과 설명을 직접 확인해서 적었어요. 바꾸는 동안 가로·세로 픽셀 수는 그대로이고, 촬영 정보·위치 정보 같은 사진 속 정보는 새 파일에 따라가지 않아요.</p>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>PNG JPG 변환 무료로 해도 화질이 떨어지지 않나요?</summary><p>JPG로 바꿀 때는 조금이라도 정보가 줄어요. 다만 품질 85~90%면 사진에서는 눈으로 차이를 찾기 어려워요. 고화질이 꼭 필요하면 95% 이상으로 올리거나, 캡처·로고처럼 글자가 많은 그림은 PNG로 두세요.</p></details>
+<details><summary>아이폰·갤럭시 휴대폰에서도 바꿀 수 있나요?</summary><p>네. 글 안 비교 칸과 PNG JPG 변환 도구 모두 휴대폰 브라우저에서 열려요. 앨범에서 사진을 골라 바꾸고, 받은 파일은 휴대폰의 다운로드 폴더나 파일 앱에서 찾을 수 있어요.</p></details>
+<details><summary>JPG를 PNG로 바꾸면 화질이 좋아지나요?</summary><p>아니요. JPG로 저장할 때 이미 버린 정보는 돌아오지 않아요. PNG로 바꾸면 그 상태를 더 이상 망가지지 않게 보관할 뿐이고, 용량은 오히려 몇 배 커지는 경우가 많아요.</p></details>
+<details><summary>정해진 용량(예: 200KB) 아래로 맞춰야 해요.</summary><p>형식만 바꿔서는 원하는 숫자에 딱 맞추기 어려워요. 목표 KB를 넣으면 화질을 알아서 찾아 주는 ‘사진 용량 줄이기’ 도구를 함께 쓰세요.</p></details>
+</section>
+
+<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>
+<li><a href="/image/compress.html"><b>사진 용량 줄이기</b><span>목표 KB를 정해 놓고 그 아래로 맞출 때</span></a></li>
+<li><a href="/image/webp-jpg.html"><b>WEBP를 JPG로 변환</b><span>웹에서 받은 WEBP 그림이 안 열릴 때</span></a></li>
+<li><a href="/image/heic-jpg.html"><b>HEIC를 JPG로 변환</b><span>아이폰 사진을 윈도우에서 열어야 할 때</span></a></li>
+<li><a href="/image/exif-remove.html"><b>사진 위치 정보 지우기</b><span>화질은 그대로 두고 촬영 위치만 떼어 낼 때</span></a></li>
+<li><a href="/image/crop.html"><b>사진 자르기</b><span>바꾸기 전에 필요한 부분만 남길 때</span></a></li>
+</ul></section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},O=$("pjOut"),Q=$("pjQ"),BG=$("pjBg"),F=$("pjFile"),items=[],urls=[],token=0;
+function kb(n){return n<1024*1024?(n/1024).toFixed(1)+"KB":(n/1048576).toFixed(2)+"MB"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function blob(cv,type,q){return new Promise(function(r){cv.toBlob(function(b){r(b)},type,q)})}
+function rng(s){return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function chart(){var c=document.createElement("canvas");c.width=640;c.height=400;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,640,400);
+ x.strokeStyle="#d1d5db";x.lineWidth=1;for(var i=0;i<5;i++){x.beginPath();x.moveTo(60,60+i*70);x.lineTo(620,60+i*70);x.stroke()}
+ var v=[180,240,130,280,210,260],col=["#2563eb","#f59e0b"];x.font="bold 22px sans-serif";x.fillStyle="#111827";x.fillText("월별 방문자 수",60,38);
+ x.font="16px sans-serif";for(var j=0;j<6;j++){x.fillStyle=col[j%2];x.fillRect(80+j*90,340-v[j],56,v[j]);x.fillStyle="#374151";x.fillText((j+1)+"월",92+j*90,366)}
+ return c}
+function photo(){var c=document.createElement("canvas");c.width=640;c.height=400;var x=c.getContext("2d"),d=x.createImageData(640,400),p=d.data,r=rng(7);
+ for(var y=0;y<400;y++)for(var i=0;i<640;i++){var k=(y*640+i)*4,n=(r()-.5)*28,sky=y<230;
+  p[k]=Math.max(0,Math.min(255,(sky?120+y*.4:150-(y-230)*.3)+40*Math.sin(i/90)+n));p[k+1]=Math.max(0,Math.min(255,(sky?160+y*.2:110+20*Math.sin(i/40))+n));p[k+2]=Math.max(0,Math.min(255,(sky?235-y*.2:90)+n));p[k+3]=255}
+ x.putImageData(d,0,0);return c}
+function canvasOf(img){var c=document.createElement("canvas");c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;c.getContext("2d").drawImage(img,0,0);return c}
+function flat(src,bg){var c=document.createElement("canvas");c.width=src.width;c.height=src.height;var x=c.getContext("2d");x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0);return c}
+function clearUrls(){urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[]}
+async function run(){
+ var my=++token;$("pjQV").textContent=Q.value;
+ if(!items.length){clearUrls();O.textContent="이미지를 고르거나 예시로 비교해 보세요.";return}
+ O.textContent="저장해 보는 중이에요…";var q=parseInt(Q.value,10)/100,rows="",dl="";
+ var res=[];
+ for(var i=0;i<items.length;i++){var it=items[i],png=await blob(it.cv,"image/png"),jpg=await blob(flat(it.cv,BG.value),"image/jpeg",q);if(my!==token)return;res.push({it:it,png:png,jpg:jpg})}
+ clearUrls();
+ res.forEach(function(o){var a=o.png.size,b=o.jpg.size,small=a<=b?"PNG":"JPG",pct=Math.round((b-a)/a*100);
+  rows+="<tr><td>"+esc(o.it.name)+"</td><td>"+o.it.cv.width+"×"+o.it.cv.height+"</td><td>"+kb(a)+(small==="PNG"?" <b>작은 쪽</b>":"")+"</td><td>"+kb(b)+(small==="JPG"?" <b>작은 쪽</b>":"")+"</td><td>"+(pct>0?"+":"")+pct+"%</td></tr>";
+  if(!o.it.demo){var base=o.it.name.replace(/\.[^.]+$/,"")||"image",u1=URL.createObjectURL(o.jpg),u2=URL.createObjectURL(o.png);urls.push(u1,u2);
+   dl+='<li>'+esc(o.it.name)+': <a href="'+u1+'" download="'+esc(base)+'.jpg">JPG로 받기</a> · <a href="'+u2+'" download="'+esc(base)+'.png">PNG로 받기</a></li>'}});
+ O.innerHTML='<div class="scroll"><table style="min-width:440px;white-space:nowrap"><thead><tr><th>이미지</th><th>크기(px)</th><th>PNG</th><th>JPG '+Q.value+'%</th><th>PNG→JPG</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '<p style="margin:8px 0 0">‘PNG→JPG’ 칸이 마이너스면 JPG로 바꿀 때 줄어들고, 플러스면 오히려 커진다는 뜻이에요.</p>'+(dl?'<ul style="margin:8px 0 0">'+dl+'</ul>':"");
+}
+F.addEventListener("change",function(){var fs=[].slice.call(F.files||[]).slice(0,6);if(!fs.length)return;$("pjName").textContent=fs.length+"장 고름";items=[];var left=fs.length;
+ fs.forEach(function(f){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var cv=canvasOf(im);if(cv.width*cv.height>16e6){O.textContent="너무 큰 이미지는 비교하지 않아요.";}else items.push({name:f.name,cv:cv});URL.revokeObjectURL(u);if(--left===0)run()};
+  im.onerror=function(){URL.revokeObjectURL(u);if(--left===0){if(!items.length)O.textContent="이미지를 열 수 없어요. PNG·JPG·WEBP 파일인지 확인해 주세요.";else run()}};im.src=u})});
+$("pjEx").addEventListener("click",function(){items=[{name:"예시 1 · 막대그래프",cv:chart(),demo:1},{name:"예시 2 · 사진 같은 그림",cv:photo(),demo:1}];run()});
+$("pjClr").addEventListener("click",function(){items=[];F.value="";$("pjName").textContent="고른 파일 없음";run()});
+Q.addEventListener("input",function(){$("pjQV").textContent=Q.value});Q.addEventListener("change",run);BG.addEventListener("change",run);
+})();
+</script>

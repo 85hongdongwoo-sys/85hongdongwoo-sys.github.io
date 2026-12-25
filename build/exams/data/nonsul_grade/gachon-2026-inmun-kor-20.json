@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 제조 필수 목적",
+   "max": 30
+  },
+  {
+   "name": "② 보존성 목적",
+   "max": 40
+  },
+  {
+   "name": "③ 정의 적용",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 제조 필수 목적",
+   "pts": 30,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "팽창제"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 보존성 목적",
+   "pts": 40,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "산화 방지제"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 정의 적용",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "있다"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 팽창제\n② 산화 방지제\n③ 있다"
+  }
+ ]
+}

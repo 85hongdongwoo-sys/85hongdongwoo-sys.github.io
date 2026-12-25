@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 공정",
+   "max": 27
+  },
+  {
+   "name": "② 부적절",
+   "max": 27
+  },
+  {
+   "name": "③ 편향",
+   "max": 23
+  },
+  {
+   "name": "④ 한시적",
+   "max": 23
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 공정",
+   "pts": 27,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "공정"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 부적절",
+   "pts": 27,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "부적절"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 편향",
+   "pts": 23,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "편향"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ 한시적",
+   "pts": 23,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "한시적"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 공정\n② 부적절\n③ 편향\n④ 한시적"
+  }
+ ]
+}

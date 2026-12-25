@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① (나)",
+   "max": 20
+  },
+  {
+   "name": "② (가)",
+   "max": 20
+  },
+  {
+   "name": "③ 한숨",
+   "max": 20
+  },
+  {
+   "name": "④·⑤ 드러온다, 문다",
+   "max": 40
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① (나)",
+   "pts": 20,
+   "marker": [
+    "①"
+   ],
+   "kind": "set",
+   "keys": [
+    "(나)"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② (가)",
+   "pts": 20,
+   "marker": [
+    "②"
+   ],
+   "kind": "set",
+   "keys": [
+    "(가)"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 한숨",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "한숨",
+    "한숨아 셰 한숨아"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④·⑤ 드러온다, 문다",
+   "pts": 40,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "드러온다",
+    "-ㄴ다"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① (나)\n② (가)\n③ 한숨\n④ 드러온다\n⑤ 문다"
+  }
+ ]
+}

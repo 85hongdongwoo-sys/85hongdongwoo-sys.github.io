@@ -1,0 +1,19 @@
+name: 2027 요강 재시도
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "build/yogang\noverlay/assets/data/jeongsi-guide" }
+      - run: sudo apt-get -qq install -y poppler-utils >/dev/null
+      - run: |
+          mkdir -p w && cd w && curl -sL https://honglife.co.kr/assets/data/jeongsi2027.json -o j.json
+          mkdir -p guides && cp ../overlay/assets/data/jeongsi-guide/*.json guides/
+          python3 ../build/yogang/retry.py
+          mkdir ../o && cp full/*.txt ../o/ && cd ../o && git init -q -b yogang-retry && git add . && git -c user.name=bot -c user.email=noreply@github.com commit -qm y
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git yogang-retry

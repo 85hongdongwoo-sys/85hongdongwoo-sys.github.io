@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① ㉠의 장점",
+   "max": 24
+  },
+  {
+   "name": "② ㉠의 단점",
+   "max": 26
+  },
+  {
+   "name": "③ ㉡의 장점",
+   "max": 24
+  },
+  {
+   "name": "④ ㉡의 단점",
+   "max": 26
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① ㉠의 장점",
+   "pts": 24,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "재정 효율성"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② ㉠의 단점",
+   "pts": 26,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "근로 의욕"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ ㉡의 장점",
+   "pts": 24,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "행정 효율성"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ ㉡의 단점",
+   "pts": 26,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "저축 유인"
+   ],
+   "id": "k4"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 재정 효율성\n② 근로 의욕\n③ 행정 효율성\n④ 저축 유인"
+  }
+ ]
+}

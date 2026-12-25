@@ -1,0 +1,73 @@
+{
+ "_note": "사이드바·추천 페이지 공식 주소. 2026-12-20 하나씩 확인한 것만(확인 근거는 _src). 확인 못 한 기관은 넣지 않음.",
+ "links": {
+  "공무원": [
+   ["국가공무원 채용시스템", "국가직 9·7·5급·외교관·PSAT (옛 사이버국가고시센터, 2026.4.30 이전)", "https://gongmuwon.gosi.kr/"],
+   ["경찰·해경·소방 채용 안내", "국가공무원 채용시스템 특수직 안내", "https://gongmuwon.gosi.kr/spcsv/indexMain.do"],
+   ["지방자치단체 인터넷원서접수센터", "지방직·교육청·서울시 원서접수", "https://local.gosi.go.kr/"],
+   ["국회 채용시스템", "국회직 8·9급·입법고시", "https://gosi.assembly.go.kr"],
+   ["법원 시험정보", "법원직 9급·법무사", "https://exam.scourt.go.kr"],
+   ["국방부 군무원 채용", "군무원 5·7·9급", "https://recruit.mnd.go.kr:470/recruit.do"],
+   ["소방청", "소방공무원 채용 공고", "https://www.nfa.go.kr"],
+   ["경찰 채용 안내 (인사혁신처)", "경찰공무원 채용 제도", "https://www.mpm.go.kr/mpm/info/fair/recruit/police/police01/"],
+   ["우정사업본부", "계리직 채용 공고", "https://www.koreapost.go.kr"],
+   ["나라일터", "공공기관·공무원 채용 공고 모음", "https://www.gojobs.go.kr/"]
+  ],
+  "자격증": [
+   ["큐넷(Q-Net)", "국가기술·국가전문자격 원서접수 (한국산업인력공단)", "https://www.q-net.or.kr"],
+   ["한국사능력검정시험", "한능검 접수·성적 (국사편찬위원회)", "https://www.historyexam.go.kr"],
+   ["대한상공회의소 자격평가사업단", "컴활·워드·전산회계 등", "https://license.korcham.net"],
+   ["진학어플라이", "일부 자격시험·대학원 원서접수", "https://www.jinhakapply.com"]
+  ],
+  "대입": [
+   ["대학수학능력시험 (한국교육과정평가원)", "수능 응시원서·시험 안내", "https://www.suneung.re.kr"],
+   ["진학어플라이", "대학 수시·정시 원서접수 대행", "https://www.jinhakapply.com"],
+   ["유웨이어플라이", "대학 수시·정시 공통원서접수", "https://www.uwayapply.com"],
+   ["대입정보포털 어디가", "대학별 전형·입시결과 (한국대학교육협의회)", "https://www.adiga.kr"],
+   ["서울특별시교육청", "검정고시·학력평가 공고", "http://www.sen.go.kr"],
+   ["경기도교육청", "검정고시·학력평가 공고 (다른 교육청은 ‘지방청’ 펼침에)", "https://www.goe.go.kr"]
+  ]
+ },
+ "local": [
+  ["지방자치단체 인터넷원서접수센터 · 시·도별", "시·도를 골라 시험 공고 보기", "https://local.gosi.go.kr/klid/main/sido.do"],
+  ["서울특별시", "서울시 누리집", "https://www.seoul.go.kr"],
+  ["부산광역시 채용시험", "부산시 채용시험 게시판", "https://www.busan.go.kr/depart/jobexam01"],
+  ["인천광역시 시험정보", "인천시 시험정보", "https://www.incheon.go.kr/gosi"],
+  ["경기도", "경기도청 누리집", "https://www.gg.go.kr"],
+  ["강원특별자치도 임용시험 안내", "강원도 시험 일정", "https://state.gwd.go.kr/portal/bulletin/exam/schedule"],
+  ["충청북도", "충북도청 누리집", "https://www.chungbuk.go.kr"],
+  ["충청남도 시험정보", "충남도청 시험 게시판", "https://www.chungnam.go.kr/exam.do"],
+  ["경상북도 시험공고", "경북도청 시험 게시판", "https://www.gb.go.kr/Main/open_contents/section/exam_info/sihum_board.html"],
+  ["제주특별자치도", "제주도청 누리집", "http://www.jeju.go.kr"],
+  ["서울특별시교육청", "교육청", "http://www.sen.go.kr"],
+  ["부산광역시교육청", "교육청", "https://www.pen.go.kr"],
+  ["인천광역시교육청", "교육청", "https://www.ice.go.kr"],
+  ["대전광역시교육청", "교육청", "https://www.dje.go.kr"],
+  ["울산광역시교육청", "교육청", "https://use.go.kr"],
+  ["세종특별자치시교육청", "교육청", "http://www.sje.go.kr"],
+  ["경기도교육청", "교육청", "https://www.goe.go.kr"],
+  ["강원특별자치도교육청", "교육청", "https://www.gwe.go.kr"],
+  ["충청북도교육청", "교육청", "https://www.cbe.go.kr"],
+  ["충청남도교육청", "교육청", "http://www.cne.go.kr"],
+  ["전북특별자치도교육청", "교육청", "http://www.jbe.go.kr"],
+  ["전남광주통합특별시교육청", "교육청", "https://www.jge.go.kr"],
+  ["경상북도교육청", "교육청", "https://www.gbe.kr"],
+  ["경상남도교육청", "교육청", "https://www.gne.go.kr"],
+  ["제주특별자치도교육청", "교육청", "https://www.jje.go.kr"]
+ ],
+ "rel": [
+  ["인사혁신처", "국가공무원 시험 계획·공고", "https://www.mpm.go.kr"],
+  ["국가법령정보센터", "법령·판례 원문", "https://www.law.go.kr"],
+  ["나라일터", "공공기관 채용 공고", "https://www.gojobs.go.kr/"],
+  ["한국사능력검정시험", "9급 한국사 대체 등급 확인", "https://www.historyexam.go.kr"],
+  ["대입정보포털 어디가", "대입 전형·입시결과", "https://www.adiga.kr"]
+ ],
+ "_src": {
+  "gongmuwon.gosi.kr": "WebFetch 국가공무원 채용시스템 메인(사이버국가고시센터 4.30 종료 공지)·spcsv(경찰·해경·소방)",
+  "mpm.go.kr 기관별 채용안내 메뉴": "국회 gosi.assembly.go.kr · 법원 exam.scourt.go.kr · 소방 nfa.go.kr · 경찰 mpm 안내 · 우정사업본부 koreapost.go.kr · 지방 local.gosi.go.kr · 군무원 recruit.mnd.go.kr:470/recruit.do",
+  "gov.kr 정부/지자체 누리집 목록(pageIndex 58·72·73·74)": "교육청 15곳 · 충북 · 제주",
+  "검색 결과 공식 도메인": "부산 jobexam01 · 인천 gosi · 경기 gg.go.kr · 강원 state.gwd.go.kr · 충남 exam.do · 경북 sihum_board · 서울 seoul.go.kr · 법령 law.go.kr · 어디가 adiga.kr(교육부·대교협 보도) · 수능 suneung.re.kr(정책브리핑 2026-08-11 기사 링크)",
+  "WebFetch": "q-net.or.kr · historyexam.go.kr · license.korcham.net · jinhakapply.com · uwayapply.com · gojobs.go.kr · mpm.go.kr",
+  "제외(확인 못 함)": "대구·광주(전남광주통합)·대전·울산·세종·전북·경남 시·도청 시험 게시판, 대구교육청, 해양경찰청 단독 접수 사이트"
+ }
+}

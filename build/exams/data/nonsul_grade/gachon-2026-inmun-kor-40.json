@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 지구 중심에서 균형을 이루는 힘",
+   "max": 30
+  },
+  {
+   "name": "② 창조식 최대 낙차 시점",
+   "max": 40
+  },
+  {
+   "name": "③ 낙조식 최대 낙차 시점",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 지구 중심에서 균형을 이루는 힘",
+   "pts": 30,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "원심력"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 창조식 최대 낙차 시점",
+   "pts": 40,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "고조"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 낙조식 최대 낙차 시점",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "저조"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 원심력\n② 고조\n③ 저조"
+  }
+ ]
+}

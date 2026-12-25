@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 불안 심리를 드러내는 단어",
+   "max": 40
+  },
+  {
+   "name": "② 순수함을 지키려는 말",
+   "max": 60
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 불안 심리를 드러내는 단어",
+   "pts": 40,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "설사기"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 순수함을 지키려는 말",
+   "pts": 60,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "첫 어절: 여보게, 마지막 어절: 있게",
+    "아톰 X 군",
+    "영원한 소년으로 살아 있게"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 설사기\n② 첫 어절: 여보게, 마지막 어절: 있게."
+  }
+ ]
+}

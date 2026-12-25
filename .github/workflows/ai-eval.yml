@@ -1,0 +1,24 @@
+name: ai-eval
+on: workflow_dispatch
+permissions:
+  contents: write
+  models: read
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: build/ai-eval
+      - run: |
+          curl -sS -i -X POST https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" -H "Accept: application/json" -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"1+1=?"}],"max_tokens":20}' | head -c 1500 > dbg.txt; cat dbg.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: python3 build/ai-eval/run_eval.py 2>&1 | tee log.txt; cp log.txt build/ai-eval/ 2>/dev/null; true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          git config user.email bot@honglife.co.kr; git config user.name honglife
+          git checkout --orphan ai-eval-out; git rm -rfq --cached . >/dev/null
+          git add -f results.json log.txt dbg.txt; git commit -qm "ai-eval results"; git push -fq origin ai-eval-out

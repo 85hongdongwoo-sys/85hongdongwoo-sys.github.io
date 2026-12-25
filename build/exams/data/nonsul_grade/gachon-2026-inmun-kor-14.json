@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① X의 5분위 배율",
+   "max": 30
+  },
+  {
+   "name": "② 팔마 비율",
+   "max": 40
+  },
+  {
+   "name": "③ X의 10분위 분배율",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① X의 5분위 배율",
+   "pts": 30,
+   "marker": [
+    "①"
+   ],
+   "kind": "num",
+   "keys": [
+    "31/10"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 팔마 비율",
+   "pts": 40,
+   "marker": [
+    "②"
+   ],
+   "kind": "num",
+   "keys": [
+    "16/25"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ X의 10분위 분배율",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "num",
+   "keys": [
+    "25/31"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 31/10\n② 16/25\n③ 25/31"
+  }
+ ]
+}

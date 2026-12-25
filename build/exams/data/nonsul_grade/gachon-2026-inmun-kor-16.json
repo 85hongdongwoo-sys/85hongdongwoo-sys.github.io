@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 관찰 대상 인물",
+   "max": 40
+  },
+  {
+   "name": "② 비교 대상 시점",
+   "max": 30
+  },
+  {
+   "name": "③ 높아지는 성질",
+   "max": 30
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 관찰 대상 인물",
+   "pts": 40,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "주동"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 비교 대상 시점",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "주인공"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 높아지는 성질",
+   "pts": 30,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "객관성"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 주동\n② 주인공\n③ 객관성"
+  }
+ ]
+}

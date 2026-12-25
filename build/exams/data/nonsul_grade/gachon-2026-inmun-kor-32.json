@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 효율이 변하는 유형",
+   "max": 30
+  },
+  {
+   "name": "② 효율이 일정한 유형",
+   "max": 30
+  },
+  {
+   "name": "③ 유형 Ⅰ에 없는 시간",
+   "max": 40
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 효율이 변하는 유형",
+   "pts": 30,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "유형 Ⅲ"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 효율이 일정한 유형",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "유형 Ⅰ"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 유형 Ⅰ에 없는 시간",
+   "pts": 40,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "처리"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 유형 Ⅲ\n② 유형 Ⅰ\n③ 처리"
+  }
+ ]
+}

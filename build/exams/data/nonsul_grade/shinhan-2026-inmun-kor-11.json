@@ -1,0 +1,109 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 그",
+   "max": 20
+  },
+  {
+   "name": "② 악착한 운명",
+   "max": 20
+  },
+  {
+   "name": "③ 정종(술)",
+   "max": 20
+  },
+  {
+   "name": "④ 조선의 얼굴",
+   "max": 20
+  },
+  {
+   "name": "⑤ 폐동",
+   "max": 20
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 그",
+   "pts": 20,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "그"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 악착한 운명",
+   "pts": 20,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "악착한 운명"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 정종(술)",
+   "pts": 20,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "정종"
+   ],
+   "id": "k3"
+  },
+  {
+   "rub": 3,
+   "label": "④ 조선의 얼굴",
+   "pts": 20,
+   "marker": [
+    "④"
+   ],
+   "kind": "text",
+   "keys": [
+    "조선의 얼굴",
+    "그"
+   ],
+   "id": "k4"
+  },
+  {
+   "rub": 4,
+   "label": "⑤ 폐동",
+   "pts": 20,
+   "marker": [
+    "⑤"
+   ],
+   "kind": "text",
+   "keys": [
+    "폐동"
+   ],
+   "id": "k5"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 그\n② 악착한 운명\n③ 정종\n④ 조선의 얼굴\n⑤ 폐동"
+  }
+ ]
+}

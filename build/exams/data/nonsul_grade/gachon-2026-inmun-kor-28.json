@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 1,195원일 때 옵션 vs 선물환",
+   "max": 30
+  },
+  {
+   "name": "② 1,150원일 때 선물환 vs 옵션",
+   "max": 30
+  },
+  {
+   "name": "③ 옵션 미행사 조건",
+   "max": 40
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 1,195원일 때 옵션 vs 선물환",
+   "pts": 30,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "많다"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 1,150원일 때 선물환 vs 옵션",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "많다"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 옵션 미행사 조건",
+   "pts": 40,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "낮으면"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 많다\n② 많다\n③ 낮으면"
+  }
+ ]
+}

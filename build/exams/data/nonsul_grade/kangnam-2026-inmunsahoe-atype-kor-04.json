@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 신악 창제",
+   "max": 35
+  },
+  {
+   "name": "② 아악을 모범으로 삼음",
+   "max": 30
+  },
+  {
+   "name": "③ 원구제에 신악(향악) 사용",
+   "max": 35
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 신악 창제",
+   "pts": 35,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "세종"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 아악을 모범으로 삼음",
+   "pts": 30,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "태조"
+   ],
+   "id": "k2"
+  },
+  {
+   "rub": 2,
+   "label": "③ 원구제에 신악(향악) 사용",
+   "pts": 35,
+   "marker": [
+    "③"
+   ],
+   "kind": "text",
+   "keys": [
+    "세조"
+   ],
+   "id": "k3"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "no_copy": true,
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 세종\n② 태조\n③ 세조"
+  }
+ ]
+}

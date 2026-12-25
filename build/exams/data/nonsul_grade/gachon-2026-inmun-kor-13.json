@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 로렌츠 곡선",
+   "max": 50
+  },
+  {
+   "name": "② 지니 계수",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 로렌츠 곡선",
+   "pts": 50,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "낮은",
+    "작은/낮은"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 지니 계수",
+   "pts": 50,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "높은",
+    "큰/높은/심한"
+   ],
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 낮은\n② 높은"
+  }
+ ]
+}

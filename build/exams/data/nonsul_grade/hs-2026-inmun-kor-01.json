@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "src": "auto",
+ "total": 100,
+ "rubric": [
+  {
+   "name": "① 선양",
+   "max": 50
+  },
+  {
+   "name": "② 국상",
+   "max": 50
+  }
+ ],
+ "elements": [],
+ "answers": [
+  {
+   "rub": 0,
+   "label": "① 선양",
+   "pts": 50,
+   "marker": [
+    "①"
+   ],
+   "kind": "text",
+   "keys": [
+    "선양"
+   ],
+   "id": "k1"
+  },
+  {
+   "rub": 1,
+   "label": "② 국상",
+   "pts": 50,
+   "marker": [
+    "②"
+   ],
+   "kind": "text",
+   "keys": [
+    "국상",
+    "국상 의식"
+   ],
+   "note": "부분 점수 있음(채점 기준 참고)",
+   "id": "k2"
+  }
+ ],
+ "form": {
+  "need_markers": false
+ },
+ "notes": [],
+ "parts": [],
+ "levels": [
+  {
+   "lv": "상",
+   "score": 92,
+   "text": "① 선양\n② 국상"
+  }
+ ]
+}

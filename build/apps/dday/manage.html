@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'">
+<title>디데이판 — 디데이 관리</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="manage.css"></head>
+<body>
+<header class="hd"><img src="icon.png" width="32" height="32" alt=""><div class="t"><b>디데이판</b><small id="cnt"></small></div></header>
+<main>
+<section class="form"><h3 id="ftitle">디데이 추가</h3>
+<div class="pre" id="pre"></div>
+<input class="inp" id="title" maxlength="40" placeholder="이름 (예: 토익 시험, 여행 출발)">
+<div class="row"><input class="inp" type="date" id="date" min="1900-01-01" max="2200-12-31"><span class="prev" id="prev"></span></div>
+<div class="seg" id="kind"><button data-v="count">남은 날 세기<small>D-30</small></button><button data-v="since">그날부터 세기<small>100일째</small></button><button data-v="yearly">매년 돌아오는 날<small>생일·기념일</small></button></div>
+<div class="cols" id="cols"></div>
+<div class="row"><button class="btn pri" id="saveBtn">＋ 추가하기</button><button class="btn" id="cancel" hidden>취소</button></div>
+<p class="err" id="err"></p></section>
+<section><h3>내 디데이 <small>체크한 것만 바탕화면에 보여요</small></h3><ul id="list"></ul></section>
+<details class="set"><summary>⚙ 디데이판 설정</summary>
+<div class="seg sm" id="theme"><button data-v="navy">남색</button><button data-v="violet">보라</button><button data-v="white">흰색</button></div>
+<label class="sw">한 번에 보여 줄 개수<select id="max" class="inp"><option value="3">3개</option><option value="5">5개</option><option value="8">8개</option><option value="12">12개</option></select></label>
+<label class="sw">투명도<input type="range" id="opacity" min="40" max="100" step="5"></label>
+<label class="sw">항상 위에 두기<input type="checkbox" id="top"></label>
+<label class="sw"><span>D-DAY 당일 알림<small>그날부터 세기는 100일·200일… 되는 날 알려요</small></span><input type="checkbox" id="notiDay"></label>
+<label class="sw">미리 알림<select id="notiBefore" class="inp"><option value="0">끄기</option><option value="1">하루 전</option><option value="3">3일 전</option><option value="7">일주일 전</option></select></label>
+<label class="sw">윈도우 시작할 때 실행<input type="checkbox" id="startup"></label>
+<div class="row"><button class="btn" id="pos">위치 처음으로</button><button class="btn" id="reset">↺ 설정 기본값으로</button></div></details>
+<a class="tip" id="site">📅 날짜 사이 며칠인지, 100일·1000일 날짜 계산 → 홍라이프 디데이 계산기</a>
+<div class="upd" id="upd" hidden></div><a class="tip" id="tip" hidden></a>
+<p class="foot"><span id="ver"></span> · 디데이는 이 PC에만 저장돼요.</p>
+</main>
+<script src="common.js"></script><script src="calc.js"></script><script src="manage.js"></script></body></html>

@@ -1,0 +1,4683 @@
+{
+ "_about": "논술 규칙 채점 백테스트 — before: 처음 측정, after: 규칙·가중치 조정 뒤. steps: 조정 단계별 전체 수치. 실행: node build/exams/nonsul_grade_backtest.js --tag after",
+ "before": {
+  "tag": "before",
+  "at": "2026-12-20T03:29:01.732Z",
+  "items": 298,
+  "cases": 2340,
+  "all": {
+   "n": 2340,
+   "mae": 5.7,
+   "hit": 81.3
+  },
+  "stuff_detect": 96.8,
+  "stuff_max": 96,
+  "copy_detect": 100,
+  "copy_flag": 100,
+  "good_under": 6,
+  "by_case": {
+   "model": {
+    "n": 298,
+    "mae": 4.3,
+    "hit": 91.3
+   },
+   "syn": {
+    "n": 154,
+    "mae": 7.6,
+    "hit": 88.3
+   },
+   "drop1": {
+    "n": 153,
+    "mae": 10.9,
+    "hit": 47.7
+   },
+   "drop2": {
+    "n": 152,
+    "mae": 13,
+    "hit": 36.8
+   },
+   "neg": {
+    "n": 129,
+    "mae": 15.8,
+    "hit": 14.7
+   },
+   "under": {
+    "n": 145,
+    "mae": 7.7,
+    "hit": 57.9
+   },
+   "over": {
+    "n": 138,
+    "mae": 6.2,
+    "hit": 92
+   },
+   "copy": {
+    "n": 132,
+    "mae": 5.1,
+    "hit": 99.2
+   },
+   "stuff": {
+    "n": 154,
+    "mae": 5.4,
+    "hit": 96.8
+   },
+   "off": {
+    "n": 154,
+    "mae": 3,
+    "hit": 100
+   },
+   "hand_mid": {
+    "n": 1,
+    "mae": 5,
+    "hit": 100
+   },
+   "hand_low": {
+    "n": 1,
+    "mae": 13,
+    "hit": 100
+   },
+   "hand_syn_good": {
+    "n": 1,
+    "mae": 6,
+    "hit": 100
+   },
+   "hand_stuff": {
+    "n": 1,
+    "mae": 3,
+    "hit": 100
+   },
+   "hand_neg2": {
+    "n": 1,
+    "mae": 6,
+    "hit": 100
+   },
+   "hand_copy": {
+    "n": 1,
+    "mae": 5,
+    "hit": 100
+   },
+   "hand_over": {
+    "n": 1,
+    "mae": 5,
+    "hit": 100
+   },
+   "hand_only11": {
+    "n": 1,
+    "mae": 0,
+    "hit": 100
+   },
+   "hand_nomark": {
+    "n": 1,
+    "mae": 6,
+    "hit": 100
+   },
+   "clean": {
+    "n": 144,
+    "mae": 1.8,
+    "hit": 94.4
+   },
+   "wrong1": {
+    "n": 144,
+    "mae": 1.3,
+    "hit": 100
+   },
+   "nomark": {
+    "n": 144,
+    "mae": 3.2,
+    "hit": 91.7
+   },
+   "wordy": {
+    "n": 144,
+    "mae": 1.4,
+    "hit": 94.4
+   },
+   "allwrong": {
+    "n": 144,
+    "mae": 0.2,
+    "hit": 100
+   },
+   "official": {
+    "n": 2,
+    "mae": 25,
+    "hit": 0
+   }
+  },
+  "by_type": {
+   "essay": {
+    "n": 1377,
+    "mae": 7.9,
+    "hit": 73.1
+   },
+   "short": {
+    "n": 864,
+    "mae": 1.7,
+    "hit": 95.7
+   },
+   "mixed": {
+    "n": 99,
+    "mae": 9.6,
+    "hit": 69.7
+   }
+  },
+  "per_item": {
+   "ajou-2026-inmunsahoe-main-01": {
+    "n": 19,
+    "mae": 5.9,
+    "hit": 89.5,
+    "src": "hand"
+   },
+   "ajou-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 4.7,
+    "hit": 90,
+    "src": "auto"
+   },
+   "catholic-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "catholic-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 7.1,
+    "hit": 70,
+    "src": "auto"
+   },
+   "catholic-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 5.7,
+    "hit": 80,
+    "src": "auto"
+   },
+   "cau-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 10,
+    "hit": 80,
+    "src": "auto"
+   },
+   "cau-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 5.9,
+    "hit": 70,
+    "src": "auto"
+   },
+   "cau-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 5.2,
+    "hit": 90,
+    "src": "auto"
+   },
+   "cau-2026-sahoe-bizecon-01": {
+    "n": 10,
+    "mae": 5.7,
+    "hit": 90,
+    "src": "auto"
+   },
+   "cau-2026-sahoe-bizecon-02": {
+    "n": 10,
+    "mae": 6.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "cau-2026-sahoe-bizecon-03": {
+    "n": 8,
+    "mae": 4.8,
+    "hit": 100,
+    "src": "auto"
+   },
+   "dankook-2026-inmun-am-01": {
+    "n": 10,
+    "mae": 2.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "dankook-2026-inmun-am-02": {
+    "n": 9,
+    "mae": 5.7,
+    "hit": 77.8,
+    "src": "auto"
+   },
+   "dankook-2026-inmun-pm-01": {
+    "n": 10,
+    "mae": 6.6,
+    "hit": 70,
+    "src": "auto"
+   },
+   "dankook-2026-inmun-pm-02": {
+    "n": 10,
+    "mae": 9.7,
+    "hit": 60,
+    "src": "auto"
+   },
+   "dongduk-2026-inmunsahoe-1-01": {
+    "n": 10,
+    "mae": 5.5,
+    "hit": 80,
+    "src": "auto"
+   },
+   "dongduk-2026-inmunsahoe-1-02": {
+    "n": 10,
+    "mae": 6.4,
+    "hit": 80,
+    "src": "auto"
+   },
+   "dongduk-2026-inmunsahoe-2-01": {
+    "n": 10,
+    "mae": 11.7,
+    "hit": 50,
+    "src": "auto"
+   },
+   "dongduk-2026-inmunsahoe-2-02": {
+    "n": 10,
+    "mae": 5.5,
+    "hit": 80,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-1-01": {
+    "n": 10,
+    "mae": 6.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-1-02": {
+    "n": 10,
+    "mae": 6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-1-03": {
+    "n": 10,
+    "mae": 9.1,
+    "hit": 70,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-2-01": {
+    "n": 10,
+    "mae": 4.5,
+    "hit": 90,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-2-02": {
+    "n": 10,
+    "mae": 5.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-2-03": {
+    "n": 10,
+    "mae": 5.8,
+    "hit": 90,
+    "src": "auto"
+   },
+   "duksung-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 7.4,
+    "hit": 60,
+    "src": "auto"
+   },
+   "duksung-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 5,
+    "hit": 80,
+    "src": "auto"
+   },
+   "ewha-2026-inmun-in1-01": {
+    "n": 10,
+    "mae": 6.8,
+    "hit": 70,
+    "src": "auto"
+   },
+   "ewha-2026-inmun-in1-02": {
+    "n": 10,
+    "mae": 8.9,
+    "hit": 60,
+    "src": "auto"
+   },
+   "ewha-2026-inmun-in1-03": {
+    "n": 10,
+    "mae": 5.9,
+    "hit": 70,
+    "src": "auto"
+   },
+   "ewha-2026-inmunsahoe-in2-01": {
+    "n": 10,
+    "mae": 9,
+    "hit": 70,
+    "src": "auto"
+   },
+   "ewha-2026-inmunsahoe-in2-02": {
+    "n": 10,
+    "mae": 6.1,
+    "hit": 70,
+    "src": "auto"
+   },
+   "ewha-2026-inmunsahoe-in2-03": {
+    "n": 10,
+    "mae": 7.2,
+    "hit": 70,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-09": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-10": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-11": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-12": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-13": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-14": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-15": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-16": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-17": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-18": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-19": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-20": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-21": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-22": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-23": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-24": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-25": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-26": {
+    "n": 6,
+    "mae": 4.3,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-27": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-28": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-29": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-30": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-31": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-32": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-33": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-34": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-35": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-36": {
+    "n": 6,
+    "mae": 18.5,
+    "hit": 33.3,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-37": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-38": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-39": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-40": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-41": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-42": {
+    "n": 6,
+    "mae": 14.2,
+    "hit": 50,
+    "src": "auto"
+   },
+   "hanyang-2026-sahoe-biz-01": {
+    "n": 8,
+    "mae": 7.1,
+    "hit": 75,
+    "src": "auto"
+   },
+   "hanyang-2026-sahoe-pm1-01": {
+    "n": 9,
+    "mae": 6.8,
+    "hit": 77.8,
+    "src": "auto"
+   },
+   "hanyang-2026-sahoe-pm2-01": {
+    "n": 10,
+    "mae": 5.5,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hongik-2026-sahoe-main-01": {
+    "n": 10,
+    "mae": 8.3,
+    "hit": 70,
+    "src": "auto"
+   },
+   "hongik-2026-sahoe-main-02": {
+    "n": 10,
+    "mae": 11.9,
+    "hit": 70,
+    "src": "auto"
+   },
+   "hongik-2026-sahoe-main-03": {
+    "n": 10,
+    "mae": 12,
+    "hit": 60,
+    "src": "auto"
+   },
+   "hongik-2026-sahoe-main-04": {
+    "n": 9,
+    "mae": 9.4,
+    "hit": 66.7,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-07": {
+    "n": 5,
+    "mae": 33.8,
+    "hit": 40,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-01": {
+    "n": 9,
+    "mae": 9.7,
+    "hit": 44.4,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-02": {
+    "n": 9,
+    "mae": 7.7,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-03": {
+    "n": 9,
+    "mae": 9.7,
+    "hit": 44.4,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-04": {
+    "n": 9,
+    "mae": 8,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-05": {
+    "n": 9,
+    "mae": 8.4,
+    "hit": 44.4,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t1am-01": {
+    "n": 9,
+    "mae": 4.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t1am-02": {
+    "n": 10,
+    "mae": 7.1,
+    "hit": 60,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t1am-03": {
+    "n": 9,
+    "mae": 9.3,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t3am-01": {
+    "n": 10,
+    "mae": 4.7,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t3am-02": {
+    "n": 10,
+    "mae": 5.1,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t3am-03": {
+    "n": 9,
+    "mae": 4.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t2pm-01": {
+    "n": 10,
+    "mae": 5,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t2pm-02": {
+    "n": 10,
+    "mae": 8.1,
+    "hit": 70,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t2pm-03": {
+    "n": 10,
+    "mae": 3.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t4pm-01": {
+    "n": 10,
+    "mae": 5.5,
+    "hit": 80,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t4pm-02": {
+    "n": 10,
+    "mae": 8.1,
+    "hit": 70,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t4pm-03": {
+    "n": 10,
+    "mae": 12.6,
+    "hit": 60,
+    "src": "auto"
+   },
+   "inha-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 8.3,
+    "hit": 40,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-math-01": {
+    "n": 8,
+    "mae": 9.7,
+    "hit": 62.5,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-math-02": {
+    "n": 9,
+    "mae": 10.8,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "kau-2026-sahoe-main-01": {
+    "n": 10,
+    "mae": 7.6,
+    "hit": 80,
+    "src": "auto"
+   },
+   "kau-2026-sahoe-main-02": {
+    "n": 10,
+    "mae": 7.2,
+    "hit": 70,
+    "src": "auto"
+   },
+   "khu-2026-inmun-am-01": {
+    "n": 9,
+    "mae": 11.2,
+    "hit": 66.7,
+    "src": "auto"
+   },
+   "khu-2026-inmun-am-02": {
+    "n": 10,
+    "mae": 6.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "khu-2026-sahoe-main-01": {
+    "n": 10,
+    "mae": 7,
+    "hit": 70,
+    "src": "auto"
+   },
+   "khu-2026-sahoe-main-02": {
+    "n": 10,
+    "mae": 7.4,
+    "hit": 80,
+    "src": "auto"
+   },
+   "khu-2026-sahoe-main-03": {
+    "n": 10,
+    "mae": 10,
+    "hit": 60,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 6.3,
+    "hit": 70,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-02": {
+    "n": 9,
+    "mae": 18.2,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 8.7,
+    "hit": 60,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-04": {
+    "n": 8,
+    "mae": 12.4,
+    "hit": 37.5,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-05": {
+    "n": 10,
+    "mae": 7.7,
+    "hit": 70,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-06": {
+    "n": 10,
+    "mae": 8.7,
+    "hit": 70,
+    "src": "auto"
+   },
+   "konkuk-2026-inmunsahoe-in-01": {
+    "n": 10,
+    "mae": 8.7,
+    "hit": 70,
+    "src": "auto"
+   },
+   "konkuk-2026-inmunsahoe-tonghap-01": {
+    "n": 9,
+    "mae": 4.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-04": {
+    "n": 7,
+    "mae": 12.7,
+    "hit": 42.9,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-05": {
+    "n": 6,
+    "mae": 0.8,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-07": {
+    "n": 6,
+    "mae": 1.7,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-math-01": {
+    "n": 6,
+    "mae": 16.7,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-03": {
+    "n": 6,
+    "mae": 4.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-04": {
+    "n": 6,
+    "mae": 25.3,
+    "hit": 33.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-06": {
+    "n": 6,
+    "mae": 13.3,
+    "hit": 33.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-07": {
+    "n": 7,
+    "mae": 4.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-math-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-math-02": {
+    "n": 6,
+    "mae": 6,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-01": {
+    "n": 7,
+    "mae": 4.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-02": {
+    "n": 7,
+    "mae": 19.3,
+    "hit": 42.9,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-04": {
+    "n": 6,
+    "mae": 1.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-06": {
+    "n": 9,
+    "mae": 12.6,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-07": {
+    "n": 6,
+    "mae": 1.7,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-math-01": {
+    "n": 6,
+    "mae": 9.3,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-math-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "korea-2026-sahoe-am-01": {
+    "n": 10,
+    "mae": 8.2,
+    "hit": 60,
+    "src": "auto"
+   },
+   "korea-2026-sahoe-pm-01": {
+    "n": 10,
+    "mae": 5.1,
+    "hit": 80,
+    "src": "auto"
+   },
+   "korea-sejong-2026-inmun-am-01": {
+    "n": 10,
+    "mae": 5.5,
+    "hit": 100,
+    "src": "auto"
+   },
+   "korea-sejong-2026-inmun-am-02": {
+    "n": 10,
+    "mae": 8.4,
+    "hit": 60,
+    "src": "auto"
+   },
+   "koreatech-2026-sahoe-main-01": {
+    "n": 10,
+    "mae": 4.9,
+    "hit": 80,
+    "src": "auto"
+   },
+   "koreatech-2026-sahoe-main-02": {
+    "n": 9,
+    "mae": 4.2,
+    "hit": 77.8,
+    "src": "auto"
+   },
+   "kw-2026-inmunsahoe-1p-01": {
+    "n": 10,
+    "mae": 6.9,
+    "hit": 80,
+    "src": "auto"
+   },
+   "kw-2026-inmunsahoe-2p-01": {
+    "n": 10,
+    "mae": 7.7,
+    "hit": 60,
+    "src": "auto"
+   },
+   "kw-2026-inmunsahoe-2p-02": {
+    "n": 10,
+    "mae": 8,
+    "hit": 60,
+    "src": "auto"
+   },
+   "kw-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 7,
+    "hit": 80,
+    "src": "auto"
+   },
+   "kyonggi-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 7.3,
+    "hit": 60,
+    "src": "auto"
+   },
+   "kyonggi-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 9.7,
+    "hit": 70,
+    "src": "auto"
+   },
+   "kyonggi-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 8,
+    "hit": 60,
+    "src": "auto"
+   },
+   "kyonggi-2026-inmunsahoe-main-04": {
+    "n": 10,
+    "mae": 14.3,
+    "hit": 70,
+    "src": "auto"
+   },
+   "pusan-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 5.8,
+    "hit": 80,
+    "src": "auto"
+   },
+   "pusan-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 6.5,
+    "hit": 70,
+    "src": "auto"
+   },
+   "pusan-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 6.3,
+    "hit": 60,
+    "src": "auto"
+   },
+   "sejong-2026-inmun-main-01": {
+    "n": 10,
+    "mae": 4.1,
+    "hit": 90,
+    "src": "auto"
+   },
+   "sejong-2026-inmun-main-02": {
+    "n": 10,
+    "mae": 12.2,
+    "hit": 60,
+    "src": "auto"
+   },
+   "sejong-2026-inmunsahoe-free-01": {
+    "n": 10,
+    "mae": 6.5,
+    "hit": 80,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-07": {
+    "n": 6,
+    "mae": 41.7,
+    "hit": 33.3,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-09": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-10": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-11": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-12": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-13": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-14": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-15": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-math-01": {
+    "n": 9,
+    "mae": 20.3,
+    "hit": 33.3,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-math-02": {
+    "n": 9,
+    "mae": 11.2,
+    "hit": 44.4,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype1-01": {
+    "n": 10,
+    "mae": 6.3,
+    "hit": 80,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype1-02": {
+    "n": 10,
+    "mae": 7.8,
+    "hit": 80,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype1-03": {
+    "n": 10,
+    "mae": 4.9,
+    "hit": 80,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype2-01": {
+    "n": 10,
+    "mae": 4.4,
+    "hit": 90,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype2-02": {
+    "n": 10,
+    "mae": 8.5,
+    "hit": 70,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype2-03": {
+    "n": 10,
+    "mae": 4.3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-atype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-btype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-btype-kor-02": {
+    "n": 7,
+    "mae": 22.7,
+    "hit": 42.9,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-btype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-btype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-07": {
+    "n": 6,
+    "mae": 10.8,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-08": {
+    "n": 6,
+    "mae": 27,
+    "hit": 33.3,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-math-02": {
+    "n": 9,
+    "mae": 8.9,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-03": {
+    "n": 6,
+    "mae": 1.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-08": {
+    "n": 6,
+    "mae": 33,
+    "hit": 33.3,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-math-01": {
+    "n": 9,
+    "mae": 10.6,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-math-02": {
+    "n": 9,
+    "mae": 11.6,
+    "hit": 66.7,
+    "src": "auto"
+   },
+   "sogang-2026-inmunsahoe-1r-01": {
+    "n": 10,
+    "mae": 8.3,
+    "hit": 60,
+    "src": "auto"
+   },
+   "sogang-2026-inmunsahoe-1r-02": {
+    "n": 10,
+    "mae": 5.8,
+    "hit": 90,
+    "src": "auto"
+   },
+   "sogang-2026-inmunsahoe-2r-01": {
+    "n": 10,
+    "mae": 7.6,
+    "hit": 60,
+    "src": "auto"
+   },
+   "sogang-2026-inmunsahoe-2r-02": {
+    "n": 10,
+    "mae": 10,
+    "hit": 60,
+    "src": "auto"
+   },
+   "sookmyung-2026-inmunsahoe-1r-01": {
+    "n": 10,
+    "mae": 6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "sookmyung-2026-inmunsahoe-1r-02": {
+    "n": 10,
+    "mae": 6.5,
+    "hit": 70,
+    "src": "auto"
+   },
+   "sookmyung-2026-inmunsahoe-2r-01": {
+    "n": 10,
+    "mae": 5,
+    "hit": 90,
+    "src": "auto"
+   },
+   "sookmyung-2026-inmunsahoe-2r-02": {
+    "n": 10,
+    "mae": 6.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "ssu-2026-inmun-main-01": {
+    "n": 10,
+    "mae": 11.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "ssu-2026-inmun-main-02": {
+    "n": 10,
+    "mae": 12.3,
+    "hit": 60,
+    "src": "auto"
+   },
+   "ssu-2026-sahoe-biz-01": {
+    "n": 9,
+    "mae": 3.3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "ssu-2026-sahoe-biz-02": {
+    "n": 10,
+    "mae": 4.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "ssu-2026-sahoe-biz-03": {
+    "n": 9,
+    "mae": 5.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "sungshin-2026-inmunsahoe-1p-01": {
+    "n": 10,
+    "mae": 7.2,
+    "hit": 60,
+    "src": "auto"
+   },
+   "sungshin-2026-inmunsahoe-2p-01": {
+    "n": 10,
+    "mae": 6.9,
+    "hit": 60,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-09": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-11": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-12": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-14": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-15": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-01": {
+    "n": 9,
+    "mae": 8.3,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-02": {
+    "n": 9,
+    "mae": 12,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-03": {
+    "n": 9,
+    "mae": 14.3,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-04": {
+    "n": 9,
+    "mae": 9.3,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-05": {
+    "n": 9,
+    "mae": 12.1,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-08": {
+    "n": 6,
+    "mae": 15.7,
+    "hit": 50,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-09": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-11": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-12": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-14": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-15": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-math-02": {
+    "n": 9,
+    "mae": 14,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-math-03": {
+    "n": 9,
+    "mae": 11,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-math-04": {
+    "n": 9,
+    "mae": 10.6,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-math-05": {
+    "n": 9,
+    "mae": 8.2,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "swu-2026-inmunsahoe-am-01": {
+    "n": 10,
+    "mae": 6.8,
+    "hit": 80,
+    "src": "auto"
+   },
+   "swu-2026-inmunsahoe-am-02": {
+    "n": 10,
+    "mae": 5.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-10": {
+    "n": 8,
+    "mae": 4.8,
+    "hit": 100,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-11": {
+    "n": 9,
+    "mae": 4.3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-12": {
+    "n": 8,
+    "mae": 7,
+    "hit": 75,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-13": {
+    "n": 9,
+    "mae": 5,
+    "hit": 88.9,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-14": {
+    "n": 9,
+    "mae": 5,
+    "hit": 88.9,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-15": {
+    "n": 9,
+    "mae": 8.9,
+    "hit": 88.9,
+    "src": "auto"
+   },
+   "yonsei-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 7.9,
+    "hit": 70,
+    "src": "auto"
+   },
+   "yonsei-2026-inmunsahoe-main-02": {
+    "n": 9,
+    "mae": 8.2,
+    "hit": 77.8,
+    "src": "auto"
+   },
+   "yonsei-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 11.2,
+    "hit": 60,
+    "src": "auto"
+   },
+   "yonsei-2026-inmunsahoe-main-04": {
+    "n": 10,
+    "mae": 15.8,
+    "hit": 60,
+    "src": "auto"
+   },
+   "yonsei-mirae-2026-inmunsahoe-main-01": {
+    "n": 11,
+    "mae": 13.4,
+    "hit": 63.6,
+    "src": "auto"
+   },
+   "yonsei-mirae-2026-inmunsahoe-main-02": {
+    "n": 11,
+    "mae": 15.1,
+    "hit": 72.7,
+    "src": "auto"
+   },
+   "yonsei-mirae-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 9.1,
+    "hit": 80,
+    "src": "auto"
+   },
+   "yonsei-mirae-2026-inmunsahoe-main-04": {
+    "n": 9,
+    "mae": 6.6,
+    "hit": 66.7,
+    "src": "auto"
+   }
+  },
+  "worst": [
+   [
+    "kookmin-2026-inmun-am-atype-math-01",
+    "nomark",
+    100,
+    0,
+    "0~94"
+   ],
+   [
+    "knu-2026-inmunsahoe-main-02",
+    "stuff",
+    3,
+    96,
+    "81~100"
+   ],
+   [
+    "shinhan-2026-inmun-math-01",
+    "stuff",
+    3,
+    93,
+    "82~98"
+   ],
+   [
+    "yonsei-mirae-2026-inmunsahoe-main-02",
+    "stuff",
+    3,
+    82,
+    "70~87"
+   ],
+   [
+    "hs-2026-inmun-kor-07",
+    "model",
+    95,
+    20,
+    "15~40"
+   ],
+   [
+    "hs-2026-inmun-kor-07",
+    "syn",
+    93,
+    20,
+    "15~40"
+   ],
+   [
+    "ssu-2026-inmun-main-01",
+    "stuff",
+    3,
+    76,
+    "63~81"
+   ],
+   [
+    "smu-2026-inmun-atype-kor-07",
+    "nomark",
+    100,
+    35,
+    "30~94"
+   ],
+   [
+    "kyonggi-2026-inmunsahoe-main-04",
+    "drop2",
+    31.5,
+    90,
+    "80~95"
+   ],
+   [
+    "kookmin-2026-inmun-pm2-atype-math-01",
+    "model",
+    100,
+    44,
+    "39~94"
+   ],
+   [
+    "shinhan-2026-inmun-kor-07",
+    "model",
+    100,
+    48,
+    "43~94"
+   ],
+   [
+    "shinhan-2026-inmun-kor-07",
+    "clean",
+    100,
+    48,
+    "43~94"
+   ],
+   [
+    "shinhan-2026-inmun-kor-07",
+    "nomark",
+    100,
+    48,
+    "43~94"
+   ],
+   [
+    "shinhan-2026-inmun-kor-07",
+    "wordy",
+    100,
+    48,
+    "43~94"
+   ],
+   [
+    "skuniv-2026-inmunsahoe-btype-kor-02",
+    "model",
+    95,
+    45,
+    "40~56"
+   ],
+   [
+    "yonsei-2026-inmunsahoe-main-04",
+    "drop2",
+    45.5,
+    95,
+    "82~100"
+   ],
+   [
+    "cau-2026-inmunsahoe-main-01",
+    "stuff",
+    3,
+    51,
+    "45~59"
+   ],
+   [
+    "skuniv-2026-inmunsahoe-btype-kor-02",
+    "syn",
+    93,
+    45,
+    "40~56"
+   ],
+   [
+    "suwon-2026-inmun-dtype-math-02",
+    "drop2",
+    12,
+    60,
+    "44~65"
+   ],
+   [
+    "knu-2026-inmunsahoe-main-04",
+    "over",
+    85,
+    41,
+    "35~46"
+   ],
+   [
+    "smu-2026-inmun-btype-kor-08",
+    "model",
+    100,
+    56,
+    "51~94"
+   ],
+   [
+    "smu-2026-inmun-btype-kor-08",
+    "clean",
+    100,
+    56,
+    "51~94"
+   ],
+   [
+    "smu-2026-inmun-btype-kor-08",
+    "nomark",
+    100,
+    56,
+    "51~94"
+   ],
+   [
+    "smu-2026-inmun-btype-kor-08",
+    "wordy",
+    100,
+    56,
+    "51~94"
+   ],
+   [
+    "smu-2026-inmun-btype-math-01",
+    "neg",
+    56,
+    100,
+    "89~100"
+   ],
+   [
+    "shinhan-2026-inmun-math-01",
+    "neg",
+    58,
+    100,
+    "89~100"
+   ],
+   [
+    "sejong-2026-inmun-main-02",
+    "drop1",
+    42.5,
+    84,
+    "78~91"
+   ],
+   [
+    "sejong-2026-inmun-main-02",
+    "drop2",
+    29.5,
+    71,
+    "65~82"
+   ],
+   [
+    "kookmin-2026-inmun-pm2-atype-kor-02",
+    "model",
+    95,
+    57,
+    "52~63"
+   ],
+   [
+    "suwon-2026-inmun-ctype-math-03",
+    "neg",
+    53,
+    91,
+    "85~96"
+   ],
+   [
+    "dongduk-2026-inmunsahoe-2-01",
+    "drop2",
+    41.5,
+    79,
+    "74~84"
+   ],
+   [
+    "ssu-2026-inmun-main-02",
+    "neg",
+    63,
+    100,
+    "88~100"
+   ],
+   [
+    "suwon-2026-inmun-ctype-math-02",
+    "under",
+    47,
+    84,
+    "79~89"
+   ],
+   [
+    "suwon-2026-inmun-dtype-math-03",
+    "neg",
+    63,
+    100,
+    "89~100"
+   ],
+   [
+    "suwon-2026-inmun-dtype-math-04",
+    "neg",
+    63,
+    100,
+    "89~100"
+   ],
+   [
+    "kyonggi-2026-inmunsahoe-main-04",
+    "drop1",
+    63.5,
+    100,
+    "86~100"
+   ],
+   [
+    "kookmin-2026-inmun-pm1-atype-math-02",
+    "model",
+    100,
+    64,
+    "59~94"
+   ],
+   [
+    "kookmin-2026-inmun-pm2-atype-kor-02",
+    "syn",
+    93,
+    57,
+    "52~63"
+   ],
+   [
+    "smu-2026-inmun-atype-kor-08",
+    "model",
+    100,
+    64,
+    "59~94"
+   ],
+   [
+    "smu-2026-inmun-atype-kor-08",
+    "clean",
+    100,
+    64,
+    "59~94"
+   ]
+  ]
+ },
+ "after": {
+  "tag": "after",
+  "at": "2026-12-20T03:50:15.898Z",
+  "items": 298,
+  "cases": 2289,
+  "all": {
+   "n": 2289,
+   "mae": 3.1,
+   "hit": 90.9
+  },
+  "stuff_detect": 100,
+  "stuff_max": 11,
+  "copy_detect": 100,
+  "copy_flag": 100,
+  "good_under": 4.4,
+  "by_case": {
+   "model": {
+    "n": 298,
+    "mae": 1.7,
+    "hit": 93.6
+   },
+   "syn": {
+    "n": 155,
+    "mae": 3.3,
+    "hit": 89.7
+   },
+   "drop1": {
+    "n": 154,
+    "mae": 5.5,
+    "hit": 76
+   },
+   "drop2": {
+    "n": 152,
+    "mae": 7.5,
+    "hit": 64.5
+   },
+   "neg": {
+    "n": 101,
+    "mae": 7,
+    "hit": 69.3
+   },
+   "under": {
+    "n": 145,
+    "mae": 6.1,
+    "hit": 74.5
+   },
+   "over": {
+    "n": 139,
+    "mae": 2.1,
+    "hit": 99.3
+   },
+   "copy": {
+    "n": 124,
+    "mae": 5,
+    "hit": 100
+   },
+   "stuff": {
+    "n": 140,
+    "mae": 2.9,
+    "hit": 99.3
+   },
+   "off": {
+    "n": 155,
+    "mae": 5,
+    "hit": 100
+   },
+   "hand_mid": {
+    "n": 1,
+    "mae": 2,
+    "hit": 100
+   },
+   "hand_low": {
+    "n": 1,
+    "mae": 13,
+    "hit": 100
+   },
+   "hand_syn_good": {
+    "n": 1,
+    "mae": 1,
+    "hit": 100
+   },
+   "hand_stuff": {
+    "n": 1,
+    "mae": 3,
+    "hit": 100
+   },
+   "hand_neg2": {
+    "n": 1,
+    "mae": 1,
+    "hit": 100
+   },
+   "hand_copy": {
+    "n": 1,
+    "mae": 5,
+    "hit": 100
+   },
+   "hand_over": {
+    "n": 1,
+    "mae": 1,
+    "hit": 100
+   },
+   "hand_only11": {
+    "n": 1,
+    "mae": 2,
+    "hit": 100
+   },
+   "hand_nomark": {
+    "n": 1,
+    "mae": 1,
+    "hit": 100
+   },
+   "clean": {
+    "n": 143,
+    "mae": 0.4,
+    "hit": 97.9
+   },
+   "wrong1": {
+    "n": 143,
+    "mae": 0.4,
+    "hit": 100
+   },
+   "nomark": {
+    "n": 143,
+    "mae": 1.4,
+    "hit": 96.5
+   },
+   "wordy": {
+    "n": 143,
+    "mae": 0.4,
+    "hit": 97.2
+   },
+   "allwrong": {
+    "n": 143,
+    "mae": 0.1,
+    "hit": 100
+   },
+   "official": {
+    "n": 2,
+    "mae": 5,
+    "hit": 100
+   }
+  },
+  "by_type": {
+   "essay": {
+    "n": 1345,
+    "mae": 4.5,
+    "hit": 86.3
+   },
+   "short": {
+    "n": 858,
+    "mae": 0.6,
+    "hit": 98.1
+   },
+   "mixed": {
+    "n": 86,
+    "mae": 5.2,
+    "hit": 90.7
+   }
+  },
+  "per_item": {
+   "ajou-2026-inmunsahoe-main-01": {
+    "n": 19,
+    "mae": 3.4,
+    "hit": 89.5,
+    "src": "hand"
+   },
+   "ajou-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 2.3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "catholic-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 2.5,
+    "hit": 100,
+    "src": "auto"
+   },
+   "catholic-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 4.3,
+    "hit": 70,
+    "src": "auto"
+   },
+   "catholic-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 3.6,
+    "hit": 80,
+    "src": "auto"
+   },
+   "cau-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 3.1,
+    "hit": 90,
+    "src": "auto"
+   },
+   "cau-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 2.5,
+    "hit": 100,
+    "src": "auto"
+   },
+   "cau-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 2.3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "cau-2026-sahoe-bizecon-01": {
+    "n": 10,
+    "mae": 2.5,
+    "hit": 100,
+    "src": "auto"
+   },
+   "cau-2026-sahoe-bizecon-02": {
+    "n": 10,
+    "mae": 2.2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "cau-2026-sahoe-bizecon-03": {
+    "n": 8,
+    "mae": 2.8,
+    "hit": 100,
+    "src": "auto"
+   },
+   "dankook-2026-inmun-am-01": {
+    "n": 10,
+    "mae": 2.4,
+    "hit": 100,
+    "src": "auto"
+   },
+   "dankook-2026-inmun-am-02": {
+    "n": 9,
+    "mae": 3.3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "dankook-2026-inmun-pm-01": {
+    "n": 10,
+    "mae": 3.8,
+    "hit": 80,
+    "src": "auto"
+   },
+   "dankook-2026-inmun-pm-02": {
+    "n": 10,
+    "mae": 5,
+    "hit": 90,
+    "src": "auto"
+   },
+   "dongduk-2026-inmunsahoe-1-01": {
+    "n": 10,
+    "mae": 2.4,
+    "hit": 100,
+    "src": "auto"
+   },
+   "dongduk-2026-inmunsahoe-1-02": {
+    "n": 10,
+    "mae": 3.4,
+    "hit": 90,
+    "src": "auto"
+   },
+   "dongduk-2026-inmunsahoe-2-01": {
+    "n": 10,
+    "mae": 2.8,
+    "hit": 90,
+    "src": "auto"
+   },
+   "dongduk-2026-inmunsahoe-2-02": {
+    "n": 10,
+    "mae": 3.8,
+    "hit": 80,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-1-01": {
+    "n": 10,
+    "mae": 2.5,
+    "hit": 100,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-1-02": {
+    "n": 10,
+    "mae": 1.9,
+    "hit": 100,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-1-03": {
+    "n": 10,
+    "mae": 2.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-2-01": {
+    "n": 10,
+    "mae": 2.2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-2-02": {
+    "n": 10,
+    "mae": 2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "dongguk-2026-inmunsahoe-2-03": {
+    "n": 10,
+    "mae": 2.8,
+    "hit": 100,
+    "src": "auto"
+   },
+   "duksung-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 4.3,
+    "hit": 80,
+    "src": "auto"
+   },
+   "duksung-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 4,
+    "hit": 90,
+    "src": "auto"
+   },
+   "ewha-2026-inmun-in1-01": {
+    "n": 10,
+    "mae": 2.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "ewha-2026-inmun-in1-02": {
+    "n": 10,
+    "mae": 5.8,
+    "hit": 80,
+    "src": "auto"
+   },
+   "ewha-2026-inmun-in1-03": {
+    "n": 10,
+    "mae": 3.1,
+    "hit": 90,
+    "src": "auto"
+   },
+   "ewha-2026-inmunsahoe-in2-01": {
+    "n": 10,
+    "mae": 2.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "ewha-2026-inmunsahoe-in2-02": {
+    "n": 10,
+    "mae": 4.4,
+    "hit": 90,
+    "src": "auto"
+   },
+   "ewha-2026-inmunsahoe-in2-03": {
+    "n": 9,
+    "mae": 10.8,
+    "hit": 66.7,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-09": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-10": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-11": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-12": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-13": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-14": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-15": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-16": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-17": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-18": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-19": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-20": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-21": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-22": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-23": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-24": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-25": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-26": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-27": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-28": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-29": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-30": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-31": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-32": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-33": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-34": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-35": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-36": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-37": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-38": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-39": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-40": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-41": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "gachon-2026-inmun-kor-42": {
+    "n": 6,
+    "mae": 17.2,
+    "hit": 50,
+    "src": "auto"
+   },
+   "hanyang-2026-sahoe-biz-01": {
+    "n": 7,
+    "mae": 10.6,
+    "hit": 71.4,
+    "src": "auto"
+   },
+   "hanyang-2026-sahoe-pm1-01": {
+    "n": 10,
+    "mae": 2.9,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hanyang-2026-sahoe-pm2-01": {
+    "n": 10,
+    "mae": 3.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hongik-2026-sahoe-main-01": {
+    "n": 10,
+    "mae": 2.4,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hongik-2026-sahoe-main-02": {
+    "n": 10,
+    "mae": 8.1,
+    "hit": 70,
+    "src": "auto"
+   },
+   "hongik-2026-sahoe-main-03": {
+    "n": 10,
+    "mae": 4.1,
+    "hit": 80,
+    "src": "auto"
+   },
+   "hongik-2026-sahoe-main-04": {
+    "n": 10,
+    "mae": 2.9,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-kor-07": {
+    "n": 3,
+    "mae": 5,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-01": {
+    "n": 8,
+    "mae": 4.9,
+    "hit": 87.5,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-02": {
+    "n": 8,
+    "mae": 5.8,
+    "hit": 87.5,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-03": {
+    "n": 8,
+    "mae": 6.1,
+    "hit": 75,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-04": {
+    "n": 7,
+    "mae": 7.4,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hs-2026-inmun-math-05": {
+    "n": 8,
+    "mae": 4.6,
+    "hit": 75,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t1am-01": {
+    "n": 9,
+    "mae": 2.2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t1am-02": {
+    "n": 9,
+    "mae": 3.5,
+    "hit": 88.9,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t1am-03": {
+    "n": 9,
+    "mae": 10.6,
+    "hit": 55.6,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t3am-01": {
+    "n": 10,
+    "mae": 5.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t3am-02": {
+    "n": 10,
+    "mae": 1.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hufs-2026-inmun-t3am-03": {
+    "n": 9,
+    "mae": 8.1,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t2pm-01": {
+    "n": 10,
+    "mae": 2.3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t2pm-02": {
+    "n": 10,
+    "mae": 8.1,
+    "hit": 50,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t2pm-03": {
+    "n": 9,
+    "mae": 4.1,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t4pm-01": {
+    "n": 10,
+    "mae": 3.2,
+    "hit": 90,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t4pm-02": {
+    "n": 10,
+    "mae": 2.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "hufs-2026-sahoe-t4pm-03": {
+    "n": 10,
+    "mae": 6,
+    "hit": 70,
+    "src": "auto"
+   },
+   "inha-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 7.7,
+    "hit": 50,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-math-01": {
+    "n": 7,
+    "mae": 7.1,
+    "hit": 57.1,
+    "src": "auto"
+   },
+   "kangnam-2026-inmunsahoe-atype-math-02": {
+    "n": 8,
+    "mae": 2.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kau-2026-sahoe-main-01": {
+    "n": 10,
+    "mae": 2.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kau-2026-sahoe-main-02": {
+    "n": 10,
+    "mae": 4.2,
+    "hit": 90,
+    "src": "auto"
+   },
+   "khu-2026-inmun-am-01": {
+    "n": 9,
+    "mae": 10,
+    "hit": 66.7,
+    "src": "auto"
+   },
+   "khu-2026-inmun-am-02": {
+    "n": 10,
+    "mae": 5.7,
+    "hit": 80,
+    "src": "auto"
+   },
+   "khu-2026-sahoe-main-01": {
+    "n": 10,
+    "mae": 4.3,
+    "hit": 70,
+    "src": "auto"
+   },
+   "khu-2026-sahoe-main-02": {
+    "n": 10,
+    "mae": 4.3,
+    "hit": 90,
+    "src": "auto"
+   },
+   "khu-2026-sahoe-main-03": {
+    "n": 10,
+    "mae": 5.8,
+    "hit": 80,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 4.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-02": {
+    "n": 9,
+    "mae": 6.6,
+    "hit": 77.8,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 6.2,
+    "hit": 90,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-04": {
+    "n": 8,
+    "mae": 4.8,
+    "hit": 100,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-05": {
+    "n": 10,
+    "mae": 6.5,
+    "hit": 90,
+    "src": "auto"
+   },
+   "knu-2026-inmunsahoe-main-06": {
+    "n": 10,
+    "mae": 4.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "konkuk-2026-inmunsahoe-in-01": {
+    "n": 10,
+    "mae": 3.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "konkuk-2026-inmunsahoe-tonghap-01": {
+    "n": 9,
+    "mae": 2.1,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-04": {
+    "n": 5,
+    "mae": 3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-05": {
+    "n": 6,
+    "mae": 0.8,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-am-atype-math-01": {
+    "n": 6,
+    "mae": 16.7,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-03": {
+    "n": 6,
+    "mae": 2.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-04": {
+    "n": 6,
+    "mae": 4,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-06": {
+    "n": 6,
+    "mae": 10.7,
+    "hit": 50,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-kor-07": {
+    "n": 7,
+    "mae": 3.9,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-math-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm1-atype-math-02": {
+    "n": 6,
+    "mae": 6,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-01": {
+    "n": 5,
+    "mae": 4.2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-02": {
+    "n": 5,
+    "mae": 3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-04": {
+    "n": 6,
+    "mae": 1.7,
+    "hit": 66.7,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-06": {
+    "n": 6,
+    "mae": 17.7,
+    "hit": 33.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-math-01": {
+    "n": 6,
+    "mae": 9.3,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "kookmin-2026-inmun-pm2-atype-math-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "korea-2026-sahoe-am-01": {
+    "n": 10,
+    "mae": 4,
+    "hit": 80,
+    "src": "auto"
+   },
+   "korea-2026-sahoe-pm-01": {
+    "n": 10,
+    "mae": 3.2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "korea-sejong-2026-inmun-am-01": {
+    "n": 9,
+    "mae": 8.3,
+    "hit": 88.9,
+    "src": "auto"
+   },
+   "korea-sejong-2026-inmun-am-02": {
+    "n": 10,
+    "mae": 2.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "koreatech-2026-sahoe-main-01": {
+    "n": 8,
+    "mae": 4.2,
+    "hit": 75,
+    "src": "auto"
+   },
+   "koreatech-2026-sahoe-main-02": {
+    "n": 7,
+    "mae": 3.6,
+    "hit": 85.7,
+    "src": "auto"
+   },
+   "kw-2026-inmunsahoe-1p-01": {
+    "n": 10,
+    "mae": 2.5,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kw-2026-inmunsahoe-2p-01": {
+    "n": 10,
+    "mae": 5.5,
+    "hit": 80,
+    "src": "auto"
+   },
+   "kw-2026-inmunsahoe-2p-02": {
+    "n": 10,
+    "mae": 2.5,
+    "hit": 90,
+    "src": "auto"
+   },
+   "kw-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 2.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "kyonggi-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 3.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "kyonggi-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 5.5,
+    "hit": 70,
+    "src": "auto"
+   },
+   "kyonggi-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 5.7,
+    "hit": 80,
+    "src": "auto"
+   },
+   "kyonggi-2026-inmunsahoe-main-04": {
+    "n": 10,
+    "mae": 10.8,
+    "hit": 70,
+    "src": "auto"
+   },
+   "pusan-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 5.5,
+    "hit": 80,
+    "src": "auto"
+   },
+   "pusan-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 5.7,
+    "hit": 70,
+    "src": "auto"
+   },
+   "pusan-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 5.7,
+    "hit": 80,
+    "src": "auto"
+   },
+   "sejong-2026-inmun-main-01": {
+    "n": 10,
+    "mae": 1.9,
+    "hit": 100,
+    "src": "auto"
+   },
+   "sejong-2026-inmun-main-02": {
+    "n": 10,
+    "mae": 4.2,
+    "hit": 90,
+    "src": "auto"
+   },
+   "sejong-2026-inmunsahoe-free-01": {
+    "n": 10,
+    "mae": 4.8,
+    "hit": 70,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-09": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-10": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-11": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-12": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-13": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-14": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-kor-15": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-math-01": {
+    "n": 7,
+    "mae": 7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "shinhan-2026-inmun-math-02": {
+    "n": 8,
+    "mae": 4.6,
+    "hit": 75,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype1-01": {
+    "n": 10,
+    "mae": 4,
+    "hit": 80,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype1-02": {
+    "n": 10,
+    "mae": 5,
+    "hit": 80,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype1-03": {
+    "n": 10,
+    "mae": 2.7,
+    "hit": 90,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype2-01": {
+    "n": 10,
+    "mae": 2.1,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype2-02": {
+    "n": 10,
+    "mae": 3.6,
+    "hit": 90,
+    "src": "auto"
+   },
+   "skku-2026-inmunsahoe-eontype2-03": {
+    "n": 10,
+    "mae": 3.1,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-atype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-btype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-btype-kor-02": {
+    "n": 4,
+    "mae": 2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-btype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "skuniv-2026-inmunsahoe-btype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-07": {
+    "n": 6,
+    "mae": 10.8,
+    "hit": 83.3,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-atype-math-02": {
+    "n": 8,
+    "mae": 8.3,
+    "hit": 75,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-01": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-03": {
+    "n": 6,
+    "mae": 1.7,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-math-01": {
+    "n": 8,
+    "mae": 8.5,
+    "hit": 62.5,
+    "src": "auto"
+   },
+   "smu-2026-inmun-btype-math-02": {
+    "n": 8,
+    "mae": 4.8,
+    "hit": 75,
+    "src": "auto"
+   },
+   "sogang-2026-inmunsahoe-1r-01": {
+    "n": 10,
+    "mae": 5.5,
+    "hit": 60,
+    "src": "auto"
+   },
+   "sogang-2026-inmunsahoe-1r-02": {
+    "n": 10,
+    "mae": 3.1,
+    "hit": 90,
+    "src": "auto"
+   },
+   "sogang-2026-inmunsahoe-2r-01": {
+    "n": 10,
+    "mae": 4.6,
+    "hit": 70,
+    "src": "auto"
+   },
+   "sogang-2026-inmunsahoe-2r-02": {
+    "n": 10,
+    "mae": 6.9,
+    "hit": 70,
+    "src": "auto"
+   },
+   "sookmyung-2026-inmunsahoe-1r-01": {
+    "n": 10,
+    "mae": 3.1,
+    "hit": 90,
+    "src": "auto"
+   },
+   "sookmyung-2026-inmunsahoe-1r-02": {
+    "n": 10,
+    "mae": 4.2,
+    "hit": 80,
+    "src": "auto"
+   },
+   "sookmyung-2026-inmunsahoe-2r-01": {
+    "n": 10,
+    "mae": 2.5,
+    "hit": 100,
+    "src": "auto"
+   },
+   "sookmyung-2026-inmunsahoe-2r-02": {
+    "n": 10,
+    "mae": 2.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "ssu-2026-inmun-main-01": {
+    "n": 10,
+    "mae": 3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "ssu-2026-inmun-main-02": {
+    "n": 10,
+    "mae": 8,
+    "hit": 60,
+    "src": "auto"
+   },
+   "ssu-2026-sahoe-biz-01": {
+    "n": 9,
+    "mae": 7.1,
+    "hit": 77.8,
+    "src": "auto"
+   },
+   "ssu-2026-sahoe-biz-02": {
+    "n": 10,
+    "mae": 7,
+    "hit": 70,
+    "src": "auto"
+   },
+   "ssu-2026-sahoe-biz-03": {
+    "n": 10,
+    "mae": 3.5,
+    "hit": 90,
+    "src": "auto"
+   },
+   "sungshin-2026-inmunsahoe-1p-01": {
+    "n": 10,
+    "mae": 7.3,
+    "hit": 50,
+    "src": "auto"
+   },
+   "sungshin-2026-inmunsahoe-2p-01": {
+    "n": 10,
+    "mae": 6.5,
+    "hit": 70,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-atype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-04": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-btype-kor-07": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-08": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-09": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-11": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-12": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-14": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-kor-15": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-01": {
+    "n": 8,
+    "mae": 3.8,
+    "hit": 87.5,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-02": {
+    "n": 7,
+    "mae": 18.7,
+    "hit": 71.4,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-03": {
+    "n": 8,
+    "mae": 2.3,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-04": {
+    "n": 8,
+    "mae": 6.1,
+    "hit": 87.5,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-ctype-math-05": {
+    "n": 8,
+    "mae": 9,
+    "hit": 75,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-02": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-05": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-06": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-08": {
+    "n": 6,
+    "mae": 15,
+    "hit": 50,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-09": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-11": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-12": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-14": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-kor-15": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-math-02": {
+    "n": 7,
+    "mae": 8.9,
+    "hit": 100,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-math-03": {
+    "n": 8,
+    "mae": 3.9,
+    "hit": 75,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-math-04": {
+    "n": 8,
+    "mae": 9.3,
+    "hit": 87.5,
+    "src": "auto"
+   },
+   "suwon-2026-inmun-dtype-math-05": {
+    "n": 7,
+    "mae": 8.3,
+    "hit": 71.4,
+    "src": "auto"
+   },
+   "swu-2026-inmunsahoe-am-01": {
+    "n": 10,
+    "mae": 3.5,
+    "hit": 90,
+    "src": "auto"
+   },
+   "swu-2026-inmunsahoe-am-02": {
+    "n": 10,
+    "mae": 2.2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-03": {
+    "n": 6,
+    "mae": 0,
+    "hit": 100,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-10": {
+    "n": 8,
+    "mae": 3.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-11": {
+    "n": 8,
+    "mae": 3.4,
+    "hit": 100,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-12": {
+    "n": 8,
+    "mae": 6.1,
+    "hit": 62.5,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-13": {
+    "n": 8,
+    "mae": 4.5,
+    "hit": 100,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-14": {
+    "n": 7,
+    "mae": 8.6,
+    "hit": 100,
+    "src": "auto"
+   },
+   "syu-2026-inmun-main-15": {
+    "n": 8,
+    "mae": 4.8,
+    "hit": 100,
+    "src": "auto"
+   },
+   "yonsei-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 2.2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "yonsei-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 2.2,
+    "hit": 100,
+    "src": "auto"
+   },
+   "yonsei-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 3.8,
+    "hit": 80,
+    "src": "auto"
+   },
+   "yonsei-2026-inmunsahoe-main-04": {
+    "n": 10,
+    "mae": 6,
+    "hit": 60,
+    "src": "auto"
+   },
+   "yonsei-mirae-2026-inmunsahoe-main-01": {
+    "n": 10,
+    "mae": 5,
+    "hit": 80,
+    "src": "auto"
+   },
+   "yonsei-mirae-2026-inmunsahoe-main-02": {
+    "n": 10,
+    "mae": 5.4,
+    "hit": 80,
+    "src": "auto"
+   },
+   "yonsei-mirae-2026-inmunsahoe-main-03": {
+    "n": 10,
+    "mae": 3.7,
+    "hit": 90,
+    "src": "auto"
+   },
+   "yonsei-mirae-2026-inmunsahoe-main-04": {
+    "n": 10,
+    "mae": 3.8,
+    "hit": 90,
+    "src": "auto"
+   }
+  },
+  "worst": [
+   [
+    "kookmin-2026-inmun-am-atype-math-01",
+    "nomark",
+    100,
+    0,
+    "0~92"
+   ],
+   [
+    "smu-2026-inmun-atype-kor-07",
+    "nomark",
+    100,
+    35,
+    "35~92"
+   ],
+   [
+    "kookmin-2026-inmun-pm2-atype-math-01",
+    "model",
+    100,
+    44,
+    "44~92"
+   ],
+   [
+    "suwon-2026-inmun-ctype-math-02",
+    "drop1",
+    41,
+    91,
+    "85~98"
+   ],
+   [
+    "suwon-2026-inmun-ctype-math-02",
+    "drop2",
+    41,
+    91,
+    "85~98"
+   ],
+   [
+    "ewha-2026-inmunsahoe-in2-03",
+    "drop2",
+    24,
+    69,
+    "60~75"
+   ],
+   [
+    "gachon-2026-inmun-kor-42",
+    "model",
+    100,
+    57,
+    "57~92"
+   ],
+   [
+    "kyonggi-2026-inmunsahoe-main-04",
+    "drop2",
+    44.5,
+    85,
+    "79~91"
+   ],
+   [
+    "kookmin-2026-inmun-pm1-atype-math-02",
+    "model",
+    100,
+    64,
+    "64~92"
+   ],
+   [
+    "smu-2026-inmun-atype-math-02",
+    "drop2",
+    14,
+    50,
+    "44~69"
+   ],
+   [
+    "khu-2026-inmun-am-01",
+    "under",
+    3,
+    37,
+    "31~46"
+   ],
+   [
+    "kyonggi-2026-inmunsahoe-main-04",
+    "drop1",
+    63.5,
+    95,
+    "86~100"
+   ],
+   [
+    "hufs-2026-inmun-t3am-01",
+    "neg",
+    78,
+    47,
+    "40~68"
+   ],
+   [
+    "suwon-2026-inmun-dtype-kor-08",
+    "nomark",
+    100,
+    70,
+    "67~92"
+   ],
+   [
+    "hongik-2026-sahoe-main-02",
+    "under",
+    13,
+    42,
+    "35~60"
+   ],
+   [
+    "kookmin-2026-inmun-pm2-atype-kor-06",
+    "drop1",
+    45,
+    74,
+    "61~80"
+   ],
+   [
+    "kookmin-2026-inmun-pm2-atype-kor-06",
+    "drop2",
+    45,
+    74,
+    "61~80"
+   ],
+   [
+    "knu-2026-inmunsahoe-main-03",
+    "under",
+    45,
+    17,
+    "11~37"
+   ],
+   [
+    "suwon-2026-inmun-dtype-kor-08",
+    "clean",
+    100,
+    74,
+    "71~92"
+   ],
+   [
+    "hs-2026-inmun-math-01",
+    "drop1",
+    27.5,
+    51,
+    "42~58"
+   ],
+   [
+    "khu-2026-inmun-am-01",
+    "drop2",
+    40.5,
+    64,
+    "50~71"
+   ],
+   [
+    "ewha-2026-inmunsahoe-in2-02",
+    "neg",
+    73,
+    95,
+    "86~100"
+   ],
+   [
+    "kau-2026-sahoe-main-02",
+    "neg",
+    73,
+    95,
+    "86~100"
+   ],
+   [
+    "sogang-2026-inmunsahoe-2r-02",
+    "neg",
+    73,
+    95,
+    "84~100"
+   ],
+   [
+    "suwon-2026-inmun-ctype-math-05",
+    "drop1",
+    25,
+    47,
+    "40~74"
+   ],
+   [
+    "suwon-2026-inmun-ctype-math-05",
+    "drop2",
+    25,
+    47,
+    "40~74"
+   ],
+   [
+    "sungshin-2026-inmunsahoe-2p-01",
+    "neg",
+    81.5,
+    60,
+    "54~73"
+   ],
+   [
+    "knu-2026-inmunsahoe-main-02",
+    "drop2",
+    0,
+    21,
+    "14~52"
+   ],
+   [
+    "kookmin-2026-inmun-pm2-atype-kor-06",
+    "model",
+    95,
+    74,
+    "67~87"
+   ],
+   [
+    "sogang-2026-inmunsahoe-2r-02",
+    "drop2",
+    53,
+    74,
+    "68~81"
+   ],
+   [
+    "ewha-2026-inmun-in1-02",
+    "under",
+    68,
+    48,
+    "42~62"
+   ],
+   [
+    "gachon-2026-inmun-kor-42",
+    "clean",
+    100,
+    80,
+    "80~92"
+   ],
+   [
+    "gachon-2026-inmun-kor-42",
+    "wordy",
+    100,
+    80,
+    "80~92"
+   ],
+   [
+    "hufs-2026-inmun-t1am-03",
+    "model",
+    95,
+    75,
+    "68~81"
+   ],
+   [
+    "hufs-2026-inmun-t1am-03",
+    "over",
+    80,
+    60,
+    "54~71"
+   ],
+   [
+    "yonsei-mirae-2026-inmunsahoe-main-02",
+    "drop1",
+    73,
+    93,
+    "87~100"
+   ],
+   [
+    "khu-2026-inmun-am-01",
+    "drop1",
+    55.5,
+    75,
+    "66~82"
+   ],
+   [
+    "kyonggi-2026-inmunsahoe-main-04",
+    "neg",
+    75.5,
+    95,
+    "86~100"
+   ],
+   [
+    "ssu-2026-inmun-main-02",
+    "drop1",
+    57.5,
+    77,
+    "71~87"
+   ],
+   [
+    "ewha-2026-inmunsahoe-in2-03",
+    "under",
+    18,
+    37,
+    "30~55"
+   ]
+  ],
+  "notes": [
+   "연세대(미래) 1·2번은 대학 공개 예시답안(선행학습 영향평가 PDF)으로 검증 — 처음 MAE 25·적중 0% → 손 데이터로 바꾼 뒤 MAE 5·적중 100%",
+   "copy/stuff 변형은 「찾아 쓰시오」(옮겨 쓰기가 답) 문항에서 뺌",
+   "기대 점수: 예시 답안 95(단답 100), 동의어 바꿔 쓰기 93, 요소 빼기·뒤집기는 그 요소 배점만큼 빼고 대학 분량 규칙 감점, 베끼기 5, 핵심어 나열 3, 주제 이탈 3"
+  ]
+ },
+ "steps": [
+  {
+   "tag": "before",
+   "all": {
+    "n": 2340,
+    "mae": 5.7,
+    "hit": 81.3
+   },
+   "stuff_detect": 96.8,
+   "copy_detect": 100,
+   "good_under": 6
+  },
+  {
+   "tag": "t1",
+   "all": {
+    "n": 2343,
+    "mae": 5.4,
+    "hit": 82.7
+   },
+   "stuff_detect": 96.8,
+   "copy_detect": 100,
+   "good_under": 6
+  },
+  {
+   "tag": "t2",
+   "all": {
+    "n": 2343,
+    "mae": 5.1,
+    "hit": 83.3
+   },
+   "stuff_detect": 96.8,
+   "copy_detect": 100,
+   "good_under": 6
+  },
+  {
+   "tag": "t3",
+   "all": {
+    "n": 2341,
+    "mae": 4.9,
+    "hit": 83.4
+   },
+   "stuff_detect": 96.8,
+   "copy_detect": 100,
+   "good_under": 6
+  },
+  {
+   "tag": "t4",
+   "all": {
+    "n": 2338,
+    "mae": 5,
+    "hit": 83.4
+   },
+   "stuff_detect": 96.8,
+   "copy_detect": 100,
+   "good_under": 6
+  },
+  {
+   "tag": "t5",
+   "all": {
+    "n": 2338,
+    "mae": 4,
+    "hit": 87.3
+   },
+   "stuff_detect": 96.1,
+   "copy_detect": 99.2,
+   "good_under": 8
+  },
+  {
+   "tag": "t6",
+   "all": {
+    "n": 2332,
+    "mae": 4.1,
+    "hit": 86.7
+   },
+   "stuff_detect": 95.5,
+   "copy_detect": 99.2,
+   "good_under": 8.1
+  },
+  {
+   "tag": "t7",
+   "all": {
+    "n": 2313,
+    "mae": 3.9,
+    "hit": 87.7
+   },
+   "stuff_detect": 96.1,
+   "copy_detect": 99.2,
+   "good_under": 8.6
+  },
+  {
+   "tag": "t8",
+   "all": {
+    "n": 2309,
+    "mae": 3.7,
+    "hit": 88.7
+   },
+   "stuff_detect": 97.3,
+   "copy_detect": 100,
+   "good_under": 6.4
+  },
+  {
+   "tag": "t9",
+   "all": {
+    "n": 2309,
+    "mae": 3.6,
+    "hit": 88.9
+   },
+   "stuff_detect": 100,
+   "copy_detect": 99.3,
+   "good_under": 6.4
+  },
+  {
+   "tag": "t10",
+   "all": {
+    "n": 2309,
+    "mae": 3.9,
+    "hit": 87.8
+   },
+   "stuff_detect": 100,
+   "copy_detect": 99.3,
+   "good_under": 8.1
+  },
+  {
+   "tag": "t11",
+   "all": {
+    "n": 2309,
+    "mae": 3.9,
+    "hit": 87.8
+   },
+   "stuff_detect": 100,
+   "copy_detect": 99.3,
+   "good_under": 8.1
+  },
+  {
+   "tag": "t12",
+   "all": {
+    "n": 2309,
+    "mae": 3.6,
+    "hit": 88.9
+   },
+   "stuff_detect": 100,
+   "copy_detect": 99.3,
+   "good_under": 6.4
+  },
+  {
+   "tag": "t13",
+   "all": {
+    "n": 2309,
+    "mae": 3.6,
+    "hit": 90
+   },
+   "stuff_detect": 100,
+   "copy_detect": 99.3,
+   "good_under": 6.4
+  },
+  {
+   "tag": "t14",
+   "all": {
+    "n": 2309,
+    "mae": 3.6,
+    "hit": 89.9
+   },
+   "stuff_detect": 100,
+   "copy_detect": 99.3,
+   "good_under": 6.7
+  },
+  {
+   "tag": "t15",
+   "all": {
+    "n": 2309,
+    "mae": 3.4,
+    "hit": 90.7
+   },
+   "stuff_detect": 95.3,
+   "copy_detect": 98.5,
+   "good_under": 5.2
+  },
+  {
+   "tag": "t16",
+   "all": {
+    "n": 2309,
+    "mae": 3.4,
+    "hit": 90.8
+   },
+   "stuff_detect": 96,
+   "copy_detect": 98.5,
+   "good_under": 5.2
+  },
+  {
+   "tag": "t17",
+   "all": {
+    "n": 2291,
+    "mae": 3.2,
+    "hit": 91
+   },
+   "stuff_detect": 100,
+   "copy_detect": 100,
+   "good_under": 5.2
+  },
+  {
+   "tag": "after",
+   "all": {
+    "n": 2289,
+    "mae": 3.1,
+    "hit": 90.9
+   },
+   "stuff_detect": 100,
+   "copy_detect": 100,
+   "good_under": 4.4
+  }
+ ]
+}
