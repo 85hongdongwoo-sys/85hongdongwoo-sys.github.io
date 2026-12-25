@@ -1,0 +1,412 @@
+{
+ "exam": "jibang9",
+ "year": "2019",
+ "subj": "bf6e5992",
+ "name": "2019 지방직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 20,
+ "check": "blind-writer",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※ 밑줄친 부분의의미와가장가까운것을고르시오. [문 1.～문 2.]\n문 1. I cameto seethesedocumentsas relicsof a sensibility\nnowdeadandburied,whichneededto be excavated.\n① exhumed ② packed\n③ erased ④ celebrated",
+   "area": "어휘",
+   "why": "excavate는 '발굴하다, 파내다'라는 뜻이에요. 죽어 묻힌 감수성의 유물을 파내야 한다는 문맥이므로 exhume(파내다, 발굴하다)이 가장 가까워요.",
+   "wrong": [
+    "② packed: 포장된",
+    "③ erased: 지워진",
+    "④ celebrated: 기념된, 유명한"
+   ],
+   "key": [
+    "excavate",
+    "exhume",
+    "발굴"
+   ],
+   "summary": "excavated = exhumed(파낸)",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 2. Ridinga rollercoastercanbea joyrideof emotions:the\nnervousanticipationas you’restrappedintoyourseat,the\nquestioningandregretthatcomesasyougoup,up,up,and\nthesheer adrenalinerushas thecartakesthatfirstdive.\n① utter ② scary\n③ occasional ④ manageable",
+   "area": "어휘",
+   "why": "sheer는 '순전한, 완전한'이라는 뜻으로, 첫 낙하 때의 순수한 아드레날린 분출을 강조해요. 그래서 utter(완전한, 순전한)가 가장 가까워요.",
+   "wrong": [
+    "② scary: 무서운",
+    "③ occasional: 가끔의",
+    "④ manageable: 감당할 수 있는"
+   ],
+   "key": [
+    "sheer",
+    "utter",
+    "순전한"
+   ],
+   "summary": "sheer = utter(순전한)",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 3. 두 사람의대화중 가장어색한것은?\n① A: Whattimearewehavinglunch?\nB: It’llbe readybeforenoon.\n② A: I calledyouseveraltimes.Whydidn’tyouanswer?\nB: Oh,I thinkmycellphonewasturnedoff.\n③ A: Areyougoingto takea vacationthiswinter?\nB: I might.I haven’tdecidedyet.\n④ A: Hello.SorryI missedyourcall.\nB: Wouldyouliketo leavea message?",
+   "area": "생활영어",
+   "why": "A가 전화를 못 받아 미안하다며 다시 연락한 상황인데, B가 '메시지를 남기시겠어요?'라고 하는 것은 전화를 대신 받는 사람의 말이라 어색해요.",
+   "wrong": [
+    "① 점심 시간을 묻고 정오 전에 준비된다고 답해 자연스러워요.",
+    "② 전화를 왜 안 받았는지 묻고 휴대폰이 꺼져 있었다고 답해요.",
+    "③ 휴가 계획을 묻고 아직 결정 못 했다고 답해요."
+   ],
+   "key": [
+    "부재중 전화",
+    "메시지",
+    "어색한 대화"
+   ],
+   "summary": "전화를 돌려준 사람에게 메시지를 남기라는 건 어색해요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 4. 밑줄친 부분에들어갈말로가장적절한것은?\nA: Hello.I needto exchangesomemoney.\nB: Okay.Whatcurrencydo youneed?\nA: I need to convertdollarsinto pounds.What’s the\nexchangerate?\nB: Theexchangerateis 0.73poundsforeverydollar.\nA: Fine.Doyoutakea commission?\nB: Yes,wetakea smallcommissionof 4 dollars.\nA: ______________________________?\nB: We convertyourcurrencybackfor free.Just bring\nyourreceiptwithyou.\n① Howmuchdoesthiscost\n② HowshouldI payforthat\n③ What’syourbuy-backpolicy\n④ Doyoutakecreditcards",
+   "area": "생활영어",
+   "why": "빈칸 뒤 B가 '환전한 돈을 무료로 다시 바꿔 드리니 영수증만 가져오세요'라고 답해요. 따라서 재환전 정책을 묻는 '귀사의 재매입 정책은 무엇인가요?'인 ③이 알맞아요.",
+   "wrong": [
+    "① 수수료 4달러는 이미 들었어요.",
+    "② 지불 방법과 이어지는 답이 아니에요.",
+    "④ 신용카드 사용 여부와 맞지 않아요."
+   ],
+   "key": [
+    "환전",
+    "buy-back policy",
+    "수수료"
+   ],
+   "summary": "다시 바꿔 주는 정책을 묻는 말이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 5. 밑줄친 부분중 어법상옳지않은것은?\nEachyear,morethan270,000pedestrians①lose theirlives\non the world’sroads.Manyleavetheirhomesas they\nwouldon any givenday never②to return. Globally,\npedestriansconstitute22% of allroadtrafficfatalities,and\nin somecountriesthis proportionis ③as highas two\nthirdsof allroadtrafficdeaths.Millionsof pedestriansare\nnon-fatally④injuring―some of whomare left with\npermanentdisabilities.Theseincidentscausemuchsuffering\nandgriefas wellas economichardship.",
+   "area": "문법",
+   "why": "보행자들이 부상을 '입는' 것이므로 수동태가 되어야 해요. 따라서 are non-fatally injuring을 are non-fatally injured로 고쳐야 하므로 ④가 틀렸어요.",
+   "wrong": [
+    "① 주어 pedestrians가 복수이므로 lose가 맞아요.",
+    "② never to return은 결과의 to부정사로 맞아요.",
+    "③ as high as의 원급 비교가 맞아요."
+   ],
+   "key": [
+    "수동태",
+    "injure",
+    "결과의 to부정사"
+   ],
+   "summary": "부상을 입는 것은 are injured예요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 6. 어법상옳은것은?\n① Thepaperchargedherwithusethecompany’smoneyfor\nherownpurposes.\n② Theinvestigationhadto be handledwiththe utmostcare\nlestsuspicionbe aroused.\n③ Anotherwayto speedup the processwouldbe madethe\nshiftto a newsystem.\n④ Burningfossilfuelsisoneoftheleadcauseofclimatechange.",
+   "area": "문법",
+   "why": "lest는 '~하지 않도록'이라는 뜻의 접속사로 뒤에 (should) 동사원형이 와요. 'lest suspicion (should) be aroused'가 바르게 쓰여 ②가 옳아요.",
+   "wrong": [
+    "① 전치사 with 뒤에는 동명사 using이 와야 해요.",
+    "③ 주어가 '방법'이고 보어로 to make가 와야 하므로 be made는 틀려요.",
+    "④ one of 뒤에는 복수명사가 와서 the leading causes여야 해요."
+   ],
+   "key": [
+    "lest",
+    "should 생략",
+    "동사원형"
+   ],
+   "summary": "lest S (should) 동사원형 구문이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 7. 주어진글 다음에이어질글의순서로가장적절한것은?\nThereis a thoughtthatcan hauntus: sinceeverything\nprobablyaffectseverythingelse,howcanweevermake\nsenseof the socialworld?If we are weigheddownby\nthatworry,though,wewon’tevermakeprogress.\n(A)Every discipline that I am familiar with draws\ncaricaturesof theworldin orderto makesenseof it.\nThemoderneconomistdoesthisbybuildingmodels,\nwhichare deliberatelystrippeddownrepresentations\nof thephenomenaoutthere.\n(B)TheeconomistJohnMaynardKeynesdescribedour\nsubjectthus:“Economicsis a scienceof thinkingin\ntermsof modelsjoinedto theartof choosingmodels\nwhicharerelevantto thecontemporaryworld.”\n(C)WhenI say“strippeddown,”I reallymeanstripped\ndown.It isn’tuncommonamonguseconomiststofocus\nononeor twocausalfactors,excludeeverythingelse,\nhopingthat this will enableus to understandhow\njustthoseaspectsof realityworkandinteract.\n① (A)－(B)－(C) ② (A)－(C)－(B)\n③ (B)－(C)－(A) ④ (B)－(A)－(C)",
+   "area": "글의 순서",
+   "why": "모든 것이 서로 영향을 주는 사회를 어떻게 이해할지 걱정만 하면 진전이 없다는 말 뒤, 모든 학문이 세계를 단순화하며 경제학자는 '단순화된(stripped down)' 모델을 만든다는 (A)가 와요. 이어 '단순화'라는 말을 부연하는 (C), 경제학을 모델의 과학이라 정의한 케인스 인용 (B) 순이에요.",
+   "wrong": [
+    "① (C)의 'stripped down'은 (A)를 받아 바로 이어져야 해요.",
+    "③ (B)가 먼저 오면 (C)의 stripped down이 가리킬 대상이 없어요.",
+    "④ (B)가 처음에 오는 것은 흐름에 맞지 않아요."
+   ],
+   "key": [
+    "모델",
+    "stripped down",
+    "케인스"
+   ],
+   "summary": "(A) 단순화된 모델 → (C) 부연 → (B) 케인스 인용이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 8. 다음글의내용과일치하는것은?\nPrehistoricsocietiessomehalfa millionyearsagodidnot\ndistinguishsharplybetweenmentalandphysicaldisorders.\nAbnormalbehaviors,fromsimpleheadachesto convulsive\nattacks,wereattributedto evil spiritsthatinhabitedor\ncontrolledthe afflicted person’s body. Accordingto\nhistorians,theseancientpeoplesattributedmanyformsof\nillnessto demonicpossession,sorcery,or thebehestof an\noffendedancestralspirit.Withinthissystemofbelief,called\ndemonology, the victimwasusuallyheldat leastpartly\nresponsibleforthemisfortune.It hasbeensuggestedthat\nStone Age cave dwellersmay have treatedbehavior\ndisorderswitha surgicalmethodcalledtrephining, inwhich\npartof theskullwaschippedawayto provideanopening\nthroughwhichtheevilspiritcouldescape.Peoplemayhave\nbelievedthatwhenthe evilspiritleft,the personwould\nreturnto hisor hernormalstate.Surprisingly,trephined\nskullshavebeenfoundto havehealedover,indicatingthat\nsomepatientssurvivedthisextremelycrudeoperation.",
+   "area": "내용 일치",
+   "why": "글은 선사 사회가 두통부터 경련까지 비정상 행동을 몸에 깃들거나 몸을 지배한 악령 탓으로 여겼다고 해요. 그래서 '비정상 행동은 사람에게 영향을 주는 악령 때문이라 믿었다'는 ②가 일치해요.",
+   "wrong": [
+    "① 정신장애와 신체장애를 뚜렷이 구분하지 않았다고 했어요.",
+    "③ 두개골 구멍은 악령이 '빠져나가도록' 만든 것이에요.",
+    "④ 아문 두개골이 발견되어 일부는 살아남았어요."
+   ],
+   "key": [
+    "demonology",
+    "trephining",
+    "악령"
+   ],
+   "summary": "선사인들은 이상 행동을 악령 탓으로 봤어요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "※ convulsive:경련의 ※ behest:명령\n① Mentaldisorderswereclearlydifferentiatedfromphysical\ndisorders.\n② Abnormalbehaviorswerebelievedto resultfromevilspirits\naffectinga person.\n③ Anopeningwasmadein theskullforanevilspiritto enter\na person’sbody.\n④ Nocavedwellerssurvivedtrephining.\n문 9. 다음글의주제로가장적절한것은?\nAs the digitalrevolutionupendsnewsroomsacrossthe\ncountry,here’smyadviceforall thereporters.I’vebeen\na reporterformorethan25years,soI havelivedthrough\na halfdozentechnologicallifecycles.Themostdramatic\ntransformationshavecomein the last halfdozenyears.\nThatmeansI am,withincreasingfrequency,makingstuff\nupasI goalong.Muchof thetimein thenewsbusiness,\nwehaveno ideawhatwearedoing.Weshowupin the\nmorningandsomeonesays,“Canyouwritea storyabout\n(pickone)taxpolicy/immigration/climatechange?”When\nnewspapershadonce-a-daydeadlines,wesaida reporter\nwouldlearnin themorningandteachat night―writea\nstorythatcouldinformtomorrow’sreadersona topicthe\nreporterknewnothingabout24 hoursearlier.Nowit is\nmorelikelearningat thetopof thehourandteachingat\nthebottomof thesamehour.I’malsorunninga political\npodcast,forexample,andduringthepresidentialconventions,\nwe shouldbe ableto use it to do real-timeinterviews\nanywhere.I amjustincreasinglyworkingwithouta script.\n① a reporteras a teacher\n② a reporterandimprovisation\n③ technologyin politics\n④ fieldsof journalismandtechnology",
+   "area": "주제",
+   "why": "25년 차 기자인 필자는 디지털 혁명으로 마감이 빨라져 즉석에서 배우고 전하며 '대본 없이' 일하는 경우가 늘었다고 해요. 그래서 '기자와 즉흥성'인 ②가 주제예요.",
+   "wrong": [
+    "① 기자를 교사로 비유했지만 핵심은 즉흥적 업무예요.",
+    "③ 정치 속 기술이 주제가 아니에요.",
+    "④ 언론과 기술 분야 일반을 다루지 않아요."
+   ],
+   "key": [
+    "improvisation",
+    "without a script",
+    "기자"
+   ],
+   "summary": "기자는 점점 즉흥적으로 일하게 되었어요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 10. 글의흐름상가장어색한문장은?\nChildren’splaygroundsthroughouthistory were the\nwilderness,fields,streams,and hillsof the countryand\nthe roads,streets,and vacantplacesof villages,towns,\nand cities.①The termplayground refersto all those\nplaceswherechildrengathertoplaytheirfree,spontaneous\ngames. ②Onlyduringthepastfewdecadeshavechildren\nvacatedthesenaturalplaygroundsfortheirgrowinglove\naffairwithvideogames,texting,and socialnetworking.\n③Evenin ruralAmericafewchildrenare stillroaming\nin a free-rangingmanner,unaccompaniedby adults.\n④When out of school,they are commonlyfound in\nneighborhoodsdiggingin sand, buildingforts, playing\ntraditionalgames,climbing,orplayingballgames. Theyare\nrapidlydisappearingfromthenaturalterrainofcreeks,hills,\nandfields,andliketheirurbancounterparts,areturning\nto theirindoor,sedentarycybertoysforentertainment.",
+   "area": "무관한 문장",
+   "why": "글은 아이들이 자연 놀이터를 떠나 실내의 비디오게임·사이버 장난감으로 옮겨 간다는 흐름이에요. 아이들이 학교 밖에서 흔히 모래 파기·요새 짓기 등을 하며 논다는 ④는 이 흐름과 반대돼요.",
+   "wrong": [
+    "① 놀이터의 정의로 흐름에 맞아요.",
+    "② 최근 아이들이 자연 놀이터를 떠났다고 해요.",
+    "③ 시골에서도 자유롭게 돌아다니는 아이가 적다고 해요."
+   ],
+   "key": [
+    "playground",
+    "sedentary",
+    "자연 놀이터"
+   ],
+   "summary": "아이들은 자연에서 실내 사이버 놀이로 옮겨 갔어요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "※ 밑줄친 부분의의미와가장가까운것을고르시오. [문 11.～문 12.]\n문 11. Timedoes seemto slow to a trickleduringa boring\nafternoonlectureandracewhenthebrainis engrossedin\nsomethinghighlyentertaining.\n① enhancedby ② apatheticto\n③ stabilizedby ④ preoccupiedwith",
+   "area": "어휘(숙어)",
+   "why": "be engrossed in은 '~에 몰두하다'라는 뜻이에요. 그래서 '~에 사로잡힌, 몰두한'인 preoccupied with가 가장 가까워요.",
+   "wrong": [
+    "① enhanced by: ~에 의해 향상된",
+    "② apathetic to: ~에 무관심한",
+    "③ stabilized by: ~에 의해 안정된"
+   ],
+   "key": [
+    "engrossed in",
+    "preoccupied with",
+    "몰두"
+   ],
+   "summary": "engrossed in = preoccupied with(몰두한)",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 12. Thesedailyupdatesweredesignedto helpreaderskeep\nabreastof the marketsas the governmentattemptedto\nkeepthemundercontrol.\n① be acquaintedwith ② getinspiredby\n③ havefaithin ④ keepawayfrom",
+   "area": "어휘(숙어)",
+   "why": "keep abreast of는 '~에 대해 계속 잘 알고 있다, 소식을 따라가다'라는 뜻이에요. 그래서 '~을 잘 알다'인 be acquainted with가 가장 가까워요.",
+   "wrong": [
+    "② get inspired by: ~에 영감을 받다",
+    "③ have faith in: ~을 믿다",
+    "④ keep away from: ~을 멀리하다"
+   ],
+   "key": [
+    "keep abreast of",
+    "be acquainted with",
+    "최신 정보"
+   ],
+   "summary": "keep abreast of = be acquainted with(잘 알다)",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "※ 밑줄친 (A),(B)에들어갈말로가장적절한것을고르시오. [문13.\n～문 14.]\n문 13. Inthe1840s,theislandofIrelandsufferedfamine.Because\nIrelandcouldnotproduceenoughfoodtofeeditspopulation,\nabouta millionpeoplediedof (A) ; theysimply\ndidn’thaveenoughtoeattostayalive.Thefaminecaused\nanother1.25millionpeopleto (B) ; manylefttheir\nislandhomefortheUnitedStates;therestwenttoCanada,\nAustralia,Chile,and othercountries.Beforethe famine,\nthe populationof Irelandwas approximately6 million.\nAfterthegreatfoodshortage,it wasabout4 million.\n(A) (B)\n① dehydration be deported\n② trauma immigrate\n③ starvation emigrate\n④ fatigue be detained",
+   "area": "빈칸 추론",
+   "why": "(A) 뒤에 '먹을 것이 부족해 살아남지 못했다'고 하므로 starvation(굶주림)이 맞아요. (B) 뒤에 많은 사람이 미국·캐나다 등으로 섬을 떠났다고 하므로 emigrate(타국으로 이주하다)가 알맞아 ③이에요.",
+   "wrong": [
+    "① dehydration(탈수)·be deported(추방되다)는 문맥과 맞지 않아요.",
+    "② trauma(정신적 외상)는 굶주림을 나타내지 않고, immigrate는 '이주해 들어오다'예요.",
+    "④ fatigue(피로)·be detained(구금되다)는 맞지 않아요."
+   ],
+   "key": [
+    "famine",
+    "starvation",
+    "emigrate"
+   ],
+   "summary": "굶주림으로 죽고, 해외로 이주했어요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 14. Todaythe technologyto createthe visualcomponentof\nvirtual-reality(VR)experiencesis well on its way to\nbecomingwidelyaccessibleand affordable.But to work\npowerfully,virtualrealityneedsto be aboutmorethan\nvisuals. (A) whatyouarehearingconvincingly\nmatchesthe visuals,the virtualexperiencebreaksapart.\nTakea basketballgame.If theplayers,thecoaches,the\nannouncers,andthe crowdall soundlikethey’resitting\nmidcourt,youmayas wellwatchthegameontelevision\n―you’ll get just as much of a sense that you are\n“there.” (B) , today’saudioequipmentandour\nwidelyusedrecordingandreproductionformatsaresimply\ninadequateto the task of re-creatingconvincinglythe\nsoundof a battlefieldon a distantplanet,a basketball\ngameat courtside,or a symphonyas heardfrom the\nfirstrowof a greatconcerthall.\n(A) (B)\n① If Bycontrast\n② Unless Consequently\n③ If Similarly\n④ Unless Unfortunately",
+   "area": "연결어",
+   "why": "(A) 소리가 화면과 설득력 있게 맞지 '않으면' 가상 체험이 깨진다는 뜻이라 Unless가 맞아요. (B) 앞은 소리가 중요하다는 내용, 뒤는 현재 음향 장비가 불충분하다는 아쉬운 현실이라 Unfortunately가 알맞아 ④예요.",
+   "wrong": [
+    "① If를 쓰면 '맞으면 깨진다'가 되어 의미가 반대예요.",
+    "② (B)는 인과가 아니라 아쉬운 현실 제시예요.",
+    "③ If와 Similarly 모두 맞지 않아요."
+   ],
+   "key": [
+    "Unless",
+    "Unfortunately",
+    "VR 음향"
+   ],
+   "summary": "소리가 맞지 않으면 VR이 깨지는데, 장비는 아직 부족해요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 15. 주어진문장이들어갈위치로가장적절한것은?\nThesamethinkingcanbeappliedto anynumberof goals,\nlikeimprovingperformanceat work.\nThehappybraintendsto focusontheshortterm.( ① )\nThatbeingthe case,it’s a goodideato considerwhat\nshort-termgoalswe canaccomplishthatwilleventually\nleadto accomplishinglong-termgoals.( ②) Forinstance,\nif you wantto losethirtypoundsin six months,what\nshort-termgoalscanyouassociatewithlosingthesmaller\nincrementsofweightthatwillgetyouthere?( ③) Maybe\nit’ssomethingas simpleas rewardingyourselfeachweek\nthatyoulosetwopounds.( ④ ) Bybreakingtheoverall\ngoal into smaller,shorter-termparts,we can focuson\nincrementalaccomplishmentsinsteadof beingoverwhelmed\nbytheenormityof thegoalin ourprofession.",
+   "area": "문장 삽입",
+   "why": "주어진 문장은 '같은 생각을 업무 성과 같은 다른 목표에도 적용할 수 있다'는 내용이에요. 체중 감량 예시(매주 2파운드마다 보상)가 끝난 뒤, 그리고 '직업에서의 목표'를 언급하는 마지막 문장 앞인 ④가 알맞아요.",
+   "wrong": [
+    "① 아직 단기 목표 개념이 나오기 전이에요.",
+    "② 체중 감량 예시가 나오기 전이에요.",
+    "③ 예시가 끝나지 않은 중간이에요."
+   ],
+   "key": [
+    "short-term goals",
+    "incremental",
+    "work"
+   ],
+   "summary": "체중 예시 뒤에 업무 목표로 일반화해요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 16. 우리말을영어로잘못옮긴것은?\n① 혹시내게전화하고싶은경우에이게내 번호야.\n→Thisis mynumberjustincaseyouwouldliketocallme.\n② 나는유럽여행을준비하느라바쁘다.\n→I ambusypreparingfora tripto Europe.\n③ 그녀는남편과결혼한지 20년 이상되었다.\n→Shehasmarriedtoherhusbandformorethantwodecades.\n④ 나는내 아들이읽을책을한 권 사야한다.\n→I shouldbuya bookformysonto read.",
+   "area": "영작",
+   "why": "marry는 타동사라 'be married to'로 써야 하고, 20년 이상 지속된 상태이므로 She has been married to her husband가 되어야 해요. has married to는 틀려 ③이 잘못 옮겨졌어요.",
+   "wrong": [
+    "① just in case ~는 '~할 경우에 대비해'로 맞아요.",
+    "② be busy -ing 구문이 맞아요.",
+    "④ for my son to read에서 의미상 주어와 to부정사 형용사적 용법이 맞아요."
+   ],
+   "key": [
+    "be married to",
+    "현재완료",
+    "타동사 marry"
+   ],
+   "summary": "결혼한 상태 지속은 has been married to예요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※ 다음글의내용과일치하지않는것을고르시오. [문 17.～문 18.]\n문 17. In thenineteenthcentury,themostrespectedhealthand\nmedicalexpertsall insistedthatdiseaseswerecausedby\n“miasma,”a fancytermforbadair.Westernsociety’ssystem\nofhealthwasbasedonthisassumption:topreventdiseases,\nwindowswerekeptopenor closed,dependingonwhether\ntherewasmoremiasmainsideor outsidetheroom;it was\nbelievedthatdoctorscouldnotpassalongdiseasebecause\ngentlemendidnotinhabitquarterswithbadair.Thenthe\nideaofgermscamealong.Oneday,everyonebelievedthat\nbad air makesyousick.Then,almostovernight,people\nstartedrealizingtherewereinvisiblethingscalledmicrobes\nand bacteriathatwerethe real causeof diseases.This\nnewviewofdiseasebroughtsweepingchangestomedicine,\nas surgeonsadoptedantisepticsand scientistsinvented\nvaccinesand antibiotics.But,just as momentously,the\nideaof germsgaveordinarypeoplethepowerto influence\ntheirownlives.Now,if youwantedto stayhealthy,you\ncouldwashyourhands,boilyourwater,cookyourfood\nthoroughly,andcleancutsandscrapeswithiodine.\n① In thenineteenthcentury,openingwindowswasirrelevant\nto thedensityof miasma.\n② In the nineteenthcentury,it wasbelievedthatgentlemen\ndidnotlivein placeswithbadair.\n③ Vaccineswereinventedafterpeoplerealizedthatmicrobes\nandbacteriaweretherealcauseof diseases.\n④ Cleaningcutsandscrapescouldhelppeopleto stayhealthy.",
+   "area": "내용 일치",
+   "why": "글은 방 안팎 중 어디에 미아스마가 더 많은지에 따라 창문을 열거나 닫았다고 했어요. 즉 창문 개폐는 미아스마 농도와 관련이 있었으므로 '무관했다'는 ①이 일치하지 않아요.",
+   "wrong": [
+    "② 신사들은 나쁜 공기가 있는 곳에 살지 않는다고 믿었어요.",
+    "③ 세균 개념이 생긴 뒤 백신이 발명되었어요.",
+    "④ 상처를 요오드로 소독하면 건강을 지킬 수 있었어요."
+   ],
+   "key": [
+    "miasma",
+    "germ theory",
+    "창문"
+   ],
+   "summary": "창문 개폐는 미아스마 농도에 따라 정했어요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 18. Followersarea criticalpartof theleadershipequation,but\ntheirrolehasnotalwaysbeenappreciated.Fora longtime,\nin fact,“thecommonviewof leadershipwasthatleaders\nactivelyledandsubordinates,latercalledfollowers,passively\nandobedientlyfollowed.”Overtime,especiallyin thelast\ncentury,socialchangeshapedpeople’sviewsof followers,\nandleadershiptheoriesgraduallyrecognizedtheactiveand\nimportantrolethatfollowersplayintheleadershipprocess.\nTodayit seemsnaturaltoaccepttheimportantrolefollowers\nplay.Oneaspectofleadershipisparticularlyworthnotingin\nthisregard:Leadershipis a socialinfluenceprocessshared\namongallmembersofa group.Leadershipis notrestricted\ntotheinfluenceexertedbysomeoneina particularposition\nor role;followersarepartof theleadershipprocess,too.\n① Fora lengthof time,it wasunderstoodthatleadersactively\nledandfollowerspassivelyfollowed.\n② People’sviewsofsubordinateswereinfluencedbysocialchange.\n③ Theimportantroleof followersis stilldeniedtoday.\n④ Bothleadersandfollowersparticipateintheleadershipprocess.",
+   "area": "내용 일치",
+   "why": "글은 오늘날 추종자의 중요한 역할을 받아들이는 것이 자연스럽다고 했어요. 그래서 '오늘날에도 여전히 부정된다'는 ③이 일치하지 않아요.",
+   "wrong": [
+    "① 오랫동안 리더는 능동적, 추종자는 수동적이라고 여겼어요.",
+    "② 사회 변화가 추종자에 대한 시각을 바꿨어요.",
+    "④ 추종자도 리더십 과정의 일부라고 했어요."
+   ],
+   "key": [
+    "followers",
+    "leadership process",
+    "사회적 영향"
+   ],
+   "summary": "오늘날 추종자의 역할은 인정받아요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※ 밑줄친 부분에들어갈말로가장적절한것을고르시오. [문 19.～\n문 19. Languageproperis itselfdouble-layered.Singlenoises\nare only occasionallymeaningful:mostly,the various\nspeechsoundsconveycoherentmessagesonly when\ncombinedintoan overlappingchain,likedifferentcolors\nof ice-creammeltingintooneanother.In birdsongalso,\n________________________________________:the sequence\nis whatmatters.Inbothhumansandbirds,controlof this\nspecializedsound-systemis exercisedby onehalfof the\nbrain,normallythe left half,and the systemis learned\nrelativelyearlyinlife.Andjustasmanyhumanlanguages\nhavedialects,so do somebirdspecies:in California,the\nwhite-crownedsparrowhassongsso differentfromarea\nto areathatCalifornianscansupposedlytellwherethey\narein thestateby listeningto thesesparrows.\n① individualnotesareoftenof littlevalue\n② rhythmicsoundsareimportant\n③ dialectsplaya criticalrole\n④ no sound-systemexists",
+   "area": "빈칸 추론",
+   "why": "언어에서 개별 소리는 의미가 거의 없고 이어진 연쇄로 메시지를 전한다고 한 뒤, 새소리도 '순서가 중요하다'고 해요. 그래서 '개별 음은 흔히 별 가치가 없다'는 ①이 알맞아요.",
+   "wrong": [
+    "② 리듬은 언급되지 않았어요.",
+    "③ 방언은 뒤에 따로 나오는 내용이에요.",
+    "④ 소리 체계가 없다는 것은 글과 반대예요."
+   ],
+   "key": [
+    "birdsong",
+    "sequence",
+    "개별 소리"
+   ],
+   "summary": "새소리도 개별 음보다 순서가 중요해요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 20. NobelPrize-winningpsychologistDanielKahnemanchanged\nthewaytheworldthinksabouteconomics,upendingthe\nnotionthat humanbeingsare rationaldecision-makers.\nAlongtheway,hisdiscipline-crossinginfluencehasaltered\nthewayphysiciansmakemedicaldecisionsandinvestors\nevaluateriskon WallStreet.In a paper,Kahnemanand\nhiscolleaguesoutlinea processfor makingbigstrategic\ndecisions.Theirsuggestedapproach,labeledas “Mediating\nAssessmentsProtocol,”or MAP,has a simplegoal:To\nputoff gut-baseddecision-makinguntila choicecanbe\ninformedby a numberof separatefactors.“Oneof the\nessentialpurposesof MAPis basicallyto _____________\nintuition,”Kahnemansaid in a recent interviewwith\nThe Post. The structuredprocesscalls for analyzing\na decisionbased on six to seven previouslychosen\nattributes,discussingeachofthemseparatelyandassigning\nthema relativepercentilescore,andfinally,usingthose\nscoresto makea holisticjudgment.\n① improve\n② delay\n③ possess\n④ facilitate",
+   "area": "빈칸 추론",
+   "why": "MAP의 목표는 여러 요인으로 판단할 수 있을 때까지 직감에 따른 결정을 '미루는(put off)' 것이라고 했어요. 그래서 직관을 '지연시키다'인 delay가 알맞아요.",
+   "wrong": [
+    "① improve: 직관을 개선하는 것이 목적이 아니에요.",
+    "③ possess: 소유와 관련 없어요.",
+    "④ facilitate: 직관을 촉진하는 것은 반대 의미예요."
+   ],
+   "key": [
+    "MAP",
+    "put off",
+    "intuition"
+   ],
+   "summary": "MAP는 직관적 판단을 미루는 절차예요.",
+   "status": "ok"
+  }
+ ]
+}

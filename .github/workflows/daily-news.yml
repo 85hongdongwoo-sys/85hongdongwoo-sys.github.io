@@ -1,0 +1,42 @@
+name: daily-news
+# 분야별 '오늘의 소식' 하루 1편씩 (build/daily/write.py) — 원문 기사 본문을 읽고 제미나이 무료로 새로 씀, 숫자 검사 통과한 것만
+on:
+  schedule:
+    - cron: '13 22 * * *'   # 매일 07:13 KST (공고·뉴스 모으기 06:23 뒤)
+  workflow_dispatch:
+    inputs:
+      cats: {description: '분야 (빈칸=전체)', default: ''}
+permissions:
+  contents: write
+  actions: write
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build/daily
+            build/haeseol
+            overlay/data/daily
+      - run: |
+          ls -R overlay/data/daily > /tmp/before.txt 2>/dev/null || true
+          python3 build/daily/write.py ${{ inputs.cats }} 2>&1 | tee log.txt; true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: 새 글·그림을 main 에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          grep -E "MADE|쉼|실패|models|img|숫자" log.txt | tail -40 | tr '\n' '|' | fold -w 900 | while read -r l; do echo "::warning::$l"; done
+          up(){ f="$1"; p="$2"; base64 -w0 "$f" > /tmp/c.b64; printf '{"message":"daily: %s","content":"%s"}' "$p" "$(cat /tmp/c.b64)" > /tmp/body.json; gh api -X PUT "repos/${{ github.repository }}/contents/$p" --input /tmp/body.json --jq .commit.sha || echo "::warning::upload fail $p"; sleep 2; }
+          n=0
+          for f in $(find overlay/data/daily overlay/assets/daily -type f 2>/dev/null -newer log.txt -o -type f -mmin -60 2>/dev/null | sort -u); do
+            gh api "repos/${{ github.repository }}/contents/$f" --jq .sha >/dev/null 2>&1 && continue
+            up "$f" "$f"; n=$((n+1))
+          done
+          echo "::warning::uploaded $n"
+          [ $n -gt 0 ] && gh workflow run pages.yml --ref main
+          true

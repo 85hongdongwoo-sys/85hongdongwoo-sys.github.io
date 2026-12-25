@@ -1,0 +1,412 @@
+{
+ "exam": "gukga9",
+ "year": "2019",
+ "subj": "25",
+ "name": "2019 국가직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 20,
+ "check": "blind-writer",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※밑줄친부분의의미와가장가까운것을고르시오. [문 1.～문 2.]\n문 1. NaturalGasWorld subscriberswillreceiveaccurateandreliable\nkeyfactsandfiguresaboutwhatisgoingonintheindustry,\nsotheyarefullyabletodiscern whatconcerns theirbusiness.\n① distinguish ② strengthen\n③ undermine ④ abandon",
+   "area": "어휘",
+   "why": "discern은 '분별하다, 구별해 알아차리다'라는 뜻이에요. 구독자들이 정확한 정보를 받아 무엇이 자기 사업과 관련 있는지 가려낼 수 있다는 문맥이므로 distinguish(구별하다)가 가장 가까워요.",
+   "wrong": [
+    "② strengthen은 '강화하다'라는 뜻이에요.",
+    "③ undermine은 '약화시키다, 훼손하다'라는 뜻이에요.",
+    "④ abandon은 '버리다, 포기하다'라는 뜻이에요."
+   ],
+   "key": [
+    "discern",
+    "distinguish",
+    "구별하다"
+   ],
+   "summary": "discern = distinguish(분별하다)",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 2. Ms.West,thewinnerofthesilverinthewomen's1,500m\nevent,stoodout throughtherace.\n① wasoverwhelmed ② wasimpressive\n③ wasdepressed ④ wasoptimistic",
+   "area": "어휘",
+   "why": "stand out은 '눈에 띄다, 두드러지다'라는 뜻이에요. 은메달을 딴 선수가 경기 내내 두드러졌다는 문맥이므로 was impressive(인상적이었다)가 가장 가까워요.",
+   "wrong": [
+    "① was overwhelmed는 '압도당했다'라는 뜻이에요.",
+    "③ was depressed는 '우울했다'라는 뜻이에요.",
+    "④ was optimistic은 '낙관적이었다'라는 뜻이에요."
+   ],
+   "key": [
+    "stand out",
+    "impressive",
+    "두드러지다"
+   ],
+   "summary": "stand out = 눈에 띄게 뛰어나다",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 3. 두사람의대화중가장어색한것은?\n① A:I'mtravelingabroad,butI'mnotusedto stayingin\nanothercountry.\nB:Don'tworry.You'llgetaccustomedtoitinnotime.\n② A:Iwanttogetaprizeinthephotocontest.\nB:I'msureyouwill.I'llkeepmyfingerscrossed!\n③ A:MybestfriendmovedtoSejongCity.Imisshersomuch.\nB:Yeah.Iknowhowyoufeel.\n④ A:DoyoumindifItalktoyouforamoment?\nB:Nevermind.I'mverybusyrightnow.",
+   "area": "생활영어",
+   "why": "Do you mind if I talk to you?(잠깐 얘기해도 될까요?)에 Never mind(괜찮아요/신경 쓰지 마세요)라고 하면 허락하는 뜻인데, 바로 이어 '지금 매우 바쁘다'고 해 앞뒤가 맞지 않아요. 거절하려면 Sorry, I'm busy 같은 답이 자연스러워요.",
+   "wrong": [
+    "① 외국 생활이 익숙지 않다는 말에 곧 익숙해질 거라고 격려해 자연스러워요.",
+    "② 상을 받고 싶다는 말에 행운을 빈다(keep my fingers crossed)고 해 자연스러워요.",
+    "③ 친구가 보고 싶다는 말에 그 마음 안다고 공감해 자연스러워요."
+   ],
+   "key": [
+    "Do you mind",
+    "Never mind",
+    "어색한 대화"
+   ],
+   "summary": "Never mind는 허락이라 '바쁘다'와 모순이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 4. 밑줄친부분에들어갈말로가장적절한것은?\nA:Wouldyouliketotrysomedimsum?\nB:Yes,thankyou.Theylookdelicious.What'sinside?\nA:Thesehaveporkandchoppedvegetables, andthose\nhaveshrimps.\nB:And,um,________________________?\nA:Youpickoneupwithyourchopstickslikethisand\ndipitintothesauce.It'seasy.\nB:Okay.I'llgiveitatry.\n① howmucharethey ② howdoIeatthem\n③ howspicyarethey ④ howdoyoucookthem",
+   "area": "생활영어",
+   "why": "빈칸 뒤에 A가 '젓가락으로 집어서 소스에 찍으면 된다'고 먹는 방법을 설명해요. 따라서 B는 '어떻게 먹나요?(how do I eat them)'라고 물었어야 해요.",
+   "wrong": [
+    "① 가격을 묻는 질문인데 답이 먹는 법이라 맞지 않아요.",
+    "③ 얼마나 매운지 묻는 질문인데 답과 연결되지 않아요.",
+    "④ 조리법을 묻는 질문인데 답은 먹는 법이에요."
+   ],
+   "key": [
+    "dim sum",
+    "how do I eat",
+    "대화 흐름"
+   ],
+   "summary": "답이 먹는 방법이므로 먹는 법을 물어요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "※우리말을영어로잘못옮긴것을고르시오. [문 5.～문 6.]\n문 5. ① 제가당신께말씀드렸던새로운선생님은원래페루출신입니다.\n→ThenewteacherItoldyouaboutisoriginallyfromPeru.\n② 나는긴급한일로자정이5분이나지난후그에게전화했다.\n→Icalledhimfiveminutesshyofmidnightonanurgentmatter.\n③ 상어로보이는것이산호뒤에숨어있었다.\n→Whatappearedtobeasharkwaslurkingbehindthecoralreef.\n④ 그녀는일요일에16세의친구와함께산정상에올랐다.\n→Shereachedthemountainsummitwithher16-year-old\nfriendonSunday.",
+   "area": "영작",
+   "why": "five minutes shy of midnight는 '자정 5분 전'이라는 뜻이에요. 우리말은 '자정이 5분이나 지난 후'이므로 five minutes past midnight로 써야 해서 ②가 잘못 옮겨졌어요.",
+   "wrong": [
+    "① I told you about이 teacher를 수식하고 originally from Peru로 바르게 옮겼어요.",
+    "③ What appeared to be a shark(상어로 보이는 것)와 lurk(숨어 있다)로 바르게 옮겼어요.",
+    "④ 16-year-old가 형용사로 friend를 수식해 바르게 옮겼어요."
+   ],
+   "key": [
+    "shy of",
+    "~전",
+    "past"
+   ],
+   "summary": "shy of는 '~에 못 미치는, ~전'이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 6. ① 개인용컴퓨터를가장많이가지고있는나라는종종바뀐다.\n→Thecountrywiththemostcomputersperpersonchanges\nfromtimetotime.\n② 지난여름나의사랑스러운손자에게일어난일은놀라웠다.\n→Whathappenedtomylovelygrandsonlastsummerwasamazing.\n③ 나무숟가락은아이들에게매우좋은장난감이고플라스틱\n병또한그렇다.\n→Woodenspoonsareexcellenttoysforchildren,andso\nareplasticbottles.\n④ 나는은퇴후부터내내이일을해오고있다.\n→IhavebeendoingthisworkeversinceIretired.",
+   "area": "영작",
+   "why": "'개인용 컴퓨터를 가장 많이 가지고 있는 나라'인데 영문은 the most computers per person(1인당 컴퓨터가 가장 많은)으로 옮겨 의미가 달라요. '개인용 컴퓨터'는 personal computers로 써야 해요.",
+   "wrong": [
+    "② What happened to ~가 주어인 명사절로 바르게 옮겼어요.",
+    "③ '~도 또한 그렇다'를 so are plastic bottles 도치 구문으로 바르게 썼어요.",
+    "④ ever since I retired와 현재완료진행형으로 '은퇴 후부터 내내'를 바르게 옮겼어요."
+   ],
+   "key": [
+    "per person",
+    "personal computer",
+    "영작"
+   ],
+   "summary": "1인당(per person)과 개인용 컴퓨터는 달라요.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "※밑줄친부분중어법상옳지않은것을고르시오. [문 7.～문 8.]\n문 7. Domesticatedanimalsaretheearliestandmosteffective\n'machines'①available tohumans.Theytakethestrain\noff thehumanbackandarms.②Utilizing withother\ntechniques,animalscan raisehumanlivingstandards\nveryconsiderably,bothassupplementaryfoodstuffs(protein\ninmeatandmilk)andasmachines③tocarry burdens,\nliftwater,andgrindgrain.Sincetheyaresoobviously\n④of greatbenefit,wemightexpectto findthatover\nthe centurieshumanswouldincreasethe numberand\nqualityof theanimalstheykept.Surprisingly,thishas\nnotusuallybeenthecase.",
+   "area": "어법",
+   "why": "Utilizing의 의미상 주어는 주절 주어 animals예요. 동물은 '이용되는' 대상이므로 수동 분사구문 Utilized(Used)로 써야 해서 ②가 틀렸어요.",
+   "wrong": [
+    "① available은 machines를 뒤에서 수식하는 형용사로 맞아요.",
+    "③ to carry는 machines를 꾸미는 형용사적 용법 to부정사로 맞아요.",
+    "④ of great benefit은 'of+추상명사 = 형용사(beneficial)'로 맞아요."
+   ],
+   "key": [
+    "분사구문",
+    "수동",
+    "의미상 주어"
+   ],
+   "summary": "동물은 이용되는 것이라 Utilized가 맞아요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 8. Amythisanarrativethatembodies―andinsomecases\n①helpsto explain―the religious,philosophical,moral,\nandpoliticalvaluesof a culture.Throughtalesof gods\nandsupernaturalbeings,myths②trytomake senseof\noccurrencesin the naturalworld.Contraryto popular\nusage,mythdoesnotmean\"falsehood.\" Inthebroadest\nsense,mythsarestories―usuallywholegroupsofstories\n―③thatcanbe trueor partlytrueas wellas false;\nregardlessof theirdegreeof accuracy,however,myths\nfrequentlyexpressthedeepestbeliefsofaculture.According\ntothisdefinition,theIliad andtheOdyssey, theKoran,\nandtheOldandNewTestamentscanall④refertoas myths.",
+   "area": "어법",
+   "why": "주어 the Iliad ~ Testaments는 '신화로 불리는' 대상이므로 수동태가 필요해요. can all be referred to as myths로 써야 해서 ④가 틀렸어요.",
+   "wrong": [
+    "① helps to explain은 주어 that(=a narrative)과 수가 일치하고 help 뒤 to부정사도 가능해요.",
+    "② try to make sense of는 '~을 이해하려 하다'로 맞아요.",
+    "③ that은 stories를 선행사로 하는 주격 관계대명사로 맞아요."
+   ],
+   "key": [
+    "수동태",
+    "refer to A as B",
+    "be referred to as"
+   ],
+   "summary": "refer to A as B의 수동은 be referred to as예요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 9. 다음글의제목으로가장적절한것은?\nMappingtechnologiesare being used in many new\napplications.Biologicalresearchersare exploringthe\nmolecularstructureof DNA(\"mappingthe genome\"),\ngeophysicistsaremappingthestructureof theEarth's\ncore,andoceanographersaremappingtheoceanfloor.\nComputergameshavevariousimaginary\"lands\"orlevels\nwhererules,hazards,andrewardschange.Computerization\nnowchallengesrealitywith\"virtualreality,\"artificial\nenvironmentsthatstimulatespecialsituations,whichmay\nbeusefulintrainingandentertainment.Mappingtechniques\narebeingusedalsointherealmofideas.Forexample,\nrelationshipsbetweenideascanbeshownusingwhatare\ncalledconceptmaps.Startingfromageneralor\"central\"\nidea,relatedideascanbeconnected,buildingawebaround\nthemainconcept.Thisis nota mapbyanytraditional\ndefinition,butthetoolsandtechniquesofcartographyare\nemployedtoproduceit,andinsomewaysitresemblesamap.\n① ComputerizedMapsvs.TraditionalMaps\n② WhereDoesCartographyBegin?\n③ FindingWaystoDNASecrets\n④ MappingNewFrontiers",
+   "area": "제목",
+   "why": "DNA·지구 핵·해저 지도화, 게임 속 가상 세계, 개념지도처럼 지도 제작 기술이 새로운 분야로 계속 넓어지는 사례를 나열해요. 그래서 '새로운 영역을 지도화하기(Mapping New Frontiers)'가 제목으로 알맞아요.",
+   "wrong": [
+    "① 컴퓨터 지도와 전통 지도를 비교하는 글이 아니에요.",
+    "② 지도학이 어디서 시작되는지는 다루지 않아요.",
+    "③ DNA는 여러 예시 중 하나일 뿐이에요."
+   ],
+   "key": [
+    "mapping",
+    "새로운 분야",
+    "개념지도"
+   ],
+   "summary": "지도 기술이 새 영역으로 확장되고 있어요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문10. 다음글의요지로가장적절한것은?\nWhengivingperformancefeedback,youshouldconsider\ntherecipient's pastperformanceandyourestimateofhis\norherfuturepotentialindesigningitsfrequency,amount,\nandcontent.Forhighperformerswithpotentialforgrowth,\nfeedbackshouldbe frequentenoughto prodtheminto\ntakingcorrectiveaction,butnotso frequentthatit is\nexperiencedas controllingandsapstheirinitiative.For\nadequateperformerswhohavesettledintotheirjobsand\nhavelimitedpotentialforadvancement,verylittlefeedback\nisneededbecausetheyhavedisplayedreliableandsteady\nbehaviorin thepast,knowingtheirtasksandrealizing\nwhatneedsto bedone.Forpoorperformers―thatis,\npeoplewhowillneedto beremovedfromtheirjobsif\ntheirperformancedoesn't improve―feedbackshouldbe\nfrequentandveryspecific,andtheconnectionbetween\nactingonthefeedbackandnegativesanctionssuchas\nbeinglaidofforfiredshouldbemadeexplicit.\n① Timeyourfeedbackwell.\n② Customizenegativefeedback.\n③ Tailorfeedbacktotheperson.\n④ Avoidgoal-orientedfeedback.",
+   "area": "요지",
+   "why": "유망한 고성과자, 안정적인 보통 성과자, 저성과자마다 피드백의 빈도·양·내용을 다르게 하라고 설명해요. 따라서 '사람에 맞춰 피드백을 조정하라'가 요지예요.",
+   "wrong": [
+    "① 피드백 시점만의 문제가 아니라 대상별 맞춤이 핵심이에요.",
+    "② 부정적 피드백만 다루지 않아요.",
+    "④ 목표 지향 피드백을 피하라는 내용은 없어요."
+   ],
+   "key": [
+    "feedback",
+    "tailor",
+    "성과 수준"
+   ],
+   "summary": "피드백은 받는 사람에 맞춰 달리해요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문11. 다음글의내용과일치하지않는것은?\nLangstonHugheswasborninJoplin,Missouri,andgraduated\nfromLincolnUniversity,inwhichmanyAfrican-American\nstudentshavepursuedtheiracademicdisciplines.Atthe\nageofeighteen,Hughespublishedoneofhismostwell-\nknownpoems,\"NegroSpeaksof Rivers.\"Creativeand\nexperimental,Hughesincorporatedauthenticdialectinhis\nwork,adaptedtraditionalpoeticformsto embracethe\ncadencesand moodsof bluesand jazz, and created\ncharactersandthemesthatreflectedelementsoflower-class\nblackculture.Withhisabilitytofuseseriouscontentwith\nhumorousstyle,Hughesattackedracialprejudicein a\nwaythatwasnaturalandwitty.\n① Hughes는많은미국흑인들이다녔던대학교를졸업하였다.\n② Hughes는실제사투리를그의작품에반영하였다.\n③ Hughes는하층계급흑인들의문화적요소를반영한인물을\n만들었다.\n④ Hughes는인종편견을엄숙한문체로공격하였다.",
+   "area": "내용 일치",
+   "why": "글은 Hughes가 진지한 내용을 유머러스한 문체와 결합해 인종 편견을 자연스럽고 재치 있게 공격했다고 해요. '엄숙한 문체'로 공격했다는 ④는 내용과 달라요.",
+   "wrong": [
+    "① 많은 흑인 학생이 다닌 Lincoln University를 졸업했다고 나와요.",
+    "② authentic dialect를 작품에 넣었다고 나와요.",
+    "③ 하층 흑인 문화 요소를 반영한 인물과 주제를 만들었다고 나와요."
+   ],
+   "key": [
+    "Langston Hughes",
+    "humorous style",
+    "witty"
+   ],
+   "summary": "Hughes는 유머러스하고 재치 있게 편견을 공격했어요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문12. 밑줄친부분중글의흐름상가장어색한것은?\nIn2007,ourbiggestconcernwas\"toobigtofail.\" Wall\nStreetbankshadgrownto suchstaggeringsizes,and\nhad becomeso centralto the healthof the financial\nsystem,thatnorationalgovernmentcouldeverletthemfail.\n①Awareoftheirprotectedstatus,banksmadeexcessively\nriskybetsonhousingmarketsandinventedevermore\ncomplicatedderivatives. ②Newvirtualcurrenciessuch\nas bitcoinand ethereumhaveradicallychangedour\nunderstandingofhowmoneycanandshouldwork. ③The\nresultwastheworstfinancialcrisissincethebreakdown\nofoureconomyin1929. ④Intheyearssince2007,we\nhavemadegreatprogressinaddressingthetoo-big-to-fail\ndilemma. Ourbanksarebettercapitalizedthanever.Our\nregulatorsconductregularstresstestsoflargeinstitutions.",
+   "area": "무관한 문장",
+   "why": "글은 2007년 '대마불사' 은행의 위험한 투자와 금융위기, 이후 개선을 다뤄요. 비트코인 같은 가상화폐가 돈에 대한 이해를 바꿨다는 ②는 흐름과 무관해요.",
+   "wrong": [
+    "① 보호받는 지위를 알고 위험한 투자를 했다는 내용으로 흐름에 맞아요.",
+    "③ 그 결과 1929년 이후 최악의 금융위기가 왔다는 내용으로 이어져요.",
+    "④ 2007년 이후 대마불사 문제 해결에 진전이 있었다는 내용으로 이어져요."
+   ],
+   "key": [
+    "too big to fail",
+    "금융위기",
+    "가상화폐"
+   ],
+   "summary": "가상화폐 문장은 대마불사 흐름과 무관해요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문13. 다음글의주제로가장적절한것은?\nImaginethattwopeoplearestartingworkatalawfirm\nonthesameday.Onepersonhasa verysimplename.\nTheotherpersonhasa verycomplexname.We'vegot\nprettygoodevidencethatoverthecourseof theirnext\n16plusyearsoftheircareer,thepersonwiththesimpler\nnamewillriseupthelegalhierarchymorequickly.They\nwillattainpartnershipmorequicklyin themiddleparts\nof theircareer.Andbyabouttheeighthor ninthyear\naftergraduatingfromlawschoolthepeoplewithsimpler\nnamesareaboutseventotenpercentmorelikelytobe\npartners―whichisastrikingeffect.Wetrytoeliminate\nallsortsof otheralternativeexplanations.Forexample,\nwetrytoshowthatit'snotaboutforeignnessbecause\nforeignnamestendtobehardertopronounce.Buteven\nif youlookat justwhitemaleswithAnglo-American\nnames―soreallythetruein-group,youfindthatamong\nthosewhitemaleswithAnglonamestheyaremorelikely\ntoriseupiftheirnameshappentobesimpler.Sosimplicity\nisonekeyfeatureinnamesthatdeterminesvariousoutcomes.\n① thedevelopmentoflegalnames\n② theconceptofattractivenames\n③ thebenefitofsimplenames\n④ therootsofforeignnames",
+   "area": "주제",
+   "why": "로펌에서 이름이 단순한 사람이 더 빨리 승진하고 파트너가 될 가능성이 높다는 연구를 소개하며, 단순함이 결과를 좌우하는 이름의 특징이라고 결론지어요. 따라서 '단순한 이름의 이점'이 주제예요.",
+   "wrong": [
+    "① 법적 이름의 발전은 다루지 않아요.",
+    "② 매력적인 이름이 아니라 단순한 이름이 핵심이에요.",
+    "④ 외국 이름의 기원은 다루지 않아요."
+   ],
+   "key": [
+    "simple names",
+    "승진",
+    "파트너"
+   ],
+   "summary": "단순한 이름이 경력에 유리해요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "※밑줄친부분의의미와가장가까운것을고르시오. [문14.～문15.]\n문14. Schoolingis compulsory for all childrenin theUnited\nStates,buttheagerangeforwhichschoolattendanceis\nrequiredvariesfromstatetostate.\n① complementary ② systematic\n③ mandatory ④ innovative",
+   "area": "어휘",
+   "why": "compulsory는 '의무적인, 강제적인'이라는 뜻이에요. 미국에서 학교 교육이 모든 아이에게 의무라는 문맥이므로 mandatory가 가장 가까워요.",
+   "wrong": [
+    "① complementary는 '보완적인'이라는 뜻이에요.",
+    "② systematic은 '체계적인'이라는 뜻이에요.",
+    "④ innovative는 '혁신적인'이라는 뜻이에요."
+   ],
+   "key": [
+    "compulsory",
+    "mandatory",
+    "의무적인"
+   ],
+   "summary": "compulsory = mandatory(의무적인)",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문15. Althoughtheactressexperiencedmuchturmoilin her\ncareer,sheneverdisclosed toanyonethatshewasunhappy.\n① leton ② letoff\n③ letup ④ letdown",
+   "area": "어휘",
+   "why": "disclose는 '(비밀 등을) 밝히다, 털어놓다'라는 뜻이에요. 불행하다는 사실을 누구에게도 털어놓지 않았다는 문맥이므로 let on(비밀을 누설하다, 털어놓다)이 가장 가까워요.",
+   "wrong": [
+    "② let off는 '봐주다, 풀어주다, (폭죽을) 터뜨리다'라는 뜻이에요.",
+    "③ let up은 '약해지다, 누그러지다'라는 뜻이에요.",
+    "④ let down은 '실망시키다'라는 뜻이에요."
+   ],
+   "key": [
+    "disclose",
+    "let on",
+    "털어놓다"
+   ],
+   "summary": "disclose = let on(털어놓다)",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문16. 밑줄친(A),(B)에들어갈말로가장적절한것은?\nVisionariesarethefirstpeopleintheirindustrysegment\ntoseethepotentialofnewtechnologies.Fundamentally,\ntheyseethemselvesassmarterthantheiroppositenumbers\nin competitivecompanies―and,quiteoften,theyare.\nIndeed,itistheirabilitytoseethingsfirstthattheywant\ntoleverageintoacompetitiveadvantage.Thatadvantage\ncanonlycomeaboutif no oneelsehasdiscoveredit.\nTheydonotexpect, (A) , tobebuyingawell-tested\nproductwithanextensivelistofindustryreferences.Indeed,\nifsuchareferencebaseexists,itmayactuallyturnthem\noff,indicatingthatforthistechnology,atanyrate,they\narealreadytoolate.Pragmatists, (B) , deeplyvalue\nthe experienceof theircolleaguesin othercompanies.\nWhentheybuy,theyexpectextensivereferences,andthey\nwanta goodnumberto comefromcompaniesin their\nownindustrysegment.\n(A) (B)\n① therefore ontheotherhand\n② however inaddition\n③ nonetheless atthesametime\n④ furthermore inconclusion",
+   "area": "연결어",
+   "why": "(A) 앞은 비저너리들이 남보다 먼저 보는 것을 경쟁우위로 삼는다는 내용이고, 뒤는 그래서 검증된 제품을 기대하지 않는다는 결과예요. 그러므로 therefore가 맞아요. (B)는 비저너리와 반대로 실용주의자들은 동료 경험을 중시한다는 대조라 on the other hand가 맞아요.",
+   "wrong": [
+    "② however는 (A)의 인과 관계에 맞지 않고 in addition도 대조에 맞지 않아요.",
+    "③ nonetheless는 양보라 맞지 않고 at the same time도 대조를 나타내지 못해요.",
+    "④ furthermore는 첨가이고 in conclusion은 결론이라 맞지 않아요."
+   ],
+   "key": [
+    "therefore",
+    "on the other hand",
+    "비저너리 vs 실용주의자"
+   ],
+   "summary": "(A)는 결과, (B)는 대조예요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문17. 주어진문장이들어갈위치로가장적절한것은?\nSomeof theseailmentsareshort-lived;othersmaybe\nlong-lasting.\nForcenturies,humanshavelookedup at theskyand\nwonderedwhatexistsbeyondtherealmof ourplanet.\n(①)Ancientastronomersexaminedthenightskyhoping\nto learnmoreabouttheuniverse.Morerecently,some\nmoviesexploredthepossibilityof sustaininghumanlife\ninouterspace,whileotherfilmshavequestionedwhether\nextraterrestriallifeformsmayhavevisitedourplanet.\n(②)SinceastronautYuriGagarinbecamethefirstman\ntotravelinspacein1961,scientistshaveresearchedwhat\nconditionsarelikebeyondtheEarth'satmosphere,and\nwhateffectsspacetravelhasonthehumanbody.(③)\nAlthoughmostastronautsdonotspendmorethanafew\nmonthsin space,manyexperiencephysiologicaland\npsychologicalproblemswhentheyreturnto theEarth.\n( ④)Morethantwo-thirdsofallastronautssufferfrom\nmotionsicknesswhiletravelinginspace.Inthegravity-free\nenvironment,thebodycannotdifferentiateupfromdown.\nThe body'sinternalbalancesystemsendsconfusing\nsignalsto thebrain,whichcanresultinnausealasting\naslongasafewdays.",
+   "area": "문장 삽입",
+   "why": "주어진 문장의 these ailments(이 질병들)는 앞에 언급된 '지구 귀환 후 겪는 생리적·심리적 문제'를 가리켜요. 그래서 그 문장 바로 뒤 ④에 들어가고, 이어서 구체적 예(멀미)가 나와 자연스러워요.",
+   "wrong": [
+    "① 아직 질병이 언급되지 않은 고대 천문학 이야기 앞이라 맞지 않아요.",
+    "② 영화 이야기 뒤라 these ailments가 가리킬 대상이 없어요.",
+    "③ 우주 연구 소개 뒤이고 문제 언급 전이라 맞지 않아요."
+   ],
+   "key": [
+    "these ailments",
+    "문장 삽입",
+    "지시어"
+   ],
+   "summary": "these ailments는 앞의 신체·심리 문제를 받아요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문18. 밑줄친부분에들어갈말로가장적절한것은?\nWhybotherwiththehistoryofeverything?___________\n___________________________________.Inliteratureclasses\nyoudon'tlearnaboutgenes;inphysicsclassesyoudon't\nlearnabouthumanevolution.Soyougeta partialview\nof theworld.Thatmakesit hardto findmeaning in\neducation.TheFrenchsociologistEmileDurkheimcalled\nthissenseofdisorientationandmeaninglessnessanomie,\nandhe arguedthatit couldleadto despairandeven\nsuicide.TheGermansociologistMaxWebertalkedof\nthe\"disenchantment\" of theworld.In thepast,people\nhadaunifiedvisionoftheirworld,avisionusuallyprovided\nby the originstoriesof theirownreligioustraditions.\nThatunifiedvisiongaveasenseofpurpose,ofmeaning,\nevenof enchantmentto theworldandto life.Today,\nthough,many writershave arguedthat a sense of\nmeaninglessnessis inevitablein a worldof scienceand\nrationality.Modernity,itseems,meansmeaninglessness.\n① Inthepast,thestudyof historyrequireddisenchantment\nfromscience\n② Recently,sciencehasgivenus lotsof clevertricksand\nmeanings\n③ Today,weteachandlearnaboutourworldinfragments\n④ Lately,historyhasbeendividedintoseveralcategories",
+   "area": "빈칸 추론",
+   "why": "빈칸 뒤에 문학 수업에서는 유전자를, 물리 수업에서는 인간 진화를 배우지 않아 세상을 부분적으로만 본다고 해요. 그러므로 '오늘날 우리는 세상을 조각조각 가르치고 배운다'가 알맞아요.",
+   "wrong": [
+    "① 과거 역사 연구가 과학으로부터의 탈주술화를 요구했다는 내용은 없어요.",
+    "② 과학이 의미를 주었다는 것은 글의 '무의미함' 논지와 반대예요.",
+    "④ 역사가 범주로 나뉘었다는 것은 지식 전체의 파편화라는 요지와 어긋나요."
+   ],
+   "key": [
+    "fragments",
+    "partial view",
+    "anomie"
+   ],
+   "summary": "오늘날 교육은 세계를 파편적으로 가르쳐요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문19. 다음글의내용과일치하지않는것은?\nTheearliestgovernmentfoodserviceprogramsbegan\naround1900in Europe.Programsin theUnitedStates\ndatefromtheGreatDepression,whentheneedto use\nsurplusagriculturalcommoditieswasjoinedto concern\nforfeedingthechildrenofpoorfamilies.Duringandafter\nWorldWarII, theexplosionin thenumberof working\nwomenfueledtheneedforabroaderprogram.Whatwas\noncea functionof thefamily―providinglunch―was\nshiftedto theschoolfoodservicesystem.TheNational\nSchoolLunchProgramistheresultoftheseefforts.The\nprogramis designedto providefederallyassistedmeals\ntochildrenofschoolage.FromtheendofWorldWarII\ntotheearly1980s,fundingforschoolfoodserviceexpanded\nsteadily.Todayithelpstofeedchildreninalmost100,000\nschoolsacrosstheUnitedStates.Itsfirstfunctionis to\nprovidea nutritiouslunchtoallstudents;thesecondis\ntoprovidenutritiousfoodatbothbreakfastandlunchto\nunderprivilegedchildren.If anything,theroleof school\nfoodserviceasareplacementforwhatwasonceafamily\nfunctionhasbeenexpanded.\n① Theincreaseinthenumberofworkingwomenboostedthe\nexpansionoffoodserviceprograms.\n② TheUSgovernmentbegantofeedpoorchildrenduringthe\nGreatDepressiondespitethefoodshortage.\n③ TheUSschoolfoodservicesystempresentlyhelpstofeed\nchildrenofpoorfamilies.\n④ Thefunctionofprovidinglunchhasbeenshiftedfromthe\nfamilytoschools.",
+   "area": "내용 일치",
+   "why": "글은 대공황 때 '잉여 농산물'을 활용할 필요와 빈곤 아동 급식에 대한 관심이 결합해 미국 프로그램이 시작되었다고 해요. '식량 부족에도 불구하고'라는 ②는 잉여 농산물이라는 내용과 반대예요.",
+   "wrong": [
+    "① 2차대전 중·후 일하는 여성의 급증이 프로그램 확대를 이끌었다고 나와요.",
+    "③ 오늘날에도 불우한 아동에게 아침·점심을 제공한다고 나와요.",
+    "④ 점심 제공 기능이 가정에서 학교 급식 체계로 옮겨갔다고 나와요."
+   ],
+   "key": [
+    "surplus",
+    "Great Depression",
+    "school lunch"
+   ],
+   "summary": "대공황기엔 식량 부족이 아니라 잉여 농산물이 있었어요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문20. 주어진문장다음에이어질글의순서로가장적절한것은?\nSouthKoreaboastsof beingthemostwirednationon\nearth.\n(A)ThisaddictionhasbecomeanationalissueinKorea\ninrecentyears,asusersstarteddroppingdeadfrom\nexhaustionafterplayingonlinegamesfordayson\nend.A growingnumberof studentshaveskipped\nschoolto stay online,shockinglyself-destructive\nbehaviorinthisintenselycompetitivesociety.\n(B)Infact,perhapsnoothercountryhassofullyembraced\ntheInternet.\n(C)Butsuchreadyaccessto theWebhascomeat a\npriceas legionsof obsessedusersfindthatthey\ncannottearthemselvesawayfromtheircomputer\nscreens.\n① (A)－(B)－(C) ② (A)－(C)－(B)\n③ (B)－(A)－(C) ④ (B)－(C)－(A)",
+   "area": "글의 순서",
+   "why": "주어진 문장(가장 인터넷이 잘 연결된 나라) 뒤에 이를 강조하는 (B) In fact가 오고, '그러나 그 대가가 있다'며 중독 문제를 꺼내는 (C), 그 중독(This addiction)의 심각성을 설명하는 (A) 순서가 자연스러워요.",
+   "wrong": [
+    "① (A)의 This addiction은 중독이 언급된 (C) 뒤에 와야 해요.",
+    "② (A)가 처음에 올 수 없어요.",
+    "③ (A)가 (C)보다 먼저 오면 This addiction이 가리킬 대상이 없어요."
+   ],
+   "key": [
+    "In fact",
+    "But",
+    "This addiction"
+   ],
+   "summary": "(B) 강조 → (C) 대가 → (A) 중독 심각성",
+   "status": "ok"
+  }
+ ]
+}

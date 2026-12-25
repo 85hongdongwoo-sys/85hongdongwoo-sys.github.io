@@ -1,0 +1,412 @@
+{
+ "exam": "gukga9",
+ "year": "2020",
+ "subj": "25",
+ "name": "2020 국가직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 20,
+ "check": "blind-writer",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※ 밑줄친 부분의의미와가장가까운것을고르시오. [문 1.～문 4.]\n문 1. Extensivelistsof microwaveovenmodelsandstylesalong\nwithcandid customerreviewsandpricerangesareavailable\nat appliancecomparisonwebsites.\n① frank ② logical\n③ implicit ④ passionate",
+   "area": "어휘",
+   "why": "candid는 '솔직한, 숨김없는'이라는 뜻이에요. 고객 리뷰가 꾸밈없이 솔직하다는 의미이므로 frank(솔직한)가 가장 가까워요.",
+   "wrong": [
+    "② logical: 논리적인",
+    "③ implicit: 암시적인",
+    "④ passionate: 열정적인"
+   ],
+   "key": [
+    "candid",
+    "frank",
+    "솔직한"
+   ],
+   "summary": "candid = frank(솔직한)",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 2. It had beenknownfor a longtimethat Yellowstonewas\nvolcanicin natureand the one thingaboutvolcanoesis\nthat theyare generallyconspicuous.\n① passive ② vaporous\n③ dangerous ④ noticeable",
+   "area": "어휘",
+   "why": "conspicuous는 '눈에 잘 띄는, 뚜렷한'이라는 뜻이에요. 화산은 대체로 눈에 띈다는 문맥이므로 noticeable이 가장 가까워요.",
+   "wrong": [
+    "① passive: 수동적인",
+    "② vaporous: 증기 같은",
+    "③ dangerous: 위험한"
+   ],
+   "key": [
+    "conspicuous",
+    "noticeable",
+    "눈에 띄는"
+   ],
+   "summary": "conspicuous = noticeable(눈에 띄는)",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 3. He’sthe bestpersonto tell youhowto get therebecause\nhe knowsthe city insideout.\n① eventually ② culturally\n③ thoroughly ④ tentatively",
+   "area": "어휘(숙어)",
+   "why": "know ~ inside out은 '~을 속속들이 알다'라는 뜻이에요. 도시를 구석구석 잘 알기 때문에 길을 알려 주기에 적임자라는 문맥이므로 thoroughly(철저히)가 가까워요.",
+   "wrong": [
+    "① eventually: 결국",
+    "② culturally: 문화적으로",
+    "④ tentatively: 잠정적으로"
+   ],
+   "key": [
+    "inside out",
+    "thoroughly",
+    "속속들이"
+   ],
+   "summary": "inside out = thoroughly(완전히, 속속들이)",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 4. All alongthe routewerethousandsof homespunattempts\nto pay tributeto the team,includingmessagesetchedin\ncardboard,snowand constructionpaper.\n① honor ② compose\n③ publicize ④ join",
+   "area": "어휘(숙어)",
+   "why": "pay tribute to는 '~에게 경의를 표하다'라는 뜻이에요. 팀을 기리는 메시지들이 이어졌다는 문맥이므로 honor(존경하다, 기리다)가 가장 가까워요.",
+   "wrong": [
+    "② compose: 구성하다, 작곡하다",
+    "③ publicize: 홍보하다",
+    "④ join: 합류하다"
+   ],
+   "key": [
+    "pay tribute to",
+    "honor",
+    "경의"
+   ],
+   "summary": "pay tribute to = honor(경의를 표하다)",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 5. 어법상옳은것은?\n① Thetrafficof a big cityis busierthanthoseof a smallcity.\n② I’ll thinkof you whenI’ll be lyingon the beachnextweek.\n③ Raisinswereonce an expensivefood, and only the wealth\nate them.\n④ The intensityof a color is relatedto how muchgray the\ncolorcontains.",
+   "area": "문법",
+   "why": "'how much gray the color contains'는 전치사 to의 목적어로 쓰인 간접의문문으로, '의문사+주어+동사' 어순이 맞아요. 주어 The intensity와 단수 동사 is도 일치해요.",
+   "wrong": [
+    "① 비교 대상 traffic이 단수이므로 those가 아니라 that이어야 해요.",
+    "② 시간 부사절에서는 미래 대신 현재시제를 써서 I'm lying이어야 해요.",
+    "③ '부자들'은 the wealthy로 써야 해요."
+   ],
+   "key": [
+    "간접의문문",
+    "어순",
+    "수일치"
+   ],
+   "summary": "간접의문문은 '의문사+주어+동사' 어순이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 6. 우리말을영어로가장잘 옮긴것은?\n① 몇 가지문제가새로운회원들때문에생겼다.\n→Severalproblemshaveraiseddue to the newmembers.\n② 그 위원회는그 건물의건설을중단하라고명했다.\n→The committeecommandedthat constructionof the\nbuildingcease.\n③ 그들은한 시간에40마일이넘는바람과싸워야했다.\n→They had to fight againstwinds that will blow over\n40 milesan hour.\n④ 거의모든식물의씨앗은혹독한날씨에도살아남는다.\n→Theseedsof mostplantsare survivedby harshweather.",
+   "area": "영작",
+   "why": "command 같은 명령 동사 뒤 that절에는 (should) 동사원형을 써요. 그래서 'that construction of the building (should) cease'가 바르게 옮겨졌어요.",
+   "wrong": [
+    "① raise는 타동사이므로 자동사 arise를 써서 have arisen이어야 해요.",
+    "③ 과거 상황이므로 will blow가 아니라 blew로 써야 해요.",
+    "④ survive는 타동사로 능동태 survive harsh weather를 써야 해요."
+   ],
+   "key": [
+    "명령 동사",
+    "가정법 현재",
+    "동사원형"
+   ],
+   "summary": "command that S (should) 동사원형",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 7. 우리말을영어로잘못옮긴것은?\n① 인간은환경에자신을빨리적응시킨다.\n→Humanbeingsquicklyadaptthemselvesto theenvironment.\n② 그녀는그 사고때문에그녀의목표를포기할수밖에없었다.\n→She had no choicebut to give up her goal becauseof\nthe accident.\n③ 그 회사는그가부회장으로승진하는것을금했다.\n→The companyprohibitedhim from promotingto vice-\npresident.\n④ 그 장난감자동차를조립하고분리하는것은쉽다.\n→It is easyto assembleand takeapartthe toy car.",
+   "area": "영작",
+   "why": "'그가 승진되는 것'은 수동의 의미이므로 prohibit A from being promoted로 써야 해요. promoting은 능동이라 '그가 누군가를 승진시키는 것'이 되어 잘못 옮겨졌어요.",
+   "wrong": [
+    "① adapt oneself to는 '~에 적응하다'로 바르게 옮겼어요.",
+    "② have no choice but to+동사원형으로 바르게 썼어요.",
+    "④ 가주어 It과 진주어 to부정사가 바르게 쓰였어요."
+   ],
+   "key": [
+    "prohibit A from",
+    "수동 동명사",
+    "being promoted"
+   ],
+   "summary": "승진'되는' 것이므로 being promoted를 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 8. 다음글의요지로가장적절한것은?\nListeningto somebodyelse’sideasis the onewayto know\nwhetherthe storyyoubelieveabouttheworld―as wellas\naboutyourselfandyourplacein it―remainsintact.Weall\nneed to examineour beliefs,air them out and let them\nbreathe.Hearingwhatotherpeoplehaveto say,especially\naboutconceptswe regardas foundational,is like opening\na windowin our mindsand in our hearts.Speakingup is\nimportant.Yetto speakup withoutlisteningis likebanging\npotsandpanstogether:evenif it getsyouattention,it’snot\ngoingto get yourespect.Thereare threeprerequisitesfor\nconversationto be meaningful:1. Youhaveto knowwhat\nyou’retalkingabout,meaningthat you have an original\npointand are not echoinga worn-out,hand-me-downor\npre-fabargument;2. You respectthe peoplewith whom\nyou’respeakingandare authenticallywillingto treatthem\ncourteouslyeven if you disagreewith their positions;\n3. You have to be both smart and informedenoughto\nlistento whatthe oppositionsayswhilehandlingyourown\nperspectiveon the topic with uninterruptedgood humor\nand discernment.\n① We shouldbe moredeterminedto persuadeothers.\n② Weneedto listenandspeakup in orderto communicatewell.\n③ We are reluctantto changeour beliefsaboutthe worldwe\nsee.\n④ Wehearonlywhatwe chooseandattemptto ignoredifferent\nopinions.",
+   "area": "요지",
+   "why": "글은 남의 생각을 듣는 것이 자기 믿음을 점검하는 길이며, 말하기도 중요하지만 듣지 않고 말하면 존중을 얻지 못한다고 해요. 즉 잘 소통하려면 듣기와 말하기가 함께 필요하다는 ②가 요지예요.",
+   "wrong": [
+    "① 남을 설득하려는 결의는 다루지 않아요.",
+    "③ 믿음을 바꾸기 꺼린다는 내용이 아니에요.",
+    "④ 다른 의견을 무시한다는 것은 글의 주장이 아니에요."
+   ],
+   "key": [
+    "listening",
+    "speaking up",
+    "의미 있는 대화"
+   ],
+   "summary": "잘 소통하려면 듣고 또 말해야 해요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 9. 다음글의제목으로가장적절한것은?\nThe future may be uncertain, but some things are\nundeniable:climatechange,shiftingdemographics,geopolitics.\nThe only guaranteeis that there will be changes,both\nwonderfuland terrible.It’s worthconsideringhow artists\nwill respondto thesechanges,as well as what purpose\nart serves,now and in the future.Reportssuggestthat\nby 2040the impactsof human-causedclimatechangewill\nbe inescapable,makingit the big issueat the centreof\nart and life in 20 years’time. Artistsin the futurewill\nwrestle with the possibilitiesof the post-humanand\npost-Anthropocene―artificialintelligence,humancolonies\nin outer spaceand potentialdoom.The identitypolitics\nseen in art aroundthe #MeTooand BlackLivesMatter\nmovementswill growas environmentalism,borderpolitics\nand migrationcome even more sharplyinto focus. Art\nwill becomeincreasinglydiverseand mightnot ‘looklike\nart’ as we expect.In the future,oncewe’vebecomeweary\nof our lives being visibleonline for all to see and our\nprivacyhas been all but lost, anonymitymay be more\ndesirablethan fame.Insteadof thousands,or millions,of\nlikesandfollowers,we willbe starvedfor authenticityand\nconnection.Art could,in turn,becomemorecollectiveand\nexperiential,ratherthanindividual.\n① Whatwill art looklike in the future?\n② Howwill globalwarmingaffectour lives?\n③ Howwill artificialintelligenceinfluencethe environment?\n④ Whatchangeswillbe madebecauseof politicalmovements?",
+   "area": "제목",
+   "why": "글은 기후변화·인공지능·정체성 정치 등 미래 변화 속에서 예술가가 어떻게 반응하고 예술이 어떤 모습이 될지를 다뤄요. 예술이 더 다양해지고 집단적·체험적으로 변할 것이라 하므로 '미래 예술의 모습'인 ①이 알맞아요.",
+   "wrong": [
+    "② 지구온난화의 영향은 배경일 뿐이에요.",
+    "③ 인공지능이 환경에 미치는 영향은 다루지 않아요.",
+    "④ 정치 운동으로 인한 변화는 일부 사례예요."
+   ],
+   "key": [
+    "미래 예술",
+    "기후변화",
+    "집단적·체험적"
+   ],
+   "summary": "미래에 예술은 어떤 모습일지를 다룬 글이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 10. 다음글의내용과일치하지않는것은?\nThe SecondAmendmentof the U.S. Constitutionstates:\n“A well-regulatedMilitia,beingnecessaryto thesecurityof\na freeState,therightof thepeopleto keepandbearArms,\nshallnot be infringed.”SupremeCourtrulings,citingthis\namendment,have upheldthe right of statesto regulate\nfirearms. However,in a 2008 decision confirmingan\nindividualright to keep and bear arms,the courtstruck\ndownWashington,D.C. laws that bannedhandgunsand\nrequiredthosein the hometo be lockedor disassembled.\nA numberof gunadvocatesconsiderownershipa birthright\nand an essentialpartof the nation’sheritage.TheUnited\nStates,withless than5 percentof the world’spopulation,\nhasabout35～50 percentof theworld’scivilian-ownedguns,\naccordingto a 2007reportby the Switzerland-basedSmall\nArmsSurvey.It ranksnumberone in firearmsper capita.\nTheUnitedStatesalsohasthehighesthomicide-by-firearm\nrateamongthe world’smostdevelopednations.But many\ngun-rightsproponentssay thesestatisticsdo not indicate\na cause-and-effectrelationshipand notethat the ratesof\ngun homicideand othergun crimesin the UnitedStates\nhavedroppedsincehighsin the early1990’s.\n① In 2008, the U.S. SupremeCourt overturnedWashington,\nD.C.lawsbanninghandguns.\n② Manygunadvocatesclaimthatowninggunsis a natural-born\nright.\n③ Amongthe mostdevelopednations,the U.S.has the highest\nrate of gun homicides.\n④ Gun crimesin the U.S.havesteadilyincreasedoverthe last\nthreedecades.",
+   "area": "내용 일치",
+   "why": "글은 미국의 총기 살인 등 총기 범죄율이 1990년대 초 정점 이후 감소했다고 했어요. 지난 30년간 꾸준히 증가했다는 ④는 일치하지 않아요.",
+   "wrong": [
+    "① 2008년 대법원은 권총을 금지한 워싱턴 D.C. 법을 무효화했어요.",
+    "② 많은 총기 옹호자는 총기 소유를 타고난 권리로 여겨요.",
+    "③ 미국은 선진국 중 총기 살인율이 가장 높아요."
+   ],
+   "key": [
+    "Second Amendment",
+    "총기 범죄 감소",
+    "1990년대"
+   ],
+   "summary": "총기 범죄는 1990년대 초 이후 줄었어요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 11. 두 사람의대화중 가장어색한것은?\n① A: Whenis the paymentdue?\nB: You haveto pay by nextweek.\n② A: ShouldI checkthis baggagein?\nB: No, it’s smallenoughto takeon the plane.\n③ A: Whenand whereshallwe meet?\nB: I’ll pickyou up at yourofficeat 8 : 30.\n④ A: I won the prizein a cookingcontest.\nB: I couldn’thavedoneit withoutyou.",
+   "area": "생활영어",
+   "why": "A가 요리 대회에서 상을 탔다고 했으면 축하 말이 와야 하는데, B는 '너 없이는 못 했을 거야'라고 수상자가 할 말을 하고 있어 어색해요.",
+   "wrong": [
+    "① 납부 기한을 묻고 다음 주까지라고 답해 자연스러워요.",
+    "② 짐을 부칠지 묻고 기내에 가져갈 수 있다고 답해요.",
+    "③ 언제 어디서 만날지 묻고 8시 반에 사무실로 데리러 간다고 답해요."
+   ],
+   "key": [
+    "축하",
+    "대화 흐름",
+    "어색한 응답"
+   ],
+   "summary": "상을 받은 사람에게는 축하로 답해야 해요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 12. 밑줄친 부분에들어갈말로가장적절한것은?\nA: Thankyoufor callingtheRoyalPointHotelReservations\nDepartment.My nameis Sam.HowmayI helpyou?\nB: Hello,I’d like to booka room.\nA: We offer two room types:the deluxeroom and the\nluxurysuite.\nB: ______________________________________?\nA: For one, the suite is very large. In addition to a\nbedroom,it hasa kitchen,livingroomanddiningroom.\nB: It soundsexpensive.\nA: Well,it’s $200 moreper night.\nB: In that case,I’ll go withthe deluxeroom.\n① Do you needanythingelse\n② MayI havethe roomnumber\n③ What’sthe differencebetweenthem\n④ Are petsallowedin the rooms",
+   "area": "생활영어",
+   "why": "A가 두 방 종류를 소개하자 B가 질문하고, A는 스위트룸이 훨씬 크고 부엌·거실이 있다며 차이를 설명해요. 따라서 '둘의 차이가 뭔가요?'인 ③이 알맞아요.",
+   "wrong": [
+    "① 다른 필요한 것을 묻는 말은 맥락에 맞지 않아요.",
+    "② 방 번호는 아직 예약 전이라 맞지 않아요.",
+    "④ 반려동물 허용 여부와 이어지는 답이 아니에요."
+   ],
+   "key": [
+    "호텔 예약",
+    "room types",
+    "difference"
+   ],
+   "summary": "이어지는 답이 방의 차이 설명이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 13. 밑줄친 (A), (B)에 들어갈말로가장적절한것은?\nAdvocatesof homeschoolingbelievethatchildrenlearnbetter\nwhen they are in a secure,loving environment.Many\npsychologistssee the homeas the mostnaturallearning\nenvironment,andoriginallythehomewastheclassroom,long\nbeforeschoolsw ereestablished.Parentsw hohomeschoolargue\nthattheycanmonitortheirchildren’seducationandgivethem\nthe attentionthatis lackingin a traditionalschoolsetting.\nStudentscanalsopickandchoosewhatto studyandwhen\nto study,thus enablingthemto learnat theirown pace.\n (A) , criticsof homeschoolingsay that childrenwho\nare not in the classroommissout on learningimportant\nsocialskillsbecausetheyhavelittleinteractionw iththeirpeers.\nSeveralstudies,though,haveshownthatthehome-educated\nchildrenappearto do just as well in termsof socialand\nemotionaldevelopmentas otherstudents,havingspentmore\ntimein thecomfortandsecurityof theirhome,withguidance\nfromparentswhocareabouttheirwelfare. (B) , many\ncriticsof homeschoolinghave raisedconcernsaboutthe\nabilityof parentsto teachtheirkidseffectively.\n(A) (B)\n① Therefore Nevertheless\n② In contrast In spiteof this\n③ Therefore Contraryto that\n④ In contrast Furthermore",
+   "area": "연결어",
+   "why": "(A) 앞은 홈스쿨링 옹호자의 주장, 뒤는 비판자의 주장이라 대조의 In contrast가 맞아요. (B) 앞은 홈스쿨링 아이도 사회성 발달이 좋다는 연구, 뒤는 그럼에도 비판자들이 부모의 교육 능력을 우려한다는 내용이라 In spite of this가 알맞아요.",
+   "wrong": [
+    "① (A)는 인과가 아니라 대조이므로 Therefore가 틀려요.",
+    "③ (A) Therefore가 맞지 않아요.",
+    "④ (B)는 추가가 아니라 양보 흐름이라 Furthermore가 어색해요."
+   ],
+   "key": [
+    "In contrast",
+    "In spite of this",
+    "홈스쿨링"
+   ],
+   "summary": "대조 → 양보의 흐름이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 14. 다음글의주제로가장적절한것은?\nFor manypeople, workhas becomean obsession.It has\ncausedburnout,unhappinessandgenderinequity,as people\nstruggleto findtimefor childrenor passionsor petsor any\nsort of life besideswhat they do for a paycheck.But\nincreasingly,youngerw orkersarepushingback.M oreof them\nexpectanddemandflexibility―paidleavefor a newbaby,\nsay, and generousvacationtime,alongwithdailythings,\nlike the abilityto work remotely,come in late or leave\nearly,or maketime for exerciseor meditation.The rest\nof theirliveshappenson theirphones,not tiedto a certain\nplaceor time―whyshouldworkbe any different?\n① waysto increaseyourpaycheck\n② obsessionfor reducinginequity\n③ increasingcall for flexibilityat work\n④ advantagesof a life withlongvacations",
+   "area": "주제",
+   "why": "일이 집착이 되어 번아웃을 낳는 가운데, 젊은 근로자들이 유급휴가·원격근무 등 근무 유연성을 기대하고 요구한다는 내용이에요. 그래서 '직장 내 유연성 요구 증가'인 ③이 주제예요.",
+   "wrong": [
+    "① 급여를 늘리는 방법은 다루지 않아요.",
+    "② 불평등 감소에 대한 집착이 아니에요.",
+    "④ 긴 휴가의 장점만을 말하는 글이 아니에요."
+   ],
+   "key": [
+    "flexibility",
+    "younger workers",
+    "push back"
+   ],
+   "summary": "젊은 세대가 직장 유연성을 더 요구해요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 15. 주어진글 다음에이어질글의순서로가장적절한것은?\nPast research has shown that experiencingfrequent\npsychologicalstresscan be a significantrisk factorfor\ncardiovasculardisease,a conditionthataffectsalmosthalf\nof thoseaged20 yearsand olderin the UnitedStates.\n(A) Doesthis mean,though,that peoplewho driveon a\ndaily basis are set to developheart problems,or is\ntherea simplewayof easingthe stressof driving?\n(B) Accordingto a new study,thereis. The researchers\nnotedthatlisteningto musicwhiledrivinghelpsrelieve\nthe stressthat affectshearthealth.\n(C) One sourceof frequentstressis driving,eitherdue\nto the stressorsassociatedwith heavytrafficor the\nanxietythat oftenaccompaniesinexperienceddrivers.\n① (A)－(C)－(B) ② (B)－(A)－(C)\n③ (C)－(A)－(B) ④ (C)－(B)－(A)",
+   "area": "글의 순서",
+   "why": "스트레스가 심혈관 질환 위험 요인이라는 문장 뒤에 스트레스의 원천으로 운전을 소개하는 (C)가 와요. 이어 매일 운전하면 심장 문제가 생기냐며 해법을 묻는 (A), '새 연구에 따르면 있다'며 음악 듣기를 제시하는 (B) 순서예요.",
+   "wrong": [
+    "① (A)의 the stress of driving은 운전을 먼저 소개한 (C) 뒤에 와야 해요.",
+    "② (B)의 there is는 (A)의 질문에 대한 답이에요.",
+    "④ (B)가 (A)의 질문보다 먼저 올 수 없어요."
+   ],
+   "key": [
+    "운전 스트레스",
+    "음악",
+    "심장 건강"
+   ],
+   "summary": "(C) 운전 스트레스 → (A) 질문 → (B) 해답이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 16. 다음글의흐름상가장어색한문장은?\nWhen the brain perceives a threat in the immediate\nsurroundings,it initiatesa complexstringof eventsin the\nbody.It sendselectricalmessagesto variousglands,organs\nthatreleasechemicalhormonesintothe bloodstream.Blood\nquicklycarriesthesehormonesto otherorgansthatarethen\npromptedto do variousthings.①Theadrenalglandsabove\nthe kidneys,for example,pumpout adrenaline,the body’s\nstresshormone. ②Adrenalinetravelsall overthebodydoing\nthingssuchas wideningthe eyesto be on the lookoutfor\nsignsof danger,pumpingthe heartfasterto keep blood\nandextrahormonesflowing,andtensingtheskeletalmuscles\nso they are readyto lash out at or run fromthe threat.\n③Thewholeprocessis calledthe fight-or-flightresponse,\nbecauseit preparesthe bodyto eitherbattleor run for its\nlife. ④Humansconsciouslycontroltheirglandsto regulate\nthe releaseof varioushormones. Once the responseis\ninitiated,ignoringit is impossible,becausehormonescannot\nbe reasonedwith.",
+   "area": "무관한 문장",
+   "why": "글은 뇌가 위협을 감지하면 호르몬이 분비되어 자동으로 투쟁-도피 반응이 일어나며 이를 무시할 수 없다는 내용이에요. 인간이 분비샘을 의식적으로 조절한다는 ④는 흐름과 반대돼요.",
+   "wrong": [
+    "① 부신이 아드레날린을 분비하는 예시로 흐름에 맞아요.",
+    "② 아드레날린의 작용을 설명해요.",
+    "③ 이 과정을 투쟁-도피 반응이라 부른다고 정리해요."
+   ],
+   "key": [
+    "fight-or-flight",
+    "아드레날린",
+    "무의식적 반응"
+   ],
+   "summary": "호르몬 반응은 의식적으로 조절할 수 없어요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 17. 주어진문장이들어갈위치로가장적절한것은?\nIt wasthenhe rememberedhis experiencewiththe glass\nflask,andjustas quickly,he imaginedthata specialcoating\nmightbe appliedto a glass windshieldto keep it from\nshattering.\nIn 1903the Frenchchemist,EdouardBenedictus,droppeda\nglassflaskone day on a hard floor and brokeit. ( ① )\nHowever,to the astonishmentof the chemist,the flask\ndid not shatter,butstillretainedmostof its originalshape.\n( ② ) W henhe examinedtheflaskhe foundthatit contained\na filmcoatinginside,a residueremainingfroma solutionof\ncollodionthattheflaskhadcontained.( ③ ) Hemadea note\nof thisunusualphenomenon,butthoughtno moreof it until\nseveralweekslaterwhenhe readstoriesin the newspapers\naboutpeoplein automobileaccidentswhowerebadlyhurt\nby flyingwindshieldglass.( ④ ) Not longthereafter,he\nsucceededin producingtheworld’s firstsheetof safetyglass.",
+   "area": "문장 삽입",
+   "why": "주어진 문장은 '그때서야 플라스크 경험을 떠올려' 앞유리 코팅을 생각했다는 내용이에요. 앞유리 파편에 다친 사고 기사를 읽었다는 문장 뒤, 그리고 안전유리를 만드는 데 성공했다는 문장 앞인 ④가 알맞아요.",
+   "wrong": [
+    "① 아직 플라스크가 깨지지 않은 사실도 나오기 전이에요.",
+    "② 코팅을 발견하기 전이라 맞지 않아요.",
+    "③ 앞유리 사고 기사를 읽기 전이라 then이 가리킬 대상이 없어요."
+   ],
+   "key": [
+    "safety glass",
+    "windshield",
+    "It was then"
+   ],
+   "summary": "사고 기사를 읽은 뒤에 플라스크를 떠올렸어요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 18. 다음글의내용과일치하지않는것은?\nDubrovnik,Croatia,is a mess.Becauseits mainattractionis\nits seasideOldTownsurroundedby 80-footmedievalwalls,\nthis DalmatianCoasttowndoesnot absorbvisitorsvery\nwell.Andwhencruiseshipsare dockedhere,a legionof\ntouriststurn Old Towninto a miasmaof tank-top-clad\ntouristsmarchingdown the town’slimestone-blanketed\nstreets. Yes,the city of Dubrovnik has beenproactivein\ntryingto curbcruiseship tourism, but nothingwill save\nOld Townfromthe perpetualswarmof tourists.To make\nmattersworse,thelureof makingextramoneyhasinspired\nmanyhomeownersin OldTownto turnovertheirplacesto\nAirbnb, makingthe walledportionof townonegianthotel.\nYouwantan “authentic”Dubrovnikexperiencein OldTown,\njust like a local?You’renot goingto find it here.Ever.\n① Old Town은 80피트중세시대벽으로둘러싸여있다.\n② 크루즈배가 정박할때면 많은 여행객이Old Town거리를\n활보한다.\n③ Dubrovnik시는크루즈여행을확대하려고노력해왔다.\n④ Old Town에서는많은집이여행객숙소로바뀌었다.",
+   "area": "내용 일치",
+   "why": "글은 두브로브니크시가 크루즈선 관광을 억제(curb)하려고 적극적으로 노력해 왔다고 했어요. 크루즈 여행을 확대하려 했다는 ③은 일치하지 않아요.",
+   "wrong": [
+    "① Old Town은 80피트 중세 성벽으로 둘러싸여 있다고 했어요.",
+    "② 크루즈선 정박 시 관광객 무리가 거리를 행진한다고 했어요.",
+    "④ 많은 집주인이 집을 에어비앤비로 돌렸다고 했어요."
+   ],
+   "key": [
+    "Dubrovnik",
+    "curb",
+    "cruise ship"
+   ],
+   "summary": "시는 크루즈 관광을 억제하려 했어요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 19. 밑줄친 (A), (B)에 들어갈말로가장적절한것은?\nWhenan organismis alive,it takesin carbondioxidefrom\nthe air aroundit. Mostof that carbondioxideis madeof\ncarbon-12,but a tinyportionconsistsof carbon-14.So the\nlivingorganismalwayscontainsa very smallamountof\nradioactivecarbon,carbon-14.A detectornextto the living\norganismwouldrecordradiationgivenoff by the carbon-14\nin theorganism.Whentheorganismdies,it no longertakes\nin carbondioxide.No newcarbon-14is added,andthe old\ncarbon-14slowlydecaysinto nitrogen.The amountof\ncarbon-14slowly (A) as time goeson. Overtime,\nless and less radiationfrom carbon-14is produced.The\namountof carbon-14radiationdetectedfor an organism\nis a measure,therefore,of how long the organismhas\nbeen (B) . Thismethodof determiningthe ageof an\norganismis calledcarbon-14dating.Thedecayof carbon-14\nallows archaeologiststo find the age of once-living\nmaterials.Measuringthe amountof radiationremaining\nindicatesthe approximateage.\n(A) (B)\n① decreases dead\n② increases alive\n③ decreases productive\n④ increases inactive",
+   "area": "빈칸 추론",
+   "why": "생물이 죽으면 새로운 탄소-14가 더해지지 않고 기존 것이 붕괴하므로 양은 감소(decreases)해요. 따라서 남은 방사선량은 생물이 죽은(dead) 지 얼마나 되었는지의 척도가 되므로 ①이에요.",
+   "wrong": [
+    "② 탄소-14는 증가하지 않고, 살아 있던 기간을 재는 것도 아니에요.",
+    "③ (B) productive는 문맥과 맞지 않아요.",
+    "④ 증가한다는 (A)가 틀려요."
+   ],
+   "key": [
+    "carbon-14",
+    "decay",
+    "연대 측정"
+   ],
+   "summary": "탄소-14는 죽은 뒤 줄어들어 사망 후 시간을 알려 줘요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 20. 밑줄친 부분에들어갈말로가장적절한것은?\nAll creatures,pastandpresent,eitherhavegoneor willgo\nextinct.Yet, as eachspeciesvanishedoverthe past 3.8-\nbillion-yearhistoryof life on Earth,new ones inevitably\nappearedto replacethem or to exploitnewlyemerging\nresources.Fromonlya fewverysimpleorganisms,a great\nnumberof complex,multicellularformsevolvedoverthis\nimmenseperiod.The origin of new species,which the\nnineteenth-centuryEnglishnaturalistCharlesDarwinonce\nreferredto as “the mysteryof mysteries,”is the natural\nprocess of speciation responsiblefor generating this\nremarkable___________________withwhomhumansshare\nthe planet.Althoughtaxonomistspresentlyrecognizesome\n1.5millionlivingspecies,theactualnumberis possiblycloser\nto 10 m illion.Recognizingthebiologicalstatusof thism ultitude\nrequiresa clearunderstandingof whatconstitutesa species,\nwhichis no easy task giventhat evolutionarybiologists\nhaveyet to agreeon a universallyacceptabledefinition.\n① techniqueof biologists\n② diversity of livingcreatures\n③ inventoryof extinctorganisms\n④ collectionof endangeredspecies",
+   "area": "빈칸 추론",
+   "why": "글은 단순한 생물로부터 수많은 복잡한 생물이 진화했고 현재 150만~1,000만 종이 있다고 해요. 종 분화가 인간과 지구를 공유하는 놀라운 '생물의 다양성'을 만들어 냈다는 ②가 알맞아요.",
+   "wrong": [
+    "① 생물학자의 기술과는 관계없어요.",
+    "③ 멸종 생물 목록은 '인간과 지구를 공유하는' 것과 맞지 않아요.",
+    "④ 멸종위기종 모음은 글의 초점이 아니에요."
+   ],
+   "key": [
+    "speciation",
+    "diversity",
+    "종의 기원"
+   ],
+   "summary": "종 분화가 생물 다양성을 만들어 냈어요.",
+   "status": "ok"
+  }
+ ]
+}

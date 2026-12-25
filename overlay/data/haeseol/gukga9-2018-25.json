@@ -1,0 +1,412 @@
+{
+ "exam": "gukga9",
+ "year": "2018",
+ "subj": "25",
+ "name": "2018 국가직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 20,
+ "check": "blind-writer",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※밑줄친부분에들어갈말로가장적절한것을고르시오. [문 1.～문 2.]\n문 1. A:CanI askyouforafavor?\nB:Yes,whatisit?\nA:I needtogettotheairportformybusinesstrip,but\nmycarwon'tstart.Canyougivemealift?\nB:Sure.Whendoyouneedtobethereby?\nA:I havetobetherenolaterthan6:00.\nB:It's 4:30 now. _________________________________.\nWe'llhavetoleaverightaway.\n① That'scuttingitclose\n② I tookmyeyeofftheball\n③ Allthatglittersisnotgold\n④ It'swaterunderthebridge",
+   "area": "생활영어",
+   "why": "6시까지 공항에 가야 하는데 지금이 4시 30분이라 시간이 빠듯한 상황이에요. 'cutting it close'는 '시간이 아슬아슬하다'는 뜻이라 바로 뒤의 '당장 출발해야 한다'와 자연스럽게 이어져요.",
+   "wrong": [
+    "② 'take one's eye off the ball'은 '방심하다'는 뜻이라 상황과 맞지 않아요.",
+    "③ '반짝인다고 다 금은 아니다'는 속담으로 시간 문제와 관계없어요.",
+    "④ '이미 지나간 일'이라는 뜻이라 앞으로의 일정에 쓰기 어색해요."
+   ],
+   "key": [
+    "cutting it close",
+    "시간 빠듯함",
+    "right away"
+   ],
+   "summary": "시간이 아슬아슬할 때는 'That's cutting it close'예요.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※밑줄친부분에들어갈말로가장적절한것을고르시오. [문 1.～문 2.]\n문 2. Fearoflossisabasicpartofbeinghuman.Tothebrain,\nlossisathreatandwenaturallytakemeasurestoavoid\nit. Wecannot,however,avoidit indefinitely.Oneway\nto facelossis withtheperspectiveof a stocktrader.\nTradersacceptthepossibilityoflossaspartofthegame,\nnottheendof thegame.Whatguidesthisthinkingis\na portfolioapproach;winsandlosseswillbothhappen,\nbutit'sthe overallportfolioof outcomesthatmatters\nmost.Whenyouembracea portfolioapproach,youwill\nbe __________________________________________________\nbecauseyouknowthattheyaresmallpartsofa much\nbiggerpicture.\n① lessinclinedtodwellonindividuallosses\n② lessinterestedinyourinvestments\n③ moreaversetothelosses\n④ moresensitivetofluctuationsinthestockmarket",
+   "area": "빈칸 추론",
+   "why": "손익을 전체 포트폴리오로 보는 접근을 받아들이면, 개별 손실은 큰 그림의 작은 일부라는 걸 알기 때문에 그 손실에 연연하지 않게 돼요. 그래서 '개별 손실에 덜 집착하게 된다'가 빈칸에 맞아요.",
+   "wrong": [
+    "② 투자에 대한 관심이 줄어든다는 내용은 글에 없어요.",
+    "③ 손실을 더 싫어하게 된다는 것은 글의 흐름과 반대예요.",
+    "④ 시장 변동에 더 민감해진다는 것도 포트폴리오 접근의 효과와 반대예요."
+   ],
+   "key": [
+    "portfolio approach",
+    "loss",
+    "bigger picture"
+   ],
+   "summary": "전체를 보면 개별 손실에 덜 매달리게 돼요.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 3. 다음글의제목으로가장적절한것은?\nOverthe last yearsof traveling,I've observedhow\nmuchwehumanslivein thepast.Thepastis around\nusconstantly,consideringthat,theminutesomethingis\nmanifested,it is thepast.Oursurroundings,ourhomes,\nourenvironments,ourarchitecture,ourproductsareall\npastconstructs.Weshouldlivewithwhatispartofour\ntime,partofourcollectiveconsciousness,thosethingsthat\nwereproducedduringourlives.Ofcourse,wedonothave\nthechoiceorcontroltohaveeverythingaroundusrelevant\norconceivedduringourtime,butwhatwedohavecontrol\nofshouldbea reflectionofthetimeinwhichweexist\nandcommunicatethepresent.Thepresentisallwehave,\nandthemorewearesurroundedbyit,themoreweare\nawareofourownpresenceandparticipation.\n① Travel:TracingtheLegaciesofthePast\n② ReflectontheTimeThatSurroundsYouNow\n③ ManifestationofaHiddenLife\n④ ArchitectureofaFuturisticLife",
+   "area": "제목 추론",
+   "why": "글쓴이는 우리가 과거의 산물 속에 산다고 지적하며, 우리가 통제할 수 있는 것은 지금 시대를 반영해야 하고 현재에 둘러싸일수록 자신의 존재를 더 잘 자각한다고 말해요. 그래서 '지금 당신을 둘러싼 시간을 성찰하라'가 제목으로 알맞아요.",
+   "wrong": [
+    "① 여행은 관찰의 계기일 뿐이고 과거의 유산을 추적하는 글이 아니에요.",
+    "③ 숨겨진 삶의 드러남은 글의 주제가 아니에요.",
+    "④ 미래의 삶과 건축은 다루지 않아요."
+   ],
+   "key": [
+    "present",
+    "past constructs",
+    "awareness"
+   ],
+   "summary": "과거가 아닌 현재를 반영하며 살라는 글이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 4. 밑줄친부분중어법상옳지않은것은?\nItwouldbedifficult①toimagine lifewithoutthebeauty\nandrichnessof forests.Butscientistswarnwecannot\ntake our forest for ②granted. By some estimates,\ndeforestation③hasbeenresultedin thelossofasmuch\nas eightypercentof the naturalforestsof the world.\nCurrently,deforestationis a globalproblem,④affecting\nwildernessregionssuchas thetemperaterainforestsof\nthePacific.",
+   "area": "문법(태)",
+   "why": "result in은 자동사구라 수동태로 쓸 수 없어요. 따라서 'has been resulted in'이 아니라 'has resulted in'으로 써야 해요.",
+   "wrong": [
+    "① 가주어 It의 진주어로 to부정사가 쓰여 맞아요.",
+    "② 'take ~ for granted' 구문으로 과거분사 granted가 맞아요.",
+    "④ 앞 문장을 꾸미는 분사구문으로 능동 의미의 affecting이 맞아요."
+   ],
+   "key": [
+    "result in",
+    "자동사",
+    "수동태 불가"
+   ],
+   "summary": "result in은 수동태로 쓰지 않아요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 5. 밑줄친부분의의미와가장가까운것은?\nRobertJ. Flaherty,a legendarydocumentaryfilmmaker,\ntriedtoshowhowindigenous peoplegatheredfood.\n① native ② ravenous\n③ impoverished ④ itinerant",
+   "area": "어휘",
+   "why": "indigenous는 '토착의, 원주민의'라는 뜻이라 native와 가장 가까워요. 다큐멘터리 감독이 원주민들의 식량 채집 모습을 보여 주려 했다는 내용이에요.",
+   "wrong": [
+    "② ravenous는 '몹시 굶주린'이라는 뜻이에요.",
+    "③ impoverished는 '가난한'이라는 뜻이에요.",
+    "④ itinerant는 '떠돌아다니는'이라는 뜻이에요."
+   ],
+   "key": [
+    "indigenous",
+    "native",
+    "원주민"
+   ],
+   "summary": "indigenous = native(토착의)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 6. 밑줄친부분에들어갈말로가장적절한것은?\nListeningtomusicis ______________beinga rockstar.\nAnyonecanlistentomusic,butittakestalenttobecome\na musician.\n① ona parwith ② afarcryfrom\n③ contingentupon ④ apreludeto",
+   "area": "빈칸 추론",
+   "why": "누구나 음악을 들을 수 있지만 음악가가 되려면 재능이 필요하다고 했으니, 음악 감상은 록스타가 되는 것과 '거리가 멀다'는 뜻이 맞아요. 'a far cry from'은 '~와 전혀 다른'이라는 뜻이에요.",
+   "wrong": [
+    "① 'on a par with'는 '~와 동등한'이라 뒤 문장과 반대예요.",
+    "③ 'contingent upon'은 '~에 달린'이라 문맥에 맞지 않아요.",
+    "④ 'a prelude to'는 '~의 전조'라 뒤 문장과 어울리지 않아요."
+   ],
+   "key": [
+    "a far cry from",
+    "talent",
+    "musician"
+   ],
+   "summary": "듣는 것과 록스타가 되는 것은 전혀 달라요.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 7. 다음글의흐름상가장어색한문장은?\nBiologistshaveidentifieda genethatwill allowrice\nplantstosurvivebeingsubmergedinwaterforuptotwo\nweeks―overaweeklongerthanatpresent.Plantsunder\nwaterforlongerthanaweekaredeprivedofoxygenand\nwitherandperish.①Thescientistshopetheirdiscovery\nwillprolongtheharvestsof cropsin regionsthatare\nsusceptibletoflooding. ②Ricegrowersintheseflood-prone\nareasofAsialoseanestimatedonebilliondollarsannually\ntoexcessivelywaterloggedricepaddies. ③Theyhopethe\nnewgenewillleadtoahardierricestrainthatwillreduce\nthefinancialdamageincurredin typhoonandmonsoon\nseasonsandleadtobumperharvests. ④Thisisdreadful\nnewsfor peoplein thesevulnerableregions,whoare\nvictimsofurbanizationandhaveashortageofcrops. Rice\nyieldsmustincreaseby30percentoverthenext20years\ntoensurea billionpeoplecanreceivetheirstaplediet.",
+   "area": "무관한 문장",
+   "why": "글은 침수에 견디는 벼 유전자 발견이 홍수 지역 농가의 피해를 줄일 것이라는 희망적인 내용이에요. ④는 이것을 '끔찍한 소식'이라 하고 도시화 피해 이야기를 꺼내 흐름과 맞지 않아요.",
+   "wrong": [
+    "① 발견이 홍수 취약 지역의 수확을 늘릴 것이라는 기대로 흐름에 맞아요.",
+    "② 홍수 지역 농가의 연간 손실을 제시해 필요성을 보여 줘요.",
+    "③ 새 유전자가 피해를 줄이고 풍작을 이끌 것이라는 기대로 이어져요."
+   ],
+   "key": [
+    "submerged",
+    "flood",
+    "rice gene"
+   ],
+   "summary": "희망적인 발견을 '끔찍한 소식'이라 한 ④가 어색해요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 8. 밑줄친부분에들어갈말로가장적절한것은?\nA:Doyouknowhowtodrive?\nB:Ofcourse.I'ma greatdriver.\nA:Couldyouteachmehowtodrive?\nB:Doyouhavea learner'spermit?\nA:Yes,I gotitjustlastweek.\nB:Haveyoubeenbehindthesteeringwheelyet?\nA:No,butI can'twaitto_____________________.\n① takearaincheck ② getmyfeetwet\n③ getanoilchange ④ changea flattire",
+   "area": "생활영어",
+   "why": "운전 연습 허가증은 받았지만 아직 운전대를 잡아 본 적이 없다고 했으니 '빨리 해 보고 싶다'는 말이 자연스러워요. 'get my feet wet'은 '처음 해 보다, 발을 들이다'라는 뜻이에요.",
+   "wrong": [
+    "① 'take a rain check'은 '다음으로 미루다'라는 뜻이에요.",
+    "③ 오일 교환은 운전 배우기와 관계없어요.",
+    "④ 타이어 교체도 대화 흐름과 맞지 않아요."
+   ],
+   "key": [
+    "get my feet wet",
+    "learner's permit",
+    "steering wheel"
+   ],
+   "summary": "처음 시도해 보다는 'get my feet wet'이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 9. 다음글의내용과일치하는것은?\nSharksarecoveredinscalesmadefromthesamematerial\nasteeth.Theseflexiblescalesprotectthesharkandhelp\nitswimquicklyinwater.Asharkcanmovethescalesas\nitswims.Thismovementhelpsreducethewater'sdrag.\nAmyLang,an aerospaceengineerat theUniversityof\nAlabama,studiesthescalesontheshortfinmako,arelative\nofthegreatwhiteshark.Langandherteamdiscovered\nthatthemakoshark'sscalesdifferinsizeandinflexibility\nindifferentpartsofitsbody.Forinstance,thescaleson\nthesidesofthebodyaretapered―wideatoneendand\nnarrowattheotherend.Becausetheyaretapered,these\nscalesmoveveryeasily.Theycanturnuporflattento\nadjusttotheflowofwateraroundthesharkandtoreduce\ndrag.Langfeelsthatsharkscalescaninspiredesignsfor\nmachinesthatexperiencedrag,suchasairplanes.\n① Asharkhasscalesthatalwaysremainimmobiletoprotect\nitselfasitswims.\n② Langrevealedthatthescalesofa makosharkareutilized\ntolessendraginwater.\n③ Amakosharkhasscalesofidenticalsizealloveritsbody.\n④ Thescientificdesignsof airplaneswereinspiredbyshark\nscales.",
+   "area": "내용 일치",
+   "why": "Lang 연구팀은 청상아리 비늘이 부위마다 크기와 유연성이 다르고, 옆면 비늘이 물 흐름에 맞춰 움직여 저항을 줄인다는 것을 밝혔어요. 그래서 ②가 글과 일치해요.",
+   "wrong": [
+    "① 상어는 헤엄칠 때 비늘을 움직일 수 있다고 했어요.",
+    "③ 비늘의 크기는 몸 부위마다 다르다고 했어요.",
+    "④ 비행기 설계에 영감을 '줄 수 있다'고 했을 뿐, 이미 영감을 받았다고 하지 않았어요."
+   ],
+   "key": [
+    "shark scales",
+    "drag",
+    "shortfin mako"
+   ],
+   "summary": "청상아리 비늘은 물 저항을 줄이는 데 쓰여요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문10. 밑줄친부분중어법상옳지않은것은?\nFocusmeans①gettingstuffdone. Alotofpeoplehave\ngreatideasbutdon'tactonthem.Forme,thedefinition\nof an entrepreneur,for instance,is someonewhocan\ncombineinnovationand ingenuitywiththe abilityto\nexecutethatnewidea.Somepeoplethinkthatthecentral\ndichotomyinlifeis whetheryou'repositiveornegative\nabouttheissues②thatinterestorconcernyou. There's\na lotof attention③payingto thisquestion of whether\nit'sbettertohaveanoptimisticorpessimisticlens.I think\nthebetterquestionto askis whetheryouaregoingto\ndosomethingaboutitorjust④letlifepassyouby.",
+   "area": "문법(분사)",
+   "why": "attention은 '기울여지는' 대상이라 수동 의미의 과거분사가 필요해요. 그래서 'paying'이 아니라 'paid'로 써야 해요.",
+   "wrong": [
+    "① 'means'의 목적어로 동명사 getting이 맞아요.",
+    "② 선행사 the issues를 받는 주격 관계대명사 that이 맞아요.",
+    "④ 사역동사 let 뒤 목적격 보어로 원형부정사 pass가 맞아요."
+   ],
+   "key": [
+    "attention paid",
+    "과거분사",
+    "수동 의미"
+   ],
+   "summary": "주의는 '기울여지는' 것이라 paid가 맞아요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문11. 밑줄친부분중글의흐름상가장어색한것은?\nMostpeopleliketotalk,butfewpeopleliketolisten,yet\nlisteningwellis a ①rare talentthateveryoneshould\ntreasure.Becausetheyhearmore,goodlistenerstendto\nknowmoreandtobemoresensitivetowhatisgoingon\naroundthemthanmostpeople.Inaddition,goodlisteners\nareinclinedtoacceptortolerateratherthantojudgeand\ncriticize.Therefore,theyhave②fewer enemiesthanmost\npeople.In fact,theyareprobablythemostbelovedof\npeople.However,thereare③exceptions tothatgenerality.\nForexample,JohnSteinbeckis saidto havebeenan\nexcellentlistener,yethewashatedbysomeofthepeople\nhewroteabout.Nodoubthisabilitytolistencontributed\ntohiscapacityto write.Nevertheless,theresultof his\nlisteningdidn'tmakehim④unpopular.",
+   "area": "어휘(문맥)",
+   "why": "Steinbeck은 잘 듣는 사람이었지만 그가 글로 쓴 사람들 일부에게 미움을 받았다고 했으니, 듣기의 결과가 그를 '인기 있게' 만들지 못했다는 흐름이 되어야 해요. 따라서 unpopular는 popular로 바뀌어야 해요.",
+   "wrong": [
+    "① 듣기를 잘하는 것이 '드문' 재능이라는 말은 자연스러워요.",
+    "② 판단하지 않고 포용하니 적이 '더 적다'는 흐름이 맞아요.",
+    "③ 바로 뒤에 Steinbeck이라는 예외가 나오므로 맞아요."
+   ],
+   "key": [
+    "good listener",
+    "Steinbeck",
+    "exception"
+   ],
+   "summary": "Nevertheless 뒤에는 popular가 와야 해요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문12. 다음글의주제로가장적절한것은?\nWorryis likea rockinghorse.Nomatterhowfastyou\ngo,younevermoveanywhere.Worryisacompletewaste\nof timeandcreatesso muchclutterin yourmindthat\nyoucannotthinkclearlyaboutanything.Thewaytolearn\ntostopworryingisbyfirstunderstandingthatyouenergize\nwhateveryoufocusyourattentionon.Therefore,themore\nyouallowyourselftoworry,themorelikelythingsare\ntogowrong!Worryingbecomessuchaningrainedhabit\nthattoavoidityouconsciouslyhavetotrainyourselfto\ndootherwise.Wheneveryoucatchyourselfhavinga fit\nof worry,stopandchangeyourthoughts.Focusyour\nmindmoreproductivelyonwhatyoudowanttohappen\nanddwellon what'salreadywonderfulin yourlifeso\nmorewonderfulstuffwillcomeyourway.\n① Whateffectsdoesworryhaveonlife?\n② Wheredoesworryoriginatefrom?\n③ Whenshouldweworry?\n④ Howdowecopewithworrying?",
+   "area": "주제 추론",
+   "why": "글은 걱정이 시간 낭비라고 한 뒤, 걱정하는 자신을 알아차리면 멈추고 생각을 바꿔 원하는 일과 좋은 일에 집중하라고 조언해요. 그래서 '걱정에 어떻게 대처할까'가 주제예요.",
+   "wrong": [
+    "① 걱정의 영향도 나오지만 글의 중심은 극복 방법이에요.",
+    "② 걱정이 어디서 오는지는 다루지 않아요.",
+    "③ 언제 걱정해야 하는지는 다루지 않아요."
+   ],
+   "key": [
+    "worry",
+    "change your thoughts",
+    "habit"
+   ],
+   "summary": "걱정을 멈추고 생각을 바꾸는 방법에 관한 글이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문13. 다음글의내용과일치하지않는것은?\nStudentsatMacaulayHonorsCollege(MHC)don'tstress\naboutthehighpriceoftuition.That'sbecausetheirsisfree.\nAtMacaulayandahandfulofotherserviceacademies,work\ncolleges,single-subjectschoolsandconservatories,100\npercentofthestudentbodyreceiveafulltuitionscholarship\nforallfouryears.Macaulaystudentsalsoreceivealaptop\nand$7,500in \"opportunitiesfunds\"to pursueresearch,\nserviceexperiences,studyabroadprogramsandinternships.\n\"Themostimportantthingisnotthefreetuition,butthe\nfreedomofstudyingwithouttheburdenofdebtonyour\nback,\"saysAnnKirschner,universitydeanofMacaulay\nHonorsCollege.The debt burden,she says, \"really\ncompromisesdecisionsstudentsmakeincollege,andweare\ngivingthemtheopportunitytobefreeofthat.\"Schoolsthat\ngrantfreetuitiontoallstudentsarerare,buta greater\nnumberof institutionsprovidescholarshipsto enrollees\nwithhighgrades.InstitutionssuchasIndianaUniversity\nBloomingtonofferautomaticawardsto high-performing\nstudentswithstellarGPAsandclassranks.\n① MHC에서는모든학생이4년간수업료를내지않는다.\n② MHC에서는학생들에게컴퓨터구입비용과교외활동비용을\n합하여$7,500를지급한다.\n③ 수업료로인한빚부담이있으면학생들이자유롭게공부할\n수없다고Kirschner학장은말한다.\n④ MHC와달리학업우수자에게만장학금을주는대학도있다.",
+   "area": "내용 불일치",
+   "why": "글에서는 노트북을 '받고' 그와 별도로 7,500달러의 기회 기금을 받는다고 했어요. 컴퓨터 구입비와 교외 활동비를 합쳐 7,500달러를 준다는 ②는 글과 달라요.",
+   "wrong": [
+    "① 학생 전원이 4년간 전액 수업료 장학금을 받는다고 했어요.",
+    "③ 학장은 빚 부담이 학생들의 결정을 위축시킨다고 말했어요.",
+    "④ 성적 우수자에게 장학금을 주는 대학들도 있다고 했어요."
+   ],
+   "key": [
+    "free tuition",
+    "laptop",
+    "opportunities funds"
+   ],
+   "summary": "노트북은 현물로, 7,500달러는 따로 받아요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※밑줄친부분의의미와가장가까운것을고르시오. [문14.～문15.]\n문14. Thepolicespentsevenmonthsworkingon thecrime\ncasebutwereneverabletodeterminetheidentityofthe\nmalefactor.\n① culprit ② dilettante\n③ pariah ④ demagogue",
+   "area": "어휘",
+   "why": "malefactor는 '범죄자, 악인'이라는 뜻이라 '범인'을 뜻하는 culprit과 가장 가까워요. 경찰이 끝내 범인의 신원을 밝히지 못했다는 문장이에요.",
+   "wrong": [
+    "② dilettante는 '아마추어 애호가'라는 뜻이에요.",
+    "③ pariah는 '따돌림받는 사람'이라는 뜻이에요.",
+    "④ demagogue는 '선동 정치가'라는 뜻이에요."
+   ],
+   "key": [
+    "malefactor",
+    "culprit",
+    "범인"
+   ],
+   "summary": "malefactor = culprit(범인)이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "※밑줄친부분의의미와가장가까운것을고르시오. [문14.～문15.]\n문15. Whileat firstglanceit seemsthathisfriendsarejust\nleeches,theyproveto be theoneshe candependon\nthroughthickandthin.\n① innotime\n② fromtimetotime\n③ inpleasanttimes\n④ ingoodtimesandbadtimes",
+   "area": "관용 표현",
+   "why": "through thick and thin은 '좋을 때나 나쁠 때나, 어떤 상황에서도'라는 뜻이에요. 그래서 'in good times and bad times'와 의미가 같아요.",
+   "wrong": [
+    "① in no time은 '곧, 즉시'라는 뜻이에요.",
+    "② from time to time은 '가끔'이라는 뜻이에요.",
+    "③ 좋은 때만 가리켜 나쁠 때가 빠져 있어요."
+   ],
+   "key": [
+    "through thick and thin",
+    "depend on",
+    "leeches"
+   ],
+   "summary": "through thick and thin = 좋을 때나 나쁠 때나예요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문16. 주어진문장이들어갈위치로가장적절한것은?\nSomeremainintenselyproudof theiroriginalaccent\nanddialectwords,phrasesandgestures,whileothers\naccommodaterapidlytoa newenvironmentbychanging\ntheirspeechhabits,sothattheynolonger\"standoutin\nthecrowd.\"\nOurperceptionsandproductionofspeechchangewithtime.\n(①)Ifweweretoleaveournativeplaceforanextended\nperiod,ourperceptionthatthenewaccentsaroundus\nwerestrangewouldonlybetemporary.(②)Gradually,we\nwilllosethesensethatothershaveanaccentandwewill\nbegintofitin―toaccommodateourspeechpatternsto\nthenewnorm.( ③) Notallpeopledothistothesame\ndegree.( ④) Whethertheydothisconsciouslyornotis\nopentodebateandmaydifferfromindividualtoindividual,\nbutlikemostprocessesthathaveto dowithlanguage,\nthechangeprobablyhappensbeforeweareawareofit\nandprobablycouldn'thappenifwewere.",
+   "area": "문장 삽입",
+   "why": "③ 뒤 문장이 '모든 사람이 같은 정도로 이렇게 하지는 않는다'고 했으므로, 그 뒤에 어떤 사람은 원래 억양을 고수하고 어떤 사람은 빨리 바꾼다는 구체적 설명이 와야 해요. 그다음 '의식적으로 그러는지는 논란'이라는 문장으로 이어져 ④가 알맞아요.",
+   "wrong": [
+    "① 이 위치는 말이 시간에 따라 변한다는 도입 바로 뒤라 너무 이른 위치예요.",
+    "② 새 억양이 낯선 느낌이 일시적이라는 설명 뒤라 맞지 않아요.",
+    "③ '모든 사람이 같은 정도는 아니다'라는 문장보다 앞에 오면 흐름이 끊겨요."
+   ],
+   "key": [
+    "accent",
+    "accommodate",
+    "not to the same degree"
+   ],
+   "summary": "정도 차이를 말한 뒤 구체적 사례가 와요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문17. 다음글의내용과일치하지않는것은?\nInsomniacanbeclassifiedastransient,acute,orchronic.\nTransientinsomnialastsfor lessthana week.It can\nbecausedbyanotherdisorder,bychangesinthesleep\nenvironment,bythetimingofsleep,severedepression,or\nbystress. Itsconsequencessuchassleepinessandimpaired\npsychomotorperformancearesimilarto thoseof sleep\ndeprivation.Acuteinsomniaistheinabilitytoconsistently\nsleepwellfor a periodof less thana month.Acute\ninsomniaispresentwhenthereisdifficultyinitiatingor\nmaintainingsleepor whenthesleepthatis obtainedis\nnotrefreshing.Theseproblemsoccurdespiteadequate\nopportunityandcircumstancesfor sleepandtheycan\nimpairdaytimefunctioning.Acuteinsomniaisalsoknown\nasshortterminsomniaorstressrelatedinsomnia.Chronic\ninsomnialastsforlongerthanamonth.Itcanbecaused\nby anotherdisorder,or it canbe a primarydisorder.\nPeoplewithhighlevelsof stresshormonesor shiftsin\nthelevelsof cytokinesaremorelikelythanothersto\nhavechronicinsomnia.Itseffectscanvaryaccordingto\nits causes.Theymightincludemuscularweariness,\nhallucinations,and/ormentalfatigue.Chronicinsomnia\ncanalsocausedoublevision.\n※ cytokines:groups of molecules released by certain cells of the\nimmunesystem\n① Insomniacanbeclassifiedaccordingtoitsduration.\n② Transientinsomniaoccurssolelyduetoaninadequatesleep\nenvironment.\n③ Acuteinsomniaisgenerallyknowntoberelatedtostress.\n④ Chronicinsomnia patientsmaysufferfromhallucinations.",
+   "area": "내용 불일치",
+   "why": "일시적 불면증은 다른 질환, 수면 환경 변화, 수면 시간, 심한 우울증, 스트레스 등 여러 원인으로 생긴다고 했어요. 수면 환경 때문에만 생긴다는 ②는 글과 달라요.",
+   "wrong": [
+    "① 기간에 따라 일시적·급성·만성으로 나눈다고 했어요.",
+    "③ 급성 불면증은 스트레스 관련 불면증으로도 불린다고 했어요.",
+    "④ 만성 불면증의 영향에 환각이 포함될 수 있다고 했어요."
+   ],
+   "key": [
+    "transient insomnia",
+    "acute",
+    "chronic"
+   ],
+   "summary": "일시적 불면증의 원인은 여러 가지예요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문18. 밑줄친부분에들어갈말로가장적절한것은?\nKishaPadbhan,founderofEveronnEducation,inMumbai,\nlooksathisbusinessasnation-building.India'sstudent-age\npopulationof230million(kindergartentocollege)isone\nof the largestin the world.The governmentspends\n$83billionon instruction,but thereare seriousgaps.\n\"Therearen'tenoughteachersandenoughteacher-training\ninstitutes,\"saysKisha.\"Whatchildrenin remoteparts\nofIndialackisaccesstogoodteachersandexposureto\ngood-qualitycontent.\"Everonn'ssolution?Thecompany\nusesa satellitenetwork,withtwo-wayvideoandaudio\n__________________________________________________.It\nreaches1,800collegesand7,800schoolsacross24 of\nIndia's28states.Itofferseverythingfromdigitizedschool\nlessonstoentranceexamprepforaspiringengineersand\nhastrainingforjob-seekers,too.\n① toimprovethequalityofteachertrainingfacilities\n② tobridgethegapthroughvirtualclassrooms\n③ togetstudentsfamiliarizedwithdigitaltechnology\n④ tolocatequalifiedinstructorsacrossthenation",
+   "area": "빈칸 추론",
+   "why": "인도 외딴 지역 아이들은 좋은 교사와 질 높은 콘텐츠에 접근하지 못한다는 격차가 문제였어요. 회사는 양방향 영상·음성 위성망으로 이 격차를 '가상 교실'로 메운다는 것이 해결책이에요.",
+   "wrong": [
+    "① 교사 연수 시설 개선은 위성망 활용과 직접 관련이 없어요.",
+    "③ 디지털 기술에 익숙하게 하는 것은 목적이 아니에요.",
+    "④ 강사를 찾는 것이 아니라 강의를 원격으로 전달하는 방식이에요."
+   ],
+   "key": [
+    "satellite network",
+    "virtual classrooms",
+    "gaps"
+   ],
+   "summary": "위성 가상 교실로 교육 격차를 메워요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문19. 주어진문장다음에이어질글의순서로가장적절한것은?\nA techniquethatenablesan individualto gainsome\nvoluntarycontroloverautonomic,or involuntary,body\nfunctionsbyobservingelectronicmeasurementsofthose\nfunctionsisknownasbiofeedback.\n(A)Whensucha variablemovesinthedesireddirection\n(forexample,bloodpressuredown),ittriggersvisual\nor audibledisplays―feedbackon equipmentsuch\nastelevisionsets,gauges,orlights.\n(B)Electronicsensorsareattachedtovariouspartsofthe\nbodytomeasuresuchvariablesasheartrate,blood\npressure,andskintemperature.\n(C)Biofeedbacktrainingteachesonetoproduceadesired\nresponsebyreproducingthoughtpatternsoractions\nthattriggeredthedisplays.\n① (A)－(B)－(C)\n② (B)－(C)－(A)\n③ (B)－(A)－(C)\n④ (C)－(A)－(B)",
+   "area": "글의 순서",
+   "why": "바이오피드백 정의 다음에 몸에 센서를 붙여 심박·혈압 등의 변수를 잰다는 (B)가 와요. 그 변수가 원하는 방향으로 움직이면 신호가 나온다는 (A), 그 신호를 낳은 생각·행동을 재현하도록 훈련한다는 (C) 순서예요.",
+   "wrong": [
+    "① (A)의 'such a variable'은 (B)에서 변수가 나온 뒤에 와야 해요.",
+    "② (C)의 'the displays'는 (A)에서 신호가 소개된 뒤에 와야 해요.",
+    "④ (C)로 시작하면 displays가 무엇인지 알 수 없어요."
+   ],
+   "key": [
+    "biofeedback",
+    "sensors",
+    "displays"
+   ],
+   "summary": "측정(B) → 신호(A) → 훈련(C) 순이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문20. 우리말을영어로잘못옮긴것은?\n① 그연사는자기생각을청중에게전달하는데능숙하지않았다.\n→Thespeakerwasnotgoodatgettinghisideasacrossto\ntheaudience.\n② 서울의교통체증은세계어느도시보다심각하다.\n→ThetrafficjamsinSeoularemoreseriousthanthosein\nanyothercityintheworld.\n③ 네가말하고있는사람과시선을마주치는것은서양국가에서\n중요하다.\n→Makingeyecontactwiththepersonyouarespeakingto\nisimportantinwesterncountries.\n④ 그는사람들이생각했던만큼인색하지않았다는것이드러났다.\n→Itturnsoutthathewasnotsostingierashewasthought\ntobe.",
+   "area": "영작",
+   "why": "'생각했던 만큼 인색하지 않았다'는 원급 비교 'not so stingy as'로 써야 해요. 비교급 stingier를 as와 함께 쓴 ④는 틀렸어요.",
+   "wrong": [
+    "① 'get ~ across to'는 '~에게 전달하다'라는 뜻으로 맞아요.",
+    "② 비교 대상을 those로 받고 'any other city'로 최상급 의미를 나타내 맞아요.",
+    "③ 동명사 주어와 'the person you are speaking to'가 맞게 쓰였어요."
+   ],
+   "key": [
+    "not so ~ as",
+    "원급 비교",
+    "stingy"
+   ],
+   "summary": "원급 비교는 so/as 사이에 원급을 써요.",
+   "status": "ok"
+  }
+ ]
+}

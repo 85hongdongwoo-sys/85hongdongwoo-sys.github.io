@@ -1,0 +1,208 @@
+# -*- coding: utf-8 -*-
+"""분야별 '오늘의 소식' 글 쓰기 (2026-12-26) — 매일 분야마다 1편
+1) Bing 뉴스 RSS로 분야 기사 제목·링크를 모아 같은 사건끼리 묶고, 기사가 가장 많이 나온 사건 1개를 고름
+2) 그 사건 기사 2~3개의 본문 문단을 직접 받아 옴 (제목만 보고 쓰지 않음)
+3) 제미나이(무료)가 그 본문만 근거로 우리 말로 새로 씀 (복사·지어내기 금지)
+4) 검사: 글 속 숫자가 모두 원문에 있는지 확인 — 하나라도 없으면 그날 그 분야는 쉼
+결과: overlay/data/daily/<분야>/<날짜>.json  (사이트 페이지는 build/daily/render.py 가 빌드 때 만듦)
+사용: GEMINI_API_KEY=... python3 build/daily/write.py [분야 ...]"""
+import datetime, html, json, os, re, sys, time, urllib.parse, urllib.request
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'haeseol'))
+KEY = os.environ.get('GEMINI_API_KEY', '')
+G = 'https://generativelanguage.googleapis.com/v1beta/'
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'overlay', 'data', 'daily')
+UA = {'User-Agent': 'Mozilla/5.0 (compatible; honglife-daily/1.0)'}
+TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date().isoformat()
+
+CATS = {
+    'ipsi':   ('시험·기출', ['공무원 시험', '국가자격시험', '수능 입시', '임용시험'], [('2027 시험 일정·공고', '/ipsi/g/calendar.html'), ('AI 해설 기출', '/ipsi/g/haeseol.html')]),
+    'office': ('문서·파일', ['한글 HWP 업데이트', 'PDF 문서 보안', '엑셀 오피스 업데이트', '전자문서 정부'], [('문서·파일 도구', '/office/')]),
+    'design': ('디자인', ['디자인 트렌드', '폰트 무료 배포', '캔바 포토샵 AI 디자인'], [('디자인 도구', '/design/')]),
+    'living': ('생활·건강', ['건강보험 혜택', '생활 지원금 신청', '병원 약국 건강 정보', '난방비 전기요금'], [('생활·건강 도구', '/living/')]),
+    'invest': ('투자·부동산', ['주택담보대출 금리', '청약 일정', '전세 사기 대책', '주식 세금 ISA'], [('투자·부동산 도구', '/invest/')]),
+    'cartrip': ('자동차·여행', ['자동차세 연납', '고속도로 통행료', '항공권 여행 비자', '전기차 보조금'], [('자동차·여행 도구', '/cartrip/')]),
+    'learn':  ('공부·학습지', ['초등 교육과정', '교육부 학습', '학생 문해력', '방학 공부'], [('공부·학습지 도구', '/learn/')]),
+    'aidev':  ('AI·개발·PC', ['생성형 AI 서비스', '윈도우 업데이트', '챗GPT 클로드 제미나이', '개인정보 해킹 보안'], [('AI·개발·PC 도구', '/aidev/')]),
+    'fun':    ('게임·테스트·운세', ['신작 게임 출시', '2027 운세 띠', '심리테스트 유행', '보드게임 퍼즐'], [('게임·테스트·운세', '/fun/')]),
+}
+
+
+def get(url, timeout=25):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+
+
+def rss(q):
+    u = 'https://www.bing.com/news/search?' + urllib.parse.urlencode({'q': q, 'format': 'rss', 'setlang': 'ko-kr', 'cc': 'kr', 'qft': 'interval="7"'})
+    x = get(u).decode('utf-8', 'ignore'); out = []
+    for it in re.findall(r'<item>(.*?)</item>', x, re.S):
+        t = html.unescape(re.sub(r'<.*?>', '', (re.search(r'<title>(.*?)</title>', it, re.S) or [None, ''])[1]))
+        l = html.unescape((re.search(r'<link>(.*?)</link>', it, re.S) or [None, ''])[1]).strip()
+        d = (re.search(r'<pubDate>(.*?)</pubDate>', it) or [None, ''])[1]
+        m = re.search(r'[?&]url=([^&]+)', l)
+        if m: l = urllib.parse.unquote(m.group(1))
+        src = (re.search(r'<News:Source>(.*?)</News:Source>', it) or [None, ''])[1]
+        if t and l.startswith('http'): out.append(dict(t=t.strip(), u=l, d=d, s=html.unescape(src)))
+    return out
+
+
+def toks(t):
+    return set(re.findall(r'[가-힣A-Za-z]{2,}|\d{3,}', re.sub(r',(?=\d{3})', '', t)))
+
+
+def same(a, b):
+    ta, tb = toks(a), toks(b)
+    if any(len(w) >= 4 and w.isdigit() for w in ta & tb): return True
+    return len(ta & tb) / max(1, len(ta | tb)) >= 0.3
+
+
+def body(url):
+    try:
+        x = get(url, 20).decode('utf-8', 'ignore')
+    except Exception:
+        try: x = get(url, 20).decode('euc-kr', 'ignore')
+        except Exception: return ''
+    x = re.sub(r'(?is)<(script|style|noscript|header|footer|nav|aside)[^>]*>.*?</\1>', ' ', x)
+    ps = [html.unescape(re.sub(r'<[^>]+>', ' ', p)) for p in re.findall(r'(?is)<p[^>]*>(.*?)</p>', x)]
+    if sum(len(p) for p in ps) < 400:   # <p> 없는 기사: 본문 div 의 줄바꿈 글
+        ps = [html.unescape(re.sub(r'<[^>]+>', ' ', p)) for p in re.split(r'(?i)<br\s*/?>', x)]
+    ps = [re.sub(r'\s+', ' ', p).strip() for p in ps]
+    ps = [p for p in ps if len(p) > 40 and not re.search(r'무단|저작권|ⓒ|©|기자\s*=|구독|광고|copyright', p, re.I)]
+    return '\n'.join(ps)[:5000]
+
+
+def pick_model():
+    r = json.loads(get(G + 'models?pageSize=200&key=' + KEY))
+    ms = [m['name'].split('/')[-1] for m in r.get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
+    ok = [m for m in ms if 'flash' in m and not any(b in m for b in ('image', 'tts', 'live', 'audio', 'embed', 'exp', 'robot', 'computer', 'lite', 'nano'))]
+    ok.sort(key=lambda m: -float((re.findall(r'(\d+(?:\.\d+)?)', m) or ['0'])[0]))
+    return ok
+
+
+MODELS = []
+
+
+def ask(prompt):
+    body_ = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                        'generationConfig': {'temperature': 0.4, 'maxOutputTokens': 8000, 'responseMimeType': 'application/json'}}).encode()
+    for t in range(6):
+        m = MODELS[0]
+        try:
+            r = json.loads(urllib.request.urlopen(urllib.request.Request(G + 'models/' + m + ':generateContent?key=' + KEY, body_, {'Content-Type': 'application/json'}), timeout=300).read())
+            return json.loads(''.join(p.get('text', '') for p in r['candidates'][0]['content']['parts']))
+        except urllib.error.HTTPError as e:
+            print('  HTTP', e.code, m)
+            if e.code == 429 and len(MODELS) > 1: MODELS.pop(0); continue
+            time.sleep(20 * (t + 1))
+        except Exception as e:
+            print('  err', str(e)[:120]); time.sleep(10)
+    return None
+
+
+PROMPT = '''너는 생활 도구 사이트 '홍라이프 도구'의 [{cat}] 분야 소식 글을 쓰는 편집자야.
+아래 [원문]들은 같은 사건을 다룬 기사 본문이야. 이 원문에 있는 사실만 근거로, 우리 사이트 독자(일반인·수험생)를 위한 소식 글을 새로 써.
+규칙:
+- 한국어 해요체, 쉬운 말. 원문 문장을 그대로 옮기지 말고 완전히 새 문장으로 써(인용은 꼭 필요할 때 15자 이내 1번만).
+- 원문에 없는 숫자·날짜·이름·주장은 절대 넣지 마. 모르면 쓰지 마.
+- 기자·언론사 이름 대신 "보도에 따르면", "정부 발표에 따르면"처럼 써.
+- 길이: 본문 합쳐 700~1100자.
+JSON 하나만 출력:
+{{"title":"검색에 잘 걸리는 짧은 제목(30자 안팎, 핵심 키워드 앞쪽)","summary":"한 줄 요약(60자 안팎)",
+"what":"무슨 일인지 3~4문장","points":["핵심 정리 3~5개, 각 1문장"],"forme":"독자에게 무슨 의미인지·어떻게 하면 되는지 2~3문장",
+"faq":[{{"q":"자주 물을 질문","a":"원문 근거 답 1~2문장"}},{{"q":"…","a":"…"}}],"keywords":["검색 키워드 4~6개"]}}
+[원문]
+{src}'''
+
+
+IMG_PROMPT = ('뉴스 기사 대표 그림. 주제: {title}. 사실적인 사진 느낌의 일러스트, 밝고 깨끗한 색감(블루·바이올렛 계열), 16:9 가로 구도. '
+              '글자·로고·워터마크·실존 인물 얼굴은 넣지 말 것.')
+
+
+def make_image(title, path):
+    """제미나이 무료 이미지 모델로 대표 그림 1장 (실패하면 없음 → 페이지에서 분야 카드 그림으로 대신)"""
+    try:
+        r = json.loads(get(G + 'models?pageSize=200&key=' + KEY))
+        ims = [m['name'].split('/')[-1] for m in r.get('models', []) if 'image' in m['name'] and 'generateContent' in m.get('supportedGenerationMethods', [])]
+        ims.sort(key=lambda m: -float((re.findall(r'(\d+(?:\.\d+)?)', m) or ['0'])[0]))
+        for m in ims[:3]:
+            b = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': IMG_PROMPT.format(title=title)}]}],
+                            'generationConfig': {'responseModalities': ['IMAGE', 'TEXT']}}).encode()
+            try:
+                rr = json.loads(urllib.request.urlopen(urllib.request.Request(G + 'models/' + m + ':generateContent?key=' + KEY, b, {'Content-Type': 'application/json'}), timeout=180).read())
+            except Exception as e:
+                print('  img fail', m, str(e)[:80]); continue
+            for p_ in rr['candidates'][0]['content'].get('parts', []):
+                d = p_.get('inlineData') or p_.get('inline_data')
+                if d and d.get('data'):
+                    import base64
+                    os.makedirs(os.path.dirname(path), exist_ok=True)
+                    open(path, 'wb').write(base64.b64decode(d['data'])); print('  img', m); return True
+    except Exception as e:
+        print('  img err', str(e)[:100])
+    return False
+
+
+def nums(t):
+    return set(re.findall(r'\d[\d.]*', re.sub(r'(?<=\d),(?=\d{3})', '', t)))
+
+
+def check(art, src):
+    allt = ' '.join([art.get('title', ''), art.get('summary', ''), art.get('what', ''), art.get('forme', '')] + art.get('points', []) +
+                    [f.get('q', '') + ' ' + f.get('a', '') for f in art.get('faq', [])])
+    s = re.sub(r'(?<=\d),(?=\d{3})', '', src)
+    bad = [n for n in nums(allt) if n not in s and n.rstrip('.') not in s and n not in ('1', '2', '3', '4', '5') and n not in TODAY.replace('-', ' ')]
+    return bad
+
+
+def one(cat):
+    name, qs, links = CATS[cat]
+    fn = os.path.join(OUT, cat, TODAY + '.json')
+    if os.path.exists(fn): print(cat, '이미 있음'); return
+    items = []
+    for q in qs:
+        try: items += rss(q)
+        except Exception as e: print('  rss fail', q, str(e)[:80])
+        time.sleep(1)
+    # 지난 글과 같은 사건은 건너뜀
+    prev = []
+    d = os.path.join(OUT, cat)
+    if os.path.isdir(d):
+        for f in sorted(os.listdir(d))[-7:]:
+            try: prev.append(json.load(open(os.path.join(d, f), encoding='utf-8'))['title'])
+            except Exception: pass
+    groups = []
+    for it in items:
+        if any(same(it['t'], p) for p in prev): continue
+        for g in groups:
+            if same(it['t'], g[0]['t']): g.append(it); break
+        else: groups.append([it])
+    groups.sort(key=lambda g: -len(g))
+    for g in groups[:4]:
+        texts, used = [], []
+        for it in g[:5]:
+            b = body(it['u'])
+            if len(b) > 500:
+                texts.append(b); used.append(it)
+            if len(texts) >= 3: break
+        if not texts: continue
+        src = '\n\n---\n\n'.join(texts)
+        art = ask(PROMPT.format(cat=name, src=src))
+        if not art or not art.get('what'): continue
+        bad = check(art, src)
+        if bad:
+            print('  숫자 확인 실패', bad[:5], '→ 다른 사건'); continue
+        art.update(cat=cat, catname=name, date=TODAY, links=links, sources=[dict(t=u['t'], u=u['u'], s=u['s']) for u in used], model=MODELS[0])
+        os.makedirs(d, exist_ok=True)
+        ip = os.path.join(OUT, '..', '..', 'assets', 'daily', cat, TODAY + '.png')
+        if make_image(art['title'], ip):
+            art['img'] = '/assets/daily/%s/%s.png' % (cat, TODAY)
+        json.dump(art, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('MADE', cat, art['title']); return
+    print(cat, '오늘은 쉼 (쓸 만한 사건 없음)')
+
+
+if __name__ == '__main__':
+    MODELS[:] = pick_model(); print('models', MODELS[:3])
+    for c in (sys.argv[1:] or list(CATS)):
+        try: one(c)
+        except Exception as e: print(c, '실패', str(e)[:150])
+        time.sleep(5)

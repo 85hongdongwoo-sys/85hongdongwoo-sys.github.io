@@ -1,0 +1,412 @@
+{
+ "exam": "jibang9",
+ "year": "2018",
+ "subj": "bf6e5992",
+ "name": "2018 지방직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 20,
+ "check": "blind-writer",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※밑줄친부분의의미와가장가까운것을고르시오.[문 1.～문 2.]\n문 1. Theparamount dutyofthephysicianistodonoharm.\nEverythingelse―evenhealing―musttakesecondplace.\n① chief ② sworn\n③ successful ④ mysterious",
+   "area": "어휘",
+   "why": "paramount는 '가장 중요한, 최고의'라는 뜻이에요. 의사의 가장 중요한 의무는 해를 끼치지 않는 것이고 나머지는 그다음이라는 문맥이므로 chief(주된, 가장 중요한)가 가장 가까워요.",
+   "wrong": [
+    "② sworn은 '맹세한'이라는 뜻이에요.",
+    "③ successful은 '성공적인'이라는 뜻이에요.",
+    "④ mysterious는 '신비로운'이라는 뜻이에요."
+   ],
+   "key": [
+    "paramount",
+    "chief",
+    "가장 중요한"
+   ],
+   "summary": "paramount = chief(가장 중요한)",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 2. Itisnotunusualthatpeoplegetcoldfeet abouttaking\natriptotheNorthPole.\n① becomeambitious ② becomeafraid\n③ feelexhausted ④ feelsaddened",
+   "area": "어휘",
+   "why": "get cold feet는 '겁을 먹다, 주눅 들다'라는 관용 표현이에요. 북극 여행을 앞두고 겁을 먹는 것이 드물지 않다는 문맥이므로 become afraid가 가장 가까워요.",
+   "wrong": [
+    "① become ambitious는 '야심을 품다'라는 뜻이에요.",
+    "③ feel exhausted는 '지치다'라는 뜻이에요.",
+    "④ feel saddened는 '슬퍼지다'라는 뜻이에요."
+   ],
+   "key": [
+    "get cold feet",
+    "afraid",
+    "관용 표현"
+   ],
+   "summary": "get cold feet = 겁먹다",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 3. 밑줄친부분중어법상옳지않은것은?\nIamwritinginresponsetoyourrequestforareference\nfor Mrs. Ferrer.She has workedas my secretary\n①forthelastthreeyears andhasbeenanexcellent\nemployee.I believethatshemeetsalltherequirements\n②mentioned inyourjobdescriptionandindeedexceeds\ntheminmanyways.Ihaveneverhadreason③todoubt\nhercompleteintegrity.Iwould,therefore,recommendMrs.\nFerrerforthepost④whatyouadvertise.",
+   "area": "어법",
+   "why": "what은 선행사를 포함하는 관계대명사라 앞에 선행사 the post가 있으면 쓸 수 없어요. the post를 받는 관계대명사 which나 that으로 고쳐야 해요.",
+   "wrong": [
+    "① 현재완료와 함께 for the last three years로 기간을 바르게 나타냈어요.",
+    "② mentioned는 requirements를 수식하는 과거분사로 '언급된'이라는 수동 의미가 맞아요.",
+    "③ reason to doubt는 명사를 꾸미는 to부정사로 맞아요."
+   ],
+   "key": [
+    "관계대명사 what",
+    "선행사",
+    "which/that"
+   ],
+   "summary": "선행사가 있으면 what 대신 which를 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 4. 우리말을영어로잘못옮긴것은?\n① 모든정보는거짓이었다.\n→Alloftheinformationwasfalse.\n② 토마스는더일찍사과했어야했다.\n→Thomasshouldhaveapologizedearlier.\n③ 우리가도착했을때영화는이미시작했었다.\n→Themoviehadalreadystartedwhenwearrived.\n④ 바깥날씨가추웠기때문에나는차를마시려물을끓였다.\n→Beingcoldoutside,Iboiledsomewatertohavetea.",
+   "area": "영작",
+   "why": "Being cold outside는 의미상 주어가 주절의 I가 되어 '내가 추웠다'는 뜻이 돼요. 날씨를 나타내려면 비인칭 주어를 살린 독립분사구문 It being cold outside로 써야 해요.",
+   "wrong": [
+    "① All of the information은 불가산명사라 단수 동사 was가 맞아요.",
+    "② should have p.p.는 '~했어야 했다'로 맞아요.",
+    "③ 도착 시점보다 먼저 시작했으므로 과거완료 had started가 맞아요."
+   ],
+   "key": [
+    "독립분사구문",
+    "의미상 주어",
+    "It being"
+   ],
+   "summary": "주어가 다르면 It being처럼 주어를 남겨요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 5. 밑줄친부분의의미와가장가까운것은?\nThestudentwhofindsthestate-of-the-artapproach\nintimidatinglearnslessthanheorshemighthavelearned\nbytheoldmethods.\n① humorous ② friendly\n③ convenient ④ frightening",
+   "area": "어휘",
+   "why": "intimidating은 '겁나게 하는, 위협적인'이라는 뜻이에요. 최신 방식이 겁나게 느껴지는 학생은 덜 배운다는 문맥이므로 frightening이 가장 가까워요.",
+   "wrong": [
+    "① humorous는 '재미있는'이라는 뜻이에요.",
+    "② friendly는 '친근한'이라는 뜻이에요.",
+    "③ convenient는 '편리한'이라는 뜻이에요."
+   ],
+   "key": [
+    "intimidating",
+    "frightening",
+    "위협적인"
+   ],
+   "summary": "intimidating = frightening(겁나게 하는)",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 6. 밑줄친부분에들어갈말로가장적절한것은?\nSincetheair-conditionersarebeingrepairednow,the\nofficeworkershaveto _______________electricfansfor\ntheday.\n① getridof ② letgoof\n③ makedowith ④ breakupwith",
+   "area": "어휘",
+   "why": "에어컨을 수리 중이라 오늘은 선풍기로 '때워야(견뎌야) 한다'는 문맥이에요. make do with는 '(부족한 것으로) 그럭저럭 때우다'라는 뜻이라 알맞아요.",
+   "wrong": [
+    "① get rid of는 '없애다'라는 뜻이에요.",
+    "② let go of는 '놓아주다'라는 뜻이에요.",
+    "④ break up with는 '~와 헤어지다'라는 뜻이에요."
+   ],
+   "key": [
+    "make do with",
+    "임시변통",
+    "선풍기"
+   ],
+   "summary": "make do with = ~로 때우다",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 7. 어법상옳은것은?\n①PleasecontacttomeattheemailaddressIgaveyoulastweek.\n②Wereitnotforwater,alllivingcreaturesonearthwould\nbeextinct.\n③Thelaptopallowspeoplewhoisawayfromtheiroffices\ntocontinuetowork.\n④Themoretheyattemptedtoexplaintheirmistakes,theworst\ntheirstorysounded.",
+   "area": "어법",
+   "why": "Were it not for water는 If it were not for water에서 if를 생략하고 도치한 가정법 과거예요. 주절도 would be로 바르게 썼어요.",
+   "wrong": [
+    "① contact는 타동사라 전치사 to 없이 contact me로 써야 해요.",
+    "③ 선행사 people이 복수라 관계절 동사는 is가 아니라 are여야 해요.",
+    "④ 'the 비교급, the 비교급' 구문이라 the worst가 아니라 the worse여야 해요."
+   ],
+   "key": [
+    "가정법 도치",
+    "Were it not for",
+    "if 생략"
+   ],
+   "summary": "Were it not for는 if 생략 도치 가정법이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 8. 우리말을영어로옳게옮긴것은?\n①그는며칠전에친구를배웅하기위해역으로갔다.\n→Hewenttothestationafewdaysagotoseeoffhisfriend.\n②버릇없는그소년은아버지가부르는것을못들은체했다.\n→Thespoiledboymadeitbelievehedidn'thearhisfather\ncalling.\n③나는버팔로에가본적이없어서그곳에가기를고대하고있다.\n→IhaveneverbeentoBuffalo,soIamlookingforwardto\ngothere.\n④나는아직오늘신문을못읽었어.뭐재미있는것있니?\n→Ihavenotreadtoday'snewspaperyet.Isthereanything\ninterestedinit?",
+   "area": "영작",
+   "why": "see off는 '배웅하다'라는 뜻의 구동사이고, 목적어가 명사일 때는 see off his friend처럼 부사 뒤에 둘 수 있어요. 시제와 to부정사(목적)도 맞아요.",
+   "wrong": [
+    "② '~인 체하다'는 made believe로 써야 하고 made it believe는 틀렸어요.",
+    "③ look forward to의 to는 전치사라 to going으로 써야 해요.",
+    "④ 사물이 흥미를 주는 것이므로 interested가 아니라 interesting이어야 해요."
+   ],
+   "key": [
+    "see off",
+    "구동사",
+    "배웅하다"
+   ],
+   "summary": "see off his friend는 바른 표현이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 9. 다음글의흐름상가장어색한문장은?\nTheRenaissancekitchenhadadefinitehierarchyofhelp\nwhoworkedtogethertoproducetheelaboratebanquets.\n①Atthetop,as wehaveseen,wasthescalco, or\nsteward,whowasinchargeofnotonlythekitchen,but\nalsothediningroom.②Thediningroomwassupervised\nbythebutler,whowasinchargeofthesilverwareand\nlinenandalsoservedthedishesthatbeganandended\nthebanquet―thecolddishes,salads,cheeses,andfruit\natthebeginningandthesweetsandconfectionsatthe\nendofthemeal. ③Thiselaboratedecorationandserving\nwaswhatinrestaurantsiscalled\"thefrontofthehouse.\"\n④Thekitchenwassupervisedbytheheadcook,who\ndirectedtheundercooks,pastrycooks,andkitchenhelp.",
+   "area": "무관한 문장",
+   "why": "글은 르네상스 주방의 인력 위계(총책임자 scalco → 식당 담당 butler → 주방 담당 head cook)를 차례로 설명해요. ③은 장식·서빙을 오늘날 식당의 '홀'로 부른다는 곁가지 설명이라 위계 흐름을 끊어요.",
+   "wrong": [
+    "① 위계의 맨 위 scalco를 소개해 흐름에 맞아요.",
+    "② 식당을 감독하는 butler를 설명해 흐름에 맞아요.",
+    "④ 주방을 감독하는 head cook을 설명해 흐름에 맞아요."
+   ],
+   "key": [
+    "hierarchy",
+    "scalco",
+    "head cook"
+   ],
+   "summary": "위계 설명 중 오늘날 식당 용어 문장이 무관해요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문10.다음글의요지로가장적절한것은?\nMystudentsoftenbelievethatiftheysimplymeetmore\nimportantpeople,theirworkwillimprove.But it's\nremarkablyhardto engagewiththosepeopleunless\nyou'vealreadyputsomethingvaluableoutintotheworld.\nThat'swhatpiquesthecuriosityofadvisersandsponsors.\nAchievementsshowyouhavesomethingtogive,notjust\nsomethingtotake.Inlife,itcertainlyhelpstoknowthe\nrightpeople.Buthowhardtheygotobatforyou,how\nfartheysticktheirnecksoutforyou,dependsonwhat\nyouhavetooffer.Buildingapowerfulnetworkdoesn't\nrequireyoutobeanexpertatnetworking.Itjustrequires\nyoutobeanexpertatsomething.Ifyoumakegreat\nconnections,theymightadvanceyourcareer.Ifyoudo\ngreatwork,thoseconnectionswillbeeasiertomake.\nLetyourinsightsandyouroutputs―notyourbusiness\ncards―dothetalking.\n①Sponsorshipisnecessaryforasuccessfulcareer.\n②Buildingagoodnetworkstartsfromyouraccomplishments.\n③Apowerfulnetworkisaprerequisiteforyourachievement.\n④Yourinsightsandoutputsgrowasyoubecomeanexpert\natnetworking.",
+   "area": "요지",
+   "why": "중요한 사람을 많이 만나는 것보다 먼저 가치 있는 성과를 내면 인맥은 따라온다고 말해요. '좋은 인맥 쌓기는 당신의 성취에서 시작된다'가 요지예요.",
+   "wrong": [
+    "① 후원이 성공에 필수라는 것은 글의 요지가 아니에요.",
+    "③ 인맥이 성취의 전제조건이라는 것은 글과 인과가 반대예요.",
+    "④ 네트워킹 전문가가 되라는 것은 글이 부정한 내용이에요."
+   ],
+   "key": [
+    "network",
+    "achievement",
+    "expert at something"
+   ],
+   "summary": "성과가 먼저, 인맥은 그다음이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문11.밑줄친부분에들어갈말로가장적절한것은?\nA:Mycomputerjustshutdownfornoreason.I can't\neventurnitbackonagain.\nB:Didyoutrychargingit?Itmightjustbeoutofbattery.\nA:Ofcourse,Itriedchargingit.\nB:__________________________________________________\nA:Ishoulddothat,butI'msolazy.\n① Idon'tknowhowtofixyourcomputer.\n② Tryvisitingthenearestservicecenterthen.\n③ Well,stopthinkingaboutyourproblemsandgotosleep.\n④ Mybrotherwilltrytofixyourcomputerbecausehe's\natechnician.",
+   "area": "생활영어",
+   "why": "충전도 해 봤는데 안 켜진다는 A에게 B가 제안을 하고, A가 '그래야 하는데 너무 귀찮다'고 답해요. 그러므로 '그럼 가까운 서비스센터에 가 봐'가 자연스러워요.",
+   "wrong": [
+    "① 고치는 법을 모른다는 말에는 '그래야 하는데'라는 답이 어울리지 않아요.",
+    "③ 문제 생각을 그만하고 자라는 말은 맥락에 맞지 않아요.",
+    "④ 형이 고쳐 준다는 제안에 '귀찮다'는 답은 어색해요."
+   ],
+   "key": [
+    "service center",
+    "제안",
+    "should"
+   ],
+   "summary": "'그래야 하는데 귀찮다'에는 서비스센터 권유가 맞아요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문12.다음글에나타난화자의심경으로가장적절한것은?\nMyfaceturnedwhiteasasheet.Ilookedatmywatch.\nThetestswouldbealmostoverbynow.Iarrivedatthe\ntestingcenterinanabsolutepanic.Itriedtotellmystory,\nbutmysentencesanddescriptivegesturesgotsoconfused\nthatIcommunicatednothingmorethanaveryconvincing\nversionofa humantornado.Inanefforttocurbmy\ndistractingexplanation,theproctorledmetoanempty\nseatandputa testbookletinfrontofme.Helooked\ndoubtfullyfrommetotheclock,andthenhewalked\naway.Itrieddesperatelytomakeupforlosttime,scrambling\nmadlythroughanalogiesandsentencecompletions.\"Fifteen\nminutesremain,\"thevoiceofdoomdeclaredfromthe\nfrontof theclassroom.Algebraicequations,arithmetic\ncalculations,geometricdiagramsswambeforemyeyes.\n\"Time!Pencilsdown,please.\"\n① nervousandworried\n② excitedandcheerful\n③ calmanddetermined\n④ safeandrelaxed",
+   "area": "심경",
+   "why": "시험장에 늦게 도착해 얼굴이 하얗게 질리고 극도의 공황 상태로 허둥지둥 문제를 푸는 장면이에요. 따라서 '초조하고 걱정스러운' 심경이에요.",
+   "wrong": [
+    "② 신나고 즐거운 분위기가 아니에요.",
+    "③ 차분하고 단호한 상태가 아니라 공황 상태예요.",
+    "④ 안전하고 편안한 상황이 아니에요."
+   ],
+   "key": [
+    "panic",
+    "white as a sheet",
+    "nervous"
+   ],
+   "summary": "늦은 시험장에서의 공황, 초조함이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문13.주어진문장다음에이어질글의순서로가장적절한것은?\nDevicesthatmonitorandtrackyourhealtharebecoming\nmorepopularamongallagepopulations.\n(A)Forexample,fallsarealeadingcauseofdeathfor\nadults 65 and older. Fall alerts are a popular\ngerotechnologythathasbeenaroundformanyyears\nbuthavenowimproved.\n(B)However,forseniorsaginginplace,especiallythose\nwithoutacaretakerinthehome,thesetechnologies\ncanbelifesaving.\n(C)Thissimpletechnologycanautomaticallyalert911or\naclosefamilymemberthemomentaseniorhasfallen.\n※ gerotechnology:노인을위한 양로 기술\n① (B)－(C)－(A)\n② (B)－(A)－(C)\n③ (C)－(A)－(B)\n④ (C)－(B)－(A)",
+   "area": "글의 순서",
+   "why": "건강 모니터 기기가 인기라는 문장 뒤에, 특히 혼자 사는 노인에게는 생명을 구할 수 있다는 (B)가 오고, 그 예로 낙상 경보를 소개하는 (A), 이 단순한 기술(This simple technology)의 작동을 설명하는 (C) 순서예요.",
+   "wrong": [
+    "① (C)의 This simple technology는 낙상 경보를 소개한 (A) 뒤에 와야 해요.",
+    "③ (C)가 처음에 오면 가리킬 기술이 없어요.",
+    "④ (C)로 시작할 수 없어요."
+   ],
+   "key": [
+    "However",
+    "For example",
+    "This simple technology"
+   ],
+   "summary": "(B) 노인에게 중요 → (A) 낙상 경보 예 → (C) 작동 방식",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "※밑줄친부분에들어갈말로가장적절한것을고르시오.[문14.∼문15.]\n문14. A:Wheredoyouwanttogoforourhoneymoon?\nB:Let'sgotoaplacethatneitherofushasbeento.\nA:Then,whydon'twegotoHawaii?\nB:_____________________________________\n①I'vealwayswantedtogothere.\n②Isn'tKoreaagreatplacetolive?\n③Great!Mylasttriptherewasamazing!\n④Oh,youmust'vebeentoHawaiialready.",
+   "area": "생활영어",
+   "why": "둘 다 가 본 적 없는 곳에 가자고 했고 A가 하와이를 제안했어요. B는 '항상 가 보고 싶었다'고 답하는 것이 자연스러워요.",
+   "wrong": [
+    "② 한국이 살기 좋은 곳이냐는 말은 신혼여행지 대화와 맞지 않아요.",
+    "③ 지난번 여행이 멋졌다고 하면 이미 가 봤다는 뜻이라 조건과 모순이에요.",
+    "④ A가 하와이에 가 봤다고 하는 것은 '둘 다 안 가 본 곳' 조건과 맞지 않아요."
+   ],
+   "key": [
+    "honeymoon",
+    "neither of us",
+    "Hawaii"
+   ],
+   "summary": "가 보지 않은 곳이니 '늘 가고 싶었다'가 맞아요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문15. Thesecretofsuccessfulpeopleisusuallythattheyare\nabletoconcentratetotallyononething.Evenif they\nhavealotintheirhead,theyhavefoundamethodthat\nthemanycommitmentsdon'timpedeeachother,butinstead\ntheyarebroughtintoagoodinnerorder.Andthisorder\nisquitesimple:_________________________.Intheory,it\nseemstobequiteclear,butineverydaylifeitseems\nratherdifferent.Youmighthavetriedtodecideonpriorities,\nbutyouhavefailedbecauseofeverydaytrivialmatters\nandalltheunforeseendistractions.Separateoffdisturbances,\nforexample,byescapingintoanotheroffice,andnotallowing\nanydistractionstogetintheway.Whenyouconcentrate\nontheonetaskofyourpriorities,youwillfindyouhave\nenergythatyoudidn'tevenknowyouhad.\n①thesooner,thebetter\n②betterlatethannever\n③outofsight,outofmind\n④themostimportantthingfirst",
+   "area": "빈칸 추론",
+   "why": "성공한 사람들은 한 가지에 온전히 집중하고, 우선순위를 정해 방해 요소를 떼어 낸다고 해요. 그러므로 빈칸의 단순한 질서는 '가장 중요한 일을 먼저'예요.",
+   "wrong": [
+    "① '빠를수록 좋다'는 우선순위와 무관해요.",
+    "② '늦더라도 안 하는 것보다 낫다'는 글의 내용과 맞지 않아요.",
+    "③ '안 보면 잊힌다'는 집중·우선순위와 관계없어요."
+   ],
+   "key": [
+    "priorities",
+    "concentrate",
+    "most important first"
+   ],
+   "summary": "성공의 비결은 가장 중요한 일을 먼저 하는 거예요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문16.다음글의제목으로가장적절한것은?\nWiththehelpofthescientist,thecommercialfishing\nindustryhasfoundoutthatitsfishingmustbedone\nscientificallyif it is tobecontinued.Withnofishing\npressureona fishpopulation,thenumberoffishwill\nreacha predictablelevelofabundanceandstaythere.\nTheonlyfluctuationwouldbeduetonaturalenvironmental\nfactors,suchasavailabilityoffood,propertemperature,\nandthelike.Ifafisheryisdevelopedtotakethesefish,\ntheirpopulationcanbemaintainedifthefishingharvest\nissmall.ThemackereloftheNorthSeaisagoodexample.\nIfweincreasethefisheryandtakemorefisheachyear,\nwemustbecarefulnottoreducethepopulationbelow\ntheidealpointwhereitcanreplaceallofthefishwe\ntakeouteachyear.Ifwefishatthislevel,calledthe\nmaximumsustainableyield,wecanmaintainthegreatest\npossibleyield,yearafteryear.Ifwecatchtoomany,the\nnumberoffishwilldecreaseeachyearuntilwefish\nourselvesoutofajob.Examplesofseverelyoverfished\nanimalsarethebluewhaleoftheAntarcticandthehalibut\noftheNorthAtlantic.Fishingjustthecorrectamountto\nmaintainamaximumannualyieldisbothascienceand\nanart.Researchisconstantlybeingdonetohelpusbetter\nunderstandthefishpopulationandhowtoutilizeitto\nthemaximumwithoutdepletingthepopulation.\n①SayNotoCommercialFishing\n②SeaFarmingSeenAsaFishyBusiness\n③WhyDoestheFishingIndustryNeedScience?\n④OverfishedAnimals:CasesofIllegalFishing",
+   "area": "제목",
+   "why": "상업 어업이 지속되려면 최대지속생산량 등 과학적 방법으로 어획량을 조절해야 하고, 연구가 계속되고 있다고 설명해요. '어업은 왜 과학이 필요한가?'가 제목으로 알맞아요.",
+   "wrong": [
+    "① 상업 어업을 반대하자는 내용이 아니에요.",
+    "② 양식업에 관한 내용이 아니에요.",
+    "④ 남획 사례는 일부 예시이고 불법 어업은 다루지 않아요."
+   ],
+   "key": [
+    "maximum sustainable yield",
+    "science",
+    "fishing industry"
+   ],
+   "summary": "지속 가능한 어업에는 과학이 필요해요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문17.밑줄친(A),(B)에들어갈말로가장적절한것은?\nDoesterrorismeverwork?9/11wasanenormoustactical\nsuccessforalQaeda,partlybecauseitinvolvedattacks\nthattookplaceinthemediacapitaloftheworldandthe\nactualcapitaloftheUnitedStates, (A) ensuring\nthewidestpossiblecoverageoftheevent.Ifterrorismis\naformoftheaterwhereyouwantalotofpeoplewatching,\nnoeventinhumanhistorywaslikelyeverseenbyalarger\nglobalaudiencethanthe9/11attacks.Atthetime,there\nwasmuchdiscussionabouthow9/11wasliketheattack\nonPearlHarbor.Theywereindeedsimilarsincethey\nwerebothsurpriseattacksthatdrewAmericainto\nsignificantwars.Buttheywerealsosimilarinanother\nsense.PearlHarborwasa greattactical successfor\nImperialJapan,butit ledto a greatstrategic failure:\nWithinfouryearsofPearlHarbortheJapaneseempire\nlayinruins,utterlydefeated. (B) ,9/11was\nagreattacticalsuccessforalQaeda,butitalsoturned\nouttobeagreatstrategicfailureforOsamabinLaden.\n(A) (B)\n① thereby Similarly\n② while Therefore\n③ while Fortunately\n④ thereby Onthecontrary",
+   "area": "연결어",
+   "why": "(A)는 두 도시를 공격한 결과 '그렇게 함으로써' 최대한 넓은 보도를 보장했다는 의미라 thereby가 맞아요. (B)는 진주만이 전술적 성공·전략적 실패였던 것처럼 9/11도 그랬다는 유사 관계라 Similarly가 맞아요.",
+   "wrong": [
+    "② while은 (A)의 결과 의미에 맞지 않고 Therefore도 유사 관계가 아니에요.",
+    "③ while과 Fortunately 모두 문맥과 맞지 않아요.",
+    "④ On the contrary는 대조라 두 사건의 유사성을 말하는 (B)에 맞지 않아요."
+   ],
+   "key": [
+    "thereby",
+    "Similarly",
+    "전술적 성공"
+   ],
+   "summary": "(A)는 결과, (B)는 유사예요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문18.다음글의내용과일치하지않는것은?\nWeentereda newphaseasa specieswhenChinese\nscientistsalteredahumanembryotoremoveapotentially\nfatalblooddisorder―notonlyfromthebaby,butallof\nitsdescendants.Researcherscallthisprocess\"germline\nmodification.\"Themedialikesthephrase\"designerbabies.\"\nButweshouldcallitwhatitis,\"eugenics.\"Andwe,the\nhumanrace,needtodecidewhetherornotwewantto\nuseit.Lastmonth,intheUnitedStates,thescientific\nestablishmentweighedin.ANationalAcademyofSciences\nandNationalAcademyofMedicinejointcommitteeendorsed\nembryoeditingaimedatgenesthatcauseseriousdiseases\nwhenthereis \"noreasonablealternative.\"Butit was\nmorewaryof editingfor\"enhancement,\"likemaking\nalready-healthychildrenstrongerortaller.Itrecommended\na publicdiscussion,andsaidthatdoctorsshould\"not\nproceedatthistime.\"Thecommitteehadgoodreasonto\nurgecaution.Thehistoryofeugenicsisfullofoppression\nandmisery.\n※ eugenics:우생학\n① Doctorswererecommendedtoimmediatelygoaheadwith\nembryoeditingforenhancement.\n② Recently,thescientificestablishmentintheU.S.joineda\ndiscussiononeugenics.\n③ Chinesescientistsmodifieda humanembryotopreventa\nseriousblooddisorder.\n④ \"Designer babies\" is another term for the germline\nmodificationprocess.",
+   "area": "내용 일치",
+   "why": "위원회는 '강화(enhancement)' 목적 편집에는 더 신중해 공개 토론을 권고하고 의사들이 '지금은 진행하지 말라'고 했어요. 즉시 진행하라고 권고받았다는 ①은 내용과 달라요.",
+   "wrong": [
+    "② 지난달 미국 과학계가 이 문제에 의견을 냈다(weighed in)고 나와요.",
+    "③ 중국 과학자들이 치명적 혈액 질환을 없애려고 배아를 편집했다고 나와요.",
+    "④ 언론은 생식세포 편집을 '맞춤 아기'라고 부른다고 나와요."
+   ],
+   "key": [
+    "enhancement",
+    "not proceed",
+    "eugenics"
+   ],
+   "summary": "강화 목적 편집은 지금 진행하지 말라고 했어요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문19.주어진문장이들어갈위치로가장적절한것은?\nIf neithersurrendered,thetwoexchangedblowsuntil\nonewasknockedout.\nTheancientOlympicsprovidedathletesanopportunityto\nprovetheirfitnessandsuperiority,justlikeourmodern\ngames.(①)TheancientOlympiceventsweredesigned\ntoeliminatetheweakandglorifythestrong.Winners\nwerepushedtothebrink.(②)Justasinmoderntimes,\npeoplelovedextremesports.Oneofthefavoriteevents\nwasaddedinthe33rdOlympiad.Thiswasthepankration,\noranextrememixofwrestlingandboxing.TheGreek\nwordpankration means\"totalpower.\"Themenwore\nleatherstrapswithmetalstuds,whichcouldmakeaterrible\nmessoftheiropponents.(③)Thisdangerousformof\nwrestlinghadnotimeorweightlimits.Inthisevent,only\ntworulesapplied.First,wrestlerswerenotallowedto\ngougeeyeswiththeirthumbs.Secondly,theycouldnot\nbite.Anythingelsewasconsideredfairplay.Thecontest\nwasdecidedinthesamemannerasa boxingmatch.\nContenderscontinueduntiloneof thetwocollapsed.\n(④)Onlythestrongestandmostdeterminedathletes\nattemptedthisevent.Imaginewrestling\"Mr.Fingertips,\"\nwhoearnedhisnicknamebybreakinghisopponents'fingers!",
+   "area": "문장 삽입",
+   "why": "④ 앞에서 경기는 둘 중 한 명이 쓰러질 때까지 계속되었다고 해요. 주어진 문장의 '둘 다 항복하지 않으면 한 명이 기절할 때까지 주먹을 주고받았다'는 이 승부 방식을 이어서 설명하므로 ④에 들어가요.",
+   "wrong": [
+    "① 고대 올림픽 일반 소개 부분이라 판크라티온 경기 방식이 나오기 전이에요.",
+    "② 아직 판크라티온이 소개되기 전이라 the two가 가리킬 대상이 없어요.",
+    "③ 장비(가죽끈) 설명과 규칙 설명 사이라 승부 방식 문장이 들어가기에 이르러요."
+   ],
+   "key": [
+    "pankration",
+    "surrendered",
+    "knocked out"
+   ],
+   "summary": "승부 방식 설명 뒤에 항복·기절 문장이 이어져요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문20.밑줄친부분에들어갈말로가장적절한것은?\nInourtimeitisnotonlythelawofthemarketwhich\nhasitsownlifeandrulesoverman,butalsothedevelopment\nofscienceandtechnique.Foranumberofreasons,the\nproblemsandorganizationofsciencetodayaresuchthat\na scientistdoesnotchoosehisproblems;theproblems\nforcethemselvesuponthescientist.Hesolvesoneproblem,\nandtheresultisnotthatheismoresecureorcertain,\nbutthattenothernewproblemsopenupinplaceofthe\nsinglesolvedone.Theyforcehimtosolvethem;hehas\ntogoaheadatanever-quickeningpace.Thesameholds\ntrueforindustrialtechniques.Thepaceofscienceforces\nthepaceoftechnique.Theoreticalphysicsforcesatomic\nenergyonus;thesuccessfulproductionofthefissionbomb\nforcesuponusthemanufactureofthehydrogenbomb.\nWedonotchooseourproblems,wedonotchooseour\nproducts;wearepushed,weareforced―bywhat?By\nasystemwhichhasnopurposeandgoaltranscendingit,\nandwhich________________________________________.\n①makesmanitsappendix\n②createsafalsesenseofsecurity\n③inspiresmanwithcreativechallenges\n④empowersscientiststocontrolthemarketlaws",
+   "area": "빈칸 추론",
+   "why": "과학과 기술이 스스로 굴러가며 인간에게 문제와 제품을 강요하고, 인간은 선택하지 못하고 떠밀린다고 해요. 그러므로 그 체제는 '인간을 자신의 부속물로 만든다'가 알맞아요.",
+   "wrong": [
+    "② 안전하다는 착각을 만든다는 내용은 글에 없어요.",
+    "③ 창조적 도전으로 영감을 준다는 것은 강요당한다는 논지와 반대예요.",
+    "④ 과학자가 시장 법칙을 통제한다는 것은 과학자도 문제를 강요받는다는 내용과 반대예요."
+   ],
+   "key": [
+    "forced",
+    "no purpose",
+    "appendix"
+   ],
+   "summary": "목적 없는 체제가 인간을 부속물로 만들어요.",
+   "status": "ok"
+  }
+ ]
+}
