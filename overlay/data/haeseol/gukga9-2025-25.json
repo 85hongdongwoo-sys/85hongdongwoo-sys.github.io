@@ -1,0 +1,409 @@
+{
+ "exam": "gukga9",
+ "year": "2025",
+ "subj": "25",
+ "name": "2025 국가직 9급 영어",
+ "model": "gemini-3.8-flash",
+ "made": "2026-12-25",
+ "agree": 19,
+ "used": [
+  "gemini-3.6-flash"
+ ],
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[1∼ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n1. All international travelers must carry acceptable ___________ \nwhen entering Canada. For example, a passport is the only \nreliable and universally accepted document when traveling abroad.\n① currency ② identification\n③ insurance ④ luggage",
+   "area": "문법·어휘",
+   "why": "캐나다 입국 시 '수용 가능한 신분증(acceptable identification)'을 지참해야 한다는 내용이에요. 뒷문장에서 여권(passport)을 대표적인 예로 들었으므로 '신분증'을 뜻하는 identification이 정답이에요.",
+   "wrong": [
+    "① currency는 '통화, 화폐'라는 뜻으로 여권 예시와 어울리지 않아요.",
+    null,
+    "③ insurance는 '보험'이라는 뜻이에요.",
+    "④ luggage는 '수하물, 짐'이라는 뜻이에요."
+   ],
+   "key": [
+    "identification (신분증)",
+    "acceptable (수용 가능한)",
+    "passport (여권)"
+   ],
+   "summary": "캐나다에 입국하는 모든 여행객은 여권과 같이 유효한 신분증을 반드시 지참해야 합니다.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[1∼ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n2. We are polluting the oceans, killing the fish and thereby \n_____________ ourselves of invaluable food supply.\n① depriving ② informing\n③ accusing ④ curing",
+   "area": "문법·어휘",
+   "why": "'deprive A of B'는 'A에게서 B를 빼앗다'라는 뜻의 숙어예요. 바다를 오염시키고 물고기를 죽임으로써 우리 자신에게서 귀중한 식량 자원을 빼앗고(depriving) 있다는 문맥이 자연스러워요.",
+   "wrong": [
+    null,
+    "② inform A of B는 'A에게 B를 알리다'라는 뜻이에요.",
+    "③ accuse A of B는 'A를 B의 혐의로 비난/고발하다'라는 뜻이에요.",
+    "④ cure A of B는 'A의 B(병 등)를 치료하다'라는 뜻이에요."
+   ],
+   "key": [
+    "deprive A of B (A에게서 B를 빼앗다)",
+    "invaluable (귀중한)",
+    "food supply (식량 공급)"
+   ],
+   "summary": "해양 오염과 물고기 남획으로 인류 스스로 귀중한 식량 자원을 빼앗는 결과를 초래하고 있습니다.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[1∼ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n3. Whitworths, a retailer offering online grocery shopping, says it \nhas discovered that some staff members who are paid a salary \n_____________ paid enough in recent years.\n① may not have been ② should not have\n③ would not be ④ will not be",
+   "area": "문법·어휘",
+   "why": "과거 기간(in recent years) 동안 정당한 임금을 '받지 못했을 수도 있다'라는 과거 사실에 대한 불확실한 추측 및 수동을 표현해야 하므로 'may not have been + p.p.'가 어법상 가장 적절해요.",
+   "wrong": [
+    null,
+    "② should not have 뒤에 과거분사가 빠져 있고 문맥상 의무/후회 표현이 어색해요.",
+    "③ would not be는 현재/미래 상태에 대한 능동 표현이라 어법과 문맥에 맞지 않아요.",
+    "④ will not be는 미래 시제로 과거 기간(in recent years)과 호응하지 않아요."
+   ],
+   "key": [
+    "may not have been p.p. (~이었지 않았을지도 모른다)",
+    "시제 일치",
+    "수동태"
+   ],
+   "summary": "온라인 유통업체 Whitworths는 일부 직원들이 최근 몇 년간 충분한 임금을 받지 못했을 가능성을 확인했습니다.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 4,
+   "text": "[1∼ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n4.\n① Yes, it’s an online meeting\n② Yes, be sure to reply to the email\n③ No, I didn’t receive your text message\n④ No, I don’t have another meeting today",
+   "status": "hold"
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[1∼ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n5. A: Aren’t you going to have lunch?\nB: No, I’m not hungry. I’d rather read my book. I’m reading \nThe Lucky Club.\nA: The Lucky Club? What’s it about?\nB: Well, it’s about a group of Korean women who live in \nLos Angeles. The main character is a woman born in \nAmerica whose mother came from Korea.\nA: It sounds interesting. Who’s it by?\nB: _____________________________.\nA: She wrote The Heroine Generation, too, didn’t she?\nB: No, that was written by May Lee.\nA: Oh, I see.\n① I have already read it\n② Lin Lee is the author\n③ It originally belongs to me\n④ She is one of my relatives in Korea\n[6∼ 7] 다음 글을 읽고 물음에 답하시오.\nnoplasticjuly\nhttp://noplasticjuly.org\n(A)\nEach year in July people all over the world aim to exclude \ncommon plastic waste items from their daily life, opting instead \nfor reusable containers or those made from biodegradable \nmaterials. We think this is a great idea and why not make \nit a year-round effort at home and in the workplace.\nThe vision started in Western Australia in 2011 and has \nsince moved across the world to help promote the vision \nand stop the earth becoming further saturated with plastic \nmaterials which are part of our convenience lifestyle.\nLots of items are designed to be used once and disposed of. \nThey fill up bins in homes, schools, at work and on streets \nacross the world.\nYou can assist in achieving the goal of having a world \nwithout plastic waste.\nChoose what you will do\n□ Avoid single-use plastic packaging\n□ Target the takeaway items that could end up in the ocean\n□ Go completely plastic free\nI will participate\n□ for 1 day □ for 1 week\n□ for 1 month □ from now on",
+   "area": "독해",
+   "why": "A가 저자가 누구냐고 묻자(Who’s it by?) B가 답변한 뒤, A가 '그 작가가 다른 책도 썼지?'라고 확인하고 있어요. 따라서 저자의 이름을 밝히는 'Lin Lee가 저자예요(Lin Lee is the author)'가 자연스러운 응답이에요.",
+   "wrong": [
+    "① '이미 읽었다'는 저자를 묻는 질문의 답으로 어색해요.",
+    null,
+    "③ '원래 내 것이다'라는 표현은 저자를 묻는 말에 맞지 않아요.",
+    "④ '한국에 있는 친척 중 한 명이다'라는 답변은 바로 다음 대화 내용과 연결되지 않아요."
+   ],
+   "key": [
+    "Who’s it by? (저자가 누구니?)",
+    "author (저자)"
+   ],
+   "summary": "읽고 있는 책의 저자가 누구인지 묻는 질문에 저자의 이름을 알려주는 대화입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[6∼ 7] 다음 글을 읽고 물음에 답하시오.\nnoplasticjuly\nhttp://noplasticjuly.org\n(A)\nEach year in July people all over the world aim to exclude \ncommon plastic waste items from their daily life, opting instead \nfor reusable containers or those made from biodegradable \nmaterials. We think this is a great idea and why not make \nit a year-round effort at home and in the workplace.\nThe vision started in Western Australia in 2011 and has \nsince moved across the world to help promote the vision \nand stop the earth becoming further saturated with plastic \nmaterials which are part of our convenience lifestyle.\nLots of items are designed to be used once and disposed of. \nThey fill up bins in homes, schools, at work and on streets \nacross the world.\nYou can assist in achieving the goal of having a world \nwithout plastic waste.\nChoose what you will do\n□ Avoid single-use plastic packaging\n□ Target the takeaway items that could end up in the ocean\n□ Go completely plastic free\nI will participate\n□ for 1 day □ for 1 week\n□ for 1 month □ from now on\n\n6. (A)에 들어갈 윗글의 제목으로 가장 적절한 것은? \n① Development of Single-Use Items\n② Join the Plastic-Free Challenge\n③ How to Dispose of Plastic Items\n④ Simple Ways to Save Energy",
+   "area": "독해",
+   "why": "이 글은 매년 7월 일회용 플라스틱 사용을 줄이고 플라스틱 없는 삶을 실천하자는 'noplasticjuly' 캠페인 참여를 독려하는 내용이에요. 따라서 제목으로 '플라스틱 없는 도전(Plastic-Free Challenge)에 참여하세요'가 가장 적절해요.",
+   "wrong": [
+    "① 일회용품의 개발에 관한 내용이 아니에요.",
+    null,
+    "③ 플라스틱 용기 처리/폐기 방법에 관한 설명이 아니에요.",
+    "④ 에너지 절약 방법에 관한 글이 아니에요."
+   ],
+   "key": [
+    "Plastic-Free Challenge",
+    "exclude plastic waste",
+    "campaign"
+   ],
+   "summary": "플라스틱 쓰레기를 줄이고 지구 환경을 보호하기 위해 전 세계적인 캠페인에 동참하자는 글입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[6∼ 7] 다음 글을 읽고 물음에 답하시오.\nnoplasticjuly\nhttp://noplasticjuly.org\n(A)\nEach year in July people all over the world aim to exclude \ncommon plastic waste items from their daily life, opting instead \nfor reusable containers or those made from biodegradable \nmaterials. We think this is a great idea and why not make \nit a year-round effort at home and in the workplace.\nThe vision started in Western Australia in 2011 and has \nsince moved across the world to help promote the vision \nand stop the earth becoming further saturated with plastic \nmaterials which are part of our convenience lifestyle.\nLots of items are designed to be used once and disposed of. \nThey fill up bins in homes, schools, at work and on streets \nacross the world.\nYou can assist in achieving the goal of having a world \nwithout plastic waste.\nChoose what you will do\n□ Avoid single-use plastic packaging\n□ Target the takeaway items that could end up in the ocean\n□ Go completely plastic free\nI will participate\n□ for 1 day □ for 1 week\n□ for 1 month □ from now on\n\n7. 윗글에서 캠페인에 관한 내용과 일치하지 않는 것은?\n① 2011년 서호주에서 시작되었다.\n② 플라스틱 과다 사용을 줄이기 위해 전 세계로 확산되었다.\n③ 실천할 활동을 선택하여 참여할 수 있다.\n④ 최대 한 달까지 참여할 수 있다.\n2025년도 국가공무원 9급 공채 필기시험 영    어\n\n[8∼ 9] 다음 글을 읽고 물음에 답하시오.\nConsular services\nWe welcome all feedback about our consular services, whether \nyou receive them in the UK or from one of our embassies, \nhigh commissions or consulates abroad. Tell us when we get \nthings wrong so that we can assess and improve our services.\nIf you want to make a complaint about a consular service you \nhave received, we want to help you resolve it as quickly as \npossible. If you are complaining on behalf of someone else, \nwe must have written, signed consent from that person allowing \nus to share their personal information with you before we can \nreply.\nSend details of your complaint to our feedback contact form. \nWe will record and examine your complaint, and use the \ninformation you provide to help make sure that we offer the \nbest possible help and support to our customers. The relevant \nembassy, high commission or consulate will reply to you.",
+   "area": "독해",
+   "why": "글 하단의 참여 기간 선택 옵션에 'for 1 day', 'for 1 week', 'for 1 month', 'from now on(지금부터 계속)'이 제시되어 있어요. 따라서 '최대 한 달까지 참여할 수 있다'는 ④번은 본문 내용과 일치하지 않아요.",
+   "wrong": [
+    "① 2011년 서호주에서 시작되었다는 내용은 본문에 적혀 있어요 (started in Western Australia in 2011).",
+    "② 플라스틱 과다 사용을 막고 환경을 보호하기 위해 전 세계로 확산되었다고 나와 있어요.",
+    "③ 세 가지 활동 중 실천할 항목을 체크하여 선택할 수 있어요.",
+    null
+   ],
+   "key": [
+    "from now on (지금부터 계속)",
+    "내용 일치/불일치",
+    "참여 기간"
+   ],
+   "summary": "플라스틱 줄이기 캠페인은 1일, 1주일, 1개월뿐만 아니라 '지금부터 계속' 참여하는 옵션도 제공합니다.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "[8∼ 9] 다음 글을 읽고 물음에 답하시오.\nConsular services\nWe welcome all feedback about our consular services, whether \nyou receive them in the UK or from one of our embassies, \nhigh commissions or consulates abroad. Tell us when we get \nthings wrong so that we can assess and improve our services.\nIf you want to make a complaint about a consular service you \nhave received, we want to help you resolve it as quickly as \npossible. If you are complaining on behalf of someone else, \nwe must have written, signed consent from that person allowing \nus to share their personal information with you before we can \nreply.\nSend details of your complaint to our feedback contact form. \nWe will record and examine your complaint, and use the \ninformation you provide to help make sure that we offer the \nbest possible help and support to our customers. The relevant \nembassy, high commission or consulate will reply to you.\n\n8. 밑줄 친 assess의 의미와 가장 가까운 것은?\n① upgrade\n② prolong\n③ evaluate\n④ render",
+   "area": "문법·어휘",
+   "why": "본문의 'assess and improve our services'에서 assess는 서비스를 '평가하다'라는 의미로 쓰였어요. 따라서 동의어로 evaluate(평가하다)가 가장 적절해요.",
+   "wrong": [
+    "① upgrade는 '개선하다, 향상시키다'라는 뜻이에요.",
+    "② prolong은 '연장하다'라는 뜻이에요.",
+    null,
+    "④ render는 '제공하다, ~한 상태로 만들다'라는 뜻이에요."
+   ],
+   "key": [
+    "assess (평가하다)",
+    "evaluate (평가하다)"
+   ],
+   "summary": "영사 서비스의 개선을 위해 사용자 피드백을 받아 평가하고 반영하겠다는 내용입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[8∼ 9] 다음 글을 읽고 물음에 답하시오.\nConsular services\nWe welcome all feedback about our consular services, whether \nyou receive them in the UK or from one of our embassies, \nhigh commissions or consulates abroad. Tell us when we get \nthings wrong so that we can assess and improve our services.\nIf you want to make a complaint about a consular service you \nhave received, we want to help you resolve it as quickly as \npossible. If you are complaining on behalf of someone else, \nwe must have written, signed consent from that person allowing \nus to share their personal information with you before we can \nreply.\nSend details of your complaint to our feedback contact form. \nWe will record and examine your complaint, and use the \ninformation you provide to help make sure that we offer the \nbest possible help and support to our customers. The relevant \nembassy, high commission or consulate will reply to you.\n\n9. 윗글의 목적으로 가장 적절한 것은?\n① to give directions to the consulate\n② to explain how to file complaints\n③ to lay out the employment process\n④ to announce the opening hours",
+   "area": "독해",
+   "why": "영사 서비스 이용 중 발생한 불만 사항(complaint)을 접수하고 처리받는 구체적인 방법과 절차를 안내하고 있어요. 따라서 글의 목적으로 '불만 사항 접수 방법을 설명하기 위해(to explain how to file complaints)'가 가장 적절해요.",
+   "wrong": [
+    "① 영사관 찾아오는 길을 안내하는 글이 아니에요.",
+    null,
+    "③ 채용 절차를 설명하는 글이 아니에요.",
+    "④ 업무/운영 시간을 공지하는 글이 아니에요."
+   ],
+   "key": [
+    "complaint (불만, 고충)",
+    "feedback contact form",
+    "file complaints"
+   ],
+   "summary": "영사 서비스에 불만 사항이 있을 때 이를 접수하고 해결하는 방법 및 절차를 안내합니다.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "10. 다음 글의 주제로 가장 적절한 것은?\nYoung people are fast learners. They are energetic, active \nand have a ‘can-do’ mentality. Given the support and right \nopportunities, they can take the lead in their own development \nas well as the development of their communities. In many \ndeveloping countries, agriculture is still the largest employer \nand young farmers play an important role in ensuring food \nsecurity for future generations. They face many challenges, \nhowever. For example, it is very difficult to own land or get \na loan if you do not have a house―which, if you are young \nand only just starting your career, is often not yet possible. \nWorking in agriculture requires substantial and long-term \ninvestments. It is also quite risky and uncertain, because it \nrelies heavily on the climate: flooding, drought and storms \ncan damage and destroy farmers’ crops and affect livestock.\n① the economic advantages of working in the agricultural sector\n② the importance of technology in modern farming practices\n③ the roles of young farmers and the challenges they face\n④ young people’s efforts for urban development",
+   "area": "독해",
+   "why": "글 전반부에서는 청년 농부들이 식량 안보와 개발에서 담당하는 중요한 역할(roles)을 언급하고, 후반부에서는 대출 및 토지 소유의 어려움과 기후 변화 위험 등 이들이 겪는 난관(challenges)을 다루고 있으므로 ③번이 글의 주제로 가장 적절해요.",
+   "wrong": [
+    "① 농업 분야 근무의 경제적 이점만을 다룬 글이 아니에요.",
+    "② 현대 농업에서 기술의 중요성에 관한 글이 아니에요.",
+    null,
+    "④ 도시 개발을 위한 청년들의 노력을 다룬 글이 아니에요."
+   ],
+   "key": [
+    "young farmers",
+    "roles (역할)",
+    "challenges (난관, 과제)"
+   ],
+   "summary": "청년 농부들은 미래 식량 안보에 핵심적인 역할을 하지만 토지 확보, 대출, 기후 변화 등 많은 어려운 과제에 직면해 있습니다.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "11. 다음 글의 목적으로 가장 적절한 것은?\ncitycouncil@woodville.gov\nheadcouncil@woodville.gov\nApril 3, 2025\nAttention Council\nDear Members of the Woodville City Council,\nI am writing to inform you of several issues in our community \nthat need attention. A resident, John Smith, of 123 Elm Street, \nhas reported problems with the road conditions on Elm Street, \nespecially between Maple Avenue and Oak Street. There are \nmany potholes and cracks that have worsened after recent \nheavy rain, causing traffic disruptions and safety hazards. \nEven though temporary repairs have been made, the problems \ncontinue.\nThe resident is also concerned about poor lighting in Central \nPark, especially along Park Lane, because broken or missing \nstreetlights have led to minor accidents and lowered property \nvalues. He requests that the Council repair Elm Street and \nimprove the lighting in the park.\nI urge the Council to address these issues for the safety and \nwell-being of our community. Thank you for your attention to \nthese matters. I trust we will work together to resolve these \nissues effectively.\nSincerely,\nStephen James\nHead of Woodville City Council\n① to express gratitude to the Council for their efforts\n② to invite the Council to visit Central Park\n③ to solicit the Council to deal with the community problems\n④ to update the Council on recent repairs made in the area\n[12∼ 13] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.",
+   "area": "독해",
+   "why": "시의회 의장이 도로 파손(potholes) 문제와 공원 조명 부족 문제를 시의회에 전하며 조속한 해결 및 대책 마련을 촉구(urge)하는 편지예요. 따라서 글의 목적은 '지역 문제 처리를 시의회에 요청하기 위해(to solicit the Council to deal with the community problems)'가 정답이에요.",
+   "wrong": [
+    "① 시의회의 노고에 감사를 표하는 내용이 아니에요.",
+    "② 시의회 멤버들을 공원에 초청하는 내용이 아니에요.",
+    null,
+    "④ 이미 완료된 수리 내역을 보고하는 내용이 아니에요."
+   ],
+   "key": [
+    "address issues",
+    "solicit (요청하다, 구하다)",
+    "community problems"
+   ],
+   "summary": "우드빌 시의회에 도로 상태 악화와 공원 조명 미비 등 지역 안전 문제를 조속히 해결해 달라고 요청하는 글입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[12∼ 13] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.\n\n12. The city opened the Smart Senior Citizens’ Center, a leisure \nfacility that offers ① customized programs for the elderly. \nIt ② features virtual activities such as silver aerobics and \n③ laughter therapy, monitors health metrics in collaboration \nwith public health centers, and ④ including indoor gardening \nactivities.",
+   "area": "문법·어휘",
+   "why": "주어 It에 연결되는 동사 features, monitors와 함께 등위접속사 and 뒤에도 현재시제 단수 동사인 includes가 병렬 구조를 이루어야 어법상 올바릅니다.",
+   "wrong": [
+    "① 과거분사 customized가 명사 programs를 수식하는 구조로 올바릅니다.",
+    "② 단수 주어 It에 호응하는 현재시제 단수 동사 features가 바르게 쓰였습니다.",
+    "③ silver aerobics와 병렬을 이루는 명사구 형태의 표현으로 어법상 이상이 없습니다.",
+    "④ 병렬 구조에 따라 현재시제 단수 동사 includes로 고쳐야 합니다."
+   ],
+   "key": [
+    "병렬 구조",
+    "주어-동사 수 일치"
+   ],
+   "summary": "스마트 어르신 센터는 맞춤형 프로그램과 가상 활동, 건강 관리, 실내 원예 활동 등 다양한 서비스를 제공합니다.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[12∼ 13] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.\n\n13. Fire served humans in many ways besides ① cooking. With it \nthey could begin ② rearranging environments to suit themselves, \nclearing land to stimulate the growth of wild foods and \n③ opening landscapes to encourage the proliferation of food \nanimals that could be later driven by fire to a place ④ choosing \nto harvest them.\n2025년도 국가공무원 9급 공채 필기시험 영    어",
+   "area": "문법·어휘",
+   "why": "수확 대상인 가축 동물이 수확을 직접 선택하는 것이 아니라 '수확되도록(선택되도록)' 유인되는 수동의 관계이므로, 현재분사 choosing이 아닌 과거분사 chosen이 와야 올바릅니다.",
+   "wrong": [
+    "① 전치사 besides의 목적어로 동명사 cooking이 바르게 쓰였습니다.",
+    "② 동사 begin의 목적어로 동명사 rearranging이 올바르게 쓰였습니다.",
+    "③ clearing land와 병렬 구조를 이루는 동명사/분사 구문 opening이 적절하게 쓰였습니다.",
+    "④ 수동의 의미를 지닌 과거분사 chosen으로 고쳐야 어법상 옳습니다."
+   ],
+   "key": [
+    "현재분사 vs 과거분사",
+    "능동과 수동"
+   ],
+   "summary": "인간은 요리 외에도 토지 개간 및 식량 동물 증식 등 환경을 재정비하는 데 불을 활용했습니다.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "14. 다음 글의 내용과 일치하지 않는 것은?\nKIDS SUMMER ART CAMP 2025\nJoin the Stan José Art Museum (SJAM) for a week of fun!\nCampers get behind-the-scenes access to exhibitions, experiment \nwith the artistic process, and show off their own work in a \nstudent exhibition.\nWHO\nFor children ages 6 - 14\nEach camper will receive individual artistic support, encouragement, \nand creative challenges unique to their learning style and skill \nlevel.\nWHAT\nJoin SJAM for a summer art camp that pairs creative exploration \nof art materials and processes led by our experienced gallery \nteachers and studio art educators. In addition, campers will \nengage in interpretive art and science lessons created by Eddie \nBrown, a STEM consultant.\nART CAMP EXHIBITION\nWe invite families and caregivers to attend a weekly exhibition \nreception of campers’ artwork to celebrate the artistic achievements \nof each participant.\nWHEN\nAll camps run 9 am - 3 pm, Monday - Friday.\nMonday, June 9 - Friday, July 25 (no camp the week of June 30)\n① Campers will have opportunities to display their work in a student \nexhibition.\n② The camp includes individual artistic support for children ages \n6 - 14.\n③ A STEM consultant developed interpretive art and science lessons.\n④ The camp runs with no break between June 9 and July 25.",
+   "area": "독해",
+   "why": "WHEN 일정에서 'Monday, June 9 - Friday, July 25 (no camp the week of June 30)'라고 명시하여 6월 30일 주에는 캠프가 쉬어간다고 하였으므로 ④번은 일치하지 않습니다.",
+   "wrong": [
+    "① 학생들이 자신들의 작품을 전시회에서 선보일 기회가 있다고 명시되어 있습니다.",
+    "② WHO 항목에 6~14세 아동을 위한 개별 맞춤 지원 내용이 나와 있습니다.",
+    "③ WHAT 항목에 STEM 컨설턴트인 Eddie Brown이 미술·과학 수업을 제작했다고 명시되어 있습니다.",
+    null
+   ],
+   "key": [
+    "내용 불일치",
+    "세부 일정 확인"
+   ],
+   "summary": "2025 어린이 여름 미술 캠프의 대상, 프로그램 내용, 전시회 및 전체 일정 안내글입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "15. 다음 글의 내용과 일치하는 것은?\nDepartment of Health and Human Services\nMission Statement\nThe mission of the Department of Health and Human Services \n(HHS) is to enhance the health and well-being of all individuals \nin the nation, by providing for effective health and human \nservices and by fostering sound, sustained advances in the \nsciences underlying medicine, public health, and social services.\nOrganizational Structure\nHHS accomplishes its mission through programs and initiatives \nthat cover a wide spectrum of activities. Eleven operating \ndivisions, including eight agencies in the Public Health Service \nand three human services agencies, administer HHS’s programs. \nWhile HHS is a domestic agency working to protect and \npromote the health and well-being of the American people, \nthe interconnectedness of our world requires that HHS engage \nglobally to fulfill its mission.\nCross-Agency Collaborations\nImproving health and human services outcomes cannot be \nachieved by the Department on its own; collaborations are \ncritical to achieve our goals and objectives. HHS collaborates \nclosely with other federal departments and agencies on cross-\ncutting topics.\n① HHS aims to improve the health and well-being of low-income \nfamilies only.\n② HHS’s programs are administered by the eleven operating divisions.\n③ HHS does not work with foreign countries to complete its mission.\n④ HHS acts independently from other federal departments and \nagencies to achieve its goals.\n2025년도 국가공무원 9급 공채 필기시험 영    어",
+   "area": "독해",
+   "why": "Organizational Structure 단락에서 'Eleven operating divisions... administer HHS’s programs.'라고 밝히고 있으므로 ②번이 글의 내용과 일치합니다.",
+   "wrong": [
+    "① Mission Statement에서 저소득층에 국한하지 않고 'all individuals in the nation'의 건강 향상을 목표로 한다고 했습니다.",
+    null,
+    "③ 지문에서 'requires that HHS engage globally to fulfill its mission'이라고 언급하여 국외와도 협력함을 알 수 있습니다.",
+    "④ Cross-Agency Collaborations 단락에서 다른 연방 부처 및 기관들과 긴밀히 협력한다고 설명합니다."
+   ],
+   "key": [
+    "내용 일치",
+    "세부 정보 파악"
+   ],
+   "summary": "미국 보건복지부(HHS)의 사명과 조직 구조, 그리고 타 기관과의 협력 관계를 소개하는 글입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "16. 주어진 문장이 들어갈 위치로 가장 적절한 것은?\nSchedule your time in a way that relegates distracting activities, \nsuch as news consumption and social-media scanning, to \nprescribed times.\nWhen you learn to drive, you are taught to maintain a level of \nsituational awareness that is wide enough to help you anticipate \nproblems but not so wide that it distracts you. The same goes \nfor your project. ( ① ) You need to know what’s going on \naround you that might affect your life and work, but not what \nis irrelevant to these things. ( ② ) I am not advocating a “full \nostrich” model of ignoring the outside world entirely. ( ③ ) \nRather, I mean to recommend ordering your information intake \nso that extraneous stuff doesn’t eat up your attention. ( ④ ) \nPerhaps you could decide to read the news for 30 minutes in \nthe morning and vegetate* on social media for 30 minutes at \nthe end of the day.\n* vegetate: 하는 일 없이 지내다",
+   "area": "독해",
+   "why": "제시문은 뉴스와 소셜 미디어 소비 등 방해되는 활동을 정해진 시간에 하도록 시간을 배분하라는 내용입니다. ④번 뒤에 나오는 아침 30분 뉴스 읽기, 저녁 30분 소셜 미디어 활동 구체 예시와 자연스럽게 연결되므로 ④ 위치가 적절합니다.",
+   "wrong": [
+    "① 운전 중 상황 인지에 비유하여 프로젝트 진행 시 주의력 범위를 설명하는 도입부입니다.",
+    "② 외부 세계를 완전히 무시하는 방식을 권장하는 것이 아니라는 문장이 자연스럽게 이어집니다.",
+    "③ 쓸데없는 정보에 주의를 빼앗기지 않도록 정보 섭취를 정돈하라는 제안 문장입니다.",
+    null
+   ],
+   "key": [
+    "문장 삽입",
+    "예시 연결"
+   ],
+   "summary": "주의를 분산시키는 정보 소비 활동은 지정된 시간에만 하도록 계획을 세워 주의력을 보호해야 합니다.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "17. 다음 글의 흐름상 어색한 문장은?\nAs OECD countries prepare for an AI revolution, underscored \nby rapid advancements in generative AI and an increased \navailability of AI-skilled workers, the landscape of employment \nis poised for significant change. ① To navigate this shift, it’s \ncritical to prioritise training and education to equip both current \nand future workers with the necessary skills, and to support \ndisplaced workers with adequate social protection. ② Additionally, \nsafeguarding workers’ rights in the face of AI integration and \nensuring inclusive labour markets become paramount. ③ Social \ndialogue will also be key to success in this new era. ④ Many \nexperts believe that AI will completely replace all human jobs \nwithin the next decade. Together, these actions will ensure that \nthe AI revolution benefits all, transforming potential risks into \nopportunities for growth and innovation.",
+   "area": "독해",
+   "why": "글 전체는 AI 혁명 시대에 노동자 교육과 사회적 보호, 권리 지키기 등을 통해 AI의 위험을 기회로 바꾸어 나가자는 긍정적 대처 방안을 말하고 있습니다. 따라서 향후 10년 내 인간의 일자리가 완벽히 대체될 것이라는 ④번은 글의 흐름에서 벗어납니다.",
+   "wrong": [
+    "① 노동자 교육 및 사회적 보호 제공을 강조하여 전체 논지에 어울립니다.",
+    "② 노동자 권리 보호 및 포용적 노동 시장 구축을 주장하여 자연스럽게 연결됩니다.",
+    "③ 새로운 시대의 성공을 위한 사회적 대화의 중요성을 말하여 흐름에 맞습니다.",
+    null
+   ],
+   "key": [
+    "흐름에 어색한 문장",
+    "주제 일관성"
+   ],
+   "summary": "OECD 국가들은 AI 시대를 맞아 교육과 노동자 보호, 사회적 대화를 통해 기회를 창출해야 합니다.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "18. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\nThe idea that society should allocate economic rewards and \npositions of responsibility according to merit is appealing for \nseveral reasons.\n(A) An economic system that rewards effort, initiative, and \ntalent is likely to be more productive than one that pays \neveryone the same, regardless of contribution, or that \nhands out desirable social positions based on favoritism.\n(B) Rewarding people strictly on their merits also has the \nvirtue of fairness; it does not discriminate on any basis \nother than achievement.\n(C) Two of these reasons are generalized versions of the case \nfor merit in hiring─efficiency and fairness.\n① (A)－ (C)－ (B) ② (B)－ (C)－ (A)\n③ (C)－ (A)－ (B) ④ (C)－ (B)－ (A)\n[19∼ 20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "area": "독해",
+   "why": "주어진 글에서 능력에 따른 보상 배분이 매력적인 이유가 몇 가지 있다고 도입한 뒤, (C)에서 그 이유 중 두 가지로 효율성과 공정성을 제시합니다. 이어서 (A)에서 효율성을, (B)에서 공정성을 순서대로 설명하므로 (C)-(A)-(B)가 올바릅니다.",
+   "wrong": [
+    "① (C)에서 두 가지 이유를 개괄한 후 (A)와 (B)로 구체화해야 하므로 (C)가 가장 먼저 와야 합니다.",
+    "② 이유의 구체적 내용인 (A)가 (C)보다 먼저 나올 수 없습니다.",
+    null,
+    "④ (A)에서 효율성을 설명한 뒤 (B)에서 'also'를 사용해 또 다른 이유인 공정성을 덧붙여야 논리적입니다."
+   ],
+   "key": [
+    "글의 순서",
+    "논리적 흐름"
+   ],
+   "summary": "사회적 보상을 능력(merit)에 따라 나누는 방식은 효율성과 공정성이라는 두 가지 핵심 이유 때문에 매력적입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "[19∼ 20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n19. Active listening is an art, a skill and a discipline that takes \n__________________. To develop good listening skills, you \nneed to understand what is involved in effective communication \nand develop the techniques to sit quietly and listen. This \ninvolves ignoring your own needs and focusing on the person \nspeaking―a task made more difficult by the way the human \nbrain works. When someone talks to you, your brain immediately \nbegins processing the words, body language, tone, inflection \nand perceived meanings coming from the other person. Instead \nof hearing one noise, you hear two: the noise the other person \nis making and the noise in your own head. Unless you train \nyourself to remain vigilant, the brain usually ends up paying \nattention to the noise in your own head. That’s where active \nlistening techniques come into play. Hearing becomes listening \nonly when you pay attention to what the person is saying and \nfollow it very closely.\n① a sense of autonomy\n② a creative mindset\n③ a high degree of self-control\n④ an extroverted personality",
+   "area": "독해",
+   "why": "경청을 하려면 머릿속에서 일어나는 잡음을 억제하고 자신의 욕구를 내려놓은 채 상대의 말에 주의를 집중해야 하므로 높은 수준의 '자제력(a high degree of self-control)'이 필요합니다.",
+   "wrong": [
+    "① 자율성(sense of autonomy)은 상대의 말에 주의를 기울이고 자신을 억제하는 경청의 특성과 거리가 있습니다.",
+    "② 창의적 사고방식(creative mindset)은 지문에서 언급한 자기 제어 과정과 관련이 없습니다.",
+    null,
+    "④ 외향적 성격(extroverted personality)은 경청에 필요한 뇌의 주의 집중 능력과 직접 관련이 없습니다."
+   ],
+   "key": [
+    "빈칸 추론",
+    "경청과 자제력"
+   ],
+   "summary": "경청은 머릿속 잡음을 누르고 상대방의 말에 온전히 집중해야 하므로 높은 자제력이 요구되는 기술입니다.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[19∼ 20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n20. The holiday season is a time to give thanks, reflect on the \npast year, and spend time with family and friends. However, \nif you’re not careful, it can also be a time you overspend on \nholiday purchases. People have an innate impulse to overspend, \nexperts say. They are “wired” to be consumers. The short-term \ngratification of giving gifts to loved ones can eclipse the long-\nterm focus that’s needed to be good with money. That’s where \nmany people fall short. We can overspend because our long-\nterm goals are much more abstract, and it actually requires \nus to do extra levels of cognitive processing to delay instant \ngratification. Additionally, consumers may feel ____________\n__________________ because they don’t want to appear “cheap.” \nMany companies also promote deals during the holidays that \ncan encourage people to spend more than usual.\n① a desire to work at overseas companies\n② responsible for establishing their long-term goals\n③ like limiting their spending during the holiday season\n④ the social pressure to spend more than they might like",
+   "area": "독해",
+   "why": "남들에게 구두쇠로 보이고 싶지 않다는 지문의 설명으로 보아, 소비자들은 '원하는 것 이상으로 돈을 쓰도록 사회적 압박(the social pressure to spend more than they might like)'을 느낀다는 ④번이 빈칸에 들어갈 말로 가장 적절합니다.",
+   "wrong": [
+    "① 해외 기업에서 일하고 싶은 욕구는 지문의 연휴 과소비 원인과 전혀 관련이 없습니다.",
+    "② 장기 목표를 세울 책임감은 남에게 구두쇠로 보이기 싫어 과소비하는 맥락과 어울리지 않습니다.",
+    "③ 연휴 동안 지출을 제한하고 싶어 한다는 것은 과소비를 설명하는 글의 흐름과 반대됩니다.",
+    null
+   ],
+   "key": [
+    "빈칸 추론",
+    "과소비의 원인"
+   ],
+   "summary": "연휴 기간 소비자들은 뇌의 단기적 만족 추구와 장기 목표의 모호함, 그리고 구두쇠로 보이기 싫은 사회적 압박 때문에 과소비를 하게 됩니다.",
+   "status": "ok"
+  }
+ ]
+}
