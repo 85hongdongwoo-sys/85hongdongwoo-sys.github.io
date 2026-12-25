@@ -39,7 +39,7 @@ CSS = ('<style id="hs-css">.hs-sec .note{margin-bottom:12px}.hs-sub{font-size:16
 JS = ('<script id="hs-js">(function(){document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".gx-grid .gx-c");'
       'if(!c)return;var g=c.closest(".gx-grid");var d=document.getElementById("hs-"+g.getAttribute("data-s")+"-"+c.getAttribute("data-q"));'
       'if(!d)return;d.open=true;document.querySelectorAll(".hs-hit").forEach(function(x){x.classList.remove("hs-hit")});d.classList.add("hs-hit");'
-      'setTimeout(function(){d.scrollIntoView({behavior:"smooth",block:"center"})},120)});'
+      'setTimeout(function(){d.scrollIntoView({behavior:"smooth",block:"start"})},150)},true);'
       'document.querySelectorAll(".gx-grid").forEach(function(g){g.querySelectorAll(".gx-c").forEach(function(c){'
       'if(document.getElementById("hs-"+g.getAttribute("data-s")+"-"+c.getAttribute("data-q")))c.classList.add("hs-has")})})})();</script>')
 
@@ -108,7 +108,9 @@ for fp in glob.glob(os.path.join(gdir, '*', '*.html')):
         sm = re.search(r'class="gx-p"[^>]*data-subs="([^"]*)"', s)
         subs = html.unescape(sm.group(1)).split('|') if sm else []
         sec, total = section(HS[ex], subs)
-        k = s.find('<section class="card guide">')
+        k = s.find('<details class="gxd">')  # '시험 안내 · 자주 묻는 질문' 접기 상자 밖, 바로 위에
+        if k < 0:
+            k = s.find('<section class="card guide">')
         if k < 0:
             k = s.rfind('</main>')
         s = s[:k] + sec + s[k:]
