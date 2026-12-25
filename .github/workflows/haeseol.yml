@@ -22,7 +22,13 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: |
+          set +e
+          tail -c 3000 log.txt | tr '\n' '|' | fold -w 900 | while read -r l; do echo "::warning::$l"; done
           git config user.email bot@honglife.co.kr; git config user.name honglife
-          mkdir -p out; cp overlay/data/haeseol/*.json out/ 2>/dev/null || true; cp log.txt out/
-          git checkout --orphan haeseol-out; git rm -rfq --cached . >/dev/null
-          git add -f out; git commit -qm "haeseol out"; git push -fq origin haeseol-out
+          mkdir -p /tmp/out; cp overlay/data/haeseol/*.json /tmp/out/ 2>/dev/null; cp log.txt /tmp/out/
+          git checkout -q --orphan haeseol-out || echo "::warning::checkout fail"
+          git rm -rfq --cached . >/dev/null 2>&1
+          rm -rf out; cp -r /tmp/out out
+          git add -f out && git commit -qm "haeseol out" || echo "::warning::commit fail"
+          git push -fq origin HEAD:refs/heads/haeseol-out || echo "::warning::push fail"
+          true
