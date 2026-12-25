@@ -1,0 +1,28 @@
+name: haeseol
+on:
+  workflow_dispatch:
+    inputs:
+      exam: {description: '시험 폴더', default: 'gukga9'}
+      year: {description: '연도', default: '2025'}
+      subj: {description: '과목 번호 (PDF 이름)', default: '9'}
+      key: {description: '정답', default: '34433222213412331244'}
+      name: {description: '이름', default: '2025 국가직 9급 국어'}
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: build/haeseol
+      - run: pip install -q pypdf
+      - run: python3 build/haeseol/gemini_haeseol.py "${{ inputs.exam }}" "${{ inputs.year }}" "${{ inputs.subj }}" "${{ inputs.key }}" "${{ inputs.name }}" 2>&1 | tee log.txt; true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          git config user.email bot@honglife.co.kr; git config user.name honglife
+          mkdir -p out; cp overlay/data/haeseol/*.json out/ 2>/dev/null; cp log.txt out/
+          git checkout --orphan haeseol-out; git rm -rfq --cached . >/dev/null
+          git add -f out; git commit -qm "haeseol out"; git push -fq origin haeseol-out
