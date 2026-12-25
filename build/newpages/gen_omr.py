@@ -56,6 +56,20 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 .omr-split.has-pdf #omr-panel h2{font-size:15px}
 #omr-name{font-weight:800;color:#1D4ED8}
 @media(max-width:820px){.omr-split{flex-direction:column}.omr-pdf{position:static;width:100%}.omr-canvas,.omr-pdf iframe{height:64vh}}
+/* 휴대폰: 아래 고정 OMR 띠 (2026-12-25) */
+#omr-mbar{display:none}
+@media(max-width:820px){
+.omr-split.has-pdf~#omr-mbar,body.omr-hasbar #omr-mbar{display:flex}
+#omr-mbar{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#fff;border-top:1px solid #DDE1F0;box-shadow:0 -6px 20px rgba(20,40,106,.12);padding:8px 8px calc(8px + env(safe-area-inset-bottom));align-items:center;gap:5px}
+#omr-mbar .mq{flex:none;min-width:36px;text-align:center;font-weight:600;color:#14286A;font-size:15px}
+#omr-mbar .mv{flex:none;width:34px;height:44px;border:1px solid #DDE1F0;border-radius:10px;background:#F4F5FF;color:#4F46E5;font-size:16px;padding:0}
+#omr-mbar .mc{display:flex;gap:5px;flex:1;min-width:0;justify-content:center}
+#omr-mbar .mc button{flex:1 1 0;max-width:44px;aspect-ratio:1;height:auto;min-height:36px;border-radius:50%;border:1.6px solid #C7CDE6;background:#fff;color:#4A5288;font-size:16px;font-weight:600;padding:0;font-family:inherit}
+#omr-mbar .mc button.on{background:#14286A;border-color:#14286A;color:#fff}
+#omr-mbar .mx{flex:none;height:44px;border:0;border-radius:10px;background:#EEF0FF;color:#3B3FA8;font-size:12px;line-height:1.2;padding:0 7px;max-width:52px;font-family:inherit}
+body.omr-hasbar{padding-bottom:78px}
+body.omr-hasbar #omr-panel.float{top:auto;bottom:70px;max-height:62vh}
+}
 /* 임베드 모드(기출 페이지 안에서 바로 펼침): 사이트 머리글·설명·푸터 숨기고 도구만 */
 html.omr-embed .brandbar,html.omr-embed header.top,html.omr-embed .card.guide,html.omr-embed .card.faq,html.omr-embed .card.rel,html.omr-embed footer.site{display:none!important}
 html.omr-embed main.wrap{padding:6px 8px!important;max-width:none}
@@ -97,7 +111,7 @@ function buildGrid(){N=Math.max(1,Math.min(200,parseInt($('#omr-n').value,10)||2
  $('#omr-grid').querySelectorAll('.omr-b').forEach(function(b){b.addEventListener('click',mark);});}
 function mark(e){var q=+e.currentTarget.getAttribute('data-q'),c=+e.currentTarget.getAttribute('data-c');
  ans[q-1]=(ans[q-1]===c)?0:c;
- var row=$('#orow'+q);row.querySelectorAll('.omr-b').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-c')===ans[q-1]);});}
+ var row=$('#orow'+q);row.querySelectorAll('.omr-b').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-c')===ans[q-1]);});if(window.__mbSync)__mbSync(q);}
 function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}
 function tick(){if(timeLeft<=0){stop();$('#omr-clock').classList.add('done');$('#omr-clock').textContent='종료';grade();return;}timeLeft--;$('#omr-clock').textContent=fmt(timeLeft);$('#omr-clock').classList.toggle('warn',timeLeft<=60);}
 function start(){buildGrid();var mins=parseInt($('#omr-t').value,10)||0;
@@ -149,6 +163,21 @@ $('#omr-dock').addEventListener('click',function(){setFloat(false);window.scroll
   var x=Math.max(0,Math.min(window.innerWidth-60,e.clientX-dx)),y=Math.max(0,Math.min(window.innerHeight-40,e.clientY-dy));
   panel.style.left=x+'px';panel.style.top=y+'px';});
  head.addEventListener('pointerup',function(e){drag=false;try{head.releasePointerCapture(e.pointerId);}catch(_){}});
+
+/* 휴대폰 아래 OMR 띠: 문제지를 보면서 지금 번호에 바로 마킹 (2026-12-25) */
+var mq=1,mb=document.createElement('div');mb.id='omr-mbar';document.body.appendChild(mb);
+function mbDraw(){if(mq>N)mq=N;var h='<button class="mv" type="button" data-m="-1" aria-label="이전 문항">◀</button><span class="mq">'+mq+'번</span><span class="mc">';
+ for(var c=1;c<=C;c++)h+='<button type="button" data-c="'+c+'" class="'+(ans[mq-1]===c?'on':'')+'">'+CH[c-1]+'</button>';
+ h+='</span><button class="mv" type="button" data-m="1" aria-label="다음 문항">▶</button><button class="mx" type="button" data-x="all">전체·채점</button>';mb.innerHTML=h;}
+window.__mbSync=function(q){mq=q;mbDraw();};
+mb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m){mq=Math.max(1,Math.min(N,mq+(+b.dataset.m)));mbDraw();return;}
+ if(b.dataset.c){if(ans.length!==N)buildGrid();var c=+b.dataset.c;ans[mq-1]=(ans[mq-1]===c)?0:c;var row=$('#orow'+mq);if(row)row.querySelectorAll('.omr-b').forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-c')===ans[mq-1]);});
+  if(ans[mq-1]&&mq<N)setTimeout(function(){mq++;mbDraw();},180);mbDraw();return;}
+ if(b.dataset.x==='all'){setFloat(!panel.classList.contains('float'));return;}
+ if(b.dataset.x==='grade'){setFloat(true);grade();var r=$('#omr-res');if(r)r.scrollIntoView({block:'start'});}});
+function mbOn(){var on=$('#omr-split').classList.contains('has-pdf');document.body.classList.toggle('omr-hasbar',on);if(on)mbDraw();}
+new MutationObserver(mbOn).observe($('#omr-split'),{attributes:true,attributeFilter:['class']});mbOn();
 })();
 // URL 설정값 자동 적용 + 문제지 PDF 열기
 function qp(k){try{return new URLSearchParams(location.search).get(k);}catch(e){return null;}}
