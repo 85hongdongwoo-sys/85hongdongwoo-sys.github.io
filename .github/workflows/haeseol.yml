@@ -23,6 +23,6 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: |
           git config user.email bot@honglife.co.kr; git config user.name honglife
-          mkdir -p out; cp overlay/data/haeseol/*.json out/ 2>/dev/null; cp log.txt out/
+          mkdir -p out; cp overlay/data/haeseol/*.json out/ 2>/dev/null || true; cp log.txt out/
           git checkout --orphan haeseol-out; git rm -rfq --cached . >/dev/null
           git add -f out; git commit -qm "haeseol out"; git push -fq origin haeseol-out
