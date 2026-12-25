@@ -72,9 +72,22 @@ h3{font-size:14px;font-weight:600;margin:14px 0 8px}
 .cpi{display:flex;gap:8px;align-items:center;padding:6px;border:1px solid #E1E3F2;border-radius:10px;margin:0 0 6px;color:inherit;text-decoration:none;background:#fff}.cpi img{width:58px;height:58px;object-fit:cover;border-radius:8px;flex:none;background:#f2f3f7}.cpi span{display:flex;flex-direction:column;min-width:0;font-size:12px;gap:1px}.cpi b{font-weight:500;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#1B1E3A}.cpi small{color:#4E5968}.cpi em{font-style:normal;font-weight:600;color:#1B1E3A}.cpi i{font-style:normal;color:#5B5FC7;font-size:11.5px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-</head><body>
-<div class="top"><a href="/" class="lg" title="홍라이프 도구 홈" style="text-decoration:none;color:inherit">⌂</a><b>3D 집·사무실 인테리어</b><span style="font-size:13px;color:#6B7280">33평 국민평형 (전용 84㎡ · 4베이 판상형 · 방 3 · 욕실 2 · 발코니 확장)</span><span class="sp"></span></div>
-<div class="types" id="types"></div><div class="rooms" id="rooms"></div>
+<style id="hdr2">/* 2026-12-24 위쪽 정리: 제목+공간 종류를 한 줄로, 방 칩은 가볍게 */
+.top{height:58px!important;gap:14px!important;padding:0 16px!important}
+.top .tt{display:flex;flex-direction:column;min-width:0;line-height:1.25}.top .tt b{font-size:16px;font-weight:600;white-space:nowrap}.top .tsub{font-size:12px;color:#7A7FA6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.top .types{margin-left:auto;border:0!important;padding:0!important;background:none!important;gap:2px!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.top .types::-webkit-scrollbar{display:none}
+.top .types span{border:0!important;border-radius:999px;padding:6px 12px!important;font-size:13px!important;color:#4D5480!important;cursor:pointer;flex:none}
+.top .types span.on{background:#EEF0FA;color:#2E3360!important;font-weight:600}.top .types small{display:none}
+.rooms{padding:7px 16px!important;gap:4px!important;scrollbar-width:none;background:#FAFAFE!important}.rooms::-webkit-scrollbar{display:none}
+.rooms button{border:0!important;background:transparent!important;padding:5px 11px!important;font-size:12.5px!important;color:#5A6080!important}
+.rooms button.on{background:#5B5FC7!important;color:#fff!important}
+.main{height:calc(100vh - 101px)!important}
+.rooms,.top .types{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+@media (max-width:760px) and (orientation:portrait){.top{height:auto!important;flex-wrap:wrap;padding:8px 12px 4px!important;row-gap:6px!important}.top .tsub{display:none}.top .types{order:9;width:100%;margin-left:0}.top .types span{padding:5px 10px!important;font-size:12.5px!important}.main{height:auto!important}}
+@media (max-height:520px) and (orientation:landscape){.top{height:40px!important}.top .tsub{display:none}.top .types{display:flex!important}.main{height:calc(100vh - 40px)!important}}
+</style></head><body>
+<div class="top"><a href="/" class="lg" title="홍라이프 도구 홈" style="text-decoration:none;color:#fff">⌂</a><div class="tt"><b>3D 집·사무실 인테리어</b><span class="tsub">33평 국민평형 (전용 84㎡ · 4베이 판상형 · 방 3 · 욕실 2 · 발코니 확장)</span></div><div class="types" id="types"></div></div>
+<div class="rooms" id="rooms"></div>
 <div class="main"><div id="v"><div class="vt"><span class="on" id="vt3">3D 집 전체</span><span id="vtp">평면도</span><span>1인칭 걷기</span></div><div class="mroom"><span class="on">집 전체</span><span>거실</span><span>안방</span><span>침실2</span><span>주방</span></div><div class="fab"><span>↶ 되돌리기</span><span>⌂ 처음 화면</span></div></div>
 <aside class="side" id="side"></aside></div>
 <script type="module">
@@ -356,9 +369,9 @@ function walkStep(dt){const k=KEY,f=(k.w||k.arrowup?1:0)-(k.s||k.arrowdown?1:0)-
  const sp=1.5*dt,fx=-Math.sin(yaw),fz=-Math.cos(yaw),dx=(fx*f+(-fz)*s)*sp,dz=(fz*f+fx*s)*sp;const p=cam.position;if(dx&&okAt(p.x+dx,p.z))p.x+=dx;if(dz&&okAt(p.x,p.z+dz))p.z+=dz;p.y=EYE;cam.rotation.set(pitch,yaw,0)}
 
 document.getElementById('types').innerHTML=[['home','집','33·24·18평'],['office','사무실',''],['clinic','병원·의원',''],['popup','팝업 스토어',''],['cafe','카페',''],['free','빈 공간','직접 그리기']].map(([k,n,sm])=>`<span class="${k===TYPE?'on':''}">${n}${sm?`<small>${sm}</small>`:''}</span>`).join('');
-if(TYPE==='home'&&SZ!=='one')document.querySelector('.top span[style]').textContent={'84':'33평 국민평형 (전용 84㎡ · 4베이 판상형 · 방 3 · 욕실 2 · 알파룸)','59':'24평 (전용 59㎡ · 4베이 판상형 · 방 3 · 욕실 2)','49':'18평 (전용 49㎡ · 3베이 · 방 2 · 욕실 1)'}[PK];
-if(TYPE==='home'&&SZ==='one')document.querySelector('.top span[style]').textContent='원룸 6평 (약 20㎡ · 방 340×420cm · 욕실 · 주방)';
-const FA=ROOMS.reduce((a,r)=>a+r.w*r.d,0);const GC=(GEN&&GEN.cnt)||{},nR=p=>ROOMS.filter(r=>r.k.startsWith(p)).length;if(BIZ)document.querySelector('.top span[style]').textContent={office:`사무실 ${PY}평 (${AREA}㎡ · 책상 ${GC.desks||0}개 · 회의실 ${nR('meet')})`,cafe:`카페 ${PY}평 (${AREA}㎡ · 테이블 ${GC.tables||0}개 · 좌석 ${GC.seats||0}석)`,clinic:`병원·의원 ${PY}평 (${AREA}㎡ · 진료실 ${nR('dr')} · 처치실 ${nR('trt')})`,popup:`팝업 스토어 ${PY}평 (${AREA}㎡ · 진열대 ${GC.tables||0} · 피팅룸 ${nR('fit')})`}[TYPE];else if(TYPE!=='home')document.querySelector('.top span[style]').textContent={office:'사무실 30평 (99㎡ · 9명 자리 · 회의실 1)',popup:'팝업 스토어 18평 (60㎡ · 진열대 3 · 피팅룸)',clinic:'병원·의원 31평 (102㎡ · 진료실 2 · 처치실 · 검사실)',cafe:'카페 23평 (75㎡ · 좌석 17석 · 바 · 주방)',free:`빈 공간 ${P2(FA)}평 (${FA.toFixed(1)}㎡ · 방 ${ROOMS.length}칸)`}[TYPE]||'';
+if(TYPE==='home'&&SZ!=='one')document.querySelector('.top .tsub').textContent={'84':'33평 국민평형 (전용 84㎡ · 4베이 판상형 · 방 3 · 욕실 2 · 알파룸)','59':'24평 (전용 59㎡ · 4베이 판상형 · 방 3 · 욕실 2)','49':'18평 (전용 49㎡ · 3베이 · 방 2 · 욕실 1)'}[PK];
+if(TYPE==='home'&&SZ==='one')document.querySelector('.top .tsub').textContent='원룸 6평 (약 20㎡ · 방 340×420cm · 욕실 · 주방)';
+const FA=ROOMS.reduce((a,r)=>a+r.w*r.d,0);const GC=(GEN&&GEN.cnt)||{},nR=p=>ROOMS.filter(r=>r.k.startsWith(p)).length;if(BIZ)document.querySelector('.top .tsub').textContent={office:`사무실 ${PY}평 (${AREA}㎡ · 책상 ${GC.desks||0}개 · 회의실 ${nR('meet')})`,cafe:`카페 ${PY}평 (${AREA}㎡ · 테이블 ${GC.tables||0}개 · 좌석 ${GC.seats||0}석)`,clinic:`병원·의원 ${PY}평 (${AREA}㎡ · 진료실 ${nR('dr')} · 처치실 ${nR('trt')})`,popup:`팝업 스토어 ${PY}평 (${AREA}㎡ · 진열대 ${GC.tables||0} · 피팅룸 ${nR('fit')})`}[TYPE];else if(TYPE!=='home')document.querySelector('.top .tsub').textContent={office:'사무실 30평 (99㎡ · 9명 자리 · 회의실 1)',popup:'팝업 스토어 18평 (60㎡ · 진열대 3 · 피팅룸)',clinic:'병원·의원 31평 (102㎡ · 진료실 2 · 처치실 · 검사실)',cafe:'카페 23평 (75㎡ · 좌석 17석 · 바 · 주방)',free:`빈 공간 ${P2(FA)}평 (${FA.toFixed(1)}㎡ · 방 ${ROOMS.length}칸)`}[TYPE]||'';
 const ALLN=TYPE==='home'&&SZ==='one'?'원룸 전체':TYPE==='home'?'집 전체':{office:'사무실 전체',popup:'매장 전체',clinic:'의원 전체',cafe:'카페 전체',free:'공간 전체'}[TYPE];document.getElementById('vt3').textContent=TYPE==='home'?'3D 집 전체':'3D 전체';
 /* 위 방 단추 */
 const rb=document.getElementById('rooms');[['',ALLN]].concat(ROOMS.filter(r=>!r.nol).map(r=>[r.k,r.n])).forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;if(k===FOCUS)b.className='on';b.onclick=()=>go({room:k});rb.appendChild(b)});
