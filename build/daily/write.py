@@ -27,6 +27,15 @@ CATS = {
 }
 
 
+# 분야와 상관있는 사건만 (제목에 이 말이 하나는 있어야) + 사고·범죄·참사 뉴스는 쓰지 않음 (2026-12-26)
+REL = {'ipsi': r'시험|공무원|자격|수능|입시|임용|채용|합격|기출|모의고사|대입|원서', 'office': r'한글|HWP|PDF|엑셀|워드|문서|오피스|파일|전자문서|스캔',
+       'design': r'디자인|폰트|서체|글꼴|캔바|포토샵|일러스트|색상|로고', 'living': r'건강|보험|지원금|바우처|요금|병원|약|생활|복지|신청|난방|전기',
+       'invest': r'대출|금리|청약|전세|주식|부동산|세금|ISA|주택|아파트|투자', 'cartrip': r'자동차|차량|운전|고속도로|통행료|항공|여행|교통|전기차|비자|공항',
+       'learn': r'교육|학습|학생|초등|중학|공부|교과|학교|방학|문해력', 'aidev': r'AI|인공지능|윈도우|업데이트|보안|해킹|개발|앱|챗GPT|클로드|제미나이|PC',
+       'fun': r'게임|운세|띠|심리테스트|퍼즐|보드게임|테스트|타로'}
+BAN = r'사망|숨져|숨진|살인|살해|화재|참사|사고|폭행|성범죄|자살|추락|실종|흉기|구속|체포'
+
+
 def get(url, timeout=25):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
 
@@ -198,6 +207,7 @@ def one(cat):
     groups = []
     for it in items:
         if any(same(it['t'], p) for p in prev): continue
+        if not re.search(REL[cat], it['t'], re.I) or re.search(BAN, it['t']): continue
         for g in groups:
             if same(it['t'], g[0]['t']): g.append(it); break
         else: groups.append([it])
