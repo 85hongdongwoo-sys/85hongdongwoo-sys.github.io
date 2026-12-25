@@ -30,6 +30,7 @@ APPS = [
     ('/text/lotto.html', '로또 번호', '🎱', '#FFF9DB'),
     ('/text/char-count.html', '글자 수', '🔤', '#EEF4FF'),
     ('/text/random-pick.html', '추첨', '🎲', '#F3F0FF'),
+    ('/text/fair-draw.html', '콕추첨', '🎟️', '#EEF0FF'),
     ('/life/tally-counter.html', '카운터', '🔢', '#EEF4FF'),
     ('/calendar/world-clock.html', '세계 시계', '🌏', '#EEF4FF'),
     ('/image/paint.html', '그림판', '🎨', '#F3F0FF'),

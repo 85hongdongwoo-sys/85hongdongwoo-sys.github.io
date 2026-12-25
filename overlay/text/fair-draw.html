@@ -99,7 +99,7 @@ html body .h2hero .h2f.h2f::before{display:none!important}html body .h2hero .h2f
 <header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/text/">텍스트</a> › 댓글 추첨기</p>
 <p class="kc-brand"><img src="/assets/art/icons/text__fair-draw.svg" width="30" height="30" alt="">콕추첨</p>
 <h1><b>댓글 추첨기</b> · 인스타·유튜브 댓글 당첨자 공정하게 뽑기</h1><p class="lead">인스타·유튜브·네이버 카페 댓글을 통째로 붙여넣으면 아이디만 골라 중복을 지우고, 친구 태그·단어 조건으로 걸러 공정하게 당첨자를 뽑아요. 결과 이미지와 검증 파일, 라이브 추첨 연출까지 로그인 없이 무료예요.</p></header>
-<div class="kc">
+<div class="kc" id="tool">
 <div class="kc-g" id="app" data-tool>
 <section class="kc-p" aria-label="응모 받기"><h2 class="kc-h">① 응모 받기 <small>댓글을 통째로 붙여넣어도 돼요</small></h2>
 <div class="kc-tb" id="kcTabs" role="tablist"><button type="button" role="tab" data-t="paste" aria-selected="true">댓글 붙여넣기</button><button type="button" role="tab" data-t="list" aria-selected="false">명단 직접 쓰기</button><button type="button" role="tab" data-t="csv" aria-selected="false">엑셀·CSV</button></div>
@@ -239,7 +239,7 @@ $('#kcGo').onclick=go;$('#kcImg').onclick=saveImg;$('#kcFile').onclick=saveFile;
 $$('#kcRtabs button').forEach(function(b){b.onclick=function(){$$('#kcRtabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});$('#kcPaneR').hidden=b.dataset.t!=='r';$('#kcPaneV').hidden=b.dataset.t!=='v'}});
 $('#kcDrop').onclick=function(){$('#kcVfile').click()};$('#kcVfile').onchange=function(){var f=this.files[0];if(f)f.text().then(function(t){try{verify(JSON.parse(t))}catch(e){verify(null)}})};
 $('#kcDrop').addEventListener('dragover',function(e){e.preventDefault()});$('#kcDrop').addEventListener('drop',function(e){e.preventDefault();var f=e.dataTransfer.files[0];if(f)f.text().then(function(t){try{verify(JSON.parse(t))}catch(x){verify(null)}})});
-(function fh(n){var f=document.querySelector('.h2hero .h2f');if(f){[].forEach.call(f.querySelectorAll('.shot,h3,p,.pl,.ft,.ar'),function(e){e.remove()})}if(n<20)setTimeout(function(){fh(n+1)},250)})(0);
+(function fh(n){var hb=document.querySelector('.h2bar');if(hb){var hi=hb.querySelector('img'),hn=hb.querySelector('b');if(hi)hi.src='/assets/art/icons/text__fair-draw.svg';if(hn)hn.textContent='콕추첨'}var f=document.querySelector('.h2hero .h2f');if(f){[].forEach.call(f.querySelectorAll('.shot,h3,p,.pl,.ft,.ar'),function(e){e.remove()})}if(n<20)setTimeout(function(){fh(n+1)},250)})(0);
 $('#kcSeed').value='';$('#kcSeed').placeholder='예: '+nowSeed()+' 라이브';chips();
 })();</script>
 </body>
