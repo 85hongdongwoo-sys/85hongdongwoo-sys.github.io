@@ -34,7 +34,7 @@ CSS = ('<style id="hs-css">.hs-sec .note{margin-bottom:12px}.hs-sub{font-size:16
        '.hs-q[open]>summary{border-bottom:1px dashed #DADDF0}.hs-b{padding:10px 14px 14px;line-height:1.7;overflow-wrap:anywhere}'
        '.hs-b p{margin:0 0 8px}.hs-b ul{margin:0 0 8px;padding-left:18px}.hs-b li{margin:3px 0}'
        '.hs-k{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hs-k span{font-size:12px;background:#EEF0FF;color:#3F4499;border-radius:999px;padding:2px 9px}'
-       '.hs-q.hs-hit{outline:2px solid #4A4FB8}.gx-c.hs-has b:after{content:"·해설";font-size:10px;font-weight:400;color:#4A4FB8;margin-left:2px}</style>')
+       '.hs-g{display:block;width:100%;max-width:420px;height:auto;margin:4px auto 10px;background:#F7F8FF;border-radius:8px}.hs-gt{font-size:12px;fill:#3F4499;paint-order:stroke;stroke:#F7F8FF;stroke-width:3px;stroke-linejoin:round}.hs-st{margin:0 0 8px;padding-left:20px}.hs-st li{margin:4px 0}.hs-q.hs-hit{outline:2px solid #4A4FB8}.gx-c.hs-has b:after{content:"·해설";font-size:10px;font-weight:400;color:#4A4FB8;margin-left:2px}</style>')
 
 JS = ('<script id="hs-js">(function(){document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".gx-grid .gx-c");'
       'if(!c)return;var g=c.closest(".gx-grid");var d=document.getElementById("hs-"+g.getAttribute("data-s")+"-"+c.getAttribute("data-q"));'
@@ -42,6 +42,99 @@ JS = ('<script id="hs-js">(function(){document.addEventListener("click",function
       'setTimeout(function(){d.scrollIntoView({behavior:"smooth",block:"start"})},150)},true);'
       'document.querySelectorAll(".gx-grid").forEach(function(g){g.querySelectorAll(".gx-c").forEach(function(c){'
       'if(document.getElementById("hs-"+g.getAttribute("data-s")+"-"+c.getAttribute("data-q")))c.classList.add("hs-has")})})})();</script>')
+
+
+import math
+_SAFE = {k: getattr(math, k) for k in ('sin', 'cos', 'tan', 'exp', 'log', 'sqrt', 'pi', 'e', 'log2', 'log10', 'fabs', 'floor', 'ceil')}
+_SAFE.update(abs=abs, max=max, min=min, float=float, pow=pow, round=round)
+
+
+def _f(expr):
+    code = compile(str(expr), '<g>', 'eval')
+    for n in code.co_names:
+        if n not in _SAFE and n != 'x':
+            raise ValueError(n)
+    return lambda x: eval(code, {'__builtins__': {}}, dict(_SAFE, x=x))
+
+
+def graph_svg(g):
+    """해설 그래프 — 기출 페이지 색(남색·보라) 그대로, 휴대폰 폭에 맞게 viewBox"""
+    try:
+        W, H, P = 340, 230, 22
+        x0, x1, y0, y1 = float(g['xmin']), float(g['xmax']), float(g['ymin']), float(g['ymax'])
+        sx = lambda x: P + (x - x0) / (x1 - x0) * (W - 2 * P)
+        sy = lambda y: H - P - (y - y0) / (y1 - y0) * (H - 2 * P)
+        o = ['<svg class="hs-g" viewBox="0 0 %d %d" role="img" aria-label="해설 그래프">' % (W, H)]
+        boxes = []
+
+        def lab(x, y, txt, anchor, fill='#3F4499'):
+            w = sum(12 if ord(ch) > 0x2000 else 6.6 for ch in txt)
+            for dy in (0, 16, -16, 30, -30, 44):
+                yy = min(max(y + dy, 14), H - 4)
+                x0b = x - (w if anchor == 'end' else 0); b = (x0b, yy - 12, x0b + w, yy + 2)
+                if all(b[2] < q[0] or b[0] > q[2] or b[3] < q[1] or b[1] > q[3] for q in boxes):
+                    break
+            boxes.append(b)
+            o.append('<text x="%.1f" y="%.1f" class="hs-gt" fill="%s" text-anchor="%s">%s</text>' % (x, yy, fill, anchor, E(txt)))
+        if y0 < 0 < y1: o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#B9BDD8"/>' % (P, sy(0), W - P, sy(0)))
+        if x0 < 0 < x1: o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#B9BDD8"/>' % (sx(0), P, sx(0), H - P))
+        o.append('<text x="%d" y="%.1f" class="hs-gt">x</text>' % (W - P + 4, (sy(0) if y0 < 0 < y1 else H - P) + 4))
+        sh = g.get('shade')
+        if sh:
+            ft, fb = _f(sh['top']), _f(sh['bottom']); a, b = float(sh['a']), float(sh['b'])
+            xs = [a + (b - a) * i / 80 for i in range(81)]
+            pts = ['%.1f,%.1f' % (sx(x), sy(ft(x))) for x in xs] + ['%.1f,%.1f' % (sx(x), sy(fb(x))) for x in reversed(xs)]
+            o.append('<polygon points="%s" fill="#4A4FB8" fill-opacity=".15"/>' % ' '.join(pts))
+        cols = ['#4A4FB8', '#B4234A', '#1F8A70']
+        for i, c in enumerate(g.get('curves') or []):
+            f = _f(c['expr']); seg = []; segs = []
+            for k in range(401):
+                x = x0 + (x1 - x0) * k / 400
+                try:
+                    y = f(x)
+                    if isinstance(y, complex) or y != y or abs(y) > 1e6: raise ValueError
+                    if y0 - (y1 - y0) <= y <= y1 + (y1 - y0): seg.append('%.1f,%.1f' % (sx(x), sy(max(min(y, y1 + (y1 - y0) * .2), y0 - (y1 - y0) * .2))))
+                    else: raise ValueError
+                except Exception:
+                    if len(seg) > 1: segs.append(seg)
+                    seg = []
+            if len(seg) > 1: segs.append(seg)
+            for sg in segs:
+                o.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="2.4"/>' % (' '.join(sg), cols[i % 3]))
+            if c.get('label') and segs:
+                lx, ly = segs[-1][-1].split(',')
+                lab(min(float(lx), W - 4), max(float(ly) - 6, 12), pm(c['label']), 'end', cols[i % 3])
+        for sg in g.get('segments') or []:
+            o.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#7F77DD" stroke-dasharray="4 3"/>' % (sx(sg['x1']), sy(sg['y1']), sx(sg['x2']), sy(sg['y2'])))
+        for pt in g.get('points') or []:
+            X, Y = sx(float(pt['x'])), sy(float(pt['y']))
+            o.append('<circle cx="%.1f" cy="%.1f" r="4.5" fill="#B4234A"/>' % (X, Y))
+            if pt.get('label'):
+                lab(X + (7 if X < W / 2 else -7), Y - 8, pm(pt['label']), 'start' if X < W / 2 else 'end')
+        o.append('</svg>')
+        return ''.join(o)
+    except Exception as ex:
+        print('graph fail', str(ex)[:80])
+        return ''
+
+
+_SUP = str.maketrans('0123456789-n+xatkmb/', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿ⁺ˣᵃᵗᵏᵐᵇᐟ')
+
+
+def pm(t):
+    """수식 보통 글자 → 읽기 쉬운 표기 (x^2 → x², sqrt(3) → √3, <= → ≤)"""
+    t = str(t or '')
+    t = re.sub(r'\^\(([-+0-9nxatkmb/]{1,6})\)', lambda m: m.group(1).translate(_SUP), t)
+    t = re.sub(r'\^([-+]?(?:[0-9]{1,3}|[nxatkmb])(?![a-z]))', lambda m: m.group(1).translate(_SUP), t)
+    t = re.sub(r'sqrt\(([^()]{1,12})\)', lambda m: '√' + (m.group(1) if re.fullmatch(r'[0-9a-z]+', m.group(1)) else '(' + m.group(1) + ')'), t)
+    t = re.sub(r'sqrt([0-9]+)', r'√\1', t)
+    t = re.sub(r'log_([0-9]+)', lambda m: 'log' + m.group(1).translate(str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')), t)
+    t = t.replace('<=', '≤').replace('>=', '≥').replace('!=', '≠').replace('**', '^')
+    return t
+
+
+def ans_txt(a):
+    return NUM[a - 1] if 1 <= a <= 5 else str(a)
 
 
 def wrong_list(x, ans):
@@ -70,7 +163,7 @@ def section(lst, subs):
     parts = []
     total = 0
     for d in lst:
-        sname = d['name'].split()[-1]
+        sname = d.get('sname') or d['name'].split()[-1]
         si = subs.index(sname) if sname in subs else -1
         ok = [x for x in d['items'] if x.get('status') == 'ok']
         total += len(ok)
@@ -80,13 +173,16 @@ def section(lst, subs):
                 continue
             a = int(x['answer'])
             qid = ' id="hs-%d-%d"' % (si, x['n']) if si >= 0 else ''
-            w = ''.join('<li><b>%s</b> %s</li>' % (NUM[m - 1], E(t)) for m, t in wrong_list(x, a) if m <= 5)
+            w = ''.join('<li><b>%s</b> %s</li>' % (NUM[m - 1], E(t)) for m, t in wrong_list(x, a) if m <= 5) if a <= 5 else ''
+            stp = ''.join('<li>%s</li>' % E(pm(re.sub(r'^\s*\d+\s*단계[:.)]?\s*', '', t))) for t in (x.get('steps') or []))
+            gs = graph_svg(x['graph']) if x.get('graph') else ''
             keys = ''.join('<span>%s</span>' % E(k) for k in (x.get('key') or [])[:4])
-            summ = ('<p><b>한 줄 정리</b> %s</p>' % E(x['summary'])) if x.get('summary') else ''
+            summ = ('<p><b>한 줄 정리</b> %s</p>' % E(pm(x['summary']))) if x.get('summary') else ''
             parts.append('<details class="hs-q"%s><summary><b>%d번</b><span class="hs-a">정답 %s</span>%s</summary><div class="hs-b">'
-                         '<p><b>정답 %s인 이유</b> %s</p>%s%s%s</div></details>' % (
-                qid, x['n'], NUM[a - 1], ('<span class="hs-ar">%s</span>' % E(x['area'])) if x.get('area') else '',
-                NUM[a - 1], E(x.get('why') or ''), ('<p><b>다른 선택지</b></p><ul>%s</ul>' % w) if w else '', summ,
+                         '%s%s<p><b>정답 %s인 이유</b> %s</p>%s%s%s</div></details>' % (
+                qid, x['n'], ans_txt(a), ('<span class="hs-ar">%s</span>' % E(x['area'])) if x.get('area') else '',
+                gs, ('<p><b>풀이</b></p><ol class="hs-st">%s</ol>' % stp) if stp else '',
+                ans_txt(a), E(pm(x.get('why'))), ('<p><b>다른 선택지</b></p><ul>%s</ul>' % w) if w else '', summ,
                 ('<div class="hs-k">%s</div>' % keys) if keys else ''))
     head = ('<section class="card guide hs-sec" id="haeseol"><h2>문항별 해설</h2>'
             '<p class="note">위 <b>문항 지도</b>에서 번호를 누르면 그 문항 해설이 바로 펼쳐져요. 해설은 AI가 정답을 모르는 상태로 먼저 풀어 '
