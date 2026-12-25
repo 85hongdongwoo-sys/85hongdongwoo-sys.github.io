@@ -22,26 +22,33 @@ def pick_model():
         return want
     r = json.loads(urllib.request.urlopen(G + 'models?pageSize=200&key=' + KEY, timeout=60).read())
     ms = [m['name'].split('/')[-1] for m in r.get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
-    bad = ('image', 'tts', 'live', 'audio', 'embed', 'exp', 'robot', 'computer', 'learnlm', 'nano', 'lite')
+    bad = ('image', 'tts', 'live', 'audio', 'embed', 'exp', 'robot', 'computer', 'learnlm', 'nano')
     ok = [m for m in ms if 'flash' in m and not any(x in m for x in bad)]
-    ok.sort(key=lambda m: float((re.findall(r'(\d+(?:\.\d+)?)', m) or ['0'])[0]), reverse=True)
+    ok.sort(key=lambda m: ('lite' in m, -float((re.findall(r'(\d+(?:\.\d+)?)', m) or ['0'])[0])))
     print('models', ok)
+    MODELS[:] = ok[:6]
     return ok[0]
+
+
+MODELS = []
 
 
 def ask(model, system, user):
     body = json.dumps({'systemInstruction': {'parts': [{'text': system}]},
                        'contents': [{'role': 'user', 'parts': [{'text': user}]}],
                        'generationConfig': {'temperature': 0.2, 'maxOutputTokens': 16000, 'responseMimeType': 'application/json'}}).encode()
-    for t in range(6):
+    model = MODELS[0] if MODELS else model
+    for t in range(10):
         try:
             req = urllib.request.Request(G + 'models/' + model + ':generateContent?key=' + KEY, body, {'Content-Type': 'application/json'})
             r = json.loads(urllib.request.urlopen(req, timeout=300).read())
             txt = ''.join(p.get('text', '') for p in r['candidates'][0]['content'].get('parts', []))
             return json.loads(txt[txt.find('['):txt.rfind(']') + 1] if txt.strip().startswith('[') else txt)
         except urllib.error.HTTPError as e:
-            print('  HTTP', e.code, e.read().decode()[:200]);
-            time.sleep(30 * (t + 1))
+            print('  HTTP', e.code, model, e.read().decode()[:120])
+            if e.code == 429 and len(MODELS) > 1:
+                MODELS.pop(0); model = MODELS[0]; print('  → 다음 모델', model); time.sleep(5); continue
+            time.sleep(30 * (t % 4 + 1))
         except Exception as e:
             print('  err', str(e)[:200]); time.sleep(15)
     return None
@@ -102,7 +109,7 @@ def main():
             except Exception: pass
         time.sleep(8)
     out = {'exam': exam, 'year': year, 'subj': subj, 'name': name, 'model': model, 'made': time.strftime('%Y-%m-%d'),
-           'agree': len(agree), 'items': []}
+           'agree': len(agree), 'used': MODELS[:1], 'items': []}
     for i in range(1, n + 1):
         d = {'n': i, 'answer': int(answers[i - 1]), 'ai_pick': picks.get(i), 'text': items[i - 1]}
         if i in exp: d.update({k: exp[i].get(k) for k in ('area', 'why', 'wrong', 'key', 'summary')}); d['status'] = 'ok'
