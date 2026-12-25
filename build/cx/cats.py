@@ -88,7 +88,7 @@ COMMON = [('공지', '/support.html#c=공지', 0), ('질문', '/support.html#c=�
 GAMES = ['/life/balance-game.html', '/life/bingo.html', '/life/block-puzzle.html', '/life/charades.html', '/life/chess.html', '/life/chess-clock.html',
          '/life/color-test.html', '/life/cube-timer.html', '/life/dice.html', '/life/dungeon-map.html', '/life/jigsaw.html', '/life/liar-game.html',
          '/life/maze.html', '/life/merge-2048.html', '/life/minesweeper.html', '/life/number-memory.html', '/life/omok.html', '/life/janggi.html', '/life/snake.html',
-         '/life/sudoku.html', '/life/word-search.html', '/life/lunch-menu.html', '/text/ladder.html', '/text/roulette.html', '/text/random-pick.html',
+         '/life/sudoku.html', '/life/word-search.html', '/life/lunch-menu.html', '/text/ladder.html', '/text/roulette.html', '/text/random-pick.html', '/text/fair-draw.html',
          '/text/lotto.html', '/dev/reaction-time.html', '/dev/cps-test.html']
 CARTRIP = ['/life/route-navi.html', '/life/travel-checklist.html', '/sheet/travel-itinerary.html', '/sheet/trip-settle.html', '/sheet/fuel-log.html',
            '/sheet/vehicle-log.html', '/sheet/car-maintenance.html', '/life/entry-card-helper.html', '/life/golden-hour.html', '/life/gpx-viewer.html', '/calendar/world-clock.html']
@@ -201,7 +201,7 @@ FUN = {
     'intro': '심리 테스트·운세·게임은 재미로 즐겨요. 테스트 결과는 진단이 아니고, 운세는 예언이 아니에요.',
     'q': '예: MBTI, 번아웃, 일주, 빙고',
     'dirs': {'test': '심리 테스트', 'game': '게임 계산기', 'games': '게임'},
-    'extra': [(u, '모임 놀이' if any(k in u for k in ('bingo', 'charades', 'liar', 'balance', 'ladder', 'roulette', 'random-pick', 'dice', 'lunch', 'lotto')) else '게임') for u in GAMES],
+    'extra': [(u, '모임 놀이' if any(k in u for k in ('bingo', 'charades', 'liar', 'balance', 'ladder', 'roulette', 'random-pick', 'fair-draw', 'dice', 'lunch', 'lotto')) else '게임') for u in GAMES],
     'subdirs': {'saju/ilju': '사주·운세'},
     'filters': ['심리 테스트', '사주·운세', '게임', '모임 놀이', '게임 계산기'],
     'bundles': [('송년회 놀이', ['/life/bingo.html', '/life/charades.html', '/life/liar-game.html', '/text/ladder.html'])],

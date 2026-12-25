@@ -16,7 +16,7 @@ patch_site.py MOVED 등록(목록·검색·사이트맵), PC·휴대폰 잘림 �
 - [ ] 속담 뜻 찾기 — 많이 쓰는 속담 300개 뜻·비슷한 말 검색 + 빈칸 퀴즈 (/study/proverb.html)
 - [ ] 이상형 월드컵 만들기 — 사진·글자 16/32강 직접 만들기, 링크로 공유(해시), 결과 카드 저장 (/life/worldcup-maker.html)
 - [ ] 커미션 가격표 만들기 — 그림·영상 외주 단가표 이미지 + 플랫폼 수수료·원천세 3.3% 실수령 계산 (/design/commission-price.html)
-- [ ] 공정 추첨기 — 응모 명단 + 공개 시드로 누구나 같은 결과 재현·검증, 결과 기록 이미지 (/text/fair-draw.html)
+- [x] 공정 추첨기 — 2026-12-25 완료 "콕추첨" https://honglife.co.kr/text/fair-draw.html (검은망고 HMAC Picker 분석: 댓글 붙여넣기·거르기·결과 이미지·검증 탭·라이브 연출)
 - [ ] 취미 찾기 테스트 — 12문항 → 나에게 맞는 취미 5개 + 시작 비용·준비물 (/test/hobby-finder.html)
 ## 2일차
 - [ ] 바른 자세 알림 — 카메라로 기준 자세 저장, 고개가 내려가면 알림(기기 안에서만) (/life/posture-alert.html)

@@ -381,3 +381,24 @@ for rel in ['ipsi/omr.html', 'ipsi/jagyeok-gichul.html', 'ipsi/gong9.html', 'ips
     open(p, 'w', encoding='utf-8').write(s)
     print('sobang link +', rel)
 
+
+# 콕추첨(댓글 추첨기) 연결 (2026-12-25): 뽑기·사다리·룰렛·로또 유입 페이지에서
+KC = ('/text/fair-draw.html', '댓글 추첨기 (콕추첨)', '인스타·유튜브 댓글 붙여넣고 당첨자 공정하게 뽑기 · 결과 이미지·검증 파일')
+for rel in ['text/random-pick.html', 'text/ladder.html', 'text/roulette.html', 'text/lotto.html', 'text/dedupe-lines.html']:
+    p = os.path.join(root, rel)
+    if not os.path.exists(p):
+        print('fairdraw link: missing', rel); continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="hl-fairdraw"' in s or ('href="%s"' % KC[0]) in s:
+        continue
+    block = '<section class="card rel" id="hl-fairdraw"><h2>댓글 이벤트 당첨자를 뽑는다면</h2><ul><li><a href="%s"><b>%s</b><span>%s</span></a></li></ul></section>' % KC
+    i = s.find('<section class="card rel"')
+    if i < 0:
+        i = s.rfind('</main>')
+    if i < 0:
+        i = s.find('<footer')
+    if i < 0:
+        print('fairdraw link: no anchor', rel); continue
+    s = s[:i] + block + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print('fairdraw link +', rel)

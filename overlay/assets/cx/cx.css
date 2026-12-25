@@ -422,3 +422,12 @@ html a[href="/pdf/jpg-to-pdf.html"] .lg{background:url(/assets/art/icons/pdf__jp
 html a[href="/pdf/pdf-to-jpg.html"] .lg{background:url(/assets/art/icons/pdf__pdf-to-jpg.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/pdf-to-jpg.html"] .lg>*{opacity:0!important}
 html a[href="/pdf/pdf-to-word.html"] .lg{background:url(/assets/art/icons/pdf__pdf-to-word.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/pdf-to-word.html"] .lg>*{opacity:0!important}
 html a[href="/pdf/hwp-viewer.html"] .lg{background:url(/assets/art/icons/pdf__hwp-viewer.svg?v=1) center/100% no-repeat!important;border-radius:22%!important}html a[href="/pdf/hwp-viewer.html"] .lg>*{opacity:0!important}
+
+/* 2026-12-25 콕추첨 카드 (플로우 실사) */
+html.h2hub #cxl>a.cx-i.hasth[href="/text/fair-draw.html"] .th{background:#111 url(/assets/art/tools/fairdraw-card.webp?v=1) 0 50%/auto 100% no-repeat!important;position:relative}
+html.h2hub #cxl>a.cx-i.hasth[href="/text/fair-draw.html"] .th .cv,html.h2hub #cxl>a.cx-i.hasth[href="/text/fair-draw.html"] .lg.cvlg{display:none!important}
+html.h2hub #cxl>a.cx-i.hasth[href="/text/fair-draw.html"] .th::after,html.h2hub .h2top .h2f[href="/text/fair-draw.html"]::after{content:"";display:block!important;position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:url(/assets/art/icons/text__fair-draw.svg?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+html.h2hub .h2top .h2f[href="/text/fair-draw.html"]{background:#111 url(/assets/art/tools/fairdraw-card.webp?v=1) 50% 0%/cover no-repeat!important}
+html.h2hub .h2top .h2f[href="/text/fair-draw.html"]::before{display:none!important}
+html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .shot,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] h3,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] p,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .bi,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .pl,html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .ft span{display:none!important}
+html.h2hub .h2top .h2f[href="/text/fair-draw.html"] .dt{right:24px!important;top:22px!important}
