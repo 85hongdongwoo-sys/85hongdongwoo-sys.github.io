@@ -49,7 +49,7 @@ def ask(model, system, user):
 
 def pdf_text(path):
     from pypdf import PdfReader
-    raw = urllib.request.urlopen(SITE + path, timeout=60).read()
+    raw = urllib.request.urlopen(urllib.request.Request(SITE + path, headers={'User-Agent': 'Mozilla/5.0 (honglife-haeseol)'}), timeout=60).read()
     pages = [p.extract_text() or '' for p in PdfReader(io.BytesIO(raw)).pages]
     return '\n'.join(re.sub(r'(?m)^.*책형\s*\d+\s*쪽.*$', '', t) for t in pages)
 
