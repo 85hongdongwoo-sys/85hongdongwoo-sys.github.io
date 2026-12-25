@@ -4,7 +4,7 @@ import json, os, time, urllib.request
 D = os.path.dirname(os.path.abspath(__file__))
 TOKEN = os.environ['GITHUB_TOKEN']
 URL = 'https://models.github.ai/inference/chat/completions'
-PREF = os.environ.get('MODELS', 'openai/gpt-4.1-mini,meta/llama-3.3-70b-instruct,openai/gpt-4o-mini').split(',')
+PREF = os.environ.get('MODELS', 'none').split(',')
 C = ['①', '②', '③', '④']
 
 def call(model, system, user):
