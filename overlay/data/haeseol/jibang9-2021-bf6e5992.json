@@ -1,0 +1,412 @@
+{
+ "exam": "jibang9",
+ "year": "2021",
+ "subj": "bf6e5992",
+ "name": "2021 지방직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-25",
+ "agree": 20,
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 1. 밑줄친부분의의미와가장가까운것은?\nFormanycompulsivebuyers,theactofpurchasing,rather\nthanwhattheybuy,is whatleadsto gratification.\n① liveliness ② confidence\n③ tranquility ④ satisfaction",
+   "area": "어휘",
+   "why": "gratification은 '만족감, 희열'이라는 뜻이라 satisfaction과 가장 가까워요. 강박적 구매자는 물건보다 사는 행위 자체에서 만족을 얻는다는 문맥이에요.",
+   "wrong": [
+    "① liveliness는 '활기'예요.",
+    "② confidence는 '자신감'이에요.",
+    "③ tranquility는 '평온'이에요."
+   ],
+   "key": [
+    "gratification",
+    "satisfaction",
+    "동의어"
+   ],
+   "summary": "gratification은 satisfaction(만족)이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 2. Globalizationleadsmorecountriesto opentheirmarkets,\nallowingthem to trade goods and servicesfreely at\na lowercostwithgreater___________.\n① extinction ② depression\n③ efficiency ④ caution",
+   "area": "어휘",
+   "why": "세계화로 시장이 열리면 상품과 서비스를 더 낮은 비용으로 자유롭게, 더 큰 효율성으로 거래할 수 있어요. 그래서 efficiency가 알맞아요.",
+   "wrong": [
+    "① extinction(멸종)은 문맥과 맞지 않아요.",
+    "② depression(불황)은 긍정적 흐름과 반대예요.",
+    "④ caution(신중함)은 자유로운 거래와 어울리지 않아요."
+   ],
+   "key": [
+    "globalization",
+    "efficiency",
+    "문맥 추론"
+   ],
+   "summary": "시장 개방은 더 효율적인 거래로 이어져요.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 3. We’refamiliarwiththecostsofburnout:Energy,motivation,\nproductivity,engagement,andcommitmentcanalltakea\nhit,at workandat home.Andmanyof the___________\narefairlyintuitive:Regularlyunplug.Reduceunnecessary\nmeetings.Exercise.Schedulesmallbreaksduringtheday.\nTakevacationsevenif youthinkyoucan’taffordto be\nawayfromwork,becauseyoucan’taffordnottobeaway\nnowandthen.\n① fixes ② damages\n③ prizes ④ complications",
+   "area": "어휘",
+   "why": "빈칸 뒤에 플러그 뽑기, 회의 줄이기, 운동, 휴식 같은 번아웃 해결책이 나열돼요. 그래서 '해결책'을 뜻하는 fixes가 알맞아요.",
+   "wrong": [
+    "② damages(피해)는 앞 문장의 비용 이야기와 겹치고 뒤 내용과 맞지 않아요.",
+    "③ prizes(상)는 문맥과 관계없어요.",
+    "④ complications(합병증·복잡한 문제)은 해결책 나열과 맞지 않아요."
+   ],
+   "key": [
+    "burnout",
+    "fixes",
+    "해결책"
+   ],
+   "summary": "뒤에 이어지는 내용은 번아웃 해결책(fixes)이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 4. Thegovernmentisseekingwaystosoothesalariedworkers\novertheirincreasedtaxburdensarisingfroma newtax\nsettlementsystem.Duringhismeetingwiththepresidential\naides last Monday,the President_____________those\npresentto openup morecommunicationchannelswith\nthepublic.\n① fellon ② calledfor\n③ pickedup ④ turneddown",
+   "area": "어휘",
+   "why": "대통령이 참석자들에게 국민과의 소통 창구를 더 열라고 '요구했다'는 문맥이라 called for가 알맞아요.",
+   "wrong": [
+    "① fell on은 '~에 떨어지다, (날짜가) ~이다'예요.",
+    "③ picked up은 '집어 들다, 태우러 가다'예요.",
+    "④ turned down은 '거절하다'라서 반대예요."
+   ],
+   "key": [
+    "call for",
+    "요구하다",
+    "구동사"
+   ],
+   "summary": "call for는 요구하다라는 뜻이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 5. 밑줄친부분의의미와가장가까운것은?\nInstudyingChinesecalligraphy,onemustlearnsomething\nof theoriginsof Chineselanguageandof howtheywere\noriginallywritten.However,exceptforthosebroughtup\nin the artistictraditionsof the country,its aesthetic\nsignificanceseemsto beverydifficultto apprehend.\n① encompass ② intrude\n③ inspect ④ grasp",
+   "area": "어휘",
+   "why": "apprehend는 '이해하다, 파악하다'라는 뜻이라 grasp와 가장 가까워요. 미적 의미를 이해하기 어렵다는 문맥이에요.",
+   "wrong": [
+    "① encompass는 '포함하다, 둘러싸다'예요.",
+    "② intrude는 '침범하다'예요.",
+    "③ inspect는 '검사하다'예요."
+   ],
+   "key": [
+    "apprehend",
+    "grasp",
+    "파악하다"
+   ],
+   "summary": "apprehend는 grasp(이해하다)와 같아요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 6. ① 그의소설들은읽기가어렵다.\n→Hisnovelsarehardto read.\n② 학생들을설득하려고해봐야소용없다.\n→It is nousetryingto persuadethestudents.\n③ 나의집은5년마다페인트칠된다.\n→Myhouseis paintedeveryfiveyears.\n④ 내가출근할때한가족이위층에이사오는것을보았다.\n→AsI wentoutforwork,I sawa familymovedinupstairs.",
+   "area": "문법(영작)",
+   "why": "지각동사 see의 목적어 a family가 이사 오는 '능동' 동작이므로 목적격보어는 원형 move나 현재분사 moving이어야 해요. 과거분사 moved는 틀렸어요.",
+   "wrong": [
+    "① 'be hard to read'는 난이 형용사 구문으로 맞아요.",
+    "② 'It is no use -ing'는 '~해 봐야 소용없다'로 맞아요.",
+    "③ 'every five years'는 '5년마다'로 수동태와 함께 맞아요."
+   ],
+   "key": [
+    "지각동사",
+    "목적격보어",
+    "능동/수동"
+   ],
+   "summary": "see+목적어+원형/현재분사가 맞아요.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 7. ① 경찰 당국은자신의 이웃을공격했기때문에 그 여성을\n체포하도록했다.\n→Thepoliceauthoritieshadthewomanarrestedforattacking\nherneighbor.\n② 네가내는소음때문에내집중력을잃게하지말아라.\n→Don’tletmedistractedbythenoiseyoumake.\n③ 가능한한빨리제가결과를알도록해주세요.\n→Pleaseletmeknowtheresultassoonaspossible.\n④ 그는 학생들에게모르는사람들에게전화를걸어 성금을\n기부할것을부탁하도록시켰다.\n→He hadthestudentsphonestrangersandaskthemto\ndonatemoney.",
+   "area": "문법(영작)",
+   "why": "사역동사 let은 목적격보어로 과거분사를 바로 쓸 수 없고 수동은 'let me be distracted' 형태여야 해요. 그래서 'Don't let me distracted'는 틀렸어요.",
+   "wrong": [
+    "① have+목적어+과거분사(arrested)는 '체포되게 하다'로 맞아요.",
+    "③ let me know는 원형부정사를 써서 맞아요.",
+    "④ have+목적어+원형(phone, ask)이 맞아요."
+   ],
+   "key": [
+    "사역동사 let",
+    "be p.p.",
+    "have+O+p.p."
+   ],
+   "summary": "let 뒤 수동은 be+p.p.로 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 8. 어법상옳은것은?\n① Mysweet-natureddaughtersuddenlybecameunpredictably.\n② She attempteda new method,and needlessto say had\ndifferentresults.\n③ Uponarrived,hetookfulladvantageofthenewenvironment.\n④ He feltenoughcomfortableto tellmeaboutsomethinghe\nwantedto do.",
+   "area": "문법",
+   "why": "'needless to say'는 '말할 것도 없이'라는 독립부정사 표현으로 문장 중간에 삽입되어 맞게 쓰였어요.",
+   "wrong": [
+    "① become 뒤에는 보어로 형용사 unpredictable이 와야 해요.",
+    "③ Upon 뒤에는 동명사 arriving이 와야 해요.",
+    "④ enough는 형용사 뒤에 와야 해서 comfortable enough로 써야 해요."
+   ],
+   "key": [
+    "needless to say",
+    "2형식 보어",
+    "enough 어순"
+   ],
+   "summary": "needless to say는 맞는 독립부정사 표현이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 9. 다음글의제목으로가장적절한것은?\nThe definitionof ‘turn’ casts the digital turn as an\nanalyticalstrategywhichenablesusto focusontherole\nof digitalizationwithinsocialreality.As an analytical\nperspective,thedigitalturnmakesit possibleto analyze\nand discussthe societalmeaningof digitalization.The\nterm‘digitalturn’thussignifiesan analyticalapproach\nwhichcentersontheroleofdigitalizationwithina society.\nIf the linguisticturnis definedby the epistemological\nassumptionthatrealityis constructedthroughlanguage,\nthe digitalturnis basedon the assumptionthatsocial\nrealityisincreasinglydefinedbydigitalization.Socialmedia\nsymbolizethedigitalizationof socialrelations.Individuals\nincreasinglyengagein identitymanagementon social\nnetworkingsites(SNS).SNSarepolydirectional,meaning\nthatuserscanconnecttoeachotherandshareinformation.\n※ epistemological:인식론의\n① RemakingIdentitiesonSNS\n② LinguisticTurnVersusDigitalTurn\n③ Howto ShareInformationin theDigitalAge\n④ DigitalizationWithintheContextof SocialReality",
+   "area": "독해(제목)",
+   "why": "글은 디지털 전환(digital turn)을 사회적 현실 속 디지털화의 역할에 초점을 맞추는 분석 관점으로 정의해요. 그래서 '사회적 현실의 맥락에서 본 디지털화'인 ④가 제목이에요.",
+   "wrong": [
+    "① SNS 정체성 관리는 뒷부분 예시일 뿐이에요.",
+    "② 언어적 전환은 비교를 위해 잠깐 언급될 뿐이에요.",
+    "③ 정보 공유 방법은 글의 중심이 아니에요."
+   ],
+   "key": [
+    "digital turn",
+    "social reality",
+    "제목"
+   ],
+   "summary": "디지털 전환은 사회 속 디지털화의 역할을 보는 관점이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문10. 주어진글다음에이어질글의순서로가장적절한것은?\nGrowingconcernaboutglobalclimatechangehasmotivated\nactiviststoorganizenotonlycampaignsagainstfossilfuel\nextractionconsumption,but also campaignsto support\nrenewableenergy.\n(A)Thissolarcooperativeproducesenoughenergyto\npower1,400homes,makingit the firstlarge-scale\nsolarfarm cooperativein the countryand, in the\nwordsof its members,a visiblereminderthatsolar\npower represents“a new era of sustainableand\n‘democratic’energysupplythatenablesordinarypeople\nto producecleanpower,not onlyon theirrooftops,\nbutalsoatutilityscale.”\n(B)Similarly,renewableenergyenthusiastsfromtheUnited\nStateshave foundedthe CleanEnergyCollective,\na companythathaspioneered“themodelofdelivering\ncleanpower-generationthroughmedium-scalefacilities\nthat are collectivelyownedby participatingutility\ncustomers.”\n(C)Environmentalactivists frustratedwith the UK\ngovernment’sinabilitytorapidlyacceleratethegrowth\nof renewableenergy industrieshave formed the\nWestmillWindFarmCo-operative,a community-owned\norganizationwithmorethan2,000memberswhoown\nanonshorewindfarmestimatedto produceasmuch\nelectricityin a yearas thatusedby 2,500homes.\nTheWestmillWindFarmCo-operativehasinspired\nlocalcitizenstoformtheWestmillSolarCo-operative.\n① (C)－(A)－(B) ② (A)－(C)－(B)\n③ (B)－(C)－(A) ④ (C)－(B)－(A)",
+   "area": "독해(순서)",
+   "why": "주어진 글이 재생에너지 지지 캠페인을 언급하고 (C)에서 영국 웨스트밀 풍력·태양광 협동조합을 소개해요. (A)의 'This solar cooperative'가 그 태양광 협동조합을 받고, (B)가 'Similarly'로 미국 사례를 덧붙여요.",
+   "wrong": [
+    "② (A)의 This solar cooperative가 가리킬 대상 없이 먼저 나와요.",
+    "③ (B)의 Similarly가 비교 대상 없이 맨 앞에 와요.",
+    "④ (B)가 (C)와 (A) 사이에 끼면 This solar cooperative의 연결이 끊겨요."
+   ],
+   "key": [
+    "지시어 This",
+    "Similarly",
+    "협동조합"
+   ],
+   "summary": "(C) 태양광 협동조합 → (A) This → (B) Similarly 순서예요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문11. 밑줄친부분에들어갈말로가장적절한것은?\nA:Didyouhavea niceweekend?\nB:Yes,it wasprettygood.Wewentto themovies.\nA:Oh!Whatdidyousee?\nB:Interstellar. It wasreallygood.\nA:Really?____________________________\nB:Thespecialeffects.Theywerefantastic.I wouldn’t\nmindseeingit again.\n① Whatdidyoulikethemostaboutit?\n② What’syourfavoritemoviegenre?\n③ Wasthefilmpromotedinternationally?\n④ Wasthemovieverycostly?",
+   "area": "생활영어",
+   "why": "빈칸 뒤 B가 '특수효과요, 환상적이었어요'라고 답하므로 영화에서 가장 좋았던 점을 묻는 ①이 알맞아요.",
+   "wrong": [
+    "② 좋아하는 장르를 물으면 특수효과라는 답이 맞지 않아요.",
+    "③ 해외 홍보 여부를 묻는 말에도 맞지 않아요.",
+    "④ 제작비를 묻는 말에도 맞지 않아요."
+   ],
+   "key": [
+    "특수효과",
+    "좋았던 점",
+    "대화 흐름"
+   ],
+   "summary": "'무엇이 가장 좋았나'에 특수효과로 답해요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문12. 두사람의대화중가장어색한것은?\n① A:I’msonervousaboutthisspeechthatI mustgivetoday.\nB:Themostimportantthingis to staycool.\n② A:Youknowwhat?MinsuandYujinaretyingtheknot!\nB:Goodforthem!Whenaretheygettingmarried?\n③ A:A two-monthvacationjustpassedlikeoneweek.Anew\nsemesteris aroundthecorner.\nB:That’stheword.Vacationhasdraggedonforweeks.\n④ A:Howdoyousay‘water’in French?\nB:Itisrightonthetipofmytongue,butI can’trememberit.",
+   "area": "생활영어",
+   "why": "A는 두 달 방학이 일주일처럼 지나갔다고 했는데, B가 맞장구(That's the word)를 치면서 방학이 몇 주씩 질질 끌었다(dragged on)고 하면 서로 모순돼요.",
+   "wrong": [
+    "① 긴장된다는 말에 침착하라는 조언은 자연스러워요.",
+    "② tie the knot(결혼하다)에 언제 결혼하는지 묻는 것은 자연스러워요.",
+    "④ 생각이 날 듯 말 듯하다(on the tip of my tongue)는 답은 자연스러워요."
+   ],
+   "key": [
+    "drag on",
+    "That's the word",
+    "tie the knot"
+   ],
+   "summary": "빨리 지나갔다는 말에 질질 끌었다고 맞장구치면 어색해요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문13. 다음글의내용과일치하지않는것은?\nWomenareexpertsatgossiping,andtheyalwaystalkabout\ntrivialthings,or at leastthat’swhatmenhavealways\nthought.However,somenewresearchsuggeststhatwhen\nwomentalkto women,theirconversationsarefar from\nfrivolous,andcovermanymoretopics(upto40subjects)\nthanwhenmentalktoothermen.Women’sconversations\nrangefromhealthtotheirhouses,frompoliticstofashion,\nfrom moviesto family,from educationto relationship\nproblems,butsportsarenotablyabsent.Mentendtohave\na morelimitedrangeof subjects,themostpopularbeing\nwork,sports,jokes,cars,andwomen.AccordingtoProfessor\nPetraBoynton,a psychologistwhointerviewedover1,000\nwomen,womenalsotendtomovequicklyfromonesubject\nto anotherin conversation,whilemen usuallystickto\none subjectfor longerperiodsof time.At work,this\ndifferencecanbeanadvantageformen,astheycanput\nothermattersasideandconcentratefullyonthetopicbeing\ndiscussed.On the otherhand,it alsomeansthatthey\nsometimesfindit hardtoconcentratewhenseveralthings\nhaveto bediscussedat thesametimein a meeting.\n① 남성들은여성들의대화 주제가항상 사소한것들이라고\n생각해왔다.\n② 여성들의대화주제는건강에서스포츠에이르기까지매우\n다양하다.\n③ 여성들은대화하는중에주제의변환을빨리한다.\n④ 남성들은회의중여러주제가논의될때집중하기어렵다.",
+   "area": "독해(내용 일치)",
+   "why": "글에서 여성들의 대화 주제는 건강, 정치, 패션 등 다양하지만 '스포츠는 눈에 띄게 없다(sports are notably absent)'고 했어요. 그래서 스포츠까지 이른다는 ②가 일치하지 않아요.",
+   "wrong": [
+    "① 남성들은 여성 대화가 사소하다고 늘 생각해 왔다고 했어요(일치).",
+    "③ 여성들은 주제를 빨리 바꾼다고 했어요(일치).",
+    "④ 남성은 회의에서 여러 주제를 동시에 다룰 때 집중하기 어렵다고 했어요(일치)."
+   ],
+   "key": [
+    "대화 주제",
+    "sports are absent",
+    "내용 일치"
+   ],
+   "summary": "여성의 대화 주제에 스포츠는 없다고 했어요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문14. 다음글의흐름상적절하지않은 문장은?\nTherewas no dividebetweenscience,philosophy,and\nmagicin the 15th century.All threecameunderthe\ngeneralheadingof ‘naturalphilosophy’.①Centralto the\ndevelopmentof naturalphilosophywasthe recoveryof\nclassicalauthors,mostimportantlytheworkof Aristotle.\n②Humanistsquicklyrealizedthe powerof the printing\npressforspreadingtheirknowledge. ③Atthebeginning\nof the 15thcenturyAristotleremainedthe basisfor all\nscholasticspeculationon philosophyandscience. ④Kept\nalive in the Arabictranslationsand commentariesof\nAverroesandAvicenna,Aristotleprovideda systematic\nperspectiveon mankind’srelationshipwith the natural\nworld. SurvivingtextslikehisPhysics, Metaphysics, and\nMeteorology providedscholarswiththe logicaltoolsto\nunderstandtheforcesthatcreatedthenaturalworld.",
+   "area": "독해(흐름)",
+   "why": "글은 15세기 자연철학과 아리스토텔레스 저작의 중요성을 다뤄요. ②의 인쇄술로 지식을 퍼뜨린 인문주의자 이야기는 흐름과 관계없어요.",
+   "wrong": [
+    "① 고전 작가, 특히 아리스토텔레스의 재발견이 핵심이라는 내용이에요.",
+    "③ 15세기 초 아리스토텔레스가 학문의 기초였다는 내용이에요.",
+    "④ 아랍어 번역으로 보존된 아리스토텔레스의 체계적 관점 이야기예요."
+   ],
+   "key": [
+    "natural philosophy",
+    "Aristotle",
+    "무관한 문장"
+   ],
+   "summary": "인쇄술 이야기는 아리스토텔레스 흐름과 무관해요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문15. 어법상옳지않은것은?\n① Firefollowingan earthquakeis of specialinterestto the\ninsuranceindustry.\n② Wordprocessorswereconsideredto be the ultimatetool\nfora typistin thepast.\n③ Elementsofincomeina cashforecastwillbevary according\nto thecompany’scircumstances.\n④ The world’sfirst digitalcamerawas createdby Steve\nSassonat EastmanKodakin 1975.",
+   "area": "문법",
+   "why": "조동사 will 뒤에는 동사원형이 와야 하므로 'will be vary'가 아니라 'will vary'로 써야 해요.",
+   "wrong": [
+    "① Fire가 단수라 is가 맞고 following은 능동 분사로 맞아요.",
+    "② be considered to be는 수동태 구문으로 맞아요.",
+    "④ was created by는 수동태로 맞아요."
+   ],
+   "key": [
+    "조동사+동사원형",
+    "vary",
+    "수동태"
+   ],
+   "summary": "will 뒤에는 동사원형 vary만 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문16. Theslowingof China’seconomyfromhistoricallyhigh\nratesof growthhaslongbeenexpectedto ___________\ngrowthelsewhere.“TheChinathathadbeengrowingat\n10 percentfor 30 yearswasa powerfulsourceof fuel\nfor muchof whatdrovethe globaleconomyforward”,\nsaidStephenRoachatYale.Thegrowthratehasslowed\ntoanofficialfigureofaround7 percent.“That’sa concrete\ndeceleration”,Mr.Roachadded.\n① speedup ② weighon\n③ leadto ④ resultin",
+   "area": "어휘",
+   "why": "중국 경제가 세계 경제의 강력한 연료였는데 성장이 둔화되면 다른 곳의 성장을 '짓누를(부담을 줄)' 거예요. 그래서 weigh on이 알맞아요.",
+   "wrong": [
+    "① speed up(가속하다)은 둔화가 미칠 영향과 반대예요.",
+    "③ lead to는 '~로 이어지다'라 성장을 이끈다는 뜻이 돼 어색해요.",
+    "④ result in도 '~을 낳다'라 성장을 낳는다는 뜻이 돼 어색해요."
+   ],
+   "key": [
+    "weigh on",
+    "deceleration",
+    "부담을 주다"
+   ],
+   "summary": "중국 경기 둔화는 다른 곳 성장에 부담(weigh on)이 돼요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문17. Asmoreandmoreleadersworkremotelyor withteams\nscatteredaroundthenationor theglobe,aswellaswith\nconsultantsandfreelancers,you’llhavetogivethemmore\n___________.Themoretrustyoubestow,themoreothers\ntrustyou.I amconvincedthatthereisa directcorrelation\nbetweenjobsatisfactionandhowempoweredpeopleare\ntofullyexecutetheirjobwithoutsomeoneshadowingthem\neverystepoftheway.Givingawayresponsibilitytothose\nyoutrustcannotonlymakeyourorganizationrunmore\nsmoothlybutalsofreeupmoreof yourtimesoyoucan\nfocusonlargerissues.\n① work ② rewards\n③ restrictions ④ autonomy",
+   "area": "어휘",
+   "why": "더 많이 신뢰할수록, 사람들이 감시 없이 일하도록 권한을 줄수록 만족도가 높다는 내용이에요. 그래서 '자율성'인 autonomy가 알맞아요.",
+   "wrong": [
+    "① work(일)를 더 주라는 것은 글의 요지가 아니에요.",
+    "② rewards(보상)는 신뢰·권한 위임과 관계없어요.",
+    "③ restrictions(제한)는 내용과 반대예요."
+   ],
+   "key": [
+    "autonomy",
+    "trust",
+    "권한 위임"
+   ],
+   "summary": "원격 팀원에게는 더 많은 자율성을 줘야 해요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문18. 다음글의요지로가장적절한것은?\n“InJudaism,we’relargelydefinedby ouractions,”says\nLisaGrushcow,theseniorrabbiatTempleEmanu-El-Beth\nSholomin Montreal.“Youcan’treallybe an armchair\ndo-gooder.”Thisconceptrelatesto theJewishnotionof\ntikkunolam,whichtranslatesas “to repairthe world.”\nOurjobashumanbeings,shesays,“istomendwhat’sbeen\nbroken.It’s incumbenton us to not onlytakecareof\nourselvesandeachotherbutalsoto builda betterworld\naroundus.”Thisphilosophyconceptualizesgoodnessas\nsomethingbasedin service.Insteadof asking“AmI a\ngoodperson?”youmaywantto ask “Whatgooddo I\ndo in theworld?”Grushcow’stempleputsthesebeliefs\nintoactioninsideandoutsidetheircommunity.Forinstance,\ntheysponsoredtworefugeefamiliesfromVietnamtocome\nto Canadain the1970s.\n① Weshouldworkto healtheworld.\n② Communityshouldfunctionasa shelter.\n③ Weshouldconceptualizegoodnessasbeliefs.\n④ Templesshouldcontributeto thecommunity.",
+   "area": "독해(요지)",
+   "why": "유대교의 티쿤 올람은 '세상을 고친다'는 뜻으로, 인간의 일은 망가진 것을 고치고 더 나은 세상을 만드는 것이라고 해요. 그래서 '세상을 치유하도록 노력해야 한다'는 ①이 요지예요.",
+   "wrong": [
+    "② 공동체가 피난처가 돼야 한다는 내용은 없어요.",
+    "③ 선을 믿음이 아니라 봉사(service)로 개념화한다고 했어요.",
+    "④ 사원의 공동체 기여는 예시일 뿐 요지가 아니에요."
+   ],
+   "key": [
+    "tikkun olam",
+    "repair the world",
+    "봉사"
+   ],
+   "summary": "세상을 고치는 행동이 선이라는 글이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문19. (A)와(B)에들어갈말로가장적절한것은?\nAncientphilosophersandspiritualteachersunderstoodthe\nneedto balancethepositivewiththenegative,optimism\nwithpessimism,a strivingforsuccessandsecuritywith\nan opennessto failure and uncertainty.The Stoics\nrecommended“thepremeditationof evils,”or deliberately\nvisualizingtheworst-casescenario.Thistendsto reduce\nanxietyaboutthefuture:whenyousoberlypicturehow\nbadlythingscouldgo in reality,you usuallyconclude\nthatyoucouldcope. (A) , theynoted,imagining\nthatyoumightlosetherelationshipsandpossessionsyou\ncurrentlyenjoyincreasesyourgratitudeforhavingthem\nnow.Positivethinking, (B) , alwaysleansinto\nthefuture,ignoringpresentpleasures.\n(A) (B)\n① Nevertheless in addition\n② Furthermore forexample\n③ Besides bycontrast\n④ However in conclusion",
+   "area": "독해(연결어)",
+   "why": "(A) 앞은 최악을 상상하면 불안이 줄어든다는 장점, 뒤는 감사가 늘어난다는 또 다른 장점이라 첨가의 Besides가 맞아요. (B)는 긍정적 사고가 현재를 무시한다는 대조라 by contrast가 맞아요.",
+   "wrong": [
+    "① Nevertheless(그럼에도)는 첨가 관계에 맞지 않아요.",
+    "② for example은 (B)의 대조 관계에 맞지 않아요.",
+    "④ However는 (A)의 첨가 관계에 맞지 않아요."
+   ],
+   "key": [
+    "Besides",
+    "by contrast",
+    "연결어"
+   ],
+   "summary": "(A)는 첨가, (B)는 대조예요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문20. 주어진문장이들어갈위치로가장적절한것은?\nAndworkingoffersmorethanfinancialsecurity.\nWhydo workaholicsenjoytheirjobsso much?Mostly\nbecauseworkingofferssomeimportantadvantages.( ①)\nItprovidespeoplewithpaychecks―a waytoearna living.\n( ②) It providespeoplewithself-confidence;theyhave\na feelingofsatisfactionwhenthey’veproduceda challenging\npieceof workandareableto say,“I madethat”.( ③)\nPsychologistsclaimthatworkalsogivespeopleanidentity;\nthey work so that they can get a sense of self and\nindividualism.( ④) Inaddition,mostjobsprovidepeople\nwitha sociallyacceptablewayto meetothers.It could\nbe said that workingis a positiveaddiction;maybe\nworkaholicsare compulsiveabouttheirwork,but their\naddictionseemstobea safe―evenanadvantageous―one.",
+   "area": "독해(문장 삽입)",
+   "why": "주어진 문장은 일이 '금전적 안정 이상'을 준다는 내용이라, 월급(paycheck) 이야기 바로 뒤, 자신감 이야기가 시작되기 전인 ②에 들어가야 해요.",
+   "wrong": [
+    "① 월급 이야기가 나오기 전이라 financial security가 앞 내용을 받지 못해요.",
+    "③ 자신감 이야기 뒤라 금전 이야기와 연결되지 않아요.",
+    "④ 정체성 이야기 뒤라 흐름이 맞지 않아요."
+   ],
+   "key": [
+    "financial security",
+    "paycheck",
+    "문장 삽입"
+   ],
+   "summary": "월급 이야기 다음에 '금전 이상'이 와야 해요.",
+   "status": "ok"
+  }
+ ],
+ "check": "blind"
+}

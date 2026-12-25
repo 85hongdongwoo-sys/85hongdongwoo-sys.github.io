@@ -1,0 +1,412 @@
+{
+ "exam": "gukga9",
+ "year": "2023",
+ "subj": "25",
+ "name": "2023 국가직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-25",
+ "agree": 20,
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[1～4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n1. Jane wanted to have a small wedding rather than a fancy \none. Thus, she planned to invite her family and a few of \nher intimate friends to eat delicious food and have some \npleasant moments.\n① nosy\n② close\n③ outgoing\n④ considerate",
+   "area": "어휘",
+   "why": "intimate는 '친밀한, 가까운'이라는 뜻이에요. 가족과 몇몇 친한 친구만 초대하는 작은 결혼식이라는 문맥에서 close(가까운)와 뜻이 같아요.",
+   "wrong": [
+    "① nosy는 '참견하기 좋아하는'이라는 뜻이에요.",
+    "③ outgoing은 '외향적인'이라는 뜻이에요.",
+    "④ considerate는 '사려 깊은'이라는 뜻이에요."
+   ],
+   "key": [
+    "intimate",
+    "close",
+    "친밀한"
+   ],
+   "summary": "intimate friends = close friends(친한 친구들)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[1～4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n2. The incessant public curiosity and consumer demand due to \nthe health benefits with lesser cost has increased the interest \nin functional foods. \n① rapid\n② constant\n③ significant\n④ intermittent",
+   "area": "어휘",
+   "why": "incessant는 '끊임없는'이라는 뜻이라 constant(지속적인)와 가장 가까워요. 기능성 식품에 대한 대중의 호기심이 끊임없다는 문맥이에요.",
+   "wrong": [
+    "① rapid는 '빠른'이라는 뜻이에요.",
+    "③ significant는 '상당한, 중요한'이라는 뜻이에요.",
+    "④ intermittent는 '간헐적인'이라는 뜻으로 오히려 반대에 가까워요."
+   ],
+   "key": [
+    "incessant",
+    "constant",
+    "끊임없는"
+   ],
+   "summary": "incessant는 constant(끊임없는)와 같은 뜻이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[1～4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n3. Because of the pandemic, the company had to hold off the \nplan to provide the workers with various training programs.\n① elaborate\n② release\n③ modify\n④ suspend",
+   "area": "어휘",
+   "why": "hold off는 '미루다, 보류하다'라는 뜻이에요. 팬데믹 때문에 교육 프로그램 계획을 미뤄야 했다는 문맥이라 suspend(중단하다, 보류하다)가 맞아요.",
+   "wrong": [
+    "① elaborate는 '정교하게 만들다'라는 뜻이에요.",
+    "② release는 '풀어 주다, 공개하다'라는 뜻이에요.",
+    "③ modify는 '수정하다'라는 뜻이에요."
+   ],
+   "key": [
+    "hold off",
+    "suspend",
+    "보류"
+   ],
+   "summary": "hold off는 suspend(보류하다)와 같은 뜻이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[1～4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n4. The new Regional Governor said he would abide by the \ndecision of the High Court to release the prisoner.\n① accept\n② report\n③ postpone\n④ announce",
+   "area": "어휘",
+   "why": "abide by는 '(규칙·결정 등을) 따르다, 준수하다'라는 뜻이에요. 고등법원의 결정을 따르겠다는 문맥이라 accept(받아들이다)가 가장 가까워요.",
+   "wrong": [
+    "② report는 '보고하다'라는 뜻이에요.",
+    "③ postpone은 '연기하다'라는 뜻이에요.",
+    "④ announce는 '발표하다'라는 뜻이에요."
+   ],
+   "key": [
+    "abide by",
+    "accept",
+    "준수"
+   ],
+   "summary": "abide by the decision = 결정을 받아들이다예요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "5. 밑줄 친 부분 중 어법상 옳지 않은 것은?\nWhile advances in transplant technology have made ① it \npossible to extend the life of individuals with end-stage organ \ndisease, it is argued ②that the biomedical view of organ \ntransplantation as a bounded event, which ends once a heart \nor kidney is successfully replaced, ③conceal the complex \nand dynamic process that more ④accurately represents the \nexperience of receiving an organ.",
+   "area": "문법",
+   "why": "that절의 주어는 단수 명사 the biomedical view이고, of~, which~는 수식어예요. 그래서 동사는 conceal이 아니라 단수형 conceals가 되어야 해요.",
+   "wrong": [
+    "① make it possible to ~ 구조의 가목적어 it이라 맞아요.",
+    "② is argued의 내용을 이끄는 접속사 that이라 맞아요.",
+    "④ 동사 represents를 꾸미는 부사 accurately라 맞아요."
+   ],
+   "key": [
+    "주어-동사 수 일치",
+    "가목적어 it",
+    "수식어구"
+   ],
+   "summary": "주어 view가 단수라 conceal은 conceals로 써야 해요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "6. 어법상 옳지 않은 것은?\n① All assignments are expected to be turned in on time.\n② Hardly had I closed my eyes when I began to think of her.\n③ The broker recommended that she buy the stocks immediately.\n④ A woman with the tip of a pencil stuck in her head has finally \nhad it remove.",
+   "area": "문법",
+   "why": "have+목적어+목적격 보어에서 목적어 it(연필 끝)은 '제거되는' 대상이에요. 그래서 원형 remove가 아니라 과거분사 removed를 써야 해요.",
+   "wrong": [
+    "① 과제가 '제출되는' 것이므로 수동태 to be turned in이 맞아요.",
+    "② Hardly had+주어+p.p. ~ when 구문으로 맞아요.",
+    "③ recommend 뒤 that절에 (should) buy 원형을 써서 맞아요."
+   ],
+   "key": [
+    "사역동사 have",
+    "과거분사",
+    "수동 관계"
+   ],
+   "summary": "목적어가 당하는 대상이면 have it removed로 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "7. 우리말을 영어로 잘못 옮긴 것은?\n① 내 고양이 나이는 그의 고양이 나이의 세 배이다.\n→My cat is three times as old as his.\n② 우리는 그 일을 이번 달 말까지 끝내야 한다.\n→We have to finish the work until the end of this month.\n③ 그녀는 이틀에 한 번 머리를 감는다.\n→She washes her hair every other day.\n④ 너는 비가 올 경우에 대비하여 우산을 갖고 가는 게 낫겠다.\n→You had better take an umbrella in case it rains.",
+   "area": "문법",
+   "why": "'~까지 끝내다'처럼 한 번 완료되는 기한은 by를 써요. until은 동작이 계속되는 경우에 쓰므로 by the end of this month로 고쳐야 해요.",
+   "wrong": [
+    "① 배수사+as 원급 as 구문으로 맞게 옮겼어요.",
+    "③ every other day는 '이틀에 한 번'이라는 뜻이라 맞아요.",
+    "④ had better+원형, in case+현재시제로 맞게 옮겼어요."
+   ],
+   "key": [
+    "by와 until",
+    "완료 기한",
+    "전치사"
+   ],
+   "summary": "완료 기한에는 until이 아니라 by를 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "8. 다음 글의 내용과 일치하지 않는 것은?\nAre you getting enough choline? Chances are, this nutrient \nisn’t even on your radar. It’s time choline gets the attention it \ndeserves. A shocking 90 percent of Americans aren’t getting \nenough choline, according to a recent study. Choline is essential \nto health at all ages and stages, and is especially critical for \nbrain development. Why aren’t we getting enough? Choline \nis found in many different foods but in small amounts. Plus, \nthe foods that are rich in choline aren’t the most popular: \nthink liver, egg yolks and lima beans. Taylor Wallace, who \nworked on a recent analysis of choline intake in the United \nStates, says, “There isn’t enough awareness about choline \neven among health-care professionals because our government \nhasn’t reviewed the data or set policies around choline since \nthe late ’90s.”\n① A majority of Americans are not getting enough choline.\n② Choline is an essential nutrient required for brain development.\n③ Foods such as liver and lima beans are good sources of choline.\n④ The importance of choline has been stressed since the late ’90s \nin the U.S.",
+   "area": "독해",
+   "why": "마지막 문장에서 정부가 90년대 후반 이후 콜린 자료를 검토하거나 정책을 세우지 않았다고 했어요. 90년대 후반부터 중요성이 강조되었다는 ④는 글과 반대예요.",
+   "wrong": [
+    "① 미국인 90%가 콜린을 충분히 섭취하지 못한다고 했어요.",
+    "② 콜린은 특히 뇌 발달에 매우 중요하다고 했어요.",
+    "③ 간, 달걀노른자, 리마콩이 콜린이 풍부한 음식이라고 했어요."
+   ],
+   "key": [
+    "콜린",
+    "내용 불일치",
+    "since the late '90s"
+   ],
+   "summary": "90년대 후반 이후로 콜린은 오히려 관심 밖이었어요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "9. 다음 글의 내용과 일치하는 것은?\nAround 1700 there were, by some accounts, more than 2,000 \nLondon coffeehouses, occupying more premises and paying \nmore rent than any other trade. They came to be known as \npenny universities, because for that price one could purchase \na cup of coffee and sit for hours listening to extraordinary \nconversations. Each coffeehouse specialized in a different type \nof clientele. In one, physicians could be consulted. Others \nserved Protestants, Puritans, Catholics, Jews, literati, merchants, \ntraders, Whigs, Tories, army officers, actors, lawyers, or clergy. \nThe coffeehouses provided England’s first egalitarian meeting \nplace, where a man chatted with his tablemates whether he \nknew them or not.\n① The number of coffeehouses was smaller than that of any \nother business.\n② Customers were not allowed to stay for more than an hour in \na coffeehouse.\n③ Religious people didn’t get together in a coffeehouse to chat.\n④ One could converse even with unknown tablemates in a \ncoffeehouse.\n\n[10～11] 밑줄 친 부분에 들어갈 말로 알맞은 것을 고르시오.",
+   "area": "독해",
+   "why": "마지막 문장에서 커피하우스는 아는 사람이든 아니든 같은 테이블 사람과 이야기하는 평등한 만남의 장소였다고 했어요. ④가 글과 일치해요.",
+   "wrong": [
+    "① 다른 어떤 업종보다 더 많은 점포를 차지했다고 했어요.",
+    "② 커피 한 잔 값으로 몇 시간이고 앉아 있을 수 있었다고 했어요.",
+    "③ 개신교도, 가톨릭교도, 성직자 등을 위한 커피하우스도 있었다고 했어요."
+   ],
+   "key": [
+    "커피하우스",
+    "penny universities",
+    "egalitarian"
+   ],
+   "summary": "커피하우스에서는 모르는 사람과도 이야기할 수 있었어요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[10～11] 밑줄 친 부분에 들어갈 말로 알맞은 것을 고르시오.\n\n10. A: I got this new skin cream from a drugstore yesterday. It \nis supposed to remove all wrinkles and make your skin \nlook much younger.\nB: __________________________\nA: Why don’t you believe it? I’ve read in a few blogs that \nthe cream really works.\nB: I assume that the cream is good for your skin, but I don’t \nthink that it is possible to get rid of wrinkles or magically \nlook younger by using a cream.\nA: You are so pessimistic.\nB: No, I’m just being realistic. I think you are being gullible.\n① I don’t buy it.\n② It’s too pricey.\n③ I can’t help you out.\n④ Believe it or not, it’s true.",
+   "area": "생활영어",
+   "why": "B의 말 다음에 A가 '왜 안 믿어?'라고 묻고, B는 크림으로 주름이 없어지지 않는다고 해요. 그래서 '난 그 말 안 믿어'라는 뜻의 I don't buy it이 맞아요.",
+   "wrong": [
+    "② 가격이 비싸다는 말은 대화 흐름과 관계없어요.",
+    "③ 도와줄 수 없다는 말은 문맥에 맞지 않아요.",
+    "④ 정말 사실이라는 말은 B의 회의적인 태도와 반대예요."
+   ],
+   "key": [
+    "I don't buy it",
+    "믿지 않다",
+    "생활영어"
+   ],
+   "summary": "buy it은 '믿다'라는 뜻이라 I don't buy it은 '안 믿어'예요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[10～11] 밑줄 친 부분에 들어갈 말로 알맞은 것을 고르시오.\n\n11. A: I’d like to go sightseeing downtown. Where do you think \nI should go?\nB: I strongly suggest you visit the national art gallery.\nA: Oh, that’s a great idea. What else should I check out?\nB: _____________________________________________\nA: I don’t have time for that. I need to meet a client at three.\nB: Oh, I see. Why don’t you visit the national park, then?\nA: That sounds good. Thank you!\n① This is the map that your client needs. Here you go.\n② A guided tour to the river park. It takes all afternoon.\n③ You should check it out as soon as possible.\n④ The checkout time is three o’clock.",
+   "area": "생활영어",
+   "why": "A가 '그럴 시간이 없어요, 3시에 고객을 만나야 해요'라고 답하므로, B는 시간이 오래 걸리는 것을 추천했어야 해요. 오후 내내 걸리는 강변 공원 투어가 맞아요.",
+   "wrong": [
+    "① 고객이 필요한 지도를 건네는 말은 흐름과 맞지 않아요.",
+    "③ 빨리 가 보라는 말에 '시간이 없다'는 답은 어색해요.",
+    "④ 체크아웃 시간 안내는 관광지 추천과 관계없어요."
+   ],
+   "key": [
+    "관광 추천",
+    "시간 부족",
+    "생활영어"
+   ],
+   "summary": "'시간 없어'라는 답에 맞는 것은 오후 내내 걸리는 투어예요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "12. 두 사람의 대화 중 자연스럽지 않은 것은?\n① A: He’s finally in a hit movie!\nB: Well, he’s got it made. \n② A: I’m getting a little tired now. \nB: Let’s call it a day.\n③ A: The kids are going to a birthday party.\nB: So, it was a piece of cake.\n④ A: I wonder why he went home early yesterday.\nB: I think he was under the weather.",
+   "area": "생활영어",
+   "why": "아이들이 생일 파티에 간다는 말에 '그거 식은 죽 먹기였어(a piece of cake)'라고 답하는 것은 어울리지 않아요.",
+   "wrong": [
+    "① he's got it made는 '성공이 보장됐다'는 뜻으로 흥행작 출연과 어울려요.",
+    "② call it a day는 '오늘은 그만하자'는 뜻으로 피곤하다는 말과 어울려요.",
+    "④ under the weather는 '몸이 안 좋은'이라는 뜻으로 일찍 간 이유가 돼요."
+   ],
+   "key": [
+    "a piece of cake",
+    "관용 표현",
+    "생활영어"
+   ],
+   "summary": "생일 파티 이야기에 '식은 죽 먹기'는 어색해요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "13. 다음 글의 제목으로 알맞은 것은?\nThe feeling of being loved and the biological response it \nstimulates is triggered by nonverbal cues: the tone in a voice, \nthe expression on a face, or the touch that feels just right. \nNonverbal cues ―rather than spoken words―make us feel \nthat the person we are with is interested in, understands, and \nvalues us. When we’re with them, we feel safe. We even see \nthe power of nonverbal cues in the wild. After evading the \nchase of predators, animals often nuzzle each other as a means \nof stress relief. This bodily contact provides reassurance of \nsafety and relieves stress.\n① How Do Wild Animals Think and Feel?\n② Communicating Effectively Is the Secret to Success\n③ Nonverbal Communication Speaks Louder than Words\n④ Verbal Cues: The Primary Tools for Expressing Feelings",
+   "area": "독해",
+   "why": "사랑받는다는 느낌은 말보다 목소리 톤, 표정, 손길 같은 비언어적 신호로 생긴다는 글이에요. 제목은 '비언어적 의사소통은 말보다 더 많은 것을 말한다'가 알맞아요.",
+   "wrong": [
+    "① 야생 동물 이야기는 예시일 뿐 중심 내용이 아니에요.",
+    "② 성공의 비결에 관한 내용은 없어요.",
+    "④ 언어적 신호가 주된 도구라는 것은 글과 반대예요."
+   ],
+   "key": [
+    "비언어적 신호",
+    "nonverbal cues",
+    "제목"
+   ],
+   "summary": "사랑과 안정감은 말보다 비언어적 신호로 전해져요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "14. 다음 글의 주제로 알맞은 것은?\nThere are times, like holidays and birthdays, when toys and \ngifts accumulate in a child’s life. You can use these times to \nteach a healthy nondependency on things. Don’t surround \nyour child with toys. Instead, arrange them in baskets, have \none basket out at a time, and rotate baskets occasionally. If \na cherished object is put away for a time, bringing it out \ncreates a delightful remembering and freshness of outlook. \nSuppose your child asks for a toy that has been put away \nfor a while. You can direct attention toward an object or \nexperience that is already in the environment. If you lose or \nbreak a possession, try to model a good attitude (“I appreciated \nit while I had it!”) so that your child can begin to develop \nan attitude of nonattachment. If a toy of hers is broken or \nlost, help her to say, “I had fun with that.”\n① building a healthy attitude toward possessions\n② learning the value of sharing toys with others\n③ teaching how to arrange toys in an orderly manner\n④ accepting responsibility for behaving in undesirable ways",
+   "area": "독해",
+   "why": "장난감을 바구니에 나눠 돌려 쓰고, 잃어버리거나 망가져도 '즐거웠어'라고 말하게 하는 등 물건에 집착하지 않는 태도를 가르치라는 글이에요. 주제는 소유물에 대한 건강한 태도 기르기예요.",
+   "wrong": [
+    "② 장난감을 나누는 가치는 다루지 않았어요.",
+    "③ 정리 방법은 예시일 뿐 목적은 집착하지 않는 태도예요.",
+    "④ 잘못된 행동에 대한 책임은 관계없어요."
+   ],
+   "key": [
+    "nondependency",
+    "nonattachment",
+    "소유물"
+   ],
+   "summary": "아이에게 물건에 집착하지 않는 건강한 태도를 가르쳐요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "15. 다음 글의 요지로 알맞은 것은?\nMany parents have been misguided by the “self-esteem \nmovement,” which has told them that the way to build their \nchildren’s self-esteem is to tell them how good they are at \nthings. Unfortunately, trying to convince your children of their \ncompetence will likely fail because life has a way of telling \nthem unequivocally how capable or incapable they really are \nthrough success and failure. Research has shown that how \nyou praise your children has a powerful influence on their \ndevelopment. Some researchers found that children who were \npraised for their intelligence, as compared to their effort, \nbecame overly focused on results. Following a failure, these \nsame children persisted less, showed less enjoyment, attributed \ntheir failure to a lack of ability, and performed poorly in \nfuture achievement efforts. Praising children for intelligence \nmade them fear difficulty because they began to equate failure \nwith stupidity.\n① Frequent praises increase self-esteem of children.\n② Compliments on intelligence bring about negative effect.\n③ A child should overcome fear of failure through success.\n④ Parents should focus on the outcome rather than the process.",
+   "area": "독해",
+   "why": "지능을 칭찬받은 아이들은 결과에 집착하고 실패 뒤 덜 노력하며, 실패를 어리석음과 같다고 여겨 어려움을 두려워했다고 해요. 요지는 지능 칭찬이 부정적 효과를 낸다는 거예요.",
+   "wrong": [
+    "① 잦은 칭찬이 자존감을 높인다는 것은 글이 비판하는 생각이에요.",
+    "③ 성공을 통해 실패의 두려움을 극복하라는 내용은 없어요.",
+    "④ 과정보다 결과에 집중하라는 것은 글의 취지와 반대예요."
+   ],
+   "key": [
+    "칭찬 방식",
+    "지능 칭찬",
+    "자존감 운동"
+   ],
+   "summary": "지능에 대한 칭찬은 아이에게 오히려 해로워요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "16. 밑줄 친 부분에 들어갈 말로 알맞은 것은?\nIn recent years, the increased popularity of online marketing \nand social media sharing has boosted the need for advertising \nstandardization for global brands. Most big marketing and \nadvertising campaigns include a large online presence. Connected \nconsumers can now zip easily across borders via the internet \nand social media, making it difficult for advertisers to roll \nout adapted campaigns in a controlled, orderly fashion. As \na result, most global consumer brands coordinate their digital \nsites internationally. For example, Coca-Cola web and social \nmedia sites around the world, from Australia and Argentina to \nFrance, Romania, and Russia, are surprisingly __________. \nAll feature splashes of familiar Coke red, iconic Coke bottle \nshapes, and Coca-Cola’s music and “Taste the Feeling” themes.\n① experimental ② uniform\n③ localized ④ diverse",
+   "area": "독해",
+   "why": "온라인 마케팅 때문에 광고 표준화가 필요해졌고, 코카콜라 사이트는 모두 같은 빨간색, 병 모양, 같은 주제를 담고 있다고 해요. 빈칸에는 '획일적인(uniform)'이 들어가요.",
+   "wrong": [
+    "① experimental(실험적인)은 표준화와 관계없어요.",
+    "③ localized(현지화된)는 표준화와 반대예요.",
+    "④ diverse(다양한)는 같은 요소를 쓴다는 내용과 반대예요."
+   ],
+   "key": [
+    "광고 표준화",
+    "uniform",
+    "코카콜라"
+   ],
+   "summary": "전 세계 코카콜라 사이트는 놀랄 만큼 똑같아요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "17. 다음 글의 흐름상 어색한 문장은?\nIn our monthly surveys of 5,000 American workers and 500 \nU.S. employers, a huge shift to hybrid work is abundantly \nclear for office and knowledge workers. ①An emerging norm \nis three days a week in the office and two at home, cutting \ndays on site by 30 % or more. You might think this cutback \nwould bring a huge drop in the demand for office space. \n②But our survey data suggests cuts in office space of 1 % \nto 2 % on average, implying big reductions in density not \nspace. We can understand why. High density at the office is \nuncomfortable and many workers dislike crowds around their \ndesks. ③Most employees want to work from home on \nMondays and Fridays. Discomfort with density extends to \nlobbies, kitchens, and especially elevators. ④The only sure-fire \nway to reduce density is to cut days on site without cutting \nsquare footage as much. Discomfort with density is here to \nstay according to our survey evidence.",
+   "area": "독해",
+   "why": "글은 하이브리드 근무로 출근일은 줄지만 사람들이 밀집을 싫어해 사무실 면적은 거의 줄지 않는다는 내용이에요. 월·금요일에 재택하고 싶다는 ③은 밀집에 대한 흐름과 관계없어요.",
+   "wrong": [
+    "① 주 3일 출근, 2일 재택이라는 새 기준은 흐름에 맞아요.",
+    "② 면적이 아니라 밀도가 줄어든다는 핵심 내용이에요.",
+    "④ 밀도를 줄이려면 면적은 그대로 두고 출근일을 줄여야 한다는 결론이에요."
+   ],
+   "key": [
+    "하이브리드 근무",
+    "밀도",
+    "무관한 문장"
+   ],
+   "summary": "월·금 재택 선호는 밀집 이야기와 관계없는 문장이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "18. 주어진 문장이 들어갈 위치로 알맞은 것은?\nThey installed video cameras at places known for illegal \ncrossings, and put live video feeds from the cameras on a \nWeb site. \nImmigration reform is a political minefield. ( ① ) About \nthe only aspect of immigration policy that commands broad \npolitical support is the resolve to secure the U.S. border with \nMexico to limit the flow of illegal immigrants. ( ② ) Texas \nsheriffs recently developed a novel use of the Internet to help \nthem keep watch on the border. ( ③ ) Citizens who want to \nhelp monitor the border can go online and serve as “virtual \nTexas deputies.” ( ④ ) If they see anyone trying to cross \nthe border, they send a report to the sheriff’s office, which \nfollows up, sometimes with the help of the U.S. Border Patrol.",
+   "area": "독해",
+   "why": "주어진 문장의 They는 Texas sheriffs를 가리키고, 카메라 영상을 웹사이트에 올렸다는 내용이에요. 인터넷을 새롭게 활용했다는 문장 뒤, 시민들이 온라인으로 감시한다는 문장 앞인 ③이 맞아요.",
+   "wrong": [
+    "① 이민 개혁이 정치적 지뢰밭이라는 도입 뒤라 아직 보안관 이야기가 없어요.",
+    "② They가 가리킬 대상(sheriffs)이 아직 나오지 않았어요.",
+    "④ 시민들이 온라인 감시를 한다는 설명 뒤에 오면 영상 설치 설명이 늦어져요."
+   ],
+   "key": [
+    "문장 삽입",
+    "지시어 They",
+    "virtual deputies"
+   ],
+   "summary": "They(텍사스 보안관들)가 카메라를 설치한 내용은 ③에 들어가요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "19. 주어진 글 다음에 이어질 글의 순서로 알맞은 것은? \nAll civilizations rely on government administration. Perhaps \nno civilization better exemplifies this than ancient Rome.\n(A) To rule an area that large, the Romans, based in what \nis now central Italy, needed an effective system of \ngovernment administration.\n(B) Actually, the word “civilization” itself comes from the \nLatin word civis, meaning “citizen.”\n(C) Latin was the language of ancient Rome, whose territory \nstretched from the Mediterranean basin all the way to \nparts of Great Britain in the north and the Black Sea \nto the east.\n① (A) －(B) －(C) ② (B) －(A) －(C)\n③ (B) －(C) －(A) ④ (C) －(A) －(B)",
+   "area": "독해",
+   "why": "주어진 글이 고대 로마를 들자, (B)는 civilization이 라틴어 civis에서 왔다고 하고, (C)는 라틴어가 로마의 언어이며 영토가 넓었다고 해요. (A)의 'that large'는 (C)의 넓은 영토를 받으므로 (B)-(C)-(A)예요.",
+   "wrong": [
+    "① (A)의 'that large'가 가리킬 영토 설명이 앞에 없어요.",
+    "② (A)가 (C)보다 먼저 오면 'that large'가 받을 내용이 없어요.",
+    "④ (C)의 Latin은 (B)에서 라틴어가 먼저 나와야 자연스러워요."
+   ],
+   "key": [
+    "글의 순서",
+    "라틴어 civis",
+    "that large"
+   ],
+   "summary": "(B) 어원 → (C) 라틴어와 로마 영토 → (A) 넓은 영토 통치 순서예요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "20. 밑줄 친 부분에 들어갈 말로 알맞은 것은?\nOver the last fifty years, all major subdisciplines in psychology \nhave become more and more isolated from each other as \ntraining becomes increasingly specialized and narrow in \nfocus. As some psychologists have long argued, if the field \nof psychology is to mature and advance scientifically, its \ndisparate parts (for example, neuroscience, developmental, \ncognitive, personality, and social) must become whole and \nintegrated again. Science advances when distinct topics become \ntheoretically and empirically integrated under simplifying \ntheoretical frameworks. Psychology of science will encourage \ncollaboration among psychologists from various sub-areas, \nhelping the field achieve coherence rather than continued \nfragmentation. In this way, psychology of science might act \nas a template for psychology as a whole by integrating under \none discipline all of the major fractions/factions within the \nfield. It would be no small feat and of no small import if \nthe psychology of science could become a model for the \nparent discipline on how to combine resources and study \nscience ______________________.\n① from a unified perspective\n② in dynamic aspects\n③ throughout history\n④ with accurate evidence",
+   "area": "독해",
+   "why": "심리학 하위 분야가 고립되어 있으니 다시 통합되어야 하고, 과학 심리학이 그 통합의 모델이 될 수 있다는 글이에요. 빈칸은 '통일된 관점에서'가 알맞아요.",
+   "wrong": [
+    "② dynamic aspects(역동적 측면)는 통합이라는 핵심과 관계없어요.",
+    "③ throughout history(역사 전반)는 문맥과 맞지 않아요.",
+    "④ with accurate evidence(정확한 증거)는 통합 주제와 관계없어요."
+   ],
+   "key": [
+    "통합",
+    "fragmentation",
+    "unified perspective"
+   ],
+   "summary": "심리학은 분열 대신 통일된 관점으로 통합되어야 해요.",
+   "status": "ok"
+  }
+ ],
+ "check": "blind"
+}

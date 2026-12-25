@@ -1,0 +1,412 @@
+{
+ "exam": "jibang9",
+ "year": "2023",
+ "subj": "bf6e5992",
+ "name": "2023 지방직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-25",
+ "agree": 20,
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[1～4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.  1. Further explanations on our project will be given in subsequent  presentations. ① required ② following ③ advanced ④ supplementary",
+   "area": "어휘",
+   "why": "subsequent는 '그다음의, 뒤이은'이라는 뜻이에요. 추가 설명은 '이후의' 발표에서 하겠다는 문맥이니 following이 가장 가까워요.",
+   "wrong": [
+    "① required는 '필수의'라는 뜻이에요.",
+    "③ advanced는 '고급의, 앞선'이라는 뜻이에요.",
+    "④ supplementary는 '보충의'라는 뜻으로 순서의 의미가 없어요."
+   ],
+   "key": [
+    "subsequent",
+    "following",
+    "뒤이은"
+   ],
+   "summary": "subsequent = following(다음의)이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[1～4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.  2. Folkways are customs that members of a group are expected  to follow to show courtesy to others. For example, saying  “excuse me” when you sneeze is an American folkway. ① charity ② humility ③ boldness ④ politeness",
+   "area": "어휘",
+   "why": "courtesy는 '예의, 공손함'이에요. 재채기할 때 excuse me라고 말하는 예시도 예의를 보여 주는 것이니 politeness가 정답이에요.",
+   "wrong": [
+    "① charity는 '자선'이라는 뜻이에요.",
+    "② humility는 '겸손'으로 예의와 비슷해 보여도 뜻이 달라요.",
+    "③ boldness는 '대담함'이라는 뜻이에요."
+   ],
+   "key": [
+    "courtesy",
+    "politeness",
+    "예의"
+   ],
+   "summary": "courtesy = politeness(예의)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[1～4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.  3. These children have been brought up on a diet of healthy  food. ① raised ② advised ③ observed ④ controlled",
+   "area": "어휘",
+   "why": "bring up은 '(아이를) 기르다, 양육하다'라는 뜻이에요. 건강한 음식으로 '길러졌다'는 문맥이니 raised가 정답이에요.",
+   "wrong": [
+    "② advised는 '조언받은'이라는 뜻이에요.",
+    "③ observed는 '관찰된'이라는 뜻이에요.",
+    "④ controlled는 '통제된'이라는 뜻이에요."
+   ],
+   "key": [
+    "bring up",
+    "raise",
+    "양육하다"
+   ],
+   "summary": "bring up = raise(기르다)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[1～4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.  4. Slavery was not done away with until the nineteenth century  in the U.S. ① abolished ② consented ③ criticized ④ justified",
+   "area": "어휘",
+   "why": "do away with는 '없애다, 폐지하다'라는 뜻이에요. 노예제가 19세기에야 '폐지되었다'는 문맥이니 abolished가 정답이에요.",
+   "wrong": [
+    "② consented는 '동의된'이라는 뜻이에요.",
+    "③ criticized는 '비판받은'이라는 뜻이에요.",
+    "④ justified는 '정당화된'이라는 뜻으로 반대 방향이에요."
+   ],
+   "key": [
+    "do away with",
+    "abolish",
+    "폐지하다"
+   ],
+   "summary": "do away with = abolish(폐지하다)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "5. 밑줄 친 부분에 들어갈 말로 가장 적절한 것은? Voters demanded that there should be greater _________ in  the election process so that they could see and understand it  clearly. ① deception ② flexibility ③ competition ④ transparency",
+   "area": "어휘",
+   "why": "유권자들이 선거 과정을 '분명히 보고 이해할 수 있도록' 요구했으니 들어갈 말은 '투명성(transparency)'이에요.",
+   "wrong": [
+    "① deception(속임수)은 유권자가 요구할 것이 아니에요.",
+    "② flexibility(유연성)는 '분명히 볼 수 있게'와 연결되지 않아요.",
+    "③ competition(경쟁)도 '보고 이해하다'와 관계가 약해요."
+   ],
+   "key": [
+    "transparency",
+    "선거 과정",
+    "투명성"
+   ],
+   "summary": "보고 이해할 수 있게 하는 것은 투명성이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "6. 밑줄 친 부분 중 어법상 옳지 않은 것은? One reason for upsets in sports—①in which the team  ②predicted to win and supposedly superior to their opponents  surprisingly loses the contest—is ③what the superior team  may not have perceived their opponents as ④threatening to  their continued success.",
+   "area": "문법",
+   "why": "is 뒤에 오는 절은 주어·목적어 등이 다 갖춰진 완전한 문장이에요(the superior team may not have perceived their opponents as ~). 완전한 절을 이끄는 명사절 접속사는 that이므로 what이 틀려요.",
+   "wrong": [
+    "① 선행사 upsets를 받는 '전치사+관계대명사' in which는 맞아요.",
+    "② 팀이 '이길 것으로 예측된' 것이므로 과거분사 predicted가 맞아요.",
+    "④ perceive A as B에서 B 자리에 형용사 threatening이 와서 맞아요."
+   ],
+   "key": [
+    "명사절 that",
+    "what과 that 구별",
+    "perceive A as B"
+   ],
+   "summary": "완전한 절 앞에는 what이 아니라 that을 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "7. 밑줄 친 부분이 어법상 옳지 않은 것은? ① I should have gone this morning, but I was feeling a bit ill. ② These days we do not save as much money as we used to. ③ The rescue squad was happy to discover an alive man. ④ The picture was looked at carefully by the art critic.",
+   "area": "문법",
+   "why": "alive는 서술적으로만 쓰는 형용사라 명사 앞에서 꾸밀 수 없어요. a living man처럼 써야 하므로 ③이 틀려요.",
+   "wrong": [
+    "① should have p.p.는 '~했어야 했는데'라는 후회 표현으로 맞아요.",
+    "② as much money as we used to (save)는 원급 비교로 맞아요.",
+    "④ look at은 구동사라 수동태 was looked at으로 쓸 수 있어요."
+   ],
+   "key": [
+    "서술적 형용사",
+    "alive",
+    "a living man"
+   ],
+   "summary": "alive는 명사 앞에 쓰지 못해요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "8. 우리말을 영어로 잘못 옮긴 것은? ① 우리는 그의 연설에 감동하게 되었다. →We were made touching with his speech. ② 비용은 차치하고 그 계획은 훌륭한 것이었다. →Apart from its cost, the plan was a good one. ③ 그들은 뜨거운 차를 마시는 동안에 일몰을 보았다. →They watched the sunset while drinking hot tea. ④ 과거 경력 덕분에 그는 그 프로젝트에 적합하였다. →His past experience made him suited for the project. [9～10] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "area": "문법",
+   "why": "우리가 '감동을 받은' 것이므로 감정 동사는 과거분사를 써야 해요. We were touched by his speech처럼 써야 하는데 touching을 써서 ①이 잘못 옮겼어요.",
+   "wrong": [
+    "② apart from은 '~은 별도로 하고(차치하고)'라서 맞아요.",
+    "③ while drinking은 '마시는 동안'을 분사구문으로 맞게 나타냈어요.",
+    "④ made him suited for(그를 적합하게 만들었다)로 맞게 옮겼어요."
+   ],
+   "key": [
+    "감정동사 분사",
+    "touched",
+    "apart from"
+   ],
+   "summary": "감동을 받은 쪽은 touched를 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[9～10] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.  9. A: Pardon me, but could you give me a hand, please? B: ________________________________________________ A: I’m trying to find the Personnel Department. I have an  appointment at 10. B: It’s on the third floor. A: How can I get up there? B: Take the elevator around the corner. ① We have no idea how to handle this situation. ② Would you mind telling us who is in charge? ③ Yes. I could use some help around here. ④ Sure. Can I help you with anything?",
+   "area": "생활영어",
+   "why": "A가 도와줄 수 있냐고 묻고, 빈칸 뒤에 무엇을 찾는지 설명해요. 그러니 B는 '물론이죠, 무엇을 도와드릴까요?'라고 해야 자연스러워요.",
+   "wrong": [
+    "① 이 상황을 어떻게 할지 모르겠다는 말은 도움 요청에 맞지 않아요.",
+    "② 책임자가 누군지 묻는 것은 B가 할 말이 아니에요.",
+    "③ '여기 도움이 좀 필요하다'는 오히려 B가 도움을 청하는 말이에요."
+   ],
+   "key": [
+    "give me a hand",
+    "도움 요청",
+    "대화 흐름"
+   ],
+   "summary": "도움 요청에 '물론이죠, 뭘 도와드릴까요?'로 답해요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "[9～10] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.  10. A: You were the last one who left the office, weren’t you? B: Yes. Is there any problem? A: I found the office lights and air conditioners on this  morning. B: Really? Oh, no. Maybe I forgot to turn them off last  night. A: Probably they were on all night. B: ________________________________________________ ① Don’t worry. This machine is working fine. ② That’s right. Everyone likes to work with you. ③ I’m sorry. I promise I’ll be more careful from now on. ④ Too bad. You must be tired because you get off work too late. 2023년도 지방공무원 9급 등 공개경쟁임용 필기시험 영    어",
+   "area": "생활영어",
+   "why": "B가 불과 에어컨을 끄지 않아 밤새 켜져 있었던 상황이에요. 그러니 '죄송해요, 앞으로 더 조심할게요'라는 사과가 알맞아요.",
+   "wrong": [
+    "① 기계가 잘 작동한다는 말은 엉뚱한 대답이에요.",
+    "② 모두 너와 일하는 걸 좋아한다는 말은 상황과 무관해요.",
+    "④ 퇴근이 늦어 피곤하겠다는 위로는 실수한 B가 할 말이 아니에요."
+   ],
+   "key": [
+    "사과 표현",
+    "실수 인정",
+    "대화 흐름"
+   ],
+   "summary": "실수를 지적받으면 사과하고 다짐하는 말이 와요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "11. 두 사람의 대화 중 자연스럽지 않은 것은? ① A: How would you like your hair done? B: I’m a little tired of my hair color. I’d like to dye it. ② A: What can we do to slow down global warming? B: First of all, we can use more public transportation. ③ A: Anna, is that you? Long time no see! How long has it been? B: It took me about an hour and a half by car. ④ A: I’m worried about Paul. He looks unhappy. What should I do? B: If I were you, I’d wait until he talks about his troubles.",
+   "area": "생활영어",
+   "why": "A가 '오랜만이야, 얼마 만이지?'라며 만나지 못한 기간을 물었는데 B는 '차로 1시간 반 걸렸다'고 이동 시간을 답해요. 그래서 ③이 어색해요.",
+   "wrong": [
+    "① 머리를 어떻게 해 줄지 묻자 염색하고 싶다고 답해 자연스러워요.",
+    "② 지구 온난화를 늦출 방법을 묻자 대중교통 이용을 답해 자연스러워요.",
+    "④ 걱정되는 친구에 대해 조언을 구하자 기다려 보라고 답해 자연스러워요."
+   ],
+   "key": [
+    "How long has it been",
+    "대화 응답",
+    "어색한 대화"
+   ],
+   "summary": "얼마 만이냐는 질문에 걸린 시간을 답해 어색해요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "12. 다음 글의 제목으로 가장 적절한 것은? Well-known author Daniel Goleman has dedicated his life  to the science of human relationships. In his book Social  Intelligence he discusses results from neuro-sociology to  explain how sociable our brains are. According to Goleman,  we are drawn to other people’s brains whenever we engage  with another person. The human need for meaningful  connectivity with others, in order to deepen our relationships,  is what we all crave, and yet there are countless articles and  studies suggesting that we are lonelier than we ever have been  and loneliness is now a world health epidemic. Specifically,  in Australia, according to a national Lifeline survey, more  than 80 % of those surveyed believe our society is becoming  a lonelier place. Yet, our brains crave human interaction. ① Lonely People ② Sociable Brains ③ Need for Mental Health Survey ④ Dangers of Human Connectivity",
+   "area": "독해",
+   "why": "골먼의 연구를 들어 우리 뇌는 다른 사람과의 교류를 갈망하는 사회적인 뇌라고 설명하고, 외로움이 커져도 뇌는 사람과의 상호작용을 원한다고 마무리해요. 그래서 제목은 Sociable Brains가 알맞아요.",
+   "wrong": [
+    "① 외로운 사람들은 글의 일부 사례일 뿐 중심 내용이 아니에요.",
+    "③ 정신 건강 조사의 필요성은 다루지 않아요.",
+    "④ 사람 간 연결의 위험은 글 내용과 반대예요."
+   ],
+   "key": [
+    "사회적 지능",
+    "사교적인 뇌",
+    "인간 상호작용"
+   ],
+   "summary": "우리 뇌는 사람과의 교류를 원하는 사교적인 뇌예요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "13. 다음 글의 주제로 가장 적절한 것은? Certainly some people are born with advantages (e.g., physical  size for jockeys, height for basketball players, an “ear” for  music for musicians). Yet only dedication to mindful, deliberate  practice over many years can turn those advantages into  talents and those talents into successes. Through the same  kind of dedicated practice, people who are not born with  such advantages can develop talents that nature put a little  farther from their reach. For example, even though you may  feel that you weren’t born with a talent for math, you can  significantly increase your mathematical abilities through  mindful, deliberate practice. Or, if you consider yourself  “naturally” shy, putting in the time and effort to develop  your social skills can enable you to interact with people at  social occasions with energy, grace, and ease. ① advantages some people have over others ② importance of constant efforts to cultivate talents ③ difficulties shy people have in social interactions ④ need to understand one’s own strengths and weaknesses",
+   "area": "독해",
+   "why": "타고난 장점도 오랜 기간의 의식적인 연습이 있어야 재능과 성공이 되고, 타고나지 않아도 연습으로 재능을 키울 수 있다고 해요. 그래서 주제는 '재능을 키우기 위한 꾸준한 노력의 중요성'이에요.",
+   "wrong": [
+    "① 일부 사람이 가진 장점은 도입 예시일 뿐이에요.",
+    "③ 수줍은 사람의 어려움은 하나의 예시로만 나와요.",
+    "④ 자신의 강점과 약점을 이해할 필요성은 다루지 않아요."
+   ],
+   "key": [
+    "의식적인 연습",
+    "재능 개발",
+    "꾸준한 노력"
+   ],
+   "summary": "재능은 꾸준하고 의식적인 연습으로 키워져요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "14. 다음 글의 요지로 가장 적절한 것은? Dr. Roossinck and her colleagues found by chance that a virus  increased resistance to drought on a plant that is widely used  in botanical experiments. Their further experiments with a  related virus showed that was true of 15 other plant species,  too. Dr. Roossinck is now doing experiments to study another  type of virus that increases heat tolerance in a range of  plants. She hopes to extend her research to have a deeper  understanding of the advantages that different sorts of viruses  give to their hosts. That would help to support a view which  is held by an increasing number of biologists, that many  creatures rely on symbiosis, rather than being self-sufficient. ① Viruses demonstrate self-sufficiency of biological beings. ② Biologists should do everything to keep plants virus-free. ③ The principle of symbiosis cannot be applied to infected plants. ④ Viruses sometimes do their hosts good, rather than harming them.",
+   "area": "독해",
+   "why": "바이러스가 식물의 가뭄 저항력과 열 내성을 높였다는 연구를 소개하며 생물이 공생에 의존한다는 견해를 뒷받침한다고 해요. 그래서 '바이러스가 때로는 숙주를 해치기보다 이롭게 한다'가 요지예요.",
+   "wrong": [
+    "① 글은 생물이 자급자족이 아니라 공생에 의존한다고 했어요.",
+    "② 식물을 바이러스 없게 해야 한다는 주장은 글과 반대예요.",
+    "③ 감염된 식물에서 공생이 나타난다고 했으니 반대 내용이에요."
+   ],
+   "key": [
+    "바이러스",
+    "숙주에 이로움",
+    "공생"
+   ],
+   "summary": "어떤 바이러스는 숙주에게 도움을 줘요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "15. 다음 글의 내용과 일치하지 않는 것은? The traditional way of making maple syrup is interesting. A  sugar maple tree produces a watery sap each spring, when  there is still lots of snow on the ground. To take the sap out  of the sugar maple tree, a farmer makes a slit in the bark  with a special knife, and puts a “tap” on the tree. Then the  farmer hangs a bucket from the tap, and the sap drips into  it. That sap is collected and boiled until a sweet syrup  remains—forty gallons of sugar maple tree “water” make one  gallon of syrup. That’s a lot of buckets, a lot of steam, and  a lot of work. Even so, most of maple syrup producers are  family farmers who collect the buckets by hand and boil the  sap into syrup themselves. ① 사탕단풍나무에서는 매년 봄에 수액이 생긴다. ② 사탕단풍나무의 수액을 얻기 위해 나무껍질에 틈새를 만든다. ③ 단풍나무시럽 1갤론을 만들려면 수액 40갤론이 필요하다. ④ 단풍나무시럽을 만들기 위해 기계로 수액 통을 수거한다.",
+   "area": "독해",
+   "why": "글 마지막에 대부분의 생산자가 가족 농부로 통을 '손으로(by hand)' 거둔다고 했어요. 기계로 수거한다는 ④는 글과 일치하지 않아요.",
+   "wrong": [
+    "① 사탕단풍나무는 매년 봄에 수액을 만든다고 했어요.",
+    "② 특수 칼로 껍질에 틈(slit)을 낸다고 했어요.",
+    "③ 수액 40갤론으로 시럽 1갤론을 만든다고 했어요."
+   ],
+   "key": [
+    "메이플 시럽",
+    "수액 채취",
+    "손으로 수거"
+   ],
+   "summary": "수액 통은 기계가 아니라 손으로 거둬요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "16. 다음 글의 흐름상 어색한 문장은? I once took a course in short-story writing and during that  course a renowned editor of a leading magazine talked to our  class. ①He said he could pick up any one of the dozens  of stories that came to his desk every day and after reading  a few paragraphs he could feel whether or not the author  liked people. ②“If the author doesn’t like people,” he said,  “people won’t like his or her stories.” ③The editor kept  stressing the importance of being interested in people during  his talk on fiction writing. ④Thurston, a great magician, said  that every time he went on stage he said to himself, “I am  grateful because I’m successful.” At the end of the talk, he  concluded, “Let me tell you again. You have to be interested  in people if you want to be a successful writer of stories.” 2023년도 지방공무원 9급 등 공개경쟁임용 필기시험 영    어",
+   "area": "독해",
+   "why": "글은 편집자가 '사람에게 관심을 가져야 좋은 소설가가 된다'고 강조한 강연 이야기예요. ④는 마술사 서스턴이 무대에 설 때 한 말이라 흐름에서 벗어나요.",
+   "wrong": [
+    "① 편집자가 몇 문단만 읽어도 작가가 사람을 좋아하는지 안다는 내용으로 흐름에 맞아요.",
+    "② 작가가 사람을 좋아하지 않으면 독자도 그 이야기를 좋아하지 않는다는 말로 이어져요.",
+    "③ 편집자가 사람에 대한 관심을 계속 강조했다는 내용으로 흐름에 맞아요."
+   ],
+   "key": [
+    "단편 소설 쓰기",
+    "사람에 대한 관심",
+    "무관한 문장"
+   ],
+   "summary": "편집자 강연 이야기에 마술사 이야기가 끼어 있어요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "17. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은? Just a few years ago, every conversation about artificial  intelligence (AI) seemed to end with an apocalyptic prediction. (A) More recently, however, things have begun to change.  AI has gone from being a scary black box to something  people can use for a variety of use cases. (B) In 2014, an expert in the field said that, with AI, we  are summoning the demon, while a Nobel Prize winning  physicist said that AI could spell the end of the human  race. (C) This shift is because these technologies are finally being  explored at scale in the industry, particularly for market  opportunities. ① (A) －(B) －(C) ② (B) －(A) －(C) ③ (B) －(C) －(A) ④ (C) －(A) －(B)",
+   "area": "독해",
+   "why": "몇 년 전 AI 대화는 종말론적 예측으로 끝났다는 글 뒤에, 2014년 전문가와 물리학자의 경고를 든 (B)가 와요. 이어 최근 상황이 바뀌었다는 (A), 그 변화의 이유를 설명하는 (C) 순서예요.",
+   "wrong": [
+    "① (A)의 '최근엔 바뀌었다'는 예전 비관론 사례 (B) 다음에 와야 해요.",
+    "③ (C)의 This shift(이 변화)는 변화를 말한 (A) 뒤에 와야 해요.",
+    "④ (C)가 처음 오면 This shift가 가리킬 대상이 없어요."
+   ],
+   "key": [
+    "인공지능",
+    "종말론적 예측",
+    "글의 순서"
+   ],
+   "summary": "과거 비관론(B) → 최근 변화(A) → 변화의 이유(C)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "18. 주어진 문장이 들어갈 위치로 가장 적절한 것은? Yet, requests for such self-assessments are pervasive throughout  one’s career. The fiscal quarter just ended. Your boss comes by to ask  you how well you performed in terms of sales this quarter.  How do you describe your performance? As excellent? Good?  Terrible? ( ① ) Unlike when someone asks you about an  objective performance metric (e.g., how many dollars in sales  you brought in this quarter), how to subjectively describe  your performance is often unclear. There is no right answer.  ( ② ) You are asked to subjectively describe your own  performance in school applications, in job applications, in  interviews, in performance reviews, in meetings—the list goes  on. ( ③ ) How you describe your performance is what we call  your level of self-promotion. ( ④ ) Since self-promotion is a  pervasive part of work, people who do more self-promotion  may have better chances of being hired, being promoted, and  getting a raise or a bonus. [19～20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "area": "독해",
+   "why": "주어진 문장은 Yet으로 시작해 '그런데도 이런 자기 평가 요청은 경력 내내 흔하다'고 해요. '정답이 없다' 뒤, 학교·취업 지원서·면접 등 요청 사례를 나열하는 문장 앞인 ②에 들어가야 해요.",
+   "wrong": [
+    "① 이 자리 뒤에서야 주관적 평가가 불분명하다는 설명이 나오므로 Yet이 이어질 근거가 부족해요.",
+    "③ 이미 다양한 요청 사례를 나열한 뒤라 '흔하다'는 말이 반복돼 어색해요.",
+    "④ 이 자리는 자기 홍보 개념을 정의한 뒤라 흐름이 맞지 않아요."
+   ],
+   "key": [
+    "자기 평가",
+    "자기 홍보",
+    "문장 삽입"
+   ],
+   "summary": "'정답이 없다' 뒤에 'Yet 그런 요청은 흔하다'가 와요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[19～20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.  19. We live in the age of anxiety. Because being anxious can  be an uncomfortable and scary experience, we resort to  conscious or unconscious strategies that help reduce anxiety  in the moment—watching a movie or TV show, eating,  video-game playing, and overworking. In addition, smartphones  also provide a distraction any time of the day or night.  Psychological research has shown that distractions serve as  a common anxiety avoidance strategy. _________, however,  these avoidance strategies make anxiety worse in the long  run. Being anxious is like getting into quicksand—the more  you fight it, the deeper you sink. Indeed, research strongly  supports a well-known phrase that “What you resist, persists.” ① Paradoxically ② Fortunately ③ Neutrally ④ Creatively",
+   "area": "독해",
+   "why": "주의 분산은 불안을 줄이려는 회피 전략인데, 빈칸 뒤에서는 이 전략이 오히려 불안을 더 키운다고 해요. 기대와 반대되는 결과를 말하니 Paradoxically(역설적으로)가 알맞아요.",
+   "wrong": [
+    "② Fortunately(다행히)는 불안이 더 나빠진다는 내용과 맞지 않아요.",
+    "③ Neutrally(중립적으로)는 문맥과 관계없어요.",
+    "④ Creatively(창의적으로)도 문맥과 관계없어요."
+   ],
+   "key": [
+    "불안",
+    "회피 전략",
+    "역설"
+   ],
+   "summary": "불안을 피하려는 전략이 역설적으로 불안을 키워요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "[19～20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.  20. How many different ways do you get information? Some  people might have six different kinds of communications to  answer—text messages, voice mails, paper documents, regular  mail, blog posts, messages on different online services. Each  of these is a type of in-box, and each must be processed on  a continuous basis. It’s an endless process, but it doesn’t  have to be exhausting or stressful. Getting your information  management down to a more manageable level and into a  productive zone starts by ____________________________.  Every place you have to go to check your messages or to read  your incoming information is an in-box, and the more you  have, the harder it is to manage everything. Cut the number  of in-boxes you have down to the smallest number possible  for you still to function in the ways you need to. ① setting several goals at once ② immersing yourself in incoming information ③ minimizing the number of in-boxes you have ④ choosing information you are passionate about",
+   "area": "독해",
+   "why": "빈칸 뒤에서 수신함이 많을수록 관리가 어렵다며 수신함 수를 가능한 한 줄이라고 해요. 그래서 정보 관리는 '가진 수신함의 수를 최소화하는 것'에서 시작해요.",
+   "wrong": [
+    "① 여러 목표를 한꺼번에 세우는 것은 글 내용과 관계없어요.",
+    "② 들어오는 정보에 몰두하라는 것은 글의 방향과 반대예요.",
+    "④ 열정이 있는 정보를 고르라는 내용은 나오지 않아요."
+   ],
+   "key": [
+    "정보 관리",
+    "수신함",
+    "최소화"
+   ],
+   "summary": "정보 관리는 수신함 수를 줄이는 데서 시작해요.",
+   "status": "ok"
+  }
+ ],
+ "check": "blind"
+}

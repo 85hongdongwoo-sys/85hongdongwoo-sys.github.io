@@ -1,0 +1,399 @@
+{
+ "exam": "jibang9",
+ "year": "2022",
+ "subj": "bf6e5992",
+ "name": "2022 지방직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-25",
+ "agree": 19,
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 1. School teachers have to be flexible to cope with different \nability levels of the students.\n① strong ② adaptable\n③ honest ④ passionate",
+   "area": "어휘",
+   "why": "flexible은 '융통성 있는, 유연한'이라는 뜻이에요. 학생들의 다양한 수준에 맞춰야 한다는 문맥에도 '적응력 있는'이라는 adaptable이 가장 가까워요.",
+   "wrong": [
+    "① strong은 '강한'이라는 뜻이에요.",
+    "③ honest는 '정직한'이라는 뜻이에요.",
+    "④ passionate는 '열정적인'이라는 뜻이에요."
+   ],
+   "key": [
+    "flexible",
+    "adaptable",
+    "유연한"
+   ],
+   "summary": "flexible은 adaptable(적응력 있는)과 같은 뜻이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 2. Crop yields vary, improving in some areas and falling in \nothers.\n① change ② decline\n③ expand ④ include",
+   "area": "어휘",
+   "why": "vary는 '서로 다르다, 달라지다'라는 뜻이에요. 어떤 곳은 늘고 어떤 곳은 줄어든다는 문맥으로 보아 change가 가장 가까워요.",
+   "wrong": [
+    "② decline은 '감소하다'로 한쪽 방향만 나타내요.",
+    "③ expand는 '확대하다'라는 뜻이에요.",
+    "④ include는 '포함하다'라는 뜻이에요."
+   ],
+   "key": [
+    "vary",
+    "change",
+    "작물 수확량"
+   ],
+   "summary": "vary는 change(변하다)와 뜻이 가까워요.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 3. I don’t feel inferior to anyone with respect to my \neducation.\n① in danger of ② in spite of\n③ in favor of ④ in terms of",
+   "area": "어휘",
+   "why": "with respect to는 '~에 관하여, ~의 면에서'라는 뜻이에요. 같은 뜻의 표현은 in terms of예요.",
+   "wrong": [
+    "① in danger of는 '~할 위험에 처한'이라는 뜻이에요.",
+    "② in spite of는 '~에도 불구하고'라는 뜻이에요.",
+    "③ in favor of는 '~에 찬성하여'라는 뜻이에요."
+   ],
+   "key": [
+    "with respect to",
+    "in terms of",
+    "~에 관하여"
+   ],
+   "summary": "with respect to는 in terms of와 같은 뜻이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 4. 밑줄 친 부분에 들어갈 말로 가장 적절한 것은?\nSometimes we ________ money long before the next \npayday.\n① turn into ② start over\n③ put up with ④ run out of\n※ 어법상 옳지 않은 것을 고르시오. [문  5.～문  6.]",
+   "area": "어휘",
+   "why": "다음 월급날 훨씬 전에 돈이 '떨어진다'는 문맥이라 run out of(~이 바닥나다)가 알맞아요.",
+   "wrong": [
+    "① turn into는 '~으로 변하다'라는 뜻이에요.",
+    "② start over는 '다시 시작하다'라는 뜻이에요.",
+    "③ put up with는 '참다'라는 뜻이에요."
+   ],
+   "key": [
+    "run out of",
+    "바닥나다",
+    "동사구"
+   ],
+   "summary": "돈이 떨어지는 것은 run out of money예요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 5. ① He asked me why I kept coming back day after day.\n② Toys children wanted all year long has recently discarded.\n③ She is someone who is always ready to lend a helping hand.\n④ Insects are often attracted by scents that aren’t obvious to us.",
+   "area": "문법",
+   "why": "주어 Toys는 복수이고 장난감은 버려지는 대상이라 수동태 have recently been discarded가 되어야 해요. has discarded는 수 일치와 태 모두 틀려요.",
+   "wrong": [
+    "① why I kept coming은 간접의문문 어순(의문사+주어+동사)이 맞아요.",
+    "③ someone who is ready to에서 관계대명사와 수 일치가 맞아요.",
+    "④ scents that aren't obvious에서 복수 선행사와 aren't가 일치해요."
+   ],
+   "key": [
+    "수 일치",
+    "수동태",
+    "관계절 생략"
+   ],
+   "summary": "Toys는 복수이고 버려지는 것이니 have been discarded예요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 6. ① You can write on both sides of the paper.\n② My home offers me a feeling of security, warm, and love.\n③ The number of car accidents is on the rise.\n④ Had I realized what you were intending to do, I would \nhave stopped you.\n※ 우리말을 영어로 잘못 옮긴 것을 고르시오. [문  7.～문  8.]",
+   "area": "문법",
+   "why": "a feeling of security, warm, and love는 명사가 나열되어야 하는데 warm만 형용사예요. 병렬 구조에 맞게 warmth로 고쳐야 해요.",
+   "wrong": [
+    "① both sides of the paper는 올바른 표현이에요.",
+    "③ The number of + 복수명사는 단수 취급이라 is가 맞아요.",
+    "④ Had I realized는 If I had realized의 도치로 가정법 과거완료가 맞아요."
+   ],
+   "key": [
+    "병렬 구조",
+    "품사",
+    "가정법 도치"
+   ],
+   "summary": "나열된 명사 사이에 형용사 warm은 warmth로 고쳐요.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 7. ① 나는 단 한 푼의 돈도 낭비할 수 없다.\n→ I can afford to waste even one cent.\n② 그녀의 얼굴에서 미소가 곧 사라졌다.\n→ The smile soon faded from her face.\n③ 그녀는 사임하는 것 외에는 대안이 없었다.\n→ She had no alternative but to resign.\n④ 나는 5년 후에 내 사업을 시작할 작정이다.\n→ I’m aiming to start my own business in five years.",
+   "area": "문법",
+   "why": "'낭비할 수 없다'는 부정인데 영문 can afford는 긍정이에요. I can't afford to waste even one cent가 되어야 해요.",
+   "wrong": [
+    "② fade from은 '~에서 사라지다'로 알맞아요.",
+    "③ have no alternative but to는 '~할 수밖에 없다'로 알맞아요.",
+    "④ aim to와 in five years(5년 후에)가 알맞아요."
+   ],
+   "key": [
+    "can't afford to",
+    "부정",
+    "영작"
+   ],
+   "summary": "'할 수 없다'에는 can't afford to를 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 8. ① 식사를 마치자마자 나는 다시 배고프기 시작했다.\n→ No sooner I have finishing the meal than I started feeling \nhungry again.\n② 그녀는 조만간 요금을 내야만 할 것이다.\n→ She will have to pay the bill sooner or later.\n③ 독서와 정신의 관계는 운동과 신체의 관계와 같다.\n→ Reading is to the mind what exercise is to the body.\n④ 그는 대학에서 의학을 공부했으나 결국 회계 회사에서 일하게 \n되었다.\n→ He studied medicine at university but ended up working \nfor an accounting firm.",
+   "area": "문법",
+   "why": "'~하자마자 …했다'는 No sooner had I finished the meal than ~처럼 과거완료 도치를 써야 해요. No sooner I have finishing은 어순과 시제가 모두 틀려요.",
+   "wrong": [
+    "② sooner or later는 '조만간'으로 알맞아요.",
+    "③ A is to B what C is to D는 'A와 B의 관계는 C와 D의 관계와 같다'예요.",
+    "④ end up -ing는 '결국 ~하게 되다'로 알맞아요."
+   ],
+   "key": [
+    "No sooner ~ than",
+    "도치",
+    "과거완료"
+   ],
+   "summary": "No sooner 뒤에는 had + 주어 + p.p. 도치가 와요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 9. 두 사람의 대화 중 가장 어색한 것은?\n① A: I like this newspaper because it’s not opinionated.\nB: That’s why it has the largest circulation.\n② A: Do you have a good reason for being all dressed up?\nB: Yeah, I have an important job interview today.\n③ A: I can hit the ball straight during the practice but not \nduring the game.\nB: That happens to me all the time, too. \n④ A: Is there any particular subject you want to paint on \ncanvas?\nB: I didn’t do good in history when I was in high school.",
+   "area": "생활영어",
+   "why": "A는 캔버스에 그리고 싶은 주제를 묻는데 B는 고등학교 때 역사 성적이 나빴다고 엉뚱하게 답해요. 그래서 ④가 어색해요.",
+   "wrong": [
+    "① 치우치지 않아 좋다는 말에 그래서 발행 부수가 가장 많다고 답해 자연스러워요.",
+    "② 차려입은 이유를 묻자 면접이 있다고 답해 자연스러워요.",
+    "③ 연습 땐 잘 되는데 경기에선 안 된다는 말에 공감해 자연스러워요."
+   ],
+   "key": [
+    "생활영어",
+    "대화 흐름",
+    "동문서답"
+   ],
+   "summary": "그림 주제를 묻는데 역사 성적 이야기는 어색해요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 10.밑줄 친 부분에 들어갈 말로 가장 적절한 것은?\nA: Hey! How did your geography test go?\nB: Not bad, thanks. I’m just glad that it’s over! How \nabout you? How did your science exam go?\nA: Oh, it went really well. _______________________. \nI owe you a treat for that.\nB: It’s my pleasure. So, do you feel like preparing for \nthe math exam scheduled for next week?\nA: Sure. Let’s study together.\nB: It sounds good. See you later.\n① There’s no sense in beating yourself up over this\n② I never thought I would see you here\n③ Actually, we were very disappointed\n④ I can’t thank you enough for helping me with it",
+   "area": "생활영어",
+   "why": "A가 시험을 잘 봤다고 한 뒤 '한턱낼게'라고 하고 B가 '천만에'라고 답해요. 그러니 빈칸은 도와줘서 정말 고맙다는 ④가 알맞아요.",
+   "wrong": [
+    "① '자책할 필요 없다'는 시험을 잘 본 상황과 맞지 않아요.",
+    "② '여기서 볼 줄 몰랐다'는 문맥과 관계없어요.",
+    "③ '실망했다'는 시험을 잘 봤다는 말과 반대예요."
+   ],
+   "key": [
+    "감사 표현",
+    "I owe you",
+    "It's my pleasure"
+   ],
+   "summary": "도와준 것에 고맙다고 해야 '한턱낼게'로 이어져요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 11.주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\nFor people who are blind, everyday tasks such as sorting \nthrough the mail or doing a load of laundry present a \nchallenge.\n(A) That’s the thinking behind Aira, a new service that \nenables its thousands of users to stream live video \nof their surroundings to an on-demand agent, using \neither a smartphone or Aira’s proprietary glasses.\n(B) But what if they could “borrow” the eyes of someone \nwho could see?\n(C) The Aira agents, who are available 24/7, can then \nanswer questions, describe objects or guide users \nthrough a location.\n① (A) －(B) －(C) ② (A) －(C) －(B)\n③ (B) －(A) －(C) ④ (C) －(A) －(B)",
+   "area": "독해",
+   "why": "시각장애인의 일상이 어렵다는 말 뒤에 But으로 '보는 사람의 눈을 빌린다면?'이라는 (B)가 와요. 이어 그 생각에서 나온 Aira 서비스 소개 (A), 상담원이 하는 일 (C) 순서예요.",
+   "wrong": [
+    "① (A)의 That's the thinking이 가리킬 생각((B))이 먼저 나와야 해요.",
+    "② (A)가 첫 순서가 될 수 없고 (B)가 끝에 오면 어색해요.",
+    "④ (C)의 The Aira agents는 Aira가 소개된 뒤에 나와야 해요."
+   ],
+   "key": [
+    "글의 순서",
+    "지시어",
+    "Aira 서비스"
+   ],
+   "summary": "질문 (B) → 서비스 소개 (A) → 상담원 역할 (C) 순서예요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 12.주어진 문장이 들어갈 위치로 가장 적절한 곳은?\nThe comparison of the heart to a pump, however, is a \ngenuine analogy.\nAn analogy is a figure of speech in which two things are \nasserted to be alike in many respects that are quite \nfundamental. Their structure, the relationships of their \nparts, or the essential purposes they serve are similar, \nalthough the two things are also greatly dissimilar. Roses \nand carnations are not analogous. ( ① ) They both have \nstems and leaves and may both be red in color. ( ② ) \nBut they exhibit these qualities in the same way; they \nare of the same genus. ( ③ ) These are disparate things, \nbut they share important qualities: mechanical apparatus, \npossession of valves, ability to increase and decrease \npressures, and capacity to move fluids. ( ④ ) And the \nheart and the pump exhibit these qualities in different \nways and in different contexts.",
+   "area": "독해",
+   "why": "장미와 카네이션은 같은 속(genus)이라 유추가 아니라고 한 뒤, '그러나 심장과 펌프는 진정한 유추'라는 문장이 ③에 와야 해요. 그 뒤 These are disparate things가 심장과 펌프를 가리켜요.",
+   "wrong": [
+    "① 장미와 카네이션이 유추가 아닌 이유를 설명하기 전이라 맞지 않아요.",
+    "② 같은 방식으로 성질을 보인다는 설명 전이라 맞지 않아요.",
+    "④ 이미 심장과 펌프의 공통점을 설명한 뒤라 늦어요."
+   ],
+   "key": [
+    "문장 삽입",
+    "analogy",
+    "however"
+   ],
+   "summary": "These(심장과 펌프)가 나오기 직전에 들어가요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 13.다음 글의 제목으로 가장 적절한 것은?\nOne of the areas where efficiency can be optimized is \nthe work force, through increasing individual productivity\n―defined as the amount of work (products produced, \ncustomers served) an employee handles in a given time. \nIn addition to making sure you have invested in the right \nequipment, environment, and training to ensure optimal \nperformance, you can increase productivity by encouraging \nstaffers to put an end to a modern-day energy drain: \nmultitasking. Studies show it takes 25 to 40 percent \nlonger to get a job done when you’re simultaneously \ntrying to work on other projects. To be more productive, \nsays Andrew Deutscher, vice president of business \ndevelopment at consulting firm The Energy Project, \n“do one thing, uninterrupted, for a sustained period of time.”\n① How to Create More Options in Life\n② How to Enhance Daily Physical Performance\n③ Multitasking is the Answer for Better Efficiency\n④ Do One Thing at a Time for Greater Efficiency",
+   "area": "독해",
+   "why": "멀티태스킹이 일을 25~40% 늦춘다며 '한 가지 일을 방해받지 않고 지속하라'고 해요. 그래서 제목은 ④ '효율을 높이려면 한 번에 한 가지씩'이 알맞아요.",
+   "wrong": [
+    "① 삶의 선택지를 늘리는 법은 글과 관계없어요.",
+    "② 신체 능력 향상은 글의 주제가 아니에요.",
+    "③ 멀티태스킹이 답이라는 것은 글과 반대예요."
+   ],
+   "key": [
+    "제목",
+    "멀티태스킹",
+    "생산성"
+   ],
+   "summary": "효율을 높이려면 한 번에 한 가지 일을 하라는 글이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 14.글의 흐름상 가장 어색한 문장은?\nThe skill to have a good argument is critical in life. \nBut it’s one that few parents teach to their children. \n①We want to give kids a stable home, so we stop \nsiblings from quarreling and we have our own arguments \nbehind closed doors. ②Yet if kids never get exposed to \ndisagreement, we may eventually limit their creativity. \n③Children are most creative when they are free to \nbrainstorm with lots of praise and encouragement in a \npeaceful environment. ④It turns out that highly creative \npeople often grow up in families full of tension. They \nare not surrounded by fistfights or personal insults, but \nreal disagreements. When adults in their early 30s were \nasked to write imaginative stories, the most creative ones \ncame from those whose parents had the most conflict a \nquarter-century earlier.\n※ 다음 글의 내용과 일치하지 않는 것을 고르시오. [문 15.～문 16.]",
+   "area": "독해",
+   "why": "글은 갈등과 의견 충돌을 겪은 아이가 더 창의적이라고 말해요. 평화로운 환경에서 칭찬받을 때 가장 창의적이라는 ③은 흐름과 반대예요.",
+   "wrong": [
+    "① 부모가 다툼을 숨기는 상황을 보여 주는 도입이라 자연스러워요.",
+    "② 의견 충돌을 겪지 않으면 창의성이 제한될 수 있다는 주장이라 자연스러워요.",
+    "④ 창의적인 사람들이 긴장감 있는 가정에서 자랐다는 근거라 자연스러워요."
+   ],
+   "key": [
+    "무관한 문장",
+    "의견 충돌",
+    "창의성"
+   ],
+   "summary": "평화로운 환경이 창의성을 키운다는 문장은 흐름에 어긋나요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 15. Christopher Nolan is an Irish writer of some renown in \nthe English language. Brain damaged since birth, Nolan \nhas had little control over the muscles of his body, even \nto the extent of having difficulty in swallowing food. \nHe must be strapped to his wheelchair because he cannot \nsit up by himself. Nolan cannot utter recognizable speech \nsounds. Fortunately, though, his brain damage was such \nthat Nolan’s intelligence was undamaged and his hearing \nwas normal; as a result, he learned to understand speech \nas a young child. It was only many years later, though, \nafter he had reached 10 years, and after he had learned \nto read, that he was given a means to express his first \nwords. He did this by using a stick which was attached \nto his head to point to letters. It was in this ‘unicorn’ \nmanner, letter-by-letter, that he produced an entire book \nof poems and short stories, Dam-Burst of Dreams, while \nstill a teenager. \n① Christopher Nolan은 뇌 손상을 갖고 태어났다.\n② Christopher Nolan은 음식을 삼키는 것도 어려웠다.\n③ Christopher Nolan은 청각 장애로 인해 들을 수 없었다.\n④ Christopher Nolan은 10대일 때 책을 썼다.",
+   "area": "독해",
+   "why": "글에서 Nolan은 지능이 손상되지 않았고 청각도 정상(his hearing was normal)이라 어릴 때 말을 이해했다고 해요. 청각 장애로 들을 수 없었다는 ③이 일치하지 않아요.",
+   "wrong": [
+    "① 태어날 때부터 뇌 손상이 있었다고 했어요.",
+    "② 음식을 삼키는 데도 어려움이 있었다고 했어요.",
+    "④ 10대일 때 책을 냈다고 했어요."
+   ],
+   "key": [
+    "내용 일치",
+    "Christopher Nolan",
+    "청각 정상"
+   ],
+   "summary": "Nolan의 청각은 정상이었어요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 16. In many Catholic countries, children are often named \nafter saints; in fact, some priests will not allow parents \nto name their children after soap opera stars or football \nplayers. Protestant countries tend to be more free about \nthis; however, in Norway, certain names such as Adolf \nare banned completely. In countries where infant mortality \nis very high, such as in Africa, tribes only name their \nchildren when they reach five years old, the age in which \ntheir chances of survival begin to increase. Until that time, \nthey are referred to by the number of years they are. \nMany nations in the Far East give their children a unique \nname which in some way describes the circumstances \nof the child’s birth or the parents’ expectations and hopes \nfor the child. Some Australian aborigines can keep \nchanging their name throughout their life as the result of \nsome important experience which has in some way proved \ntheir wisdom, creativity or determination. For example, \nif one day, one of them dances extremely well, he or she \nmay decide to re-name him/herself ‘supreme dancer’ or \n‘light feet’.\n① Children are frequently named after saints in many Catholic \ncountries.\n② Some African children are not named until they turn five \nyears old.\n③ Changing one’s name is totally unacceptable in the culture \nof Australian aborigines.\n④ Various cultures name their children in different ways.",
+   "area": "독해",
+   "why": "호주 원주민 일부는 중요한 경험을 계기로 평생 이름을 계속 바꿀 수 있다고 했어요. 이름 바꾸기를 전혀 받아들이지 않는다는 ③이 일치하지 않아요.",
+   "wrong": [
+    "① 가톨릭 국가에서는 성인의 이름을 따서 짓는 경우가 많다고 했어요.",
+    "② 아프리카 일부 부족은 다섯 살이 되어야 이름을 짓는다고 했어요.",
+    "④ 글 전체가 문화마다 이름 짓는 방식이 다르다는 내용이에요."
+   ],
+   "key": [
+    "내용 일치",
+    "이름 짓기",
+    "호주 원주민"
+   ],
+   "summary": "호주 원주민은 평생 이름을 바꿀 수 있어요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 17.다음 글의 요지로 가장 적절한 것은?\nIn one study, done in the early 1970s when young people \ntended to dress in either “hippie” or “straight” fashion, \nexperimenters donned hippie or straight attire and asked \ncollege students on campus for a dime to make a phone \ncall. When the experimenter was dressed in the same way \nas the student, the request was granted in more than \ntwo-thirds of the instances; when the student and requester \nwere dissimilarly dressed, the dime was provided less than \nhalf the time. Another experiment showed how automatic \nour positive response to similar others can be. Marchers \nin an antiwar demonstration were found to be more likely \nto sign the petition of a similarly dressed requester and \nto do so without bothering to read it first.\n① People are more likely to help those who dress like themselves.\n② Dressing up formally increases the chance of signing the \npetition.\n③ Making a phone call is an efficient way to socialize with \nother students.\n④ Some college students in the early 1970s were admired for \ntheir unique fashion.",
+   "area": "독해",
+   "why": "옷차림이 같으면 동전을 빌려주거나 청원서에 서명하는 비율이 더 높았어요. 요지는 사람들이 자신과 비슷하게 입은 사람을 더 잘 돕는다는 ①이에요.",
+   "wrong": [
+    "② 정장을 입으면 서명률이 오른다는 내용은 없어요.",
+    "③ 전화가 친구를 사귀는 방법이라는 내용은 없어요.",
+    "④ 독특한 패션이 존경받았다는 내용은 없어요."
+   ],
+   "key": [
+    "요지",
+    "유사성",
+    "옷차림"
+   ],
+   "summary": "사람들은 자신과 비슷한 사람에게 더 호의적이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 18.(A)와 (B)에 들어갈 말로 가장 적절한 것은?\nDuration shares an inverse relationship with frequency. \nIf you see a friend frequently, then the duration of the \nencounter will be shorter. Conversely, if you don’t see \nyour friend very often, the duration of your visit will \ntypically increase significantly. (A) , if you see a \nfriend every day, the duration of your visits can be low \nbecause you can keep up with what’s going on as events \nunfold. If, however, you only see your friend twice a \nyear, the duration of your visits will be greater. Think \nback to a time when you had dinner in a restaurant \nwith a friend you hadn’t seen for a long period of time. \nYou probably spent several hours catching up on each \nother’s lives. The duration of the same dinner would be \nconsiderably shorter if you saw the person on a regular \nbasis. (B) , in romantic relationships the frequency \nand duration are very high because couples, especially \nnewly minted ones, want to spend as much time with \neach other as possible. The intensity of the relationship \nwill also be very high.\n(A) (B)\n① For example Conversely\n② Nonetheless Furthermore\n③ Therefore As a result\n④ In the same way Thus\n※ 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 19.～",
+   "area": "독해",
+   "why": "(A) 뒤는 앞의 반비례 관계를 친구 예로 보여 주므로 For example이 알맞아요. (B) 뒤 연인 관계는 빈도와 지속 시간이 모두 높다는 반대 경우라 Conversely가 알맞아요.",
+   "wrong": [
+    "② Nonetheless와 Furthermore는 예시와 대조 흐름에 맞지 않아요.",
+    "③ Therefore, As a result는 결과를 나타내 맞지 않아요.",
+    "④ In the same way, Thus도 예시와 대조를 나타내지 못해요."
+   ],
+   "key": [
+    "연결어",
+    "For example",
+    "Conversely"
+   ],
+   "summary": "(A)는 예시, (B)는 반대 경우라 For example, Conversely예요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 19. One of the most frequently used propaganda techniques \nis to convince the public that the propagandist’s views \nreflect those of the common person and that he or she \nis working in their best interests. A politician speaking \nto a blue-collar audience may roll up his sleeves, undo \nhis tie, and attempt to use the specific idioms of the \ncrowd. He may even use language incorrectly on purpose \nto give the impression that he is “just one of the folks.” \nThis technique usually also employs the use of glittering \ngeneralities to give the impression that the politician’s \nviews are the same as those of the crowd being addressed. \nLabor leaders, businesspeople, ministers, educators, and \nadvertisers have used this technique to win our confidence \nby appearing to be ______________________________.\n① beyond glittering generalities\n② just plain folks like ourselves\n③ something different from others\n④ better educated than the crowd",
+   "area": "독해",
+   "why": "정치인이 소매를 걷고 일부러 서민 말투를 쓰며 '그저 평범한 사람'처럼 보이려 한다는 선전 기법이에요. 그래서 빈칸은 '우리 같은 평범한 사람'인 ②가 알맞아요.",
+   "wrong": [
+    "① 미사여구(glittering generalities)를 넘어선다는 말은 글과 반대예요.",
+    "③ 남들과 다르게 보이려는 것은 이 기법과 반대예요.",
+    "④ 청중보다 더 배운 사람처럼 보이려는 것도 반대예요."
+   ],
+   "key": [
+    "선전 기법",
+    "plain folks",
+    "신뢰 얻기"
+   ],
+   "summary": "평범한 사람처럼 보여 신뢰를 얻는 기법이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "문 20.]",
+   "status": "hold"
+  }
+ ],
+ "check": "blind"
+}

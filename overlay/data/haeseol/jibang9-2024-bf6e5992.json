@@ -1,0 +1,412 @@
+{
+ "exam": "jibang9",
+ "year": "2024",
+ "subj": "bf6e5992",
+ "name": "2024 지방직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-25",
+ "agree": 20,
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[1 ～ 4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n1. While Shakespeare’s comedies share many similarities, they \nalso differ markedly from one another.\n① softly\n② obviously\n③ marginally\n④ indiscernibly",
+   "area": "어휘",
+   "why": "markedly는 '두드러지게, 현저하게'라는 뜻이라 obviously(분명히, 눈에 띄게)와 가장 가까워요. 비슷한 점이 많지만 서로 뚜렷이 다르다는 문맥이에요.",
+   "wrong": [
+    "① softly는 '부드럽게'예요.",
+    "③ marginally는 '약간, 미미하게'라 반대에 가까워요.",
+    "④ indiscernibly는 '식별할 수 없게'라 반대예요."
+   ],
+   "key": [
+    "markedly",
+    "obviously",
+    "부사 동의어"
+   ],
+   "summary": "markedly는 눈에 띄게(obviously)라는 뜻이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[1 ～ 4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n2. Jane poured out the strong, dark tea and diluted it with milk.\n① washed\n② weakened\n③ connected\n④ fermented",
+   "area": "어휘",
+   "why": "dilute는 '희석하다, 묽게 하다'라는 뜻이라 weakened(약하게 했다)와 가장 가까워요. 진한 차에 우유를 넣어 묽게 했다는 문맥이에요.",
+   "wrong": [
+    "① washed는 '씻었다'예요.",
+    "③ connected는 '연결했다'예요.",
+    "④ fermented는 '발효시켰다'예요."
+   ],
+   "key": [
+    "dilute",
+    "weaken",
+    "희석"
+   ],
+   "summary": "dilute는 묽게(weaken) 하다는 뜻이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[1 ～ 4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n3. The Prime Minister is believed to have ruled out cuts in child \nbenefit or pensions.\n① excluded\n② supported\n③ submitted\n④ authorized",
+   "area": "어휘",
+   "why": "rule out은 '배제하다, 제외하다'라는 뜻이라 excluded와 가장 가까워요. 총리가 아동수당·연금 삭감을 배제했다는 문맥이에요.",
+   "wrong": [
+    "② supported는 '지지했다'예요.",
+    "③ submitted는 '제출했다'예요.",
+    "④ authorized는 '승인했다'예요."
+   ],
+   "key": [
+    "rule out",
+    "exclude",
+    "구동사"
+   ],
+   "summary": "rule out은 exclude(배제하다)와 같아요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[1 ～ 4] 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오.\n\n4. If you let on that we are planning a surprise party, Dad will \nnever stop asking you questions.\n① reveal\n② observe\n③ believe\n④ possess",
+   "area": "어휘",
+   "why": "let on은 '(비밀을) 누설하다, 털어놓다'라는 뜻이라 reveal과 가장 가까워요. 깜짝 파티 계획을 말해 버리면 아빠가 계속 물어볼 거라는 문맥이에요.",
+   "wrong": [
+    "② observe는 '관찰하다'예요.",
+    "③ believe는 '믿다'예요.",
+    "④ possess는 '소유하다'예요."
+   ],
+   "key": [
+    "let on",
+    "reveal",
+    "누설하다"
+   ],
+   "summary": "let on은 reveal(드러내다)과 같아요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "5. 밑줄 친 부분에 들어갈 말로 가장 적절한 것은?\nAutomatic doors in supermarkets ________ the entry and exit \nof customers with bags or shopping carts.\n① ignore\n② forgive\n③ facilitate\n④ exaggerate",
+   "area": "어휘",
+   "why": "슈퍼마켓 자동문은 가방이나 카트를 든 손님의 출입을 '쉽게 해 준다'는 문맥이라 facilitate가 알맞아요.",
+   "wrong": [
+    "① ignore(무시하다)는 문맥과 맞지 않아요.",
+    "② forgive(용서하다)는 문맥과 관계없어요.",
+    "④ exaggerate(과장하다)는 문맥과 맞지 않아요."
+   ],
+   "key": [
+    "facilitate",
+    "자동문",
+    "문맥 추론"
+   ],
+   "summary": "자동문은 출입을 수월하게(facilitate) 해요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "6. 밑줄 친 부분 중 어법상 옳지 않은 것은?\nOne of the many ① virtues of the book you are reading ② is \nthat it provides an entry point into Maps of Meaning, ③ which \nis a highly complex work ④ because of the author was working \nout his approach to psychology as he wrote it.",
+   "area": "문법",
+   "why": "because of는 전치사라 뒤에 명사(구)가 와야 해요. 뒤에 주어+동사(the author was working)가 있으므로 접속사 because로 써야 해요.",
+   "wrong": [
+    "① One of the many 뒤에 복수명사 virtues가 와서 맞아요.",
+    "② 주어가 One이라 단수 동사 is가 맞아요.",
+    "③ 계속적 용법 which가 Maps of Meaning을 받아 맞아요."
+   ],
+   "key": [
+    "because of",
+    "because",
+    "전치사와 접속사"
+   ],
+   "summary": "절 앞에는 because of가 아니라 because를 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "7. 밑줄 친 부분이 어법상 옳지 않은 것은?\n① You must plan not to spend too much on the project.\n② My dog disappeared last month and hasn’t been seen since.\n③ I’m sad that the people who daughter I look after are moving \naway.\n④ I bought a book on my trip, and it was twice as expensive as \nit was at home.",
+   "area": "문법",
+   "why": "the people과 daughter 사이에는 '그 사람들의 딸'이라는 소유 관계가 필요하므로 who가 아니라 whose를 써야 해요.",
+   "wrong": [
+    "① to부정사의 부정은 not to spend로 맞아요.",
+    "② 지난달부터 지금까지 안 보인 것이라 현재완료 수동태가 맞아요.",
+    "④ twice as ~ as 배수 비교 구문이 맞아요."
+   ],
+   "key": [
+    "소유격 관계대명사",
+    "whose",
+    "배수 비교"
+   ],
+   "summary": "명사 앞에서 소유를 나타내는 관계대명사는 whose예요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "8. 우리말을 영어로 잘못 옮긴 것은?\n① 그는 이곳에서 일하는 것이 흥미롭다는 것을 알았다.\n→ He found it exciting to work here.\n② 그녀는 나에게 일찍 떠날 것이라고 언급했다.\n→ She mentioned me that she would be leaving early.\n③ 나는 그가 오는 것을 원하지 않았다.\n→ I didn’t want him to come.\n④ 좀 더 능숙하고 경험 많은 선생님이었다면 그를 달리 대했을 \n것이다.\n→ A more skillful and experienced teacher would have treated \nhim otherwise.\n[9 ～ 11] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "area": "문법(영작)",
+   "why": "mention은 간접목적어를 바로 쓰지 않는 동사라 'mentioned to me that ~'으로 써야 해요. 그래서 'mentioned me that'은 틀렸어요.",
+   "wrong": [
+    "① find it 형용사 to부정사(가목적어) 구문이 맞아요.",
+    "③ want+목적어+to부정사가 맞아요.",
+    "④ 주어에 가정의 뜻이 담긴 가정법 과거완료 would have p.p.가 맞아요."
+   ],
+   "key": [
+    "mention to",
+    "가목적어 it",
+    "가정법"
+   ],
+   "summary": "mention은 'mention to 사람 that'으로 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[9 ～ 11] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n9. A: Charles, I think we need more chairs for our upcoming \nevent.\nB: Really? I thought we already had enough chairs.\nA: My manager told me that more than 350 people are coming.\nB: __________________________________________________\nA: I agree. I am also a bit surprised. \nB: Looks like I’ll have to order more then. Thanks.\n① I wonder if the manager is going to attend the event.\n② I thought more than 350 people would be coming.\n③ That’s actually not a large number.\n④ That’s a lot more than I expected.",
+   "area": "생활영어",
+   "why": "빈칸 뒤 A가 '동의해, 나도 좀 놀랐어'라고 했어요. 그러니 B는 예상보다 훨씬 많다고 놀라는 ④를 말해야 해요.",
+   "wrong": [
+    "① 매니저 참석 여부는 '나도 놀랐다'는 답과 맞지 않아요.",
+    "② 350명 넘게 올 줄 알았다면 의자가 충분하다고 한 앞말과 모순돼요.",
+    "③ 많지 않다고 하면 '놀랐다'는 동의와 맞지 않아요."
+   ],
+   "key": [
+    "surprised",
+    "more than expected",
+    "대화 흐름"
+   ],
+   "summary": "놀랐다는 동의 앞에는 예상보다 많다는 말이 와요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[9 ～ 11] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n10. A: Can I get the document you referred to at the meeting \nyesterday?\nB: Sure. What’s the title of the document?\nA: I can’t remember its title, but it was about the community \nfestival.\nB: Oh, I know what you’re talking about. \nA: Great. Can you send it to me via email? \nB: I don’t have it with me. Mr. Park is in charge of the \nproject, so he should have it. \nA: __________________________________________________\nB: Good luck. Hope you get the document you want.\n① Can you check if he is in the office?\n② Mr. Park has sent the email to you again.\n③ Are you coming to the community festival?\n④ Thank you for letting me know. I’ll contact him.\n2024년도 지방공무원 9급 등 공개경쟁임용 필기시험 영    어",
+   "area": "생활영어",
+   "why": "B가 문서는 박 선생님이 갖고 있다고 알려 주고, 이어서 '행운을 빌어, 원하는 문서 받길 바라'라고 해요. 그러니 알려 줘서 고맙고 그에게 연락하겠다는 ④가 알맞아요.",
+   "wrong": [
+    "① B에게 박 선생님이 사무실에 있는지 확인해 달라고 하면 '행운을 빈다'는 답이 어색해요.",
+    "② 박 선생님이 이메일을 다시 보냈다는 말은 흐름과 맞지 않아요.",
+    "③ 축제에 오는지 묻는 말은 대화 목적과 관계없어요."
+   ],
+   "key": [
+    "in charge of",
+    "contact",
+    "대화 흐름"
+   ],
+   "summary": "담당자를 알려 주면 연락하겠다고 답해요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[9 ～ 11] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n11. A: Hello, can I ask you a question about the presentation \nnext Tuesday?\nB: Do you mean the presentation about promoting the volunteer \nprogram?\nA: Yes. Where is the presentation going to be?\nB: Let me check. It is room 201.\nA: I see. Can I use my laptop in the room?\nB: Sure. We have a PC in the room, but you can use yours \nif you want.\nA: __________________________________________________\nB: We can meet in the room two hours before the presentation. \nWould that work for you?\nA: Yes. Thank you very much!\n① A computer technician was here an hour ago.\n② When can I have a rehearsal for my presentation?\n③ Should we recruit more volunteers for our program?\n④ I don’t feel comfortable leaving my laptop in the room.",
+   "area": "생활영어",
+   "why": "빈칸 뒤 B가 '발표 두 시간 전에 그 방에서 만날 수 있어요'라고 하므로, A는 발표 리허설을 언제 할 수 있는지 물었어야 해요.",
+   "wrong": [
+    "① 기술자가 왔었다는 말에는 만날 시간 제안이 어울리지 않아요.",
+    "③ 자원봉사자 모집 질문과 B의 답이 맞지 않아요.",
+    "④ 노트북을 두고 가기 불편하다는 말에도 만날 시간 제안은 어색해요."
+   ],
+   "key": [
+    "rehearsal",
+    "대화 흐름",
+    "시간 약속"
+   ],
+   "summary": "만날 시간 제안 앞에는 리허설 시간 질문이 와요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "12. 다음 이메일의 내용과 일치하지 않는 것은?\nreserve@metropolitan.com\nBruceTaylor@westcity.com\nJune 22, 2024\nVenue facilities\nDear Sir,\nI am writing to ask for information about Metropolitan \nConference Center.\nWe are looking for a venue for a three-day conference in \nSeptember this year. We need to have enough room for over \n200 delegates in your main conference room, and we would \nalso like three small conference rooms for meetings. Each \nconference room needs wi-fi as well. We need to have coffee \navailable mid-morning and mid-afternoon, and we would also \nlike to book your restaurant for lunch on all three days.\nIn addition, could you please let me know if there are any \nlocal hotels with discount rates for Metropolitan clients or \nlarge groups? We will need accommodations for over 100 \ndelegates each night.\nI look forward to hearing from you.\nBest regards, \nBruce Taylor, Event Manager\n① 주 회의실은 200명 이상의 대표자를 수용할 수 있어야 한다.\n② wi-fi가 있는 작은 회의실 3개가 필요하다.\n③ 3일간의 저녁 식사를 위한 식당 예약이 필요하다.\n④ 매일 밤 100명 이상의 대표자를 위한 숙박시설이 필요하다.",
+   "area": "독해(내용 일치)",
+   "why": "이메일에서 식당은 3일 내내 '점심(lunch)'을 위해 예약하고 싶다고 했어요. 저녁 식사라고 한 ③이 일치하지 않아요.",
+   "wrong": [
+    "① 주 회의실에 200명 이상의 대표자가 들어가야 한다고 했어요(일치).",
+    "② wi-fi가 되는 작은 회의실 3개가 필요하다고 했어요(일치).",
+    "④ 매일 밤 100명 이상 숙박이 필요하다고 했어요(일치)."
+   ],
+   "key": [
+    "lunch",
+    "venue",
+    "내용 일치"
+   ],
+   "summary": "식당 예약은 저녁이 아니라 점심이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "13. 다음 글의 내용과 일치하지 않는 것은?\nAccording to the historians, neckties date back to 1660. In \nthat year, a group of soldiers from Croatia visited Paris. These \nsoldiers were war heroes whom King Louis XIV admired very \nmuch. Impressed with the colored scarves that they wore \naround their necks, the king decided to honor the Croats by \ncreating a military regiment called the Royal Cravattes. The \nword cravat comes from the word Croat. All the soldiers in \nthis regiment wore colorful scarves or cravats around their \nnecks. This new style of neckwear traveled to England. Soon \nall upper class men were wearing cravats. Some cravats were \nquite extreme. At times, they were so high that a man could \nnot move his head without turning his whole body. The cravats \nwere made of many different materials from plaid to lace, \nwhich made them suitable for any occasion.\n① A group of Croatian soldiers visited Paris in 1660.\n② The Royal Cravattes was created in honor of the Croatian soldiers \nwearing scarves.\n③ Some cravats were too uncomfortable for a man to move his \nhead freely.\n④ The materials used to make the cravats were limited.",
+   "area": "독해(내용 일치)",
+   "why": "글 끝에서 크라바트는 격자무늬부터 레이스까지 매우 다양한 소재로 만들어졌다고 했어요. 소재가 제한적이었다는 ④가 일치하지 않아요.",
+   "wrong": [
+    "① 1660년 크로아티아 병사들이 파리를 방문했어요(일치).",
+    "② 왕이 스카프를 두른 크로아티아 병사들을 기려 연대를 만들었어요(일치).",
+    "③ 어떤 크라바트는 너무 높아 머리를 자유롭게 못 돌렸어요(일치)."
+   ],
+   "key": [
+    "cravat",
+    "Croat",
+    "many different materials"
+   ],
+   "summary": "크라바트의 소재는 매우 다양했어요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "14. 다음 글의 주제로 적절한 것은?\nIn recent years Latin America has made huge strides in \nexploiting its incredible wind, solar, geothermal and biofuel \nenergy resources. Latin America’s electricity sector has already \nbegun to gradually decrease its dependence on oil. Latin \nAmerica is expected to almost double its electricity output \nbetween 2015 and 2040. Practically none of Latin America’s \nnew large-scale power plants will be oil-fueled, which opens \nup the field for different technologies. Countries in Central \nAmerica and the Caribbean, which traditionally imported oil, \nwere the first to move away from oil-based power plants, after \nsuffering a decade of high and volatile prices at the start of \nthe century.\n① booming oil industry in Latin America\n② declining electricity business in Latin America \n③ advancement of renewable energy in Latin America\n④ aggressive exploitation of oil-based resources in Latin America\n2024년도 지방공무원 9급 등 공개경쟁임용 필기시험 영    어",
+   "area": "독해(주제)",
+   "why": "중남미가 풍력·태양광·지열·바이오 연료 자원 개발에 큰 진전을 이루고 석유 의존을 줄이고 있다는 내용이에요. 그래서 재생에너지의 발전인 ③이 주제예요.",
+   "wrong": [
+    "① 석유 산업 호황은 내용과 반대예요.",
+    "② 전력 생산은 오히려 두 배 가까이 늘 것이라 했어요.",
+    "④ 석유 자원 개발은 내용과 반대예요."
+   ],
+   "key": [
+    "renewable energy",
+    "Latin America",
+    "석유 의존 감소"
+   ],
+   "summary": "중남미에서 재생에너지가 발전하고 있어요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "15. 다음 글의 제목으로 적절한 것은?\nEvery organization has resources that it can use to perform \nits mission. How well your organization does its job is partly \na function of how many of those resources you have, but \nmostly it is a function of how well you use the resources \nyou have, such as people and money. You as the organization’s \nleader can always make the use of those resources more \nefficient and effective, provided that you have control of the \norganization’s personnel and agenda, a condition that does \nnot occur automatically. By managing your people and your \nmoney carefully, by treating the most important things as the \nmost important, by making good decisions, and by solving \nthe problems that you encounter, you can get the most out \nof what you have available to you.\n① Exchanging Resources in an Organization\n② Leaders’ Ability to Set up External Control \n③ Making the Most of the Resources: A Leader’s Way\n④ Technical Capacity of an Organization: A Barrier to Its Success",
+   "area": "독해(제목)",
+   "why": "조직의 성과는 자원이 얼마나 많은지보다 지도자가 사람과 돈 같은 자원을 얼마나 잘 쓰는지에 달려 있다는 내용이에요. 그래서 '자원을 최대한 활용하는 리더의 방법'인 ③이 제목이에요.",
+   "wrong": [
+    "① 자원 교환은 글에 나오지 않아요.",
+    "② 외부 통제를 세우는 능력은 내용과 맞지 않아요.",
+    "④ 기술 역량이 장애물이라는 내용은 없어요."
+   ],
+   "key": [
+    "resources",
+    "leader",
+    "get the most out of"
+   ],
+   "summary": "리더는 가진 자원을 최대한 활용해야 해요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "16. 다음 글의 흐름상 어색한 문장은?\nCritical thinking sounds like an unemotional process but it can \nengage emotions and even passionate responses. In particular, \nwe may not like evidence that contradicts our own opinions \nor beliefs. ① If the evidence points in a direction that is \nchallenging, that can rouse unexpected feelings of anger, \nfrustration or anxiety. ② The academic world traditionally likes \nto consider itself as logical and free of emotions, so if feelings \ndo emerge, this can be especially difficult. ③ For example, \nlooking at the same information from several points of view \nis not important. ④ Being able to manage your emotions under \nsuch circumstances is a useful skill. If you can remain calm, \nand present your reasons logically, you will be better able to \nargue your point of view in a convincing way.",
+   "area": "독해(흐름)",
+   "why": "글은 비판적 사고에서 생기는 감정을 다스려야 한다는 흐름이에요. ③의 '여러 관점에서 같은 정보를 보는 것은 중요하지 않다'는 흐름과 관계없고 내용상으로도 맞지 않아요.",
+   "wrong": [
+    "① 불편한 증거가 분노·좌절 같은 감정을 일으킬 수 있다는 내용이에요.",
+    "② 학계는 감정이 없다고 여겨 감정이 생기면 더 어렵다는 내용이에요.",
+    "④ 그런 상황에서 감정을 다스리는 것이 유용하다는 내용이에요."
+   ],
+   "key": [
+    "critical thinking",
+    "emotions",
+    "무관한 문장"
+   ],
+   "summary": "여러 관점이 중요하지 않다는 문장은 흐름에 어긋나요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "17. 주어진 글 다음에 이어질 글의 순서로 적절한 것은?\nComputer assisted language learning (CALL) is both exciting \nand frustrating as a field of research and practice.\n(A) Yet the technology changes so rapidly that CALL knowledge \nand skills must be constantly renewed to stay apace of \nthe field.\n(B) It is exciting because it is complex, dynamic and quickly \nchanging ― and it is frustrating for the same reasons.\n(C) Technology adds dimensions to the domain of language \nlearning, requiring new knowledge and skills for those \nwho wish to apply it into their professional practice.\n① (A) － (C) － (B)\n② (B) － (A) － (C)\n③ (B) － (C) － (A)\n④ (C) － (B) － (A)",
+   "area": "독해(순서)",
+   "why": "주어진 글의 '흥미롭고도 좌절스럽다'를 (B)가 이유와 함께 이어받고, (C)에서 기술이 새 지식·기술을 요구한다고 해요. (A)가 'Yet'으로 기술이 빨리 변해 계속 새로 배워야 한다고 마무리해요.",
+   "wrong": [
+    "① (A)의 Yet이 대조할 내용 없이 먼저 나와요.",
+    "② (A)가 (C)보다 앞서면 '새 지식이 필요하다'는 전제가 없어요.",
+    "④ (C)가 먼저 오면 (B)의 exciting 설명이 주어진 글과 떨어져요."
+   ],
+   "key": [
+    "CALL",
+    "Yet",
+    "글의 순서"
+   ],
+   "summary": "(B) 이유 → (C) 새 지식 필요 → (A) 그러나 빨리 변함 순서예요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "18. 주어진 문장이 들어갈 위치로 적절한 것은?\nBut she quickly popped her head out again.\nThe little mermaid swam right up to the small window of the \ncabin, and every time a wave lifted her up, she could see a \ncrowd of well-dressed people through the clear glass. Among \nthem was a young prince, the handsomest person there, with \nlarge dark eyes. ( ① ) It was his birthday, and that’s why \nthere was so much excitement. ( ② ) When the young prince \ncame out on the deck, where the sailors were dancing, more \nthan a hundred rockets went up into the sky and broke into \na glitter, making the sky as bright as day. ( ③ ) The little \nmermaid was so startled that she dove down under the water. \n( ④ ) And look! It was just as if all the stars up in heaven \nwere falling down on her. Never had she seen such fireworks.\n[19 ～ 20] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.",
+   "area": "독해(문장 삽입)",
+   "why": "주어진 문장은 '하지만 그녀는 곧 다시 머리를 내밀었다'예요. ④ 앞에서 인어공주가 놀라 물속으로 잠수했고, ④ 뒤에서 별이 쏟아지는 듯한 불꽃놀이를 보므로 ④가 알맞아요.",
+   "wrong": [
+    "① 왕자 소개 뒤라 머리를 다시 내밀 이유가 없어요.",
+    "② 생일 이야기 뒤라 맞지 않아요.",
+    "③ 아직 물속으로 잠수하기 전이라 '다시' 내밀 수 없어요."
+   ],
+   "key": [
+    "dove down",
+    "popped her head out",
+    "문장 삽입"
+   ],
+   "summary": "잠수한 뒤에 다시 머리를 내밀어요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[19 ～ 20] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.\n\n19. Javelin Research noticed that not all Millennials are currently \nin the same stage of life. While all Millennials were born \naround the turn of the century, some of them are still in early \nadulthood, wrestling with new careers and settling down. On \nthe other hand, the older Millennials have a home and are \nbuilding a family. You can imagine how having a child \nmight change your interests and priorities, so for marketing \npurposes, it’s useful to split this generation into Gen Y.1 and \nGen Y.2. Not only are the two groups culturally different, \nbut they’re in vastly different phases of their financial life. \nThe younger group is financial beginners, just starting to show \ntheir buying power. The latter group has a credit history, \nmay have their first mortgage and is raising young children. \nThe ____________ in priorities and needs between Gen Y.1 \nand Gen Y.2 is vast.\n① contrast\n② reduction\n③ repetition\n④ ability",
+   "area": "독해(빈칸)",
+   "why": "밀레니얼 세대를 Gen Y.1과 Gen Y.2로 나누는 이유는 두 집단의 문화와 재정 단계가 크게 다르기 때문이에요. 그래서 우선순위와 필요의 '차이(대조)'가 크다는 contrast가 알맞아요.",
+   "wrong": [
+    "② reduction(감소)은 문맥과 맞지 않아요.",
+    "③ repetition(반복)은 차이를 말하는 흐름과 반대예요.",
+    "④ ability(능력)는 문맥과 관계없어요."
+   ],
+   "key": [
+    "contrast",
+    "Gen Y.1·Gen Y.2",
+    "세대 구분"
+   ],
+   "summary": "두 집단의 우선순위와 필요는 크게 달라요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[19 ～ 20] 밑줄 친 부분에 들어갈 말로 적절한 것을 고르시오.\n\n20. Cost pressures in liberalized markets have different effects \non existing and future hydropower schemes. Because of the \ncost structure, existing hydropower plants will always be \nable to earn a profit. Because the planning and construction \nof future hydropower schemes is not a short-term process, \nit is not a popular investment, in spite of low electricity \ngeneration costs. Most private investors would prefer to finance \n____________________________________________, leading to the \nparadoxical situation that although an existing hydropower \nplant seems to be a cash cow, nobody wants to invest in a \nnew one. Where public shareholders/owners (states, cities, \nmunicipalities) are involved, the situation looks very different \nbecause they can see the importance of the security of supply \nand also appreciate long-term investments.\n① more short-term technologies\n② all high technology industries\n③ the promotion of the public interest\n④ the enhancement of electricity supply",
+   "area": "독해(빈칸)",
+   "why": "새 수력발전은 계획과 건설에 오래 걸려 민간 투자자에게 인기가 없다고 했어요. 그러니 민간 투자자는 '더 단기적인 기술'에 투자하길 선호한다는 ①이 알맞아요.",
+   "wrong": [
+    "② 모든 첨단 산업은 단기·장기 대비와 관계없어요.",
+    "③ 공익 증진은 공공 주주의 관점이라 민간과 반대예요.",
+    "④ 전력 공급 강화는 공공 쪽 관심사예요."
+   ],
+   "key": [
+    "short-term",
+    "hydropower",
+    "민간 투자"
+   ],
+   "summary": "민간 투자자는 단기적 기술을 선호해요.",
+   "status": "ok"
+  }
+ ],
+ "check": "blind"
+}

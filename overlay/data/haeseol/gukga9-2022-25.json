@@ -1,0 +1,412 @@
+{
+ "exam": "gukga9",
+ "year": "2022",
+ "subj": "25",
+ "name": "2022 국가직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-25",
+ "agree": 20,
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문  1. For years, detectives have been trying to unravel the  mystery of the sudden disappearance of the twin brothers. solve create imitate publicize",
+   "area": "어휘",
+   "why": "unravel은 얽힌 것을 풀다, 즉 수수께끼를 '풀다·해결하다'라는 뜻이에요. 형사들이 쌍둥이 실종의 미스터리를 풀려고 애쓴다는 문맥이니 solve(해결하다)가 가장 가까워요.",
+   "wrong": [
+    "② create는 '만들어 내다'라서 미스터리를 푸는 것과 반대 방향이에요.",
+    "③ imitate는 '모방하다'라는 뜻이라 문맥과 맞지 않아요.",
+    "④ publicize는 '공표하다·알리다'라는 뜻이라 풀다와 의미가 달라요."
+   ],
+   "key": [
+    "unravel",
+    "solve",
+    "미스터리 해결"
+   ],
+   "summary": "unravel = solve(풀다, 해결하다)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문  2. Before the couple experienced parenthood, their four-bedroom  house seemed unnecessarily opulent. hidden luxurious empty solid",
+   "area": "어휘",
+   "why": "opulent는 '호화로운, 부유한'이라는 뜻이에요. 아이가 생기기 전에는 방 4개짜리 집이 쓸데없이 '호화롭게' 느껴졌다는 흐름이라 luxurious가 정답이에요.",
+   "wrong": [
+    "① hidden은 '숨겨진'이라는 뜻이라 맞지 않아요.",
+    "③ empty는 '텅 빈'이라 넓다는 느낌은 있지만 opulent의 뜻은 아니에요.",
+    "④ solid는 '견고한, 단단한'이라 의미가 달라요."
+   ],
+   "key": [
+    "opulent",
+    "luxurious",
+    "호화로운"
+   ],
+   "summary": "opulent = luxurious(호화로운)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문  3. The boss hit the roof when he saw that we had already  spent the entire budget in such a short period of time. was very satisfied was very surprised became extremely calm became extremely angry 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오 문  . [ 4.  문  5.]",
+   "area": "어휘",
+   "why": "hit the roof는 '몹시 화를 내다'라는 관용 표현이에요. 짧은 기간에 예산을 다 써 버린 걸 본 상사의 반응이니 became extremely angry가 정답이에요.",
+   "wrong": [
+    "① was very satisfied(매우 만족했다)는 반대 의미예요.",
+    "② was very surprised(매우 놀랐다)는 놀람일 뿐 화를 낸다는 뜻이 아니에요.",
+    "③ became extremely calm(아주 침착해졌다)은 반대 의미예요."
+   ],
+   "key": [
+    "hit the roof",
+    "몹시 화내다",
+    "관용 표현"
+   ],
+   "summary": "hit the roof = 몹시 화를 내다예요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문  4. A mouse potato is the computer ____________ of television’s  couch potato: someone who tends to spend a great deal of  leisure time in front of the computer in much the same way  the couch potato does in front of the television. technician equivalent network simulation",
+   "area": "어휘",
+   "why": "mouse potato는 TV 앞의 couch potato처럼 컴퓨터 앞에서 시간을 보내는 사람이에요. 즉 couch potato의 컴퓨터판 '대응어(equivalent)'라는 뜻이 들어가야 해요.",
+   "wrong": [
+    "① technician(기술자)은 문맥과 관련이 없어요.",
+    "③ network(네트워크)는 사람을 비유하는 말로 맞지 않아요.",
+    "④ simulation(모의실험)은 '~에 해당하는 것'이라는 의미가 아니에요."
+   ],
+   "key": [
+    "mouse potato",
+    "equivalent",
+    "대응되는 것"
+   ],
+   "summary": "the computer equivalent of ~ = ~의 컴퓨터판이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문  5. Mary decided to __________ her Spanish before going to  South America. brush up on hear out stick up for lay off",
+   "area": "어휘",
+   "why": "남미에 가기 전에 스페인어를 '다시 공부해 실력을 되살리다'라는 뜻이 자연스러워요. brush up on이 바로 '(잊었던 실력을) 복습하다, 다듬다'라는 뜻이에요.",
+   "wrong": [
+    "② hear out은 '끝까지 들어 주다'라는 뜻이에요.",
+    "③ stick up for는 '옹호하다, 편들다'라는 뜻이에요.",
+    "④ lay off는 '해고하다, 그만두다'라는 뜻이에요."
+   ],
+   "key": [
+    "brush up on",
+    "복습하다",
+    "구동사"
+   ],
+   "summary": "brush up on = 다시 익히다, 복습하다예요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문  6. 어법상 옳은 것은? A horse should be fed according to its individual needs and  the nature of its work. My hat was blown off by the wind while walking down  a narrow street. She has known primarily as a political cartoonist throughout  her career. Even young children like to be complimented for a job  done good.",
+   "area": "문법",
+   "why": "① 말은 먹이를 받는 대상이니 수동태 should be fed가 맞고, its가 A horse를 받아 수 일치도 맞아요. 그래서 어법상 옳은 문장이에요.",
+   "wrong": [
+    "② 분사구문 while walking의 의미상 주어가 주절 주어 My hat이 되어 모자가 걷는 꼴이라 틀려요(while I was walking처럼 써야 해요).",
+    "③ 그녀가 '알려진' 것이므로 수동태 has been known이 되어야 해요.",
+    "④ 동사 done을 꾸미는 것은 부사이므로 good이 아니라 well이 되어야 해요."
+   ],
+   "key": [
+    "수동태",
+    "분사구문 의미상 주어",
+    "형용사·부사 구별"
+   ],
+   "summary": "말은 먹이를 '받는' 쪽이라 should be fed가 맞아요.",
+   "status": "ok"
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문  7. 다음 글의 내용과 일치하지 않는 것은? Umberto Eco was an Italian novelist, cultural critic and  philosopher. He is widely known for his 1980 novel The  Name of the Rose, a historical mystery combining semiotics  in fiction with biblical analysis, medieval studies and  literary theory. He later wrote other novels, including  Foucault’s Pendulum and The Island of the Day Before.  Eco was also a translator: he translated Raymond Queneau’s  book Exercices de style into Italian. He was the founder  of the Department of Media Studies at the University of  the Republic of San Marino. He died at his Milanese home  of pancreatic cancer, from which he had been suffering  for two years, on the night of February 19, 2016. The Name of the Rose is a historical novel. Eco translated a book into Italian. Eco founded a university department. Eco died in a hospital of cancer.",
+   "area": "독해",
+   "why": "글 마지막에 그가 '밀라노의 자택에서(at his Milanese home)' 췌장암으로 죽었다고 나와요. 병원에서 죽었다는 ④는 글과 일치하지 않아요.",
+   "wrong": [
+    "① 『장미의 이름』은 historical mystery(역사 추리소설)라고 했으니 일치해요.",
+    "② 크노의 책을 이탈리아어로 번역했다고 했으니 일치해요.",
+    "③ 산마리노 공화국 대학의 미디어학과를 세웠다고 했으니 일치해요."
+   ],
+   "key": [
+    "움베르토 에코",
+    "장미의 이름",
+    "자택에서 사망"
+   ],
+   "summary": "에코는 병원이 아니라 자택에서 사망했어요.",
+   "status": "ok"
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문  8. 밑줄 친 부분 중 어법상 옳지 않은 것은? To find a good starting point, one must return to the year  1800 during   which the first modern electric battery  was developed. Italian Alessandro Volta found that a  combination of silver, copper, and zinc   were ideal for  producing an electrical current. The enhanced design,  called a Voltaic pile, was made by stacking some discs  made from these metals between discs made of cardboard  soaked in sea water. There was   such talk about Volta’s  work that he was requested to conduct a demonstration  before the Emperor Napoleon himself.",
+   "area": "문법",
+   "why": "주어는 a combination(조합) 하나이고 of silver, copper, and zinc는 꾸며 주는 말일 뿐이에요. 그래서 동사는 단수형 was가 되어야 하므로 were가 틀렸어요.",
+   "wrong": [
+    "① 선행사 the year 1800을 받는 '전치사+관계대명사' during which는 맞아요.",
+    "③ talk는 셀 수 없는 명사로 쓰여 'such talk'(그런 이야기)가 맞아요.",
+    "④ 나머지 밑줄 부분은 어법상 문제가 없어요."
+   ],
+   "key": [
+    "주어·동사 수 일치",
+    "a combination of",
+    "전치사+관계대명사"
+   ],
+   "summary": "a combination of A, B, C 뒤 동사는 단수(was)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문  9. 다음 글의 제목으로 가장 적절한 것은? Lasers are possible because of the way light interacts with  electrons. Electrons exist at specific energy levels or states  characteristic of that particular atom or molecule. The energy  levels can be imagined as rings or orbits around a nucleus.  Electrons in outer rings are at higher energy levels than  those in inner rings. Electrons can be bumped up to higher  energy levels by the injection of energy for example, by  a flash of light. When an electron drops from an outer to  an inner level, “excess” energy is given off as light. The  wavelength or color of the emitted light is precisely  related to the amount of energy released. Depending on the  particular lasing material being used, specific wavelengths  of light are absorbed (to energize or excite the electrons)  and specific wavelengths are emitted (when the electrons  fall back to their initial level). How Is Laser Produced? When Was Laser Invented? What Electrons Does Laser Emit? Why Do Electrons Reflect Light?",
+   "area": "독해",
+   "why": "글 전체가 전자가 에너지를 받아 높은 준위로 올라갔다가 떨어지면서 빛을 내는 원리, 즉 레이저가 어떻게 만들어지는지를 설명해요. 그래서 제목은 How Is Laser Produced?가 알맞아요.",
+   "wrong": [
+    "② 레이저가 언제 발명됐는지는 글에 없어요.",
+    "③ 레이저가 전자를 내보낸다는 내용이 아니라 전자가 빛을 낸다는 내용이에요.",
+    "④ 전자가 빛을 반사한다는 내용은 나오지 않아요."
+   ],
+   "key": [
+    "레이저 원리",
+    "전자 에너지 준위",
+    "빛 방출"
+   ],
+   "summary": "전자의 에너지 준위 이동으로 레이저가 생기는 원리를 설명한 글이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 10. 다음 글의 흐름상 가장 어색한 문장은? Markets in water rights are likely to evolve as a rising  population leads to shortages and climate change causes  drought and famine.   But they will be based on regional  and ethical trading practices and will differ from the bulk  of commodity trade.   Detractors argue trading water is  unethical or even a breach of human rights, but already  water rights are bought and sold in arid areas of the globe  from Oman to Australia.   Drinking distilled water can  be beneficial, but may not be the best choice for everyone,  especially if the minerals are not supplemented by another  source.   “We strongly believe that water is in fact turning  into the new gold for this decade and beyond,” said Ziad  Abdelnour. “No wonder smart money is aggressively  moving in this direction.” 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오 문 . [ 11.  문 12.]",
+   "area": "독해",
+   "why": "글은 물 부족으로 '물 권리 거래 시장'이 생겨난다는 내용이에요. ③은 증류수를 마시는 것의 장단점 이야기라 흐름에서 벗어나요.",
+   "wrong": [
+    "① 물 권리 시장이 지역적·윤리적 거래 방식에 기반할 것이라는 설명으로 흐름에 맞아요.",
+    "② 물 거래에 대한 비판과 이미 거래가 이루어지는 현실을 소개해 흐름에 맞아요.",
+    "④ 물이 새로운 금이 되고 있다는 인용으로 물 시장 이야기를 마무리해요."
+   ],
+   "key": [
+    "물 권리 시장",
+    "무관한 문장",
+    "증류수"
+   ],
+   "summary": "물 권리 거래 이야기 속에 증류수 건강 이야기가 끼어 있어요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 11. A: I heard that the university cafeteria changed their menu. B: Yeah, I just checked it out. A: And they got a new caterer. B: Yes. Sam’s Catering. A: ______________________________________? B: There are more dessert choices. Also, some sandwich  choices were removed. What is your favorite dessert Do you know where their office is Do you need my help with the menu What’s the difference from the last menu",
+   "area": "생활영어",
+   "why": "빈칸 뒤 B가 '디저트 선택지가 늘고 샌드위치 몇 개가 빠졌다'고 바뀐 점을 말해요. 그러니 A는 '지난 메뉴와 뭐가 달라졌어?'라고 물어야 자연스러워요.",
+   "wrong": [
+    "① 좋아하는 디저트를 물으면 바뀐 점을 나열하는 대답과 맞지 않아요.",
+    "② 업체 사무실 위치를 묻는 말에 대한 대답이 아니에요.",
+    "③ 메뉴 일을 도와줄지 묻는 말에 대한 대답이 아니에요."
+   ],
+   "key": [
+    "메뉴 변경",
+    "차이점 묻기",
+    "대화 흐름"
+   ],
+   "summary": "B가 바뀐 점을 말하니 차이를 묻는 질문이 들어가요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 12. A: Hi there. May I help you? B: Yes, I’m looking for a sweater. A: Well, this one is the latest style from the fall collection.  What do you think? B: It’s gorgeous. How much is it? A: Let me check the price for you. It’s $120. B: _________________________________. A: Then how about this sweater? It’s from the last season,  but it’s on sale for $50. B: Perfect! Let me try it on. I also need a pair of pants to go with it  That jacket is the perfect gift for me It’s a little out of my price range We are open until 7 p.m. on Saturdays 우리말을 영어로 잘못 옮긴 것을 고르시오 문 . [ 13.  문 14.]",
+   "area": "생활영어",
+   "why": "120달러라는 말에 B가 반응하자 점원이 50달러짜리 세일 상품을 권해요. 따라서 B는 '제 예산을 좀 넘네요'라고 말했어야 자연스러워요.",
+   "wrong": [
+    "① 바지도 필요하다는 말 뒤에 더 싼 스웨터를 권하는 흐름은 어색해요.",
+    "② 재킷 이야기는 대화와 관련이 없어요.",
+    "④ 영업시간 안내는 손님이 할 말이 아니에요."
+   ],
+   "key": [
+    "가격 흥정",
+    "out of my price range",
+    "대화 흐름"
+   ],
+   "summary": "비싸다는 반응 뒤에 더 싼 물건을 권하는 흐름이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 13.  우리가 영어를 단시간에 배우는 것은 결코 쉬운 일이 아니다. It is by no means easy for us to learn English in a  short time. 우리 인생에서 시간보다 더 소중한 것은 없다. Nothing is more precious as time in our life. 아이들은 길을 건널 때 아무리 조심해도 지나치지 않다. Children cannot be too careful when crossing the street. 그녀는 남들이 말하는 것을 쉽게 믿는다. She easily believes what others say.",
+   "area": "문법",
+   "why": "'시간보다 더 소중한 것은 없다'는 비교급 구문이므로 more precious than time이 되어야 해요. as를 쓴 ②가 잘못 옮긴 문장이에요.",
+   "wrong": [
+    "① by no means는 '결코 ~ 아니다'라서 맞게 옮겼어요.",
+    "③ cannot be too careful은 '아무리 조심해도 지나치지 않다'라서 맞아요.",
+    "④ what others say(남들이 말하는 것)를 쉽게 믿는다로 맞게 옮겼어요."
+   ],
+   "key": [
+    "비교급 than",
+    "cannot ~ too",
+    "by no means"
+   ],
+   "summary": "비교급 more 뒤에는 as가 아니라 than이 와요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 14.  커피 세 잔을 마셨기 때문에 그녀는 잠을 이룰 수 없다, . Having drunk three cups of coffee, she can’t fall asleep. 친절한 사람이어서 그녀는 모든 이에게 사랑받는다, . Being a kind person, she is loved by everyone. 모든 점이 고려된다면 그녀가 그 직위에 가장 적임인 사람이다, . All things considered, she is the best-qualified person  for the position. 다리를 꼰 채로 오랫동안 앉아 있는 것은 혈압을 상승시킬 수 있다. Sitting with the legs crossing for a long period can raise  blood pressure.",
+   "area": "문법",
+   "why": "'다리를 꼰 채로'는 다리가 '꼬아진' 상태이므로 with the legs crossed처럼 과거분사를 써야 해요. crossing을 쓴 ④가 틀렸어요.",
+   "wrong": [
+    "① 커피를 먼저 마신 것이니 완료 분사구문 Having drunk가 맞아요.",
+    "② 이유를 나타내는 분사구문 Being a kind person이 맞아요.",
+    "③ All things considered는 독립분사구문으로 '모든 걸 고려하면'이 맞아요."
+   ],
+   "key": [
+    "with 분사구문",
+    "과거분사 crossed",
+    "분사구문"
+   ],
+   "summary": "with+명사+분사에서 다리는 꼬아지는 것이라 crossed예요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문 15. 밑줄 친 에 들어갈 말로 가장 적절한 것은(A), (B) ? Beliefs about maintaining ties with those who have died  vary from culture to culture. For example, maintaining  ties with the deceased is accepted and sustained in the  religious rituals of Japan. Yet among the Hopi Indians of  Arizona, the deceased are forgotten as quickly as possible  and life goes on as usual. (A) , the Hopi funeral  ritual concludes with a break-off between mortals and  spirits. The diversity of grieving is nowhere clearer than  in two Muslim societies  one in Egypt, the other in Bali.  Among Muslims in Egypt, the bereaved are encouraged  to dwell at length on their grief, surrounded by others who  relate to similarly tragic accounts and express their sorrow.   (B) , in Bali, bereaved Muslims are encouraged to  laugh and be joyful rather than be sad. (A) (B) However Similarly In fact By contrast Therefore For example Likewise Consequently",
+   "area": "독해",
+   "why": "(A) 앞뒤는 호피족이 죽은 이를 빨리 잊는다는 말과 장례가 '단절'로 끝난다는 말로 같은 내용을 강조하니 In fact가 맞아요. (B)는 슬픔에 오래 잠기는 이집트와 웃고 즐거워하는 발리를 대조하니 By contrast가 맞아요.",
+   "wrong": [
+    "① However는 (A) 앞뒤가 반대 내용이 아니라서 맞지 않아요.",
+    "③ Therefore/For example은 (B)의 대조 관계를 나타내지 못해요.",
+    "④ Likewise/Consequently는 (B)의 대조 관계와 맞지 않아요."
+   ],
+   "key": [
+    "연결어",
+    "In fact",
+    "By contrast"
+   ],
+   "summary": "(A)는 강조(In fact), (B)는 대조(By contrast)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 16. 밑줄 친 부분에 들어갈 말로 가장 적절한 것은? Scientists have long known that higher air temperatures  are contributing to the surface melting on Greenland’s ice  sheet. But a new study has found another threat that has  begun attacking the ice from below: Warm ocean water  moving underneath the vast glaciers is causing them to  melt even more quickly. The findings were published in  the journal Nature Geoscience by researchers who studied  one of the many “ice tongues” of the Nioghalvfjerdsfjorden  Glacier in northeast Greenland. An ice tongue is a strip  of ice that floats on the water without breaking off from  the ice on land. The massive one these scientists studied  is nearly 50 miles long. The survey revealed an underwater  current more than a mile wide where warm water from  the Atlantic Ocean is able to flow directly towards the  glacier, bringing large amounts of heat into contact with  the ice and ___________ the glacier’s melting. separating delaying preventing accelerating",
+   "area": "독해",
+   "why": "따뜻한 대서양 물이 빙하 쪽으로 흘러와 많은 열을 전달한다고 했어요. 앞에서 빙하를 '더 빨리 녹게 한다'고 했으니 녹는 것을 '가속하다(accelerating)'가 맞아요.",
+   "wrong": [
+    "① separating(분리하다)은 녹는 것과 어울리지 않아요.",
+    "② delaying(늦추다)은 열이 녹는 속도를 높인다는 내용과 반대예요.",
+    "③ preventing(막다)도 글의 내용과 반대예요."
+   ],
+   "key": [
+    "그린란드 빙하",
+    "따뜻한 해류",
+    "녹는 속도 가속"
+   ],
+   "summary": "따뜻한 바닷물이 빙하가 녹는 것을 더 빠르게 해요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 17. 다음 글의 제목으로 가장 적절한 것은? Do people from different cultures view the world differently?  A psychologist presented realistic animated scenes of fish  and other underwater objects to Japanese and American  students and asked them to report what they had seen.  Americans and Japanese made about an equal number of  references to the focal fish, but the Japanese made more  than 60 percent more references to background elements,  including the water, rocks, bubbles, and inert plants and  animals. In addition, whereas Japanese and American  participants made about equal numbers of references to  movement involving active animals, the Japanese participants  made almost twice as many references to relationships  involving inert, background objects. Perhaps most tellingly,  the very first sentence from the Japanese participants was  likely to be one referring to the environment, whereas the  first sentence from Americans was three times as likely  to be one referring to the focal fish. Language Barrier Between Japanese and Americans Associations of Objects and Backgrounds in the Brain Cultural Differences in Perception Superiority of Detail-oriented People",
+   "area": "독해",
+   "why": "같은 수중 장면을 보고 일본 학생은 배경과 관계를, 미국 학생은 중심 물고기를 더 많이 말했다는 실험이에요. 문화에 따라 세상을 보는 방식이 다르다는 내용이니 Cultural Differences in Perception이 알맞아요.",
+   "wrong": [
+    "① 언어 장벽 이야기는 나오지 않아요.",
+    "② 뇌 속 연합 작용은 다루지 않아요.",
+    "④ 세부 지향적인 사람이 우월하다는 주장은 없어요."
+   ],
+   "key": [
+    "문화 차이",
+    "지각 방식",
+    "배경 대 중심 대상"
+   ],
+   "summary": "문화에 따라 같은 장면도 다르게 지각해요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문 18. 주어진 문장이 들어갈 위치로 가장 적절한 곳은? Thus, blood, and life-giving oxygen, are easier for the  heart to circulate to the brain. People can be exposed to gravitational force, or g-force,  in different ways. It can be localized, affecting only a  portion of the body, as in getting slapped on the back.  It can also be momentary, such as hard forces endured  in a car crash. A third type of g-force is sustained, or  lasting for at least several seconds. (  ) Sustained, body- wide g-forces are the most dangerous to people. (  )  The body usually withstands localized or momentary  g-force better than sustained g-force, which can be deadly  because blood is forced into the legs, depriving the rest  of the body of oxygen. (  ) Sustained g-force applied  while the body is horizontal, or lying down, instead of  sitting or standing tends to be more tolerable to people,  because blood pools in the back and not the legs. (  )  Some people, such as astronauts and fighter jet pilots,  undergo special training exercises to increase their bodies’  resistance to g-force.",
+   "area": "독해",
+   "why": "주어진 문장은 Thus(그래서)로 시작하며 피가 뇌로 더 쉽게 돈다고 해요. 몸을 눕히면 피가 다리가 아닌 등 쪽에 모인다는 문장 바로 뒤(④)에 와야 원인과 결과가 이어져요.",
+   "wrong": [
+    "① 이 자리 앞은 지속형 g-force 소개라 '그래서 피가 뇌로 잘 간다'는 결과가 나올 근거가 없어요.",
+    "② 이 자리 앞은 지속형이 가장 위험하다는 말이라 흐름이 맞지 않아요.",
+    "③ 이 자리 앞은 피가 다리로 몰려 위험하다는 내용이라 '쉽게 순환한다'와 반대예요."
+   ],
+   "key": [
+    "g-force",
+    "누운 자세",
+    "문장 삽입"
+   ],
+   "summary": "누우면 피가 다리에 몰리지 않아 뇌로 잘 가요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문 19. 다음 글의 요지로 가장 적절한 것은? If someone makes you an offer and you’re legitimately  concerned about parts of it, you’re usually better off  proposing all your changes at once. Don’t say, “The salary  is a bit low. Could you do something about it?” and then,  once she’s worked on it, come back with “Thanks. Now  here are two other things I’d like...” If you ask for only  one thing initially, she may assume that getting it will  make you ready to accept the offer (or at least to make  a decision). If you keep saying “and one more thing...,”  she is unlikely to remain in a generous or understanding  mood. Furthermore, if you have more than one request,  don’t simply mention all the things you want A, B, C,  and D; also signal the relative importance of each to you.  Otherwise, she may pick the two things you value least,  because they’re pretty easy to give you, and feel she’s met  you halfway. Negotiate multiple issues simultaneously, not serially. Avoid sensitive topics for a successful negotiation. Choose the right time for your negotiation. Don’t be too direct when negotiating salary.",
+   "area": "독해",
+   "why": "제안에 고칠 점이 있으면 하나씩 따로 말하지 말고 한꺼번에 제안하고 중요도도 알리라는 내용이에요. 그래서 '여러 쟁점을 순차적이 아니라 동시에 협상하라'가 요지예요.",
+   "wrong": [
+    "② 민감한 주제를 피하라는 내용은 없어요.",
+    "③ 협상 시기를 고르라는 내용은 없어요.",
+    "④ 연봉 협상에서 너무 직접적이지 말라는 내용이 아니에요."
+   ],
+   "key": [
+    "협상",
+    "요구 한꺼번에 제시",
+    "우선순위 알리기"
+   ],
+   "summary": "요구 사항은 한 번에, 중요도와 함께 제시하라는 글이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문 20. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은? Today, Lamarck is unfairly remembered in large part for  his mistaken explanation of how adaptations evolve. He  proposed that by using or not using certain body parts,  an organism develops certain characteristics. (A) There is no evidence that this happens. Still, it is  important to note that Lamarck proposed that evolution  occurs when organisms adapt to their environments.  This idea helped set the stage for Darwin. (B) Lamarck thought that these characteristics would be  passed on to the offspring. Lamarck called this idea  inheritance of acquired characteristics. (C) For example, Lamarck might explain that a kangaroo’s  powerful hind legs were the result of ancestors  strengthening their legs by jumping and then passing  that acquired leg strength on to the offspring. However,  an acquired characteristic would have to somehow modify  the DNA of specific genes in order to be inherited. (A)  (C)  (B) (B)  (A)  (C) (B)  (C)  (A) (C)  (A)  (B)",
+   "area": "독해",
+   "why": "주어진 글의 '몸을 쓰거나 안 써서 특징이 생긴다' 뒤에 그 특징이 자손에게 전해진다는 (B)가 와요. 이어 캥거루 예시를 든 (C), 그런 일의 증거는 없지만 다윈의 토대가 됐다는 (A)가 마무리해요.",
+   "wrong": [
+    "① (A)의 this happens가 가리킬 획득형질 유전 내용이 먼저 나와야 해서 (A)가 처음 올 수 없어요.",
+    "② (B) 다음 (A)가 오면 예시 (C)가 결론 뒤에 붙어 어색해요.",
+    "④ (C)의 '획득한 다리 힘을 물려준다'는 예시는 (B)의 유전 개념 소개 뒤에 와야 해요."
+   ],
+   "key": [
+    "라마르크",
+    "획득형질 유전",
+    "글의 순서"
+   ],
+   "summary": "특징 형성 → 유전(B) → 예시(C) → 평가(A) 순서예요.",
+   "status": "ok"
+  }
+ ],
+ "check": "blind"
+}

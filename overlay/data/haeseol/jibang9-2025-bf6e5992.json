@@ -1,0 +1,360 @@
+{
+ "exam": "jibang9",
+ "year": "2025",
+ "subj": "bf6e5992",
+ "name": "2025 지방직 9급 영어",
+ "model": "claude",
+ "made": "2026-12-25",
+ "agree": 16,
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[1 ～ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n1. Some plant diseases are indeed difficult to ___________ because \nthey can spread rapidly and easily, impacting multiple plants \nin a vast area.\n① nourish ② eradicate\n③ proliferate ④ detect",
+   "area": "어휘",
+   "why": "병이 빠르고 쉽게 퍼져 넓은 지역의 식물에 영향을 준다는 이유가 붙어 있어요. 그래서 '뿌리 뽑기(근절하기) 어렵다'는 eradicate가 알맞아요.",
+   "wrong": [
+    "① nourish는 '영양분을 주다'라는 뜻이에요.",
+    "③ proliferate는 '급증하다'라는 뜻이라 문맥과 반대예요.",
+    "④ detect는 '발견하다'로, 빨리 퍼진다는 이유와 연결되지 않아요."
+   ],
+   "key": [
+    "eradicate",
+    "근절하다",
+    "식물 병"
+   ],
+   "summary": "빨리 퍼지는 병은 근절(eradicate)하기 어려워요.",
+   "status": "ok"
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[1 ～ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n2. In the business world, ___________ is highly valued as it \nshowcases a person’s commitment to meeting deadlines and \nrespecting others’ time.\n① humility ② sincerity\n③ frugality ④ punctuality",
+   "area": "어휘",
+   "why": "마감을 지키고 남의 시간을 존중하는 태도를 보여 준다고 했으니 '시간 엄수'인 punctuality가 알맞아요.",
+   "wrong": [
+    "① humility는 '겸손'이에요.",
+    "② sincerity는 '진실성'이에요.",
+    "③ frugality는 '검소함'이에요."
+   ],
+   "key": [
+    "punctuality",
+    "시간 엄수",
+    "마감"
+   ],
+   "summary": "마감과 남의 시간 존중은 punctuality(시간 엄수)예요.",
+   "status": "ok"
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "[1 ～ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n3. Preliminary investigations indicate that some, if not all, of the \nclients’ money, ___________ to be $6 million in total, has \nfound its way into unquoted companies and property purchases.\n① believe ② believing\n③ believed ④ believes",
+   "area": "문법",
+   "why": "빈칸은 money를 꾸미는 삽입구로, 돈은 '총 600만 달러로 추정되는' 대상이에요. 그래서 (which is) believed to be처럼 과거분사 believed가 알맞아요.",
+   "wrong": [
+    "① believe는 동사 원형이라 이미 동사 has found가 있는 문장에 들어갈 수 없어요.",
+    "② believing은 능동이라 돈이 '믿는' 주체가 되어 어색해요.",
+    "④ believes도 동사라 문장에 동사가 두 개가 돼요."
+   ],
+   "key": [
+    "분사",
+    "수동",
+    "believed to be"
+   ],
+   "summary": "돈은 추정되는 대상이라 과거분사 believed를 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "[1 ～ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n4.\n① I’m on a tight budget\n② I need to get in shape\n③ It should clear up soon\n④ I can pick you up later",
+   "status": "hold"
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[1 ～ 5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n5. A: How many copies of the presentation materials do you think \nwe’ll need?\nB: 60 should be enough, but it’s always good to have extras.\nA: True. Better safe than sorry. How many would you recommend \nthen?\nB: Let’s make it 75 just in case we have more attendees than \nexpected like last time.\nA: Good idea. _______________________________________?\nB: Absolutely. We are going to have people asking for the \npresentation materials after the presentation.\nA: Sure, that way everyone can easily have it whenever needed.\n① How early do we need to distribute the materials\n② Should we also have a digital version for sharing\n③ Will the materials be printed in color or black and white\n④ Are there any specific materials we should avoid including\n[6 ～ 7] 다음 글을 읽고 물음에 답하시오.",
+   "area": "생활영어",
+   "why": "B가 '발표 후에 자료를 달라는 사람이 있을 것'이라 하고 A가 '그러면 누구든 필요할 때 쉽게 받을 수 있다'고 해요. 그래서 공유용 디지털 버전도 준비하자는 ②가 알맞아요.",
+   "wrong": [
+    "① 얼마나 일찍 나눠 줄지 묻는 말은 뒤의 답과 맞지 않아요.",
+    "③ 컬러·흑백 인쇄 질문에 Absolutely로 답할 수 없어요.",
+    "④ 빼야 할 자료를 묻는 말은 뒤의 답과 관계없어요."
+   ],
+   "key": [
+    "생활영어",
+    "디지털 버전",
+    "발표 자료"
+   ],
+   "summary": "언제든 쉽게 받으려면 디지털 버전이 필요해요.",
+   "status": "ok"
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[6 ～ 7] 다음 글을 읽고 물음에 답하시오.\n\n6. (A)에 들어갈 윗글의 제목으로 가장 적절한 것은?\n① City Parking Ticket Payment Methods\n② How to Avoid Getting Parking Tickets\n③ Save Time and Money! Helpful Parking Tips\n④ Alert! Fake Parking Ticket Payment Text Messages",
+   "status": "hold"
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[6 ～ 7] 다음 글을 읽고 물음에 답하시오.\n\n7. 윗글의 내용과 일치하는 것은?\n① 전달된 링크에 결제 세부 정보를 입력해야 한다.\n② 수신한 문자는 삭제하면 안 된다.\n③ 시에서는 벌금을 문자로 통보한다.\n④ 고지서는 등록된 차량 소유주에게 우편으로 발송된다.\n2025년도 지방공무원 9급 등 공개경쟁임용 필기시험 영    어\n\n[8 ～ 9] 다음 글을 읽고 물음에 답하시오.\nHealth for People\nhttps://healthforpeople.or.kr\nHealth for People\nPeople should be able to live a happy, healthy, and prosperous \nlife. Health is a substantial part of human right, and makes \na critical contribution to societal well-being, economic growth, \nand peace.\nBut access to health is not equitable.\nThe National Health Center Foundation (NHC Foundation) is \nhere to support the National Health Center (NHC) to achieve \nits vision of a nation in which all people attain the highest \nlevel of health. The NHC aims to promote health and serve the \nvulnerable. The NHC Foundation is committed to helping the \nNHC by partnering with diverse actors, including businesses, \nphilanthropists, and the general public.",
+   "status": "hold"
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[8 ～ 9] 다음 글을 읽고 물음에 답하시오.\nHealth for People\nhttps://healthforpeople.or.kr\nHealth for People\nPeople should be able to live a happy, healthy, and prosperous \nlife. Health is a substantial part of human right, and makes \na critical contribution to societal well-being, economic growth, \nand peace.\nBut access to health is not equitable.\nThe National Health Center Foundation (NHC Foundation) is \nhere to support the National Health Center (NHC) to achieve \nits vision of a nation in which all people attain the highest \nlevel of health. The NHC aims to promote health and serve the \nvulnerable. The NHC Foundation is committed to helping the \nNHC by partnering with diverse actors, including businesses, \nphilanthropists, and the general public.\n\n8. 밑줄 친 critical의 의미와 가장 가까운 것은?\n① pivotal\n② perilous\n③ analytical\n④ judgmental",
+   "area": "어휘",
+   "why": "critical contribution은 사회 복지·경제 성장·평화에 '결정적인, 매우 중요한' 기여를 한다는 뜻이에요. 가장 가까운 말은 pivotal(중심적인, 중요한)이에요.",
+   "wrong": [
+    "② perilous는 '위험한'이에요.",
+    "③ analytical은 '분석적인'이에요.",
+    "④ judgmental은 '비판적인, 섣불리 판단하는'이에요."
+   ],
+   "key": [
+    "critical",
+    "pivotal",
+    "결정적인"
+   ],
+   "summary": "여기서 critical은 pivotal(아주 중요한)이라는 뜻이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "[8 ～ 9] 다음 글을 읽고 물음에 답하시오.\nHealth for People\nhttps://healthforpeople.or.kr\nHealth for People\nPeople should be able to live a happy, healthy, and prosperous \nlife. Health is a substantial part of human right, and makes \na critical contribution to societal well-being, economic growth, \nand peace.\nBut access to health is not equitable.\nThe National Health Center Foundation (NHC Foundation) is \nhere to support the National Health Center (NHC) to achieve \nits vision of a nation in which all people attain the highest \nlevel of health. The NHC aims to promote health and serve the \nvulnerable. The NHC Foundation is committed to helping the \nNHC by partnering with diverse actors, including businesses, \nphilanthropists, and the general public.\n\n9. 윗글의 목적으로 가장 적절한 것은?\n① 의료비 지원이 필요한 사람들을 위한 기부를 독려하려고\n② 행복하고 건강한 삶을 위한 캠페인을 제안하려고\n③ NHC를 지원하는 기관을 소개하려고\n④ NHC의 파트너를 선정하려고",
+   "area": "독해",
+   "why": "글은 NHC Foundation이 국립보건센터(NHC)를 돕기 위해 기업·자선가·일반 대중과 협력한다고 소개해요. 그래서 목적은 NHC를 지원하는 기관을 소개하는 ③이에요.",
+   "wrong": [
+    "① 기부를 직접 독려하는 내용은 없어요.",
+    "② 특정 캠페인을 제안하지 않아요.",
+    "④ 파트너를 선정한다는 내용은 없어요."
+   ],
+   "key": [
+    "글의 목적",
+    "NHC Foundation",
+    "기관 소개"
+   ],
+   "summary": "NHC를 돕는 재단을 소개하는 글이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "10. 다음 글의 목적으로 가장 적절한 것은?\nchlsbrown@cbsys.com\ntomsmith@boogle.com\nJune 21, 2025\nThank you for the interview\nDear Mr. Charles Brown,\nI am writing to thank you for the interview last week. I truly \nenjoyed our conversation. The information you shared about \nyour new Account Management System was very valuable.\nI would like to follow up now to see if there are any updates \nregarding the status of my application.\nThis position looks like a great fit for me and my career \ngoals. Anything you can share about your decision timeline \nor any next steps would be greatly appreciated. \nI would gladly provide any additional information if needed. \nThank you again.\nSincerely,\nTom Smith\n① to submit an application form\n② to set up an interview appointment\n③ to inquire about updates on the decision process\n④ to request more information about the company’s business\n2025년도 지방공무원 9급 등 공개경쟁임용 필기시험 영    어",
+   "area": "독해",
+   "why": "면접에 감사하며 지원 상태에 대한 업데이트와 결정 일정, 다음 단계를 알려 달라고 요청해요. 그래서 목적은 결정 과정의 진행 상황을 묻는 ③이에요.",
+   "wrong": [
+    "① 지원서는 이미 냈고 새로 제출하지 않아요.",
+    "② 면접은 이미 지난주에 봤어요.",
+    "④ 회사 사업 정보를 더 요청하지 않아요."
+   ],
+   "key": [
+    "글의 목적",
+    "follow up",
+    "결정 일정"
+   ],
+   "summary": "면접 후 결과 진행 상황을 묻는 이메일이에요.",
+   "status": "ok"
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "11. 다음 글에서 The National Independence Museum에 대한 내용과 \n일치하는 것은?\nNIM\nhttps://nim.memorial.or.kr\nThe National Independence Museum\nThe National Independence Museum preserves the national \nhistory through exhibitions, research, and educational programs, \nwhile fostering national pride. We invite you to experience \nthis legacy and hear the enduring calls for peace in a scenic \nrural setting.\nMajor Projects\n－ Exhibitions & Collection Management:A total of 150,000 \nrelics of the independence movement are displayed in eight \nexhibition halls.\n－ Research: Dedicated to the study of the independence \nmovement, the Museum supports scholarly work on related \nhistorical topics.\n－ Education:Through educational programs, the Museum \npromotes the national  identity and deepens historical \nunderstanding among citizens.\n－ Cultural Events:Regular cultural events are held to provide \nvisitors with insights into the national history and culture.\n① It is located in an urban environment surrounded by many \nskyscrapers.\n② It displays more than a million artifacts related to the independence \nmovement.\n③ It supports educational activities instead of scholarly projects.\n④ It offers visitors cultural events on a regular basis.",
+   "area": "독해",
+   "why": "Cultural Events 항목에서 정기적으로(regular) 문화 행사를 연다고 했어요. 그래서 ④가 일치해요.",
+   "wrong": [
+    "① 박물관은 경치 좋은 시골(scenic rural setting)에 있어요.",
+    "② 전시 유물은 백만 개가 아니라 15만 점이에요.",
+    "③ 교육뿐 아니라 학술 연구도 지원해요."
+   ],
+   "key": [
+    "내용 일치",
+    "독립기념관",
+    "정기 문화 행사"
+   ],
+   "summary": "정기적인 문화 행사를 열어요.",
+   "status": "ok"
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "12. 다음 글의 내용과 일치하지 않는 것은? \n① The East Coast’s biggest aviation collectibles show will take \nplace in September.\n② Door prizes are exclusively for children under 12.\n③ Rare airline and transportation collectibles will be displayed at \nthe show.\n④ Visitors can see both national and international collectibles.\n[13 ～ 14] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.",
+   "status": "hold"
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "[13 ～ 14] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.\n\n13. We tend ① to imagine Robin Hood and outlaws in general as \nfugitives because they defied the king’s officials and operated \n② outside the law in the great forests of the kingdom. What \nwe forget is that there ③ were an established process behind \nthe creation of outlaws. On the whole, men did not choose to \nbecome outlaws; they ④ were made outlaws.",
+   "area": "문법",
+   "why": "there 구문은 뒤의 주어에 동사를 맞춰요. 주어가 an established process(단수)이므로 were가 아니라 was가 되어야 해요.",
+   "wrong": [
+    "① tend to imagine에서 to부정사가 맞아요.",
+    "② outside the law는 '법 밖에서'로 맞아요.",
+    "④ 무법자가 '되게 만들어졌다'는 수동태 were made가 맞아요."
+   ],
+   "key": [
+    "there 구문",
+    "수 일치",
+    "단수 주어"
+   ],
+   "summary": "an established process는 단수라 was를 써요.",
+   "status": "ok"
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "[13 ～ 14] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.\n\n14. The olive tree was ① such a driving force in the economies \nof the Ancient Greek city-states ② that it was believed ③ to \nhave been a gift of gods―namely from Athena, the goddess \nof wisdom, ④ whom Athens took its name.\n2025년도 지방공무원 9급 등 공개경쟁임용 필기시험 영    어",
+   "area": "문법",
+   "why": "Athens took its name from Athena이므로 관계대명사 앞에 전치사가 필요해요. whom이 아니라 from whom이 되어야 해요.",
+   "wrong": [
+    "① such a + 형용사 + 명사 + that 구문이 맞아요.",
+    "② such ~ that의 that이 맞아요.",
+    "③ 믿어진 시점보다 앞선 일이라 완료부정사 to have been이 맞아요."
+   ],
+   "key": [
+    "관계대명사",
+    "전치사 + 관계대명사",
+    "take its name from"
+   ],
+   "summary": "take its name from이므로 from whom이 돼요.",
+   "status": "ok"
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "15. 다음 글의 주제로 가장 적절한 것은?\nThe reason artificial blue light in devices can be so harmful in \nthe evening is that it mimics the sun’s natural blue light―which \nconfuses the body’s circadian clock. A study showed that viewing \nartificial blue light in the evening will push sleep-inducing \nmelatonin hormones down drastically, disrupting bedtimes and \naffecting daytime behavior. But getting that same blue light \nfrom the sun, which contains a health-boosting full spectrum \nof light, does the opposite. According to the study, the more \ndaytime blue light a person gets, the better defense they have \nagainst the harms of evening blue light from screens. Thus, \npacking the day with sunshine creates a blue-light build-up \nthat helps counteract the consequences of that artificial light \nat night. In other words, the more sunlight exposure a child \ngets during the day, the better their brain can build a wall \nagainst the harms of artificial blue light later.\n① Sunlight’s help in fighting artificial blue light effects\n② The dangers of using devices during the day\n③ How screens affect children’s sleep cycles\n④ Why melatonin levels drop in the evening",
+   "area": "독해",
+   "why": "낮에 햇빛의 블루라이트를 많이 받을수록 저녁 화면 블루라이트의 해로움을 더 잘 막는다고 해요. 주제는 햇빛이 인공 블루라이트의 악영향과 싸우는 데 도움을 준다는 ①이에요.",
+   "wrong": [
+    "② 낮의 기기 사용 위험은 주제가 아니에요.",
+    "③ 화면이 수면에 주는 영향은 일부일 뿐 핵심은 햇빛의 역할이에요.",
+    "④ 멜라토닌이 떨어지는 이유는 세부 내용이에요."
+   ],
+   "key": [
+    "주제",
+    "블루라이트",
+    "햇빛 노출"
+   ],
+   "summary": "낮의 햇빛이 밤 블루라이트 피해를 막아 줘요.",
+   "status": "ok"
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "16. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\nUsually toddlers picking things up from the ground means trouble.\n(A) The family reported the find to the Israel Antiquities \nAuthority, which determined it is a beetle-shaped seal \nfrom the Middle Bronze Age.\n(B) But as 3-year-old Ziv Nitzan of Israel brushed away the \nsand on what seemed to be a rock, she revealed a nearly \n4,000-year-old Egyptian artifact.\n(C) Ziv was awarded a certificate for good citizenship, and \nthe Heritage Minister of Israel said the seal “connects us \nto a grand story,” and that “even children can be a part \nof discovering history.”\n① (A) － (C) － (B) ② (B) － (A) － (C)\n③ (B) － (C) － (A) ④ (C) － (B) － (A)",
+   "area": "독해",
+   "why": "아이가 땅에서 물건을 주우면 보통 문제라는 말 뒤에 But으로 시작하는 (B)가 와요. 이어서 가족이 신고해 유물로 확인한 (A), 아이가 표창을 받은 (C) 순서예요.",
+   "wrong": [
+    "① (A)의 the find가 가리키는 발견이 먼저 나와야 해요.",
+    "③ 표창(C)은 유물 확인(A) 뒤에 와야 해요.",
+    "④ (C)가 처음에 오면 Ziv가 누구인지 알 수 없어요."
+   ],
+   "key": [
+    "글의 순서",
+    "But",
+    "고대 인장"
+   ],
+   "summary": "발견 (B) → 신고·확인 (A) → 표창 (C) 순서예요.",
+   "status": "ok"
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "17. 주어진 문장이 들어갈 위치로 가장 적절한 것은?\nHowever, according to Mike Tipton, a professor at University \nof Portsmouth, this is far from the quickest way of lowering \nyour body temperature.\nThere are plenty of simple, scientifically supported techniques \nthat will help you handle the heat. ( ① ) If you’re feeling the \nheat and somebody offers you a fan, it’s likely that you’ll try \nand cool your face first. ( ② ) Certainly, all that breeze on \nyour face will stimulate cold receptors there, which will give \nyou a very powerful sensation of comfort. But actually, it’s \nnot going to extract the heat from your body. Instead, a better \ncooling strategy is to immerse your hands in cold water for \n15 to 20 minutes. ( ③ ) Your hands have a high surface area \nto mass area―they have lots of blood flowing in them when \nyou’re hot. ( ④ ) If your core temperature is hot, your body \nwill send blood to the extremities in order to lose heat.",
+   "area": "독해",
+   "why": "주어진 문장의 this는 '선풍기로 얼굴을 먼저 식히는 것'을 가리켜요. 그래서 그 내용 바로 뒤인 ②에 들어가고, 이어서 Certainly로 얼굴이 시원하게 느껴지는 이유를 인정하는 흐름이에요.",
+   "wrong": [
+    "① 아직 얼굴을 식히는 내용이 나오기 전이라 this가 가리킬 게 없어요.",
+    "③ 이미 손을 찬물에 담그라는 대안이 나온 뒤라 맞지 않아요.",
+    "④ 손에 피가 많이 흐른다는 설명 사이라 맞지 않아요."
+   ],
+   "key": [
+    "문장 삽입",
+    "지시어 this",
+    "체온 낮추기"
+   ],
+   "summary": "this는 얼굴부터 식히는 행동을 가리켜요.",
+   "status": "ok"
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "18. 다음 글의 흐름상 어색한 문장은?\nScientists in the UK grew special tomatoes with extra vitamin D, \nwhich is important for people’s health. Vitamin D deficiency \naffects about one billion people worldwide. ①Tomatoes naturally \ncontain a substance that gets converted into vitamin D. ② The \nteam altered the genes of the tomato plants, breeding them to \nhave more of this substance than usual. ③ Each tomato came \nto have about as much vitamin D as two medium-sized eggs. \n④ Moreover, tomatoes are commonly eaten raw in salads and \nserved as a cooked vegetable. The scientists think the technique \ncould be used with other foods, too.\n[19 ～ 20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "area": "독해",
+   "why": "글은 유전자를 바꿔 비타민 D가 많은 토마토를 만든 연구 이야기예요. 토마토를 날로 먹거나 요리한다는 ④는 흐름과 관계없어요.",
+   "wrong": [
+    "① 토마토에 비타민 D로 바뀌는 물질이 있다는 설명이라 자연스러워요.",
+    "② 유전자를 바꿔 그 물질을 늘렸다는 연구 방법이라 자연스러워요.",
+    "③ 달걀 두 개만큼 비타민 D가 생겼다는 결과라 자연스러워요."
+   ],
+   "key": [
+    "무관한 문장",
+    "비타민 D",
+    "유전자 변형"
+   ],
+   "summary": "토마토 먹는 방법은 연구 내용과 관계없어요.",
+   "status": "ok"
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "[19 ～ 20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n19. A hunter-gatherer in the Stone Age knew how to make her \nown clothes, how to start a fire, how to hunt rabbits and how \nto escape lions. We think we know far more today, but as \nindividuals, we actually know far less. We rely on the expertise \nof others for almost all our needs. In one humbling experiment, \npeople were asked to evaluate how well they understood the \nworkings of an ordinary zipper. Most people confidently replied \nthat they understood zippers very well―after all, they use them \nall the time. They were then asked to describe in as much \ndetail as possible all the steps involved in the zipper’s operation. \nMost people had no idea. This is what Steven Sloman and \nPhilip Fernbach have termed ‘the knowledge illusion’. We think \nwe know a lot, even though individually we know very little, \nbecause we treat knowledge ___________________________ \nas if it were our own.\n① from hands-on experiences\n② in the minds of others\n③ gained during education\n④ learned through trial and error",
+   "area": "독해",
+   "why": "지퍼 실험처럼 우리는 혼자서는 아는 것이 적은데도 다른 사람의 전문 지식에 기대며 그것을 내 것처럼 여겨요. 그래서 빈칸은 '다른 사람의 머릿속에 있는' 지식인 ②예요.",
+   "wrong": [
+    "① 직접 경험한 지식은 지식 착각과 반대예요.",
+    "③ 교육으로 얻은 지식은 글의 핵심이 아니에요.",
+    "④ 시행착오로 배운 지식도 글과 관계없어요."
+   ],
+   "key": [
+    "지식의 착각",
+    "타인의 전문성",
+    "지퍼 실험"
+   ],
+   "summary": "남의 머릿속 지식을 내 것처럼 여겨 착각해요.",
+   "status": "ok"
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "[19 ～ 20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n20. A gazelle on the African savanna is trying not to be eaten by \ncheetahs, but it is also trying to outrun other gazelles when \na cheetah attacks. What matters to the gazelle is being faster \nthan other gazelles, not being faster than cheetahs. In the \nsame way, psychologists sometimes wonder why people are \nendowed with the ability to learn the part of Hamlet or \nunderstand calculus when neither skill was of much use to \nmankind in the primitive conditions where his intellect was \nshaped. Einstein would probably have been as hopeless as \nanybody in working out how to catch a woolly rhinoceros. \nNicholas Humphrey, a Cambridge psychologist, was the first \nto see clearly the solution to this puzzle. We use our intellects \nnot to solve practical problems but to outwit each other. \nDeceiving people, detecting deceit, understanding people’s \nmotives, manipulating people―these are what intellect is used \nfor. So what matters is ________________________________.\n① not how clever and crafty you are but how much more clever \nand craftier you are than other people\n② that individuals act according to their collective interest rather \nthan their own personal interest\n③ to design a society where members cooperate to find optimal \nsolutions to benefit themselves\n④ coming up with the best solution to practical problems in a given \ncondition",
+   "area": "독해",
+   "why": "가젤은 치타보다 다른 가젤보다 빠르면 되고, 지능도 서로를 앞지르는 데 쓰인다고 해요. 그래서 중요한 것은 얼마나 영리한가가 아니라 남보다 얼마나 더 영리한가라는 ①이에요.",
+   "wrong": [
+    "② 집단 이익에 따라 행동한다는 내용은 글과 반대예요.",
+    "③ 협력하는 사회 설계는 글의 내용이 아니에요.",
+    "④ 지능은 실용적 문제 해결이 아니라 서로를 앞지르는 데 쓰인다고 했어요."
+   ],
+   "key": [
+    "상대적 우위",
+    "사회적 지능",
+    "가젤 비유"
+   ],
+   "summary": "남보다 더 영리한 것이 중요해요.",
+   "status": "ok"
+  }
+ ],
+ "check": "blind"
+}
