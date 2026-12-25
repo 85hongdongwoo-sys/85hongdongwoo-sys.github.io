@@ -158,20 +158,13 @@ if os.path.exists(tpl_p):
 # ── 4) 계산 기준·출처 ──
 NTS = ('국세청 홈택스', 'https://www.hometax.go.kr')
 SRC = {
-    '/tax/': NTS, '/ptax.html': NTS, '/side-tax.html': NTS, '/salary-net.html': NTS, '/salary/': NTS, '/eitc.html': NTS,
-    '/salary-rank.html': ('국세청 국세통계', 'https://stats.nts.go.kr'),
-    '/car-tax.html': ('위택스(지방세)', 'https://www.wetax.go.kr'),
-    '/nps.html': ('국민연금공단', 'https://www.nps.or.kr'),
-    '/nhis.html': ('국민건강보험공단', 'https://www.nhis.or.kr'),
-    '/unemp.html': ('고용24', 'https://www.work24.go.kr'),
-    '/sev.html': ('고용노동부', 'https://www.moel.go.kr'), '/wage.html': ('고용노동부', 'https://www.moel.go.kr'),
-    '/leave.html': ('고용노동부', 'https://www.moel.go.kr'), '/parental.html': ('고용24', 'https://www.work24.go.kr'),
-    '/gw-pension.html': ('공무원연금공단', 'https://www.geps.or.kr'),
-    '/gw-pay.html': ('인사혁신처', 'https://www.mpm.go.kr'), '/gw-overtime.html': ('인사혁신처', 'https://www.mpm.go.kr'),
-    '/dsr.html': ('금융위원회', 'https://www.fsc.go.kr'),
-    '/elec.html': ('한국전력공사', 'https://cyber.kepco.co.kr'),
-    '/youth-savings.html': ('서민금융진흥원', 'https://www.kinfa.or.kr'),
-    '/suneung.html': ('한국교육과정평가원', 'https://www.kice.re.kr'),
+    '/life/yearend-tax.html': NTS, '/life/invest/us-stock-tax.html': NTS, '/life/invest/pension-tax-credit.html': NTS,
+    '/life/car-tax-yearly.html': ('위택스(지방세)', 'https://www.wetax.go.kr'),
+    '/life/severance-2027.html': ('고용노동부', 'https://www.moel.go.kr'), '/sheet/severance.html': ('고용노동부', 'https://www.moel.go.kr'),
+    '/sheet/annual-leave.html': ('고용노동부', 'https://www.moel.go.kr'),
+    '/life/min-wage-2027.html': ('최저임금위원회', 'https://www.minimumwage.go.kr'),
+    '/sheet/insurance-table.html': ('4대사회보험 정보연계센터', 'https://www.4insure.or.kr'),
+    '/sheet/payroll.html': NTS,
 }
 nsrc = 0
 for key, (org, link) in SRC.items():
