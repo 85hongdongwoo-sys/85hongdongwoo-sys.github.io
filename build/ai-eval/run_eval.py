@@ -11,8 +11,10 @@ def call(model, system, user):
     body = json.dumps({'model': model, 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}], 'max_tokens': 500, 'temperature': 0}).encode()
     for t in range(4):
         try:
-            req = urllib.request.Request(URL, body, {'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'})
-            r = json.loads(urllib.request.urlopen(req, timeout=90).read())
+            req = urllib.request.Request(URL, body, {'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'})
+            raw = urllib.request.urlopen(req, timeout=90).read()
+            try: r = json.loads(raw)
+            except ValueError: return 'ERROR notjson %r' % raw[:300]
             return r['choices'][0]['message']['content']
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
@@ -23,6 +25,11 @@ def call(model, system, user):
     return 'ERROR 429 limit'
 
 def main():
+    try:
+        cat = json.loads(urllib.request.urlopen(urllib.request.Request('https://models.github.ai/catalog/models', headers={'Authorization': 'Bearer ' + TOKEN, 'Accept': 'application/vnd.github+json'}), timeout=60).read())
+        print('catalog', [c.get('id') for c in cat][:60])
+    except Exception as e:
+        print('catalog error', e)
     cases = json.load(open(os.path.join(D, 'cases.json')))
     tools = json.load(open(os.path.join(D, 'tools.json')))
     ctx = {q['n']: q for q in json.load(open(os.path.join(D, 'gichul_ctx.json')))}
