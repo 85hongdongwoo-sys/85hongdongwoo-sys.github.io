@@ -70,6 +70,20 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 body.omr-hasbar{padding-bottom:78px}
 body.omr-hasbar #omr-panel.float{top:auto;bottom:70px;max-height:62vh}
 }
+/* PC: 문제지·OMR 사이 경계선 끌어 폭 조절 (2026-12-25) */
+.omr-gut{display:none}
+@media(min-width:821px){.omr-split.has-pdf .omr-gut{display:block;flex:none;width:10px;align-self:stretch;min-height:82vh;margin:0 -8px;cursor:col-resize;position:relative;touch-action:none;z-index:5}
+.omr-split.has-pdf .omr-gut::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;border-radius:2px;background:#DDE1F0}
+.omr-split.has-pdf .omr-gut:hover::after,.omr-gut.drag::after{background:#7C7FE0;width:3px}}
+/* 휴대폰 OMR 띠 크게 */
+body.omr-big #omr-mbar{flex-wrap:wrap;row-gap:8px}
+body.omr-big #omr-mbar .mc{order:9;flex:1 0 100%;gap:10px}
+body.omr-big #omr-mbar .mc button{max-width:62px;min-height:50px;font-size:20px}
+body.omr-big #omr-mbar .mq{flex:1}
+body.omr-big #omr-mbar{padding-top:11px;padding-bottom:calc(11px + env(safe-area-inset-bottom))}
+body.omr-big.omr-hasbar{padding-bottom:140px}
+body.omr-big.omr-hasbar #omr-panel.float{bottom:128px}
+#omr-mbar .msz{flex:none;width:30px;height:44px;border:0;border-radius:10px;background:transparent;color:#5B5FC7;font-size:13px;padding:0;font-family:inherit}
 /* 임베드 모드(기출 페이지 안에서 바로 펼침): 사이트 머리글·설명·푸터 숨기고 도구만 */
 html.omr-embed .brandbar,html.omr-embed header.top,html.omr-embed .card.guide,html.omr-embed .card.faq,html.omr-embed .card.rel,html.omr-embed footer.site{display:none!important}
 html.omr-embed main.wrap{padding:6px 8px!important;max-width:none}
@@ -85,6 +99,7 @@ html.omr-embed .card.tool{border:0;box-shadow:none;padding:0}
 <div class="omr-pdfbar"><b>문제지</b><label class="btn" for="omr-file">📄 PDF 열기</label><input id="omr-file" type="file" accept="application/pdf" hidden><a class="btn" id="omr-newtab" target="_blank" rel="noopener" hidden>새 탭에서 열기</a><span class="note" id="omr-pdfhint">기출 PDF를 열면 <b>왼쪽에 문제지</b>, <b>오른쪽에 OMR</b>이 같이 떠요. (문제 창이 안 열리면 ‘새 탭에서 열기’)</span></div>
 <div class="omr-split" id="omr-split">
 <div class="omr-pdf" id="omr-pdfwrap" hidden><div id="omr-canvas" class="omr-canvas"></div><iframe id="omr-frame" title="문제지 PDF" hidden></iframe></div>
+<div class="omr-gut" id="omr-gut" title="끌어서 폭 조절" aria-label="문제지·OMR 폭 조절" role="separator"></div>
 <div id="omr-panel">
 <div class="omr-head"><b>⏱ 답안카드</b><button class="btn dock" id="omr-dock">본문에 넣기</button></div>
 <div id="omr-timebar"><div id="omr-clock">00:00</div><button class="btn" id="omr-pause">일시정지</button><button class="btn" id="omr-reset">초기화</button><button class="btn" id="omr-float">⧉ 옆에 띄우기</button></div>
@@ -168,16 +183,28 @@ $('#omr-dock').addEventListener('click',function(){setFloat(false);window.scroll
 var mq=1,mb=document.createElement('div');mb.id='omr-mbar';document.body.appendChild(mb);
 function mbDraw(){if(mq>N)mq=N;var h='<button class="mv" type="button" data-m="-1" aria-label="이전 문항">◀</button><span class="mq">'+mq+'번</span><span class="mc">';
  for(var c=1;c<=C;c++)h+='<button type="button" data-c="'+c+'" class="'+(ans[mq-1]===c?'on':'')+'">'+CH[c-1]+'</button>';
- h+='</span><button class="mv" type="button" data-m="1" aria-label="다음 문항">▶</button><button class="mx" type="button" data-x="all">전체·채점</button>';mb.innerHTML=h;}
+ h+='</span><button class="mv" type="button" data-m="1" aria-label="다음 문항">▶</button><button class="mx" type="button" data-x="all">전체·채점</button><button class="msz" type="button" data-x="size" aria-label="OMR 띠 크기">'+(document.body.classList.contains('omr-big')?'작게':'크게')+'</button>';mb.innerHTML=h;}
 window.__mbSync=function(q){mq=q;mbDraw();};
 mb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.m){mq=Math.max(1,Math.min(N,mq+(+b.dataset.m)));mbDraw();return;}
  if(b.dataset.c){if(ans.length!==N)buildGrid();var c=+b.dataset.c;ans[mq-1]=(ans[mq-1]===c)?0:c;var row=$('#orow'+mq);if(row)row.querySelectorAll('.omr-b').forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-c')===ans[mq-1]);});
   if(ans[mq-1]&&mq<N)setTimeout(function(){mq++;mbDraw();},180);mbDraw();return;}
+ if(b.dataset.x==='size'){var big=!document.body.classList.contains('omr-big');document.body.classList.toggle('omr-big',big);try{localStorage.setItem('omr_big',big?'1':'')}catch(_){}mbDraw();return;}
  if(b.dataset.x==='all'){setFloat(!panel.classList.contains('float'));return;}
  if(b.dataset.x==='grade'){setFloat(true);grade();var r=$('#omr-res');if(r)r.scrollIntoView({block:'start'});}});
 function mbOn(){var on=$('#omr-split').classList.contains('has-pdf');document.body.classList.toggle('omr-hasbar',on);if(on)mbDraw();}
 new MutationObserver(mbOn).observe($('#omr-split'),{attributes:true,attributeFilter:['class']});mbOn();
+
+try{if(localStorage.getItem('omr_big'))document.body.classList.add('omr-big');}catch(_){}
+/* PC 경계선 끌기 */
+(function(){var g=$('#omr-gut'),sp=$('#omr-split');if(!g)return;var W=null;try{W=+localStorage.getItem('omr_w')||null}catch(_){}
+ function setW(w){var max=Math.max(320,sp.clientWidth*0.6);w=Math.max(220,Math.min(max,w));panel.style.flex='0 0 '+w+'px';W=w;}
+ if(W)setW(W);
+ var drag=false;g.addEventListener('pointerdown',function(e){drag=true;g.classList.add('drag');g.setPointerCapture(e.pointerId);e.preventDefault();});
+ g.addEventListener('pointermove',function(e){if(!drag)return;var r=sp.getBoundingClientRect();setW(r.right-e.clientX);});
+ function up(){if(!drag)return;drag=false;g.classList.remove('drag');try{localStorage.setItem('omr_w',String(Math.round(W)))}catch(_){}}
+ g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
+ g.addEventListener('dblclick',function(){panel.style.flex='';W=null;try{localStorage.removeItem('omr_w')}catch(_){}});})();
 })();
 // URL 설정값 자동 적용 + 문제지 PDF 열기
 function qp(k){try{return new URLSearchParams(location.search).get(k);}catch(e){return null;}}
