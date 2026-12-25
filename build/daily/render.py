@@ -21,6 +21,7 @@ CSS = ('<style id="dn-css">.dn-fig{margin:0 0 14px}.dn-fig img,.dn-fig svg{displ
        '.dn-fig figcaption{font-size:12px;color:#6B6F94;margin-top:6px}.dn-meta{font-size:13px;color:#5B5F86;margin:6px 0 0}.dn-pt li{margin:6px 0;line-height:1.7}'
        '.dn-rel{display:flex;flex-wrap:wrap;gap:8px}.dn-rel a{border:1px solid #C9CDE6;border-radius:999px;padding:6px 12px;text-decoration:none;font-size:14px;color:#3F4499;background:#fff}'
        '.dn-art p{line-height:1.85;margin:0 0 14px}.dn-lead{font-size:16.5px}.dn-box{background:#F4F5FF;border:1px solid #DADDF0;border-radius:12px;padding:12px 16px;margin:16px 0}.dn-box h2{margin-top:0}'
+       '.dn-tw{overflow-x:auto;margin:6px 0 16px}.dn-tb{width:100%;border-collapse:collapse;font-size:14px;min-width:300px}.dn-tb caption{text-align:left;font-weight:500;margin-bottom:6px}.dn-tb th,.dn-tb td{border:1px solid #DADDF0;padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.dn-tb th{background:#EEF0FF;color:#2B2E63;font-weight:500}.dn-st li{margin:6px 0;line-height:1.75}'
        '.dn-src li{font-size:13px;overflow-wrap:anywhere}.dn-list a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px dashed #DADDF0;text-decoration:none;color:inherit}'
        '.dn-list img,.dn-list svg{width:96px;height:54px;object-fit:cover;border-radius:8px;background:#EEF0FF}.dn-list b{display:block;font-weight:500;line-height:1.45;overflow-wrap:anywhere}.dn-list small{font-size:12px;color:#5B5F86}</style>')
 COL = {'ipsi': '#4A4FB8', 'office': '#3E6FB8', 'design': '#7A4FB8', 'living': '#2F8F84', 'invest': '#3D5AA8', 'cartrip': '#2F79A8', 'learn': '#5B62C8', 'aidev': '#4B3FA8', 'fun': '#8A4FB0'}
@@ -75,7 +76,16 @@ for a in ARTS:
     same = [x for x in cats[a['cat']] if x is not a][:4]
     def _bd(a):
         if a.get('body'):
-            return '<p class="dn-lead"><b>%s</b></p>' % E(a.get('lead', '')) + ''.join(('<h2>%s</h2>' % E(b['h']) if b.get('h') else '') + '<p>%s</p>' % E(b.get('p', '')) for b in a['body'])
+            tb = a.get('table') or {}
+            tbl = ''
+            if tb.get('rows'):
+                tbl = ('<div class="dn-tw"><table class="dn-tb"><caption>%s</caption>%s<tbody>%s</tbody></table></div>' % (
+                    E(tb.get('caption', '')), ('<thead><tr>%s</tr></thead>' % ''.join('<th>%s</th>' % E(str(h)) for h in tb['head'])) if tb.get('head') else '',
+                    ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % E(str(c)) for c in r) for r in tb['rows'])))
+            st = ('<h2>단계별로 보면</h2><ol class="dn-st">%s</ol>' % ''.join('<li>%s</li>' % E(x) for x in a['steps'])) if a.get('steps') else ''
+            bd = [('<h2>%s</h2>' % E(b['h']) if b.get('h') else '') + '<p>%s</p>' % E(b.get('p', '')) for b in a['body']]
+            k = min(2, len(bd))
+            return '<p class="dn-lead"><b>%s</b></p>' % E(a.get('lead', '')) + ''.join(bd[:k]) + tbl + ''.join(bd[k:]) + st
         return '<h2>무슨 일인가요</h2><p>%s</p><p>%s</p>' % (E(a.get('what', '')), E(a.get('forme', '')))
     body = ('<header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/news/">오늘의 소식</a> › <a href="/news/%s/">%s</a></p>'
             '<h1>%s</h1><p class="lead">%s</p><p class="dn-meta">%s · 홍라이프 도구 %s팀</p></header>'

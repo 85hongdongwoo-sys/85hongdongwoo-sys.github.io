@@ -76,7 +76,7 @@ def body(url):
         ps = [html.unescape(re.sub(r'<[^>]+>', ' ', p)) for p in re.split(r'(?i)<br\s*/?>', x)]
     ps = [re.sub(r'\s+', ' ', p).strip() for p in ps]
     ps = [p for p in ps if len(p) > 40 and not re.search(r'무단|저작권|ⓒ|©|기자\s*=|구독|광고|copyright', p, re.I)]
-    return '\n'.join(ps)[:5000]
+    return '\n'.join(ps)[:7000]
 
 
 def pick_model():
@@ -92,7 +92,7 @@ MODELS = []
 
 def ask(prompt):
     body_ = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
-                        'generationConfig': {'temperature': 0.4, 'maxOutputTokens': 8000, 'responseMimeType': 'application/json'}}).encode()
+                        'generationConfig': {'temperature': 0.4, 'maxOutputTokens': 16000, 'responseMimeType': 'application/json'}}).encode()
     for t in range(6):
         m = MODELS[0]
         try:
@@ -114,13 +114,16 @@ PROMPT = '''너는 생활 도구 사이트 '홍라이프 도구'의 [{cat}] 분�
 - 역피라미드: 첫 문단(리드)에 누가·언제·무엇을·왜를 2문장으로 담고, 다음 문단부터 배경 → 세부 내용 → 앞으로의 일정·전망 순서.
 - 원문 문장을 그대로 옮기지 말고 완전히 새 문장으로 써. 직접 인용은 꼭 필요할 때 15자 이내로 1번만.
 - 원문에 없는 숫자·날짜·이름·주장은 절대 넣지 마. 언론사·기자 이름 대신 "정부 발표에 따르면", "보도에 따르면"처럼 써.
-- 본문 4~6문단, 합쳐 900~1400자. 문단마다 2~4문장.
+- 본문 6~9문단, 합쳐 1800~2600자. 문단마다 3~5문장. 원문에 있는 세부 사항(대상·조건·금액·기간·장소·절차·예외·담당 기관·과거와 달라진 점)을 빠짐없이 구체적으로 담아.
+- 소제목은 3~4개: 예) '무엇이 바뀌나', '누가 대상인가', '신청·이용 방법', '주의할 점', '앞으로 일정'.
+- 원문에 표로 정리할 만한 숫자·항목(대상별 금액, 일정, 비교)이 있으면 table에 정리해(없으면 빈 배열). 절차가 있으면 steps에 순서대로.
 - 제목: 신문 제목처럼 짧고 힘 있게(30자 안팎). 핵심 키워드를 앞에 두고, 가능하면 '신청·방법·언제·얼마·바뀌는 점·준비물' 같은 사람들이 검색하는 말을 넣어.
 JSON 하나만 출력:
 {{"title":"기사 제목","subtitle":"부제(40자 안팎, 핵심 숫자나 요점)","summary":"검색 결과 설명문(80자 안팎)",
 "lead":"리드 문단 2문장","body":[{{"h":"소제목(없으면 빈칸)","p":"문단"}},{{"h":"","p":"문단"}}],
-"points":["독자가 알아둘 점 3~5개, 각 1문장(신청·준비·확인 방법, 기한)"],
-"faq":[{{"q":"사람들이 검색창에 칠 법한 질문","a":"원문 근거 답 1~2문장"}},{{"q":"…","a":"…"}},{{"q":"…","a":"…"}}],
+"table":{{"caption":"표 제목","head":["항목","내용"],"rows":[["…","…"]]}},"steps":["절차 1단계", "…"],
+"points":["독자가 알아둘 점 4~6개, 각 1~2문장(신청·준비·확인 방법, 기한, 놓치기 쉬운 점)"],
+"faq":[{{"q":"사람들이 검색창에 칠 법한 질문","a":"원문 근거 답 2~3문장"}},{{"q":"…","a":"…"}},{{"q":"…","a":"…"}},{{"q":"…","a":"…"}},{{"q":"…","a":"…"}}],
 "keywords":["검색 키워드 4~6개"],"img_query":"대표 사진 검색어 영어 2~4단어(예: exam hall desk, highway toll gate)"}}
 [원문]
 {src}'''
@@ -181,7 +184,9 @@ def nums(t):
 
 
 def check(art, src):
-    allt = ' '.join([art.get('title', ''), art.get('subtitle', ''), art.get('summary', ''), art.get('lead', '')] + [b.get('h', '') + ' ' + b.get('p', '') for b in art.get('body', [])] + art.get('points', []) +
+    tb = art.get('table') or {}
+    allt = ' '.join([art.get('title', ''), art.get('subtitle', ''), art.get('summary', ''), art.get('lead', '')] + [b.get('h', '') + ' ' + b.get('p', '') for b in art.get('body', [])] + art.get('points', []) + art.get('steps', []) +
+                    [' '.join(map(str, r)) for r in (tb.get('rows') or [])] +
                     [f.get('q', '') + ' ' + f.get('a', '') for f in art.get('faq', [])])
     s = re.sub(r'(?<=\d),(?=\d{3})', '', src)
     bad = [n for n in nums(allt) if n not in s and n.rstrip('.') not in s and n not in ('1', '2', '3', '4', '5') and n not in TODAY.replace('-', ' ')]
@@ -191,7 +196,7 @@ def check(art, src):
 def one(cat):
     name, qs, links = CATS[cat]
     fn = os.path.join(OUT, cat, TODAY + '.json')
-    if os.path.exists(fn): print(cat, '이미 있음'); return
+    if os.path.exists(fn) and not os.environ.get('FORCE'): print(cat, '이미 있음'); return
     items = []
     for q in qs:
         try: items += rss(q)
@@ -201,7 +206,7 @@ def one(cat):
     prev = []
     d = os.path.join(OUT, cat)
     if os.path.isdir(d):
-        for f in sorted(os.listdir(d))[-7:]:
+        for f in [x for x in sorted(os.listdir(d)) if x != TODAY + '.json'][-7:]:
             try: prev.append(json.load(open(os.path.join(d, f), encoding='utf-8'))['title'])
             except Exception: pass
     groups = []
@@ -221,7 +226,7 @@ def one(cat):
             b = body(it['u'])
             if len(b) > 500:
                 texts.append(b); used.append(it)
-            if len(texts) >= 3: break
+            if len(texts) >= 4: break
         if not texts: continue
         src = '\n\n---\n\n'.join(texts)
         art = ask(PROMPT.format(cat=name, src=src))

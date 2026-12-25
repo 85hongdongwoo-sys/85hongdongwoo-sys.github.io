@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       cats: {description: '분야 (빈칸=전체)', default: ''}
+      force: {description: '오늘 글 다시 쓰기 (1)', default: ''}
 permissions:
   contents: write
   actions: write
@@ -25,6 +26,7 @@ jobs:
           python3 build/daily/write.py ${{ inputs.cats }} 2>&1 | tee log.txt; true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE: ${{ inputs.force }}
       - name: 새 글·그림을 main 에 올리기
         env:
           GH_TOKEN: ${{ github.token }}
@@ -34,7 +36,8 @@ jobs:
           up(){ f="$1"; p="$2"; base64 -w0 "$f" > /tmp/c.b64; printf '{"message":"daily: %s","content":"%s"}' "$p" "$(cat /tmp/c.b64)" > /tmp/body.json; gh api -X PUT "repos/${{ github.repository }}/contents/$p" --input /tmp/body.json --jq .commit.sha || echo "::warning::upload fail $p"; sleep 2; }
           n=0
           for f in $(find overlay/data/daily overlay/assets/daily -type f 2>/dev/null -newer log.txt -o -type f -mmin -60 2>/dev/null | sort -u); do
-            gh api "repos/${{ github.repository }}/contents/$f" --jq .sha >/dev/null 2>&1 && continue
+            old=$(gh api "repos/${{ github.repository }}/contents/$f" --jq .sha 2>/dev/null)
+            if [ -n "$old" ]; then [ -z "${{ inputs.force }}" ] && continue; base64 -w0 "$f" > /tmp/c.b64; printf '{"message":"daily: %s","content":"%s","sha":"%s"}' "$f" "$(cat /tmp/c.b64)" "$old" > /tmp/body.json; gh api -X PUT "repos/${{ github.repository }}/contents/$f" --input /tmp/body.json --jq .commit.sha; n=$((n+1)); sleep 2; continue; fi
             up "$f" "$f"; n=$((n+1))
           done
           echo "::warning::uploaded $n"
