@@ -36,7 +36,7 @@ var ORD=['ai','cal','law','nt','qa','rq','fx','st','js','jm','gc'];  // 2026-12-
   // 모든 페이지 같은 12칸 (2026-12-20) — 랜덤 문제·나만의 기출·기출 연결 지도는 뺌
 function isOn(u){if(!u)return false;var p=u.split('#')[0];return p===HERE&&(!/#/.test(u)||decodeURIComponent(location.hash)===('#'+u.split('#')[1]))}
 var grid='<div class="gs-grid">'+ORD.map(function(k){var f=F[k];var a=f[0]?'a href="'+f[0]+'"':'button type="button" data-soon="'+esc(f[3])+'"';
-  return '<'+a+' class="gs-f'+(k==='ai'?' wide':'')+(f[4]?' calc':'')+(isOn(f[0])?' on':'')+'">'+ico(f[2])+'<span>'+f[1]+'</span>'+(f[0]?'':'<em>준비 중</em>')+'</'+(f[0]?'a':'button')+'>'}).join('')+'</div>';
+  return '<'+a+' class="gs-f'+(f[4]?' calc':'')+(isOn(f[0])?' on':'')+'">'+ico(f[2])+'<span>'+f[1]+'</span>'+(f[0]?'':'<em>준비 중</em>')+'</'+(f[0]?'a':'button')+'>'}).join('')+'</div>';
 var MORD=['ai','cal','js'].concat(ORD.filter(function(k){return k!=='ai'&&k!=='cal'&&k!=='js'}));  // 휴대폰 칩 줄: 정시 계산기를 2번째로 (2026-12-20)
 if(C)C.innerHTML=MORD.filter(function(k){return F[k][0]}).map(function(k){var f=F[k];return '<a href="'+f[0]+'"'+(isOn(f[0])?' class="on"':'')+'>'+ico(f[2],15)+f[1]+'</a>'}).join('');
 var LTAB=CAT==='대입'?'대입':CAT==='자격증'?'자격증':'공무원';

@@ -140,4 +140,5 @@ html body .gp-tx h1{font-size:22px!important;margin:1px 0 3px!important;line-hei
 @media(max-width:600px){.gp-mc{gap:2px}.gp-mc .d{min-height:48px;padding:3px}.gp-mc .d .sp{width:22px;height:22px;font-size:9px;right:2px;bottom:2px}.gp-mc .d .sv{font-size:9.5px}}
 .gs-grid>.gs-f:last-child:nth-child(3n+2){grid-column:span 2}
 
-.gs-f.wide{grid-column:span 2;flex-direction:row;gap:8px}  /* AI 해설 버튼 두 칸 (2026-12-25) */
+.gs-grid .gs-f{aspect-ratio:1/1;min-height:0;padding:4px 2px;text-align:center}  /* 기출 도구 칸 정사각형 (2026-12-25 사용자 요청) */
+.gs-grid .gs-f span{font-size:12px;line-height:1.25;word-break:keep-all}
