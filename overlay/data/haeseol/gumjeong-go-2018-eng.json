@@ -1,0 +1,641 @@
+{
+ "exam": "gumjeong-go",
+ "year": "2018",
+ "subj": "eng",
+ "name": "2018년 고졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'I have confidence that my team will win the game.'에서 confidence의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "confidence는 '자신감'이라는 뜻이에요.",
+   "wrong": [
+    "① 불안감은 anxiety예요.",
+    "② 의구심은 doubt예요.",
+    "③ 집중력은 concentration이에요."
+   ],
+   "key": [
+    "confidence",
+    "자신감",
+    "어휘"
+   ],
+   "summary": "confidence=자신감이에요.",
+   "status": "ok",
+   "steps": [
+    "confidence는 '자신감, 확신'이라는 뜻이에요.",
+    "팀이 이길 거라고 믿는 문맥과 어울려요.",
+    "따라서 '자신감'이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'hang out with my friends'에서 hang out with의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "hang out with는 '~와 어울려 놀다'라는 뜻이에요.",
+   "wrong": [
+    "① 다투다는 argue/fight예요.",
+    "② 솔직히 말하다는 be honest예요.",
+    "③ 거절하다는 refuse/turn down이에요."
+   ],
+   "key": [
+    "hang out with",
+    "어울리다",
+    "숙어"
+   ],
+   "summary": "hang out with=어울려 다니다예요.",
+   "status": "ok",
+   "steps": [
+    "hang out with는 '~와 어울려 다니다, 시간을 보내다'예요.",
+    "친구들과 주말을 보낸다는 뒤 내용과 맞아요.",
+    "따라서 '어울려 다니다'예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'opened the windows to get rid of the bad smell'에서 get rid of의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "get rid of는 '없애다'라는 뜻이에요.",
+   "wrong": [
+    "② 알리다는 inform이에요.",
+    "③ 만들다는 make예요.",
+    "④ 관찰하다는 observe예요."
+   ],
+   "key": [
+    "get rid of",
+    "없애다",
+    "숙어"
+   ],
+   "summary": "get rid of=없애다예요.",
+   "status": "ok",
+   "steps": [
+    "get rid of는 '~을 없애다, 제거하다'예요.",
+    "나쁜 냄새를 없애려고 창문을 연 상황이에요.",
+    "따라서 '없애다'예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "두 단어의 의미 관계가 나머지와 다른 것을 고르는 문제예요.",
+   "area": "어휘-의미 관계",
+   "why": "①②③은 유의어 관계, ④만 반의어 관계예요.",
+   "wrong": [
+    "① sharp와 keen은 유의어예요.",
+    "② buy와 purchase는 유의어예요.",
+    "③ pain과 ache는 유의어예요."
+   ],
+   "key": [
+    "유의어",
+    "반의어",
+    "start-finish"
+   ],
+   "summary": "④만 반의어예요.",
+   "status": "ok",
+   "steps": [
+    "sharp-keen(날카로운), buy-purchase(사다), pain-ache(아픔)는 유의어예요.",
+    "start(시작하다)-finish(끝내다)는 반의어예요.",
+    "따라서 ④가 다른 관계예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "꽃나무 무료 배부 안내문에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "실용문",
+   "why": "안내문에 나무 크기 정보는 없어요.",
+   "wrong": [
+    "① 날짜는 4월 16일로 나와요.",
+    "③ 수량은 가구당 2그루로 나와요.",
+    "④ 장소는 시청으로 나와요."
+   ],
+   "key": [
+    "안내문",
+    "세부 정보",
+    "언급되지 않은 것"
+   ],
+   "summary": "크기는 언급되지 않았어요.",
+   "status": "ok",
+   "steps": [
+    "날짜: Monday, April 16th, 2018이 있어요.",
+    "수량: Two trees per household가 있어요.",
+    "장소: Coconut Creek City Hall이 있어요.",
+    "나무의 크기는 나오지 않아요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 문장 빈칸에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "문법-관계부사·의문사",
+   "why": "선행사 the day를 꾸미는 관계부사와 '언제'를 뜻하는 의문사 모두 when이에요.",
+   "wrong": [
+    "① who는 사람 선행사에 써요.",
+    "② what은 the day 뒤에 쓸 수 없어요.",
+    "④ which는 뒤 문장이 완전해서 쓸 수 없어요."
+   ],
+   "key": [
+    "when",
+    "관계부사",
+    "의문사"
+   ],
+   "summary": "공통어는 when이에요.",
+   "status": "ok",
+   "steps": [
+    "the day 뒤에는 시간을 나타내는 관계부사 when이 와요.",
+    "'그녀가 언제 돌아올지 모른다'에는 의문사 when이 알맞아요.",
+    "공통어는 when이에요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'give me a ___ with moving this bag', 'Will you ___ me that book?'에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "어휘-다의어",
+   "why": "hand는 명사(도움)와 동사(건네주다)로 모두 쓰여요.",
+   "wrong": [
+    "② hug는 '안아 주다'로 문맥에 맞지 않아요.",
+    "③ mind는 두 문장에 맞지 않아요.",
+    "④ leg는 두 문장에 맞지 않아요."
+   ],
+   "key": [
+    "hand",
+    "give me a hand",
+    "건네주다"
+   ],
+   "summary": "공통어는 hand예요.",
+   "status": "ok",
+   "steps": [
+    "give me a hand는 '도와주다'라는 표현이에요.",
+    "hand me that book은 '그 책을 건네주다'예요.",
+    "공통어는 hand예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'taking part ___', 'have ___ mind'에 공통으로 들어갈 전치사를 고르는 문제예요.",
+   "area": "어휘-숙어",
+   "why": "두 숙어 모두 전치사 in을 써요.",
+   "wrong": [
+    "① off는 맞지 않아요.",
+    "② to는 맞지 않아요.",
+    "③ up은 맞지 않아요."
+   ],
+   "key": [
+    "take part in",
+    "have in mind",
+    "전치사"
+   ],
+   "summary": "공통어는 in이에요.",
+   "status": "ok",
+   "steps": [
+    "take part in은 '~에 참가하다'예요.",
+    "have in mind는 '염두에 두다'예요.",
+    "공통어는 in이에요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'Well begun is half done.'의 의미를 고르는 문제예요.",
+   "area": "대화-속담",
+   "why": "'시작이 반이다'와 같은 의미예요.",
+   "wrong": [
+    "② '무소식이 희소식'은 No news is good news예요.",
+    "③ '남의 떡이 커 보인다'는 The grass is greener on the other side예요.",
+    "④ '돌다리도 두드려 보고 건너라'는 Look before you leap예요."
+   ],
+   "key": [
+    "속담",
+    "시작이 반이다",
+    "Well begun"
+   ],
+   "summary": "시작이 반이다예요.",
+   "status": "ok",
+   "steps": [
+    "보고서를 못 끝낼까 걱정하는 A에게 B가 서론을 잘 썼다고 해요.",
+    "'Well begun is half done'은 시작을 잘하면 반은 이룬 것이라는 뜻이에요.",
+    "우리말 속담 '시작이 반이다'와 같아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "대화에서 B의 심정을 고르는 문제예요.",
+   "area": "대화-심정",
+   "why": "worried, afraid로 보아 B는 걱정스러워요.",
+   "wrong": [
+    "① 만족하는 내용이 아니에요.",
+    "② 안도하는 상황이 아니에요.",
+    "④ 희망적인 말이 없어요."
+   ],
+   "key": [
+    "worried",
+    "afraid",
+    "심정"
+   ],
+   "summary": "B는 걱정스러워요.",
+   "status": "ok",
+   "steps": [
+    "B는 'I'm worried about my relationship'이라고 해요.",
+    "'I'm afraid we might break up soon'이라고 걱정해요.",
+    "따라서 걱정스러운 심정이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "예약, 싱글룸, 열쇠가 나오는 대화의 장소를 고르는 문제예요.",
+   "area": "대화-장소",
+   "why": "single room과 key로 보아 호텔 체크인 장면이에요.",
+   "wrong": [
+    "② 가구점에서는 방을 예약하지 않아요.",
+    "③ 영화관에서는 열쇠를 주지 않아요.",
+    "④ 버스터미널과 관련 없어요."
+   ],
+   "key": [
+    "호텔",
+    "reservation",
+    "single room"
+   ],
+   "summary": "장소는 호텔이에요.",
+   "status": "ok",
+   "steps": [
+    "B가 'I made a reservation'이라고 해요.",
+    "A가 'You booked a single room … Here is your key'라고 해요.",
+    "객실 예약과 열쇠로 보아 호텔이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'I have worked for this company for three years.'에 알맞은 질문을 고르는 문제예요.",
+   "area": "대화-빈칸",
+   "why": "기간으로 답했으므로 How long으로 묻는 ②예요.",
+   "wrong": [
+    "① 출근 방법을 묻는 질문이에요.",
+    "③ 아버지께 연락하는 방법을 묻는 질문이에요.",
+    "④ 회사까지 거리를 묻는 질문이에요."
+   ],
+   "key": [
+    "How long",
+    "현재완료",
+    "기간"
+   ],
+   "summary": "How long으로 물어요.",
+   "status": "ok",
+   "steps": [
+    "B는 근무 기간(three years)을 답했어요.",
+    "기간을 묻는 표현은 How long이에요.",
+    "'How long have you worked here?'가 알맞아요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'How often do you get your hair cut?'에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화-빈칸",
+   "why": "빈도를 묻는 질문에 once a month로 답한 ②예요.",
+   "wrong": [
+    "① 손 씻기에 대한 말이에요.",
+    "③ 머무를 시간에 대한 말이에요.",
+    "④ 장소에 대한 답이에요."
+   ],
+   "key": [
+    "How often",
+    "빈도",
+    "once a month"
+   ],
+   "summary": "빈도로 답해야 해요.",
+   "status": "ok",
+   "steps": [
+    "How often은 빈도를 묻는 표현이에요.",
+    "빈도로 답해야 해요.",
+    "'once a month(한 달에 한 번)'가 알맞아요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "인공 구조물에 피해를 주고 지표면을 흔들며 바다 밑에서 시작하기도 하는 It을 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "땅의 흔들림으로 피해를 주는 것은 지진이에요.",
+   "wrong": [
+    "① flood는 홍수예요.",
+    "② drought는 가뭄이에요.",
+    "④ typhoon은 태풍이에요."
+   ],
+   "key": [
+    "earthquake",
+    "shaking",
+    "지칭"
+   ],
+   "summary": "It은 지진이에요.",
+   "status": "ok",
+   "steps": [
+    "It은 지구 표면의 흔들림(shaking) 때문에 피해를 줘요.",
+    "많은 경우 바다 밑바닥에서 시작돼요.",
+    "이는 지진(earthquake)이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'You don't look good. What's the problem?'에 이어질 대화 순서를 고르는 문제예요.",
+   "area": "글의 순서",
+   "why": "(B)-(C)-(A) 순서가 자연스러워요.",
+   "wrong": [
+    "① (A)가 먼저 오면 무엇을 조심하는지 알 수 없어요.",
+    "③ (C)가 먼저 오면 이유 없이 충고하게 돼요.",
+    "④ (C)가 먼저 와서 어색해요."
+   ],
+   "key": [
+    "대화 순서",
+    "원인",
+    "충고"
+   ],
+   "summary": "(B)-(C)-(A)예요.",
+   "status": "ok",
+   "steps": [
+    "(B) 축구를 4시간 해서 피곤하다고 이유를 말해요.",
+    "(C) 운동도 지나치면 해롭다며 조심하라고 해요.",
+    "(A) 더 조심하겠다고 답해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "학교 수영장 안내문과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "실용문",
+   "why": "음식과 음료가 허용되지 않으므로 ④가 일치하지 않아요.",
+   "wrong": [
+    "① 모든 학생이 이용 가능해 일치해요.",
+    "② 개방 시간이 일치해요.",
+    "③ 샤워실과 사물함 사용이 일치해요."
+   ],
+   "key": [
+    "안내문",
+    "not allowed",
+    "내용 일치"
+   ],
+   "summary": "음식 반입은 금지예요.",
+   "status": "ok",
+   "steps": [
+    "Open to all students — 모든 학생 이용 가능해요.",
+    "9:00 a.m. to 5:00 p.m. 개방이에요.",
+    "Shower rooms and lockers available이에요.",
+    "Food and drinks are not allowed — 음식 반입 불가예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "James가 Susan에게 쓴 글의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "마지막 문장으로 보아 강좌를 같이 듣자고 제안하는 글이에요.",
+   "wrong": [
+    "② 칭찬하는 내용이 없어요.",
+    "③ 항의하는 내용이 없어요.",
+    "④ 사과하는 내용이 없어요."
+   ],
+   "key": [
+    "Would you like to",
+    "제안",
+    "글의 목적"
+   ],
+   "summary": "함께하자고 제안해요.",
+   "status": "ok",
+   "steps": [
+    "James는 환경 공학자가 되는 꿈을 말해요.",
+    "이번 학기 환경·재활용 강좌를 듣겠다고 해요.",
+    "마지막에 'Would you like to join me?'라고 함께하자고 제안해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "방과 후 프로그램 글에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "폐강 조건은 글에 없어요.",
+   "wrong": [
+    "① 운영 기간은 언급됐어요.",
+    "② 개설 과목은 언급됐어요.",
+    "③ 신청 방법은 언급됐어요."
+   ],
+   "key": [
+    "after-school program",
+    "register",
+    "언급되지 않은 것"
+   ],
+   "summary": "폐강 조건은 없어요.",
+   "status": "ok",
+   "steps": [
+    "운영 기간: March 19th to June 29th예요.",
+    "개설 과목: English, Biology, Korean History예요.",
+    "신청 방법: 학교 홈페이지에서 3월 16일까지예요.",
+    "폐강 조건은 나오지 않아요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "음식 낭비 문제와 해결책에 관한 글의 주제를 고르는 문제예요.",
+   "area": "글의 주제",
+   "why": "음식 낭비를 줄이는 방법이 주제예요.",
+   "wrong": [
+    "① 좋은 요리사가 되는 법이 아니에요.",
+    "② 건강한 음식 만들기가 아니에요.",
+    "④ 유기농 채소 재배가 아니에요."
+   ],
+   "key": [
+    "food waste",
+    "주제",
+    "reduce"
+   ],
+   "summary": "음식 쓰레기 줄이는 방법이에요.",
+   "status": "ok",
+   "steps": [
+    "'We are wasting too much food'로 문제를 제기해요.",
+    "필요한 것만 사고, 먹을 만큼만 주문하라고 해요.",
+    "외관 때문에 과일·채소를 버리지 말라고 해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "금요일 퇴근 시간 컴퓨터 종료를 6시→5시로 앞당기는 글의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "근무 시간을 점점 줄이므로 decrease가 알맞아요.",
+   "wrong": [
+    "① add는 더하다예요.",
+    "③ increase는 늘리다예요.",
+    "④ enlarge는 확대하다예요."
+   ],
+   "key": [
+    "decrease",
+    "gradually",
+    "빈칸 추론"
+   ],
+   "summary": "근무 시간이 줄어요.",
+   "status": "ok",
+   "steps": [
+    "처음에는 금요일 6시에 컴퓨터를 꺼요.",
+    "5월까지는 5시에 끄게 돼요.",
+    "근무 시간을 점차 5시 30분까지 줄여 가는 것이에요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "화성 표면의 독성 화학 물질 발견에 관한 글의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "생명체가 살기 어려운 환경이므로 difficult가 알맞아요.",
+   "wrong": [
+    "① same은 같은이에요.",
+    "② common은 흔한이에요.",
+    "④ kind는 친절한이에요."
+   ],
+   "key": [
+    "difficult",
+    "toxic",
+    "빈칸 추론"
+   ],
+   "summary": "생명체 찾기는 어려워요.",
+   "status": "ok",
+   "steps": [
+    "화성 표면에 독성 화학 물질이 있어요.",
+    "오존층이 없어 자외선 복사가 강해요.",
+    "무엇도 자라기 불가능할 수 있으니 생명체 발견은 어려워요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "직업 선택 조언에 관한 글 뒤에 이어질 내용을 고르는 문제예요.",
+   "area": "글의 흐름",
+   "why": "마지막 문장으로 보아 직업 선택 시 고려할 사항이 이어져요.",
+   "wrong": [
+    "① 추천서 작성 요령은 관계없어요.",
+    "② 조언할 때 주의 사항이 아니에요.",
+    "④ 인간관계 유지 방법이 아니에요."
+   ],
+   "key": [
+    "이어질 내용",
+    "tips",
+    "직업 선택"
+   ],
+   "summary": "직업 선택 팁이 이어져요.",
+   "status": "ok",
+   "steps": [
+    "직업을 고를 때 주변 사람들의 조언을 소개해요.",
+    "마지막에 'Here are some more useful tips you can consider when you choose a job'이라고 해요.",
+    "따라서 직업 선택 시 고려할 사항이 이어져요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'She asked him for help.'가 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "him이 가리키는 재민이 등장한 뒤, 상황을 듣기 전인 ③이 알맞아요.",
+   "wrong": [
+    "① 아직 him이 등장하지 않았어요.",
+    "② 재민이 등장하기 전이에요.",
+    "④ 이미 도와준 뒤라 어색해요."
+   ],
+   "key": [
+    "문장 삽입",
+    "대명사 him",
+    "흐름"
+   ],
+   "summary": "재민 등장 직후 ③이에요.",
+   "status": "ok",
+   "steps": [
+    "수지는 배터리가 방전돼 도움이 필요했어요.",
+    "이웃 재민이 지나가고 있었어요(him=재민).",
+    "③ 자리에서 도움을 청하고, 그 뒤 상황을 듣고 도와줘요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "건강 유지 글의 빈칸에 들어갈 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "앞뒤 내용이 상반되므로 역접 However예요.",
+   "wrong": [
+    "① Also는 첨가예요.",
+    "③ Fortunately는 '다행히'로 맞지 않아요.",
+    "④ Therefore는 결과예요."
+   ],
+   "key": [
+    "However",
+    "역접",
+    "연결어"
+   ],
+   "summary": "역접 However예요.",
+   "status": "ok",
+   "steps": [
+    "앞: 건강하려면 잘 먹고 운동해야 한다.",
+    "뒤: 바쁜 생활 때문에 이것이 때때로 어렵다.",
+    "앞뒤가 대조되므로 However가 알맞아요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "건강 유지 팁을 소개하는 글의 주제를 고르는 문제예요.",
+   "area": "글의 주제",
+   "why": "건강을 유지하는 쉬운 방법들을 소개하는 글이에요.",
+   "wrong": [
+    "② 음식 소개 글이 아니에요.",
+    "③ 다이어트 부작용은 나오지 않아요.",
+    "④ 수면과 스트레스 관계는 다루지 않아요."
+   ],
+   "key": [
+    "stay healthy",
+    "tips",
+    "주제"
+   ],
+   "summary": "건강 유지 방법이에요.",
+   "status": "ok",
+   "steps": [
+    "'It's important to stay healthy'로 시작해요.",
+    "계단 이용, 물 8잔, 6시간 이상 수면 팁을 제시해요.",
+    "주제는 건강을 유지하는 방법이에요."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,638 @@
+{
+ "exam": "gumjeong-go-2",
+ "year": "2020",
+ "subj": "eng",
+ "name": "2020년 고졸 검정고시 2회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'It's not easy to change an old habit.'에서 habit의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "habit은 '습관'이므로 문장은 오래된 습관을 바꾸기 어렵다는 뜻이에요.",
+   "wrong": [
+    "① 책임은 responsibility예요.",
+    "② 직업은 job이에요.",
+    "③ 권리는 right예요."
+   ],
+   "key": [
+    "habit",
+    "습관",
+    "change"
+   ],
+   "summary": "habit = 습관",
+   "status": "ok",
+   "steps": [
+    "문장은 '오래된 ○○을 바꾸기는 쉽지 않다'는 뜻이에요.",
+    "habit은 '습관'이라는 뜻이에요.",
+    "change an old habit = 오래된 습관을 바꾸다예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'I'll participate in the Seoul Marathon next year.'에서 participate의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "participate in은 '참가하다'라는 뜻이에요.",
+   "wrong": [
+    "① 노력하다는 try/make an effort예요.",
+    "② 성공하다는 succeed예요.",
+    "③ 개최하다는 host/hold예요."
+   ],
+   "key": [
+    "participate",
+    "참가하다",
+    "marathon"
+   ],
+   "summary": "participate in = 참가하다",
+   "status": "ok",
+   "steps": [
+    "participate in은 '~에 참가하다'예요.",
+    "내년 서울 마라톤에 참가하겠다는 뜻이에요.",
+    "take part in과 같은 뜻이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'we arrived home at last'에서 at last의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "at last는 오랜 과정 끝에 '마침내'라는 뜻이에요.",
+   "wrong": [
+    "① 우선은 first of all이에요.",
+    "③ 요약하면은 in short예요.",
+    "④ 예를 들면은 for example이에요."
+   ],
+   "key": [
+    "at last",
+    "마침내",
+    "finally"
+   ],
+   "summary": "at last = 마침내",
+   "status": "ok",
+   "steps": [
+    "두 시간 운전한 뒤 집에 도착했다는 내용이에요.",
+    "at last는 '마침내, 드디어'예요.",
+    "finally와 같은 뜻이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "두 단어의 의미 관계가 나머지 셋과 다른 것을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "①만 유의어 관계이고 나머지는 모두 반의어 관계예요.",
+   "wrong": [
+    "② fast(빠른)-slow(느린)는 반의어예요.",
+    "③ polite(공손한)-rude(무례한)는 반의어예요.",
+    "④ expensive(비싼)-cheap(싼)은 반의어예요."
+   ],
+   "key": [
+    "유의어",
+    "반의어",
+    "big-large"
+   ],
+   "summary": "유의어 1개 vs 반의어 3개",
+   "status": "ok",
+   "steps": [
+    "big-large는 '크다'로 비슷한 말(유의어)이에요.",
+    "fast-slow, polite-rude, expensive-cheap은 반대말이에요.",
+    "관계가 다른 것은 ①이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "CD 여름 할인 광고에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "독해",
+   "why": "광고에 할인율·기간·영업 시간은 있지만 매장 위치는 나오지 않아요.",
+   "wrong": [
+    "① 할인율(30%)은 언급됐어요.",
+    "③ 할인 기간(7월 15~29일)은 언급됐어요.",
+    "④ 영업 요일과 시간은 언급됐어요."
+   ],
+   "key": [
+    "광고문",
+    "세부 정보",
+    "불일치"
+   ],
+   "summary": "위치 정보 없음",
+   "status": "ok",
+   "steps": [
+    "30% off → 할인율이 나와요.",
+    "From July 15 to July 29 → 할인 기간이 나와요.",
+    "Open Monday~Saturday, 10 a.m. to 9 p.m. → 영업 요일·시간이 나와요. 매장 위치는 없어요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'○○ your ticket'(예매하다)과 'borrowed this ○○ from the library'(책)에 공통으로 들어갈 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "book은 '예약하다'(동사)와 '책'(명사)의 뜻이 있어 두 문장에 모두 맞아요.",
+   "wrong": [
+    "① name은 '표를 이름 짓다'가 되어 어색해요.",
+    "② room은 동사로 쓰기 어렵고 도서관에서 빌리는 것도 아니에요.",
+    "④ uniform은 두 문장 모두 어울리지 않아요."
+   ],
+   "key": [
+    "book",
+    "예약하다",
+    "다의어"
+   ],
+   "summary": "book = 책 / 예약하다",
+   "status": "ok",
+   "steps": [
+    "book은 동사로 '예약하다'예요: book your ticket.",
+    "book은 명사로 '책'이에요: borrowed this book.",
+    "두 빈칸 모두 book이 들어가요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'go hiking ○○ Saturdays'와 'turn ○○ the light'에 공통으로 들어갈 전치사를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "요일 앞 전치사 on과 '켜다'의 turn on에 모두 on이 맞아요.",
+   "wrong": [
+    "① of는 요일 앞에도, turn 뒤에도 맞지 않아요.",
+    "② in은 요일 앞에 쓰지 않아요.",
+    "④ with는 두 문장에 맞지 않아요."
+   ],
+   "key": [
+    "on",
+    "요일 전치사",
+    "turn on"
+   ],
+   "summary": "on Saturdays / turn on",
+   "status": "ok",
+   "steps": [
+    "요일 앞에는 on을 써요: on Saturdays.",
+    "불을 켜다는 turn on이에요.",
+    "공통으로 on이 들어가요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'how old she is'와 'learn how to make spaghetti'에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "how old(몇 살)와 how to(~하는 법) 모두 how가 필요해요.",
+   "wrong": [
+    "① who old는 어법에 맞지 않아요.",
+    "③ when to make도 되지만 when old는 말이 안 돼요.",
+    "④ where old는 말이 안 돼요."
+   ],
+   "key": [
+    "how",
+    "how old",
+    "how to"
+   ],
+   "summary": "how old / how to",
+   "status": "ok",
+   "steps": [
+    "나이를 물을 때 how old를 써요.",
+    "'~하는 방법'은 how to+동사원형이에요.",
+    "공통으로 how가 들어가요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "영어를 못해 미국 여행을 망설이는 A에게 B가 한 'It's never too late to learn.'의 의미를 고르는 문제예요.",
+   "area": "대화",
+   "why": "'It's never too late to learn'은 배움에 늦은 때는 없다는 뜻이에요.",
+   "wrong": [
+    "② 정직이 최선의 방책은 Honesty is the best policy예요.",
+    "③ 끝이 좋으면 다 좋다는 All's well that ends well이에요.",
+    "④ A friend in need is a friend indeed에 해당해요."
+   ],
+   "key": [
+    "never too late",
+    "격려",
+    "속담"
+   ],
+   "summary": "배움에 늦은 때는 없다",
+   "status": "ok",
+   "steps": [
+    "A는 영어를 못한다고 걱정해요.",
+    "B는 오늘부터 배우면 된다고 격려해요.",
+    "never too late to learn = 배우기에 너무 늦은 때는 없다예요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "언니(여동생)가 캐나다로 떠나 혼자 사는 B의 심정을 고르는 문제예요.",
+   "area": "대화",
+   "why": "B가 'I feel so lonely'라고 했으므로 외로운 심정이에요.",
+   "wrong": [
+    "① 행복한 심정은 down과 맞지 않아요.",
+    "③ 부끄러운 일은 없어요.",
+    "④ 만족스럽다는 말은 없어요."
+   ],
+   "key": [
+    "lonely",
+    "심정",
+    "miss"
+   ],
+   "summary": "lonely = 외로운",
+   "status": "ok",
+   "steps": [
+    "A가 'you look down'이라고 해요.",
+    "B는 동생이 캐나다로 공부하러 가서 혼자 산다고 해요.",
+    "'I feel so lonely… I miss her'라고 직접 말해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "입장권을 사고 수영모를 확인하며 수영장 들어가기 전 샤워하라고 하는 대화의 장소를 고르는 문제예요.",
+   "area": "대화",
+   "why": "수영모와 수영장 입장 전 샤워 안내가 나오므로 장소는 수영장이에요.",
+   "wrong": [
+    "① 도서관에서는 수영모가 필요 없어요.",
+    "③ 박물관과 샤워·수영모는 관계없어요.",
+    "④ 스케이트장에서는 수영모를 쓰지 않아요."
+   ],
+   "key": [
+    "swimming pool",
+    "장소",
+    "대화"
+   ],
+   "summary": "수영모·샤워 → 수영장",
+   "status": "ok",
+   "steps": [
+    "어른 두 명 표를 사요.",
+    "수영모(swimming caps)가 있는지 물어요.",
+    "수영장(swimming pool) 들어가기 전 샤워하라고 해요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "비 올 때 필요하고 몸과 옷이 젖지 않게 하며 긴 막대와 접히는 틀이 있는 물건을 고르는 문제예요.",
+   "area": "독해",
+   "why": "비 올 때 쓰고 접히는 틀에 천이 씌워진 물건은 우산(umbrella)이에요.",
+   "wrong": [
+    "① book(책)은 비를 막지 못해요.",
+    "② fork(포크)는 식사 도구예요.",
+    "④ computer는 비와 관계없어요."
+   ],
+   "key": [
+    "umbrella",
+    "지칭 추론",
+    "rain"
+   ],
+   "summary": "비·접는 틀 = umbrella",
+   "status": "ok",
+   "steps": [
+    "We need it when it rains → 비 올 때 써요.",
+    "keeps our body and clothes from getting wet → 젖지 않게 해요.",
+    "long stick with a folding frame → 우산의 모양이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "전자 기타를 배우기로 했다는 B의 대답 앞에 올 A의 질문을 고르는 문제예요.",
+   "area": "대화",
+   "why": "B가 올해 결심한 계획을 답하므로 계획을 묻는 질문이 와야 해요.",
+   "wrong": [
+    "① 물을 달라는 요청에 기타 배우기로 답할 수 없어요.",
+    "② 펜 위치를 묻는 질문과 맞지 않아요.",
+    "③ 스테이크 굽기 정도를 묻는 질문과 맞지 않아요."
+   ],
+   "key": [
+    "plans",
+    "빈칸 추론",
+    "decided"
+   ],
+   "summary": "계획 질문 → 계획 대답",
+   "status": "ok",
+   "steps": [
+    "B는 'I've decided to learn…'으로 계획을 말해요.",
+    "그 앞에는 계획을 묻는 질문이 와야 해요.",
+    "'Do you have any plans for this year?'가 알맞아요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "뉴질랜드 방문 목적을 묻는 입국 심사 질문에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화",
+   "why": "방문 목적을 묻는 질문에는 출장·관광 같은 목적으로 답해야 하므로 ①이에요.",
+   "wrong": [
+    "② 좋은 생각이라는 말은 제안에 대한 대답이에요.",
+    "③ 교통수단 안내는 목적과 관계없어요.",
+    "④ 지하철역 위치 안내는 질문과 맞지 않아요."
+   ],
+   "key": [
+    "purpose",
+    "방문 목적",
+    "business trip"
+   ],
+   "summary": "방문 목적 → 출장",
+   "status": "ok",
+   "steps": [
+    "What's the purpose of your visit? = 방문 목적이 뭔가요?",
+    "목적을 답해야 해요.",
+    "'I'm on a business trip(출장 중이에요)'이 알맞아요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Central Station에서 사무실까지 가는 방법을 설명한 글의 목적을 고르는 문제예요.",
+   "area": "독해",
+   "why": "역에서 사무실까지 가는 경로를 순서대로 알려 주므로 길 안내가 목적이에요.",
+   "wrong": [
+    "② 환불 요청 내용은 없어요.",
+    "③ 제품 홍보 내용은 없어요.",
+    "④ 학교 소개가 아니라 회사 위치 안내예요."
+   ],
+   "key": [
+    "길 안내",
+    "directions",
+    "목적"
+   ],
+   "summary": "가는 길 설명 = 길 안내",
+   "status": "ok",
+   "steps": [
+    "take line number 1, get out at exit 5처럼 교통편을 알려 줘요.",
+    "Turn right and walk 3 blocks처럼 길을 설명해요.",
+    "회사 건물과 사무실 층까지 안내해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'You look upset. What's wrong?' 뒤에 이어질 대화를 순서대로 배열하는 문제예요.",
+   "area": "대화",
+   "why": "이유(C) → 위로(B) → 감사(A) 순서가 자연스러워요.",
+   "wrong": [
+    "① 위로(B)가 이유보다 먼저 올 수 없어요.",
+    "② (B)가 처음에 올 수 없어요.",
+    "③ 졌다는 말 뒤 바로 '고마워, 최선을 다할게'는 어색해요."
+   ],
+   "key": [
+    "글의 순서",
+    "위로",
+    "upset"
+   ],
+   "summary": "이유 → 위로 → 감사",
+   "status": "ok",
+   "steps": [
+    "무슨 일이냐는 질문에 이유를 답하는 (C) 축구 경기에서 졌다가 먼저 와요.",
+    "이에 위로하는 (B) 다음엔 잘할 거라는 말이 와요.",
+    "위로에 감사하는 (A)가 마지막이에요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "게스트하우스 안내문의 내용과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해",
+   "why": "연락처로 이메일(sweethome77@kmail.com)이 제시되어 있으므로 전화로만 연락 가능하다는 ③은 일치하지 않아요.",
+   "wrong": [
+    "① 이태원역과 가깝다고 했어요.",
+    "② 하룻밤 30달러라고 했어요.",
+    "④ 무료 인터넷이 제공돼요."
+   ],
+   "key": [
+    "안내문",
+    "내용 일치",
+    "contact"
+   ],
+   "summary": "연락은 이메일",
+   "status": "ok",
+   "steps": [
+    "Location: Close to Itaewon Station → ① 일치.",
+    "Price: $30 a night → ② 일치. Free Internet → ④ 일치.",
+    "Contact는 이메일 주소만 있어 '전화로만 연락'은 틀려요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Tom에 관한 글에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "독해",
+   "why": "Tom이 가족과 서울에 산다고만 했고 가족이 몇 명인지는 나오지 않아요.",
+   "wrong": [
+    "① 성격(friendly)은 언급됐어요.",
+    "② 장래 희망(English teacher)은 언급됐어요.",
+    "③ 사는 도시(Seoul)는 언급됐어요."
+   ],
+   "key": [
+    "세부 정보",
+    "언급되지 않은 것",
+    "Tom"
+   ],
+   "summary": "가족 수는 없음",
+   "status": "ok",
+   "steps": [
+    "very friendly → 성격 언급.",
+    "wants to be an English teacher → 장래 희망 언급.",
+    "lives in Seoul with his family → 사는 도시 언급, 가족 수는 없어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "인터넷이 사람들의 삶에 주는 영향을 다룬 글의 주제를 고르는 문제예요.",
+   "area": "독해",
+   "why": "글 전체가 인터넷의 긍정적·부정적 영향을 설명하므로 ②가 주제예요.",
+   "wrong": [
+    "① 작문 능력 향상은 다루지 않아요.",
+    "③ 진로 교육은 다루지 않아요.",
+    "④ 환경 보호는 다루지 않아요."
+   ],
+   "key": [
+    "주제",
+    "인터넷",
+    "positive and negative"
+   ],
+   "summary": "인터넷의 양면성",
+   "status": "ok",
+   "steps": [
+    "첫 문장에서 positive and negative effects라고 해요.",
+    "정보 제공·쉬운 학습은 긍정적인 면이에요.",
+    "On the other hand 이후 가족·친구와 시간이 줄어드는 부정적인 면이 나와요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "음식 만들기를 좋아하고 중국 요리를 배우고 싶은 세준이 되고 싶은 직업을 고르는 문제예요.",
+   "area": "독해",
+   "why": "음식 만들기를 좋아하고 요리를 배우고 싶다고 했으므로 cook이 알맞아요.",
+   "wrong": [
+    "② dancer(무용수)는 음식과 관계없어요.",
+    "③ soldier(군인)는 관계없어요.",
+    "④ teacher(교사)는 관계없어요."
+   ],
+   "key": [
+    "빈칸 추론",
+    "cook",
+    "making food"
+   ],
+   "summary": "요리 좋아함 → cook",
+   "status": "ok",
+   "steps": [
+    "because I really like making food → 요리를 좋아해요.",
+    "가족이 자신이 만든 음식을 먹을 때 행복하다고 해요.",
+    "중국 요리를 배우러 가고 싶다고 하므로 요리사(cook)예요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "지루한 공무원 일 대신 새롭고 창의적인 일을 하려고 직장을 어떻게 했는지 빈칸을 채우는 문제예요.",
+   "area": "독해",
+   "why": "공무원 일을 그만두고 사업을 시작했으므로 '그만두다'인 quit이 알맞아요.",
+   "wrong": [
+    "② existed(존재했다)는 목적어를 쓸 수 없고 의미도 어색해요.",
+    "③ spread(퍼뜨렸다)는 문맥에 맞지 않아요.",
+    "④ prevented(막았다)는 문맥에 맞지 않아요."
+   ],
+   "key": [
+    "빈칸 추론",
+    "quit",
+    "직업 변화"
+   ],
+   "summary": "새 일을 위해 그만둠 = quit",
+   "status": "ok",
+   "steps": [
+    "예전 일은 지루했다(boring)고 해요.",
+    "새롭고 창의적인 일을 하고 싶었다고 해요.",
+    "지금은 자기 사업을 하므로 직장을 그만뒀다(quit)가 맞아요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "요리 중 화상을 입을 수 있다는 글 바로 뒤에 이어질 내용을 고르는 문제예요.",
+   "area": "독해",
+   "why": "마지막 문장에서 화상을 빨리 낫게 하는 단계를 소개하겠다고 했으므로 화상 치료 방법이 이어져요.",
+   "wrong": [
+    "① 화재 예방이 아니라 화상 치료예요.",
+    "③ 성인병은 언급이 없어요.",
+    "④ 지진 대응은 관계없어요."
+   ],
+   "key": [
+    "이어질 내용",
+    "burn",
+    "heal"
+   ],
+   "summary": "다음 내용 = 화상 치료법",
+   "status": "ok",
+   "steps": [
+    "요리 중 손을 데일 수 있다고 해요.",
+    "대부분 화상은 심하지 않지만 아플 수 있다고 해요.",
+    "마지막 문장이 'Take the following steps to quickly heal a burn'이에요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'These women are called Haenyeo'가 들어갈 위치를 고르는 문제예요.",
+   "area": "독해",
+   "why": "잠수복 입은 여성들을 소개한 문장 뒤, 그들이 잠수하는 내용 앞인 ④에 들어가야 해요.",
+   "wrong": [
+    "① 아직 여성들이 나오지 않았어요.",
+    "② 바위와 바다 풍경 이야기 중이에요.",
+    "③ 여성들이 등장하기 전이에요."
+   ],
+   "key": [
+    "문장 삽입",
+    "These women",
+    "해녀"
+   ],
+   "summary": "women 등장 직후 = ④",
+   "status": "ok",
+   "steps": [
+    "These women은 앞에 여성들이 먼저 나와야 해요.",
+    "'a group of Korean women in diving suits' 다음이 ④ 자리예요.",
+    "④ 뒤 'They were diving…'의 They도 해녀를 가리켜 흐름이 자연스러워요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "건강한 피부를 위한 여러 방법을 소개하는 글의 빈칸(Here are some helpful ○○)을 채우는 문제예요.",
+   "area": "독해",
+   "why": "이어서 피부 관리 방법을 나열하므로 helpful tips(유용한 조언)가 알맞아요.",
+   "wrong": [
+    "② risks(위험)는 방법 나열과 맞지 않아요.",
+    "③ sales(판매)는 맞지 않아요.",
+    "④ societies(사회)는 맞지 않아요."
+   ],
+   "key": [
+    "빈칸 추론",
+    "tips",
+    "피부 관리"
+   ],
+   "summary": "방법 나열 → tips",
+   "status": "ok",
+   "steps": [
+    "뒤에 First~Last로 방법을 나열해요.",
+    "도움이 되는 '조언, 비결'이 알맞아요.",
+    "helpful tips가 자연스러워요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "건강한 피부를 위한 방법으로 언급되지 않은 것을 고르는 문제예요.",
+   "area": "독해",
+   "why": "수면·물·자외선 차단제·세안은 나오지만 단백질 섭취는 나오지 않아요.",
+   "wrong": [
+    "① 충분한 수면은 언급됐어요.",
+    "② 물 마시기는 언급됐어요.",
+    "④ 자기 전 세안은 언급됐어요."
+   ],
+   "key": [
+    "세부 정보",
+    "skin",
+    "언급되지 않은 것"
+   ],
+   "summary": "단백질은 언급 없음",
+   "status": "ok",
+   "steps": [
+    "getting enough sleep → 충분한 수면.",
+    "drink enough water → 물 마시기. sunscreen, wash your face → 자외선 차단제, 세안.",
+    "단백질 섭취는 언급이 없어요."
+   ]
+  }
+ ]
+}
