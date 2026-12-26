@@ -387,10 +387,15 @@ def apt():
             return kind, code, ym, None
     codes = list(APT_REG) + list(APT_LEGACY)
     # 매매도 먼저 한 번 시험: 키 미승인(403 등)이면 1,000번 헛호출하지 않고 바로 라이브 유지
-    try:
-        items(get(TB, {'serviceKey': DK, 'LAWD_CD': '11680', 'DEAL_YMD': months[1], 'pageNo': 1, 'numOfRows': 10}, tries=1, timeout=20))
-    except Exception as e:
-        log('apt', 'trade off (key not approved?)', repr(e)[:140]); apt_keep(); return
+    tb_ok = False
+    for cand in (TB, 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade'):
+        try:
+            items(get(cand, {'serviceKey': DK, 'LAWD_CD': '11680', 'DEAL_YMD': months[1], 'pageNo': 1, 'numOfRows': 10}, tries=1, timeout=20))
+            TB = cand; tb_ok = True; log('apt', 'trade api', cand.rsplit('/', 1)[-1]); break
+        except Exception as e:
+            log('apt', 'trade probe fail', cand.rsplit('/', 1)[-1], repr(e)[:140])
+    if not tb_ok:
+        apt_keep(); return
     tasks = [('t', c, ym) for c in codes for ym in months]
     # 전월세는 먼저 한 번 시험해 보고(강남구 이번 달), 되면 전부 받는다
     try:
