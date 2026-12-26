@@ -45,7 +45,7 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 .omr-split{display:flex;gap:16px;align-items:flex-start}
 .omr-pdf{flex:1 1 56%;min-width:0;position:sticky;top:8px}
 .omr-canvas{height:82vh;overflow:auto;border:1px solid #D9DDE3;border-radius:12px;background:#53585F;padding:10px;text-align:center}
-.omr-canvas canvas{max-width:100%;margin:0 auto 10px;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.omr-canvas canvas{max-width:100%;margin:0 auto 10px;background:#fff;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .omr-canvas .omr-loading{color:#fff;padding:40px 0;font-size:14px}
 .omr-pdf iframe{width:100%;height:82vh;border:1px solid #D9DDE3;border-radius:12px;background:#fff;display:block}
 .omr-split.has-pdf #omr-panel{flex:0 0 272px;min-width:252px}
@@ -228,8 +228,8 @@ function renderPdf(src,fallbackUrl){openWrap();var wrap=$('#omr-canvas');wrap.hi
  loadPjs().then(function(lib){return lib.getDocument(src).promise;}).then(function(pdf){wrap.innerHTML='';var chain=Promise.resolve();
   for(var i=1;i<=pdf.numPages;i++){(function(p){chain=chain.then(function(){return pdf.getPage(p).then(function(page){
     var w=(wrap.clientWidth-20)||600;var vp=page.getViewport({scale:1});var sc=Math.min(2,w/vp.width);var v2=page.getViewport({scale:sc});
-    var c=document.createElement('canvas');var dpr=Math.min(2,window.devicePixelRatio||1);c.width=v2.width*dpr;c.height=v2.height*dpr;c.style.width='100%';
-    wrap.appendChild(c);var ctx=c.getContext('2d');ctx.scale(dpr,dpr);return page.render({canvasContext:ctx,viewport:v2}).promise;});});})(i);}
+    var c=document.createElement('canvas');var dpr=Math.min(2,window.devicePixelRatio||1);c.width=Math.ceil(v2.width*dpr);c.height=Math.ceil(v2.height*dpr);c.style.width='100%';
+    wrap.appendChild(c);var ctx=c.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);return page.render({canvasContext:ctx,viewport:v2,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null,background:'#fff'}).promise;});});})(i);}
   return chain;}).catch(function(){iframeFallback(fallbackUrl);});}
 function showPdf(url){if(!url)return;var nt=$('#omr-newtab');nt.href=url;nt.hidden=false;renderPdf(url,url);}
 var _vpdf=qp('pdf');if(_vpdf)showPdf(_vpdf);
