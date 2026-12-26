@@ -1,0 +1,638 @@
+{
+ "exam": "gumjeong-jung",
+ "year": "2023",
+ "subj": "eng",
+ "name": "2023년 중졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'She makes me laugh a lot.'의 앞 문장에서 funny의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "뒤 문장 She makes me laugh a lot.이 단서로, funny는 '재미있는'이라는 뜻이에요.",
+   "wrong": [
+    "① 슬픈은 sad예요.",
+    "② 게으른은 lazy예요.",
+    "③ 수줍은은 shy예요."
+   ],
+   "key": [
+    "funny",
+    "laugh",
+    "어휘"
+   ],
+   "summary": "funny = 재미있는이에요.",
+   "status": "ok",
+   "steps": [
+    "밑줄 친 funny 뒤에 '그녀는 나를 많이 웃게 한다'는 설명이 있어요.",
+    "나를 웃게 하는 사람은 재미있는 사람이에요.",
+    "funny는 '재미있는, 웃기는'이라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 단어의 의미 관계가 나머지 셋과 다른 것을 고르는 문제예요.",
+   "area": "어휘-의미 관계",
+   "why": "①②④는 반의어 관계인데 ③ say-tell은 유의어 관계라서 다른 하나예요.",
+   "wrong": [
+    "① pass와 fail은 반의어예요.",
+    "② sit와 stand는 반의어예요.",
+    "④ begin과 end는 반의어예요."
+   ],
+   "key": [
+    "반의어",
+    "유의어",
+    "say-tell"
+   ],
+   "summary": "say-tell만 비슷한 말이에요.",
+   "status": "ok",
+   "steps": [
+    "pass-fail(합격-불합격), sit-stand(앉다-서다), begin-end(시작하다-끝나다)는 반대말이에요.",
+    "say-tell은 둘 다 '말하다'라는 비슷한 말이에요.",
+    "따라서 관계가 다른 것은 ③이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'Mr. Kim ___ my Korean teacher last year.'의 빈칸에 알맞은 동사를 고르는 문제예요.",
+   "area": "문법-be동사 과거",
+   "why": "과거를 나타내는 last year와 단수 주어 Mr. Kim에 맞는 be동사는 was예요.",
+   "wrong": [
+    "① is는 현재형이라 last year와 맞지 않아요.",
+    "② are는 복수·현재형이에요.",
+    "④ were는 복수 주어의 과거형이에요."
+   ],
+   "key": [
+    "was",
+    "last year",
+    "과거 시제"
+   ],
+   "summary": "단수 주어 + 과거 = was예요.",
+   "status": "ok",
+   "steps": [
+    "last year(작년)가 있으므로 과거 시제가 필요해요.",
+    "주어 Mr. Kim은 3인칭 단수예요.",
+    "3인칭 단수의 be동사 과거형은 was예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'It was raining, ___ I took my umbrella.'의 빈칸에 알맞은 접속사를 고르는 문제예요.",
+   "area": "문법-접속사",
+   "why": "원인과 결과를 이어 주는 접속사 so가 알맞아요. '비가 와서 우산을 가져갔다'는 뜻이에요.",
+   "wrong": [
+    "① if는 '만약 ~라면'이라는 조건이에요.",
+    "② or는 '또는'이라는 선택이에요.",
+    "④ for는 '왜냐하면'으로 이유를 뒤에 써야 해서 어색해요."
+   ],
+   "key": [
+    "so",
+    "원인과 결과",
+    "접속사"
+   ],
+   "summary": "원인, so 결과예요.",
+   "status": "ok",
+   "steps": [
+    "앞 문장은 '비가 오고 있었다', 뒤 문장은 '나는 우산을 가져갔다'예요.",
+    "비가 온 것이 원인, 우산을 가져간 것이 결과예요.",
+    "결과를 이끄는 접속사는 so(그래서)예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "B가 'Because I missed the bus.'라고 답한 질문의 의문사를 고르는 문제예요.",
+   "area": "대화-의문사",
+   "why": "Because로 이유를 답했으므로 이유를 묻는 Why가 알맞아요.",
+   "wrong": [
+    "② What은 '무엇'을 물어요.",
+    "③ When은 '언제'를 물어요.",
+    "④ Where는 '어디'를 물어요."
+   ],
+   "key": [
+    "Why",
+    "Because",
+    "이유"
+   ],
+   "summary": "Because로 답하면 Why로 물어요.",
+   "status": "ok",
+   "steps": [
+    "B는 Because(왜냐하면)로 대답했어요.",
+    "이유를 묻는 의문사는 Why예요.",
+    "'왜 학교에 늦었니?'가 자연스러워요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'몸이 안 좋고 감기에 걸린 것 같다'는 말에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화-위로",
+   "why": "아프다는 말에 대한 자연스러운 반응은 유감을 나타내는 That's too bad예요.",
+   "wrong": [
+    "② Yes, I'd love to는 제안을 수락할 때 써요.",
+    "③ You're welcome은 감사에 대한 대답이에요.",
+    "④ Thank you for your help는 도움에 대한 감사예요."
+   ],
+   "key": [
+    "That's too bad",
+    "유감",
+    "감기"
+   ],
+   "summary": "아프다는 말에는 That's too bad예요.",
+   "status": "ok",
+   "steps": [
+    "A는 몸이 좋지 않고 감기 같다고 해요.",
+    "이럴 때는 유감·위로를 표현해요.",
+    "That's too bad.(안됐구나)가 알맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'Some shops ___ on Sundays.'와 'My school is very ___ to the post office.'에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "어휘-다의어",
+   "why": "close는 동사로 '닫다', 형용사로 '가까운'이라는 뜻이 있어 두 빈칸에 모두 들어가요.",
+   "wrong": [
+    "① free는 '자유로운, 무료의'로 첫 문장에 맞지 않아요.",
+    "② next는 next to로는 쓰지만 very next to나 shops next는 어색해요.",
+    "④ among은 '~사이에'라는 전치사라 두 문장 모두 맞지 않아요."
+   ],
+   "key": [
+    "close",
+    "닫다",
+    "가까운"
+   ],
+   "summary": "close = 닫다/가까운이에요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장은 '어떤 가게들은 일요일에 문을 닫는다'가 자연스러워요(동사 close).",
+    "둘째 문장은 '우리 학교는 우체국에 매우 가깝다'가 자연스러워요(형용사 close to).",
+    "두 뜻을 모두 가진 단어는 close예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'두 블록 직진 후 오른쪽으로 돌면 왼쪽에 있다'는 길 안내에 맞는 도서관 위치를 고르는 문제예요.",
+   "area": "대화-길 안내",
+   "why": "두 블록 직진 → 오른쪽으로 회전 → 왼쪽에 있는 건물은 ②예요.",
+   "wrong": [
+    "① ①은 왼쪽으로 돌았을 때 오른쪽에 있는 건물이에요.",
+    "③ ③은 출발점 근처 왼쪽 블록에 있어요.",
+    "④ ④는 한 블록만 가서 오른쪽으로 돈 경우의 왼쪽 건물이에요."
+   ],
+   "key": [
+    "길 안내",
+    "turn right",
+    "on your left"
+   ],
+   "summary": "두 블록 직진, 우회전, 왼쪽 = ②예요.",
+   "status": "ok",
+   "steps": [
+    "A에서 위로 두 블록을 곧장 가면 맨 위쪽 가로 길에 도착해요.",
+    "거기서 오른쪽으로 돌면 오른쪽(동쪽) 방향으로 가게 돼요.",
+    "이때 왼쪽은 길의 위쪽이므로 ② 건물이에요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "사진을 찍고 있는 소년 그림을 보고 'He is ___ a picture.'의 빈칸을 고르는 문제예요.",
+   "area": "대화-그림 묘사",
+   "why": "take a picture가 '사진을 찍다'이므로 He is taking a picture.가 맞아요.",
+   "wrong": [
+    "① buying a picture는 '그림을 사다'예요.",
+    "③ sitting은 '앉다'로 뒤에 a picture가 올 수 없어요.",
+    "④ playing a picture는 어색한 표현이에요."
+   ],
+   "key": [
+    "take a picture",
+    "현재진행형",
+    "사진"
+   ],
+   "summary": "사진 찍다 = take a picture예요.",
+   "status": "ok",
+   "steps": [
+    "그림의 소년은 카메라를 들고 사진을 찍고 있어요.",
+    "'사진을 찍다'는 take a picture예요.",
+    "현재진행형이므로 taking이 알맞아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "체육 대회 날 두 사람이 할 운동을 고르는 문제예요.",
+   "area": "대화-세부 정보",
+   "why": "B가 축구를 한다고 하고 A도 '나도'라고 했으므로 두 사람이 할 운동은 축구예요.",
+   "wrong": [
+    "① 농구(basketball)는 나오지 않아요.",
+    "② 수영(swimming)은 나오지 않아요.",
+    "③ 야구(baseball)는 나오지 않아요."
+   ],
+   "key": [
+    "soccer",
+    "Me, too",
+    "sports day"
+   ],
+   "summary": "두 사람 모두 축구를 해요.",
+   "status": "ok",
+   "steps": [
+    "B는 'I am going to play soccer.'라고 해요.",
+    "A도 'Me, too.'라고 해요.",
+    "두 사람 모두 축구(soccer)를 할 거예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "교복이 마음에 드는지 묻고, 'Why not?' 뒤에 색이 싫다고 답한 대화의 빈칸을 고르는 문제예요.",
+   "area": "대화-빈칸",
+   "why": "Why not?과 I don't like the color.로 보아 B는 교복이 마음에 들지 않는다고 했으므로 ③이 알맞아요.",
+   "wrong": [
+    "① 정말 좋다고 하면 Why not?과 맞지 않아요.",
+    "② '네가 잘돼서 기뻐'는 질문에 맞지 않는 대답이에요.",
+    "④ 점심을 가져오라는 말은 관계없어요."
+   ],
+   "key": [
+    "Why not",
+    "부정 대답",
+    "school uniform"
+   ],
+   "summary": "Why not?이 오려면 부정 대답이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 빈칸 뒤에 'Why not?(왜 아니야?)'이라고 물어요.",
+    "따라서 B는 부정적으로 대답했어야 해요.",
+    "B가 색이 싫다고 한 것과도 맞는 말은 ③이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "아버지 생신 선물로 넥타이를 추천하는 대화의 주제를 고르는 문제예요.",
+   "area": "대화-주제",
+   "why": "아버지 생일에 드릴 선물(넥타이)에 대해 이야기하므로 주제는 생일 선물이에요.",
+   "wrong": [
+    "② 시험 성적 이야기는 없어요.",
+    "③ 여가 활동 이야기는 없어요.",
+    "④ 여행 계획 이야기는 없어요."
+   ],
+   "key": [
+    "birthday",
+    "tie",
+    "선물"
+   ],
+   "summary": "생일 선물에 관한 대화예요.",
+   "status": "ok",
+   "steps": [
+    "A는 아버지 생신에 무엇을 드릴지 물어요.",
+    "B는 멋진 넥타이를 추천해요.",
+    "대화의 주제는 생일 선물이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "City Library Book Camp 홍보문에서 알 수 없는 것을 고르는 문제예요.",
+   "area": "글-세부 정보",
+   "why": "홍보문에는 날짜·시간·장소·활동이 있지만 참가 인원은 없으므로 ①이 정답이에요.",
+   "wrong": [
+    "② Date와 Time에 행사 일시가 있어요.",
+    "③ Place에 장소가 있어요.",
+    "④ Activities에 책 이야기, 작가 만나기가 있어요."
+   ],
+   "key": [
+    "홍보문",
+    "세부 정보",
+    "참가 인원"
+   ],
+   "summary": "참가 인원은 나와 있지 않아요.",
+   "status": "ok",
+   "steps": [
+    "Date·Time으로 행사 일시(5월 6일 9~11시)를 알 수 있어요.",
+    "Place로 장소(City Library), Activities로 활동 내용을 알 수 있어요.",
+    "참가 인원은 나와 있지 않아요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "화재 시 젖은 천으로 입을 막고 계단을 이용하라는 방송의 목적을 고르는 문제예요.",
+   "area": "글-목적",
+   "why": "화재가 났을 때의 안전 수칙을 알려 주는 방송이므로 ④가 맞아요.",
+   "wrong": [
+    "① 날씨 이야기는 없어요.",
+    "② 일정 변경 이야기는 없어요.",
+    "③ 건물 시설 소개가 아니라 안전 수칙이에요."
+   ],
+   "key": [
+    "fire",
+    "safety tips",
+    "stairs"
+   ],
+   "summary": "화재 안전 수칙 안내 방송이에요.",
+   "status": "ok",
+   "steps": [
+    "'safety tips in case of a fire'라는 말이 있어요.",
+    "젖은 천으로 입 가리기, 엘리베이터 대신 계단 이용을 안내해요.",
+    "목적은 화재 안전 수칙 안내예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "내일 회의 시간을 바꾸려는 이유를 고르는 문제예요.",
+   "area": "대화-이유",
+   "why": "A가 회의 시간이 너무 이르다(too early)고 했으므로 ④가 맞아요.",
+   "wrong": [
+    "① 늦게 도착했다는 말은 없어요.",
+    "② 교통 체증 이야기는 없어요.",
+    "③ 회의가 길다는 말은 없어요."
+   ],
+   "key": [
+    "too early",
+    "meeting",
+    "change"
+   ],
+   "summary": "너무 이른 시간이라 바꿔요.",
+   "status": "ok",
+   "steps": [
+    "A는 'It's too early.'라고 해요.",
+    "그래서 B가 오전 10시를 제안해요.",
+    "시간을 바꾸려는 이유는 너무 이르기 때문이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "cookie cup에 관한 글의 내용과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "글-내용 일치",
+   "why": "cookie cup은 컵 모양의 쿠키이지 유리로 만든 것이 아니므로 ②가 일치하지 않아요.",
+   "wrong": [
+    "① eco-friendly item이라고 했어요.",
+    "③ you can just eat it이라고 했어요.",
+    "④ make less trash라고 했어요."
+   ],
+   "key": [
+    "cookie cup",
+    "eco-friendly",
+    "less trash"
+   ],
+   "summary": "쿠키로 만들지 유리로 만들지 않아요.",
+   "status": "ok",
+   "steps": [
+    "eco-friendly item → 친환경 제품이에요.",
+    "a cookie made in the shape of a cup → 쿠키로 만든 컵이에요.",
+    "eat it, make less trash → 먹을 수 있고 쓰레기를 줄여요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "노래 대회 우승을 원하는 글에서 흐름상 어울리지 않는 문장을 고르는 문제예요.",
+   "area": "글-무관한 문장",
+   "why": "노래 대회와 무대 공포에 대한 글에서 테니스 실력 이야기인 ⓒ는 흐름에 맞지 않아요.",
+   "wrong": [
+    "① ⓐ는 노래를 좋아한다는 내용으로 흐름에 맞아요.",
+    "② ⓑ는 좋은 목소리를 말해 흐름에 맞아요.",
+    "④ ⓓ는 고민(수줍음)을 말해 뒤 문장과 이어져요."
+   ],
+   "key": [
+    "무관한 문장",
+    "singing contest",
+    "tennis"
+   ],
+   "summary": "테니스 이야기 ⓒ가 어울리지 않아요.",
+   "status": "ok",
+   "steps": [
+    "글은 노래 대회에서 이기고 싶지만 무대에서 수줍음을 탄다는 내용이에요.",
+    "ⓐ 노래를 좋아함, ⓑ 목소리가 좋음, ⓓ 많은 사람 앞에서 수줍음은 모두 노래와 관련 있어요.",
+    "ⓒ '나는 테니스를 정말 못 친다'는 노래와 관계없어요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "다리를 다친 개를 보고 Gina가 제안한 것을 고르는 문제예요.",
+   "area": "글-세부 정보",
+   "why": "Gina는 개를 수의사(animal doctor)에게 데려가자고 제안했으므로 ④가 맞아요.",
+   "wrong": [
+    "① 일찍 일어나기 이야기는 없어요.",
+    "② 공원 산책 이야기는 없어요.",
+    "③ 함께 공부하기 이야기는 없어요."
+   ],
+   "key": [
+    "suggested",
+    "animal doctor",
+    "dog"
+   ],
+   "summary": "개를 수의사에게 데려가자고 했어요.",
+   "status": "ok",
+   "steps": [
+    "Gina와 나는 다리가 부러진 듯한 작은 개를 보았어요.",
+    "'Gina suggested that we take it to an animal doctor.'라고 했어요.",
+    "animal doctor는 수의사예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "대한 학교 동아리 활동 선호도 그래프에서 가장 인기 있는 활동을 고르는 문제예요.",
+   "area": "글-도표",
+   "why": "가장 높은 비율(30%)인 활동은 쿠키 굽기(baking cookies)이므로 ③이 맞아요.",
+   "wrong": [
+    "① drawing cartoons는 26%로 두 번째예요.",
+    "② riding a bicycle은 17%예요.",
+    "④ playing the guitar는 9%로 가장 낮아요."
+   ],
+   "key": [
+    "most popular",
+    "graph",
+    "30%"
+   ],
+   "summary": "30%인 baking cookies가 가장 인기 있어요.",
+   "status": "ok",
+   "steps": [
+    "그래프 수치: drawing cartoons 26%, riding a bicycle 17%, baking cookies 30%, playing the guitar 9%, others 18%예요.",
+    "가장 큰 비율은 30%예요.",
+    "30%는 baking cookies예요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "David에 대한 글에서 언급되지 않은 내용을 고르는 문제예요.",
+   "area": "글-내용 일치",
+   "why": "글에 잘하는 것·장래 희망·좋아하는 그림은 있지만 출신 학교는 없으므로 ②가 정답이에요.",
+   "wrong": [
+    "① 그림 그리기를 잘한다고 했어요.",
+    "③ 유명한 화가가 되고 싶다고 했어요.",
+    "④ 「별이 빛나는 밤」을 좋아한다고 했어요."
+   ],
+   "key": [
+    "David",
+    "언급되지 않은 것",
+    "painting"
+   ],
+   "summary": "출신 학교는 나오지 않아요.",
+   "status": "ok",
+   "steps": [
+    "I am good at painting → 잘하는 것이 나와요.",
+    "I want to be a famous artist → 장래 희망이 나와요.",
+    "My favorite painting is The Starry Night → 좋아하는 그림이 나와요. 출신 학교는 없어요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 It이 가리키는 것을 고르는 문제예요.",
+   "area": "글-지칭 추론",
+   "why": "바로 앞 문장의 주어 honey를 받아 '그것은 건강에 좋고 맛있다'고 했으므로 It은 honey예요.",
+   "wrong": [
+    "① bird는 글에 나오지 않아요.",
+    "③ apple은 It 뒤 문장에 나오는 과일 예시예요.",
+    "④ peach도 뒤 문장의 과일 예시예요."
+   ],
+   "key": [
+    "It",
+    "honey",
+    "지칭"
+   ],
+   "summary": "It = honey예요.",
+   "status": "ok",
+   "steps": [
+    "It 바로 앞 문장은 'Honey is a truly wonderful food.'예요.",
+    "'It is good for our health and tastes good.'은 건강에 좋고 맛있다는 뜻이에요.",
+    "건강에 좋고 맛있는 것은 꿀(honey)이에요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Class Rules에서 언급되지 않은 수업 규칙을 고르는 문제예요.",
+   "area": "글-세부 정보",
+   "why": "규칙에는 돕기·필기·교과서 가져오기만 있고 활동 시간 지키기는 없으므로 ①이 정답이에요.",
+   "wrong": [
+    "② Help each other에 나와요.",
+    "③ Take notes in class에 나와요.",
+    "④ Bring your textbooks에 나와요."
+   ],
+   "key": [
+    "Class Rules",
+    "언급되지 않은 것",
+    "규칙"
+   ],
+   "summary": "활동 시간 지키기는 없어요.",
+   "status": "ok",
+   "steps": [
+    "Help each other → 서로 도와주기예요.",
+    "Take notes in class → 수업 중 필기하기예요.",
+    "Bring your textbooks → 교과서 가져오기예요. 활동 시간 지키기는 없어요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "좋은 리더를 만드는 것에 대한 글의 주제를 고르는 문제예요.",
+   "area": "글-주제",
+   "why": "좋은 리더가 갖춘 특징 세 가지를 소개하는 글이므로 ②가 맞아요.",
+   "wrong": [
+    "① 조언은 특징 중 하나일 뿐 전체 주제가 아니에요.",
+    "③ 아침 식사 이야기는 없어요.",
+    "④ 운동 이야기는 없어요."
+   ],
+   "key": [
+    "good leader",
+    "주제",
+    "특징"
+   ],
+   "summary": "좋은 리더의 특징에 관한 글이에요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장 'I will talk about what makes a good leader.'가 주제를 밝혀요.",
+    "친근함, 조언하기, 경청하기를 First·Second·Lastly로 나열해요.",
+    "주제는 좋은 리더의 특징이에요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "초대해 줘서 고맙다는 편지의 목적을 고르는 문제예요.",
+   "area": "글-목적",
+   "why": "초대와 요리법을 알려 준 것에 대해 Thank you를 반복하므로 목적은 감사예요.",
+   "wrong": [
+    "② 거절하는 내용이 없어요.",
+    "③ 불평하는 내용이 없어요.",
+    "④ 사과하는 내용이 없어요."
+   ],
+   "key": [
+    "Thank you",
+    "편지",
+    "감사"
+   ],
+   "summary": "고마움을 전하는 편지예요.",
+   "status": "ok",
+   "steps": [
+    "'Thank you for inviting me'로 시작해요.",
+    "음식이 맛있었고 떡볶이 만드는 법을 알려 줘서 고맙다고 해요.",
+    "편지의 목적은 감사예요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "스마트폰으로 생기는 건강 문제를 말한 글 바로 뒤에 이어질 내용을 고르는 문제예요.",
+   "area": "글-이어질 내용",
+   "why": "마지막 문장이 건강 문제 해결 팁을 소개하겠다고 했으므로 ④가 이어져요.",
+   "wrong": [
+    "① 요금제 이야기는 관계없어요.",
+    "② 종류별 특징·수리 방법은 관계없어요.",
+    "③ 저렴한 구입 방법은 관계없어요."
+   ],
+   "key": [
+    "health problems",
+    "tips",
+    "이어질 내용"
+   ],
+   "summary": "건강 문제 해결 방법이 이어져요.",
+   "status": "ok",
+   "steps": [
+    "글은 스마트폰이 안구 건조와 목 통증을 일으킨다고 해요.",
+    "마지막 문장은 'Here are some tips to solve these problems.'예요.",
+    "따라서 뒤에는 이 건강 문제를 해결하는 방법이 나와요."
+   ]
+  }
+ ]
+}

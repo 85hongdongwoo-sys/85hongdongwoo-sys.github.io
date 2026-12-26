@@ -1,0 +1,640 @@
+{
+ "exam": "gumjeong-jung",
+ "year": "2022",
+ "subj": "eng",
+ "name": "2022년 중졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'I heard this movie is boring'에서 boring의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "boring은 '지루한'이라는 뜻이고, 지루하다고 들어서 보기 싫다는 흐름과 맞아요.",
+   "wrong": [
+    "② '즐거운'은 fun, enjoyable이에요.",
+    "③ '무서운'은 scary예요.",
+    "④ '놀라운'은 surprising이에요."
+   ],
+   "key": [
+    "boring",
+    "지루한",
+    "어휘"
+   ],
+   "summary": "boring = 지루한",
+   "status": "ok",
+   "steps": [
+    "문장은 '이 영화가 ___하다고 들어서 보고 싶지 않다'는 뜻이에요.",
+    "보고 싶지 않은 이유이므로 부정적인 뜻이어야 해요.",
+    "boring은 '지루한'이라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "두 단어의 의미 관계가 나머지와 다른 것을 고르는 문제예요.",
+   "area": "어휘(반의어·유의어)",
+   "why": "나머지 셋은 반대말 관계인데 tell-speak만 비슷한 뜻의 관계예요.",
+   "wrong": [
+    "① buy-sell은 반의어예요.",
+    "③ push-pull은 반의어예요.",
+    "④ start-finish는 반의어예요."
+   ],
+   "key": [
+    "반의어",
+    "유의어",
+    "tell-speak"
+   ],
+   "summary": "tell-speak만 유의어",
+   "status": "ok",
+   "steps": [
+    "buy-sell(사다-팔다), push-pull(밀다-당기다), start-finish(시작하다-끝내다)는 반의어예요.",
+    "tell-speak(말하다-말하다)는 비슷한 뜻의 유의어예요.",
+    "따라서 관계가 다른 것은 ②예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'This ___ one of my favorite songs.' 빈칸에 알맞은 be동사를 고르는 문제예요.",
+   "area": "문법(be동사)",
+   "why": "주어 This가 3인칭 단수이므로 be동사는 is를 써요.",
+   "wrong": [
+    "① be는 동사원형이라 주어 뒤에 바로 못 써요.",
+    "③ am은 주어가 I일 때 써요.",
+    "④ are는 복수 주어나 you와 써요."
+   ],
+   "key": [
+    "be동사",
+    "3인칭 단수",
+    "is"
+   ],
+   "summary": "This + is",
+   "status": "ok",
+   "steps": [
+    "주어 This는 3인칭 단수예요.",
+    "3인칭 단수 주어의 현재형 be동사는 is예요.",
+    "'이것은 내가 가장 좋아하는 노래 중 하나야'라는 뜻이 돼요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "책 가격을 묻는 'how ___ is this book?' 빈칸을 고르는 문제예요.",
+   "area": "대화(가격 묻기)",
+   "why": "'How much is this book?'은 가격을 묻는 표현이고 B가 5달러라고 답해요.",
+   "wrong": [
+    "① how far는 거리를 물어요.",
+    "② how tall은 키·높이를 물어요.",
+    "③ how long은 길이·기간을 물어요."
+   ],
+   "key": [
+    "How much",
+    "가격",
+    "dollars"
+   ],
+   "summary": "가격 묻기 = How much",
+   "status": "ok",
+   "steps": [
+    "B가 'It's only five dollars.'라고 가격을 답해요.",
+    "가격을 물을 때는 How much is ~?를 써요.",
+    "따라서 much가 알맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'Can you please ___ the dishes?' 빈칸에 알맞은 동사를 고르는 문제예요.",
+   "area": "대화(부탁하기)",
+   "why": "wash the dishes는 '설거지하다'라는 뜻으로 부탁하는 문장에 알맞아요.",
+   "wrong": [
+    "① go는 '가다'라 dishes와 맞지 않아요.",
+    "② call은 '부르다·전화하다'예요.",
+    "③ hear는 '듣다'예요."
+   ],
+   "key": [
+    "wash the dishes",
+    "설거지",
+    "부탁"
+   ],
+   "summary": "wash the dishes = 설거지하다",
+   "status": "ok",
+   "steps": [
+    "목적어가 the dishes(설거지거리, 접시)예요.",
+    "B는 시간이 없어 나중에 하겠다고 해요.",
+    "접시와 어울리는 동사는 wash(씻다)예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "재킷을 왜 좋아하냐는 질문(Why do you like it?)에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화(이유 말하기)",
+   "why": "좋아하는 이유를 묻는 말에 '색이 좋다'고 답하는 것이 자연스러워요.",
+   "wrong": [
+    "② '그들은 매우 피곤해 보여'는 이유가 아니에요.",
+    "③ '걱정하지 마'는 위로하는 말이에요.",
+    "④ '잡지를 읽고 있어'는 질문과 관계없어요."
+   ],
+   "key": [
+    "Why",
+    "이유",
+    "color"
+   ],
+   "summary": "왜 좋아해? → 색이 좋아",
+   "status": "ok",
+   "steps": [
+    "A가 재킷이 아주 마음에 든다고 해요.",
+    "B가 '왜 좋아하니?'라고 이유를 물어요.",
+    "이유로 알맞은 답은 'I like the color(색이 좋아)'예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'You can't ___ your car here.'와 'Let's go to the ___ for a picnic.'에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "어휘(다의어)",
+   "why": "park는 '주차하다'와 '공원'의 뜻이 있어 두 빈칸에 모두 알맞아요.",
+   "wrong": [
+    "① fly는 '날다'로 둘 다 맞지 않아요.",
+    "② cook은 '요리하다'예요.",
+    "④ watch는 '보다'예요."
+   ],
+   "key": [
+    "park",
+    "주차하다",
+    "공원"
+   ],
+   "summary": "park = 주차하다 / 공원",
+   "status": "ok",
+   "steps": [
+    "첫 문장은 '여기에 차를 ___할 수 없다'예요.",
+    "park는 동사로 '주차하다'예요.",
+    "두 번째 문장의 park는 명사로 '공원'이에요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Alice의 주간 계획표에서 목요일에 할 일을 고르는 문제예요.",
+   "area": "실용문(표)",
+   "why": "목요일(Thursday)에는 make pizza, 즉 피자 만들기를 해요.",
+   "wrong": [
+    "① 자전거 타기는 화요일이에요.",
+    "② 수영하기는 수요일이에요.",
+    "④ 축구하기는 금요일이에요."
+   ],
+   "key": [
+    "Thursday",
+    "make pizza",
+    "계획표"
+   ],
+   "summary": "목요일 = 피자 만들기",
+   "status": "ok",
+   "steps": [
+    "표에서 Thursday 칸을 찾아요.",
+    "Thursday 칸에 'make pizza'라고 적혀 있어요.",
+    "make pizza는 '피자 만들기'예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "바이올린을 켜는 소년 그림을 보고 'He is ___ the violin.' 빈칸을 고르는 문제예요.",
+   "area": "그림 묘사",
+   "why": "악기 연주는 play the violin이고 진행형으로 playing이에요.",
+   "wrong": [
+    "① driving은 운전하기예요.",
+    "③ reading은 읽기예요.",
+    "④ walking은 걷기예요."
+   ],
+   "key": [
+    "playing",
+    "violin",
+    "현재진행형"
+   ],
+   "summary": "play the violin",
+   "status": "ok",
+   "steps": [
+    "그림 속 소년은 바이올린을 연주하고 있어요.",
+    "악기를 연주하다는 play를 써요.",
+    "현재진행형이므로 playing이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "배드민턴을 치자는 대화 후 두 사람이 만날 장소를 고르는 문제예요.",
+   "area": "대화(장소)",
+   "why": "두 사람은 school playground(학교 운동장)에서 3시에 만나기로 했어요.",
+   "wrong": [
+    "① 경찰서는 언급되지 않았어요.",
+    "② 도서관은 언급되지 않았어요.",
+    "④ 주차장은 언급되지 않았어요."
+   ],
+   "key": [
+    "playground",
+    "운동장",
+    "where"
+   ],
+   "summary": "만날 장소 = 운동장",
+   "status": "ok",
+   "steps": [
+    "A가 오늘 배드민턴을 치자고 해요.",
+    "B가 어디서 만날지 묻자 A가 'the school playground'를 제안해요.",
+    "B가 동의하므로 학교 운동장에서 만나요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Who are you going to go with?'라는 질문에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화(응답)",
+   "why": "누구와 가는지 묻는 말에 함께 갈 사람(Sora)을 말한 ②가 알맞아요.",
+   "wrong": [
+    "① At 3 o'clock은 시간을 답한 말이에요.",
+    "③ 볼 영화 제목을 답한 말이에요.",
+    "④ 만날 장소를 답한 말이에요."
+   ],
+   "key": [
+    "Who",
+    "with",
+    "응답"
+   ],
+   "summary": "Who with? → Sora와 가요",
+   "status": "ok",
+   "steps": [
+    "엄마가 '누구와 같이 갈 거니?'라고 물어요.",
+    "Who 질문에는 사람으로 답해야 해요.",
+    "'I'm going to go with Sora(소라랑 갈 거예요)'가 알맞아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "좋아하는 계절에 대해 이야기하는 대화의 주제를 고르는 문제예요.",
+   "area": "대화(주제)",
+   "why": "두 사람이 각자 좋아하는 계절과 이유를 말하므로 주제는 좋아하는 계절이에요.",
+   "wrong": [
+    "① 새해 소망은 언급되지 않았어요.",
+    "③ 여행지 추천이 아니에요.",
+    "④ 외국인 친구 소개가 아니에요."
+   ],
+   "key": [
+    "season",
+    "summer",
+    "winter"
+   ],
+   "summary": "주제 = 좋아하는 계절",
+   "status": "ok",
+   "steps": [
+    "A가 'Which season do you like?'라고 물어요.",
+    "B는 해변에 갈 수 있어 여름을, A는 스키 때문에 겨울을 좋아한다고 해요.",
+    "대화의 주제는 좋아하는 계절이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'Learn from Artists' 홍보문에서 알 수 없는 것을 고르는 문제예요.",
+   "area": "실용문(안내문)",
+   "why": "장소·날짜·활동 내용은 있지만 참가비는 홍보문에 없어요.",
+   "wrong": [
+    "① 장소는 Modern Art Museum이에요.",
+    "② 날짜는 2022년 5월 7일이에요.",
+    "④ 활동 내용은 화가들과 그림 그리기예요."
+   ],
+   "key": [
+    "Place",
+    "Date",
+    "Activity"
+   ],
+   "summary": "참가비는 안 나옴",
+   "status": "ok",
+   "steps": [
+    "Place(장소): Modern Art Museum이 나와요.",
+    "Date(날짜): May 7th, 2022, Activity(활동): Drawing pictures with artists가 나와요.",
+    "참가비(fee)는 나와 있지 않아요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "도서관 방송의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "도서관의 특별 행사(작가 강연)를 안내하는 방송이에요.",
+   "wrong": [
+    "① 기부 방법은 언급되지 않았어요.",
+    "② 화장실 고장 공지가 아니에요.",
+    "③ 중고 서적 판매 광고가 아니에요."
+   ],
+   "key": [
+    "special event",
+    "library",
+    "안내"
+   ],
+   "summary": "목적 = 도서관 특별 행사 안내",
+   "status": "ok",
+   "steps": [
+    "'Welcome to the downtown library. We have a special event today.'로 시작해요.",
+    "Julia Smith가 새 책에 대해 오후 2시에 강연한다고 알려요.",
+    "'놓치지 마세요'라며 행사를 안내해요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "B(Judy)가 긴장한 이유를 고르는 문제예요.",
+   "area": "대화(이유)",
+   "why": "B는 영어로 연설을 해야 해서 긴장했다고 말해요.",
+   "wrong": [
+    "① 요리 대회 이야기는 없어요.",
+    "② 약속 시간에 늦은 이야기는 없어요.",
+    "③ 배우를 만나는 이야기는 없어요."
+   ],
+   "key": [
+    "speech",
+    "nervous",
+    "이유"
+   ],
+   "summary": "영어 연설 때문에 긴장",
+   "status": "ok",
+   "steps": [
+    "A가 걱정스러워 보인다며 무슨 일이냐고 물어요.",
+    "B는 'I have to give a speech in English. I'm so nervous.'라고 해요.",
+    "영어로 연설해야 해서 긴장한 거예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "해마(seahorse)에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "글에서 해마는 물속에서 천천히(slowly) 움직인다고 했으므로 빠르게 이동한다는 내용은 일치하지 않아요.",
+   "wrong": [
+    "① 말처럼 생겼다는 내용은 일치해요.",
+    "② 서서 헤엄친다는 내용은 일치해요.",
+    "④ 색을 바꿀 수 있다는 내용은 일치해요."
+   ],
+   "key": [
+    "seahorse",
+    "slowly",
+    "내용 일치"
+   ],
+   "summary": "해마는 천천히 움직여요",
+   "status": "ok",
+   "steps": [
+    "'it looks like a horse' → 말처럼 생겼어요.",
+    "'It swims standing up' → 서서 헤엄쳐요.",
+    "'It moves slowly' → 천천히 움직이므로 '빠르게 이동한다'는 틀려요.",
+    "'it can change its color' → 색을 바꿀 수 있어요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Seho, where are you going?'에 이어질 대화 순서를 고르는 문제예요.",
+   "area": "대화 순서",
+   "why": "질문 → (A) 행선지 → (C) 도움 제안 → (B) 수락 순서가 자연스러워요.",
+   "wrong": [
+    "① (B)는 도움 제안 뒤에 와야 해요.",
+    "③ (B)가 처음 오면 질문에 맞지 않아요.",
+    "④ (B)로 시작하면 어색해요."
+   ],
+   "key": [
+    "대화 순서",
+    "library",
+    "help"
+   ],
+   "summary": "(A)-(C)-(B)",
+   "status": "ok",
+   "steps": [
+    "어디 가냐는 질문에 (A) '도서관에 가. 책을 반납해야 해'가 먼저 와요.",
+    "그 책들이 무거워 보인다며 도와줄지 묻는 (C)가 이어져요.",
+    "도움 제안에 (B) '응, 고마워'로 답해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Minsu가 버스에서 내린 이유를 고르는 문제예요.",
+   "area": "글의 세부 내용",
+   "why": "카드에 잔액이 부족해서 요금을 낼 수 없어 버스에서 내렸어요.",
+   "wrong": [
+    "① 버스를 잘못 탄 것이 아니에요.",
+    "② 목적지에 도착한 것이 아니에요.",
+    "③ 버스가 고장 난 것이 아니에요."
+   ],
+   "key": [
+    "not enough money",
+    "card",
+    "fare"
+   ],
+   "summary": "카드 잔액 부족",
+   "status": "ok",
+   "steps": [
+    "Minsu는 버스 요금을 내려고 카드를 단말기에 댔어요.",
+    "기계가 'there was not enough money on his card'라고 했어요.",
+    "그래서 버스에서 내려야 했어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "학생 스트레스 원인 그래프를 보고 50% 넘게 고른 원인을 고르는 문제예요.",
+   "area": "도표 이해",
+   "why": "50% 이상의 학생이 고른 원인은 56%인 schoolwork(학업)예요.",
+   "wrong": [
+    "① family는 9%예요.",
+    "② friends는 13%예요.",
+    "③ future는 12%예요."
+   ],
+   "key": [
+    "graph",
+    "schoolwork",
+    "56%"
+   ],
+   "summary": "50% 넘는 원인 = schoolwork",
+   "status": "ok",
+   "steps": [
+    "그래프에서 Family 9%, Friends 13%, Future 12%, Others 10%예요.",
+    "Schoolwork만 56%로 50%를 넘어요.",
+    "따라서 빈칸은 schoolwork예요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Franz Liszt에 관한 글에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "태어난 나라, 피아노 시작 나이, 직업은 나오지만 작곡한 작품의 수는 언급되지 않았어요.",
+   "wrong": [
+    "② 태어난 나라(헝가리)는 언급됐어요.",
+    "③ 피아노를 시작한 나이(7살)는 언급됐어요.",
+    "④ 직업(피아니스트·작곡가·선생님)은 언급됐어요."
+   ],
+   "key": [
+    "Liszt",
+    "Hungary",
+    "composer"
+   ],
+   "summary": "작품 수는 언급 없음",
+   "status": "ok",
+   "steps": [
+    "'born in Hungary in 1811' → 태어난 나라가 나와요.",
+    "'started playing the piano when he was seven' → 피아노 시작 나이가 나와요.",
+    "'pianist, composer, and teacher' → 직업이 나와요.",
+    "작곡한 작품의 수는 나오지 않아요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "사하라 사막 글에서 밑줄 친 they가 가리키는 것을 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "they는 사막에서 살 수 있는 ants(개미)를 가리켜요.",
+   "wrong": [
+    "② bears(곰)는 글에 나오지 않아요.",
+    "③ foxes(여우)는 글에 나오지 않아요.",
+    "④ lions(사자)는 글에 나오지 않아요."
+   ],
+   "key": [
+    "they",
+    "ants",
+    "지칭"
+   ],
+   "summary": "they = ants",
+   "status": "ok",
+   "steps": [
+    "앞 문장에서 'ants can live in this environment'라고 했어요.",
+    "'How can they do that?'의 they는 그곳에서 살 수 있는 대상이에요.",
+    "뒤에 'their bodies can reflect the heat'도 개미 이야기예요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "수영장 규칙으로 언급되지 않은 것을 고르는 문제예요.",
+   "area": "실용문(규칙)",
+   "why": "세 규칙은 뛰기·음식·다이빙 금지이고 사진 촬영 금지는 언급되지 않았어요.",
+   "wrong": [
+    "① 뛰지 않기(Do not run)는 언급됐어요.",
+    "② 음식 먹지 않기는 언급됐어요.",
+    "③ 다이빙하지 않기는 언급됐어요."
+   ],
+   "key": [
+    "Do not",
+    "pool",
+    "규칙"
+   ],
+   "summary": "사진 촬영 규칙은 없음",
+   "status": "ok",
+   "steps": [
+    "규칙은 Do not run, Do not eat food, Do not dive into the pool이에요.",
+    "뛰지 않기, 음식 먹지 않기, 다이빙하지 않기가 있어요.",
+    "사진 촬영에 관한 규칙은 없어요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "스마트폰 사용에 관한 글의 주제를 고르는 문제예요.",
+   "area": "글의 주제",
+   "why": "첫 문장에서 스마트폰의 좋은 점을 말하고 예를 들어 설명하므로 주제는 스마트폰 사용의 좋은 점이에요.",
+   "wrong": [
+    "① 원격 수업 방법은 다루지 않아요.",
+    "② 인터넷 중독의 위험성은 반대 내용이에요.",
+    "④ 숙제가 필요한 이유가 주제가 아니에요."
+   ],
+   "key": [
+    "smartphone",
+    "good things",
+    "주제"
+   ],
+   "summary": "주제 = 스마트폰의 좋은 점",
+   "status": "ok",
+   "steps": [
+    "첫 문장이 'There are many good things about using a smartphone.'이에요.",
+    "어디서든 친구와 연락할 수 있고 정보를 쉽게 얻을 수 있다고 해요.",
+    "주제는 스마트폰 사용의 좋은 점이에요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Dr. Brown에게 쓴 글의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "자신의 문제를 설명하고 어떻게 해야 할지 묻고 있으므로 조언을 구하는 글이에요.",
+   "wrong": [
+    "② 환불 요청은 언급되지 않았어요.",
+    "③ 주말 약속 이야기가 아니에요.",
+    "④ 전시회 소개가 아니에요."
+   ],
+   "key": [
+    "What should I do",
+    "habit",
+    "조언"
+   ],
+   "summary": "목적 = 조언 구하기",
+   "status": "ok",
+   "steps": [
+    "필자는 필요 없는 물건을 계속 산다는 문제를 말해요.",
+    "이 나쁜 습관을 고치고 싶다고 해요.",
+    "마지막에 'What should I do?'라고 물어요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "사람들이 춤추는 이유를 말한 글 바로 뒤에 이어질 내용을 고르는 문제예요.",
+   "area": "이어질 내용",
+   "why": "마지막 문장에서 세계의 여러 춤을 살펴보자고 했으므로 세계의 다양한 춤 소개가 이어져요.",
+   "wrong": [
+    "① 여러 나라의 인사법은 춤과 관계없어요.",
+    "③ 감정 표현 방법은 이미 이유로 짧게 나왔을 뿐이에요.",
+    "④ 책을 읽어야 하는 이유는 관계없어요."
+   ],
+   "key": [
+    "dance",
+    "around the world",
+    "이어질 내용"
+   ],
+   "summary": "다음 = 세계의 다양한 춤",
+   "status": "ok",
+   "steps": [
+    "사람들이 감정 표현, 행복 나누기 등을 위해 춤춘다고 해요.",
+    "마지막 문장은 'let's take a look at different kinds of dance around the world'예요.",
+    "따라서 뒤에는 세계의 다양한 춤이 소개될 거예요."
+   ]
+  }
+ ]
+}

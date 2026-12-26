@@ -1,0 +1,638 @@
+{
+ "exam": "gumjeong-jung",
+ "year": "2020",
+ "subj": "eng",
+ "name": "2020년 중졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "arm, head, leg, neck을 모두 포함하는 단어를 고르는 문제예요.",
+   "area": "어휘-상위어",
+   "why": "네 단어는 모두 몸의 부위이므로 body가 가장 적절해요.",
+   "wrong": [
+    "① job은 '직업'이에요.",
+    "③ color는 '색깔'이에요.",
+    "④ season은 '계절'이에요."
+   ],
+   "key": [
+    "body",
+    "신체 부위",
+    "상위어"
+   ],
+   "summary": "팔·머리·다리·목 → body",
+   "status": "ok",
+   "steps": [
+    "arm(팔), head(머리), leg(다리), neck(목)은 모두 신체 부위예요.",
+    "이들을 묶는 상위어는 body(몸)예요.",
+    "job·color·season은 관계없어요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "두 단어의 의미 관계가 나머지와 다른 것을 고르는 문제예요.",
+   "area": "어휘-의미 관계",
+   "why": "①③④는 반의 관계이고 ②만 유의 관계라 의미 관계가 달라요.",
+   "wrong": [
+    "① rich-poor는 반의어 관계예요.",
+    "③ tall-short는 반의어 관계예요.",
+    "④ strong-weak는 반의어 관계예요."
+   ],
+   "key": [
+    "반의어",
+    "유의어",
+    "glad-happy"
+   ],
+   "summary": "glad-happy만 유의어",
+   "status": "ok",
+   "steps": [
+    "rich-poor(부유한-가난한), tall-short(키 큰-작은), strong-weak(강한-약한)는 반의어예요.",
+    "glad-happy(기쁜-행복한)는 뜻이 비슷한 유의어예요.",
+    "따라서 ②만 관계가 달라요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "빈칸 뒤 동사 are에 맞는 주어를 고르는 문제예요.",
+   "area": "문법-주어·동사 일치",
+   "why": "are는 복수 주어와 쓰이므로 They가 알맞아요. '그것들은 정말 맛있어요.'라는 뜻이에요.",
+   "wrong": [
+    "① It은 단수라 is를 써야 해요.",
+    "② That은 단수라 is를 써야 해요.",
+    "④ This는 단수라 is를 써야 해요."
+   ],
+   "key": [
+    "주어-동사 일치",
+    "They",
+    "are"
+   ],
+   "summary": "are 앞에는 복수 주어 They",
+   "status": "ok",
+   "steps": [
+    "동사가 are이므로 복수 주어가 와야 해요.",
+    "It, That, This는 단수라 is와 어울려요.",
+    "They는 복수라 are와 어울려요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'거기 가는 데 얼마나 걸리니?'에 알맞은 의문사 표현을 고르는 문제예요.",
+   "area": "의사소통-시간 묻기",
+   "why": "걸리는 시간을 묻는 표현은 How long does it take to ~?이므로 long이 정답이에요.",
+   "wrong": [
+    "① How old는 나이를 물을 때 써요.",
+    "③ How many는 개수를 물을 때 써요.",
+    "④ How often은 빈도를 물을 때 써요."
+   ],
+   "key": [
+    "How long",
+    "소요 시간",
+    "take"
+   ],
+   "summary": "걸리는 시간 = How long",
+   "status": "ok",
+   "steps": [
+    "B가 '기차로 한 시간 걸려'라고 걸리는 시간을 답했어요.",
+    "소요 시간을 물을 때는 How long does it take ~?를 써요.",
+    "따라서 long이 알맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "날씨를 묻는 질문에 알맞은 대답을 고르는 문제예요.",
+   "area": "의사소통-날씨",
+   "why": "날씨를 묻는 질문이므로 날씨 형용사 rainy가 알맞아요.",
+   "wrong": [
+    "① big은 크기를 나타내요.",
+    "③ young은 나이를 나타내요.",
+    "④ expensive는 가격을 나타내요."
+   ],
+   "key": [
+    "weather",
+    "rainy",
+    "날씨 묻기"
+   ],
+   "summary": "날씨 대답 = It's rainy",
+   "status": "ok",
+   "steps": [
+    "What's the weather like?는 '날씨가 어때?'라는 뜻이에요.",
+    "날씨를 나타내는 형용사가 와야 해요.",
+    "rainy(비가 오는)가 날씨 표현이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'나는 의사가 되고 싶어.'라는 대답에 맞는 질문을 고르는 문제예요.",
+   "area": "의사소통-장래 희망",
+   "why": "'의사가 되고 싶다'는 대답은 장래 희망을 묻는 ④에 대한 응답이에요.",
+   "wrong": [
+    "① 언제 간호사를 봤는지 묻는 질문이에요.",
+    "② 좋아하는 동물을 묻는 질문이에요.",
+    "③ 영화를 얼마나 자주 보는지 묻는 질문이에요."
+   ],
+   "key": [
+    "장래 희망",
+    "want to be",
+    "future"
+   ],
+   "summary": "I want to be ~ ← What do you want to be?",
+   "status": "ok",
+   "steps": [
+    "B는 장래 희망을 말하고 있어요.",
+    "장래 희망을 묻는 표현은 What do you want to be in the future?예요.",
+    "나머지 질문은 대답과 맞지 않아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'모자를 벗다'와 '사진을 찍다'에 공통으로 들어갈 동사를 고르는 문제예요.",
+   "area": "어휘-동사구",
+   "why": "take off(벗다)와 take a picture(사진을 찍다)에 공통으로 take가 쓰여요.",
+   "wrong": [
+    "① come off는 '떨어지다'라는 뜻이고 사진에는 쓰지 않아요.",
+    "② have off나 have a picture는 문맥에 맞지 않아요.",
+    "③ make off나 make a picture는 '벗다·찍다' 뜻이 아니에요."
+   ],
+   "key": [
+    "take off",
+    "take a picture",
+    "동사구"
+   ],
+   "summary": "벗다·사진 찍다 = take",
+   "status": "ok",
+   "steps": [
+    "'모자를 벗다'는 take off your hat이에요.",
+    "'사진을 찍다'는 take a picture예요.",
+    "두 곳에 모두 take가 들어가요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "개미 관찰 일지를 보고 알 수 없는 것을 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "일지에는 일시·장소·대상만 있고 무엇으로 관찰했는지(도구)는 나와 있지 않아요.",
+   "wrong": [
+    "② 관찰 일시는 When 칸에 나와 있어요.",
+    "③ 관찰 장소는 Where 칸(학교 운동장)에 나와 있어요.",
+    "④ 관찰 대상은 What 칸(개미)에 나와 있어요."
+   ],
+   "key": [
+    "관찰 일지",
+    "When/Where/What",
+    "알 수 없는 것"
+   ],
+   "summary": "일지에 없는 정보 = 관찰 도구",
+   "status": "ok",
+   "steps": [
+    "When(5월 25일 14:00~15:00)은 관찰 일시예요.",
+    "Where(School playground)는 관찰 장소, What(Ants)은 관찰 대상이에요.",
+    "관찰 도구에 대한 정보는 없어요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "머리를 짚고 아파하는 그림을 보고 '그는 두통으로 ___ 있다'의 빈칸을 고르는 문제예요.",
+   "area": "어휘-그림 묘사",
+   "why": "suffer from은 '(병으로) 고통받다'라는 뜻이라 두통으로 괴로워하는 그림에 맞아요.",
+   "wrong": [
+    "① eating from은 의미가 통하지 않아요.",
+    "② cooking from은 의미가 통하지 않아요.",
+    "④ volunteering from은 '봉사하다'라 그림과 맞지 않아요."
+   ],
+   "key": [
+    "suffer from",
+    "headache",
+    "그림 묘사"
+   ],
+   "summary": "두통으로 고생 = suffering from",
+   "status": "ok",
+   "steps": [
+    "그림의 남자는 머리를 잡고 괴로워해요.",
+    "'~으로 고통받다'는 suffer from이에요.",
+    "He is suffering from a headache.가 알맞아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 사람이 이번 주 금요일에 할 일을 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "금요일에 밖에서 스테이크를 먹기로 했으므로 외식하기예요.",
+   "wrong": [
+    "① 책을 사는 내용은 없어요.",
+    "② 운동하는 내용은 없어요.",
+    "④ 학원에 가는 내용은 없어요."
+   ],
+   "key": [
+    "eat out",
+    "외식",
+    "Why don't we"
+   ],
+   "summary": "eat out this Friday = 외식",
+   "status": "ok",
+   "steps": [
+    "A가 Why don't we eat out this Friday?라고 제안해요.",
+    "B가 좋다고 하고 스테이크를 먹기로 해요.",
+    "eat out은 '외식하다'예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Mina의 주간 계획표에서 수요일(Wednesday)에 할 일을 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "수요일 칸에는 Practice the piano(피아노 연습하기)가 적혀 있어요.",
+   "wrong": [
+    "① 숙제하기는 월요일 계획이에요.",
+    "② 방 청소하기는 화요일 계획이에요.",
+    "④ 친구 만나기는 금요일 계획이에요."
+   ],
+   "key": [
+    "Wednesday",
+    "Practice the piano",
+    "계획표"
+   ],
+   "summary": "수요일 = 피아노 연습",
+   "status": "ok",
+   "steps": [
+    "Wednesday 칸을 찾아요.",
+    "Wednesday 아래에 Practice the piano라고 적혀 있어요.",
+    "피아노 연습하기가 답이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "곰·원숭이·토끼 그림을 보고 '토끼가 셋 중 가장 ___ 동물이다'의 빈칸을 고르는 문제예요.",
+   "area": "문법-최상급",
+   "why": "토끼는 세 동물 중 가장 작으므로 smallest가 알맞아요.",
+   "wrong": [
+    "① biggest(가장 큰)는 곰에 해당해요.",
+    "② longest(가장 긴)는 그림과 맞지 않아요.",
+    "③ tallest(가장 키 큰)는 곰에 해당해요."
+   ],
+   "key": [
+    "최상급",
+    "smallest",
+    "비교"
+   ],
+   "summary": "가장 작은 토끼 = the smallest",
+   "status": "ok",
+   "steps": [
+    "그림에서 토끼가 가장 작아요.",
+    "'가장 작은'은 최상급 smallest예요.",
+    "the + 최상급 + of the three 구조예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "부산 여행에 대해 이야기하는 대화의 주제를 고르는 문제예요.",
+   "area": "대화의 주제",
+   "why": "부산 여행이 어땠는지와 거기서 한 일을 말하므로 주제는 여행 경험이에요.",
+   "wrong": [
+    "① 공부 방법에 대한 내용은 없어요.",
+    "③ 장래 희망에 대한 내용은 없어요.",
+    "④ 친구 소개에 대한 내용은 없어요."
+   ],
+   "key": [
+    "trip",
+    "experience",
+    "여행 경험"
+   ],
+   "summary": "부산 여행 이야기 = 여행 경험",
+   "status": "ok",
+   "steps": [
+    "A가 How was your trip to Busan?이라고 물어요.",
+    "B는 좋은 경험이었고 해변에서 수영했다고 해요.",
+    "여행에서 겪은 일을 이야기하고 있어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 Let's meet at 6.의 의도를 고르는 문제예요.",
+   "area": "의사소통 기능",
+   "why": "Let's meet at 6.는 6시에 만나자고 제안하는 말이에요.",
+   "wrong": [
+    "① 감사하기는 Thank you 등을 써요.",
+    "② 사과하기는 I'm sorry 등을 써요.",
+    "④ 칭찬하기는 Good job 등을 써요."
+   ],
+   "key": [
+    "Let's",
+    "제안",
+    "약속 정하기"
+   ],
+   "summary": "Let's ~ = 제안하기",
+   "status": "ok",
+   "steps": [
+    "B가 몇 시에 만날지 물었어요.",
+    "A는 Let's ~(~하자)로 6시에 만나자고 해요.",
+    "Let's + 동사원형은 제안하는 표현이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "B가 버스를 놓친 이유를 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "B는 오늘 아침 늦게 일어나서(늦잠을 자서) 버스를 놓쳤어요.",
+   "wrong": [
+    "② 등산 이야기는 없어요.",
+    "③ 친구를 기다렸다는 말은 없어요.",
+    "④ 지갑 이야기는 없어요."
+   ],
+   "key": [
+    "miss the bus",
+    "got up late",
+    "이유"
+   ],
+   "summary": "버스 놓친 이유 = 늦잠",
+   "status": "ok",
+   "steps": [
+    "A가 버스를 놓쳤는지 묻자 B가 그렇다고 해요.",
+    "이어서 I got up late this morning.이라고 말해요.",
+    "got up late는 '늦게 일어났다'예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "안내 방송을 들을 수 있는 장소를 고르는 문제예요.",
+   "area": "상황 추론",
+   "why": "방송에 department store와 shopping이 나오므로 백화점이에요.",
+   "wrong": [
+    "① 경찰서와 관련된 말은 없어요.",
+    "② 독서실과 관련된 말은 없어요.",
+    "④ 응급실과 관련된 말은 없어요."
+   ],
+   "key": [
+    "department store",
+    "안내 방송",
+    "장소"
+   ],
+   "summary": "department store = 백화점",
+   "status": "ok",
+   "steps": [
+    "Thank you for visiting our department store.라고 말해요.",
+    "10분 뒤 문을 닫고 쇼핑을 즐기셨기 바란다고 해요.",
+    "department store는 백화점이에요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'뭐 하고 있니?'에 이어질 대화를 순서대로 배열하는 문제예요.",
+   "area": "대화 순서",
+   "why": "질문-(A) 대답-(C) 칭찬과 예상-(B) 바람의 순서가 자연스러워요.",
+   "wrong": [
+    "① (B)가 (C)보다 먼저 오면 he will이 가리키는 내용이 없어요.",
+    "③ (B)로 시작하면 질문에 대한 대답이 되지 않아요.",
+    "④ (C)로 시작하면 무엇을 칭찬하는지 알 수 없어요."
+   ],
+   "key": [
+    "대화 순서",
+    "What are you doing",
+    "I hope"
+   ],
+   "summary": "(A) 대답 → (C) 칭찬 → (B) 바람",
+   "status": "ok",
+   "steps": [
+    "'뭐 하니?'에는 (A) '아빠를 위해 케이크를 만들어.'가 먼저 와요.",
+    "이어서 (C) '착하구나. 아빠가 좋아하실 거야.'가 와요.",
+    "마지막으로 (B) '그러시면 좋겠어.'로 끝나요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Sora가 이름·나이·취미·장래 희망을 말하는 글의 주제를 고르는 문제예요.",
+   "area": "글의 주제",
+   "why": "자신의 이름과 나이, 취미, 꿈을 소개하므로 자기소개 글이에요.",
+   "wrong": [
+    "② 대회를 홍보하는 내용은 없어요.",
+    "③ 기타를 좋아한다고 했을 뿐 악기를 팔지 않아요.",
+    "④ 영화를 좋아한다고 했을 뿐 예매 내용은 없어요."
+   ],
+   "key": [
+    "자기소개",
+    "my name is",
+    "주제"
+   ],
+   "summary": "이름·나이·꿈 소개 = 자기소개",
+   "status": "ok",
+   "steps": [
+    "Hi, my name is Sora.로 시작해요.",
+    "나이, 좋아하는 것, 좋아하는 과목, 장래 희망을 차례로 말해요.",
+    "Nice to meet you all.로 끝나요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "손 씻기 안내문에서 언급되지 않은 경우를 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "안내문에는 집 도착 후, 기침 후, 음식 먹기 전만 나와 있고 동물 만지기 전은 없어요.",
+   "wrong": [
+    "① 집에 도착한 후는 after arriving home으로 나와요.",
+    "② 기침을 한 후는 after coughing으로 나와요.",
+    "③ 음식을 먹기 전은 before eating food로 나와요."
+   ],
+   "key": [
+    "wash your hands",
+    "after/before",
+    "언급되지 않은 것"
+   ],
+   "summary": "안내문에 없는 것 = 동물 만지기 전",
+   "status": "ok",
+   "steps": [
+    "안내문에는 after arriving home(집에 온 후)이 있어요.",
+    "after coughing(기침 후), before eating food(음식 먹기 전)도 있어요.",
+    "동물을 만지기 전은 없어요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "사람과 함께 살고 다리 4개와 꼬리가 있으며 어릴 때 puppy라 불리는 It을 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "어린 개를 puppy라고 하므로 It은 dog예요.",
+   "wrong": [
+    "② lion은 애완동물로 키우지 않아요.",
+    "③ bird는 다리가 2개예요.",
+    "④ snake는 다리가 없어요."
+   ],
+   "key": [
+    "puppy",
+    "pet",
+    "지칭"
+   ],
+   "summary": "어릴 때 puppy = dog",
+   "status": "ok",
+   "steps": [
+    "네 다리와 꼬리가 있고 애완동물로 키워요.",
+    "어릴 때 puppy(강아지)라고 불려요.",
+    "puppy는 개의 새끼예요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'어떻게 계산하시겠어요?'라는 물음에 알맞은 마지막 응답을 고르는 문제예요.",
+   "area": "대화 응답",
+   "why": "결제 방법을 묻는 말에 '현금으로 낼게요'라고 답하는 ①이 자연스러워요.",
+   "wrong": [
+    "② 의자를 가져올 수 있다는 말은 질문과 관계없어요.",
+    "③ 꿈이 이루어진다는 말은 상황과 맞지 않아요.",
+    "④ 주문이 곧 준비된다는 말은 점원(B)이 할 말이에요."
+   ],
+   "key": [
+    "pay in cash",
+    "How will you pay",
+    "응답"
+   ],
+   "summary": "지불 방법 질문 → I'll pay in cash",
+   "status": "ok",
+   "steps": [
+    "B가 How will you pay for that?이라고 지불 방법을 물어요.",
+    "지불 방법을 말하는 대답이 와야 해요.",
+    "I'll pay in cash.(현금으로 낼게요)가 알맞아요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "우주에 관심 있는 사람을 Big Bang 동아리에 초대하는 글의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "동아리에 가입하라고 권하는 글이므로 목적은 동아리 회원 모집이에요.",
+   "wrong": [
+    "① 전학생을 소개하는 내용은 없어요.",
+    "② 식당 사용 안내는 없어요.",
+    "③ 안전 수칙은 없어요."
+   ],
+   "key": [
+    "join our club",
+    "동아리",
+    "모집"
+   ],
+   "summary": "join our club = 동아리 회원 모집",
+   "status": "ok",
+   "steps": [
+    "Are you interested in space?로 관심을 끌어요.",
+    "join our club, Big Bang이라고 가입을 권해요.",
+    "매주 금요일 방과 후 모인다고 안내해요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "독서가 새로운 것을 배우고 남을 이해하게 하며 더 똑똑하고 행복하게 한다는 글의 주제를 고르는 문제예요.",
+   "area": "글의 주제",
+   "why": "글 전체가 독서의 좋은 점을 나열하므로 주제는 독서의 이로운 점이에요.",
+   "wrong": [
+    "① 배려의 필요성은 다루지 않아요.",
+    "② 교통 법규 이야기는 없어요.",
+    "④ 시간 활용 이야기는 없어요."
+   ],
+   "key": [
+    "reading",
+    "improve yourself",
+    "독서의 이점"
+   ],
+   "summary": "독서의 좋은 점 = 주제",
+   "status": "ok",
+   "steps": [
+    "첫 문장에서 책을 읽어 자신을 발전시킬 수 있다고 해요.",
+    "독서는 새로운 것을 배우고 다른 사람을 이해하게 도와줘요.",
+    "더 많이 읽을수록 더 많이 배우고 더 행복해진다고 해요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "가정에서 재활용하는 방법을 소개하겠다는 글 뒤에 이어질 내용을 고르는 문제예요.",
+   "area": "이어질 내용",
+   "why": "마지막 문장이 가정에서 효율적으로 재활용하는 방법을 소개하겠다고 예고하므로 ④가 이어져요.",
+   "wrong": [
+    "① 대기 오염의 원인은 예고되지 않았어요.",
+    "② 산림 보호 사례는 언급되지 않았어요.",
+    "③ 질병 예방 수칙은 글과 관계없어요."
+   ],
+   "key": [
+    "recycle",
+    "Here are some ways",
+    "이어질 내용"
+   ],
+   "summary": "Here are ways to recycle at home → 재활용 방법",
+   "status": "ok",
+   "steps": [
+    "지구를 구하는 일을 집에서 재활용으로 시작할 수 있다고 해요.",
+    "마지막 문장에서 Here are some simple ways to recycle more effectively at home.이라고 해요.",
+    "따라서 다음에는 집에서 효과적으로 재활용하는 방법이 나와요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "제주도 여행에서 Sumi가 지난주 토요일에 한 일을 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "토요일에는 낚시(went fishing)를 했으므로 ①이에요.",
+   "wrong": [
+    "② 승마 체험은 나오지 않아요.",
+    "③ 박물관 관람은 나오지 않아요.",
+    "④ 모래성 쌓기는 일요일에 한 일이에요."
+   ],
+   "key": [
+    "Saturday",
+    "went fishing",
+    "세부 정보"
+   ],
+   "summary": "토요일 = 낚시, 일요일 = 모래성",
+   "status": "ok",
+   "steps": [
+    "On Saturday, she went fishing.이라고 해요.",
+    "On Sunday에는 해변에서 모래성을 만들었어요.",
+    "토요일에 한 일은 낚시예요."
+   ]
+  }
+ ]
+}
