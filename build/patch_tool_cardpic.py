@@ -4,20 +4,16 @@
 제목 옆 아이콘과 큰 카드 안 아이콘도 목록 카드 아이콘(gen_cx logo)과 같게 맞춰요.
 usage: python3 build/patch_tool_cardpic.py _site   (gen_cx inject 뒤에)
 """
-import io, contextlib, json, os, sys
+import html, io, contextlib, json, os, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '_site'
 HERE = os.path.dirname(os.path.abspath(__file__))
 CX = os.path.join(HERE, 'cx')
 
-# 도구 주소 → (목록 사진, 목록 이름, 제목)
-PICS = {
-    '/doc/resume.html': ('resume-card.webp', '한장이력', '이력서'),
-    '/doc/career-description.html': ('career-card.webp', '경력기술서', '경력기술서 양식'),
-    '/doc/cover-letter-count.html': ('coverletter-card.webp', '자기소개서 글자 수 맞추기', '자기소개서 글자 수'),
-    '/doc/resume-en.html': ('resumeen-card.webp', '영문 이력서 양식', '영문 이력서'),
-    '/doc/employment-cert.html': ('empcert-card.webp', '재직증명서 양식 무료', '재직증명서'),
-}
+import re
+# 목록(cx.css)에서 사진 카드를 쓰는 도구를 모두 찾기: 주소 → 사진
+_css = open(os.path.join(ROOT, 'assets', 'cx', 'cx.css'), encoding='utf-8').read() if os.path.exists(os.path.join(ROOT, 'assets', 'cx', 'cx.css')) else ''
+PICS = dict(re.findall(r'a\.cx-i\.hasth\[href="([^"]+)"\] \.th\{background:#111 url\(/assets/art/tools/([a-z0-9-]+\.webp)', _css))
 
 # gen_cx 의 logo() 만 빌려 쓰기 (모듈 아래쪽 실행 부분은 일부러 실패시켜 건너뜀)
 sys.path.insert(0, CX)
@@ -53,16 +49,37 @@ JS = ('<script id="hl-cardpic-js">window.__hlcp=function(n){var H=document.query
       'document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){window.__hlcp(0)}):window.__hlcp(0);</script>')
 
 n = 0
-for u, (pic, nm, title) in PICS.items():
-    p = os.path.join(ROOT, u.lstrip('/'))
+name_of = ns.get('name_of')
+# 목록 페이지(분류 첫 화면)에 실제로 그려진 아이콘을 그대로 가져오기 — 색·모양이 목록과 똑같게
+LIST = {}
+_pat = re.compile(r'<a class="gxh-i cx-i" href="([^"]+)"[^>]*>(<span class="lg"[^>]*>.*?</span>)<span><b>', re.S)
+for dp, dn, fn in os.walk(ROOT):
+    if dp[len(ROOT):].count(os.sep) > 2:
+        dn[:] = []
+        continue
+    if 'index.html' in fn:
+        try:
+            t = open(os.path.join(dp, 'index.html'), encoding='utf-8').read()
+        except Exception:
+            continue
+        if 'gxh-i cx-i' in t:
+            for hu, lg in _pat.findall(t):
+                LIST.setdefault(hu, lg)
+for u, pic in PICS.items():
+    p = os.path.join(ROOT, u.lstrip('/') + ('index.html' if u.endswith('/') else ''))
     if not os.path.exists(p) or not logo:
         continue
     s = open(p, encoding='utf-8').read()
-    if 'id="hl-cardpic"' in s:
-        continue
-    lg = logo({'u': u, 'title': title}, nm, 56)
+    if 'id="hl-cardpic"' in s or re.search(r'\.h2hero \.h2f\{background:#111 url', s):
+        continue  # 이미 사진 카드인 페이지(공정추첨 등)는 그대로
+    m = re.search(r'<title>(.*?)</title>', s, re.S)
+    title = re.sub(r'\s*\|\s*홍라이프 도구\s*$', '', html.unescape(m.group(1)).strip()) if m else u
+    t = {'u': u, 'title': title, 'desc': ''}
+    nm = name_of(t)[0] if name_of else title
+    lg = LIST.get(u) or logo(t, nm, 56)
+    lg = re.sub(r'<svg width="\d+" height="\d+"', '<svg width="56" height="56"', lg, count=1)
     add = CSS % pic + '<template id="hl-lg">%s</template>' % lg + JS
     s = s.replace('</body>', add + '</body>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     n += 1
-print('tool cardpic', n, 'logo' if logo else 'NO LOGO')
+print('tool cardpic', n, 'of', len(PICS), 'list icons', len(LIST))
