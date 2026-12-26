@@ -1,0 +1,946 @@
+{
+ "exam": "go2-9",
+ "year": "2021",
+ "subj": "eng",
+ "name": "2021년 고2 9월 모의고사 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 28,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 4,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 7,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 9,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 11,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Douglas 학교 교감이 기부금으로 낡은 시설을 보수하게 되었고, 첫 번째로 강당이 한 달간 폐쇄된다고 알리는 글이에요.",
+   "area": "글의 목적",
+   "why": "강당이 수리로 약 한 달간 사용할 수 없게 된다는 것을 안내하는 글이라 ①이 목적이에요.",
+   "wrong": [
+    "② 캠퍼스 투어 일정 조정이 아니에요.",
+    "③ 강당 사용 신청 방법이 아니라 폐쇄 안내예요.",
+    "④ 기부는 이미 받았고, 신축이 아니라 보수예요.",
+    "⑤ 자원봉사자 모집이 아니에요."
+   ],
+   "key": [
+    "renovating",
+    "auditorium",
+    "closed for repairs"
+   ],
+   "summary": "수리로 강당이 폐쇄된다고 알려요.",
+   "status": "ok",
+   "steps": [
+    "150년 넘은 학교 시설이 현대 교육에 맞지 않다고 해요.",
+    "기부 덕분에 낡은 시설 보수를 시작할 수 있게 됐다고 해요.",
+    "I'm writing to inform you that the auditorium will be the first building closed for repairs 가 핵심이에요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "엄마에게서 시드니를 떠난다는 말을 들은 Evan의 반응이에요.",
+   "area": "심경",
+   "why": "갑작스러운 이사 소식에 충격받고(shocked) 친구들 걱정에 불안해하므로(worried) ①이에요.",
+   "wrong": [
+    "② 신나고 기쁜 상태가 아니에요.",
+    "③ 고마워하거나 안도하는 장면이 없어요.",
+    "④ 지루하거나 무관심하지 않아요.",
+    "⑤ 질투나 부러움과 무관해요."
+   ],
+   "key": [
+    "surprised",
+    "interrupting",
+    "anxious"
+   ],
+   "summary": "충격받고 걱정해요.",
+   "status": "ok",
+   "steps": [
+    "눈이 휘둥그레지고 입이 O자가 되는 건 놀랐을 때의 모습이라고 해요.",
+    "학교와 친구들은 어떻게 되냐며 엄마 말을 끊고 물어요.",
+    "'작별 인사를 하라고?'를 반복하며 more and more anxious 해진다고 해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "학생들은 내버려 두면 경쟁적이 되므로, 교사가 성공적인 협동에 필요한 기술을 의식적으로 가르쳐야 한다는 글이에요.",
+   "area": "필자의 주장",
+   "why": "학생들에게 성공적인 협동을 위한 사회적 기술을 가르쳐야 한다는 ②가 주장이에요.",
+   "wrong": [
+    "① 참여가 활발한 수업 방법 개발이 아니에요.",
+    "③ 학생 의견 존중 분위기는 다루지 않아요.",
+    "④ 체육활동 강화가 아니에요.",
+    "⑤ 미디어 교육은 언급되지 않아요."
+   ],
+   "key": [
+    "cooperation",
+    "social skills",
+    "teach consciously"
+   ],
+   "summary": "협동 기술을 가르쳐야 해요.",
+   "status": "ok",
+   "steps": [
+    "교사의 지도 없이는 학생들이 협동의 가치를 깨닫는 성장을 하지 않는다고 해요.",
+    "내버려 두면 점점 경쟁적이 되고, 승패는 운동장과 미디어가 가르쳐 준다고 해요.",
+    "you need to teach these skills consciously and carefully 라며 협동 기술 교육을 주장해요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "창의적인 팀은 깊은 전문 지식과 초심자의 새로운 관점을 동시에 갖춰야 한다는 글이에요. '모순되는 특성을 결합하기'의 뜻을 묻고 있어요.",
+   "area": "밑줄 의미 추론",
+   "why": "모순되는 특성이란 전문가의 깊은 지식과 신참의 신선한 관점이므로 '전문가와 신참의 면모를 모두 활용하기'인 ④예요.",
+   "wrong": [
+    "① 단기·장기 목표 이야기가 아니에요.",
+    "② 어려운 일과 쉬운 일을 함께 하는 게 아니에요.",
+    "③ 임시·영구 해결책은 다루지 않아요.",
+    "⑤ 과정과 결과를 동시에 고려하는 이야기가 아니에요."
+   ],
+   "key": [
+    "paradoxical",
+    "deep knowledge",
+    "beginner's mind"
+   ],
+   "summary": "전문가와 신참의 장점을 모두 써요.",
+   "status": "ok",
+   "steps": [
+    "팀은 문제와 관련된 깊은 지식과 과정에 대한 숙달이 필요하다고 해요.",
+    "동시에 기존 지혜에 얽매이지 않은 신선한 관점, 즉 '초심자의 마음'이 필요하다고 해요.",
+    "순진한 질문도 서슴없이 하는 신참의 관점이에요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "쇠퇴하는 도시를 대형 건설 사업으로 살리려는 것은 잘못이며, 공공 정책은 장소가 아니라 사람을 도와야 한다는 글이에요.",
+   "area": "글의 요지",
+   "why": "도시 재생 공공 정책은 건설보다 사람에 초점을 둬야 한다는 ①이 요지예요.",
+   "wrong": [
+    "② 대중교통 체계 구축 주장은 없어요.",
+    "③ 기반 시설 확충은 오히려 비판받아요.",
+    "④ 친환경 건물 설계는 다루지 않아요.",
+    "⑤ 문화유산 보존은 언급되지 않아요."
+   ],
+   "key": [
+    "construction project",
+    "poor people, not poor places",
+    "cities are people"
+   ],
+   "summary": "도시 정책은 사람을 중심에 둬야 해요.",
+   "status": "ok",
+   "steps": [
+    "많은 관리들이 경기장·경전철 같은 대형 건설로 도시를 되살릴 수 있다고 잘못 생각한다고 해요.",
+    "public policy should help poor people, not poor places 라고 해요.",
+    "쇠퇴 도시는 이미 주택·기반 시설이 넘치니 공적 자금으로 더 짓는 건 말이 안 되고, cities are people 이라고 마무리해요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "굴·물고기 등 해양 생물이 양식이나 낚시 등 인간 활동으로 퍼져 침입종이 된다는 글이에요.",
+   "area": "글의 주제",
+   "why": "인간 활동이 침입종 확산에 미치는 영향을 다루므로 ⑤가 주제예요.",
+   "wrong": [
+    "① 레저 낚시의 이점이 아니라 위험을 말해요.",
+    "② 해양 생물 다양성 유지 방법이 아니에요.",
+    "③ 생태 관광 가치는 언급되지 않아요.",
+    "④ 양식이 식량 공급에 기여한다는 건 일부일 뿐이에요."
+   ],
+   "key": [
+    "invasive species",
+    "aquaculture",
+    "escape"
+   ],
+   "summary": "인간이 침입종 확산에 영향을 줘요.",
+   "status": "ok",
+   "steps": [
+    "여러 해양 생물이 식량·침식 방지를 위해 영향에 대한 지식 없이 의도적으로 들여와졌어요.",
+    "양식 대서양 연어가 매년 탈출해 여러 지역에서 발견돼요.",
+    "낚시 미끼 벌레를 싼 해초, 낚시 장화·보트·트레일러도 생물을 다른 곳으로 옮긴다고 해요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "예술가 Agnes Denes가 맨해튼 쓰레기 매립지에 밀밭을 가꾼 살아 있는 공공 예술 작품을 소개하는 글이에요.",
+   "area": "글의 제목",
+   "why": "매립지에서 자라난 살아 있는 공공 예술을 다루므로 ①이 제목으로 알맞아요.",
+   "wrong": [
+    "② 도시에서 예술이 사라지는 이유가 아니에요.",
+    "③ 뉴욕의 고층 건물이 주제가 아니에요.",
+    "④ 세대 간 격차는 다루지 않아요.",
+    "⑤ 도시 확장과 식량 생산의 관계가 아니에요."
+   ],
+   "key": [
+    "landfill",
+    "living installation",
+    "wheat field"
+   ],
+   "summary": "매립지에서 자란 살아 있는 예술이에요.",
+   "status": "ok",
+   "steps": [
+    "Battery Park City는 원래 거대한 매립지였어요.",
+    "Denes는 전통 조각이 아닌 '살아 있는 설치 작품'으로 쌍둥이 빌딩 그늘에 밀밭을 만들었어요.",
+    "쓰레기를 치우고 밀을 심어 수확한 밀을 푸드뱅크에 기부했어요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "2018·2019년 창경궁과 덕수궁의 내국인·외국인 방문객 수 표예요.",
+   "area": "도표 이해",
+   "why": "2019년 창경궁의 내국인 방문객은 외국인의 10배를 넘지 않으므로 ⑤가 표와 맞지 않아요.",
+   "wrong": [
+    "① 덕수궁 합계가 더 커 맞아요.",
+    "② 창경궁은 줄고 덕수궁은 늘어 맞아요.",
+    "③ 두 궁 모두 두 해 내국인이 더 많아 맞아요.",
+    "④ 767은 858보다 작아 절반 미만이라 맞아요."
+   ],
+   "key": [
+    "Changgyeonggung",
+    "Deoksugung",
+    "10 times"
+   ],
+   "summary": "874는 94의 10배가 안 돼요.",
+   "status": "ok",
+   "steps": [
+    "① 2년 합계는 덕수궁 3,627천 명이 창경궁 3,029천 명보다 많아 맞아요.",
+    "④ 2018년 덕수궁 내국인 767은 창경궁 내국인 1,716의 절반(858)보다 적어 맞아요.",
+    "⑤ 2019년 창경궁 내국인 874는 외국인 94의 10배(940)에 못 미쳐요."
+   ]
+  },
+  {
+   "n": 26,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "안과 의사 Patricia Bath의 생애를 소개하는 글이에요.",
+   "area": "내용 불일치",
+   "why": "AiPB는 '공동(co-founded)' 설립했으므로 '단독으로 설립했다'는 ④가 틀려요.",
+   "wrong": [
+    "① raised in the Harlem area와 일치해요.",
+    "② graduated … in 1968과 일치해요.",
+    "③ taught students in medical schools와 일치해요.",
+    "⑤ receive a patent for a medical device와 일치해요."
+   ],
+   "key": [
+    "co-founded",
+    "ophthalmology",
+    "patent"
+   ],
+   "summary": "AiPB는 공동 설립했어요.",
+   "status": "ok",
+   "steps": [
+    "뉴욕 Harlem에서 자랐고 1968년 Howard 의대를 졸업했어요.",
+    "의대에서 학생들을 가르치고 다른 의사들을 훈련했어요.",
+    "In 1976, she co-founded the AiPB 이고, 의료 장비 특허를 받은 첫 흑인 여성 의사가 됐어요."
+   ]
+  },
+  {
+   "n": 27,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "도움이 필요한 사람들을 위한 걷기 대회 안내문이에요.",
+   "area": "안내문 불일치",
+   "why": "취소 시 환불이 없다고 했으므로 ⑤가 틀려요.",
+   "wrong": [
+    "① Start Time: 9:00 a.m.과 일치해요.",
+    "② All registration fees will be donated와 일치해요.",
+    "③ Course B: 5 km (for ages 15 and older)와 일치해요.",
+    "④ Each participant who completes the course will receive a T-shirt와 일치해요."
+   ],
+   "key": [
+    "No refund",
+    "donated",
+    "T-shirt"
+   ],
+   "summary": "취소해도 환불되지 않아요.",
+   "status": "ok",
+   "steps": [
+    "9월 25일 토요일 오전 9시에 시작해요.",
+    "등록비 10달러는 모두 지역 자선 단체에 기부돼요.",
+    "B 코스는 15세 이상, 완주자는 티셔츠를 받고, No refund will be made for cancellations 라고 해요."
+   ]
+  },
+  {
+   "n": 28,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "South 고등학교 2011년 졸업생 동창회 안내문이에요.",
+   "area": "안내문 일치",
+   "why": "The champion will receive two movie tickets 이므로 ③이 일치해요.",
+   "wrong": [
+    "① 오후 11시가 아니라 10시까지예요.",
+    "② 환불은 10월 31일까지만 가능해요.",
+    "④ 빨간 재킷을 입으라는 복장 규정이 있어요.",
+    "⑤ 친구는 세 명까지 초대할 수 있어요."
+   ],
+   "key": [
+    "two movie tickets",
+    "Refunds",
+    "up to three friends"
+   ],
+   "summary": "퀴즈 챔피언은 영화 티켓 두 장을 받아요.",
+   "status": "ok",
+   "steps": [
+    "11월 6일 오후 7~10시, Bay Street 공원에서 열려요.",
+    "10월 15일까지 예약하면 30달러, 환불은 10월 31일까지만 가능해요.",
+    "퀴즈 쇼 챔피언은 영화 티켓 두 장을 받고, 빨간 재킷 복장 규정이 있으며 친구는 세 명까지 초대할 수 있어요."
+   ]
+  },
+  {
+   "n": 29,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "심해 생물이 높은 수압·추위·먹이 부족에 적응한 방식을 설명하는 글에서 어법상 틀린 곳을 찾는 문제예요.",
+   "area": "어법",
+   "why": "분사구를 걷어 내면 Some predators … has excellent visual capabilities 가 되는데 복수 주어라 have가 맞아요. 그래서 ⑤가 틀렸어요.",
+   "wrong": [
+    "① 의미상 주어 some이 있는 분사구문이라 맞아요.",
+    "② allow 목적어 to부정사 구문이라 맞아요.",
+    "③ 선행사 the sparse food를 꾸미는 that이라 맞아요.",
+    "④ 단수 명사 prey를 받는 it이라 맞아요."
+   ],
+   "key": [
+    "수 일치",
+    "분사구문",
+    "allow to"
+   ],
+   "summary": "복수 주어 predators라 have여야 해요.",
+   "status": "ok",
+   "steps": [
+    "① some consisting almost entirely of water 는 의미상 주어가 있는 분사구문이라 맞아요.",
+    "② allow + 목적어 + to부정사라 to survive가 맞고, ③ the sparse food를 꾸미는 관계대명사 that이 맞아요.",
+    "④ it은 단수 prey를 가리켜 맞아요.",
+    "⑤ 주어 Some predators(복수)이고 hunting ~ ocean은 수식어구라 has가 아니라 have여야 해요."
+   ]
+  },
+  {
+   "n": 30,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "소수의 재배 작물에만 의존하면 위험하므로 생물 다양성을 허용해야 한다는 글이에요.",
+   "area": "어휘",
+   "why": "단일 재배(monocultures)는 이 글에서 위험 요소이므로 benefits(이점)가 아니라 risks·dangers가 와야 해요. 그래서 ③이 적절하지 않아요.",
+   "wrong": [
+    "① 작물이 망하면 기아에 '취약하다'는 뜻이라 적절해요.",
+    "② 감자와 우유에 '주로' 의존했다는 뜻이라 적절해요.",
+    "④ 다양한 씨앗을 심으면 식물의 존속을 '보장할' 수 있다는 뜻이라 적절해요.",
+    "⑤ 자연과 인간의 통제 욕구 사이 '균형'이라 적절해요."
+   ],
+   "key": [
+    "monocultures",
+    "biodiversity",
+    "risks"
+   ],
+   "summary": "단일 재배의 위험을 인식해야 하니 benefits가 틀려요.",
+   "status": "ok",
+   "steps": [
+    "소수 품종에만 의존하면 수확이 망쳤을 때 기아에 '취약해진다'고 해요.",
+    "아일랜드 감자 기근은 '주로' 감자와 우유에 의존해서 생겼어요.",
+    "생물 다양성을 허용해야 한다는 흐름이니, 단일 재배가 가져올 수 있는 '위험'을 인식해야 해요."
+   ]
+  },
+  {
+   "n": 31,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "사람은 절대량이 아니라 다른 선택지와 비교해 판단한다는 '상대성'을 햄버거 크기 예로 설명하는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "대안과의 비교로 판단한다는 것은 상대성(Relativity)이므로 ②예요.",
+   "wrong": [
+    "① 독창성과 관계없어요.",
+    "③ 시각화가 아니에요.",
+    "④ 모방은 언급되지 않아요.",
+    "⑤ 망각과 무관해요."
+   ],
+   "key": [
+    "comparison",
+    "alternatives",
+    "middle one"
+   ],
+   "summary": "우리는 상대적으로 판단해요.",
+   "status": "ok",
+   "steps": [
+    "빈칸의 원리는 삶의 여러 영역에서 마음의 일반적 작동 방식이라고 해요.",
+    "우리는 실제로 먹는 양이 아니라 대안과의 비교로 얼마나 먹을지 정한다고 해요.",
+    "8·10·12온스 중엔 10온스를, 10·12·14온스 중엔 12온스를 골라 똑같이 만족한다고 해요."
+   ]
+  },
+  {
+   "n": 32,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "철학적 활동은 자신이 모른다는 것을 아는 데서 시작한다는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "모른다는 것을 인식하는 '무지의 인식'이 철학 활동의 바탕이므로 ①이에요.",
+   "wrong": [
+    "② 자기 확신 강조는 오히려 방해가 된다고 했어요.",
+    "③ 기존 가치에 순응하는 이야기가 아니에요.",
+    "④ 고대 사상가의 업적은 다루지 않아요.",
+    "⑤ 자연 현상 이해가 아니에요."
+   ],
+   "key": [
+    "what one does not know",
+    "too sure",
+    "dialogue"
+   ],
+   "summary": "철학은 무지를 인식하는 데서 시작해요.",
+   "status": "ok",
+   "steps": [
+    "철학자는 답을 못 찾더라도 더 나은 답을 찾으려 하고, 너무 확신하면 더 나은 가능성을 막는다는 걸 알아요.",
+    "철학적 대화의 참여자들은 자신이 모르는 것이 있음을 알고 있어요.",
+    "awareness of what one does not know can be a good way to acquire knowledge 라고 해요."
+   ]
+  },
+  {
+   "n": 33,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "진정한 행복의 기억은 변연계에 저장되어 다시 행복을 경험할 때 더 깊은 기쁨으로 되살아난다는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "우리의 영적 유전자가 기쁨으로 이끄는 생물학적 '보물 지도' 역할을 한다는 ①이 알맞아요.",
+   "wrong": [
+    "② 오래가는 우정의 열쇠가 아니에요.",
+    "③ 독특한 성격을 비추는 거울이 아니에요.",
+    "④ 타인과의 소통 촉진자가 아니에요.",
+    "⑤ 즐거운 어린 시절 회상을 막는 장벽이 아니에요."
+   ],
+   "key": [
+    "limbic system",
+    "archives",
+    "deeper joy"
+   ],
+   "summary": "영적 유전자는 기쁨으로 가는 지도예요.",
+   "status": "ok",
+   "steps": [
+    "가장 강한 감정 경험은 기쁨·영감·사랑을 주는 것이라고 해요.",
+    "아픈 아이가 낫기 시작할 때의 기쁨처럼 고통과 대비되면 행복이 더 강해져요.",
+    "이런 경험은 변연계의 '화학적 기록 보관소'에 저장되고, 진정한 행복을 느낄 때마다 더 깊은 기쁨으로 활성화돼요."
+   ]
+  },
+  {
+   "n": 34,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "기름진 음식을 갈망하는 것은 먹을 것이 귀했던 시절에 형성된 몸의 생존 전략일 수 있다는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "'건강에 나쁜' 음식을 갈망하는 건 사실 필요한 영양을 확보해 건강을 지키려는 몸의 시도일 수 있다는 ①이에요.",
+   "wrong": [
+    "② 생태계 피해는 언급되지 않아요.",
+    "③ 식욕을 줄이는 게 아니라 늘려요.",
+    "④ 현대 생활 방식의 결과가 아니라 오래된 본능이에요.",
+    "⑤ 신선한 음식 선호와 관련 없어요."
+   ],
+   "key": [
+    "comfort foods",
+    "scarce",
+    "caveman mentality"
+   ],
+   "summary": "갈망은 몸이 건강을 지키려는 시도예요.",
+   "status": "ok",
+   "steps": [
+    "기름진 음식은 옥시토신을 분비시켜 마음을 편하게 해요.",
+    "수천 년 동안 음식·소금·탄수화물·지방은 구하기 어려웠고 많이 얻을수록 좋았어요.",
+    "오늘날 음식이 넘쳐도 '원시인 사고방식'이 남아 많이 먹으려 한다고 해요."
+   ]
+  },
+  {
+   "n": 35,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "정신 건강 돌봄에서 간호사가 여러 전문가와 환자 사이 의사소통의 중심 역할을 한다는 글이에요.",
+   "area": "무관한 문장",
+   "why": "③은 전문가들이 법적으로 환자 사생활을 보호해야 해 말하지 못할 수 있다는 내용으로, 간호사의 중재 역할이라는 흐름과 관계가 없어요.",
+   "wrong": [
+    "① 간호사의 중요성을 말해 흐름에 맞아요.",
+    "② 중재 역할을 말해 흐름에 맞아요.",
+    "④ This involves로 중재 역할을 구체화해 흐름에 맞아요.",
+    "⑤ 그 일의 어려움을 말해 흐름에 맞아요."
+   ],
+   "key": [
+    "nurses",
+    "mediating role",
+    "interdisciplinary"
+   ],
+   "summary": "사생활 보호 문장은 흐름에서 벗어나요.",
+   "status": "ok",
+   "steps": [
+    "①은 그래서 간호사가 학제 간 의사소통에서 중요한 역할을 한다고 해요.",
+    "②는 전문가 집단과 환자·보호자 사이의 중재 역할을 한다고 해요.",
+    "④⑤는 그 역할이 서로 다른 이해를 가진 사람들에게 맞게 소통을 '번역'하는 섬세한 일이라고 해요."
+   ]
+  },
+  {
+   "n": 36,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "민족 정신(ethos)은 혼자 만들 수 없고, 외부 영향으로부터 어느 정도 단절되어야 유지된다는 글이에요.",
+   "area": "글의 순서",
+   "why": "ethos의 형성과 이누이트(B) → 유지 비결(A) → 대조 사례(C) 순서라 (B)-(A)-(C)예요.",
+   "wrong": [
+    "① (A)의 They가 가리킬 이누이트가 앞에 없어요.",
+    "③ (C)가 (A)보다 먼저 오면 비결 설명 전에 대조가 나와요.",
+    "④ (C)로 시작하면 similar size의 기준이 없어요.",
+    "⑤ (C)로 시작해 어색해요."
+   ],
+   "key": [
+    "ethos",
+    "insulation",
+    "Inuit"
+   ],
+   "summary": "형성과 이누이트(B) → 비결(A) → 대조(C).",
+   "status": "ok",
+   "steps": [
+    "(B)의 Rather는 주어진 글의 '혼자서는 만들 수 없다'를 받아 많은 사람의 상호작용에서 나온다고 하고, 캐나다 이누이트를 예로 들어요.",
+    "(A)의 They manage this feat 는 (B)의 이누이트가 ethos를 유지하는 비결(교역과 지리적 고립)을 설명해요.",
+    "(C)는 비슷한 규모라도 토론토 도심에서는 외부 영향 때문에 유지되지 않는다고 대조해요."
+   ]
+  },
+  {
+   "n": 37,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "작은 동물일수록 열을 빨리 만들어야 해서 생활 방식이 다르지만, 평생 심장 박동 수는 거의 같다는 글이에요.",
+   "area": "글의 순서",
+   "why": "생활 방식 차이(B) → 인간과의 대조와 새 화제(C) → 심장 박동 수 설명(A) 순서라 (B)-(C)-(A)예요.",
+   "wrong": [
+    "① (A)로 시작하면 heart rates의 차이가 소개되지 않았어요.",
+    "② (A)가 (C)보다 먼저 오면 박동 수 화제가 꺼내지기 전이에요.",
+    "④ (C)의 by contrast가 대조할 쥐 이야기가 앞에 없어요.",
+    "⑤ (C)로 시작해 어색해요."
+   ],
+   "key": [
+    "surface area",
+    "heartbeats",
+    "by contrast"
+   ],
+   "summary": "생활 방식(B) → 대조와 화제(C) → 박동 수(A).",
+   "status": "ok",
+   "steps": [
+    "(B)의 They must therefore 는 주어진 글의 '작은 동물이 열을 더 빨리 만들어야 한다'의 결과로, 동물별 심장 박동 수와 쥐의 식사량을 말해요.",
+    "(C)는 by contrast로 인간은 몸무게의 2%만 먹으면 된다고 대조하고, 평생 심장 박동 수는 이상하게 비슷하다고 화제를 꺼내요.",
+    "(A)는 거의 모든 포유류가 약 8억 번의 박동을 갖지만 인간은 예외라고 해요."
+   ]
+  },
+  {
+   "n": 38,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "아동 문학은 문화적으로 중요하지만 유일한 사회화 수단은 아니며, 텔레비전과 상호작용한다는 글이에요.",
+   "area": "문장 삽입",
+   "why": "유일한 사회화 수단이 아님 → 예: 책보다 TV 영향이 큼 → 그러나 두 매체 간 상호작용이 있음 흐름이라 ③이에요.",
+   "wrong": [
+    "① ① 뒤는 아동 문학이 사회를 반영한다는 내용이에요.",
+    "② ② 뒤 '문학이 유일한 수단은 아니다'가 먼저 나와야 for example이 맞아요.",
+    "④ ④ 앞에 the two media가 나오므로 그 전에 들어가야 해요.",
+    "⑤ ⑤는 상호작용의 예시 사이라 맞지 않아요."
+   ],
+   "key": [
+    "socialising agent",
+    "television",
+    "the two media"
+   ],
+   "summary": "유일한 수단 아님 뒤, 두 매체 앞에 들어가요.",
+   "status": "ok",
+   "steps": [
+    "③ 앞은 문학이 매체 중에서도 유일한 사회화 수단이 아니라고 해요.",
+    "주어진 문장은 예컨대 오늘날 책의 영향력이 텔레비전에 크게 가려진다고 주장할 수 있다고 해요.",
+    "③ 뒤 There is, however, … interaction between the two media 의 the two media가 주어진 문장의 책과 텔레비전이에요."
+   ]
+  },
+  {
+   "n": 39,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "우주 쓰레기 문제를 해결하는 방법들과 그 한계를 다룬 글이에요.",
+   "area": "문장 삽입",
+   "why": "큰 위성에만 유효 → 작은 파편은 주울 방법이 없음 → 그것들은 자연히 대기권에 들어오길 기다려야 함 흐름이라 ⑤예요.",
+   "wrong": [
+    "① ① 뒤는 해결책 소개의 시작이에요.",
+    "② ② 뒤는 해결책의 내용이 이어져요.",
+    "③ ③ 뒤는 위성을 잡는 방법이 이어져요.",
+    "④ ④ 뒤 However 문장이 먼저 나와야 작은 파편 이야기가 이어져요."
+   ],
+   "key": [
+    "debris",
+    "only useful for large satellites",
+    "naturally re-enter"
+   ],
+   "summary": "큰 위성 한계 뒤, 기다려야 한다 앞에 들어가요.",
+   "status": "ok",
+   "steps": [
+    "②③ 주변에서 죽은 위성을 대기권으로 끌어내려 태우는 방법을 소개해요.",
+    "④ 뒤에 However, these methods are only useful for large satellites 라고 한계를 말해요.",
+    "⑤ 뒤 We just have to wait for them to naturally re-enter 의 them이 주어진 문장의 smaller pieces of debris를 가리켜요."
+   ]
+  },
+  {
+   "n": 40,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "리듬감 있는 음악을 들으면 사람들이 박자에 행동을 맞춰 더 협력하게 된다는 연구 글이에요.",
+   "area": "요약문 완성",
+   "why": "직장 음악의 박자가 공유된 리듬(shared rhythm)을 만들어 직원들을 협력적으로(cooperative) 만든다는 ②예요.",
+   "wrong": [
+    "① 불편해지거나 경쟁적 분위기가 아니에요.",
+    "③ (A) 산만해진다는 건 반대예요.",
+    "④ (B) 경쟁적 분위기가 아니에요.",
+    "⑤ 무관심이나 방해 패턴이 아니에요."
+   ],
+   "key": [
+    "rhythmic music",
+    "cooperate",
+    "one tempo"
+   ],
+   "summary": "공유된 리듬이 협력을 높여요.",
+   "status": "ok",
+   "steps": [
+    "리듬감 있는 음악을 들은 참가자는 나이·성별과 관계없이 더 협력하려 했어요.",
+    "음악을 좋아하든 아니든 이 효과가 나타났어요.",
+    "일정한 박자에 행동을 맞추게 되어 모두 하나의 템포를 따르니 팀워크가 좋아진다고 해요."
+   ]
+  },
+  {
+   "n": 41,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "이메일도 서버 운영에 많은 에너지를 쓰므로, 환경을 생각해 이메일을 써야 한다는 글이에요.",
+   "area": "장문 제목",
+   "why": "이메일을 친환경적으로 쓰면 지구를 지킬 수 있다는 내용이라 ②가 제목이에요.",
+   "wrong": [
+    "① 재활용이 주제가 아니에요.",
+    "③ 전통 편지를 강조하는 글이 아니에요.",
+    "④ 서버가 기록 보관소라는 내용이 아니에요.",
+    "⑤ 대체 에너지를 찾는 기술자 이야기가 아니에요."
+   ],
+   "key": [
+    "email",
+    "server farms",
+    "CO2 emissions"
+   ],
+   "summary": "이메일을 친환경적으로 써요.",
+   "status": "ok",
+   "steps": [
+    "이메일은 종이·우표가 필요 없어 자원을 아끼는 것 같다고 해요.",
+    "하지만 모든 이메일은 서버에 저장되고 거대한 서버 농장이 엄청난 에너지와 냉각수를 써요.",
+    "몇 가지 신중한 변화로 불필요한 CO2 배출을 줄일 수 있다고 해요."
+   ]
+  },
+  {
+   "n": 42,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "같은 글에서 문맥상 쓰임이 적절하지 않은 낱말을 찾는 문제예요.",
+   "area": "장문 어휘",
+   "why": "서버 농장이 24시간 많은 물과 냉방을 쓴다는 흐름이므로 minimum(최소한의)이 아니라 enormous(막대한) 양의 에너지를 소비해야 해요. 그래서 ③이 틀려요.",
+   "wrong": [
+    "① save resources는 문맥에 맞아요.",
+    "② overlook은 문맥에 맞아요.",
+    "④ more servers는 문맥에 맞아요.",
+    "⑤ unnecessary는 문맥에 맞아요."
+   ],
+   "key": [
+    "server farms",
+    "24 hours a day",
+    "enormous"
+   ],
+   "summary": "서버는 막대한 에너지를 쓰니 minimum이 틀려요.",
+   "status": "ok",
+   "steps": [
+    "(a) 디지털 메시지는 자원을 '절약하는' 것처럼 보이고, (b) 보이지 않는 에너지 사용을 '간과하기' 쉽다는 맞아요.",
+    "(c) 서버는 24시간 돌아가고 엄청난 냉각수가 필요하니 '막대한' 에너지를 소비해야 해요.",
+    "(d) 메시지가 많을수록 '더 많은' 서버, (e) '불필요한' 배출은 맞아요."
+   ]
+  },
+  {
+   "n": 43,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "무용 교사에게 거절당했던 Melanie가 결국 세계적인 발레리나가 되는 이야기예요.",
+   "area": "장문 순서",
+   "why": "레슨 결심(A) → 거절(D) → 교사가 되어 다시 춤(B) → 발견되어 발레리나가 됨(C) 순서라 (D)-(B)-(C)예요.",
+   "wrong": [
+    "① (B)의 Disappointed가 실망할 일(D)보다 먼저 나와요.",
+    "② (C)의 Just then이 (B)보다 먼저 나와요.",
+    "③ (C)가 (D)보다 앞서면 순서가 어긋나요.",
+    "⑤ (C)가 (B)보다 먼저 오면 발레실 장면이 빠져요."
+   ],
+   "key": [
+    "The following day",
+    "Disappointed",
+    "Just then"
+   ],
+   "summary": "거절(D) → 다시 춤(B) → 발견(C).",
+   "status": "ok",
+   "steps": [
+    "(A)는 엄마가 춤추는 Melanie를 보고 정식 레슨을 받게 하겠다는 장면이에요.",
+    "(D)는 다음 날 댄스 학원에 갔지만 Mr. Edler가 평범하다며 거절하는 장면이에요.",
+    "(B)는 상처받고 춤을 그만둔 Melanie가 교사가 되어 발레실에서 다시 춤추는 장면, (C)는 발레 강사가 그 실력에 놀라 훈련 센터로 데려가는 장면이에요."
+   ]
+  },
+  {
+   "n": 44,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "(a)~(e)가 가리키는 사람을 구분하는 문제예요.",
+   "area": "지칭 추론",
+   "why": "(d)만 발레 강사이고 나머지는 모두 Melanie이므로 ④예요.",
+   "wrong": [
+    "① (a)는 Melanie예요.",
+    "② (b)는 Melanie예요.",
+    "③ (c)는 Melanie예요.",
+    "⑤ (e)는 Melanie예요."
+   ],
+   "key": [
+    "Melanie",
+    "ballet instructor",
+    "accompany her"
+   ],
+   "summary": "(d)만 발레 강사예요.",
+   "status": "ok",
+   "steps": [
+    "(a) 엄마가 레슨을 받게 해 주려는 her는 Melanie예요.",
+    "(b) 공부를 마치고 교사가 된 She, (c) 춤에 빠진 she는 Melanie예요.",
+    "(d) 강사가 Melanie에게 함께 가자고 한 her는 발레 강사이고, (e) 오디션에서 기뻐한 She는 Melanie예요."
+   ]
+  },
+  {
+   "n": 45,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "Melanie 이야기의 세부 내용을 확인하는 문제예요.",
+   "area": "장문 내용 불일치",
+   "why": "Mr. Edler는 Melanie의 춤에 관심이 없고 다른 일로 바빴으므로 ⑤가 틀려요.",
+   "wrong": [
+    "① flawless steps and enthusiasm of a ballerina와 일치해요.",
+    "② She taught the students some steps와 일치해요.",
+    "③ world-renowned ballet dancer와 일치해요.",
+    "④ accompanied her mother to a local dance institute와 일치해요."
+   ],
+   "key": [
+    "wasn't interested",
+    "audition",
+    "world-renowned"
+   ],
+   "summary": "Mr. Edler는 관심이 없었어요.",
+   "status": "ok",
+   "steps": [
+    "(A)에서 엄마는 Melanie가 발레리나처럼 열정적으로 춤추는 걸 봤어요.",
+    "(B)에서 Melanie는 학생들에게 스텝을 가르쳤고, (C)에서 지금은 세계적으로 유명한 발레 댄서예요.",
+    "(D)에서 엄마와 학원에 갔지만 he wasn't interested in her dance 라고 해요."
+   ]
+  }
+ ]
+}

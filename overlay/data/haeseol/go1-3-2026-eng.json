@@ -1,0 +1,946 @@
+{
+ "exam": "go1-3",
+ "year": "2026",
+ "subj": "eng",
+ "name": "2026년 고1 3월 모의고사 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 28,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 4,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 7,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "탁구 센터 관리자가 수리 중 전기 문제가 발견되어 재개장이 늦어진다고 알리는 편지예요.",
+   "area": "글의 목적",
+   "why": "재개장 일정이 연기되었음을 알리는 편지이므로 ②가 목적이에요.",
+   "wrong": [
+    "① 물품 기부 요청은 없어요.",
+    "③ 센터 이전 소식이 아니에요.",
+    "④ 강습 프로그램 홍보가 아니에요.",
+    "⑤ 강습비 인상 공지가 아니에요."
+   ],
+   "key": [
+    "reopening",
+    "delayed",
+    "electrical issues"
+   ],
+   "summary": "재개장 일정 연기를 알려요.",
+   "status": "ok",
+   "steps": [
+    "수리 중 예상치 못한 전기 문제로 작업이 길어졌다고 해요.",
+    "'We regret to inform you that the center's reopening must be delayed'가 핵심이에요.",
+    "4월 1일에서 5월 1일로 재개장일이 바뀌었다고 안내해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "처음 간 축제에서 신나 하던 네 살 Cassie가 거대한 풍선을 보고 겁먹는 이야기예요.",
+   "area": "심경 변화",
+   "why": "즐겁게 들떠 있다가 큰 풍선에 겁먹었으므로 excited → scared예요.",
+   "wrong": [
+    "② 부러움은 없어요.",
+    "③ 짜증이 아니라 두려움이에요.",
+    "④ 자랑스러움·창피함은 아니에요.",
+    "⑤ 실망이 아니라 무서움이에요."
+   ],
+   "key": [
+    "carnival",
+    "balloons",
+    "fear"
+   ],
+   "summary": "신남 → 두려움, Cassie의 첫 축제예요.",
+   "status": "ok",
+   "steps": [
+    "'made her jump with joy', 'she cheered'에서 신난 마음을 읽어요.",
+    "퍼레이드의 거대한 풍선이 괴물처럼 다가와요.",
+    "'Her heart began to beat fast from fear', 엄마 뒤로 숨는 모습에서 두려움을 확인해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "청중에게 영향을 주려면 개인적인 이야기를 나눠 유대감을 만들라는 글이에요.",
+   "area": "필자의 주장",
+   "why": "화자 자신의 이야기로 청중과 유대감을 형성하라는 주장이므로 ②예요.",
+   "wrong": [
+    "① 전문성 강조는 없어요.",
+    "③ 통계 자료 제시는 반대 방향이에요.",
+    "④ 감정 표현을 자제하라는 것은 반대예요.",
+    "⑤ 상세한 정보 설명은 아니에요."
+   ],
+   "key": [
+    "personal story",
+    "bond",
+    "audience"
+   ],
+   "summary": "자기 이야기로 청중과 유대감을 만들어라.",
+   "status": "ok",
+   "steps": [
+    "첫 문장 '개인적 이야기나 일화로 마음을 여는 것보다 청중을 움직이는 더 좋은 방법은 없다'가 주장이에요.",
+    "긴 가족 이야기가 아니라 핵심적 경험, 감정, 자기 비하 농담이면 된다고 해요.",
+    "사람들은 논거가 아니라 '당신'과 유대감을 맺는다고 해요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "지금 세대의 결정이 미래 세대에 영향을 주므로 좋은 조상이 되어야 한다는 글이에요.",
+   "area": "밑줄 의미 추론",
+   "why": "후손의 그늘을 훔친다는 것은 미래 세대가 누릴 자격이 있는 것을 가져간다는 의미이므로 ⑤예요.",
+   "wrong": [
+    "① 조상의 혜택을 무시하는 것과 달라요.",
+    "② 환경 문제 제거는 오히려 좋은 행동이에요.",
+    "③ 아이들을 탓하는 것은 무관해요.",
+    "④ 미래 세대를 위해 자원을 돌보는 것은 그 반대 행동이에요."
+   ],
+   "key": [
+    "ancestors",
+    "descendants",
+    "seven generation"
+   ],
+   "summary": "미래 세대 몫을 빼앗기.",
+   "status": "ok",
+   "steps": [
+    "오늘의 결정이 먼 미래에 영향을 미쳐 좋은 조상이 될 책임이 있다고 해요.",
+    "이로쿼이족의 '일곱 세대 관리' 원칙을 소개해요.",
+    "조상이 심은 정원을 즐기면서 후손의 그늘을 훔치면 안 된다는 것은 후손이 누려야 할 것을 빼앗지 말라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "신경 가소성 덕분에 식성은 평생 바뀔 수 있으며 반복 노출과 변화 의지가 핵심이라는 글이에요.",
+   "area": "글의 요지",
+   "why": "반복 경험과 변화 의지로 식성을 바꿀 수 있다는 것이 요지이므로 ⑤예요.",
+   "wrong": [
+    "① 나이 들어도 유연하다고 했어요.",
+    "② 어릴 때 식습관이 평생을 좌우한다는 것은 반대예요.",
+    "③ 유전 영향이 크다는 것은 반대 방향이에요.",
+    "④ 뇌 구조 발달 촉진은 말하지 않아요."
+   ],
+   "key": [
+    "neuroplasticity",
+    "taste preferences",
+    "repeated exposure"
+   ],
+   "summary": "식성은 반복과 의지로 바뀌어요.",
+   "status": "ok",
+   "steps": [
+    "어릴 때 형성된 식습관에도 불구하고 'taste preferences can be changed throughout our lives'라고 해요.",
+    "나이가 들어도 식습관은 생각보다 유연하다고 해요.",
+    "통곡물로 바꾼 사람의 예 뒤 'Repeated exposure — and a willingness to change — is the key'로 정리해요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "또래를 따르는 동조 경향이 14세에 최고였다가 이후 줄어든다는 연구를 다룬 글이에요.",
+   "area": "글의 주제",
+   "why": "나이에 따라 또래를 따르는 경향이 변한다는 것이 주제이므로 ③이에요.",
+   "wrong": [
+    "① 사회적 영향의 부정적 효과가 초점이 아니에요.",
+    "② 집단 의사결정 요인이 아니에요.",
+    "④ 개인 선택과 집단 결정의 차이가 아니에요.",
+    "⑤ 또래 압력 극복 방법은 없어요."
+   ],
+   "key": [
+    "conformity",
+    "peer group",
+    "age 14"
+   ],
+   "summary": "나이에 따른 동조 경향 변화예요.",
+   "status": "ok",
+   "steps": [
+    "동조는 모든 연령에 고르게 퍼져 있지 않다고 해요.",
+    "14세쯤 최고에 이르고 16~17세엔 집단에 반대할 수 있게 된다고 해요.",
+    "'the influence of the peer group is not the same across all ages'가 핵심이에요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "즐거운 습관과 해야 할 습관을 묶는 '유혹 묶기'로 새 행동을 이끈다는 글이에요.",
+   "area": "글의 제목",
+   "why": "즐거움을 노력과 묶어 새로운 행동을 이끄는 내용이므로 ⑤가 제목이에요.",
+   "wrong": [
+    "① 생각 말고 헬스장 가라는 내용이 아니에요.",
+    "② 운동 중 음악 듣지 말라는 것은 반대예요.",
+    "③ 헬스케어 사업 이야기가 아니에요.",
+    "④ 취미를 포기하라는 것은 반대예요."
+   ],
+   "key": [
+    "temptation bundling",
+    "habit",
+    "gym"
+   ],
+   "summary": "즐거움과 노력을 묶어 새 행동으로.",
+   "status": "ok",
+   "steps": [
+    "습관을 깨기보다 다른 습관에 붙이는 temptation bundling을 소개해요.",
+    "헬스장에서만 오디오북을 들을 수 있게 하자 헬스장 방문이 51% 늘었어요.",
+    "실험 후에도 3분의 2가 돈을 내고 그 방식을 유지했어요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "2023년 재택근무의 주요 이점 조사 그래프예요.",
+   "area": "도표 이해",
+   "why": "'Individual Quiet Time'(35.27%)은 'Spending More Time with Family and Friends'(28.55%)보다 높으므로 ④가 틀려요.",
+   "wrong": [
+    "① 59.65%로 60% 바로 아래예요.",
+    "② 2위·3위가 맞아요.",
+    "③ 38%로 30%를 넘어요.",
+    "⑤ 약 50%p 차이가 맞아요."
+   ],
+   "key": [
+    "Individual Quiet Time",
+    "35.27",
+    "28.55"
+   ],
+   "summary": "조용한 시간 35.27% > 가족 28.55%.",
+   "status": "ok",
+   "steps": [
+    "① 통근 없음 59.65%로 60% 바로 아래 — 일치해요.",
+    "② 비용 절약 43.84% 2위, 근무 시간 유연성 41.93% 3위 — 일치해요. ③ 출근 준비 시간 감소 38% — 일치해요.",
+    "④ 개인 조용한 시간 35.27%가 가족·친구 시간 28.55%보다 높아요 — 불일치예요.",
+    "⑤ 회의 감소 9.62%와 통근 없음 59.65%의 차이는 약 50%p — 일치해요."
+   ]
+  },
+  {
+   "n": 26,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "오른손을 쓸 수 없게 된 뒤에도 연주를 이어 간 피아니스트 Gary Graffman의 생애예요.",
+   "area": "내용 불일치",
+   "why": "오른손을 못 쓰게 되었지만 피아노를 포기하지 않고 왼손 작품에 집중했으므로 ③이 틀려요.",
+   "wrong": [
+    "① 세 살에 시작했어요.",
+    "② 1949년 수상과 일치해요.",
+    "④ 1980년 Curtis로 돌아갔어요.",
+    "⑤ Lang Lang 등을 가르쳤어요."
+   ],
+   "key": [
+    "right hand",
+    "never gave up",
+    "left hand"
+   ],
+   "summary": "오른손을 못 써도 연주를 포기하지 않았어요.",
+   "status": "ok",
+   "steps": [
+    "세 살에 피아노를 시작했고 1949년 Leventritt Award를 받았어요.",
+    "'lost control of the fingers on his right hand, but he never gave up playing the piano'를 확인해요.",
+    "1980년 Curtis로 돌아가 Lang Lang 등을 가르쳤어요."
+   ]
+  },
+  {
+   "n": 27,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "시 공영 주차장 Green Parking Pass 안내문이에요.",
+   "area": "안내문 불일치",
+   "why": "공영 주차장 사무소에서도 구매할 수 있으므로 '구매할 수 없다'는 ④가 틀려요.",
+   "wrong": [
+    "① 모든 공영 주차장에서 사용 가능해요.",
+    "② Basic 9 a.m.~6 p.m.과 일치해요.",
+    "③ Premium 120달러와 일치해요.",
+    "⑤ 1인당 1개만 살 수 있어요."
+   ],
+   "key": [
+    "parking pass",
+    "purchase",
+    "public parking offices"
+   ],
+   "summary": "주차장 사무소에서도 살 수 있어요.",
+   "status": "ok",
+   "steps": [
+    "시의 모든 공영 주차장에서 쓸 수 있어요.",
+    "Basic은 오전 9시~오후 6시, Premium은 120달러예요.",
+    "'The pass can be purchased online or at the city public parking offices'를 확인해요."
+   ]
+  },
+  {
+   "n": 28,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "1주일 온라인 영화 캠프 안내문이에요.",
+   "area": "안내문 일치",
+   "why": "신청 방법이 이메일 보내기이므로 ⑤가 일치해요.",
+   "wrong": [
+    "① 13세가 아니라 14세부터예요.",
+    "② 주말은 오후 1시에 시작해요.",
+    "③ 요금은 200달러예요.",
+    "④ 5분 미만 영화를 완성해요."
+   ],
+   "key": [
+    "film camp",
+    "apply",
+    "e-mail"
+   ],
+   "summary": "이메일로 신청 — ⑤.",
+   "status": "ok",
+   "steps": [
+    "대상은 14~17세, 주말은 오후 1~9시예요.",
+    "요금은 1인당 200달러, 영화는 5분 미만이에요.",
+    "'How to apply: Send us an e-mail'을 확인해요."
+   ]
+  },
+  {
+   "n": 29,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "개념 모델은 정확하지 않아도 유용하면 되고, 컴퓨터 폴더·아이콘이 그 예라는 글이에요.",
+   "area": "어법",
+   "why": "주어가 복수(files, folders, and icons)이므로 단수 동사 helps는 틀려요.",
+   "wrong": [
+    "① complete와 병렬인 형용사 보어 accurate로 맞아요.",
+    "③ conceptualizations를 꾸미는 과거분사 designed로 맞아요.",
+    "④ 장소를 나타내는 관계부사 where의 명사절로 맞아요.",
+    "⑤ machines를 꾸미는 주격 관계대명사 that으로 맞아요."
+   ],
+   "key": [
+    "주어-동사 수 일치",
+    "복수 주어",
+    "help"
+   ],
+   "summary": "복수 주어 → helps를 help로.",
+   "status": "ok",
+   "steps": [
+    "② 문장의 주어는 'The files, folders, and icons'로 복수예요.",
+    "'you see displayed on a computer screen'은 주어를 꾸미는 관계절이에요.",
+    "복수 주어에 맞게 helps를 help로 고쳐야 해요."
+   ]
+  },
+  {
+   "n": 30,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "개발도상국에선 걷기가 피할 수 없는 부담이지만 선진국에선 장려되는 대상이라는 글이에요.",
+   "area": "어휘",
+   "why": "however로 대조되고 내용도 반대이므로 ③ same은 opposite이 되어야 해요.",
+   "wrong": [
+    "① 먼 거리(long distances)를 걷는다로 맞아요.",
+    "② 생산 능력을 소모한다(consumes)로 맞아요.",
+    "④ 더 많이(more) 걸어야 한다로 맞아요.",
+    "⑤ 거리에서 이동 목적으로 이룰(accomplished) 수 있다로 맞아요."
+   ],
+   "key": [
+    "walking",
+    "however",
+    "opposite"
+   ],
+   "summary": "선진국 태도는 '정반대'예요 → ③.",
+   "status": "ok",
+   "steps": [
+    "개발도상국에서 걷기는 생산 능력을 소모하는 부담이라고 해요.",
+    "③ 앞 'however'로 북미·서유럽은 대조됨을 예고해요.",
+    "걷기가 효율적이고 건강하다는 태도는 개발도상국과 '같은' 게 아니라 '정반대'예요."
+   ]
+  },
+  {
+   "n": 31,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "아이의 놀이 공간에 물건이 너무 많으면 압도되니 간소화하라는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "물건을 정리해 줄이는 것(Revision, 수정·정리)이 가진 것을 잘 보고 쓰게 해 주므로 ①이 알맞아요.",
+   "wrong": [
+    "② 초대는 무관해요.",
+    "③ 수집은 물건을 늘리는 쪽이라 반대예요.",
+    "④ 소유는 문제의 원인이에요.",
+    "⑤ 협력은 근거가 없어요."
+   ],
+   "key": [
+    "streamline",
+    "overwhelmed",
+    "revision"
+   ],
+   "summary": "정리해 줄여야 가진 것을 잘 써요.",
+   "status": "ok",
+   "steps": [
+    "모든 장난감이 놀이 공간에 있으면 아이가 압도된다고 해요.",
+    "옷이 가득한 옷장을 보며 입을 게 없다고 느끼는 비유를 들어요.",
+    "빈칸 뒤 '가진 것을 보고 쓰게 돕는다'와 'Streamlining a play space is so important'가 근거예요."
+   ]
+  },
+  {
+   "n": 32,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "익숙함을 진짜 숙달로 착각하는 '능력의 착각'을 가르치기로 극복할 수 있다는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "가르치는 사람의 관점을 갖는 것이 익숙함을 진짜 숙달로 바꾼다는 흐름이므로 ①이 알맞아요.",
+   "wrong": [
+    "② 여가 활용은 무관해요.",
+    "③ 배경지식 활성화는 핵심이 아니에요.",
+    "④ 정서 안정은 언급되지 않아요.",
+    "⑤ 공부 시간 줄이기는 근거가 없어요."
+   ],
+   "key": [
+    "illusion of competence",
+    "teaching",
+    "mastery"
+   ],
+   "summary": "가르치는 사람의 자세가 진짜 숙달을 만들어요.",
+   "status": "ok",
+   "steps": [
+    "학생들은 정보를 알아보는 것을 진짜 지식으로 착각한다고 해요.",
+    "가르치기는 깊은 처리·적극적 회상을 요구해 이 착각을 깬다고 해요.",
+    "가상 학생 가르치기, 또래 교수, 파인만 기법 등을 소개해요."
+   ]
+  },
+  {
+   "n": 33,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "수메르인이 숫자를 세는 대상과 분리해 '해방된 수' 개념을 만들었다는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "숫자를 세는 대상에서 분리한 것이 첫 지적 도약이므로 ②가 알맞아요.",
+   "wrong": [
+    "① 품질을 나타내는 기호 추가는 없어요.",
+    "③ 사물 모양을 정확히 그리는 것은 이전 방식이에요.",
+    "④ 시장 가치 연결은 없어요.",
+    "⑤ 귀한 물건에만 적용한다는 말은 없어요."
+   ],
+   "key": [
+    "Sumerians",
+    "numeral",
+    "emancipated number"
+   ],
+   "summary": "숫자를 대상과 분리했어요.",
+   "status": "ok",
+   "steps": [
+    "처음엔 물고기 다섯 마리를 물고기 그림 다섯 개로 표시했어요.",
+    "빈칸 뒤 'In other words' 숫자 5 옆에 물고기 기호를 붙였다고 해요.",
+    "같은 숫자를 두고 대상 기호만 바꿀 수 있다는 '해방된 수'를 깨달았어요."
+   ]
+  },
+  {
+   "n": 34,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "사람들은 싫어하는 내집단 구성원이라도 그들의 행동을 따라 한다는 연구예요.",
+   "area": "빈칸 추론",
+   "why": "과잉 모방은 내집단의 규칙과 관습을 따르려는 것이므로 ①이 알맞아요.",
+   "wrong": [
+    "② 외집단 행동을 따르는 것은 반대예요.",
+    "③ 내집단 행동을 피하는 것은 반대예요.",
+    "④ 가장 효율적인 전략이 아니라고 했어요.",
+    "⑤ 개인 정체성 유지는 반대예요."
+   ],
+   "key": [
+    "ingroup",
+    "overimitation",
+    "conventions"
+   ],
+   "summary": "내집단의 규칙과 관습을 따라요.",
+   "status": "ok",
+   "steps": [
+    "아이들은 반사회적인 내집단 구성원을 외집단의 친사회적 구성원보다 덜 좋아했어요.",
+    "그래도 내집단 행동을 더 충실히 따라 했어요.",
+    "효율적으로 여는 법이 아니라 '올바른 방식', 즉 집단의 방식대로 배우려 한다는 결론이에요."
+   ]
+  },
+  {
+   "n": 35,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "성인의 지방 세포 수와 '설정점'이 다이어트 시 식욕에 영향을 준다는 설정점 이론이에요.",
+   "area": "무관한 문장",
+   "why": "설정점과 식욕의 관계를 다루는 글에서 ④는 지방 세포의 치료 가능성이라 관계가 없어요.",
+   "wrong": [
+    "① 지방 세포 크기 변화예요.",
+    "② 설정점의 역할이에요.",
+    "③ 세포 수와 신호 세기예요.",
+    "⑤ 다이어트 시 강한 식욕이라는 결론이에요."
+   ],
+   "key": [
+    "set point",
+    "fat cells",
+    "desire for food"
+   ],
+   "summary": "④만 질병 치료 이야기예요.",
+   "status": "ok",
+   "steps": [
+    "①② 지방 세포가 커지거나 작아지며, 설정점이 뇌에 더 먹으라는 신호를 보낸다고 해요.",
+    "③⑤ 세포 수에 따라 신호 세기가 달라 다이어트 때 강한 식욕과 싸운다고 해요.",
+    "④ 지방 세포가 질병 치료에 도움이 되는 호르몬을 분비한다는 것은 흐름과 무관해요."
+   ]
+  },
+  {
+   "n": 36,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'less is more'라는 말과 그 사고방식이 생활 습관을 없앤다는 글이에요.",
+   "area": "글의 순서",
+   "why": "의미 설명(B) → 반전과 예시 도입(C) → 예시 전개(A) 순서이므로 ③이에요.",
+   "wrong": [
+    "① (A)의 their가 가리킬 대상이 앞에 없어요.",
+    "② (A)가 (C)보다 앞서면 라디오 수신기 소개 전이 돼요.",
+    "④ (C)의 these words가 가리킬 설명(B)이 필요해요.",
+    "⑤ (C)로 시작할 수 없어요."
+   ],
+   "key": [
+    "less is more",
+    "radio receivers",
+    "buttons"
+   ],
+   "summary": "의미(B) → 반전·예시(C) → 전개(A).",
+   "status": "ok",
+   "steps": [
+    "주어진 글: 처음엔 less is more가 단순한 의미였다.",
+    "(B) Browning의 시에서 처음 나왔고, 단순한 것이 더 낫다는 뜻이라고 설명해요.",
+    "(C) 'But' 이 사고방식이 습관을 소멸시킨다며 옛 라디오 수신기를 예로 → (A) 'their buttons'가 수신기의 버튼을 받아 휴대폰으로 발전했다고 해요."
+   ]
+  },
+  {
+   "n": 37,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "플라스틱 산업의 짧지만 숨겨진 역사와 재활용 캠페인을 다룬 글이에요.",
+   "area": "글의 순서",
+   "why": "플라스틱 확산(C) → 환경 문제 인식(B) → 업계의 대응(A) 순서라 ⑤예요.",
+   "wrong": [
+    "① (A)의 these concerns가 처음에 나올 수 없어요.",
+    "② (B)의 This dream이 가리킬 대상(C)이 필요해요.",
+    "③ (B)로 시작할 수 없어요.",
+    "④ (A)가 (B)보다 앞서면 우려가 나오기 전 반박이 돼요."
+   ],
+   "key": [
+    "plastics industry",
+    "American dream",
+    "recycling"
+   ],
+   "summary": "확산(C) → 우려(B) → 반격(A).",
+   "status": "ok",
+   "steps": [
+    "주어진 글: 플라스틱 이전엔 더 지속 가능하게 살았다.",
+    "(C) 'However' 플라스틱 발명과 2차 대전 후 확산, 아메리칸 드림의 상징이 되었다고 해요.",
+    "(B) 'This dream came with a price' 환경 영향이 드러나 환경 운동이 싹텄고 → (A) 'However' 업계는 재활용 캠페인으로 반격했다고 해요."
+   ]
+  },
+  {
+   "n": 38,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "쿤의 패러다임 이론으로 과학의 진보는 더 정확해지는 것이 아니라 보는 방식의 전환이라는 글이에요.",
+   "area": "문장 삽입",
+   "why": "Thus로 결론을 내린 뒤 Rather로 '수평적 전환'이 이어져야 하므로 ④예요.",
+   "wrong": [
+    "① 패러다임 정의 직후라 결론이 이르러요.",
+    "② 패러다임 안 연구 설명 중이에요.",
+    "③ 현미경 예시가 나오기 전이에요.",
+    "⑤ 이미 Rather 문장이 지난 뒤예요."
+   ],
+   "key": [
+    "paradigm",
+    "Kuhn",
+    "horizontal shift"
+   ],
+   "summary": "Thus 결론 뒤 Rather ④.",
+   "status": "ok",
+   "steps": [
+    "①~③ 과학자는 특정 패러다임 안에서 연구하며 측정도 그 안에서만 의미 있다고 해요.",
+    "③ 뒤 현미경 예시로 이를 뒷받침해요.",
+    "④ 뒤 'Rather, it is a horizontal shift'의 Rather와 it은 주어진 문장('덜 정확한 것에서 더 정확한 것으로의 이동이 아니다') 뒤에 와야 해요."
+   ]
+  },
+  {
+   "n": 39,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "얼어붙은 새벽 온실과 몇 시간 뒤 생기 넘치는 온실을 대비한 글이에요.",
+   "area": "문장 삽입",
+   "why": "얼어붙은 장면에서 생기 넘치는 장면으로 바뀌는 지점이 ③이에요.",
+   "wrong": [
+    "① 새벽 방문 묘사 시작 전이에요.",
+    "② 덮개를 들어 올리는 새벽 장면 중이에요.",
+    "④ 이미 생기 있는 잎 묘사가 시작됐어요.",
+    "⑤ 색깔 묘사 중이에요."
+   ],
+   "key": [
+    "greenhouse",
+    "frozen",
+    "contrast"
+   ],
+   "summary": "얼음 → 생기 전환점 ③.",
+   "status": "ok",
+   "steps": [
+    "①② 새벽 방문 때는 작물이 꽁꽁 얼어 있어요.",
+    "③ 앞 서리 낀 잎이 이 아이디어가 어리석다고 느끼게 할 만큼 황량하다고 해요.",
+    "③ 뒤 '안쪽 덮개 아래 생기 넘치는 잎'은 두 번째 방문 모습이라 주어진 문장('Yet 몇 시간 뒤... 놀라운 대조')이 그 앞에 와야 해요."
+   ]
+  },
+  {
+   "n": 40,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "아이의 독립성을 위해 도시가 가볍게 감독받는 아이들이 자유롭게 다닐 수 있는 안전한 환경을 만들어야 한다는 글이에요.",
+   "area": "요약문",
+   "why": "도시는 지원적인(supportive) 환경을 만들어 부모가 가볍게(mild) 감독할 수 있게 해야 한다는 요약이에요.",
+   "wrong": [
+    "② strict는 lightly supervised와 반대예요.",
+    "③ educational·strict 모두 맞지 않아요.",
+    "④ competing(경쟁적인) 환경은 근거가 없어요.",
+    "⑤ competing·public 모두 맞지 않아요."
+   ],
+   "key": [
+    "independence",
+    "structural change",
+    "lightly supervised"
+   ],
+   "summary": "지원적 환경, 가벼운 감독.",
+   "status": "ok",
+   "steps": [
+    "도시와 교외는 안전한 통학로가 없고 아이가 혼자 할 수 없게 만든다고 해요.",
+    "'underparenting requires structural change'라고 해요.",
+    "'create safe environments where lightly supervised kids can move around freely'가 핵심이에요."
+   ]
+  },
+  {
+   "n": 41,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "인내는 수동적 약점으로 여겨졌지만 빨라지는 사회에서는 힘이 된다는 글이에요.",
+   "area": "장문 제목",
+   "why": "인내가 약점이 아니라 힘이라는 내용이므로 ③이 제목이에요.",
+   "wrong": [
+    "① 인내가 답이 될 수 없다는 것은 반대예요.",
+    "② 중요한 일에 집중하라는 것은 일부일 뿐이에요.",
+    "④ 너무 오래 기다리는 비용은 주제가 아니에요.",
+    "⑤ 장기적 관계는 무관해요."
+   ],
+   "key": [
+    "patience",
+    "power",
+    "hurry"
+   ],
+   "summary": "인내: 약점이 아닌 힘.",
+   "status": "ok",
+   "steps": [
+    "인내는 수동적이고 힘없는 사람에게 강요된 미덕으로 여겨졌다고 해요.",
+    "'But as society accelerates, something shifts'로 전환해요.",
+    "'patience becomes a form of power'가 핵심이에요."
+   ]
+  },
+  {
+   "n": 42,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "서두름에 맞춰진 세상에서 인내는 힘이 된다는 글이에요.",
+   "area": "장문 어휘",
+   "why": "일이 걸리는 만큼 시간을 허락하는 능력은 서두르려는 충동을 억누르는 것이므로 (e) feed가 부적절해요.",
+   "wrong": [
+    "① 인내가 수동적(passive)이라는 말로 맞아요.",
+    "② 성취(achievements)를 알려야 한다는 말로 맞아요.",
+    "③ 낮은(lowly) 지위를 단념한다는 말로 맞아요.",
+    "④ 무언가 바뀐다(shifts)로 맞아요."
+   ],
+   "key": [
+    "feed",
+    "resist",
+    "urge to hurry"
+   ],
+   "summary": "(e) feed → resist.",
+   "status": "ok",
+   "steps": [
+    "(e) 뒤 'to allow things to take the time they take'는 서두르지 않는다는 뜻이에요.",
+    "그러니 서두르고 싶은 충동을 '부추기는(feed)' 것이 아니라 '참는(resist)' 능력이어야 해요.",
+    "feed는 문맥과 반대예요."
+   ]
+  },
+  {
+   "n": 43,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "현자가 주운 동전을 욕심 많은 왕에게 주어 깨달음을 준 이야기예요.",
+   "area": "장문 순서",
+   "why": "동전 줍기(A) → 왕에게 줌(C) → 왕의 질문(B) → 깨달음(D) 순서라 ②예요.",
+   "wrong": [
+    "① (B)의 왕 질문이 동전을 받기 전에 나올 수 없어요.",
+    "③ (D)는 (B)의 대답에 덧붙인 말이라 (B) 뒤예요.",
+    "④ (D)로 시작할 수 없어요.",
+    "⑤ (D)로 시작할 수 없어요."
+   ],
+   "key": [
+    "sage",
+    "coin",
+    "contentment"
+   ],
+   "summary": "줍기(A) → 건넴(C) → 질문(B) → 깨달음(D).",
+   "status": "ok",
+   "steps": [
+    "(A) 현자가 동전을 주워 필요한 사람에게 주려 했지만 찾지 못해요.",
+    "(C) 다음 날 아침 전쟁을 준비하던 왕이 축복을 청하자 동전을 건네요.",
+    "(B) 왕이 동전의 의미를 묻자 현자가 설명하고, (D) '더 원하는 당신이 필요할 것 같았다'며 왕이 침략을 취소해요."
+   ]
+  },
+  {
+   "n": 44,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "현자와 왕이 등장해요.",
+   "area": "지칭 추론",
+   "why": "(e)만 왕을 가리키고 나머지는 모두 현자예요.",
+   "wrong": [
+    "① (a)는 현자예요.",
+    "② (b)는 현자예요.",
+    "③ (c)는 현자예요.",
+    "④ (d)는 현자예요."
+   ],
+   "key": [
+    "sage",
+    "king",
+    "his plans"
+   ],
+   "summary": "(e)만 왕이에요.",
+   "status": "ok",
+   "steps": [
+    "(a) 동전을 필요한 사람에게 주고 싶다고 한 he는 현자예요.",
+    "(b) 만난 사람들이 만족해 보였다는 I, (c) 전날 동전을 주운 he, (d) '당신에게 필요할 것 같았다'는 I는 현자예요.",
+    "(e) 'made him change his plans'의 his는 왕이에요."
+   ]
+  },
+  {
+   "n": 45,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "현자와 왕 이야기 세부 확인이에요.",
+   "area": "내용 불일치",
+   "why": "현자가 본 왕은 전쟁을 마치고 돌아오는 것이 아니라 전쟁을 준비하던 중이었으므로 ③이 틀려요.",
+   "wrong": [
+    "① 소박한 삶이라 동전이 필요 없었어요.",
+    "② 'puzzled and slightly annoyed'와 일치해요.",
+    "④ 왕이 다가가 축복을 청했어요.",
+    "⑤ 침략을 취소하고 가진 것을 소중히 여겼어요."
+   ],
+   "key": [
+    "preparing for a war",
+    "blessing",
+    "called off"
+   ],
+   "summary": "왕은 전쟁을 준비 중이었어요.",
+   "status": "ok",
+   "steps": [
+    "(A) 현자는 소박하게 살아 동전이 필요 없었어요.",
+    "(B) 왕은 당황하고 약간 불쾌해했어요.",
+    "(C) 'they saw the king preparing for a war'에서 왕은 전쟁을 '준비하는' 중이었어요."
+   ]
+  }
+ ]
+}

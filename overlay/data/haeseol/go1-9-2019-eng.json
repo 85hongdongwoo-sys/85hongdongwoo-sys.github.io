@@ -1,0 +1,973 @@
+{
+ "exam": "go1-9",
+ "year": "2019",
+ "subj": "eng",
+ "name": "2019년 고1 9월 모의고사 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 28,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 7,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 11,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "동물 보호소장이 지역 주민들에게 특별한 돌봄이 필요한 동물이나 나이 든 동물을 입양해 달라고 부탁하는 편지예요.",
+   "area": "글의 목적",
+   "why": "편지의 핵심은 보호소의 동물, 특히 입양이 어려운 동물을 데려가 달라는 요청이에요. ①이 목적이에요.",
+   "wrong": [
+    "② 보호 센터 개설 소식이 아니에요.",
+    "③ 정책 강화 요구가 아니에요.",
+    "④ 자원봉사자 모집이 아니라 입양 요청이에요.",
+    "⑤ 단체 가입 방법 안내가 아니에요."
+   ],
+   "key": [
+    "adopting a pet",
+    "special needs",
+    "adoption center"
+   ],
+   "summary": "입양이 어려운 동물을 입양해 달라는 편지예요.",
+   "status": "ok",
+   "steps": [
+    "보호소장으로서 주민들의 도움에 감사를 전하며 시작해요.",
+    "특별한 돌봄이 필요한 동물을 돌보는 것은 시설의 수용 능력을 넘는다고 문제를 제기해요.",
+    "입양되기 어려운 동물로 보호소가 차면 다른 동물을 도울 수 없다고 설명해요.",
+    "'Consider adopting a pet with medical or behavioral needs, or even a senior one'으로 입양을 요청해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "야간 비행 중 엔진이 꺼져 공포에 질렸던 조종사 '나'가 엔진이 되살아나 안도하는 이야기예요.",
+   "area": "심경 변화",
+   "why": "엔진 고장으로 겁에 질렸다가(terrified), 엔진이 살아나 최악이 지나가자 안도했어요(relieved).",
+   "wrong": [
+    "① 부끄러워하는 장면이 아니에요.",
+    "③ 처음에 만족하지 않았고 끝에 후회하지도 않아요.",
+    "④ 무관심했던 것이 아니라 공포에 질렸어요.",
+    "⑤ 희망 → 실망이 아니라 그 반대 흐름이에요."
+   ],
+   "key": [
+    "freeze",
+    "declare an emergency",
+    "at ease"
+   ],
+   "summary": "공포에서 안도로 바뀌어요.",
+   "status": "ok",
+   "steps": [
+    "이륙 직후 비행기가 심하게 흔들리자 'I freeze, feeling like I'm not in control of anything'으로 얼어붙어요.",
+    "왼쪽 엔진 출력이 떨어지고 오른쪽 엔진은 거의 멈췄으며 날씨까지 나빠져요.",
+    "비상 선언을 하려다 떨리는 손이 레버를 건드려 엔진이 다시 힘을 되찾아요.",
+    "'Feeling that the worst is over, I find my whole body loosening up and at ease'로 안도해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "가짜 뉴스가 넘치는 환경에서 뉴스 내용을 스스로 교차 확인해야 한다는 글이에요.",
+   "area": "필자의 주장",
+   "why": "필자는 뉴스 내용이 사실인지 직접 확인해야 한다고 주장해요. ①이 정답이에요.",
+   "wrong": [
+    "② 가짜 뉴스 규제 강화는 언급되지 않아요.",
+    "③ 기사 작성자의 객관성 문제가 아니에요.",
+    "④ 시민 제보 참여는 관계없어요.",
+    "⑤ 언론사 윤리가 아니라 독자의 사실 확인이 핵심이에요."
+   ],
+   "key": [
+    "fake news",
+    "cross-check",
+    "fact-checking"
+   ],
+   "summary": "뉴스는 스스로 사실 확인해야 해요.",
+   "status": "ok",
+   "steps": [
+    "2016년 조사에서 23%가 가짜 뉴스를 공유한 적이 있다고 인정했어요.",
+    "뉴스 생태계가 너무 복잡해 진위를 가리기 어렵다고 이해를 보여요.",
+    "'When in doubt, we need to cross-check story lines ourselves'가 주장이에요.",
+    "사실 확인은 잘못된 정보가 생각을 좌우하는 것을 막고, FactCheck.org 같은 사이트를 참고하라고 해요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "돈과 권력을 성공과 동일시하는 것은 막다른 길이라는 사람이 늘고 있다는 글이에요.",
+   "area": "함축 의미 추론",
+   "why": "돈과 권력을 좇아도 그 끝에는 찾던 것이 없다는 의미이므로 '돈과 권력이 반드시 성공으로 이끄는 것은 아니다'가 정답이에요.",
+   "wrong": [
+    "① 자신감을 잃는다는 내용이 아니에요.",
+    "② 꿈이 없으면 성장할 수 없다는 내용이 아니에요.",
+    "③ 남의 기대에 따라 살지 말라는 것이 핵심이 아니에요.",
+    "④ 어려운 상황에서 잠재력 실현의 어려움이 아니에요."
+   ],
+   "key": [
+    "money and power",
+    "dead ends",
+    "current definition of success"
+   ],
+   "summary": "돈과 권력 끝에는 원하던 것이 없어요.",
+   "status": "ok",
+   "steps": [
+    "여전히 수백만 명이 성공을 돈과 권력과 같은 것으로 여기며 행복과 관계를 희생한다고 해요.",
+    "다음 승진, 다음 큰 보수가 자신을 만족시킬 거라 믿는다고 해요.",
+    "하지만 점점 더 많은 사람이 이것들이 '막다른 길'이며 깨진 꿈을 좇는 것임을 깨닫는다고 해요.",
+    "'There is no there there(그곳엔 아무것도 없다)'는 돈과 권력이라는 현재의 성공 정의에는 진짜 답이 없다는 뜻이에요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "하루를 긍정적으로 시작하면 그날뿐 아니라 삶 전체에 좋은 영향을 준다는 글이에요.",
+   "area": "요지 파악",
+   "why": "긍정적인 하루의 시작이 삶 전체에 좋은 영향을 준다는 것이 요지예요. ②가 정답이에요.",
+   "wrong": [
+    "① 보상은 결과의 하나일 뿐 요지가 아니에요.",
+    "③ 우선순위 정하기는 언급되지 않아요.",
+    "④ 규칙적 생활 습관이 아니라 하루를 여는 마음가짐이에요.",
+    "⑤ 대인 관계와 감정 조절은 다루지 않아요."
+   ],
+   "key": [
+    "start the day",
+    "positive mindset",
+    "every aspect"
+   ],
+   "summary": "하루를 긍정적으로 시작하면 삶이 달라져요.",
+   "status": "ok",
+   "steps": [
+    "대부분의 사람이 하루를 제대로 시작하지 못해 최선보다 못한 삶에 만족한다고 해요.",
+    "긍정적인 마음으로 하루를 시작하면 긍정적인 하루를 보낼 가능성이 높다고 해요.",
+    "좋은 기분은 직장에서의 생산성으로, 생산성은 승진·급여 인상 같은 보상으로 이어진다고 해요.",
+    "하루를 시작하는 방식이 삶의 모든 측면에 영향을 준다고 정리해요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "듣기 좋은 사교적 거짓말이 대인 관계에 도움이 될 수 있다는 글이에요.",
+   "area": "주제 파악",
+   "why": "글은 사교적 거짓말이 대인 관계에 미치는 영향(이점)을 설명해요. ⑤가 주제예요.",
+   "wrong": [
+    "① 진실과 거짓을 구별하는 방법이 아니에요.",
+    "② 자존감의 역할이 중심이 아니에요.",
+    "③ 칭찬으로 행동을 바꾸는 것이 아니에요.",
+    "④ 사익과 공익의 균형이 아니라 자기 이익과 타인의 이익 모두에 도움이 된다는 거예요."
+   ],
+   "key": [
+    "social lies",
+    "flattering",
+    "self-esteem"
+   ],
+   "summary": "사교적 거짓말은 관계를 부드럽게 해요.",
+   "status": "ok",
+   "steps": [
+    "사람들은 칭찬받기를 좋아하므로 칭찬은 관계에 도움이 된다고 해요.",
+    "'새 머리 좋다' 같은 듣기 좋은 사교적 거짓말이 상호 관계에 이로울 수 있다고 해요.",
+    "거짓말하는 사람은 상대가 기뻐하는 걸 보며 만족하거나 어색한 상황을 피할 수 있다고 해요.",
+    "듣는 사람도 늘 진실만 들으면 자신감과 자존감이 상할 수 있다고 해요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "벤저민 프랭클린이 새 이웃에게 부탁을 하는 것이 관계를 여는 좋은 방법이라고 제안했다는 글이에요.",
+   "area": "제목 추론",
+   "why": "부탁하기가 관계를 시작하는 열쇠라는 내용이므로 '관계를 여는 방법: 부탁하기'가 제목이에요.",
+   "wrong": [
+    "① 남에게 강점을 보여 주는 방법이 아니에요.",
+    "③ 낯선 사람을 돕기 주저하는 이유가 아니에요.",
+    "④ 무엇을 부탁하느냐가 정체성을 보여 준다는 내용이 아니에요.",
+    "⑤ 이웃을 초대하는 예절이 아니에요."
+   ],
+   "key": [
+    "ask a favor",
+    "social interaction",
+    "familiarity and trust"
+   ],
+   "summary": "부탁이 관계의 시작이 돼요.",
+   "status": "ok",
+   "steps": [
+    "프랭클린은 새로 이사 온 사람이 이웃에게 부탁을 해 보라고 제안했어요.",
+    "한 번 친절을 베푼 사람은 또 베풀 준비가 더 되어 있다는 격언을 인용해요.",
+    "부탁은 이웃에게 좋은 사람임을 보여 줄 기회가 되고, 이후 이웃도 부탁할 수 있어 친밀감과 신뢰가 커진다고 해요.",
+    "그렇게 두 사람 모두 낯선 사람에 대한 두려움을 극복할 수 있다고 정리해요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "2011년 16~25세 젊은이들의 발명 관심 분야를 성별로 나타낸 그래프예요.",
+   "area": "도표 이해",
+   "why": "웹 기반 발명에서 여성(14%)은 남성(26%)의 절반(13%)보다 높아요. '절반 미만'이라는 ④가 일치하지 않아요.",
+   "wrong": [
+    "① 남성은 소비자 제품 발명(32%)에 가장 관심이 많아요.",
+    "② 보건 과학은 여성(30)이 남성(15)의 두 배예요.",
+    "③ 환경 발명의 차이가 1%p로 가장 작아요.",
+    "⑤ 기타 발명은 두 성별 모두 10% 미만이에요."
+   ],
+   "key": [
+    "Web-based",
+    "female 14",
+    "half of 26"
+   ],
+   "summary": "14는 26의 절반보다 커요.",
+   "status": "ok",
+   "steps": [
+    "① 남성은 소비자 제품 발명이 32%로 가장 높아요 → 일치해요.",
+    "② 보건 과학 발명은 여성 30%, 남성 15%로 두 배 → 일치해요.",
+    "③ 환경 발명의 성별 차이는 1%p(20, 21)로 가장 작아요 → 일치해요.",
+    "④ 웹 기반 발명은 여성 14%, 남성 26%예요. 26의 절반은 13이므로 14는 절반보다 많아요. ⑤ 기타 발명은 남 7%, 여 9%로 10% 미만 → 일치해요."
+   ]
+  },
+  {
+   "n": 26,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "미국 화가 Mary Cassatt의 생애를 소개한 글이에요.",
+   "area": "내용 일치(인물)",
+   "why": "Cassatt는 자기 아이가 없었고 친구와 가족의 아이들 초상화를 그렸어요. '자기 자녀의 초상화'라는 ④가 일치하지 않아요.",
+   "wrong": [
+    "① 어린 시절 유럽 전역을 여행했어요.",
+    "② 가족은 화가가 되는 것을 찬성하지 않았어요.",
+    "③ 파리에서 드가를 만났어요.",
+    "⑤ 70세에 시력을 잃었어요."
+   ],
+   "key": [
+    "never had children of her own",
+    "Degas",
+    "lost her sight"
+   ],
+   "summary": "그녀는 자기 자녀가 없었어요.",
+   "status": "ok",
+   "steps": [
+    "'traveled throughout Europe in her childhood' → ① 일치.",
+    "'Her family did not approve when she decided to become an artist' → ② 일치.",
+    "'was able to meet him(Degas) in Paris' → ③ 일치.",
+    "'she never had children of her own ... painted portraits of the children of her friends and family' → 자기 자녀가 없었어요(④ 불일치), 'lost her sight at the age of seventy' → ⑤ 일치."
+   ]
+  },
+  {
+   "n": 27,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "스마트폰·태블릿으로 사진 찍기를 배우는 사진 산책 프로그램 안내문이에요.",
+   "area": "안내문 일치",
+   "why": "티켓 가격 30달러에 포토 앨범이 포함된다고 했으므로 '포함되지 않는다'는 ③이 일치하지 않아요.",
+   "wrong": [
+    "① 모든 연령이 참여할 수 있어요.",
+    "② 9월 21~23일, 3일간이에요.",
+    "④ 물과 간식은 무료예요.",
+    "⑤ 시작 최소 2일 전까지 등록해야 해요."
+   ],
+   "key": [
+    "including a photo album",
+    "All ages",
+    "2 days before"
+   ],
+   "summary": "포토 앨범은 티켓 가격에 포함돼요.",
+   "status": "ok",
+   "steps": [
+    "'All ages and skill levels are welcome' → ① 일치.",
+    "'From September 21 to September 23' → ② 일치.",
+    "'$30 per person (including a photo album)' → 포토 앨범이 포함돼요(③ 불일치).",
+    "'Water and snacks are provided for free' → ④ 일치, 'at least 2 days before the program begins' → ⑤ 일치."
+   ]
+  },
+  {
+   "n": 28,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "로봇 청소기 사용 설명서예요.",
+   "area": "안내문 일치",
+   "why": "시각은 리모컨으로만 설정할 수 있다고 했으므로 ⑤가 일치해요.",
+   "wrong": [
+    "① 완전 충전에는 90분이 걸려요(40분은 사용 시간).",
+    "② 완충되면 표시등이 파란색이 돼요.",
+    "③ 청소 모드는 세 가지예요.",
+    "④ 전원을 꺼도 현재 시각은 유지돼요."
+   ],
+   "key": [
+    "remote control",
+    "90 minutes",
+    "except for the current time"
+   ],
+   "summary": "시각은 리모컨으로 설정해요.",
+   "status": "ok",
+   "steps": [
+    "'It takes 90 minutes for the battery to be fully charged' → 40분이 아니에요(① 불일치).",
+    "'When fully charged, the battery indicator light turns blue' → 빨간색이 아니라 파란색이에요(② 불일치).",
+    "청소 모드는 Auto, Spot, Manual 세 가지예요(③ 불일치).",
+    "'Turning off the vacuum will reset all settings except for the current time' → 현재 시각은 유지(④ 불일치), 'The time can be set only with the remote control' → ⑤ 일치."
+   ]
+  },
+  {
+   "n": 29,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "과학은 체계적으로 생각을 검증하고 오류를 고친다는 글의 어법 문제예요.",
+   "area": "어법",
+   "why": "④의 주어는 단수 명사 This way이고 of ~ discoveries는 수식어구예요. 그래서 동사는 ensures가 되어야 해요.",
+   "wrong": [
+    "① 수동의 과거분사 designed가 적절해요.",
+    "② 목적격 관계대명사 that이 적절해요.",
+    "③ 전치사 뒤 동명사 using이 적절해요.",
+    "⑤ 비교급 강조 부사 much가 적절해요."
+   ],
+   "key": [
+    "수일치",
+    "This way ensures",
+    "수식어구"
+   ],
+   "summary": "단수 주어 This way에는 ensures예요.",
+   "status": "ok",
+   "steps": [
+    "① a system을 꾸미는 과거분사 designed(설계된)가 수동 의미로 맞아요.",
+    "② new information을 꾸미고 explain의 목적어 역할을 하는 관계대명사 that이 맞아요.",
+    "③ 전치사 before 뒤 동명사 using이 맞아요.",
+    "④ 주어는 'This way (of building new knowledge on older discoveries)'로 단수예요. ensure → ensures로 고쳐야 해요. ⑤ 비교급 easier를 강조하는 much가 맞아요."
+   ]
+  },
+  {
+   "n": 30,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "편안함을 바라는 본성 때문에 사람들이 새 기술에 저항한다는 글이에요.",
+   "area": "어휘(밑줄)",
+   "why": "편안함을 원하는 본성은 새 기술에 대한 생각을 북돋우는 게 아니라 가로막아요. 그래서 ⑤ encouraged는 limited(discouraged)가 되어야 해요.",
+   "wrong": [
+    "① threat은 기술에 저항하는 이유로 적절해요.",
+    "② hate는 불편함을 싫어하는 본성으로 적절해요.",
+    "③ least resistance는 편한 길을 택한다는 뜻으로 적절해요.",
+    "④ unrealized는 새로운 시작이 힘들어 잠재력이 묻힌다는 뜻으로 적절해요."
+   ],
+   "key": [
+    "desire for comfort",
+    "resisted",
+    "encouraged → limited"
+   ],
+   "summary": "편안함을 원하면 새 기술에 대한 생각도 막혀요.",
+   "status": "ok",
+   "steps": [
+    "① 기술은 변화를 강요해 일부는 그것을 '위협(threat)'으로 본다 → 적절해요.",
+    "② 불편함을 '싫어하는(hate)' 본성을 이해해야 한다 → 적절해요.",
+    "③ 우리 대부분은 '가장 저항이 적은(least resistance)' 길을 선호한다 → 적절, ④ 새 기술의 잠재력이 '실현되지 않은(unrealized)' 채로 남는다 → 적절해요.",
+    "⑤ 편안함에 대한 욕구 때문에 새 기술이 삶을 향상시킬 수 있다는 생각조차 '제한될(limited)' 수 있어요. encouraged(장려되다)는 글의 흐름과 반대예요."
+   ]
+  },
+  {
+   "n": 31,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "스마트폰·태블릿으로 어디서든 즉시 기사를 올릴 수 있게 되면서 기자의 근무 환경이 바뀌었다는 글이에요.",
+   "area": "빈칸 추론(단어)",
+   "why": "기자가 한곳에 있지 않아도 이동하며 바로 보도할 수 있게 된 것이 핵심이므로 Mobility(이동성)가 알맞아요.",
+   "wrong": [
+    "② Sensitivity(민감성)는 관계없어요.",
+    "③ Creativity(창의성)는 다루지 않아요.",
+    "④ Accuracy(정확성)는 언급되지 않아요.",
+    "⑤ Responsibility(책임)는 문맥과 무관해요."
+   ],
+   "key": [
+    "central place",
+    "smartphones",
+    "instantly"
+   ],
+   "summary": "이동하며 보도하는 시대가 되었어요.",
+   "status": "ok",
+   "steps": [
+    "예전에는 기자가 기사를 제출할 중앙 장소가 필요했다고 해요.",
+    "이제는 스마트폰·태블릿으로 영상·음성·글을 만들어 즉시 올릴 수 있어요.",
+    "기자는 중앙 장소로 갈 필요가 없고, 기사는 어디서든 바로 전 세계에 공개돼요.",
+    "장소에 얽매이지 않고 움직이며 일할 수 있는 '이동성(Mobility)'이 변화의 원인이에요."
+   ]
+  },
+  {
+   "n": 32,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "사람들은 자기가 고르지 않은 사진을 자기 선택으로 받아들이고 그 이유까지 지어낸다는 실험 글이에요.",
+   "area": "빈칸 추론(어구)",
+   "why": "사람들은 자기가 하지 않은 선택에도 그럴듯한 이유를 붙였으므로, 선택과 '결과를 합리화하는' 능력 사이에 불일치가 있어요.",
+   "wrong": [
+    "① 집중 유지와는 관계없어요.",
+    "② 문제 해결 능력은 다루지 않아요.",
+    "④ 감정 조절은 관계없어요.",
+    "⑤ 남의 관심 끌기는 관계없어요."
+   ],
+   "key": [
+    "switched photo",
+    "give arguments",
+    "rationalize"
+   ],
+   "summary": "하지 않은 선택에도 이유를 지어내요.",
+   "status": "ok",
+   "steps": [
+    "참가자에게 두 얼굴 사진 중 더 매력적인 것을 고르게 한 뒤 그 사진을 건넸어요.",
+    "마술 기법으로 고르지 않은 덜 매력적인 사진으로 몰래 바꿔 줬어요.",
+    "대부분은 그 사진을 자기 선택으로 받아들이고 왜 골랐는지 이유를 댔어요.",
+    "즉 실제 선택과 그 결과를 정당화(합리화)하는 능력 사이에 큰 불일치가 있다는 뜻이에요."
+   ]
+  },
+  {
+   "n": 33,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "삶의 모든 발전은 마음속 그림(생각)의 개선에서 시작된다는 글이에요.",
+   "area": "빈칸 추론(어구)",
+   "why": "행복한 사람은 목표의 생생한 그림을 머릿속에 그린다고 했으므로 'mental pictures(마음속 그림)'가 알맞아요.",
+   "wrong": [
+    "② 신체 능력은 관계없어요.",
+    "③ 협동적 태도는 다루지 않아요.",
+    "④ 학습 환경은 관계없어요.",
+    "⑤ 학업 성취는 문맥과 무관해요."
+   ],
+   "key": [
+    "think about",
+    "vivid pictures",
+    "mental pictures"
+   ],
+   "summary": "생각을 바꾸면 삶이 바뀌어요.",
+   "status": "ok",
+   "steps": [
+    "불행한 사람들은 대부분 문제, 청구서, 나쁜 관계 등 어려움을 생각한다고 해요.",
+    "성공하고 행복한 사람들은 되고 싶고, 하고 싶고, 갖고 싶은 것을 생각한다고 해요.",
+    "그들은 목표가 이루어졌을 때의 생생하고 신나는 그림을 계속 떠올린다고 해요.",
+    "따라서 삶의 개선은 머릿속에 그리는 '마음의 그림' 개선에서 시작돼요."
+   ]
+  },
+  {
+   "n": 34,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "비전은 움직이는 과녁과 같아서 새로운 현실에 맞춰 수정해야 한다는 글이에요.",
+   "area": "빈칸 추론(어구)",
+   "why": "상황이 바뀌면 비전도 새 현실에 맞춰 고쳐야 한다는 흐름이에요. ④가 정답이에요.",
+   "wrong": [
+    "① 비전을 논리적으로 설명하는 것은 핵심이 아니에요.",
+    "② 잘못된 결정을 옹호하는 것은 반대예요.",
+    "③ 경험을 공유하는 공동체는 관계없어요.",
+    "⑤ 전문가 상담으로 미래를 예측하는 것은 예측 불가능성과 맞지 않아요."
+   ],
+   "key": [
+    "moving target",
+    "new data",
+    "modifying your vision"
+   ],
+   "summary": "비전은 새 현실에 맞게 고쳐요.",
+   "status": "ok",
+   "steps": [
+    "비전은 움직이는 목표물을 쏘는 것과 같아 미래에는 많은 것이 예측 불가하게 변한다고 해요.",
+    "사업가의 낙관적 예측이 불황이나 경쟁으로 무너지거나, 반대로 매출이 치솟을 수도 있다고 해요.",
+    "어느 경우든 새로운 자료 앞에서 옛 비전을 고수하는 것은 어리석다고 해요.",
+    "비전을 수정하거나 버려도 괜찮다고 하므로, 빈칸은 '비전을 새로운 현실에 맞추다'예요."
+   ]
+  },
+  {
+   "n": 35,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "우리가 습관적으로 하는 일과 생각은 우리가 속한 문화가 만든다는 글이에요.",
+   "area": "무관한 문장",
+   "why": "글은 문화가 우리 행동과 사고를 만든다는 내용인데, ③만 문화의 옳고 그름(문화 상대주의)을 말해 흐름에서 벗어나요.",
+   "wrong": [
+    "① 질문에 대한 흔한 답이에요.",
+    "② 그것이 문화 때문이라는 설명이에요.",
+    "④ 문화가 사고·감정·행동을 형성한다는 내용이에요.",
+    "⑤ 결론으로 문화 덕분에 지금의 우리가 있다고 정리해요."
+   ],
+   "key": [
+    "culture compels",
+    "shapes how we think",
+    "right or wrong"
+   ],
+   "summary": "문화가 우리를 만든다는 흐름에서 벗어난 문장을 찾아요.",
+   "status": "ok",
+   "steps": [
+    "도입부: 왜 그렇게 오래 일하고 돈을 모으는지 생각해 보지 않고 산다고 해요.",
+    "① 물으면 '우리 같은 사람은 원래 그래'라고 답하고, ② 그것은 자연스러운 게 아니라 문화가 강요한 것이라고 해요.",
+    "④ 문화는 우리가 생각하고 느끼고 행동하는 방식을 형성하고, ⑤ 우리는 문화 때문에 지금의 우리가 된다고 해요.",
+    "③은 문화 다양성 질문의 답을 찾으며 문화에는 옳고 그름이 없다는 내용으로, 문화가 우리를 형성한다는 흐름과 관계없어요."
+   ]
+  },
+  {
+   "n": 36,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "세균은 대부분 이롭지만 일부는 병을 일으키며, 이를 막는 약이 항생제라는 글이에요.",
+   "area": "글의 순서",
+   "why": "걱정 마라 → 대부분 이롭다(B) → 일부는 병을 일으켜 약이 필요하다(A) → 그 약은 항생제(C) 순서예요.",
+   "wrong": [
+    "① (A)의 these wonderful creatures는 (B)의 이로운 세균 설명 뒤에 와야 해요.",
+    "③ (C)의 these medicines는 (A)에서 약이 나온 뒤에 와야 해요.",
+    "④ (C)를 맨 앞에 둘 수 없어요.",
+    "⑤ (C)가 먼저 오면 medicines가 가리킬 대상이 없어요."
+   ],
+   "key": [
+    "good for us",
+    "But unfortunately",
+    "antibiotics"
+   ],
+   "summary": "이로움 → 해로움 → 항생제 순서예요.",
+   "status": "ok",
+   "steps": [
+    "주어진 글: 세균은 어디에나 있지만 걱정하지 말라고 해요.",
+    "(B) 대부분의 세균은 소화를 돕고 산소를 만드는 등 이롭다고 해요.",
+    "(A) 'But unfortunately'로 이 놀라운 생물 중 일부가 병을 일으켜 의사가 약을 처방한다고 해요.",
+    "(C) 'these medicines'가 무엇인지, 즉 항생제와 그 작용을 설명해요."
+   ]
+  },
+  {
+   "n": 37,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "성공하려면 '쉽게' 성공할 거라 믿는 비현실적 낙관주의가 아니라 노력해 성공을 만든다고 믿는 현실적 낙관주의가 필요하다는 글이에요.",
+   "area": "글의 순서",
+   "why": "두 유형 소개와 현실적 낙관주의자(B) → 그들의 특징 추가(C) → 반면 비현실적 낙관주의자(A) 순서예요.",
+   "wrong": [
+    "① (A)의 on the other hand는 대조 대상인 현실적 낙관주의자 설명 뒤에 와야 해요.",
+    "② (A)가 (C) 앞에 오면 (C)의 They가 비현실적 낙관주의자를 가리키게 되어 내용이 모순돼요.",
+    "④ (C)의 They가 가리킬 대상이 없어요.",
+    "⑤ (C)를 맨 앞에 둘 수 없어요."
+   ],
+   "key": [
+    "realistic optimist",
+    "They",
+    "on the other hand"
+   ],
+   "summary": "현실적 낙관주의자 → 그 특징 → 반대 유형 순서예요.",
+   "status": "ok",
+   "steps": [
+    "주어진 글: 성공할 거라 믿는 것과 쉽게 성공할 거라 믿는 것의 차이를 이해해야 한다고 해요.",
+    "(B) 'Put another way'로 이를 현실적 낙관주의자와 비현실적 낙관주의자의 차이로 바꿔 말하고, 현실적 낙관주의자를 설명해요.",
+    "(C) 'They'(현실적 낙관주의자)는 장애물에 대처하는 방법을 진지하게 고민하고, 그 준비가 자신감을 높인다고 해요.",
+    "(A) 'Unrealistic optimists, on the other hand'로 대조되는 비현실적 낙관주의자를 설명해요."
+   ]
+  },
+  {
+   "n": 38,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "친구의 감정을 목소리 톤과 얼굴 표정으로 알 수 있다는 글이에요.",
+   "area": "문장 삽입",
+   "why": "첫 번째 단서(목소리 톤)와 예시가 끝나고(④ 앞), 또 다른 단서(얼굴 표정)를 소개한 뒤 얼굴 근육 설명(④ 뒤)이 이어지므로 ④가 정답이에요.",
+   "wrong": [
+    "① 단서 이야기가 시작되기 전이에요.",
+    "② 첫 번째 단서(목소리)가 아직 안 나왔어요.",
+    "③ 목소리 톤의 예시가 아직 나오기 전이에요.",
+    "⑤ 이미 얼굴 근육 이야기가 시작된 뒤예요."
+   ],
+   "key": [
+    "The other main clue",
+    "tone of voice",
+    "muscles in our faces"
+   ],
+   "summary": "목소리 다음에 얼굴 표정을 넣어요.",
+   "status": "ok",
+   "steps": [
+    "주어진 문장: 'The other main clue ... would be to look at his or her facial expression'이에요.",
+    "The other main clue이므로 앞에 첫 번째 단서가 나와야 해요.",
+    "②~④ 사이에서 첫 번째 단서인 목소리 톤과 그 예(화나면 목소리가 커지고 무서우면 떨린다)가 나와요.",
+    "④ 뒤 'We have lots of muscles in our faces'는 얼굴 표정 설명이라 주어진 문장 뒤에 와야 해요."
+   ]
+  },
+  {
+   "n": 39,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "기술 리허설 후 평가 회의에서 긍정적 의견과 보완할 점을 받아들이는 자세에 관한 글이에요.",
+   "area": "문장 삽입",
+   "why": "긍정적 의견(③ 앞) → 그 외에 보완할 점(주어진 문장) → 이런 부정적 의견은 부담스러울 수 있다(③ 뒤)로 이어지므로 ③이 정답이에요.",
+   "wrong": [
+    "① 긍정적 의견 기록 이야기 전이라 이르게 나와요.",
+    "② 긍정적 성과의 효과 설명 전이에요.",
+    "④ 이미 these negative comments가 나온 뒤예요.",
+    "⑤ 마지막 조언 앞이라 흐름이 맞지 않아요."
+   ],
+   "key": [
+    "In addition to positive comments",
+    "these negative comments",
+    "what still needs work"
+   ],
+   "summary": "these negative comments 앞에 넣어요.",
+   "status": "ok",
+   "steps": [
+    "주어진 문장: 'In addition to positive comments, ... comments about what still needs work'로 부정적(보완) 의견을 소개해요.",
+    "앞에는 긍정적 의견에 관한 내용이 와야 해요.",
+    "③ 앞 'Building on positive accomplishments can reduce nervousness'까지 긍정적 의견 이야기예요.",
+    "③ 뒤 'Sometimes, these negative comments ...'의 these negative comments가 주어진 문장의 '보완할 점'을 가리켜요."
+   ]
+  },
+  {
+   "n": 40,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "청소년은 또래가 지켜볼 때 위험한 운전을 더 많이 하지만 성인은 그렇지 않다는 실험이에요.",
+   "area": "요약문 완성",
+   "why": "또래의 존재(presence)는 성인이 아닌 청소년을 위험을 감수하게(take risks) 만들어요.",
+   "wrong": [
+    "② (B) behave cautiously(조심스럽게 행동하다)는 무모해졌다는 결과와 반대예요.",
+    "③ indifference(무관심)가 아니라 지켜보는 것이에요.",
+    "④ absence(부재)는 또래가 있을 때라는 조건과 반대예요.",
+    "⑤ absence와 act independently 모두 맞지 않아요."
+   ],
+   "key": [
+    "peers looking on",
+    "risky driving",
+    "adolescents"
+   ],
+   "summary": "또래가 있으면 청소년은 더 무모해져요.",
+   "status": "ok",
+   "steps": [
+    "306명을 초기 청소년(평균 14세), 후기 청소년(평균 19세), 성인(24세 이상)으로 나눴어요.",
+    "컴퓨터 운전 게임을 혼자 하거나 같은 또래 두 명이 지켜보는 상태에서 하게 했어요.",
+    "후기 청소년은 또래가 있을 때 위험 운전 지수가 50% 높았고, 초기 청소년은 두 배나 무모했어요.",
+    "성인은 혼자든 관찰되든 비슷했으므로 (A) 또래의 존재(presence), (B) 위험을 감수하다(take risks)예요."
+   ]
+  },
+  {
+   "n": 41,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "과식은 식량이 부족했던 시절에 생긴 타고난 생존 습관이라는 글이에요.",
+   "area": "제목 추론(장문)",
+   "why": "과식이 생존을 위해 우리 몸에 새겨진 타고난 습관이라는 것이 핵심이라 '과식: 우리 유전자에 뿌리박힌 것'이 제목이에요.",
+   "wrong": [
+    "① 맛있는 음식과 건강한 음식의 비교가 아니에요.",
+    "② 균형 잡힌 식단을 위한 단계가 아니에요.",
+    "④ 고열량 음식이 몸을 망치는 방법이 아니에요.",
+    "⑤ 식습관과 성격의 관계는 다루지 않아요."
+   ],
+   "key": [
+    "overeating",
+    "innate habits",
+    "survival"
+   ],
+   "summary": "과식은 생존 본능의 흔적이에요.",
+   "status": "ok",
+   "steps": [
+    "역사적으로 식량이 부족한 시기가 많아 먹을 수 있을 때 많이 먹었다고 해요.",
+    "과식은 생존에 필수였고, 고열량 음식에서 가장 큰 즐거움을 느꼈어요.",
+    "오늘날 대부분 지역은 식량이 풍부하지만 몸은 아직 따라잡지 못해 여전히 과식을 보상한다고 해요.",
+    "이는 단순한 중독이 아니라 타고난 습관이며, 이제는 몸과 소통해 그 습관을 고쳐야 한다고 해요."
+   ]
+  },
+  {
+   "n": 42,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "같은 글에서 문맥상 어색한 낱말을 찾는 문제예요.",
+   "area": "어휘(장문)",
+   "why": "과식 습관은 이제 필요 없으므로 강화할 것이 아니라 줄여야 해요. 그래서 (e) strengthen은 weaken(break)이 되어야 해요.",
+   "wrong": [
+    "① (a) questionable은 식량이 부족했던 시절과 맞아요.",
+    "② (b) longer lasting은 고열량 음식의 효과로 적절해요.",
+    "③ (c) rewarding은 몸이 과식에 쾌감을 준다는 뜻으로 적절해요.",
+    "④ (d) irrelevant는 풍요로운 지금은 필요 없다는 뜻으로 적절해요."
+   ],
+   "key": [
+    "food abundance",
+    "irrelevant now",
+    "strengthen → weaken"
+   ],
+   "summary": "이제는 과식 습관을 약화시켜야 해요.",
+   "status": "ok",
+   "steps": [
+    "(a) 다음 끼니를 먹을 수 있을지 '불확실했다(questionable)' → 적절해요.",
+    "(b) 고열량 음식은 '더 오래가는' 에너지 비축으로 이어졌다 → 적절해요.",
+    "(c) 몸은 여전히 과식을 '보상한다(rewarding)' → 적절, (d) 그 생존 메커니즘은 이제 '무관하다(irrelevant)' → 적절해요.",
+    "(e) 식량이 풍부한 새 환경을 몸에 알려 과식이라는 타고난 습관을 '약화시켜야(weaken)' 해요. strengthen(강화하다)은 반대예요."
+   ]
+  },
+  {
+   "n": 43,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "쉬운 길과 장애물이 있는 길을 택한 두 제자가 협곡을 뛰어넘는 시험을 치르는 이야기예요.",
+   "area": "장문 순서",
+   "why": "갈림길과 첫 제자의 선택(A) → 두 번째 제자의 선택과 도착(D) → 협곡 시험(B) → 결과(C) 순서예요.",
+   "wrong": [
+    "① (B)의 'He requested that they join him'은 길 끝에 도착한 (D) 뒤에 와야 해요.",
+    "② (C)의 결과가 시험(B) 전에 나올 수 없어요.",
+    "③ (C)를 (D) 앞에 둘 수 없어요.",
+    "⑤ (C)가 (B)보다 먼저 오면 협곡이 나오기 전에 뛰게 돼요."
+   ],
+   "key": [
+    "easier path",
+    "Jump!",
+    "made it across"
+   ],
+   "summary": "갈림길 → 도착 → 협곡 시험 → 결과 순서예요.",
+   "status": "ok",
+   "steps": [
+    "(A) 스승이 두 제자에게 숲길을 끝까지 따라가라고 하고, 첫 번째 제자는 쉬운 길을 택해요.",
+    "(D) 두 번째 제자는 장애물과 싸우며 가고, 첫 번째 제자는 먼저 도착해 뿌듯해하며, 두 번째 제자는 지쳐 후회해요.",
+    "(B) 스승이 사흘 뒤 협곡 앞에 모이게 해 '뛰어라!'라고 하자 첫 번째 제자는 낙담해요.",
+    "(C) 첫 번째 제자는 돌아서고, 두 번째 제자는 장애물이 준비였음을 깨닫고 뛰어넘어요."
+   ]
+  },
+  {
+   "n": 44,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "(a)~(e)가 각각 누구를 가리키는지 찾는 문제예요.",
+   "area": "지칭 추론",
+   "why": "(d)만 두 번째 제자를 가리키고, 나머지는 모두 첫 번째 제자를 가리켜요.",
+   "wrong": [
+    "① (a)는 첫 번째 제자예요.",
+    "② (b)는 첫 번째 제자예요.",
+    "③ (c)는 첫 번째 제자예요.",
+    "⑤ (e)는 첫 번째 제자예요."
+   ],
+   "key": [
+    "launched himself",
+    "second student",
+    "first student"
+   ],
+   "summary": "(d)만 두 번째 제자예요.",
+   "status": "ok",
+   "steps": [
+    "(a) He: 쉬운 길을 달리며 스스로 영리하다고 느낀 사람 → 첫 번째 제자예요.",
+    "(b) him: 스승이 바라본, 협곡을 보고 낙담한 사람 → 첫 번째 제자예요.",
+    "(c) his: 어깨를 으쓱하고 돌아선 사람 → 첫 번째 제자예요.",
+    "(d) He: 전속력으로 달려 협곡을 뛰어넘은 사람 → 두 번째 제자예요. (e) he: 장애물을 피해서 다행이라 생각한 사람 → 첫 번째 제자예요."
+   ]
+  },
+  {
+   "n": 45,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "이야기와 맞지 않는 것을 고르는 문제예요.",
+   "area": "내용 불일치(장문)",
+   "why": "첫 번째 제자는 협곡의 너비를 보고 가슴이 철렁했어요. '자신감을 보였다'는 ③이 적절하지 않아요.",
+   "wrong": [
+    "① 스승은 길을 끝까지 따라가라고 했어요.",
+    "② 길은 두 갈래였어요.",
+    "④ 두 번째 제자는 스승을 보고 미소 지었어요.",
+    "⑤ 두 번째 제자는 지쳐서 자기 선택을 후회하며 도착했어요."
+   ],
+   "key": [
+    "his heart sank",
+    "smiled",
+    "regretting"
+   ],
+   "summary": "첫 제자는 협곡 앞에서 낙담했어요.",
+   "status": "ok",
+   "steps": [
+    "(A) 'He gave them instructions to follow the path to its end' → ① 일치.",
+    "(A) 'The path split into two' → ② 일치.",
+    "(B) 'The first student looked at the distance and his heart sank' → 자신감이 아니라 낙담했어요(③ 불일치).",
+    "(C) 'The second student looked at the teacher and smiled' → ④ 일치, (D) 'arrived at the finish feeling tired and regretting the path he had chosen' → ⑤ 일치."
+   ]
+  }
+ ]
+}
