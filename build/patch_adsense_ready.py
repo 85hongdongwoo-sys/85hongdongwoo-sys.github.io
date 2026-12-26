@@ -379,6 +379,9 @@ if os.path.exists(sp):
         sm = sm.replace('</urlset>', '<url><loc>%s/ipsi/g/haeseol.html</loc><lastmod>2026-12-25</lastmod></url>\n</urlset>' % B, 1)
     if '<loc>%s/disclaimer.html</loc>' % B not in sm:
         sm = sm.replace('</urlset>', '<url><loc>%s/disclaimer.html</loc><lastmod>2026-12-25</lastmod></url>\n</urlset>' % B, 1)
+    for u in ['/ipsi/g/fsm.html'] + ['/ipsi/g/fsm/g%d-%d.html' % (g, r) for g in (1, 2, 3) for r in (1, 2, 3)]:
+        if os.path.exists(os.path.join(root, u.lstrip('/'))) and '<loc>%s%s</loc>' % (B, u) not in sm:
+            sm = sm.replace('</urlset>', '<url><loc>%s%s</loc><lastmod>2026-12-26</lastmod></url>\n</urlset>' % (B, u), 1)
     open(sp, 'w', encoding='utf-8').write(sm)
     print('sitemap urls', n0, '->', sm.count('<url>'))
 print('haeseol pages', withhs, '| noindex 기출', len(noidx), '| 출처 칸', nsrc, '| 하단 링크', nfoot)
