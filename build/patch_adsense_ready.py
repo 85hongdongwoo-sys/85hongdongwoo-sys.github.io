@@ -25,9 +25,13 @@ for fp in sorted(glob.glob(os.path.join(HDIR, '*.json'))):
     if not any(x.get('status') == 'ok' for x in d.get('items', [])):
         continue
     HS.setdefault('%s-%s' % (d['exam'], d['year']), []).append(d)
-_ORDER = ['국어', '영어', '한국사', '행정법총론', '행정학개론']
+_ORDER = ['국어', '수학', '영어', '한국사', '행정법총론', '행정학개론']
+def _ok(d):
+    n = (d.get('sname') or d['name'].split()[-1])
+    b = n.split('(')[0].split()[0]
+    return (_ORDER.index(b) if b in _ORDER else 99, n)
 for _k in HS:
-    HS[_k].sort(key=lambda d: (_ORDER.index(d.get('sname') or d['name'].split()[-1]) if (d.get('sname') or d['name'].split()[-1]) in _ORDER else 99))
+    HS[_k].sort(key=_ok)
 
 CSS = ('<style id="hs-css">.hs-sec .note{margin-bottom:12px}.hs-sub{font-size:16px;margin:18px 0 8px}'
        '.hs-q{border:1px solid #C9CDE6;border-radius:10px;margin:8px 0;background:#fff}'
@@ -83,8 +87,10 @@ def graph_svg(g):
         if x0 < 0 < x1: o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#B9BDD8"/>' % (sx(0), P, sx(0), H - P))
         o.append('<text x="%d" y="%.1f" class="hs-gt">x</text>' % (W - P + 4, (sy(0) if y0 < 0 < y1 else H - P) + 4))
         sh = g.get('shade')
+        if isinstance(sh, list): sh = sh[0] if sh and isinstance(sh[0], dict) else None
         if sh:
-            ft, fb = _f(sh['top']), _f(sh['bottom']); a, b = float(sh['a']), float(sh['b'])
+            ft, fb = _f(sh.get('top') or sh.get('expr') or sh.get('upper') or '0'), _f(sh.get('bottom') or sh.get('lower') or '0')
+            a, b = float(sh.get('a', sh.get('from', sh.get('x1', x0)))), float(sh.get('b', sh.get('to', sh.get('x2', x1))))
             xs = [a + (b - a) * i / 80 for i in range(81)]
             pts = ['%.1f,%.1f' % (sx(x), sy(ft(x))) for x in xs] + ['%.1f,%.1f' % (sx(x), sy(fb(x))) for x in reversed(xs)]
             o.append('<polygon points="%s" fill="#4A4FB8" fill-opacity=".15"/>' % ' '.join(pts))
@@ -108,6 +114,11 @@ def graph_svg(g):
                 lx, ly = segs[-1][-1].split(',')
                 lab(min(float(lx), W - 4), max(float(ly) - 6, 12), pm(c['label']), 'end', cols[i % 3])
         for sg in g.get('segments') or []:
+            if isinstance(sg, (list, tuple)):
+                if len(sg) == 4: sg = dict(x1=sg[0], y1=sg[1], x2=sg[2], y2=sg[3])
+                elif len(sg) == 2 and all(isinstance(q, (list, tuple)) for q in sg): sg = dict(x1=sg[0][0], y1=sg[0][1], x2=sg[1][0], y2=sg[1][1])
+                else: continue
+            sg = {k: float(sg.get(k, 0)) for k in ('x1', 'y1', 'x2', 'y2')}
             o.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#7F77DD" stroke-dasharray="4 3"/>' % (sx(sg['x1']), sy(sg['y1']), sx(sg['x2']), sy(sg['y2'])))
         for pt in g.get('points') or []:
             X, Y = sx(float(pt['x'])), sy(float(pt['y']))
