@@ -70,6 +70,12 @@ jobs:
         run: |
           if [ -n "$OPINET_KEY" ]; then pip install -q pyproj; fi
           python3 build/pubdata/fetch.py _site
+      - name: 법원경매 1회 유찰 물건 (서울·경기·인천 아파트·오피스텔, 하루 1번)
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          AUC_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: python3 build/pubdata/auction.py _site
       - name: 국가교통정보센터 CCTV·돌발상황 넣기 (data-its 브랜치, 3시간마다 갱신)
         continue-on-error: true
         run: |

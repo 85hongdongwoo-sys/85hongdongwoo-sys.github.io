@@ -1,0 +1,452 @@
+# -*- coding: utf-8 -*-
+"""홍라이프 도구 — 1회 유찰 경매 물건 (서울·경기·인천 아파트·오피스텔) 안전도·예상 낙찰가·수익
+데이터: /data/pub/auction/list.json (build/pubdata/auction.py 가 CI에서 하루 1번 수집)
+       /data/pub/apt/<시군구코드>.json (아파트 실거래가, v1·v2 형식 모두 읽음)
+등기부 PDF는 브라우저 안에서 pdf.js 로 읽고 서버로 보내지 않는다.
+사용: python3 build/newpages/gen_auction.py  → overlay/life/auction-1st.html"""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hwp'))
+import gen_hwp_tools as G
+
+KAKAO_KEY = 'c4a8d8392dd6a362db17cc44e5ae398b'   # gen_apt.py 와 같은 키
+
+AU_CSS = """<style>
+.au{--b:#4F46E5;--v:#7C3AED;--bg:#F5F4FF;--bg2:#EEF0FF;--line:#E2E1F5;--ink:#1E1B4B;--sub:#55557A;--ok:#4F46E5;--warn:#C2410C;--bad:#DC2626}
+.au,.au *{box-sizing:border-box}
+.au{font-weight:400;color:var(--ink)}
+.au b,.au strong,.au h3,.au h4{font-weight:600}
+.au-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.au-chip{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;font-weight:500}
+.au-chip[aria-pressed=true]{background:var(--bg2);border-color:#C7C5F3;color:#3730A3}
+.au .au-sel{width:auto;flex:1 1 28%;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);max-width:100%}
+.au-upd{font-size:12px;color:var(--sub);margin:2px 0 8px}
+.au-map{width:100%;height:42vh;min-height:280px;max-height:440px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.au-mapmsg{padding:18px;color:var(--sub);font-size:14px}
+.au-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.au-kpi>div{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--sub);min-width:0}
+.au-kpi b{display:block;font-size:16px;color:var(--ink);font-weight:600}
+.au-list{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:760px){.au-list{grid-template-columns:1fr 1fr}}
+.au-card{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#fff;cursor:pointer;transition:.12s;min-width:0}
+.au-card:hover,.au-card.on{border-color:#A5A3EE;box-shadow:0 2px 10px rgba(79,70,229,.08)}
+.au-top{display:flex;align-items:center;gap:7px;min-width:0}
+.au-g{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;color:#fff;font-size:14px;font-weight:600}
+.g-A{background:#4F46E5}.g-B{background:#0E7490}.g-C{background:#EA580C}.g-D{background:#DC2626}.g-x{background:#8B8BA7}
+.au-card .nm{font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.au-ty{flex:none;font-size:11.5px;color:#4338CA;background:var(--bg2);border-radius:6px;padding:2px 6px}
+.au-ty.ofc{color:#6D28D9;background:#F3EEFF}
+.au-ad{font-size:12.5px;color:var(--sub);margin:5px 0 8px;overflow-wrap:anywhere}
+.au-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.au-nums>div{min-width:0}
+.au-nums span{display:block;font-size:11.5px;color:var(--sub)}
+.au-nums b{font-size:15px;white-space:nowrap}
+.au-nums i{font-style:normal;font-size:12px;color:#6D28D9;margin-left:3px}
+.au-foot{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
+.au-foot b{color:var(--b)}
+.au-empty{text-align:center;color:var(--sub);padding:28px 10px;font-size:14px}
+.au-lab{background:#fff;border:1.5px solid var(--b);color:var(--ink);font-size:12px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 4px rgba(30,27,75,.18);cursor:pointer}
+.au-lab i{font-style:normal;color:#fff;border-radius:5px;padding:0 4px;margin-right:4px}
+/* 분석 창 */
+.au-dim{position:fixed;inset:0;background:rgba(30,27,75,.35);z-index:10000;display:none}
+.au-dim.on{display:block}
+.au-pan{position:fixed;z-index:10001;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;inset:0}
+.au-pan.on{display:block}
+@media(min-width:900px){.au-pan{left:auto;width:560px;box-shadow:-6px 0 24px rgba(30,27,75,.15)}}
+.au-ph{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:8px;z-index:2}
+.au-ph h3{margin:0;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-x{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:5px 11px;font-size:13.5px;cursor:pointer;font-family:inherit;color:var(--sub)}
+.au-pb{padding:12px 14px 40px}
+.au-sec{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:0 0 10px}
+.au-sec h4{margin:0 0 8px;font-size:15px}
+.au-ring{display:flex;gap:14px;align-items:center}
+.au-ring svg{flex:none}
+.au-ring .t{min-width:0;font-size:13.5px;color:var(--sub);line-height:1.55}
+.au-ring .t b{color:var(--ink);font-size:15.5px}
+.au-why{list-style:none;padding:0;margin:4px 0 0}
+.au .au-why li{list-style:none;background:none;border-radius:0;margin:0;position:relative;padding:6px 0 6px 22px;font-size:13.5px;line-height:1.55;border-top:1px dashed var(--line)}
+.au-why li:first-child{border-top:0}
+.au-why li:before{content:'';position:absolute;left:4px;top:12px;width:9px;height:9px;border-radius:50%}
+.au-why .ok:before{background:#6366F1}.au-why .warn:before{background:#F97316}.au-why .bad:before{background:#DC2626}.au-why .info:before{background:#A5A3C8}
+.au-why em{font-style:normal;font-size:12px;color:var(--sub);margin-left:4px}
+.au-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.au-t{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+.au-t th,.au-t td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
+.au-t th{color:var(--sub);font-weight:500;font-size:12px;white-space:nowrap}
+.au-st{display:inline-block;border-radius:6px;padding:1px 6px;font-size:12px;white-space:nowrap}
+.st-base{background:#EEF0FF;color:#3730A3}.st-take{background:#FEE2E2;color:#B91C1C}.st-gone{background:#F1F5F9;color:#475569}.st-del{background:#F8FAFC;color:#94A3B8;text-decoration:line-through}.st-warn{background:#FFEDD5;color:#9A3412}
+.au-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.au-f label{display:block;font-size:12.5px;color:var(--sub);min-width:0}
+.au .au-f input,.au .au-f select{display:block;width:100%;min-height:40px;margin-top:3px;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff}
+.au-f .w{grid-column:1/-1}
+.au-chk{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;margin:4px 0}
+.au-chk label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.au-btn{border:1px solid #C7C5F3;background:var(--bg2);color:#3730A3;border-radius:9px;padding:6px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;font-weight:500}
+.au-btn.s{padding:4px 9px;font-size:12.5px}
+.au .au-drop{display:block;width:100%;border:1.5px dashed #C7C5F3;border-radius:12px;padding:14px;text-align:center;background:var(--bg);font-size:13.5px;color:var(--sub);cursor:pointer}
+.au-drop b{color:#3730A3}
+.au-res{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.au-res>div{background:var(--bg);border-radius:11px;padding:8px 10px;min-width:0}
+.au-res span{display:block;font-size:12px;color:var(--sub)}
+.au-res b{font-size:17px;white-space:nowrap}
+.au-res .big{grid-column:1/-1;background:linear-gradient(135deg,#EEF0FF,#F3EEFF)}
+.au-res .big b{font-size:21px}
+.pos{color:#4338CA}.neg{color:#DC2626}
+.au-note{font-size:12.5px;color:var(--sub);background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.6}
+.au-warn{font-size:13px;color:#7C2D12;background:#FFF4EC;border:1px solid #FED7AA;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.6}
+.au-hist{font-size:12.5px;color:var(--sub)}
+.au-mk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.au-mk span{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:2px 6px;color:var(--sub)}
+.au-dl{font-size:12.5px;color:var(--sub);margin-top:6px;overflow-wrap:anywhere}
+.au-lnk{color:#4338CA}
+@media(max-width:420px){.au-kpi{grid-template-columns:1fr 1fr}.au-res b{font-size:16px}.au-nums b{font-size:14px}}
+</style>"""
+
+AU_HTML = AU_CSS + """
+<script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=""" + KAKAO_KEY + """&autoload=false&libraries=services,clusterer"></script>
+<div class="au" id="au">
+ <div class="au-bar" id="auType">
+  <button class="au-chip" data-t="" aria-pressed="true">전체</button>
+  <button class="au-chip" data-t="apt" aria-pressed="false">아파트</button>
+  <button class="au-chip" data-t="ofc" aria-pressed="false">오피스텔</button>
+ </div>
+ <div class="au-bar">
+  <select class="au-sel" id="auSido" aria-label="지역"><option value="">서울·경기·인천</option><option>서울</option><option>경기</option><option>인천</option></select>
+  <select class="au-sel" id="auSgg" aria-label="시군구"><option value="">시·군·구 전체</option></select>
+  <select class="au-sel" id="auSort" aria-label="정렬"><option value="safe">안전도 높은 순</option><option value="date">매각기일 빠른 순</option><option value="rate">최저가율 낮은 순</option><option value="gain">예상 수익 큰 순</option><option value="low">최저가 낮은 순</option></select>
+ </div>
+ <p class="au-upd" id="auUpd"></p>
+ <div class="au-map" id="auMap"></div>
+ <div class="au-kpi" id="auKpi"></div>
+ <div class="au-list" id="auList"><div class="au-empty">불러오는 중…</div></div>
+ <p class="au-note">법원경매정보 공개 목록에서 <b>유찰 1회</b>·<b>아파트·오피스텔</b>·<b>서울·경기·인천</b> 물건만 하루 한 번 모아요. 안전도·예상 낙찰가·수익은 공개 정보와 입력값으로 계산한 <b>참고용</b>이며 투자 권유가 아니에요. 입찰 전 반드시 <b>매각물건명세서·등기부</b>를 직접 확인하세요.</p>
+ <div class="au-dim" id="auDim"></div>
+ <div class="au-pan" id="auPan" role="dialog" aria-modal="true" aria-labelledby="auPT"></div>
+</div>"""
+
+AU_JS = r"""
+(function(){
+var $=function(s,el){return (el||document).querySelector(s)},$$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
+function eok(won){if(!won&&won!==0)return '-';var m=won/10000;if(Math.abs(m)>=10000){var e=m/10000;return (Math.round(e*100)/100).toLocaleString()+'억'}return Math.round(m).toLocaleString()+'만'}
+function py(m2){return m2?Math.round(m2/3.3058):0}
+function today(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)}
+function dday(s){if(!s)return '';var t=Date.parse(today()),d=Date.parse(s);var n=Math.round((d-t)/864e5);return n===0?'오늘':n>0?'D-'+n:'지남'}
+function md(s){return s?(+s.slice(5,7))+'/'+(+s.slice(8,10)):'-'}
+// 1회 유찰 물건 평균 낙찰가율 기본값(감정가 대비 %) — 대략값, 사용자가 분석 창에서 바꿀 수 있음
+var RATE={'서울':{apt:88,ofc:72},'경기':{apt:82,ofc:68},'인천':{apt:76,ofc:63}};
+var RATE_NOTE='2025~2026년 수도권 아파트 경매 월별 낙찰가율(서울 90%대, 경기 80%대 중반, 인천 70%대 후반으로 보도)과, 1회 유찰 물건이 신건보다 조금 낮게 낙찰되는 경향을 반영한 대략값이에요. 오피스텔은 아파트보다 10~15%p 낮게 잡았어요. 최근 통계로 바꿔 넣으세요.';
+var S={items:[],type:'',sido:'',sgg:'',sort:'safe',apt:{},ov:{}};
+try{S.ov=JSON.parse(localStorage.getItem('hl_auc_ov_v1')||'{}')}catch(e){}
+function saveOv(){try{localStorage.setItem('hl_auc_ov_v1',JSON.stringify(S.ov))}catch(e){}}
+
+// ── 실거래가 (v1: cols apt,dong,amt,area,floor,year,date / v2: cx + rows[c,amt,area,floor,date(YYMMDD),bdong]) ──
+function loadApt(code){
+ if(!code)return Promise.resolve(null);
+ if(S.apt[code]!==undefined)return Promise.resolve(S.apt[code]);
+ return fetch('/data/pub/apt/'+code+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
+  var out=null;
+  if(d&&d.rows&&d.rows.length){out=[];
+   if(d.cx&&d.cx.rows){var cx=d.cx.rows;d.rows.forEach(function(r){var c=cx[r[0]];if(!c)return;var s=String(r[4]);while(s.length<6)s='0'+s;out.push({apt:c[1],dong:c[2],amt:r[1],area:r[2],date:'20'+s.slice(0,2)+'-'+s.slice(2,4)+'-'+s.slice(4,6)})})}
+   else{var C=d.cols||['apt','dong','amt','area','floor','year','date'],ix=function(k){return C.indexOf(k)};d.rows.forEach(function(r){out.push({apt:r[ix('apt')],dong:r[ix('dong')],amt:r[ix('amt')],area:r[ix('area')],date:String(r[ix('date')]||'')})})}
+  }
+  S.apt[code]=out;return out});
+}
+function norm(s){return String(s||'').replace(/\(.*?\)/g,'').replace(/아파트|APT|apt|오피스텔|\s|[0-9]+동$/g,'').replace(/제?([0-9]+)차/g,'$1').toLowerCase()}
+function market(it){
+ var deals=S.apt[it.sgg];if(!deals||it.type!=='apt'||!it.danji)return null;
+ var n=norm(it.danji);if(n.length<2)return null;
+ var same=deals.filter(function(x){var a=norm(x.apt);return a&&(a===n||(a.length>=3&&n.indexOf(a)>=0)||(n.length>=3&&a.indexOf(n)>=0))&&(!it.dong||!x.dong||x.dong===it.dong)});
+ if(!same.length)return {n:0,all:0};
+ var ar=it.area||0,near=ar?same.filter(function(x){return Math.abs(x.area-ar)<=Math.max(3,ar*.08)}):same;
+ near.sort(function(a,b){return b.date.localeCompare(a.date)});
+ var use=near.slice(0,8);if(!use.length)return {n:0,all:same.length};
+ var v=use.map(function(x){return x.amt}).sort(function(a,b){return a-b});var med=v[Math.floor(v.length/2)]*10000;
+ return {n:near.length,all:same.length,med:med,name:same[0].apt,recent:use.slice(0,5)};
+}
+
+// ── 안전도 판단 ──
+var TAKE={jeonse:['선순위 전세권',30,'배당요구를 하지 않은 선순위 전세권은 낙찰자가 전세금을 떠안아요.'],gacheo:['선순위 가처분',35,'말소기준권리보다 앞선 가처분은 소멸하지 않아 소유권을 잃을 수도 있어요.'],gadeung:['선순위 소유권이전청구권 가등기',35,'본등기가 되면 낙찰자의 소유권이 사라질 수 있어요.'],yuchi:['유치권 신고',25,'공사대금 등 유치권은 등기 없이 주장돼요. 성립 여부·점유 확인이 필요해요.'],jisang:['법정지상권',25,'토지·건물 소유자가 달라 건물을 쓰는 데 제약이 생길 수 있어요.'],daeji:['대지권 미등기',18,'대지권 가격이 감정가에 들어갔는지, 분양대금 완납 여부를 확인해야 해요.'],tojib:['토지 별도등기',15,'토지에 따로 근저당 등이 있어 인수 여부를 매각물건명세서로 확인해야 해요.'],yego:['예고등기',20,'소송 결과에 따라 등기가 바뀔 수 있다는 경고예요.'],jibun:['지분 매각',30,'일부 지분만 팔려 사용·처분이 어렵고 공유물분할 소송이 필요할 수 있어요.']};
+var FLAGMAP={'유치권':'yuchi','법정지상권':'jisang','대지권미등기':'daeji','별도등기':'tojib','예고등기':'yego','가처분':'gacheo','가등기':'gadeung','전세권':'jeonse','지분':'jibun'};
+function ovOf(it){var o=S.ov[it.id]||{};o.take=o.take||{};o.ten=o.ten||[];return o}
+function analyze(it){
+ var o=ovOf(it),why=[],sc=100,m=market(it),take=0;
+ var base=o.base||'';
+ // 비고 문구로 미리 표시 (사용자가 체크를 풀 수 있음)
+ var auto={};(it.flags||[]).forEach(function(f){if(FLAGMAP[f])auto[FLAGMAP[f]]=1});
+ if(!base)why.push(['warn','말소기준권리 날짜를 아직 몰라요 — 등기부 PDF를 올리거나 매각물건명세서의 <b>최선순위 설정일자</b>를 넣으면 정확해져요.']),sc-=8;
+ else why.push(['ok','말소기준권리 <b>'+esc(base)+'</b>'+(o.baseType?' ('+esc(o.baseType)+')':'')+' — 이 날짜 뒤의 근저당·가압류·압류 등은 매각으로 모두 지워져요.']);
+ var anyTake=false;
+ Object.keys(TAKE).forEach(function(k){var on=o.take[k]!==undefined?o.take[k]:!!auto[k];if(on){anyTake=true;var t=TAKE[k];var p=(o.take[k]===undefined&&auto[k])?Math.round(t[1]*.6):t[1];sc-=p;why.push([p>=25?'bad':'warn','<b>'+t[0]+'</b> — '+t[2]+(o.take[k]===undefined?'<em>(비고 문구로 추정)</em>':'')])}});
+ if(base&&!anyTake)why.push(['ok','인수되는 권리(선순위 전세권·가처분·가등기·유치권·법정지상권·대지권 미등기·토지별도등기)가 <b>표시되지 않았어요</b>.']);
+ // 임차인
+ var tenTake=0;
+ o.ten.forEach(function(t,i){if(!t.in)return;var dep=+t.dep||0;
+  if(!base){why.push(['warn','임차인'+(i+1)+' 전입 '+esc(t.in)+' — 말소기준권리 날짜를 넣어야 대항력을 판단할 수 있어요.']);sc-=5;return}
+  if(t.in<base){
+   if(t.dem==='Y'&&t.fix&&t.fix<base){why.push(['warn','임차인'+(i+1)+' <b>대항력 있음</b>·배당요구함·확정일자 빠름 — 낙찰대금에서 먼저 배당받아 대부분 인수 위험이 낮지만, 낙찰가가 낮으면 부족분을 떠안아요.']);sc-=6}
+   else if(t.dem==='Y'){why.push(['bad','임차인'+(i+1)+' <b>대항력 있음</b>·배당요구는 했지만 확정일자가 늦거나 없음 — 보증금 '+eok(dep*10000)+' 중 배당 못 받은 만큼 인수해요(계산엔 보수적으로 전액 넣었어요).']);sc-=18;tenTake+=dep}
+   else{why.push(['bad','임차인'+(i+1)+' <b>대항력 있음·배당요구 안 함</b> — 보증금 '+eok(dep*10000)+'을 낙찰자가 그대로 물어줘야 해요.']);sc-=30;tenTake+=dep}
+  }else why.push(['ok','임차인'+(i+1)+' 전입 '+esc(t.in)+'이 말소기준권리보다 늦어 <b>대항력 없음</b> — 보증금 인수 없이 명도 대상이에요.']);
+ });
+ if(!o.ten.length)why.push(['info','임차인 정보를 넣지 않았어요. 매각물건명세서의 점유자·전입일·확정일자·배당요구 칸을 보고 넣어 주세요.']);
+ // 시세
+ if(m&&m.med){
+  var r=it.appraisal/m.med;
+  if(r>1.1){why.push(['warn','감정가가 최근 실거래 중간값('+eok(m.med)+')보다 <b>'+Math.round((r-1)*100)+'% 높아요</b>. 감정 시점 뒤 시세가 내렸을 수 있어요.']);sc-=8}
+  else if(r<.92)why.push(['ok','감정가가 최근 실거래 중간값('+eok(m.med)+')보다 '+Math.round((1-r)*100)+'% 낮아 가격 면에서 유리해요.']);
+  else why.push(['ok','감정가가 최근 실거래 중간값('+eok(m.med)+')과 비슷해요.']);
+  if(it.minPrice>m.med){why.push(['bad','최저가가 이미 시세보다 높아요 — 낙찰받아도 손해일 가능성이 커요.']);sc-=15}
+  if(m.n<2){why.push(['warn','같은 단지·비슷한 면적 최근 거래가 '+m.n+'건뿐이라 시세 근거가 약해요.']);sc-=5}
+  else why.push(['info','같은 단지 비슷한 면적 최근 거래 '+m.n+'건 기준 (단지 전체 '+m.all+'건).']);
+ }else if(it.type==='apt'){why.push(['warn','같은 단지 실거래를 찾지 못했어요 — 시세를 직접 넣어 주세요(네이버 부동산·국토부 실거래가).']);sc-=6}
+ if(it.resale||(it.flags||[]).indexOf('재매각')>=0){why.push(['bad','<b>재매각</b> 물건 — 앞 낙찰자가 대금을 내지 않았어요. 보증금이 20%로 오르는 경우가 많고, 포기한 이유(인수 권리 등)를 꼭 확인하세요.']);sc-=15}
+ if((it.flags||[]).indexOf('특별매각조건')>=0){why.push(['warn','특별매각조건이 있어요(보증금 20%, 농지취득자격 등). 매각물건명세서에서 조건을 확인하세요.']);sc-=5}
+ if(!o.ten.length&&(it.flags||[]).indexOf('대항력')>=0){why.push(['bad','비고에 <b>대항력 있는 임차인</b> 문구가 있어요 — 매각물건명세서에서 배당요구·확정일자를 확인해 아래 임차인 칸에 넣어 주세요.']);sc-=15}
+ else if(!o.ten.length&&(it.flags||[]).indexOf('선순위')>=0){why.push(['warn','비고에 <b>선순위</b> 문구(선순위 임차인·전세권 등)가 있어요 — 인수 여부를 꼭 확인하세요.']);sc-=10}
+ if((it.flags||[]).indexOf('위반건축물')>=0){why.push(['warn','위반건축물 표시 — 이행강제금·대출 제한이 있을 수 있어요.']);sc-=8}
+ if(it.type==='ofc'){why.push(['info','오피스텔은 <b>주거용·업무용</b>에 따라 주택 수·세금이 달라요. 낙찰 취득세는 4.6%(주택 아님)이고, 주거용으로 쓰면 다른 집 취득세·양도세 계산 때 주택 수에 들어갈 수 있어요.']);sc-=4}
+ sc=Math.max(0,Math.min(100,Math.round(sc)));
+ if(!base&&sc>84){sc=84;why.push(['info','등기부·매각물건명세서를 확인하기 전이라 <b>최고 B등급</b>까지만 줘요. 말소기준권리 날짜를 넣으면 A등급이 나올 수 있어요.'])}
+ var g=sc>=85?'A':sc>=70?'B':sc>=50?'C':'D';
+ // 예상 낙찰가
+ var rate=o.rate||(RATE[it.sido]||RATE['경기'])[it.type]||80;
+ var mk=o.mkt?o.mkt*10000:(m&&m.med?m.med:0);
+ var basis=mk?(mk*.6+it.appraisal*.4):it.appraisal;
+ var est=Math.max(it.minPrice+1e6,Math.round(basis*rate/100/1e5)*1e5);
+ var lo=Math.max(it.minPrice,Math.round(est*.96/1e5)*1e5),hi=Math.round(est*1.04/1e5)*1e5;
+ var bid=o.bid?o.bid*10000:est;
+ var sell=mk||it.appraisal;
+ var taxR=o.tax!=null?+o.tax:defTax(it,bid);
+ var tax=Math.round(bid*taxR/100),legal=o.legal!=null?o.legal*10000:Math.round((bid*.002+800000)/1e4)*1e4;
+ var evict=o.evict!=null?o.evict*10000:(it.type==='ofc'?2e6:3e6),repair=(o.repair||0)*10000;
+ var takeDep=(o.takeDep!=null?o.takeDep:tenTake)*10000;
+ var cost=tax+legal+evict+repair+takeDep,gain=sell-bid-cost;
+ var depR=(it.resale||(it.flags||[]).indexOf('재매각')>=0||(it.flags||[]).indexOf('특별매각조건')>=0)?.2:.1;
+ return {score:sc,grade:g,why:why,m:m,rate:rate,est:est,lo:lo,hi:hi,bid:bid,sell:sell,mk:mk,taxR:taxR,tax:tax,legal:legal,evict:evict,repair:repair,takeDep:takeDep,cost:cost,gain:gain,roi:bid?gain/(bid+cost)*100:0,dep:Math.round(it.minPrice*depR),depR:depR,o:o};
+}
+function defTax(it,bid){if(it.type==='ofc')return 4.6;var big=(it.area||0)>85;if(bid<=6e8)return big?1.3:1.1;if(bid<=9e8)return big?2.4:2.2;return big?3.5:3.3}
+
+// ── 목록 ──
+function filtered(){
+ var a=S.items.filter(function(it){return (!S.type||it.type===S.type)&&(!S.sido||it.sido===S.sido)&&(!S.sgg||it.sigungu===S.sgg)});
+ a.forEach(function(it){it._a=analyze(it)});
+ var k=S.sort;
+ a.sort(function(x,y){return k==='date'?(x.saleDate||'9').localeCompare(y.saleDate||'9'):k==='rate'?x.rate-y.rate:k==='gain'?((y._a.mk?y._a.gain:-1e15)-(x._a.mk?x._a.gain:-1e15)):k==='low'?x.minPrice-y.minPrice:(y._a.score-x._a.score)||(x.saleDate||'').localeCompare(y.saleDate||'')});
+ return a;
+}
+function card(it,i){var a=it._a;
+ return '<div class="au-card" data-i="'+i+'" tabindex="0"><div class="au-top"><span class="au-g g-'+a.grade+'" title="안전도 '+a.score+'점">'+a.grade+'</span><span class="nm">'+esc(it.danji||it.dong+' '+(it.type==='ofc'?'오피스텔':'아파트'))+'</span><span class="au-ty'+(it.type==='ofc'?' ofc':'')+'">'+(it.type==='ofc'?'오피스텔':'아파트')+'</span></div>'+
+ '<div class="au-ad">'+esc(it.sido+' '+it.sigungu+' '+it.dong)+(it.area?' · '+it.area+'㎡('+py(it.area)+'평)':'')+' · '+esc(it.court.replace('지방법원','').replace('지원',' 지원'))+' '+esc(it.caseNo)+'</div>'+
+ '<div class="au-nums"><div><span>감정가</span><b>'+eok(it.appraisal)+'</b></div><div><span>최저가</span><b>'+eok(it.minPrice)+'<i>'+Math.round(it.rate)+'%</i></b></div><div><span>시세</span><b>'+(a.mk?eok(a.mk):'-')+'</b></div></div>'+
+ '<div class="au-foot"><span>매각 '+md(it.saleDate)+' ('+dday(it.saleDate)+')</span><span>예상 낙찰 <b>'+eok(a.est)+'</b> · 수익 <b class="'+(a.gain>=0?'pos':'neg')+'">'+eok(a.gain)+'</b></span></div></div>';
+}
+var VIEW=[];
+function render(){
+ VIEW=filtered();
+ var n=VIEW.length,ga=VIEW.filter(function(x){return x._a.grade==='A'||x._a.grade==='B'}).length;
+ var avgR=n?Math.round(VIEW.reduce(function(s,x){return s+x.rate},0)/n):0;
+ var soon=VIEW.filter(function(x){var d=dday(x.saleDate);return d==='오늘'||(/^D-\d$/).test(d)}).length;
+ $('#auKpi').innerHTML='<div>물건<b>'+n+'건</b></div><div>안전 A등급<b>'+ga+'건</b></div><div>평균 최저가율<b>'+avgR+'%</b></div><div>7일 안 매각<b>'+soon+'건</b></div>';
+ $('#auList').innerHTML=n?VIEW.map(card).join(''):'<div class="au-empty">조건에 맞는 1회 유찰 물건이 없어요.<br><span style="font-size:12.5px">매각기일이 2주 안에 잡힌 물건만 공개돼요. 지역·용도를 바꿔 보세요.</span></div>';
+ $$('.au-card').forEach(function(el){el.onclick=function(){open(VIEW[+el.dataset.i])};el.onkeydown=function(e){if(e.key==='Enter')el.onclick()}});
+ drawMap();
+}
+function fillSgg(){var s={};S.items.forEach(function(it){if(!S.sido||it.sido===S.sido)s[it.sigungu]=1});
+ $('#auSgg').innerHTML='<option value="">시·군·구 전체</option>'+Object.keys(s).sort().map(function(k){return '<option'+(k===S.sgg?' selected':'')+'>'+esc(k)+'</option>'}).join('')}
+
+// ── 지도 ──
+var map=null,clus=null,geo=null,OVS=[];
+var GC={A:'#4F46E5',B:'#0E7490',C:'#EA580C',D:'#DC2626'};
+function initMap(){
+ if(typeof kakao==='undefined'||!kakao.maps){$('#auMap').innerHTML='<div class="au-mapmsg">지도를 불러오지 못했어요. 목록에서 물건을 골라 보세요.</div>';return}
+ kakao.maps.load(function(){map=new kakao.maps.Map($('#auMap'),{center:new kakao.maps.LatLng(37.5,127.0),level:9});geo=new kakao.maps.services.Geocoder();drawMap()});
+}
+var GEOK='hl_auc_geo_v1',GEO={};try{GEO=JSON.parse(localStorage.getItem(GEOK)||'{}')}catch(e){}
+function drawMap(){
+ if(!map)return;OVS.forEach(function(o){o.setMap(null)});OVS=[];
+ var bounds=new kakao.maps.LatLngBounds(),cnt=0,pend=[];
+ VIEW.slice(0,150).forEach(function(it,i){var ll=it.lat&&it.lng?[it.lat,it.lng]:GEO[it.id];if(ll){add(it,i,ll);cnt++}else if(GEO[it.id]!==null)pend.push([it,i])});
+ function add(it,i,ll){var p=new kakao.maps.LatLng(ll[0],ll[1]);bounds.extend(p);var a=it._a;var el=document.createElement('span');el.className='au-lab';el.style.borderColor=GC[a.grade];el.innerHTML='<i style="background:'+GC[a.grade]+'">'+a.grade+'</i>'+eok(it.minPrice);el.onclick=function(){open(it)};
+  var ov=new kakao.maps.CustomOverlay({position:p,content:el,yAnchor:1.2});ov.setMap(map);OVS.push(ov)}
+ if(cnt)map.setBounds(bounds);
+ var k=0;(function next(){if(k>=pend.length||k>40){try{localStorage.setItem(GEOK,JSON.stringify(GEO))}catch(e){}return}var q=pend[k++];var addr=(q[0].addr||'').replace(/\(.*$/,'').replace(/\s\d+층.*$/,'');
+  geo.addressSearch(addr,function(r,st){if(st===kakao.maps.services.Status.OK&&r[0]){GEO[q[0].id]=[+r[0].y,+r[0].x];add(q[0],q[1],GEO[q[0].id])}else GEO[q[0].id]=null;setTimeout(next,120)})})();
+}
+
+// ── 분석 창 ──
+var CUR=null;
+function open(it){CUR=it;$('#auDim').classList.add('on');$('#auPan').classList.add('on');document.body.style.overflow='hidden';paint();
+ $$('.au-card').forEach(function(el){el.classList.toggle('on',VIEW[+el.dataset.i]===it)});
+ try{history.replaceState(null,'','#'+encodeURIComponent(it.id))}catch(e){}
+ if(map&&it.lat){map.setLevel(4);map.panTo(new kakao.maps.LatLng(it.lat,it.lng))}}
+function close(){$('#auDim').classList.remove('on');$('#auPan').classList.remove('on');document.body.style.overflow='';CUR=null;render()}
+function ring(sc,g){var r=34,c=2*Math.PI*r,col=GC[g]||'#8B8BA7';return '<svg width="88" height="88" viewBox="0 0 88 88" aria-label="안전도 '+sc+'점"><circle cx="44" cy="44" r="'+r+'" fill="none" stroke="#ECEBFA" stroke-width="9"/><circle cx="44" cy="44" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(c*sc/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 44 44)"/><text x="44" y="42" text-anchor="middle" font-size="22" font-weight="600" fill="#1E1B4B">'+sc+'</text><text x="44" y="60" text-anchor="middle" font-size="12" fill="#55557A">'+g+'등급</text></svg>'}
+var GTXT={A:'권리관계가 깔끔해 보여요. 시세·명도만 확인하면 돼요.',B:'대체로 괜찮지만 확인할 점이 있어요.',C:'인수 위험이 있어 꼼꼼한 확인이 필요해요.',D:'초보자에겐 위험해요. 전문가 상담을 권해요.'};
+function paint(){var it=CUR;if(!it)return;var a=analyze(it),o=a.o,m=a.m;
+ var h='<div class="au-ph"><h3 id="auPT">'+esc(it.danji||it.dong)+' · '+esc(it.caseNo)+'</h3><button class="au-x" id="auX">닫기</button></div><div class="au-pb">';
+ h+='<div class="au-sec"><div class="au-ring">'+ring(a.score,a.grade)+'<div class="t"><b>안전도 '+a.grade+'등급</b><br>'+GTXT[a.grade]+'<div class="au-dl">'+esc(it.addr)+'</div></div></div></div>';
+ h+='<div class="au-sec"><h4>물건 정보</h4><div class="au-tw"><table class="au-t"><tr><th>감정가</th><td>'+eok(it.appraisal)+'</td><th>최저가</th><td>'+eok(it.minPrice)+' ('+Math.round(it.rate)+'%)</td></tr>'+
+  '<tr><th>매각기일</th><td>'+esc(it.saleDate)+' '+dday(it.saleDate)+'</td><th>보증금</th><td>'+eok(a.dep)+' ('+Math.round(a.depR*100)+'%)</td></tr>'+
+  '<tr><th>면적</th><td>'+(it.area?it.area+'㎡ ('+py(it.area)+'평)':'-')+'</td><th>법원</th><td>'+esc(it.court)+' '+esc(it.dept||'')+'</td></tr>'+
+  (it.claimDeadline?'<tr><th>배당요구종기</th><td>'+esc(it.claimDeadline)+'</td><th>청구금액</th><td>'+eok(it.claim)+'</td></tr>':'')+
+  '</table></div>'+(it.remarks?'<div class="au-dl"><b>비고</b> '+esc(it.remarks)+'</div>':'')+
+  (it.hist&&it.hist.length?'<div class="au-hist" style="margin-top:6px"><b>기일내역</b> '+it.hist.filter(function(x){return x[1]}).map(function(x){return esc(x[1])+' '+eok(x[2])+' '+esc(x[3]||'')}).join(' → ')+'</div>':'')+
+  '<div class="au-dl">원문: <a class="au-lnk" href="https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ159M00.xml&pgjId=159M00" target="_blank" rel="noopener">법원경매정보 경매사건검색</a>에서 '+esc(it.court)+' '+esc(it.caseNo)+'</div></div>';
+ // 판단 이유
+ h+='<div class="au-sec"><h4>왜 이 등급인가요?</h4><ul class="au-why">'+a.why.map(function(w){return '<li class="'+w[0]+'">'+w[1]+'</li>'}).join('')+'</ul></div>';
+ // 등기부
+ h+='<div class="au-sec"><h4>등기부로 권리 분석</h4><label class="au-drop" id="auDrop"><input type="file" accept="application/pdf" id="auPdf" hidden><b>등기부 PDF 올리기</b><br>인터넷등기소 열람용 PDF · 휴대폰 안에서만 읽고 서버로 보내지 않아요</label>';
+ if(o.reg&&o.reg.length){h+='<div class="au-tw" style="margin-top:8px"><table class="au-t"><tr><th>구</th><th>접수일</th><th>권리</th><th>금액</th><th>판정</th></tr>'+o.reg.map(function(e){return '<tr><td>'+e.sec+'</td><td>'+esc(e.date)+'</td><td>'+esc(e.kind)+'</td><td>'+(e.amt?eok(e.amt):'')+'</td><td><span class="au-st st-'+e.st+'">'+esc(e.stt)+'</span></td></tr>'}).join('')+'</table></div><p class="au-note">글자로 읽은 결과라 빠지거나 틀릴 수 있어요. 말소된 줄은 줄그음으로 표시해요. <b>말소사항 포함 열람본</b>보다 <b>현재 유효사항</b>만 있는 요약본이 더 정확해요.</p>'}
+ h+='<div class="au-f" style="margin-top:8px"><label>말소기준권리 날짜 (최선순위 설정일자)<input type="date" id="auBase" value="'+esc(o.base||'')+'"></label><label>종류<input id="auBaseT" placeholder="근저당·가압류 등" value="'+esc(o.baseType||'')+'"></label></div>';
+ var auto={};(it.flags||[]).forEach(function(f){if(FLAGMAP[f])auto[FLAGMAP[f]]=1});
+ h+='<div style="font-size:12.5px;color:var(--sub);margin-top:8px">인수되는 권리 (매각물건명세서 \'매각으로 소멸되지 않는 것\' 칸)</div><div class="au-chk">'+Object.keys(TAKE).map(function(k){var on=o.take[k]!==undefined?o.take[k]:!!auto[k];return '<label><input type="checkbox" data-k="'+k+'"'+(on?' checked':'')+'>'+TAKE[k][0]+'</label>'}).join('')+'</div></div>';
+ // 임차인
+ h+='<div class="au-sec"><h4>임차인 (매각물건명세서 보고 입력)</h4><div id="auTen">'+(o.ten.length?'':'<p class="au-note" style="margin:0 0 8px">점유자가 소유자뿐이면 비워 두세요.</p>')+o.ten.map(function(t,i){return '<div class="au-f" data-ti="'+i+'" style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--line)"><label>전입일<input type="date" data-f="in" value="'+esc(t.in||'')+'"></label><label>확정일자<input type="date" data-f="fix" value="'+esc(t.fix||'')+'"></label><label>배당요구<select data-f="dem"><option value="Y"'+(t.dem==='Y'?' selected':'')+'>했음</option><option value="N"'+(t.dem==='N'?' selected':'')+'>안 함</option></select></label><label>보증금(만원)<input type="number" inputmode="numeric" data-f="dep" value="'+esc(t.dep||'')+'"></label><div class="w"><button class="au-btn s" data-del="'+i+'">이 임차인 지우기</button></div></div>'}).join('')+'</div><button class="au-btn" id="auAddT">임차인 추가</button></div>';
+ // 예상 입찰가·수익
+ h+='<div class="au-sec"><h4>예상 낙찰가 · 수익</h4><div class="au-res"><div class="big"><span>추천 입찰 범위</span><b>'+eok(a.lo)+' ~ '+eok(a.hi)+'</b></div><div><span>예상 낙찰가</span><b>'+eok(a.est)+'</b></div><div><span>감정가 대비</span><b>'+Math.round(a.est/it.appraisal*100)+'%</b></div></div>'+
+  '<div class="au-f" style="margin-top:10px"><label>시세 (만원)<input type="number" inputmode="numeric" id="auMkt" value="'+(a.mk?Math.round(a.mk/10000):'')+'" placeholder="실거래 없음"></label><label>평균 낙찰가율 (%)<input type="number" step="0.5" id="auRate" value="'+a.rate+'"></label>'+
+  '<label>내 입찰가 (만원)<input type="number" inputmode="numeric" id="auBid" value="'+Math.round(a.bid/10000)+'"></label><label>취득세율<select id="auTax">'+[[1.1,'1.1% (주택 6억 이하)'],[1.3,'1.3% (6억 이하·85㎡ 초과)'],[2.2,'2.2% (6~9억 대략)'],[3.3,'3.3% (9억 초과)'],[3.5,'3.5% (9억 초과·85㎡ 초과)'],[4.6,'4.6% (오피스텔·비주택)'],[8.4,'8.4% (2주택 조정지역 등)'],[12.4,'12.4% (3주택 이상 등)']].map(function(x){return '<option value="'+x[0]+'"'+(Math.abs(x[0]-a.taxR)<.01?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>'+
+  '<label>등기·법무비 (만원)<input type="number" inputmode="numeric" id="auLegal" value="'+Math.round(a.legal/10000)+'"></label><label>명도비 (만원)<input type="number" inputmode="numeric" id="auEvict" value="'+Math.round(a.evict/10000)+'"></label>'+
+  '<label>수리비 (만원)<input type="number" inputmode="numeric" id="auRepair" value="'+Math.round(a.repair/10000)+'"></label><label>인수 보증금 (만원)<input type="number" inputmode="numeric" id="auTake" value="'+Math.round(a.takeDep/10000)+'"></label></div>'+
+  '<div class="au-res"><div class="big"><span>예상 수익 (시세 − 입찰가 − 비용)'+(a.mk?'':' · 시세가 없어 감정가로 계산')+'</span><b class="'+(a.gain>=0?'pos':'neg')+'">'+eok(a.gain)+'</b></div><div><span>총비용</span><b>'+eok(a.cost)+'</b></div><div><span>수익률</span><b class="'+(a.gain>=0?'pos':'neg')+'">'+a.roi.toFixed(1)+'%</b></div><div><span>취득세</span><b>'+eok(a.tax)+'</b></div><div><span>입찰보증금</span><b>'+eok(a.dep)+'</b></div></div>'+
+  '<p class="au-note"><b>계산 방법</b> 예상 낙찰가 = (시세×0.6 + 감정가×0.4) × 평균 낙찰가율, 최저가보다 낮으면 최저가+100만 원. 추천 범위는 그 ±4%. 수익은 양도세·대출이자·보유세를 빼기 전 금액이에요.<br><b>낙찰가율 기본값</b> '+RATE_NOTE+'</p>'+
+  (m&&m.recent&&m.recent.length?'<div class="au-mk">'+m.recent.map(function(x){return '<span>'+esc(x.date)+' '+x.area+'㎡ '+eok(x.amt*10000)+'</span>'}).join('')+'</div>':'')+'</div>';
+ h+='<div class="au-warn"><b>참고용 · 투자 권유 아님</b> — 이 화면은 공개된 경매 정보와 입력값으로 계산한 추정이에요. 입찰 전에 반드시 법원 매각물건명세서·현황조사서·감정평가서와 최신 등기부를 직접 확인하고, 현장 조사와 전문가 상담을 거치세요.</div><button class="au-btn" id="auReset">입력 초기화</button></div>';
+ $('#auPan').innerHTML=h;bind();
+}
+function setOv(f){var o=S.ov[CUR.id]=ovOf(CUR);f(o);saveOv();var y=$('#auPan').scrollTop;paint();$('#auPan').scrollTop=y}
+function numv(id){var v=$(id).value;return v===''?null:+v}
+function bind(){
+ $('#auX').onclick=close;
+ $('#auBase').onchange=function(){var v=this.value;setOv(function(o){o.base=v})};
+ $('#auBaseT').onchange=function(){var v=this.value;setOv(function(o){o.baseType=v})};
+ $$('#auPan .au-chk input').forEach(function(c){c.onchange=function(){var k=c.dataset.k,v=c.checked;setOv(function(o){o.take[k]=v})}});
+ $('#auAddT').onclick=function(){setOv(function(o){o.ten.push({dem:'Y'})})};
+ $$('#auTen [data-ti]').forEach(function(row){var i=+row.dataset.ti;$$('[data-f]',row).forEach(function(inp){inp.onchange=function(){var f=inp.dataset.f,v=inp.value;setOv(function(o){o.ten[i][f]=v;delete o.takeDep})}});var d=$('[data-del]',row);d.onclick=function(){setOv(function(o){o.ten.splice(i,1);delete o.takeDep})}});
+ [['#auMkt','mkt'],['#auRate','rate'],['#auBid','bid'],['#auLegal','legal'],['#auEvict','evict'],['#auRepair','repair'],['#auTake','takeDep']].forEach(function(p){$(p[0]).onchange=function(){var v=numv(p[0]);setOv(function(o){if(v==null)delete o[p[1]];else o[p[1]]=v})}});
+ $('#auTax').onchange=function(){var v=+this.value;setOv(function(o){o.tax=v})};
+ $('#auReset').onclick=function(){delete S.ov[CUR.id];saveOv();paint()};
+ $('#auPdf').onchange=function(){if(this.files[0])readPdf(this.files[0])};
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&CUR)close()});
+
+// ── 등기부 PDF (pdf.js, 브라우저 안에서만) ──
+var PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadPdfJs(){return new Promise(function(ok,no){if(window.pdfjsLib)return ok(window.pdfjsLib);var s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(pdfjsLib)};s.onerror=no;document.head.appendChild(s)})}
+function readPdf(file){var dr=$('#auDrop');dr.innerHTML='<b>읽는 중…</b>';
+ loadPdfJs().then(function(lib){return file.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise})}).then(function(doc){var ps=[];for(var i=1;i<=doc.numPages;i++)ps.push(doc.getPage(i).then(function(p){return p.getTextContent().then(function(t){return t.items.map(function(x){return x.str}).join(' ')})}));return Promise.all(ps)}).then(function(pages){
+  var r=parseReg(pages.join('\n'));
+  if(!r.list.length){dr.innerHTML='<b>등기 내용을 찾지 못했어요</b><br>스캔 이미지 PDF는 글자를 읽을 수 없어요. 인터넷등기소 열람용 PDF를 올려 주세요.';return}
+  setOv(function(o){o.reg=r.list;if(r.base){o.base=r.base.date;o.baseType=r.base.kind}Object.keys(r.take).forEach(function(k){o.take[k]=true})});
+ }).catch(function(){dr.innerHTML='<b>PDF를 읽지 못했어요</b><br>잠시 뒤 다시 시도해 주세요.'})}
+var KINDS=[['근저당권설정','근저당',1],['저당권설정','저당',1],['가압류','가압류',1],['압류','압류',1],['임의경매개시결정','경매개시결정',1],['강제경매개시결정','경매개시결정',1],['담보가등기','담보가등기',1],
+ ['소유권이전청구권가등기','가등기',0],['가등기','가등기',0],['가처분','가처분',0],['전세권설정','전세권',0],['지상권설정','지상권',0],['주택임차권','임차권',0],['임차권설정','임차권',0],['예고등기','예고등기',0],['환매특약','환매특약',0],['소유권이전','소유권이전',0],['소유권보존','소유권보존',0]];
+var TK={'가등기':'gadeung','가처분':'gacheo','전세권':'jeonse','지상권':'jisang','예고등기':'yego'};
+function parseReg(txt){
+ txt=txt.replace(/\s+/g,' ');
+ var secs=[],re1=/【\s*(갑|을)\s*구\s*】|\[\s*(갑|을)\s*구\s*\]/g,mm;while((mm=re1.exec(txt)))secs.push([mm.index,mm[1]||mm[2]]);
+ function secOf(p){var s='갑';secs.forEach(function(x){if(x[0]<=p)s=x[1]});return s}
+ var re=/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*제\s*([\d,]+)\s*호/g,m,prev=0,list=[];
+ while((m=re.exec(txt))){
+  var raw=txt.slice(Math.max(prev,m.index-140),m.index),before=raw.replace(/\s/g,''),after=txt.slice(m.index+m[0].length,m.index+m[0].length+220);prev=m.index+m[0].length;
+  var k=null;for(var i=0;i<KINDS.length;i++){var p=before.lastIndexOf(KINDS[i][0]);if(p<0)continue;var e=p+KINDS[i][0].length;if(!k||e>k.e||(e===k.e&&KINDS[i][0].length>k.w.length))k={p:p,e:e,w:KINDS[i][0],kind:KINDS[i][1],base:KINDS[i][2]}}
+  if(!k)continue;
+  if(k.kind==='압류'&&before.slice(0,k.p).slice(-1)==='가')k.kind='가압류';
+  var cancel=/말소/.test(before.slice(k.p));
+  var rm,rank='',rp=-1,rr=/(?:^|\s)(\d{1,3}(?:-\d{1,2})?)\s+(?=\S)/g;while((rm=rr.exec(raw))){rank=rm[1];rp=rm.index+rm[0].length}
+  var amt=0,am=after.split(/\d{4}\s*년\s*\d{1,2}\s*월/)[0].match(/(?:채권최고액|전세금|청구금액|금)\s*금?\s*([\d,]{5,})\s*원/);if(am)amt=+am[1].replace(/,/g,'');
+  var refs=[];if(cancel){var tail=rp>=0?raw.slice(rp):raw;var rf=tail.match(/(\d{1,3}(?:-\d{1,2})?)\s*번/g);if(rf)refs=rf.map(function(x){return x.replace(/\s*번/,'')})}
+  list.push({sec:secOf(m.index),date:m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2),no:+m[4].replace(/,/g,''),kind:k.kind,base:k.base,rank:rank,amt:amt,cancel:cancel,refs:refs});
+ }
+ // 말소 처리
+ list.forEach(function(e){if(e.cancel)e.refs.forEach(function(r){list.forEach(function(x){if(x!==e&&x.sec===e.sec&&x.rank===r&&!x.cancel)x.gone=true})})});
+ var live=list.filter(function(e){return !e.cancel&&!e.gone});
+ var cands=live.filter(function(e){return e.base}).sort(function(a,b){return a.date.localeCompare(b.date)||a.no-b.no});
+ var base=cands[0]||null,take={};
+ list.forEach(function(e){
+  if(e.cancel){e.st='del';e.stt='말소 등기';return}
+  if(e.gone){e.st='del';e.stt='말소됨';return}
+  if(base&&e===base){e.st='base';e.stt='말소기준권리';return}
+  if(/소유권/.test(e.kind)){e.st='gone';e.stt='소유권(참고)';return}
+  if(e.kind==='예고등기'){e.st='take';e.stt='주의(인수)';take.yego=1;return}
+  var early=!base||e.date<base.date||(e.date===base.date&&e.no<base.no);
+  if(!e.base&&early){e.st='take';e.stt=e.kind==='전세권'?'인수 위험(배당요구하면 소멸)':'인수 위험';if(TK[e.kind])take[TK[e.kind]]=1;return}
+  if(e.kind==='가처분'){e.st='warn';e.stt='소멸(철거·인도 목적이면 인수)';return}
+  e.st='gone';e.stt='소멸';
+ });
+ return {list:list.map(function(e){return {sec:e.sec,date:e.date,kind:e.kind+(e.rank?' ('+e.rank+'번)':''),amt:e.amt,st:e.st,stt:e.stt}}),base:base,take:take};
+}
+window.__auParseReg=parseReg;
+
+// ── 시작 ──
+$$('#auType .au-chip').forEach(function(b){b.onclick=function(){S.type=b.dataset.t;$$('#auType .au-chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()}});
+$('#auSido').onchange=function(){S.sido=this.value;S.sgg='';fillSgg();render()};
+$('#auSgg').onchange=function(){S.sgg=this.value;render()};
+$('#auSort').onchange=function(){S.sort=this.value;render()};
+$('#auDim').onclick=close;document.body.appendChild($('#auDim'));var _p=$('#auPan');document.body.appendChild(_p);_p.classList.add('au');
+fetch('/data/pub/auction/list.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
+ if(!d||!d.items||!d.items.length){$('#auList').innerHTML='<div class="au-empty">지금은 표시할 1회 유찰 물건이 없어요.<br><span style="font-size:12.5px">법원경매정보 목록을 하루 한 번 새로 받아요. 내일 다시 확인해 주세요.</span></div>';$('#auUpd').textContent='';initMap();return}
+ S.items=d.items.filter(function(x){return x.flbd===1||x.flbd===undefined});
+ $('#auUpd').textContent='업데이트 '+(d.updated||'')+' · 법원경매정보 공개 목록 · 매각기일 2주 안 물건';
+ fillSgg();render();initMap();
+ var codes={};S.items.forEach(function(x){if(x.type==='apt'&&x.sgg)codes[x.sgg]=1});
+ Promise.all(Object.keys(codes).slice(0,60).map(loadApt)).then(function(){render();var h=decodeURIComponent(location.hash.slice(1));if(h){var it=S.items.filter(function(x){return x.id===h})[0];if(it)open(it)}});
+});
+})();"""
+
+
+def body_rel():
+    items = [
+        ('/life/apt-price.html', '아파트 실거래가 지도', '단지별 최근 매매 실거래가'),
+        ('/life/map-measure.html', '지도 거리·면적 재기', '점 찍어 평수·거리 계산'),
+        ('/life/invest.html', '부동산·투자 계산', '수익·세금 계산'),
+    ]
+    li = ''.join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (u, t, d) for u, t, d in items)
+    return '<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>' + li + '</ul></section>'
+
+
+P = dict(
+    slug='auction-1st', url='/life/auction-1st.html', sec=('생활·행정', '/life/'),
+    crumb3=' › 1회 유찰 경매', nosafe=True, warn='',
+    name='1회 유찰 경매 물건 – 아파트·오피스텔 안전도·예상 낙찰가',
+    desc='서울·경기·인천 법원경매 1회 유찰 아파트·오피스텔 목록. 물건별 안전도 등급(말소기준권리·인수 권리·대항력 임차인), 예상 낙찰가와 추천 입찰가, 취득세·명도비를 뺀 예상 수익까지. 등기부 PDF를 올리면 권리 분석. 무료.',
+    h1='1회 유찰 경매 물건 <b>안전도·예상 낙찰가</b>',
+    lead='서울·경기·인천에서 한 번 유찰된 아파트·오피스텔만 모았어요. 물건을 누르면 권리관계로 본 안전도, 예상 낙찰가·추천 입찰 범위, 비용을 뺀 예상 수익이 나와요. 등기부 PDF를 올리면 말소기준권리와 인수 권리를 자동으로 찾아요.',
+    tool=(AU_HTML, '<script>' + AU_JS + '</script>'),
+    body=[
+        ('1회 유찰 물건이란? 왜 노리나요?',
+         '<p>법원경매에서 첫 매각기일에 아무도 입찰하지 않으면 <b>유찰</b>되고, 다음 기일의 <b>최저매각가격이 20~30% 내려가요</b>. 서울·경기 대부분 법원은 20%(감정가의 80%), 인천과 일부 지원은 30%(70%)씩 낮춰요. 그래서 1회 유찰 물건은 <b>감정가보다 싸게 시작하면서도 경쟁이 아주 치열해지기 전</b>이라 실거주·투자 모두 많이 찾는 구간이에요. 다만 유찰된 이유가 단순히 감정가가 높아서인지, <b>인수해야 할 권리</b>가 있어서인지 꼭 구분해야 해요.</p>'),
+        ('안전도 점수는 어떻게 매기나요? (말소기준권리·인수 권리)',
+         '<p>100점에서 위험 요소마다 점수를 빼요. 핵심은 <b>말소기준권리</b>(최선순위 근저당·가압류·압류·담보가등기·경매개시결정 중 가장 빠른 것)예요. 이 날짜보다 뒤에 생긴 권리는 매각으로 지워지지만, 앞선 <b>전세권·가처분·소유권이전청구권 가등기·지상권</b>과 등기 없이 주장하는 <b>유치권·법정지상권</b>은 낙찰자가 떠안을 수 있어요. 대지권 미등기·토지 별도등기·예고등기·지분 매각·재매각도 감점해요. 85점 이상 A, 70점 이상 B, 50점 이상 C, 그 아래는 D예요.</p>'),
+        ('대항력 있는 임차인, 보증금 인수 위험',
+         '<p>임차인의 <b>전입일이 말소기준권리보다 빠르면 대항력</b>이 있어요. 이때 <b>배당요구를 하지 않았다면</b> 보증금 전액을 낙찰자가 물어줘야 하고, 배당요구를 했어도 확정일자가 늦어 다 못 받으면 <b>남은 금액을 인수</b>해요. 매각물건명세서의 점유자 칸(전입일·확정일자·배당요구 여부·보증금)을 그대로 넣으면 대항력 여부와 인수 예상 보증금을 계산해 수익에서 빼 줘요.</p>'),
+        ('등기부 PDF로 권리 분석하기',
+         '<p>인터넷등기소에서 받은 <b>등기사항전부증명서 열람용 PDF</b>를 올리면 갑구·을구의 접수일과 권리 종류(근저당·가압류·압류·가등기·가처분·전세권·지상권·예고등기 등)를 읽어 <b>말소기준권리·인수·소멸</b>을 표로 보여 줘요. PDF는 <b>내 기기 안에서만 읽고 서버로 보내지 않아요</b>. 스캔한 이미지 PDF는 글자를 읽을 수 없고, 등기 형식에 따라 빠지는 줄이 있을 수 있으니 결과를 원문과 대조하세요.</p>'),
+        ('예상 낙찰가와 추천 입찰가 계산법',
+         '<p>예상 낙찰가는 <b>(최근 실거래 시세×0.6 + 감정가×0.4) × 지역·용도별 평균 낙찰가율</b>로 구해요. 1회 유찰 물건 기본 낙찰가율은 서울 아파트 88%, 경기 82%, 인천 76%, 오피스텔은 63~72%로 잡았고 직접 바꿀 수 있어요. 같은 단지·비슷한 면적(±8%) 최근 거래 최대 8건의 중간값을 시세로 써요. <b>추천 입찰 범위</b>는 예상 낙찰가의 ±4%이며 최저가 아래로는 내려가지 않아요.</p>'),
+        ('예상 수익: 취득세·법무비·명도비까지',
+         '<p>예상 수익 = 시세 − 입찰가 − (취득세 + 등기·법무비 + 명도비 + 수리비 + 인수 보증금)이에요. 주택 취득세는 6억 이하 1.1%, 6~9억 약 1~3%, 9억 초과 3.3%(85㎡ 초과는 농특세 포함 3.5%), 다주택은 8~12%로 올라가요. <b>오피스텔은 주택이 아니라 4.6%</b>예요. 양도세·대출이자·보유세는 빠져 있으니 실제 손에 쥐는 돈은 더 적어요.</p>'),
+        ('오피스텔 경매 주의점 (주거용·업무용)',
+         '<p>오피스텔은 등기상 업무시설이라 낙찰 취득세가 4.6%이고, <b>주거용으로 쓰면 다른 집을 살 때 주택 수에 들어갈 수 있어요</b>. 전입신고된 임차인이 많아 대항력 분석이 특히 중요하고, 관리비 체납(공용부분은 낙찰자 인수)도 확인하세요. 아파트보다 시세 확인이 어려워 낙찰가율이 낮은 편이에요.</p>'),
+        ('데이터는 어디서 오나요?',
+         '<p>대법원 <b>법원경매정보</b>의 공개 물건 목록에서 서울·경기·인천, 아파트·오피스텔, 유찰 1회 물건을 <b>하루 한 번</b> 천천히 모아요. 매각기일이 2주 안에 잡힌 물건만 공개되고, 매각물건명세서는 매각기일 1주 전부터 볼 수 있어요. 시세는 국토교통부 아파트 매매 실거래가 공공데이터예요. 취하·변경·연기가 수시로 생기니 입찰 전 원문을 꼭 다시 확인하세요.</p>')],
+    faq=[('1회 유찰되면 최저가는 얼마로 내려가나요?', '서울·경기 대부분 법원은 감정가의 80%, 인천과 일부 지원은 70%로 내려가요. 법원마다 저감률이 달라 목록의 최저가율(%)을 함께 보여 줘요.'),
+         ('안전도 A등급이면 그냥 입찰해도 되나요?', '아니요. A등급은 공개 정보와 입력값으로 볼 때 권리 위험이 적다는 뜻일 뿐이에요. 매각물건명세서·현황조사서·최신 등기부를 직접 확인하고 현장 조사를 꼭 하세요. 참고용이며 투자 권유가 아니에요.'),
+         ('말소기준권리는 무엇인가요?', '최선순위 근저당·저당·가압류·압류·담보가등기·경매개시결정 중 가장 먼저 등기된 권리예요. 이보다 뒤의 권리는 매각으로 지워지고, 앞선 전세권·가처분·가등기 등은 남을 수 있어요.'),
+         ('등기부 PDF를 올리면 어디에 저장되나요?', '어디에도 올라가지 않아요. 브라우저 안에서 글자만 읽어 분석하고, 결과(날짜·권리 종류)만 이 기기에 기억해 둬요.'),
+         ('대항력 있는 임차인이 있으면 무조건 피해야 하나요?', '배당요구를 했고 확정일자가 말소기준권리보다 빠르면 낙찰대금에서 먼저 배당받아 인수 위험이 낮아요. 배당요구를 안 했다면 보증금을 떠안으니 그만큼 입찰가를 낮춰야 해요.'),
+         ('예상 낙찰가는 얼마나 정확한가요?', '평균 낙찰가율과 최근 실거래로 계산한 추정치라 실제와 차이가 날 수 있어요. 낙찰가율과 시세를 직접 바꿔 가며 보수적으로 잡는 걸 권해요.'),
+         ('오피스텔 낙찰 취득세는 얼마인가요?', '오피스텔은 주택이 아닌 건물로 보아 4.6%(취득세 4%+농특세·지방교육세)예요. 주거용으로 쓰면 주택 수 판단에 들어갈 수 있어요.'),
+         ('2회·3회 유찰 물건도 볼 수 있나요?', '이 도구는 1회 유찰 물건만 모아요. 여러 번 유찰된 물건은 값이 더 싸지만 인수 권리 등 이유가 있는 경우가 많아요.'),
+         ('재매각 물건은 왜 감점하나요?', '앞 낙찰자가 대금을 내지 않아 다시 나온 물건이에요. 보증금이 20%로 오르는 경우가 많고, 대금을 포기할 만한 숨은 하자가 있었을 수 있어요.'),
+         ('경기도는 모든 시·군이 나오나요?', '서울·경기·인천에서 매각기일이 2주 안에 잡힌 1회 유찰 아파트·오피스텔이 모두 나와요. 지역 선택에서 시·군·구로 좁힐 수 있어요.')],
+    rel=body_rel(),
+    src='<li><a href="https://www.courtauction.go.kr/" rel="noopener" target="_blank">대법원 법원경매정보</a> — 물건상세검색·경매사건검색(공개 목록)</li>'
+        '<li><a href="https://www.data.go.kr/data/15057511/openapi.do" rel="noopener" target="_blank">국토교통부 아파트 매매 실거래가 (공공데이터포털)</a></li>'
+        '<li><a href="https://www.iros.go.kr/" rel="noopener" target="_blank">대법원 인터넷등기소</a> — 등기사항전부증명서 열람</li>'
+        '<li><a href="https://www.law.go.kr/법령/민사집행법" rel="noopener" target="_blank">민사집행법</a> · <a href="https://www.law.go.kr/법령/주택임대차보호법" rel="noopener" target="_blank">주택임대차보호법</a> · <a href="https://www.law.go.kr/법령/지방세법" rel="noopener" target="_blank">지방세법(취득세)</a></li>',
+)
+
+if __name__ == '__main__':
+    print('wrote', G.page(P))

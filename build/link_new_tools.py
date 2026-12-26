@@ -33,10 +33,14 @@ TOOLS = {
     'moneyapps': ('/life/money-apps.html', '돈 버는 앱 추천·앱테크 계산기', '걷기·설문·퀴즈 앱 11개 비교, 한 달 수익 계산'),
     'janggi':    ('/life/janggi.html', '홍장기 · 장기 게임', '컴퓨터 4단계·둘이 두기, 장군·멍군 음성'),
     'notepad':   ('/life/online-notepad.html', '온라인 메모장', '자동저장·여러 메모·찾기바꾸기, 무료'),
+    'auction':   ('/life/auction-1st.html', '1회 유찰 경매 물건 (아파트·오피스텔)', '서울·경기·인천 안전도 등급·예상 낙찰가·수익'),
 }
 
 # 유입 많은 기존 도구(주제 적합) → 걸어 줄 새 도구들
 TARGETS = {
+    'life/apt-price.html':         ['auction'],
+    'life/invest.html':            ['auction'],
+    'life/map-measure.html':       ['auction'],
     'ai/check-ai-answer.html':     ['pickle'],
     'ai/email-draft.html':         ['pickle'],
     'ai/complaint-reply.html':     ['pickle'],
