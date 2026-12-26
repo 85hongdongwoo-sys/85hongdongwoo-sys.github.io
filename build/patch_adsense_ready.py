@@ -252,11 +252,11 @@ if HS and os.path.exists(tpl):
         tot_ok += ok; tot_n += n
         subs = '·'.join(d.get('sname') or d['name'].split()[-1] for d in lst)
         title = re.sub(r'\s*\S+$', '', e0['name']) if not e0.get('sname') else e0['name'].replace(' ' + e0['sname'], '')
-        kind = '수능' if e0['exam'].startswith('suneung') else ('모의평가' if e0['exam'].startswith('mopyeong') else ('학력평가' if e0['exam'].startswith('go') else '공무원'))
+        kind = '수능' if e0['exam'].startswith('suneung') else ('모의평가' if e0['exam'].startswith('mopyeong') else ('학력평가' if e0['exam'].startswith('go') else ('한능검' if e0['exam'].startswith('hanneung') else '공무원')))
         graph = any(x.get('graph') for d in lst for x in d['items'])
         rows.append('<a class="hz-r" data-k="%s" data-s="%s" href="/ipsi/g/%s/%s.html#haeseol"><span><b>%s</b><small>%s</small></span><em>%d/%d문항%s</em></a>' % (
             kind, E(subs), E(e0['exam']), E(e0['year']), E(title), E(subs), ok, n, ' · 그래프' if graph else ''))
-    kinds = ['전체', '공무원', '수능', '모의평가', '학력평가', '국어', '영어', '한국사', '행정법', '행정학', '수학']
+    kinds = ['전체', '공무원', '수능', '모의평가', '학력평가', '한능검', '국어', '영어', '한국사', '행정법', '행정학', '수학']
     body = ('<header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/ipsi/">시험·기출</a> › AI 해설</p>'
             '<h1>AI 해설 <b>기출</b></h1><p class="lead">문항마다 정답 이유·다른 선택지·한 줄 정리가 붙은 기출이에요. 수학은 그래프와 단계별 풀이까지 보여 줘요. 회차를 누르면 그 페이지의 해설로 바로 가요.</p></header>'
             '<section class="card tool" id="tool"><style>.hz-c{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.hz-c button{border:1px solid #C9CDE6;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:#3F4499;cursor:pointer}'
