@@ -1,0 +1,638 @@
+{
+ "exam": "gumjeong-jung-2",
+ "year": "2020",
+ "subj": "eng",
+ "name": "2020년 중졸 검정고시 2회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "math, music, science, English를 모두 포함하는 단어를 고르는 문제예요.",
+   "area": "어휘-상위어",
+   "why": "네 단어를 모두 포함하는 말은 subject(과목)예요.",
+   "wrong": [
+    "① body는 '몸'이에요.",
+    "② color는 '색깔'이에요.",
+    "③ fruit는 '과일'이에요."
+   ],
+   "key": [
+    "subject",
+    "과목",
+    "상위어"
+   ],
+   "summary": "과목들 → subject",
+   "status": "ok",
+   "steps": [
+    "네 단어는 수학, 음악, 과학, 영어예요.",
+    "모두 학교에서 배우는 과목이에요.",
+    "과목은 영어로 subject예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 단어의 의미 관계가 나머지와 다른 것을 고르는 문제예요.",
+   "area": "어휘-반의어·유의어",
+   "why": "glad와 happy는 유의어이고 나머지는 반의어예요.",
+   "wrong": [
+    "① new(새로운)-old(오래된)는 반의어예요.",
+    "② good(좋은)-bad(나쁜)는 반의어예요.",
+    "④ clean(깨끗한)-dirty(더러운)는 반의어예요."
+   ],
+   "key": [
+    "반의어",
+    "유의어",
+    "glad"
+   ],
+   "summary": "glad-happy만 유의어",
+   "status": "ok",
+   "steps": [
+    "new-old, good-bad, clean-dirty는 반대말 관계예요.",
+    "glad-happy는 둘 다 '기쁜'이라는 뜻이에요.",
+    "따라서 ③만 비슷한말 관계예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'He ___ very sick yesterday.'의 빈칸을 고르는 문제예요.",
+   "area": "문법-be동사 과거",
+   "why": "과거를 나타내는 yesterday와 He에 맞는 것은 was예요.",
+   "wrong": [
+    "① am은 I와 쓰는 현재형이에요.",
+    "② be는 원형이에요.",
+    "③ are는 복수·you의 현재형이에요."
+   ],
+   "key": [
+    "was",
+    "과거 시제",
+    "be동사"
+   ],
+   "summary": "yesterday + He → was",
+   "status": "ok",
+   "steps": [
+    "yesterday(어제)가 있으므로 과거 시제예요.",
+    "주어 He는 3인칭 단수예요.",
+    "be동사의 과거형은 was예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "방 청소를 도와줄 수 있냐는 질문에 대한 알맞은 대답을 고르는 문제예요.",
+   "area": "대화-응답",
+   "why": "Can you ~?에는 Yes, I can.으로 답해요.",
+   "wrong": [
+    "② Yes, I am은 Are you ~?에 대한 대답이에요.",
+    "③ No, I don't는 Do you ~?에 대한 대답이에요.",
+    "④ No, I am not은 Are you ~?에 대한 대답이에요."
+   ],
+   "key": [
+    "Can",
+    "응답",
+    "조동사"
+   ],
+   "summary": "Can you ~? → Yes, I can.",
+   "status": "ok",
+   "steps": [
+    "A가 'Can you help me?'라고 물었어요.",
+    "Can으로 물으면 can으로 대답해요.",
+    "'Yes, I can.'이 알맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'How ___ members are there?'에서 빈칸을 고르는 문제예요.",
+   "area": "대화-수 묻기",
+   "why": "수를 묻는 말은 How many예요.",
+   "wrong": [
+    "① How high는 높이를 물어요.",
+    "② How long은 길이·기간을 물어요.",
+    "④ How often은 빈도를 물어요."
+   ],
+   "key": [
+    "How many",
+    "수",
+    "의문사"
+   ],
+   "summary": "수 묻기 = How many",
+   "status": "ok",
+   "steps": [
+    "B가 '20명이 있어요'라고 수를 답했어요.",
+    "셀 수 있는 명사의 수는 How many로 물어요.",
+    "members는 셀 수 있는 복수 명사예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'I go to school at eight thirty.'라는 대답에 맞는 질문을 고르는 문제예요.",
+   "area": "대화-질문",
+   "why": "시각을 답했으므로 What time으로 물어야 해요.",
+   "wrong": [
+    "① 어디 사는지 묻는 질문이에요.",
+    "② 어떻게(교통수단) 가는지 묻는 질문이에요.",
+    "③ 점심에 무엇을 먹었는지 묻는 질문이에요."
+   ],
+   "key": [
+    "What time",
+    "시각",
+    "질문"
+   ],
+   "summary": "시각 대답 → What time",
+   "status": "ok",
+   "steps": [
+    "B는 학교에 가는 시각(8시 30분)을 말했어요.",
+    "시각을 묻는 말은 What time이에요.",
+    "'What time do you go to school?'이 알맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "냄비와 불 그림에 금지 표시가 있는 표지판의 의미를 고르는 문제예요.",
+   "area": "표지판",
+   "why": "불과 냄비에 금지 표시가 있으므로 No cooking이에요.",
+   "wrong": [
+    "① No diving은 다이빙 금지예요.",
+    "③ No parking은 주차 금지예요.",
+    "④ No swimming은 수영 금지예요."
+   ],
+   "key": [
+    "No cooking",
+    "표지판",
+    "금지"
+   ],
+   "summary": "냄비+불 금지 = No cooking",
+   "status": "ok",
+   "steps": [
+    "그림에 불 위의 냄비가 있어요.",
+    "빨간 금지 표시가 그어져 있어요.",
+    "요리 금지, 즉 No cooking이에요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "농구를 하고 그것을 어디서 하는지 묻는 대화의 빈칸에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "대화-어휘",
+   "why": "basketball과 어울리는 동사는 play예요.",
+   "wrong": [
+    "① help는 '돕다'예요.",
+    "② smell은 '냄새 맡다'예요.",
+    "③ drink는 '마시다'예요."
+   ],
+   "key": [
+    "play",
+    "운동",
+    "동사"
+   ],
+   "summary": "play basketball",
+   "status": "ok",
+   "steps": [
+    "첫 빈칸은 'I ___ basketball'이에요.",
+    "운동 경기를 하다는 play예요.",
+    "둘째 'Where do you play?'에도 play가 알맞아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "그래프에서 가장 인기 있는 음식을 고르는 문제예요.",
+   "area": "도표 이해",
+   "why": "50%로 가장 높은 Chicken이 정답이에요.",
+   "wrong": [
+    "① Pizza는 25%예요.",
+    "③ Spaghetti는 10%예요.",
+    "④ Bread는 15%예요."
+   ],
+   "key": [
+    "most popular",
+    "그래프",
+    "비율"
+   ],
+   "summary": "50% chicken = 가장 인기",
+   "status": "ok",
+   "steps": [
+    "chicken 50%, pizza 25%, bread 15%, spaghetti 10%예요.",
+    "가장 높은 비율은 chicken이에요.",
+    "the most popular food는 Chicken이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "영화 보러 가자는 제안을 B가 거절한 이유를 묻는 문제예요.",
+   "area": "대화-이유",
+   "why": "have a cold는 '감기에 걸리다'라서 ①이에요.",
+   "wrong": [
+    "② 날씨 이야기는 없어요.",
+    "③ 숙제 이야기는 없어요.",
+    "④ 동생 이야기는 없어요."
+   ],
+   "key": [
+    "have a cold",
+    "거절",
+    "이유"
+   ],
+   "summary": "I have a cold = 감기",
+   "status": "ok",
+   "steps": [
+    "A가 'Let's go to the movies.'라고 제안했어요.",
+    "B는 'Sorry, I can't.'라고 거절했어요.",
+    "이유는 'I have a cold.'(감기에 걸렸어)예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'You did really well!'의 의도를 고르는 문제예요.",
+   "area": "대화-의도",
+   "why": "잘했다고 말하는 것은 칭찬하기예요.",
+   "wrong": [
+    "① 거절하는 말이 아니에요.",
+    "② 사과하는 말이 아니에요.",
+    "④ 허락하는 말이 아니에요."
+   ],
+   "key": [
+    "칭찬",
+    "did well",
+    "의도"
+   ],
+   "summary": "You did really well = 칭찬",
+   "status": "ok",
+   "steps": [
+    "A가 숙제를 끝내고 보여 줬어요.",
+    "B가 'Wonderful!'이라고 했어요.",
+    "'정말 잘했구나!'는 칭찬하는 말이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "두 블록 직진 후 왼쪽으로 돌아 오른쪽에 있는 은행의 위치를 지도에서 고르는 문제예요.",
+   "area": "대화-길 찾기",
+   "why": "두 블록 직진→왼쪽 회전→오른쪽에 있는 건물은 ①이에요.",
+   "wrong": [
+    "② 오른쪽 길 방향이라 맞지 않아요.",
+    "③ 한 블록도 가지 않고 왼쪽 아래에 있어요.",
+    "④ 오른쪽 아래 블록에 있어요."
+   ],
+   "key": [
+    "go straight",
+    "turn left",
+    "on your right"
+   ],
+   "summary": "2블록 직진→좌회전→오른쪽 = ①",
+   "status": "ok",
+   "steps": [
+    "A에서 위쪽으로 두 블록을 곧장 가면 맨 위 블록 아래의 길에 이르러요.",
+    "거기서 왼쪽으로 돌면 서쪽을 향하게 돼요.",
+    "그때 오른쪽(위쪽) 건물은 ①이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "글에서 언급되지 않은 내용을 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "엄마가 도서관에서 근무한다는 내용은 없어요.",
+   "wrong": [
+    "② 'I go to the library every weekend with my family.'에 있어요.",
+    "③ 'My dad and I like reading novels.'에 있어요.",
+    "④ 'My mom and my younger sister like reading comic books.'에 있어요."
+   ],
+   "key": [
+    "library",
+    "novels",
+    "comic books"
+   ],
+   "summary": "엄마 근무 내용 없음",
+   "status": "ok",
+   "steps": [
+    "매주 주말 가족과 도서관에 간다고 했어요(②).",
+    "아빠와 나는 소설, 엄마와 여동생은 만화책을 좋아해요(③④).",
+    "엄마가 도서관에서 일한다는 말은 없어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'The train is now arriving at Seoul Station.'으로 시작하는 안내 방송의 장소를 고르는 문제예요.",
+   "area": "글의 상황",
+   "why": "기차 도착을 승객에게 알리는 방송이므로 기차 안이에요.",
+   "wrong": [
+    "② 도서관 관련 말이 없어요.",
+    "③ 버스가 아니라 기차예요.",
+    "④ 야구 경기장과 관계없어요."
+   ],
+   "key": [
+    "train",
+    "arriving",
+    "안내 방송"
+   ],
+   "summary": "train arriving = 기차 안",
+   "status": "ok",
+   "steps": [
+    "'The train is now arriving'(기차가 도착하고 있어요)이라고 했어요.",
+    "내릴 때 가방을 챙기라고 해요.",
+    "승객에게 하는 기차 안 방송이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "그림에서 Tony가 Mike보다 앞서 달리는 모습을 보고 빈칸을 고르는 문제예요.",
+   "area": "비교급",
+   "why": "Tony가 앞서 있으므로 faster(더 빠르게)예요.",
+   "wrong": [
+    "① older는 '나이가 더 많은'이에요.",
+    "③ colder는 '더 추운'이에요.",
+    "④ younger는 '더 어린'이에요."
+   ],
+   "key": [
+    "faster",
+    "비교급",
+    "than"
+   ],
+   "summary": "앞서 달림 → faster",
+   "status": "ok",
+   "steps": [
+    "Tony가 Mike보다 앞에서 달리고 있어요.",
+    "더 빨리 달린다는 뜻의 비교급이 필요해요.",
+    "faster than이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Jim Abbott에 관한 글에서 알 수 없는 것을 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "졸업한 학교는 글에 나오지 않아요.",
+   "wrong": [
+    "① 'born on September 19, 1967'로 알 수 있어요.",
+    "② 'in America'로 알 수 있어요.",
+    "④ 'he really liked baseball'로 알 수 있어요."
+   ],
+   "key": [
+    "born",
+    "America",
+    "baseball"
+   ],
+   "summary": "졸업 학교 정보 없음",
+   "status": "ok",
+   "steps": [
+    "1967년에 태어났어요(①).",
+    "미국에서 태어났어요(②).",
+    "야구를 좋아했어요(④). 졸업한 학교는 나오지 않아요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Jenny가 공원에서 개와 함께 걷는 그림을 보고 빈칸을 고르는 문제예요.",
+   "area": "그림 묘사",
+   "why": "개와 함께 걷고 있으므로 walking이에요.",
+   "wrong": [
+    "② driving은 운전하기예요.",
+    "③ washing은 씻기예요.",
+    "④ swimming은 수영하기예요."
+   ],
+   "key": [
+    "walking",
+    "현재진행형",
+    "그림"
+   ],
+   "summary": "개와 걷기 = walking",
+   "status": "ok",
+   "steps": [
+    "그림에서 Jenny가 개 줄을 잡고 걷고 있어요.",
+    "be동사+~ing 현재진행형이에요.",
+    "walking이 알맞아요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "편지에 나타난 Jane의 고민을 고르는 문제예요.",
+   "area": "글의 내용",
+   "why": "자신은 간호사, 부모님은 엔지니어를 원해 고민이에요.",
+   "wrong": [
+    "① 체중 이야기는 없어요.",
+    "② 시간 관리 이야기는 없어요.",
+    "③ 친구 관계 이야기는 없어요."
+   ],
+   "key": [
+    "nurse",
+    "engineer",
+    "고민"
+   ],
+   "summary": "희망 직업 ≠ 부모님 의견",
+   "status": "ok",
+   "steps": [
+    "Jane은 간호사가 되고 싶어 해요.",
+    "부모님은 엔지니어가 되길 원해요.",
+    "장래 희망이 부모님 의견과 달라 고민해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "박물관 안내문에 언급되지 않은 규칙을 고르는 문제예요.",
+   "area": "안내문",
+   "why": "서로 대화하지 말라는 규칙은 없어요.",
+   "wrong": [
+    "① Don't run.에 있어요.",
+    "② Don't take pictures.에 있어요.",
+    "④ Don't bring food inside.에 있어요."
+   ],
+   "key": [
+    "Don't",
+    "museum",
+    "rules"
+   ],
+   "summary": "대화 금지 없음",
+   "status": "ok",
+   "steps": [
+    "Don't run.(뛰지 않기)이 있어요.",
+    "Don't take pictures.(사진 촬영 금지)가 있어요.",
+    "Don't bring food inside.(음식물 반입 금지)가 있어요. 대화 금지는 없어요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 them이 가리키는 것을 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "them은 Jisu가 가져온 cookies예요.",
+   "wrong": [
+    "① books는 글에 없어요.",
+    "③ classes에게 주는 것이 아니에요.",
+    "④ friends가 아니라 우리에게 주는 대상이에요."
+   ],
+   "key": [
+    "them",
+    "cookies",
+    "대명사"
+   ],
+   "summary": "them = cookies",
+   "status": "ok",
+   "steps": [
+    "Jisu는 맛있는 쿠키를 만들어요.",
+    "쿠키를 반에 가져와 'gives them to us'라고 했어요.",
+    "them은 앞의 her cookies를 가리켜요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "엄마가 아파 걱정하는 친구에게 할 알맞은 말을 고르는 문제예요.",
+   "area": "대화-응답",
+   "why": "안 좋은 소식에는 유감을 표현하는 말이 알맞아요.",
+   "wrong": [
+    "① Excellent는 '훌륭해'예요.",
+    "② Sounds great는 '좋겠다'예요.",
+    "③ That's a good idea는 제안에 동의하는 말이에요."
+   ],
+   "key": [
+    "I'm sorry to hear that",
+    "위로",
+    "걱정"
+   ],
+   "summary": "걱정 → I'm sorry to hear that",
+   "status": "ok",
+   "steps": [
+    "B는 엄마가 많이 아파 병원에 있다고 했어요.",
+    "B가 매우 걱정하고 있어요.",
+    "위로의 말 'I'm sorry to hear that.'이 알맞아요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "글을 쓴 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "셔츠를 교환할 수 있는지 묻는 글이에요.",
+   "wrong": [
+    "① 친구 추천과 관계없어요.",
+    "② 숙소 예약과 관계없어요.",
+    "④ 파티 초대와 관계없어요."
+   ],
+   "key": [
+    "exchange",
+    "shirt",
+    "목적"
+   ],
+   "summary": "exchange → 셔츠 교환",
+   "status": "ok",
+   "steps": [
+    "어제 아빠 셔츠를 샀는데 색을 좋아하지 않는대요.",
+    "'Can I exchange it for a black one?'이라고 물었어요.",
+    "셔츠를 검은색으로 교환하려고 쓴 글이에요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "글의 주제를 고르는 문제예요.",
+   "area": "주제 찾기",
+   "why": "좋은 성적을 얻는 방법들을 소개하는 글이에요.",
+   "wrong": [
+    "② 건강 관리 이야기는 없어요.",
+    "③ 악기 연주 이야기는 없어요.",
+    "④ 친구와 공부하는 것은 성적을 위한 방법 중 하나일 뿐이에요."
+   ],
+   "key": [
+    "good grades",
+    "set goals",
+    "study"
+   ],
+   "summary": "좋은 성적 얻는 방법",
+   "status": "ok",
+   "steps": [
+    "'If you want to get good grades'로 시작해요.",
+    "목표 세우기, 매일 공부하기, 친구와 함께 공부하기를 말해요.",
+    "좋은 성적을 얻는 방법이 주제예요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "글 바로 뒤에 이어질 내용을 고르는 문제예요.",
+   "area": "글의 흐름",
+   "why": "these safety rules 뒤에는 등산 안전 수칙이 이어져요.",
+   "wrong": [
+    "① 세계의 높은 산은 이미 앞에서 간단히 언급되었어요.",
+    "② 등산하기 좋은 산 이야기가 아니에요.",
+    "③ 오르는 이유는 이어질 내용이 아니에요."
+   ],
+   "key": [
+    "safety rules",
+    "climb",
+    "이어질 내용"
+   ],
+   "summary": "these safety rules → 안전 수칙",
+   "status": "ok",
+   "steps": [
+    "등산은 위험할 수 있다고 했어요.",
+    "마지막 문장이 'you need to follow these safety rules'예요.",
+    "그 뒤에는 안전 수칙이 소개될 거예요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "John이 지난 일요일에 한 일을 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "저녁에 숙제를 했다는 내용이 있어요.",
+   "wrong": [
+    "① 컴퓨터 게임 이야기는 없어요.",
+    "② 오전에는 방 청소가 아니라 운동을 했어요.",
+    "④ 텔레비전 시청 이야기는 없어요."
+   ],
+   "key": [
+    "last Sunday",
+    "homework",
+    "evening"
+   ],
+   "summary": "저녁 = 숙제",
+   "status": "ok",
+   "steps": [
+    "아침을 먹고 운동장에서 운동했어요.",
+    "오후에는 한국사 책을 읽었어요.",
+    "저녁에는 숙제를 했어요(In the evening, he did his homework)."
+   ]
+  }
+ ]
+}
