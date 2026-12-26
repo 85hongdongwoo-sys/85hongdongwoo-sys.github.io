@@ -72,7 +72,7 @@ jobs:
           python3 build/pubdata/fetch.py _site
       - name: 법원경매 1회 유찰 물건 (서울·경기·인천 아파트·오피스텔, 하루 1번)
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 45
         env:
           AUC_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: python3 build/pubdata/auction.py _site
