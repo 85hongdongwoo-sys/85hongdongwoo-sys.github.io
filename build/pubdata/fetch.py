@@ -377,6 +377,7 @@ def apt():
     def job(kind, code, ym):
         if time.time() - t0 > APT_DEADLINE: return kind, code, ym, None
         if kind == 'r' and not rent_on[0]: return kind, code, ym, None
+        if kind == 't' and ok['t'] == 0 and errs['t'] >= 20: return kind, code, ym, None  # 연달아 실패 → 그만
         try:
             return kind, code, ym, _rtms(TB if kind == 't' else RB, code, ym)
         except Exception as e:
@@ -385,6 +386,11 @@ def apt():
             if kind == 'r' and ok['r'] == 0 and errs['r'] >= 6: rent_on[0] = False  # 전월세 키 미승인 → 조용히 건너뜀
             return kind, code, ym, None
     codes = list(APT_REG) + list(APT_LEGACY)
+    # 매매도 먼저 한 번 시험: 키 미승인(403 등)이면 1,000번 헛호출하지 않고 바로 라이브 유지
+    try:
+        items(get(TB, {'serviceKey': DK, 'LAWD_CD': '11680', 'DEAL_YMD': months[1], 'pageNo': 1, 'numOfRows': 10}, tries=1, timeout=20))
+    except Exception as e:
+        log('apt', 'trade off (key not approved?)', repr(e)[:140]); apt_keep(); return
     tasks = [('t', c, ym) for c in codes for ym in months]
     # 전월세는 먼저 한 번 시험해 보고(강남구 이번 달), 되면 전부 받는다
     try:
