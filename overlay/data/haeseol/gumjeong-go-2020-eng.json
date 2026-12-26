@@ -1,0 +1,638 @@
+{
+ "exam": "gumjeong-go",
+ "year": "2020",
+ "subj": "eng",
+ "name": "2020년 고졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'When you set a goal, ...'에서 밑줄 친 goal의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "goal은 '목표'라는 뜻이고 set a goal은 '목표를 세우다'예요. 목표를 자세히 상상하라는 문맥과도 맞아요.",
+   "wrong": [
+    "① 권리는 right예요.",
+    "③ 화해는 reconciliation이에요.",
+    "④ 모험은 adventure예요."
+   ],
+   "key": [
+    "goal",
+    "set a goal",
+    "목표"
+   ],
+   "summary": "goal = 목표예요.",
+   "status": "ok",
+   "steps": [
+    "문장은 '무언가를 정할 때 그것을 자세히 상상해 보라'는 뜻이에요.",
+    "set a goal은 '목표를 세우다'라는 표현이에요.",
+    "따라서 goal은 '목표'예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'it's not easy to lose weight'에서 lose weight의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "lose weight는 '살을 빼다, 체중을 줄이다'라는 숙어예요. 맛있는 음식을 좋아해서 어렵다는 문맥과 맞아요.",
+   "wrong": [
+    "① 역기를 들다는 lift weights예요.",
+    "② 기억을 잃다는 lose one's memory예요.",
+    "③ 무게를 재다는 weigh예요."
+   ],
+   "key": [
+    "lose weight",
+    "체중",
+    "다이어트"
+   ],
+   "summary": "lose weight = 체중을 줄이다예요.",
+   "status": "ok",
+   "steps": [
+    "앞에서 피자와 아이스크림을 좋아한다고 해요.",
+    "그래서 쉽지 않은 것은 '살을 빼는 것'이에요.",
+    "lose weight는 '체중을 줄이다'예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'According to the weather forecast'에서 According to의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "according to는 정보의 출처를 밝히는 '~에 따르면'이라는 뜻이에요.",
+   "wrong": [
+    "① ~ 없이는 without이에요.",
+    "② ~ 대신에는 instead of예요.",
+    "④ ~을 제외하고는 except예요."
+   ],
+   "key": [
+    "according to",
+    "일기 예보",
+    "출처"
+   ],
+   "summary": "according to = ~에 따르면이에요.",
+   "status": "ok",
+   "steps": [
+    "문장은 '일기 예보 ___ 오늘 오후에 비가 올 것이다'예요.",
+    "정보의 출처를 나타내는 표현이 필요해요.",
+    "according to는 '~에 따르면'이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "두 단어의 의미 관계가 나머지와 다른 것을 고르는 문제예요.",
+   "area": "어휘 관계",
+   "why": "①②③은 앞 단어가 큰 범주이고 뒤 단어가 그 예인 포함 관계예요. ④ 여름-겨울은 같은 층위의 반대(대비) 관계예요.",
+   "wrong": [
+    "① 직업-간호사는 상위어-하위어 관계예요.",
+    "② 동물-고양이는 상위어-하위어 관계예요.",
+    "③ 색깔-노랑은 상위어-하위어 관계예요."
+   ],
+   "key": [
+    "상위어",
+    "하위어",
+    "반의 관계"
+   ],
+   "summary": "summer-winter만 포함 관계가 아니에요.",
+   "status": "ok",
+   "steps": [
+    "job-nurse, animal-cat, color-yellow는 '상위어-하위어(종류-예)' 관계예요.",
+    "summer-winter는 같은 계절끼리 대비되는 관계예요.",
+    "따라서 관계가 다른 것은 ④예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "마스크 판매 안내문에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "세부 정보",
+   "why": "안내문에는 시간·장소·가격·1인당 구매 수량만 있고 구입 시 준비 서류는 언급되지 않아요.",
+   "wrong": [
+    "① 판매 시간은 9 a.m.-8 p.m.으로 나와요.",
+    "② 판매 장소는 at any pharmacy로 나와요.",
+    "④ 개당 가격은 1,500 won each로 나와요."
+   ],
+   "key": [
+    "mask sales",
+    "pharmacy",
+    "price"
+   ],
+   "summary": "준비 서류는 안내문에 없어요.",
+   "status": "ok",
+   "steps": [
+    "Time: 9 a.m.-8 p.m.으로 판매 시간이 나와요.",
+    "Place: at any pharmacy로 판매 장소, Price: 1,500 won each로 개당 가격이 나와요.",
+    "구입 시 준비할 서류는 나오지 않아요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'I ___ travelling by train.'과 'She looks ___ a model.'에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "어법·어휘",
+   "why": "like는 동사로 '좋아하다', 전치사로 '~처럼'의 뜻이 있어 두 문장 모두에 들어갈 수 있어요.",
+   "wrong": [
+    "② make는 look 뒤에 쓸 수 없어요.",
+    "③ catch는 'catch travelling'이 어색해요.",
+    "④ carry는 두 문장 모두 의미가 통하지 않아요."
+   ],
+   "key": [
+    "like",
+    "look like",
+    "동명사"
+   ],
+   "summary": "좋아하다/~처럼 → like예요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장은 '나는 기차 여행을 좋아한다'가 자연스러워요(like + -ing).",
+    "둘째 문장 look like는 '~처럼 보이다'예요.",
+    "두 칸에 모두 like가 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'Let's meet ___ 10 o'clock.'과 'He is good ___ playing tennis.'에 공통으로 들어갈 전치사를 고르는 문제예요.",
+   "area": "전치사",
+   "why": "시각 앞 전치사 at과 숙어 be good at(~을 잘하다)이 모두 at이에요.",
+   "wrong": [
+    "② of는 시각 앞이나 good 뒤에 쓰지 않아요.",
+    "③ for는 'good for'(~에 좋다)로 의미가 달라요.",
+    "④ with는 두 문장 모두 맞지 않아요."
+   ],
+   "key": [
+    "at",
+    "be good at",
+    "시각"
+   ],
+   "summary": "시각 at, ~을 잘하다 good at이에요.",
+   "status": "ok",
+   "steps": [
+    "구체적인 시각 앞에는 at을 써요(at 10 o'clock).",
+    "'~을 잘하다'는 be good at이에요.",
+    "두 칸 모두 at이에요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'___ don't we go hiking?'과 '___ do you want to join the soccer club?'에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "의문사",
+   "why": "Why don't we ~?는 제안, Why do you ~?는 이유를 묻는 표현이라 두 문장 모두 Why가 들어가요.",
+   "wrong": [
+    "② How don't we ~는 쓰지 않는 표현이에요.",
+    "③ What은 join의 목적어가 이미 있어 맞지 않아요.",
+    "④ Where don't we ~는 제안 표현이 아니에요."
+   ],
+   "key": [
+    "Why don't we",
+    "제안",
+    "이유"
+   ],
+   "summary": "제안·이유 질문 → Why예요.",
+   "status": "ok",
+   "steps": [
+    "Why don't we ~?는 '~하는 게 어때?'라는 제안 표현이에요.",
+    "둘째 문장은 '왜 축구 동아리에 들어가고 싶니?'라는 이유를 묻는 질문이에요.",
+    "두 칸 모두 Why가 맞아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "소설을 몇 년째 쓰는 B에게 A가 한 'Rome was not built in a day.'의 의미를 고르는 문제예요.",
+   "area": "속담",
+   "why": "Rome was not built in a day는 '큰일은 하루아침에 이루어지지 않는다'는 속담이에요. 오래 걸리는 소설 작업을 격려하는 말이에요.",
+   "wrong": [
+    "① 'There's no place like home'의 뜻이에요.",
+    "③ 'Don't judge a book by its cover'의 뜻이에요.",
+    "④ 대화 내용과 관련 없어요."
+   ],
+   "key": [
+    "속담",
+    "Rome",
+    "하루아침"
+   ],
+   "summary": "로마는 하루아침에 이루어지지 않았다예요.",
+   "status": "ok",
+   "steps": [
+    "B는 소설 쓰기에 오래 걸려 2~3년 뒤에 끝날 것이라고 해요.",
+    "A는 '로마는 하루아침에 이루어지지 않았다'고 격려해요.",
+    "큰일은 시간이 걸린다는 뜻이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "주문한 티셔츠를 받고 'I love it. It really looks good on me.'라고 한 B의 심정을 고르는 문제예요.",
+   "area": "심정 추론",
+   "why": "B는 티셔츠가 마음에 들고 잘 어울린다고 하므로 만족한 심정이에요.",
+   "wrong": [
+    "① 슬픈 감정은 드러나지 않아요.",
+    "③ 속상한 감정과 반대예요.",
+    "④ 무서운 감정은 관련 없어요."
+   ],
+   "key": [
+    "love it",
+    "looks good",
+    "만족"
+   ],
+   "summary": "마음에 든다 → 만족한이에요.",
+   "status": "ok",
+   "steps": [
+    "B는 티셔츠를 오늘 아침에 받았어요.",
+    "'I love it', 'looks good on me'라고 말해요.",
+    "긍정적이고 만족스러운 마음이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "머리 손질과 옆머리를 더 잘라 달라는 대화가 이루어지는 장소를 고르는 문제예요.",
+   "area": "장소 추론",
+   "why": "haircut, cut a little more on the sides 같은 표현으로 보아 미용실에서의 대화예요.",
+   "wrong": [
+    "① 제과점에서는 빵을 사요.",
+    "③ 편의점에서는 물건을 사요.",
+    "④ 독서실에서는 공부를 해요."
+   ],
+   "key": [
+    "haircut",
+    "sides",
+    "미용실"
+   ],
+   "summary": "머리 자르기 → 미용실이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 'Your hair is done! How do you like your haircut?'이라고 해요.",
+    "B는 아직 길다며 옆을 더 잘라 달라고 해요.",
+    "머리를 자르는 곳은 미용실이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "흙·나무·돌로 만들고 온돌이 있는 한국 전통 집 It이 가리키는 것을 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "전통 한국 집이며 자연 재료와 온돌 난방을 갖춘 것은 한옥이에요.",
+   "wrong": [
+    "① 한과는 전통 과자예요.",
+    "② 한복은 전통 옷이에요.",
+    "④ 한지는 전통 종이예요."
+   ],
+   "key": [
+    "traditional house",
+    "ondol",
+    "한옥"
+   ],
+   "summary": "전통 집 + 온돌 = 한옥이에요.",
+   "status": "ok",
+   "steps": [
+    "It is a traditional Korean house라고 해요.",
+    "흙·나무·돌 같은 자연 재료로 만들고 온돌이 있어요.",
+    "한국 전통 가옥은 한옥이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "컴퓨터에 문제가 있다는 말에 이어질 B의 질문을 고르는 문제예요.",
+   "area": "대화 빈칸",
+   "why": "문제 내용을 묻는 질문 What's the matter?(무슨 일이야?) 뒤에 '전원 버튼이 작동하지 않는다'는 답이 자연스러워요.",
+   "wrong": [
+    "② 장래 희망을 묻는 말이라 어색해요.",
+    "③ 직업을 묻는 말이라 어색해요.",
+    "④ 그의 내년 계획을 묻는 말이라 어색해요."
+   ],
+   "key": [
+    "What's the matter",
+    "problem",
+    "power button"
+   ],
+   "summary": "문제가 뭐냐고 묻기 → What's the matter예요.",
+   "status": "ok",
+   "steps": [
+    "A가 컴퓨터에 문제가 있다고 해요.",
+    "빈칸 뒤에서 A는 전원 버튼이 안 된다고 구체적으로 답해요.",
+    "무엇이 문제인지 묻는 What's the matter가 알맞아요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "인천으로 이사하는 이유를 묻는 말에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화 빈칸",
+   "why": "이사 이유로 '인천에 직장을 구했다(I got a job there)'가 가장 자연스러워요.",
+   "wrong": [
+    "① 그녀가 다이어트 중이라는 것은 이사 이유가 아니에요.",
+    "③ 내가 그보다 크다는 것은 관련 없어요.",
+    "④ 손을 씻어야 한다는 것은 관련 없어요."
+   ],
+   "key": [
+    "moving",
+    "Because",
+    "got a job"
+   ],
+   "summary": "이사 이유 → 그곳에 직장을 얻어서예요.",
+   "status": "ok",
+   "steps": [
+    "A는 Why are you moving to Incheon?이라고 이유를 물어요.",
+    "B는 Because 뒤에 이사 이유를 말해야 해요.",
+    "'그곳에 일자리를 얻었다'가 자연스러운 이유예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Ocean Aquarium에 와서 신기한 바다 생물을 즐기라는 글의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "수족관의 매력을 소개하며 방문을 권하므로 홍보하기 위한 글이에요.",
+   "wrong": [
+    "① 거절하는 내용이 없어요.",
+    "② 사과하는 내용이 없어요.",
+    "③ 위로하는 내용이 없어요."
+   ],
+   "key": [
+    "Come to",
+    "aquarium",
+    "홍보"
+   ],
+   "summary": "수족관 오세요 → 홍보예요.",
+   "status": "ok",
+   "steps": [
+    "제목이 'Come to Ocean Aquarium'이에요.",
+    "불가사리부터 상어까지 다양한 생물을 볼 수 있다고 소개해요.",
+    "방문을 권하는 광고 글이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'What are you doing here?'에 이어질 대화의 순서를 고르는 문제예요.",
+   "area": "대화 순서",
+   "why": "무엇을 하냐는 질문 → (B) 메뚜기 관찰 → (C) 곤충에 관심 있냐는 질문 → (A) 그렇다는 대답 순서가 자연스러워요.",
+   "wrong": [
+    "① (A)는 질문 'Are you interested'에 대한 답이라 처음에 올 수 없어요.",
+    "② (A)가 처음에 올 수 없어요.",
+    "③ (A) 'Yes, I am'은 (C)의 질문 뒤에 와야 해요."
+   ],
+   "key": [
+    "grasshopper",
+    "insects",
+    "대화 순서"
+   ],
+   "summary": "(B)-(C)-(A) 순서예요.",
+   "status": "ok",
+   "steps": [
+    "질문에 대한 답은 (B) '메뚜기를 보고 있어, 뛰는 것 봐!'예요.",
+    "(C) '정말 높이 뛰네. 곤충에 관심 있니?'가 이어져요.",
+    "(A) '응, 항상 관심이 있었어'로 끝나요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "학교 도서관 안내문과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "안내문은 한 번에 최대 두 권(two books)이라고 하므로 다섯 권이라는 ③은 일치하지 않아요.",
+   "wrong": [
+    "① All students can use the library와 일치해요.",
+    "② open from 9 a.m. to 5 p.m.과 일치해요.",
+    "④ Food is not allowed와 일치해요."
+   ],
+   "key": [
+    "borrow",
+    "up to two",
+    "library"
+   ],
+   "summary": "대출은 두 권까지예요.",
+   "status": "ok",
+   "steps": [
+    "안내문에 'Students can borrow up to two books at a time'이라고 해요.",
+    "한 번에 최대 두 권만 빌릴 수 있어요.",
+    "③의 '다섯 권'은 틀려요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "경주 가족 여행 글에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "글에는 시기, 숙박, 역사 장소 방문, 소감만 있고 특산품 구입 이야기는 없어요.",
+   "wrong": [
+    "① last fall에 갔다고 나와요.",
+    "③ historical places를 방문했다고 나와요.",
+    "④ unforgettable이라고 나와요."
+   ],
+   "key": [
+    "Gyeongju",
+    "historical places",
+    "unforgettable"
+   ],
+   "summary": "특산품 이야기는 없어요.",
+   "status": "ok",
+   "steps": [
+    "'I went to Gyeongju with my family last fall'로 지난 가을 여행이 나와요.",
+    "첨성대·불국사 같은 역사 장소를 방문했고 잊지 못할 여행이라고 해요.",
+    "특산품을 샀다는 내용은 없어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "서울 지하철이 깨끗하고 편리하며 환승이 쉽다는 글의 주제를 고르는 문제예요.",
+   "area": "주제",
+   "why": "글 전체가 서울 지하철의 좋은 점을 나열하고 있으므로 주제는 서울 지하철의 장점이에요.",
+   "wrong": [
+    "② 물 절약 이야기는 없어요.",
+    "③ 요금 이야기는 없어요.",
+    "④ 에너지 효율 이야기는 없어요."
+   ],
+   "key": [
+    "subway",
+    "convenient",
+    "transfer"
+   ],
+   "summary": "서울 지하철 장점 소개예요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장에서 서울 지하철이 세계 최고 수준이라고 해요.",
+    "깨끗함, 편리함, 효율성, 연결성, 쉬운 환승을 나열해요.",
+    "모두 서울 지하철의 장점이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'Healthy activities ___ running, biking, ...'의 빈칸에 알맞은 말을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "건강한 활동의 예를 나열하므로 '~을 포함하다'인 include가 들어가야 해요.",
+   "wrong": [
+    "① stop(멈추다)은 의미가 반대예요.",
+    "② regret(후회하다)은 문맥에 맞지 않아요.",
+    "③ borrow(빌리다)는 문맥에 맞지 않아요."
+   ],
+   "key": [
+    "include",
+    "exercise",
+    "예시"
+   ],
+   "summary": "활동에 ~이 포함된다 → include예요.",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤에 달리기, 자전거, 수영, 걷기가 예로 나와요.",
+    "건강한 활동에 이것들이 '포함된다'는 뜻이 되어야 해요.",
+    "include(포함하다)가 알맞아요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "아시아에서 국수가 장수의 무엇으로 여겨지는지 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "국수가 길다는 특징이 긴 수명을 나타내므로 '장수의 상징(symbol)'이 알맞아요.",
+   "wrong": [
+    "② honesty(정직)는 문맥과 맞지 않아요.",
+    "③ prevention(예방)은 문맥과 맞지 않아요.",
+    "④ difficulty(어려움)는 문맥과 맞지 않아요."
+   ],
+   "key": [
+    "symbol",
+    "noodles",
+    "long life"
+   ],
+   "summary": "국수 = 장수의 상징이에요.",
+   "status": "ok",
+   "steps": [
+    "음식이 문화마다 특별한 의미를 가진다고 해요.",
+    "국수는 길어서 장수를 뜻하므로 생일에 먹는다고 해요.",
+    "'장수의 상징'이 되어야 하므로 symbol이에요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "여러 색깔의 과일·채소를 먹는 것이 중요하며 그 이유가 많다는 글 다음 내용을 고르는 문제예요.",
+   "area": "글의 흐름",
+   "why": "마지막 문장이 '여기에는 많은 이유가 있다'이므로 다음에는 다양한 색깔의 과일·채소를 먹어야 하는 이유가 나와요.",
+   "wrong": [
+    "① 조리 방법은 이어질 내용이 아니에요.",
+    "② 재배 방법은 이어질 내용이 아니에요.",
+    "③ 보관 이유는 이어질 내용이 아니에요."
+   ],
+   "key": [
+    "colors",
+    "reasons",
+    "healthy"
+   ],
+   "summary": "'이유가 많다' 뒤에는 섭취 이유가 와요.",
+   "status": "ok",
+   "steps": [
+    "글은 다양한 색의 과일·채소를 매일 먹는 것이 건강에 중요하다고 해요.",
+    "마지막 문장은 'There are many reasons for this.'예요.",
+    "뒤에는 그 이유가 이어져야 해요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'However, there are problems with online shopping as well.'이 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "However로 장점과 반대되는 문제점을 처음 꺼내는 문장이므로, 장점 설명 뒤이자 'The biggest problems' 앞인 ③이 알맞아요.",
+   "wrong": [
+    "① 아직 질문만 한 단계라 문제점을 말하기 이르러요.",
+    "② 장점이 나오기 전이라 However가 어색해요.",
+    "④ 문제점 설명 뒤라 문제를 처음 소개하는 문장이 오기 어색해요."
+   ],
+   "key": [
+    "However",
+    "problems",
+    "online shopping"
+   ],
+   "summary": "장점 뒤, 문제점 앞인 ③이에요.",
+   "status": "ok",
+   "steps": [
+    "③ 앞에서는 온라인 쇼핑의 장점(편리함, 시간 절약)을 말해요.",
+    "③ 뒤에서는 '가장 큰 문제점'으로 늦은 배송과 잘못된 주소를 말해요.",
+    "장점에서 문제점으로 넘어가는 ③에 However 문장이 들어가야 해요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "차 없는 날 거리가 차량에 '___'된다는 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "차 없는 날이므로 거리가 자동차에 '폐쇄된다(closed)'가 알맞아요.",
+   "wrong": [
+    "① told는 '말해진'이라 어색해요.",
+    "② needed는 '필요한'이라 문맥과 반대예요.",
+    "④ eaten은 '먹힌'이라 의미가 통하지 않아요."
+   ],
+   "key": [
+    "car-free day",
+    "closed",
+    "public transportation"
+   ],
+   "summary": "차 없는 거리 → closed to cars예요.",
+   "status": "ok",
+   "steps": [
+    "내일은 도심 car-free day라고 해요.",
+    "오전 7시부터 오후 9시까지 거리가 차에 대해 어떤 상태인지 생각해요.",
+    "be closed to cars는 '차량 통행이 금지되다'예요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "차 없는 날의 운영 시간과 행사를 알리는 글의 주제를 고르는 문제예요.",
+   "area": "주제",
+   "why": "글은 차 없는 날의 시간, 이용 방법, 무료 행사를 알려 주므로 주제는 차 없는 날 행사 안내예요.",
+   "wrong": [
+    "① 대중교통의 단점은 나오지 않아요.",
+    "② 재활용 이야기는 없어요.",
+    "③ 자동차 관리법은 나오지 않아요."
+   ],
+   "key": [
+    "car-free day",
+    "events",
+    "안내"
+   ],
+   "summary": "차 없는 날 행사 안내예요.",
+   "status": "ok",
+   "steps": [
+    "내일 도심에서 차 없는 날이 열린다고 해요.",
+    "대중교통 이용을 권하고 걷기·자전거·무료 공연을 안내해요.",
+    "차 없는 날 행사 안내가 주제예요."
+   ]
+  }
+ ]
+}

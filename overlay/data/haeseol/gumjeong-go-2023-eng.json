@@ -1,0 +1,621 @@
+{
+ "exam": "gumjeong-go",
+ "year": "2023",
+ "subj": "eng",
+ "name": "2023년 고졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "\"It is my duty to take out the trash\"에서 duty의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "duty는 \"의무\"라는 뜻이에요.",
+   "wrong": [
+    "① 갈등은 conflict예요.",
+    "② 노력은 effort예요.",
+    "④ 자유는 freedom이에요."
+   ],
+   "key": [
+    "duty",
+    "의무",
+    "어휘"
+   ],
+   "summary": "duty = 의무",
+   "status": "ok",
+   "steps": [
+    "duty는 해야 할 일, 즉 \"의무\"라는 뜻이에요.",
+    "\"일요일마다 쓰레기를 버리는 것이 내 의무이다\"로 해석돼요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "\"depend on each other\"에서 depend on의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "depend on은 \"의존하다\"라는 뜻이에요.",
+   "wrong": [
+    "① 찾다는 look for예요.",
+    "② 내리다는 get off 등이에요.",
+    "④ 비난하다는 blame이에요."
+   ],
+   "key": [
+    "depend on",
+    "의존하다",
+    "숙어"
+   ],
+   "summary": "depend on = 의존하다",
+   "status": "ok",
+   "steps": [
+    "depend on은 \"~에 의존하다, 기대다\"라는 뜻이에요.",
+    "\"팀으로 일할 때 서로 의존해야 한다\"로 해석돼요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "\"thanks to you\"에서 thanks to의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "thanks to는 \"덕분에\"라는 뜻이에요.",
+   "wrong": [
+    "② 대신에는 instead of예요.",
+    "③ 불구하고는 despite예요.",
+    "④ 제외하고는 except예요."
+   ],
+   "key": [
+    "thanks to",
+    "덕분에",
+    "숙어"
+   ],
+   "summary": "thanks to = ~ 덕분에",
+   "status": "ok",
+   "steps": [
+    "thanks to는 \"~ 덕분에\"라는 뜻이에요.",
+    "\"네 덕분에 좋은 사람들을 많이 만났다\"로 해석돼요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "polite-rude(반의 관계)와 의미 관계가 다른 것을 고르는 문제예요.",
+   "area": "어휘 관계",
+   "why": "smart와 wise는 유의 관계라 반의 관계인 나머지와 달라요.",
+   "wrong": [
+    "② right-wrong은 반의어예요.",
+    "③ safe-dangerous는 반의어예요.",
+    "④ same-different는 반의어예요."
+   ],
+   "key": [
+    "반의어",
+    "유의어",
+    "polite-rude"
+   ],
+   "summary": "smart-wise만 유의어",
+   "status": "ok",
+   "steps": [
+    "polite(예의 바른)와 rude(무례한)는 반의어예요.",
+    "right-wrong, safe-dangerous, same-different도 반의어예요.",
+    "smart-wise는 비슷한 뜻의 유의어예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "K-POP 콘서트 광고문에 언급되지 않은 것을 고르는 문제예요.",
+   "area": "세부 내용",
+   "why": "광고문에 입장료는 언급되지 않았어요.",
+   "wrong": [
+    "① 날짜는 June 8th로 나와요.",
+    "② 장소는 World Cup Stadium으로 나와요.",
+    "③ 시간은 7:30 p.m.~9:30 p.m.으로 나와요."
+   ],
+   "key": [
+    "광고문",
+    "세부 정보",
+    "입장료"
+   ],
+   "summary": "날짜·장소·시간만 있음",
+   "status": "ok",
+   "steps": [
+    "Date(6월 8일), Location(월드컵 경기장), Time(오후 7:30~9:30)이 나와 있어요.",
+    "입장료(가격)에 대한 정보는 없어요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "\"___ up to get a better view\"와 \"I can't ___ people who...\"에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "stand up(일어서다), can't stand(참을 수 없다)에 모두 stand가 맞아요.",
+   "wrong": [
+    "① fail up은 쓰지 않아요.",
+    "② begin은 두 번째 문장에 맞지 않아요.",
+    "④ remind는 두 문장 모두 어색해요."
+   ],
+   "key": [
+    "stand",
+    "stand up",
+    "can't stand"
+   ],
+   "summary": "일어서다 / 참다 = stand",
+   "status": "ok",
+   "steps": [
+    "stand up은 \"일어서다\"예요.",
+    "can't stand는 \"참을 수 없다\"예요.",
+    "두 문장 모두 stand가 자연스러워요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "\"___ museum will you visit?\"와 \"a book ___ has explanations\"에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "의문사와 관계대명사로 모두 쓰이는 which가 들어가요.",
+   "wrong": [
+    "① how는 명사 앞에서 \"어느\"의 뜻이 없어요.",
+    "③ when은 시간을 묻거나 시간 선행사에 써요.",
+    "④ where는 장소를 묻거나 장소 선행사에 써요."
+   ],
+   "key": [
+    "which",
+    "관계대명사",
+    "의문사"
+   ],
+   "summary": "어느 ~ / 사물 관계대명사 = which",
+   "status": "ok",
+   "steps": [
+    "첫 문장은 \"어느 박물관\"이므로 의문형용사 which가 필요해요.",
+    "둘째 문장은 사물 선행사 a book을 받는 관계대명사 which가 필요해요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "\"different ___ yours\"와 \"come ___ a wide variety of sources\"에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "두 문장 모두 from이 알맞아요.",
+   "wrong": [
+    "① different for는 쓰지 않아요.",
+    "② off는 두 문장 모두 어색해요.",
+    "④ about은 두 문장 모두 어색해요."
+   ],
+   "key": [
+    "different from",
+    "come from",
+    "전치사"
+   ],
+   "summary": "다르다·유래하다 = from",
+   "status": "ok",
+   "steps": [
+    "be different from은 \"~와 다르다\"예요.",
+    "come from은 \"~에서 오다, 유래하다\"예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "\"no pain, no gain\"의 의미를 고르는 문제예요.",
+   "area": "속담 의미",
+   "why": "\"no pain, no gain\"은 수고 없이 얻는 것은 없다는 뜻이에요.",
+   "wrong": [
+    "① Strike while the iron is hot의 뜻이에요.",
+    "③ Time flies like an arrow의 뜻이에요.",
+    "④ A friend in need is a friend indeed의 뜻이에요."
+   ],
+   "key": [
+    "no pain, no gain",
+    "속담",
+    "노력"
+   ],
+   "summary": "노력 없이 얻는 것 없음",
+   "status": "ok",
+   "steps": [
+    "A는 주말에도 늦게까지 수학 공부를 해서 A를 받았어요.",
+    "B는 이를 \"no pain, no gain\"의 좋은 예라고 말해요.",
+    "고통(노력) 없이는 얻는 것도 없다는 뜻이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "\"raining cats and dogs\"의 뜻을 듣고 B가 보이는 심정을 고르는 문제예요.",
+   "area": "심정 파악",
+   "why": "B는 표현의 유래에 관심을 보이므로 \"흥미\"를 느껴요.",
+   "wrong": [
+    "① 불안한 내용이 없어요.",
+    "② 슬픈 내용이 없어요.",
+    "④ 실망한 내용이 없어요."
+   ],
+   "key": [
+    "interested",
+    "심정",
+    "흥미"
+   ],
+   "summary": "I'm interested = 흥미",
+   "status": "ok",
+   "steps": [
+    "B는 표현의 뜻을 묻고 답을 들어요.",
+    "마지막에 \"I'm interested in the origin\"이라고 말해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대화가 이루어지는 장소를 고르는 문제예요.",
+   "area": "장소 파악",
+   "why": "빵을 굽고 파는 곳이므로 제과점이에요.",
+   "wrong": [
+    "② 세탁소는 옷을 세탁해요.",
+    "③ 수영장은 수영하는 곳이에요.",
+    "④ 미용실은 머리를 손질해요."
+   ],
+   "key": [
+    "bread",
+    "oven",
+    "제과점"
+   ],
+   "summary": "갓 구운 빵 = 제과점",
+   "status": "ok",
+   "steps": [
+    "\"the bread just came out of the oven\"이라고 말해요.",
+    "B는 갓 구운 빵을 사겠다고 해요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 It이 가리키는 것을 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "It은 앞 문장의 Smiling(미소 짓기)을 가리켜요.",
+   "wrong": [
+    "① friend는 글에 나오지 않아요.",
+    "③ country는 글에 나오지 않아요.",
+    "④ exercising은 비교 대상일 뿐이에요."
+   ],
+   "key": [
+    "지칭어",
+    "smiling",
+    "효과"
+   ],
+   "summary": "It = smiling",
+   "status": "ok",
+   "steps": [
+    "첫 문장 주어는 Smiling이에요.",
+    "\"It also increases feel-good hormones\"는 미소 짓기의 또 다른 효과예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "서울 관광 대화의 빈칸에 들어갈 질문을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "장소 제안이 답이므로 \"where shall we go first(먼저 어디 갈까)\"가 알맞아요.",
+   "wrong": [
+    "② 직업을 묻는 말이에요.",
+    "③ 얼마나 자주 오는지 묻는 말이에요.",
+    "④ 배우가 되고 싶은 이유를 묻는 말이에요."
+   ],
+   "key": [
+    "where shall we go",
+    "제안",
+    "관광"
+   ],
+   "summary": "장소 제안 → 어디 갈까",
+   "status": "ok",
+   "steps": [
+    "B가 \"N서울타워는 어때?\"라고 장소를 제안해요.",
+    "A는 \"그 다음에 성곽길을 걷자\"라고 해요.",
+    "따라서 A는 먼저 어디 갈지 물었어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "친구를 더 사귀려면 무엇을 해야 하는지에 대한 대답을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "\"be nice to people around you(주변 사람에게 친절하라)\"가 알맞아요.",
+   "wrong": [
+    "① 쉽게 화내는 것은 친구 사귀기에 방해돼요.",
+    "② 주문 취소는 관련이 없어요.",
+    "③ 예약 확인은 관련이 없어요."
+   ],
+   "key": [
+    "make friends",
+    "be nice",
+    "조언"
+   ],
+   "summary": "친구 사귀기 = 친절하기",
+   "status": "ok",
+   "steps": [
+    "A는 친구를 더 사귀는 방법을 물어요.",
+    "주변 사람들에게 친절하게 대하는 것이 알맞은 조언이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "쇼핑 팁을 나누는 대화의 주제를 고르는 문제예요.",
+   "area": "주제 파악",
+   "why": "대화의 주제는 현명하게 쇼핑하는 방법이에요.",
+   "wrong": [
+    "② 일기는 나오지 않아요.",
+    "③ 건축 기둥은 나오지 않아요.",
+    "④ 계단 이용은 나오지 않아요."
+   ],
+   "key": [
+    "shopping tips",
+    "budget",
+    "sale"
+   ],
+   "summary": "예산 + 세일 주의 = 현명한 쇼핑",
+   "status": "ok",
+   "steps": [
+    "B는 예산을 기억하고, 세일이라고 무조건 사지 말라고 조언해요.",
+    "모두 현명하게 쇼핑하는 방법이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "글을 쓴 목적을 고르는 문제예요.",
+   "area": "목적 파악",
+   "why": "온라인 지원 모임 가입을 권유하려는 글이에요.",
+   "wrong": [
+    "① 거절하는 내용이 없어요.",
+    "③ 비판하는 내용이 없어요.",
+    "④ 사과하는 내용이 없어요."
+   ],
+   "key": [
+    "Why don't you",
+    "권유",
+    "support group"
+   ],
+   "summary": "Why don't you join = 권유",
+   "status": "ok",
+   "steps": [
+    "조언 구할 사람을 찾기 어려운 사람들을 언급해요.",
+    "\"Why don't you join our online support group?\"이라고 해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "기타 판매 광고문과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "중고(used)라고 했으므로 새것이라는 ②는 틀려요.",
+   "wrong": [
+    "① six strings와 일치해요.",
+    "③ $150와 일치해요.",
+    "④ call me와 일치해요."
+   ],
+   "key": [
+    "used",
+    "good condition",
+    "광고문"
+   ],
+   "summary": "중고 기타, 새것 아님",
+   "status": "ok",
+   "steps": [
+    "Features: 6줄 기타예요.",
+    "Condition: 중고지만 상태가 좋아요(used but in good condition).",
+    "Price: 150달러, Contact: 전화로 문의 가능해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Earth Hour 캠페인 설명과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "하루 종일이 아니라 1시간 동안 불을 끄므로 ④가 틀려요.",
+   "wrong": [
+    "① Sydney에서 시작해 일치해요.",
+    "② more than 7,000 cities와 일치해요.",
+    "③ last Saturday of March와 일치해요."
+   ],
+   "key": [
+    "Earth Hour",
+    "8:30-9:30 p.m.",
+    "내용 일치"
+   ],
+   "summary": "불 끄는 시간은 1시간",
+   "status": "ok",
+   "steps": [
+    "2007년 호주 시드니에서 시작됐어요.",
+    "7,000개 이상 도시가 참여하고 3월 마지막 토요일에 열려요.",
+    "오후 8시 30분부터 9시 30분까지 1시간만 불을 꺼요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "성공한 사람들의 아침 습관에 대한 글의 주제를 고르는 문제예요.",
+   "area": "주제 파악",
+   "why": "글의 주제는 성공한 사람들의 아침 시간 활용 방법이에요.",
+   "wrong": [
+    "① 인간의 기본 욕구는 나오지 않아요.",
+    "② 스트레칭은 언급되지 않아요.",
+    "③ 합창은 관련이 없어요."
+   ],
+   "key": [
+    "successful people",
+    "morning",
+    "habits"
+   ],
+   "summary": "성공한 사람들의 아침 습관",
+   "status": "ok",
+   "steps": [
+    "성공한 사람들이 아침 시간을 어떻게 보내는지 소개해요.",
+    "일찍 일어나기, 운동, 할 일 목록 작성이 나와요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "자기 발전하는 사람에게 모든 ___는 나아지는 단계라는 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "모든 실수(mistake)가 나아지는 단계라는 뜻이 되어야 해요.",
+   "wrong": [
+    "① love는 문맥과 무관해요.",
+    "② nation은 문맥과 무관해요.",
+    "③ village는 문맥과 무관해요."
+   ],
+   "key": [
+    "mistake",
+    "learning",
+    "self-improvement"
+   ],
+   "summary": "실수에서 배움 → mistake",
+   "status": "ok",
+   "steps": [
+    "글은 잘못한 것을 이해하고 실수에서 배우는 과정을 말해요.",
+    "\"learning from mistakes\"가 핵심이에요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "앵무새를 ___로 기르고 싶은 이유를 말하는 글의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "앵무새를 반려동물(pet)로 기르고 싶다는 뜻이에요.",
+   "wrong": [
+    "② word는 문맥에 맞지 않아요.",
+    "③ color는 문맥에 맞지 않아요.",
+    "④ plant는 식물이라 맞지 않아요."
+   ],
+   "key": [
+    "pet",
+    "parrot",
+    "animals kept at home"
+   ],
+   "summary": "집에서 기르는 동물 = pet",
+   "status": "ok",
+   "steps": [
+    "말을 따라 하고, 깃털이 예쁘고, 집에서 기르는 동물 중 오래 산다고 해요.",
+    "집에서 기르는 동물은 반려동물(pet)이에요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "\"그러나 유용함에도 플라스틱은 환경을 심하게 오염시킨다\"가 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "유용성 설명과 오염 예시 사이인 ②에 들어가야 해요.",
+   "wrong": [
+    "① 유용성 설명이 끝나기 전이라 어색해요.",
+    "③ 오염 예시 뒤라 However가 어색해요.",
+    "④ 해결책 뒤라 흐름에 맞지 않아요."
+   ],
+   "key": [
+    "However",
+    "For example",
+    "문장 삽입"
+   ],
+   "summary": "유용성 → However 오염 → 예시",
+   "status": "ok",
+   "steps": [
+    "②앞까지는 플라스틱의 유용함(싸고 가볍고 강함)을 말해요.",
+    "②뒤는 \"예를 들어 매립지에 수백 년 남아 토양 오염\"이라는 오염의 예시예요.",
+    "However로 전환하고 For example로 예를 드는 흐름이 자연스러워요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "콩에 관한 글 바로 뒤에 이어질 내용을 고르는 문제예요.",
+   "area": "글의 순서",
+   "why": "마지막 문장에서 예고한 콩의 다양한 요리법이 이어져요.",
+   "wrong": [
+    "① 재배 역사는 앞에서 간단히 언급했어요.",
+    "② 수확 시기는 예고되지 않았어요.",
+    "③ 부작용은 예고되지 않았어요."
+   ],
+   "key": [
+    "beans",
+    "cooked",
+    "이어질 내용"
+   ],
+   "summary": "마지막 문장 = 다음 내용 예고",
+   "status": "ok",
+   "steps": [
+    "마지막 문장은 \"세계 곳곳에서 콩을 다양한 방법으로 요리하는 법을 알아보자\"예요.",
+    "따라서 다음에는 콩의 다양한 요리법이 나와요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "자원봉사의 효과를 설명한 뒤 \"더 ___한 삶의 관점을 갖게 된다\"의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "자원봉사의 좋은 효과로 positive(긍정적인) 관점을 갖게 된다는 흐름이에요.",
+   "wrong": [
+    "① shy(수줍은)는 맞지 않아요.",
+    "② useless(쓸모없는)는 반대예요.",
+    "③ unhappy(불행한)는 반대예요."
+   ],
+   "key": [
+    "positive",
+    "volunteering",
+    "happier"
+   ],
+   "summary": "자원봉사 → 긍정적 관점",
+   "status": "ok",
+   "steps": [
+    "자원봉사자 96%가 더 행복해진다고 해요.",
+    "자신을 더 좋게 느끼고 에너지 있게 살게 돼요.",
+    "그 결과 긍정적인 관점을 갖게 돼요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "자원봉사에 관한 글의 주제를 고르는 문제예요.",
+   "area": "주제 파악",
+   "why": "글의 주제는 자원봉사가 주는 이점이에요.",
+   "wrong": [
+    "① 외로움은 다루지 않아요.",
+    "② 달 연구는 관련이 없어요.",
+    "④ 온라인 수업 도구는 관련이 없어요."
+   ],
+   "key": [
+    "volunteering",
+    "healthy mind",
+    "이점"
+   ],
+   "summary": "자원봉사의 이점",
+   "status": "ok",
+   "steps": [
+    "첫 문장 \"Volunteering gives you a healthy mind\"가 주제문이에요.",
+    "행복감, 자존감, 에너지 같은 이점을 설명해요."
+   ]
+  }
+ ]
+}

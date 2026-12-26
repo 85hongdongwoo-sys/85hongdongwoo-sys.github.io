@@ -1,0 +1,629 @@
+{
+ "exam": "gumjeong-go",
+ "year": "2025",
+ "subj": "eng",
+ "name": "2025년 고졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 24,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'Teaching Korean to young kids was an interesting experience'에서 밑줄 친 experience의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "experience는 '경험'이에요. 지난겨울 한국어를 가르친 일이 흥미로운 경험이었다는 내용이에요.",
+   "wrong": [
+    "② 분업은 division of labor예요.",
+    "③ 설명은 explanation이에요.",
+    "④ 흥미는 interest로, 밑줄 앞의 interesting과 관련된 말이에요."
+   ],
+   "key": [
+    "experience",
+    "경험",
+    "어휘"
+   ],
+   "summary": "experience = 경험이에요.",
+   "status": "ok",
+   "steps": [
+    "문장은 '어린아이들에게 한국어를 가르친 것은 흥미로운 ○○이었다'라는 뜻이에요.",
+    "experience는 '경험'이라는 뜻의 명사예요.",
+    "interesting(흥미로운)이 꾸며 주는 말이 experience예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'take part in the group activity'에서 take part in의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "take part in은 participate in과 같은 뜻으로 '참여하다'예요.",
+   "wrong": [
+    "① 수리하다는 repair예요.",
+    "② 알아채다는 notice예요.",
+    "④ 주문하다는 order예요."
+   ],
+   "key": [
+    "take part in",
+    "참여하다",
+    "숙어"
+   ],
+   "summary": "take part in = 참여하다예요.",
+   "status": "ok",
+   "steps": [
+    "take part in은 숙어예요.",
+    "'모둠 활동에 ○○하도록 권장받았다'는 문맥이에요.",
+    "take part in은 '참여하다'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'despite her fear of water'에서 despite의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "despite는 in spite of와 같은 전치사로 '~에도 불구하고'예요.",
+   "wrong": [
+    "① 제외하고는 except예요.",
+    "② 왜냐하면은 because예요.",
+    "④ 예를 들면은 for example이에요."
+   ],
+   "key": [
+    "despite",
+    "불구하고",
+    "전치사"
+   ],
+   "summary": "despite = ~에도 불구하고예요.",
+   "status": "ok",
+   "steps": [
+    "despite 뒤에 명사구 her fear of water가 와요.",
+    "'물에 대한 두려움에도 ○○ 수영하러 갔다'는 문맥이에요.",
+    "despite는 '~에도 불구하고'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "dark–bright(반의어)와 의미 관계가 다른 것을 고르는 문제예요.",
+   "area": "어휘 관계",
+   "why": "나머지는 반의어이지만 correct와 right는 같은 뜻을 가진 유의어라 관계가 달라요.",
+   "wrong": [
+    "① thick(두꺼운)–thin(얇은)은 반의어예요.",
+    "② poor(가난한)–rich(부유한)는 반의어예요.",
+    "③ weak(약한)–strong(강한)은 반의어예요."
+   ],
+   "key": [
+    "반의어",
+    "유의어",
+    "correct–right"
+   ],
+   "summary": "correct–right만 유의어예요.",
+   "status": "ok",
+   "steps": [
+    "dark(어두운)와 bright(밝은)는 반대말이에요.",
+    "thick–thin, poor–rich, weak–strong은 모두 반의어예요.",
+    "correct–right는 둘 다 '옳은'이라는 뜻의 유의어예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "딸기 축제 안내문에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "실용문",
+   "why": "안내문에는 날짜·장소·활동만 있고 주차료(parking fee)에 대한 정보는 없어요.",
+   "wrong": [
+    "① 날짜는 April 15th–16th로 언급돼요.",
+    "② 장소는 The Spring Park로 언급돼요.",
+    "④ 활동 내용은 딸기 따기, 먹기 대회, 잼 만들기로 언급돼요."
+   ],
+   "key": [
+    "안내문",
+    "주차료",
+    "언급되지 않은 것"
+   ],
+   "summary": "주차료는 안내문에 없어요.",
+   "status": "ok",
+   "steps": [
+    "Date: April 15th–16th로 날짜가 나와 있어요.",
+    "Location: The Spring Park로 장소가 나와 있어요.",
+    "Activities: Picking, Eating contest, Jam making으로 활동이 나와 있고, 주차료는 없어요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'do not ___ the paintings'와 'keep in ___'의 빈칸에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "어휘·숙어",
+   "why": "touch는 '만지다'라는 동사이고, keep in touch는 '계속 연락하다'라는 표현이에요.",
+   "wrong": [
+    "① run은 그림을 '달리다'가 되어 어색해요.",
+    "③ report는 '보고하다'로 어색해요.",
+    "④ increase는 '증가하다'로 어색해요."
+   ],
+   "key": [
+    "touch",
+    "keep in touch",
+    "빈칸"
+   ],
+   "summary": "공통으로 touch가 들어가요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장: 그림을 '만지지' 마세요 → touch예요.",
+    "둘째 문장: keep in touch는 '연락하며 지내다'라는 숙어예요.",
+    "두 빈칸에 모두 touch가 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Mom asked me ___ cleaned the house'와 'the man ___ invented this machine'의 공통 빈칸을 고르는 문제예요.",
+   "area": "문법",
+   "why": "who는 의문사(누가)와 사람을 꾸미는 주격 관계대명사로 모두 쓰여요.",
+   "wrong": [
+    "① why는 '왜'로 둘째 문장의 관계대명사 자리에 쓸 수 없어요.",
+    "③ when은 시간을 나타내 둘째 문장에 맞지 않아요.",
+    "④ where는 장소를 나타내 맞지 않아요."
+   ],
+   "key": [
+    "who",
+    "관계대명사",
+    "의문사"
+   ],
+   "summary": "공통으로 who가 들어가요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장은 '누가 집을 청소했는지' 물었다는 뜻으로 의문사 who가 필요해요.",
+    "둘째 문장은 사람 선행사 the man을 꾸미는 주격 관계대명사 who가 필요해요.",
+    "두 빈칸 모두 who예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'came up ___ a great idea'와 'agree ___ you'의 공통 빈칸을 고르는 문제예요.",
+   "area": "숙어",
+   "why": "come up with와 agree with 모두 전치사 with를 써요.",
+   "wrong": [
+    "① in은 두 표현에 맞지 않아요.",
+    "② to는 agree to(제안에 동의) 형태가 있지만 come up to는 뜻이 달라요.",
+    "④ from은 두 표현에 맞지 않아요."
+   ],
+   "key": [
+    "come up with",
+    "agree with",
+    "전치사"
+   ],
+   "summary": "공통으로 with가 들어가요.",
+   "status": "ok",
+   "steps": [
+    "come up with는 '(생각을) 떠올리다'라는 숙어예요.",
+    "agree with는 '(사람)에게 동의하다'예요.",
+    "두 빈칸 모두 with예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'Don't judge a book by its cover'의 의미를 고르는 문제예요.",
+   "area": "속담",
+   "why": "겉모습만 보고 사람을 판단하지 말라는 속담으로, 대화 상황과도 맞아요.",
+   "wrong": [
+    "① 'Kind words beget kind words'에 가까운 속담이에요.",
+    "② 'The early bird catches the worm'의 뜻이에요.",
+    "③ 'A friend in need is a friend indeed'의 뜻이에요."
+   ],
+   "key": [
+    "속담",
+    "judge a book by its cover",
+    "겉모습"
+   ],
+   "summary": "겉모습만으로 판단하지 말라는 뜻이에요.",
+   "status": "ok",
+   "steps": [
+    "A는 그 남자가 이상해 보인다고 했어요.",
+    "B는 그가 아주 좋은 사람이라며 이 속담을 말해요.",
+    "'책 표지로 책을 판단하지 마라'는 겉모습으로 판단하지 말라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "어젯밤 경기에 못 간 B가 'I wish I could have gone'이라고 할 때의 심정을 묻는 문제예요.",
+   "area": "심정 파악",
+   "why": "I wish I could have gone은 과거에 하지 못한 일에 대한 아쉬움을 표현해요.",
+   "wrong": [
+    "② 두려움을 느낄 상황이 아니에요.",
+    "③ 황홀함은 경기를 보았을 때의 감정이에요.",
+    "④ 창피함을 느낄 내용이 없어요."
+   ],
+   "key": [
+    "I wish",
+    "아쉬움",
+    "심정"
+   ],
+   "summary": "갈 수 있었으면 좋았을 텐데 → 아쉬움이에요.",
+   "status": "ok",
+   "steps": [
+    "B는 숙제가 많아 경기에 못 갔어요.",
+    "A가 멋진 경기를 놓쳤다고 말해요.",
+    "B의 '갈 수 있었으면 좋았을 텐데'는 아쉬움을 나타내요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "과학 책 위치를 묻고 몇 권 빌릴 수 있는지 묻는 대화의 장소를 고르는 문제예요.",
+   "area": "대화 장소",
+   "why": "책을 찾고 빌리는(borrow, take out) 대화이므로 장소는 도서관이에요.",
+   "wrong": [
+    "② 정육점은 고기를 파는 곳이에요.",
+    "③ 주차장은 차를 세우는 곳이에요.",
+    "④ 철물점은 공구를 파는 곳이에요."
+   ],
+   "key": [
+    "도서관",
+    "borrow",
+    "take out"
+   ],
+   "summary": "책을 빌리는 곳 → 도서관이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 과학 책이 어디 있는지 물어요.",
+    "How many books can I borrow?라고 대출 권수를 물어요.",
+    "한 번에 7권까지 빌릴 수 있다는 답으로 보아 도서관이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "스트레스 해소 방법을 다룬 글에서 밑줄 친 It이 가리키는 것을 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "It은 앞 문장의 Yoga를 받아 요가가 몸과 마음의 조화에 초점을 둔다는 내용이에요.",
+   "wrong": [
+    "① exam은 글에 나오지 않아요.",
+    "③ cooking은 글에 나오지 않아요.",
+    "④ marathon은 글에 나오지 않아요."
+   ],
+   "key": [
+    "지칭",
+    "yoga",
+    "It"
+   ],
+   "summary": "It = yoga예요.",
+   "status": "ok",
+   "steps": [
+    "바로 앞 문장이 'Yoga is one of them'이에요.",
+    "It은 마음과 몸의 조화에 집중한다고 해요.",
+    "따라서 It은 yoga예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "영화를 보러 가자는 대화에서 빈칸에 들어갈 말을 고르는 문제예요.",
+   "area": "빈칸(대화)",
+   "why": "A의 답이 영화 장르에 대한 것이므로 'What kind of movie do you want to see?'가 알맞아요.",
+   "wrong": [
+    "① 부탁을 들어 달라는 말이라 대답과 맞지 않아요.",
+    "② 건물 높이를 묻는 말이라 맞지 않아요.",
+    "④ 극장 가는 길을 묻는 말이라 맞지 않아요."
+   ],
+   "key": [
+    "What kind of",
+    "영화 장르",
+    "대화 흐름"
+   ],
+   "summary": "영화 종류를 묻는 말이 들어가요.",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤 A가 '상관없어, 공포 영화만 아니면 돼'라고 답해요.",
+    "B가 로맨틱 코미디를 제안해요.",
+    "따라서 빈칸은 어떤 영화를 보고 싶은지 묻는 말이에요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Have you ever been abroad?'에 대한 알맞은 대답을 고르는 문제예요.",
+   "area": "빈칸(대화)",
+   "why": "외국에 가 본 적 있냐는 질문에 베트남에 두 번 가 봤다고 답한 ②가 자연스러워요.",
+   "wrong": [
+    "① 채소를 더 좋아한다는 말은 질문과 관련이 없어요.",
+    "③ 교복 착용에 대한 말이라 관련이 없어요.",
+    "④ 안전벨트에 대한 말이라 관련이 없어요."
+   ],
+   "key": [
+    "현재완료",
+    "경험",
+    "abroad"
+   ],
+   "summary": "가 본 경험을 답한 ②예요.",
+   "status": "ok",
+   "steps": [
+    "현재완료로 외국에 가 본 경험을 물어요.",
+    "경험 질문에는 Yes/No와 경험을 답해요.",
+    "'Yes, I have been to Vietnam twice'가 알맞아요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "강한 햇빛의 위험에 대한 대화의 주제를 고르는 문제예요.",
+   "area": "주제 파악",
+   "why": "대화는 강한 햇빛이 화상과 피부암을 일으킨다는 내용으로, 햇빛이 피부에 미치는 악영향이 주제예요.",
+   "wrong": [
+    "① 에너지 절약은 나오지 않아요.",
+    "② 식중독 예방은 나오지 않아요.",
+    "③ 유연성 운동은 나오지 않아요."
+   ],
+   "key": [
+    "sunlight",
+    "sunburn",
+    "skin cancer"
+   ],
+   "summary": "주제는 강한 햇빛의 피부 악영향이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 강한 햇빛의 위험(dangers)에 대해 물어요.",
+    "B는 심한 햇볕 화상을 말해요.",
+    "A는 피부암도 일으킬 수 있다고 해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "웹사이트에서 산 셔츠가 잘못된 사이즈로 와서 쓴 글의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "잘못 배송된 상품을 교환하는 방법을 알려 달라는 글이므로 목적은 교환 문의예요.",
+   "wrong": [
+    "② 부탁을 거절하는 내용이 아니에요.",
+    "③ 예약 확인 내용이 아니에요.",
+    "④ 참가 신청 내용이 아니에요."
+   ],
+   "key": [
+    "exchange",
+    "wrong size",
+    "교환 문의"
+   ],
+   "summary": "글의 목적은 교환 문의예요.",
+   "status": "ok",
+   "steps": [
+    "셔츠를 주문했는데 잘못된 사이즈가 왔어요.",
+    "'Please let me know how to exchange these items'라고 해요.",
+    "교환 방법을 묻는 글이에요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'Author of the Month' 행사 안내문과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "실용문",
+   "why": "안내문에 'No food allowed'라고 되어 있어 행사 중 음식을 먹을 수 없어요.",
+   "wrong": [
+    "① Friday at 6:00 p.m.과 일치해요.",
+    "② Take a picture with the author와 일치해요.",
+    "③ Get the author's signature와 일치해요."
+   ],
+   "key": [
+    "No food allowed",
+    "안내문",
+    "내용 일치"
+   ],
+   "summary": "음식 반입 금지라 ④가 틀려요.",
+   "status": "ok",
+   "steps": [
+    "Friday at 6:00 p.m.: 금요일 오후 6시예요.",
+    "Take a picture with the author, Get the author's signature가 있어요.",
+    "No food allowed로 음식은 허용되지 않아요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Isabella의 호주 여행 이야기와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "'she could finally see lots of stars on the last night'이므로 마지막 날 밤 별을 볼 수 없었다는 ④는 틀려요.",
+   "wrong": [
+    "① went to Australia on vacation과 일치해요.",
+    "② remained in her hotel for two days because it rained heavily와 일치해요.",
+    "③ watched boring television shows와 일치해요."
+   ],
+   "key": [
+    "Isabella",
+    "last night",
+    "stars"
+   ],
+   "summary": "마지막 날 밤 별을 보았어요.",
+   "status": "ok",
+   "steps": [
+    "호주로 휴가를 갔어요(①).",
+    "비가 많이 와 이틀간 호텔에 있으며 지루한 TV를 봤어요(②, ③).",
+    "마지막 날 밤 마침내 많은 별을 볼 수 있었어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "부산행 열차 승객에게 하는 안내 방송의 주제를 고르는 문제예요.",
+   "area": "주제 파악",
+   "why": "열차 취소에 따른 환불 방법을 안내하는 글이에요.",
+   "wrong": [
+    "② 냉장고 선택 기준은 관련이 없어요.",
+    "③ 문고리 설계는 관련이 없어요.",
+    "④ 에스컬레이터 장난은 관련이 없어요."
+   ],
+   "key": [
+    "canceled",
+    "refund",
+    "안내 방송"
+   ],
+   "summary": "열차 취소로 인한 환불 안내예요.",
+   "status": "ok",
+   "steps": [
+    "부산행 열차가 취소되었다고 해요.",
+    "전액 환불(full refunds)을 해 준다고 해요.",
+    "표를 안내 데스크로 가져오거나 웹사이트에서 신청하라고 해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "우주로 여행하도록 선발되어 혹독한 훈련을 받는 사람을 묻는 빈칸 문제예요.",
+   "area": "빈칸 추론",
+   "why": "outer space, explorers, training 등의 단서로 보아 빈칸은 astronauts예요.",
+   "wrong": [
+    "① dancers는 무용수예요.",
+    "③ communicators는 전달자예요.",
+    "④ psychologists는 심리학자예요."
+   ],
+   "key": [
+    "astronauts",
+    "outer space",
+    "빈칸"
+   ],
+   "summary": "우주 탐험가 → astronauts예요.",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤 '우주로 여행하도록 선발된 탐험가'라고 설명해요.",
+    "우주 환경을 견디기 위한 훈련을 받아요.",
+    "이들은 우주 비행사(astronauts)예요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "AI 사용 시 두 가지 ___가 있다는 빈칸에 들어갈 말을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "빈칸 뒤에 AI의 좋은 점 두 가지가 나오므로 advantages(장점)가 알맞아요.",
+   "wrong": [
+    "① damages는 피해예요.",
+    "② mistakes는 실수예요.",
+    "③ struggles는 어려움이에요."
+   ],
+   "key": [
+    "advantages",
+    "AI",
+    "장점"
+   ],
+   "summary": "AI의 두 가지 장점 → advantages예요.",
+   "status": "ok",
+   "steps": [
+    "AI가 매우 도움이 된다고 시작해요.",
+    "질문에 바로 답을 얻을 수 있고, 정보를 빠르게 요약해 준다고 해요.",
+    "두 가지 모두 장점이에요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'시간을 너무 많이 쓰면 준비가 안 된 것으로 보이기 때문이다'라는 문장이 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "시간 관리의 중요성을 말한 뒤 그 이유를 제시하는 흐름이므로 ④가 알맞아요.",
+   "wrong": [
+    "① 아직 연설의 두 가지 사항이 나오기 전이에요.",
+    "② 첫째 사항(할 말 알기) 다음이라 시간 이야기가 아니에요.",
+    "③ 대본 암기 이야기 다음이라 시간과 연결되지 않아요."
+   ],
+   "key": [
+    "문장 삽입",
+    "time",
+    "It is because"
+   ],
+   "summary": "시간 관리 문장 뒤 ④에 들어가요.",
+   "status": "ok",
+   "steps": [
+    "주어진 문장은 It is because로 시작해 시간 관리가 중요한 이유를 설명해요.",
+    "③ 뒤 문장에서 둘째로 시간 관리가 연설 성공에 중요하다고 해요.",
+    "그 바로 뒤인 ④에 이유가 와야 자연스러워요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "늦은 밤 먹는 것이 몸에 좋지 않다는 글 뒤에 이어질 내용을 고르는 문제예요.",
+   "area": "글의 흐름",
+   "why": "마지막 문장이 그 이유 세 가지를 예고하므로 야식이 건강에 해로운 이유가 이어져요.",
+   "wrong": [
+    "② 인기 야식 종류는 예고되지 않았어요.",
+    "③ 지역별 음식 문화는 관련이 없어요.",
+    "④ 식당 영업시간 이유는 글의 흐름과 맞지 않아요."
+   ],
+   "key": [
+    "late at night",
+    "reasons",
+    "이어질 내용"
+   ],
+   "summary": "야식이 해로운 이유가 이어져요.",
+   "status": "ok",
+   "steps": [
+    "밤에 음식을 쉽게 주문할 수 있다고 해요.",
+    "하지만 늦은 밤 먹는 것은 몸에 좋지 않다고 해요.",
+    "마지막에 'There are three main reasons why this is so'라고 해요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 4,
+   "ai_pick": 2,
+   "text": "태권도를 정기적으로 ___함으로써 자제력을 배운다는 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "",
+   "wrong": [],
+   "key": [
+    "practicing",
+    "regular basis",
+    "태권도"
+   ],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "태권도에 대한 글의 주제를 고르는 문제예요.",
+   "area": "주제 파악",
+   "why": "사람들이 태권도에 끌리는 이유를 설명하므로 주제는 태권도가 인기 있는 이유예요.",
+   "wrong": [
+    "① 태권도의 변천 과정은 나오지 않아요.",
+    "② 전통 의복은 나오지 않아요.",
+    "④ 안전한 운동 방법은 나오지 않아요."
+   ],
+   "key": [
+    "Taekwondo",
+    "popular",
+    "reasons"
+   ],
+   "summary": "태권도가 인기 있는 이유가 주제예요.",
+   "status": "ok",
+   "steps": [
+    "태권도가 세계적으로 인기 있다고 시작해요.",
+    "'What makes people so attracted to it?'이라고 물어요.",
+    "유연성 향상, 자제력 배움 등 이유를 들어요."
+   ]
+  }
+ ]
+}
