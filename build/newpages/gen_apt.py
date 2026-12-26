@@ -17,7 +17,7 @@ import fetch as FX
 sys.argv = _argv
 
 AP_CSS = """<style>
-.ap{--p:#4F5BD5;--p2:#6D5AE6;--pd:#3A43A8;--ps:#EEF0FD;--pl:#D9DDF8;--ink:#1E2340;--sub:#596081;--line:#E2E5F3;--bg:#F6F7FD;--up:#D5405A;--dn:#2F6BDB;
+.ap{--p:#6E56D8;--p2:#4F6FE0;--pd:#4B36A8;--ps:#F1EDFD;--pl:#DDD5FA;--tl:#1F9E95;--tls:#E4F6F3;--cr:#E0607E;--crs:#FDEBEF;--sk:#3D8FE0;--sks:#E8F2FD;--ink:#1E2340;--sub:#596081;--line:#E2E5F3;--bg:#F6F7FD;--up:#D5405A;--dn:#2F6BDB;
  position:relative;margin:0 0 18px;font-weight:400;color:var(--ink)}
 .ap,.ap *{box-sizing:border-box}
 .ap b,.ap strong{font-weight:600}
@@ -58,8 +58,8 @@ AP_CSS = """<style>
 .apm i{display:block;font-style:normal;font-size:10.5px;opacity:.85}
 .apm b{font-size:13px;font-weight:600}
 .apm.hi{background:var(--up)}.apm.hi:after{border-top-color:var(--up)}
-.apm.j{background:#2E8A8A}.apm.j:after{border-top-color:#2E8A8A}
-.apm.w{background:#6A4FC9}.apm.w:after{border-top-color:#6A4FC9}
+.apm.j{background:#1F9E95}.apm.j:after{border-top-color:#1F9E95}
+.apm.w{background:#E0607E}.apm.w:after{border-top-color:#E0607E}
 .apm.sel{outline:2px solid #fff;box-shadow:0 0 0 3px var(--pd),0 3px 10px rgba(0,0,0,.25);z-index:5}
 .apm u{position:absolute;top:-9px;right:-8px;background:#fff;color:var(--up);border:1px solid var(--up);border-radius:6px;font-size:9.5px;padding:0 3px;text-decoration:none;line-height:14px}
 .apb{background:rgba(79,91,213,.92);color:#fff;border-radius:999px;min-width:74px;padding:7px 11px;text-align:center;cursor:pointer;box-shadow:0 2px 10px rgba(40,50,140,.3);line-height:1.2;white-space:nowrap;border:2px solid rgba(255,255,255,.85)}
@@ -138,6 +138,16 @@ body.ap-lock{overflow:hidden}
 }
 @media(max-width:899px){.ap-sheet.full .ap-grip span{background:var(--p)}}
 @media(max-width:520px){.ap-top{padding:8px 8px 6px}.ap-chips{padding:0 8px 8px}.ap-reg{flex:1 1 100%}.ap-reg .ap-sel{flex:1 1 0;min-width:0}.ap-stage{min-height:480px}}
+.ap-pills span:nth-child(3n+2){background:var(--tls);color:#137A72}
+.ap-pills span:nth-child(3n){background:var(--crs);color:#B83A5A}
+.ap-pills span:nth-child(4){background:var(--sks);color:#2B6FB8}
+.ap-kpi .main{background:linear-gradient(135deg,#F1EDFD,#E6F1FD 60%,#E4F6F3)}
+.ap-kpi > div:nth-child(3) b{color:#137A72}.ap-kpi > div:nth-child(4) b{color:#B83A5A}.ap-kpi > div:nth-child(5) b{color:#2B6FB8}
+#apDDeal button[data-v=j][aria-pressed=true]{background:var(--tl);border-color:var(--tl)}
+#apDDeal button[data-v=w][aria-pressed=true]{background:var(--cr);border-color:var(--cr)}
+#apDArea button[aria-pressed=true]{background:var(--tls);border-color:var(--tl);color:#137A72}
+.ap-seg button[aria-pressed=true]{color:var(--pd)}
+.apm.hi{background:#E0607E}.apm.hi:after{border-top-color:#E0607E}
 </style>"""
 
 AP_HTML = AP_CSS + """
@@ -428,7 +438,7 @@ function chart(ds){
  months.forEach(function(m,i){if(i%3===0||i===11){var xx=L+(i+0.5)*(W-L-R)/12;s+='<text x="'+xx.toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" font-size="9.5" fill="#6A7092">'+(m%100)+'월</text>'}});
  var by={};pts.forEach(function(x){(by[x.m]=by[x.m]||[]).push(x.p)});
  var line=months.filter(function(m){return by[m]}).map(function(m){var a=by[m];var av=a.reduce(function(p,q){return p+q},0)/a.length;return [L+(months.indexOf(m)+0.5)*(W-L-R)/12,Y(av)]});
- var col=dDeal==='t'?'#4F5BD5':dDeal==='j'?'#2E8A8A':'#6A4FC9';
+ var col=dDeal==='t'?'#6E56D8':dDeal==='j'?'#1F9E95':'#E0607E';
  pts.forEach(function(x){s+='<circle cx="'+X(x.m,x.d).toFixed(1)+'" cy="'+Y(x.p).toFixed(1)+'" r="3" fill="'+col+'" fill-opacity=".28"/>'});
  if(line.length>1)s+='<polyline points="'+line.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/>';
  line.forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#fff" stroke="'+col+'" stroke-width="1.6"/>'});
