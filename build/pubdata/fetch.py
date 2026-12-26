@@ -479,9 +479,11 @@ def apt_keep():
             except Exception: write('apt/%s%s.json' % (code, suf), {'v': 2, 'code': code, 'sido': sd, 'gu': nm, 'cx': {'cols': CX_COLS, 'rows': []}, 'cols': TR_COLS if not suf else RT_COLS, 'rows': []})
     log('apt', 'kept', meta.get('updated')); return True
 
+APT_ONLY = os.environ.get('APT_ONLY') == '1'
+SKIP_APT = os.environ.get('SKIP_APT') == '1'
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for name, fn, key, every, split in JOBS:
+    for name, fn, key, every, split in ([] if APT_ONLY else JOBS):
         if EV_ONLY and name != 'ev': run = False
         elif name == 'ev': run = bool(key) and ev_due()
         else: run = bool(key) and (due(every) if every < 24 * 7 else (FORCE or (NOW.weekday() == 0 and NOW.hour == 4)))
@@ -493,7 +495,7 @@ if __name__ == '__main__':
             try: fn()  # 사이트에 아직 파일이 없으면 지금 한 번 받는다
             except Exception as e: log(name, 'FAILED(first)', repr(e)[:300])
     # 아파트 실거래가: 수동(FORCE) 또는 월요일 새벽에 수집, 그 외엔 라이브 유지. 라이브 사본이 없으면 바로 수집 (EV 전용 실행 때는 건너뜀)
-    if not EV_ONLY:
+    if not EV_ONLY and not SKIP_APT:
         try:
             if DK and (FORCE or (NOW.weekday() == 0 and NOW.hour == 4)):
                 apt()
@@ -503,4 +505,5 @@ if __name__ == '__main__':
             log('apt', 'FAILED', repr(e)[:300])
             try: apt_keep()
             except Exception: pass
-    write('status.json', {'run': NOW.strftime('%Y-%m-%d %H:%M'), 'log': LOG[-80:]})
+    if not APT_ONLY:
+        write('status.json', {'run': NOW.strftime('%Y-%m-%d %H:%M'), 'log': LOG[-80:]})

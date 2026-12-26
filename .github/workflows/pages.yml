@@ -67,9 +67,19 @@ jobs:
           EX_KEY: ${{ secrets.EX_KEY }}
           PUB_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           EV_ONLY: ${{ github.event.schedule == '47 23,0-8 * * *' && '1' || '' }}
+          SKIP_APT: '1'
         run: |
           if [ -n "$OPINET_KEY" ]; then pip install -q pyproj; fi
           python3 build/pubdata/fetch.py _site
+      - name: 아파트 실거래가 (서울·경기·인천, 월요일 새벽·수동 실행 때 수집)
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          PUB_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          EV_ONLY: ${{ github.event.schedule == '47 23,0-8 * * *' && '1' || '' }}
+          APT_ONLY: '1'
+        run: python3 build/pubdata/fetch.py _site
       - name: 법원경매 1회 유찰 물건 (서울·경기·인천 아파트·오피스텔, 하루 1번)
         continue-on-error: true
         timeout-minutes: 45
