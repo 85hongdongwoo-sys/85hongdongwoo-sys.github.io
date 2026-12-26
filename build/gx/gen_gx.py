@@ -307,7 +307,7 @@ for n, d, u in L['rel']:
         PART.append(dict(n=n, d=d, u=u, k='공식 기관', tg='관련'))
 OURS = [('기출 첫 화면', '공무원·자격증·대입 기출 문제·정답 바로 풀기', '/ipsi/', '기출'), ('국가직 9급 기출', '2007~2026 연도·직렬·과목별', '/ipsi/g/gukga9.html', '공무원'),
         ('수능 기출', '평가원 수능 문제·정답 바로 풀기', '/ipsi/g/suneung.html', '대입'), ('한능검 심화 기출', '회차별 문제·정답', '/ipsi/g/hanneung.html', '자격증'),
-        ('정시 계산기', '수능 성적으로 대학별 환산점수', '/ipsi/jeongsi-2027.html', '대입'), ('미대 정시', '미대 정시 실기·수능 반영', '/ipsi/midae-jeongsi-2027.html', '대입'),
+        ('2027 정시 합격예측', '수능 성적으로 대학별 환산점수', '/ipsi/jeongsi-2027.html', '대입'), ('미대 정시', '미대 정시 실기·수능 반영', '/ipsi/midae-jeongsi-2027.html', '대입'),
         ('전문대 정시', '전문대 정시 환산', '/ipsi/jeonmun-jeongsi-2027.html', '대입'), ('수능 등급컷', '과목별 등급컷', '/ipsi/suneung-2027.html', '대입'),
         ('OMR 답안카드 채점', '아무 기출이나 시간 재고 마킹·채점', '/ipsi/omr.html', '도구'), ('시험 일정·공고', '2027 원서접수·시험·발표 달력', '/ipsi/g/calendar.html', '일정')]
 for n, d, u, t in OURS:

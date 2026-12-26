@@ -27,7 +27,7 @@ var F={
  rq:['/ipsi/g/support.html#c=문제 요청','문제 요청','M6 3h12v18H6zM9 8h6M9 12h6M12 15v4M10 17h4'],
  fx:['/ipsi/g/support.html#c=기능 개선','기능 개선','M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z'],
  st:['/ipsi/g/stamp.html','출석체크','M5 4h14v16H5zM9 12l2 2 4-4'],
- js:['/ipsi/jeongsi-2027.html','정시 합격예측','M5 3h14v18H5zM8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8',0,1],
+ js:['/ipsi/jeongsi-2027.html','2027 정시 합격예측','M5 3h14v18H5zM8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8',0,1],
  md:['/ipsi/midae-jeongsi-2027.html','미대 정시','M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1-.8-1.4-.8-2.2 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3zM7.5 11a1 1 0 1 0 0-.1M10 7.5a1 1 0 1 0 0-.1M14.5 7.5a1 1 0 1 0 0-.1',0,1],
  jm:['/ipsi/jeonmun-jeongsi-2027.html','전문대 정시','M3 9l9-5 9 5-9 5zM7 11.5V16c1.5 1.4 3.2 2 5 2s3.5-.6 5-2v-4.5M21 9v6',0,1],
  gc:['/ipsi/suneung-2027.html','수능 등급컷','M4 20V10M10 20V4M16 20v-7M22 20H2',0,1]
@@ -37,7 +37,7 @@ var ORD=['ai','cal','law','nt','qa','rq','fx','st','js','jm','gc'];  // 2026-12-
 function isOn(u){if(!u)return false;var p=u.split('#')[0];return p===HERE&&(!/#/.test(u)||decodeURIComponent(location.hash)===('#'+u.split('#')[1]))}
 var grid='<div class="gs-grid">'+ORD.map(function(k){var f=F[k];var a=f[0]?'a href="'+f[0]+'"':'button type="button" data-soon="'+esc(f[3])+'"';
   return '<'+a+' class="gs-f'+(f[4]?' calc':'')+(isOn(f[0])?' on':'')+'">'+ico(f[2])+'<span>'+f[1]+'</span>'+(f[0]?'':'<em>준비 중</em>')+'</'+(f[0]?'a':'button')+'>'}).join('')+'</div>';
-var MORD=['ai','cal','js'].concat(ORD.filter(function(k){return k!=='ai'&&k!=='cal'&&k!=='js'}));  // 휴대폰 칩 줄: 정시 계산기를 2번째로 (2026-12-20)
+var MORD=['ai','cal','js'].concat(ORD.filter(function(k){return k!=='ai'&&k!=='cal'&&k!=='js'}));  // 휴대폰 칩 줄: 정시 합격예측을 2번째로 (2026-12-20)
 if(C)C.innerHTML=MORD.filter(function(k){return F[k][0]}).map(function(k){var f=F[k];return '<a href="'+f[0]+'"'+(isOn(f[0])?' class="on"':'')+'>'+ico(f[2],15)+f[1]+'</a>'}).join('');
 var LTAB=CAT==='대입'?'대입':CAT==='자격증'?'자격증':'공무원';
 A.innerHTML='<div class="gs-box gs-vis" hidden><div><small>현재</small><b data-v="now"></b></div><div><small>오늘</small><b data-v="today"></b></div><div><small>어제</small><b data-v="yday"></b></div></div>'+
