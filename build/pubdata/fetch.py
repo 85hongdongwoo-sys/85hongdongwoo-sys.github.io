@@ -52,14 +52,14 @@ def items(text):
         body = j.get('response', {}).get('body') or j.get('body') or j
         if 'response' in j and 'header' in j['response']:
             h = j['response']['header']; code = str(h.get('resultCode', '00'))
-            if code not in ('00', '0', '0000', 'INFO-000'): raise RuntimeError(f"API {code} {h.get('resultMsg')}")
+            if code not in ('00', '0', '000', '0000', 'INFO-000'): raise RuntimeError(f"API {code} {h.get('resultMsg')}")
         it = body.get('items', [])
         if isinstance(it, dict): it = it.get('item', [])
         if isinstance(it, dict): it = [it]
         return it or [], int(body.get('totalCount') or len(it or []))
     root = ET.fromstring(t)
     code = root.findtext('.//resultCode') or root.findtext('.//returnReasonCode')
-    if code and code not in ('00', '0', '0000'): raise RuntimeError(f"API {code} {root.findtext('.//resultMsg') or root.findtext('.//returnAuthMsg')}")
+    if code and code not in ('00', '0', '000', '0000'): raise RuntimeError(f"API {code} {root.findtext('.//resultMsg') or root.findtext('.//returnAuthMsg')}")
     out = [{c.tag: (c.text or '').strip() for c in it} for it in root.iter('item')]
     tc = root.findtext('.//totalCount')
     return out, int(tc) if tc and tc.isdigit() else len(out)
@@ -298,11 +298,33 @@ JOBS = [  # (이름, 함수, 필요한 키, 몇 시간마다, 나눠 저장?)
     ('toilet', toilet, DK, 24 * 7, True), ('air.json', air, DK, 1, False), ('festival', festival, DK, 24, True), ('camping', camping, DK, 24 * 7, True),
     ('fuel', fuel, OK, 6, True), ('rest.json', rest, EK, 6, False)]
 
-# ── 아파트 매매 실거래가 (서울 25구, 최근 3개월) ──
+# ── 아파트 실거래가 (서울·경기·인천 전 시군구, 최근 12개월 매매 + 가능하면 전월세) ──
+# 법정동코드 5자리(LAWD_CD). 구가 있는 시는 구 단위. 2026-02 화성 4개 구, 2026-07 인천 개편(제물포·영종·서해·검단) 반영.
 SEOUL_GU = {'11110': '종로구', '11140': '중구', '11170': '용산구', '11200': '성동구', '11215': '광진구', '11230': '동대문구', '11260': '중랑구', '11290': '성북구', '11305': '강북구', '11320': '도봉구', '11350': '노원구', '11380': '은평구', '11410': '서대문구', '11440': '마포구', '11470': '양천구', '11500': '강서구', '11530': '구로구', '11545': '금천구', '11560': '영등포구', '11590': '동작구', '11620': '관악구', '11650': '서초구', '11680': '강남구', '11710': '송파구', '11740': '강동구'}
+GG_GU = {'41111': '수원시 장안구', '41113': '수원시 권선구', '41115': '수원시 팔달구', '41117': '수원시 영통구',
+         '41131': '성남시 수정구', '41133': '성남시 중원구', '41135': '성남시 분당구', '41150': '의정부시',
+         '41171': '안양시 만안구', '41173': '안양시 동안구', '41192': '부천시 원미구', '41194': '부천시 소사구', '41196': '부천시 오정구',
+         '41210': '광명시', '41220': '평택시', '41250': '동두천시', '41271': '안산시 상록구', '41273': '안산시 단원구',
+         '41281': '고양시 덕양구', '41285': '고양시 일산동구', '41287': '고양시 일산서구', '41290': '과천시', '41310': '구리시',
+         '41360': '남양주시', '41370': '오산시', '41390': '시흥시', '41410': '군포시', '41430': '의왕시', '41450': '하남시',
+         '41461': '용인시 처인구', '41463': '용인시 기흥구', '41465': '용인시 수지구', '41480': '파주시', '41500': '이천시',
+         '41550': '안성시', '41570': '김포시', '41591': '화성시 만세구', '41593': '화성시 효행구', '41595': '화성시 병점구',
+         '41597': '화성시 동탄구', '41610': '광주시', '41630': '양주시', '41650': '포천시', '41670': '여주시',
+         '41800': '연천군', '41820': '가평군', '41830': '양평군'}
+IC_GU = {'28125': '제물포구', '28155': '영종구', '28177': '미추홀구', '28185': '연수구', '28200': '남동구', '28237': '부평구',
+         '28245': '계양구', '28275': '서해구', '28290': '검단구', '28710': '강화군', '28720': '옹진군'}
+APT_REG = {}
+for _sd, _m in (('서울', SEOUL_GU), ('경기', GG_GU), ('인천', IC_GU)):
+    for _c, _n in _m.items(): APT_REG[_c] = [_sd, _n]
+APT_LEGACY = {'41590': ['41591', '41593', '41595', '41597']}  # 화성시 분구(2026-02-01) 전 거래는 옛 코드로 남아 있어 동 이름으로 새 구에 나눠 넣는다
+APT_MONTHS = 12
+APT_DEADLINE = 14 * 60  # 초. 배포 단계 25분 제한 안에 끝내기
+CX_COLS = ['seq', 'apt', 'dong', 'jibun', 'road', 'year']
+TR_COLS = ['c', 'amt', 'area', 'floor', 'date', 'bdong']   # date: YYMMDD 정수, amt: 만원
+RT_COLS = ['c', 'dep', 'mon', 'area', 'floor', 'date', 'kind']  # kind: 1 신규, 2 갱신, 0 모름
 
 def _i(x):
-    try: return int(str(x).strip())
+    try: return int(str(x).replace(',', '').strip())
     except Exception: return 0
 
 def _recent_months(n=3):
@@ -313,42 +335,137 @@ def _recent_months(n=3):
         out.append('%d%02d' % (yy, mm))
     return out
 
+_APT_CALLS = [0]
+def _rtms(base, code, ym):
+    """한 시군구·한 달 전체(페이지 넘김 포함)"""
+    out = []; page = 1
+    while page <= 20:
+        _APT_CALLS[0] += 1
+        its, total = items(get(base, {'serviceKey': DK, 'LAWD_CD': code, 'DEAL_YMD': ym, 'pageNo': page, 'numOfRows': 1000}, tries=2, timeout=30))
+        out += its
+        if not its or len(out) >= total: break
+        page += 1
+    return out
+
+def _date(x):
+    return (_i(x.get('dealYear')) % 100) * 10000 + _i(x.get('dealMonth')) * 100 + _i(x.get('dealDay'))
+
+class _Cx:
+    """단지 표: 같은 단지(aptSeq, 없으면 동+지번+이름)는 한 번만 적는다"""
+    def __init__(self): self.idx = {}; self.rows = []
+    def get(self, x):
+        nm = (x.get('aptNm') or '').strip(); dong = (x.get('umdNm') or '').strip(); jb = (x.get('jibun') or '').strip()
+        seq = (x.get('aptSeq') or '').strip()
+        k = seq or (dong + '|' + jb + '|' + nm)
+        if k not in self.idx:
+            road = (x.get('roadNm') or '').strip()
+            bon, bu = _i(x.get('roadNmBonbun')), _i(x.get('roadNmBubun'))
+            if road and bon: road += ' %d%s' % (bon, '-%d' % bu if bu else '')
+            self.idx[k] = len(self.rows); self.rows.append([seq, nm, dong, jb, road, _i(x.get('buildYear'))])
+        else:
+            r = self.rows[self.idx[k]]
+            if not r[4] and x.get('roadNm'): r[4] = x.get('roadNm').strip()
+        return self.idx[k]
+
 def apt():
-    base = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev'
-    months = _recent_months(3); ok_any = False; cnt = {}
-    for code, gu in SEOUL_GU.items():
-        rows = []
-        for ym in months:
+    from concurrent.futures import ThreadPoolExecutor
+    TB = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev'
+    RB = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent'
+    months = _recent_months(APT_MONTHS); t0 = time.time()
+    raw_t, raw_r = {}, {}; errs = {'t': 0, 'r': 0}; ok = {'t': 0, 'r': 0}
+    rent_on = [True]
+    def job(kind, code, ym):
+        if time.time() - t0 > APT_DEADLINE: return kind, code, ym, None
+        if kind == 'r' and not rent_on[0]: return kind, code, ym, None
+        try:
+            return kind, code, ym, _rtms(TB if kind == 't' else RB, code, ym)
+        except Exception as e:
+            errs[kind] += 1
+            if errs[kind] <= 12: log('apt', kind, code, ym, 'err', repr(e)[:140])
+            if kind == 'r' and ok['r'] == 0 and errs['r'] >= 6: rent_on[0] = False  # 전월세 키 미승인 → 조용히 건너뜀
+            return kind, code, ym, None
+    codes = list(APT_REG) + list(APT_LEGACY)
+    tasks = [('t', c, ym) for c in codes for ym in months]
+    # 전월세는 먼저 한 번 시험해 보고(강남구 이번 달), 되면 전부 받는다
+    try:
+        _rtms(RB, '11680', months[1]); ok['r'] = 1
+    except Exception as e:
+        rent_on[0] = False; log('apt', 'rent off', repr(e)[:140])
+    if rent_on[0]: tasks += [('r', c, ym) for c in APT_REG for ym in months]
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for kind, code, ym, its in ex.map(lambda t: job(*t), tasks):
+            if its is None: continue
+            ok[kind] += 1
+            (raw_t if kind == 't' else raw_r).setdefault(code, []).extend(its)
+    log('apt', 'calls', _APT_CALLS[0], 'ok', ok, 'err', errs, 'sec', int(time.time() - t0))
+    if ok['t'] == 0:  # 전부 실패(키 미승인 등) → 라이브 유지(없으면 빈 파일)
+        apt_keep(); return
+    # 옛 화성시 코드 거래 → 동 이름으로 새 구에 넣기
+    for old, news in APT_LEGACY.items():
+        dmap = {}
+        for nc in news:
+            for x in raw_t.get(nc, []) + raw_r.get(nc, []): dmap.setdefault((x.get('umdNm') or '').strip(), nc)
+        moved = 0
+        for x in raw_t.pop(old, []):
+            nc = dmap.get((x.get('umdNm') or '').strip())
+            if nc: raw_t.setdefault(nc, []).append(x); moved += 1
+        log('apt', 'legacy', old, 'moved', moved)
+    summ = {}; total = 0
+    live_meta = None
+    for code, (sd, nm) in APT_REG.items():
+        cx = _Cx(); tr = []; seen = set()
+        for x in raw_t.get(code, []):
+            if (x.get('cdealType') or '').strip(): continue  # 해제된 거래 제외
+            amt = _i(x.get('dealAmount'))
+            if not amt: continue
+            row = [cx.get(x), amt, round(float(x.get('excluUseAr') or 0), 2), _i(x.get('floor')), _date(x), (x.get('aptDong') or '').strip()]
+            k = tuple(row[:5])
+            if k in seen: continue
+            seen.add(k); tr.append(row)
+        rt = []
+        for x in raw_r.get(code, []):
+            dep = _i(x.get('deposit'))
+            if not dep and not _i(x.get('monthlyRent')): continue
+            ct = (x.get('contractType') or '').strip()
+            rt.append([cx.get(x), dep, _i(x.get('monthlyRent')), round(float(x.get('excluUseAr') or 0), 2), _i(x.get('floor')), _date(x), 1 if ct == '신규' else 2 if ct == '갱신' else 0])
+        tr.sort(key=lambda r: -r[4]); rt.sort(key=lambda r: -r[5])
+        got = code in raw_t
+        if not got:  # 이 지역만 실패 → 배포된 파일 유지 시도
             try:
-                its, _ = items(get(base, {'serviceKey': DK, 'LAWD_CD': code, 'DEAL_YMD': ym, 'pageNo': 1, 'numOfRows': 1000}))
-                ok_any = True
-            except Exception as e:
-                log('apt', code, ym, 'err', repr(e)[:120]); its = []
-            for x in its:
-                amt = (x.get('dealAmount') or x.get('거래금액') or '').replace(',', '').strip()
-                try: amt = int(amt)
-                except Exception: continue
-                rows.append([(x.get('aptNm') or x.get('아파트') or '').strip(), (x.get('umdNm') or x.get('법정동') or '').strip(),
-                             amt, f(x.get('excluUseAr') or x.get('전용면적')), _i(x.get('floor') or x.get('층')),
-                             _i(x.get('buildYear') or x.get('건축년도')),
-                             '%s-%02d-%02d' % (x.get('dealYear', ''), _i(x.get('dealMonth')), _i(x.get('dealDay')))])
-            time.sleep(0.2)
-        write('apt/%s.json' % code, {'gu': gu, 'code': code, 'cols': ['apt', 'dong', 'amt', 'area', 'floor', 'year', 'date'], 'rows': rows})
-        cnt[code] = len(rows)
-    if not ok_any:  # 전부 실패(키 미승인 등) → 라이브 유지
-        if apt_keep(): return
-    write('apt/meta.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'months': months, 'gu': SEOUL_GU, 'count': cnt})
-    log('apt', 'ok', sum(cnt.values()))
+                write('apt/%s.json' % code, json.loads(get(LIVE + 'apt/%s.json' % code, tries=1))); log('apt', code, 'kept')
+                try: write('apt/%s.r.json' % code, json.loads(get(LIVE + 'apt/%s.r.json' % code, tries=1)))
+                except Exception: write('apt/%s.r.json' % code, {'v': 2, 'code': code, 'cols': RT_COLS, 'rows': []})
+                continue
+            except Exception: pass
+        write('apt/%s.json' % code, {'v': 2, 'code': code, 'sido': sd, 'gu': nm, 'months': months, 'cx': {'cols': CX_COLS, 'rows': cx.rows}, 'cols': TR_COLS, 'rows': tr})
+        write('apt/%s.r.json' % code, {'v': 2, 'code': code, 'cols': RT_COLS, 'rows': rt, 'cxn': len(cx.rows)})
+        pp = sorted(r[1] / (r[2] / 3.3058) for r in tr if r[2] > 0)
+        amts = sorted(r[1] for r in tr)
+        summ[code] = [len(tr), round(pp[len(pp) // 2]) if pp else 0, amts[len(amts) // 2] if amts else 0, len(cx.rows), len(rt)]
+        total += len(tr)
+    write('apt/meta.json', {'v': 2, 'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'months': months, 'regions': APT_REG, 'sum': summ,
+                            'rent': bool(rent_on[0] and ok['r'] > 1), 'count': total, 'cols': {'cx': CX_COLS, 'tr': TR_COLS, 'rt': RT_COLS}})
+    log('apt', 'ok', total, 'regions', len(summ))
+
+def apt_empty():
+    for code, (sd, nm) in APT_REG.items():
+        write('apt/%s.json' % code, {'v': 2, 'code': code, 'sido': sd, 'gu': nm, 'months': [], 'cx': {'cols': CX_COLS, 'rows': []}, 'cols': TR_COLS, 'rows': []})
+        write('apt/%s.r.json' % code, {'v': 2, 'code': code, 'cols': RT_COLS, 'rows': []})
+    write('apt/meta.json', {'v': 2, 'updated': '', 'months': [], 'regions': APT_REG, 'sum': {}, 'rent': False, 'count': 0, 'empty': True,
+                            'cols': {'cx': CX_COLS, 'tr': TR_COLS, 'rt': RT_COLS}})
 
 def apt_keep():
+    """배포된 파일을 그대로 다시 쓴다. 라이브 사본이 없거나 옛 형식이면 빈 파일이라도 써 두고 False"""
     try:
         meta = json.loads(get(LIVE + 'apt/meta.json', tries=2))
-    except Exception:
-        log('apt', 'no live copy'); return False
+        if meta.get('v') != 2 or meta.get('empty'): raise ValueError('old/empty format')
+    except Exception as e:
+        log('apt', 'no live copy', repr(e)[:80]); apt_empty(); return False
     write('apt/meta.json', meta)
-    for code in SEOUL_GU:
-        try: write('apt/%s.json' % code, json.loads(get(LIVE + 'apt/%s.json' % code, tries=2)))
-        except Exception: write('apt/%s.json' % code, {'gu': SEOUL_GU[code], 'code': code, 'cols': ['apt', 'dong', 'amt', 'area', 'floor', 'year', 'date'], 'rows': []})
+    for code, (sd, nm) in APT_REG.items():
+        for suf in ('', '.r'):
+            try: write('apt/%s%s.json' % (code, suf), json.loads(get(LIVE + 'apt/%s%s.json' % (code, suf), tries=2)))
+            except Exception: write('apt/%s%s.json' % (code, suf), {'v': 2, 'code': code, 'sido': sd, 'gu': nm, 'cx': {'cols': CX_COLS, 'rows': []}, 'cols': TR_COLS if not suf else RT_COLS, 'rows': []})
     log('apt', 'kept', meta.get('updated')); return True
 
 if __name__ == '__main__':
@@ -364,14 +481,13 @@ if __name__ == '__main__':
         if not keep_live(name, split) and run is False and key and not FORCE:
             try: fn()  # 사이트에 아직 파일이 없으면 지금 한 번 받는다
             except Exception as e: log(name, 'FAILED(first)', repr(e)[:300])
-    # 아파트 실거래가: 수동 실행(FORCE) 또는 월요일 새벽에 갱신, 그 외엔 라이브 유지 (EV 전용 실행 때는 건너뜀)
-    # 실거래가: 수동(FORCE) 또는 월요일 새벽에만 수집, 그 외엔 라이브 유지 (키 미승인 시 매 배포 지연 방지)
+    # 아파트 실거래가: 수동(FORCE) 또는 월요일 새벽에 수집, 그 외엔 라이브 유지. 라이브 사본이 없으면 바로 수집 (EV 전용 실행 때는 건너뜀)
     if not EV_ONLY:
         try:
             if DK and (FORCE or (NOW.weekday() == 0 and NOW.hour == 4)):
                 apt()
-            else:
-                apt_keep()
+            elif not apt_keep() and DK:
+                apt()  # 사이트에 아직 파일이 없으면 지금 한 번 받는다
         except Exception as e:
             log('apt', 'FAILED', repr(e)[:300])
             try: apt_keep()
