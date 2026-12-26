@@ -40,6 +40,11 @@ TOOL = ("""<section class="card tool" id="tool"><style>
 #omr-panel.float h2,#omr-panel.float .note{font-size:14px}
 @media(max-width:560px){#omr-panel.float{left:8px;right:8px;width:auto;resize:none}}
 /* 좌측 문제지(PDF) + 우측 OMR 분할 뷰 */
+.omr-zoom{display:flex;align-items:center;gap:6px;margin:0 0 6px;justify-content:flex-end}
+.omr-zoom button{height:30px;min-width:34px;border:1px solid #D6D9F2;border-radius:9px;background:#F4F3FF;color:#4B3FA8;font-size:16px;font-family:inherit;padding:0 8px;cursor:pointer}
+.omr-zoom button.zf{font-size:12.5px}
+.omr-zoom span{min-width:46px;text-align:center;font-size:13px;color:#4D5480}
+.omr-canvas.zoomed{text-align:left}.omr-canvas.zoomed canvas{max-width:none!important}
 .omr-pdfbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px;padding:10px 12px;background:#F6F8FB;border:1px solid #E6EAF0;border-radius:12px}
 .omr-pdfbar .note{margin:0}
 .omr-split{display:flex;gap:16px;align-items:flex-start}
@@ -98,7 +103,7 @@ html.omr-embed .card.tool{border:0;box-shadow:none;padding:0}
 </div>
 <div class="omr-pdfbar"><b>문제지</b><label class="btn" for="omr-file">📄 PDF 열기</label><input id="omr-file" type="file" accept="application/pdf" hidden><a class="btn" id="omr-newtab" target="_blank" rel="noopener" hidden>새 탭에서 열기</a><span class="note" id="omr-pdfhint">기출 PDF를 열면 <b>왼쪽에 문제지</b>, <b>오른쪽에 OMR</b>이 같이 떠요. (문제 창이 안 열리면 ‘새 탭에서 열기’)</span></div>
 <div class="omr-split" id="omr-split">
-<div class="omr-pdf" id="omr-pdfwrap" hidden><div id="omr-canvas" class="omr-canvas"></div><iframe id="omr-frame" title="문제지 PDF" hidden></iframe></div>
+<div class="omr-pdf" id="omr-pdfwrap" hidden><div class="omr-zoom" id="omr-zoom"><button type="button" data-z="-" aria-label="문제지 축소">−</button><span id="omr-zv">100%</span><button type="button" data-z="+" aria-label="문제지 확대">+</button><button type="button" data-z="fit" class="zf">폭 맞춤</button></div><div id="omr-canvas" class="omr-canvas"></div><iframe id="omr-frame" title="문제지 PDF" hidden></iframe></div>
 <div class="omr-gut" id="omr-gut" title="끌어서 폭 조절" aria-label="문제지·OMR 폭 조절" role="separator"></div>
 <div id="omr-panel">
 <div class="omr-head"><b>⏱ 답안카드</b><button class="btn dock" id="omr-dock">본문에 넣기</button></div>
@@ -224,13 +229,20 @@ var PJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';var _pjs=null;
 function loadPjs(){if(_pjs)return _pjs;_pjs=new Promise(function(res,rej){var s=document.createElement('script');s.src=PJS+'pdf.min.js';s.onload=function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PJS+'pdf.worker.min.js';}catch(e){}res(window.pdfjsLib);};s.onerror=rej;document.head.appendChild(s);});return _pjs;}
 function openWrap(){$('#omr-pdfwrap').hidden=false;$('#omr-split').classList.add('has-pdf');}
 function iframeFallback(url){var f=$('#omr-frame');$('#omr-canvas').hidden=true;if(url){f.src=url;f.hidden=false;}$('#omr-pdfhint').textContent='문제 창이 비면 ‘새 탭에서 열기’로 보면서 OMR로 푸세요.';}
-function renderPdf(src,fallbackUrl){openWrap();var wrap=$('#omr-canvas');wrap.hidden=false;$('#omr-frame').hidden=true;wrap.innerHTML='<div class="omr-loading">문제지 불러오는 중…</div>';
- loadPjs().then(function(lib){return lib.getDocument(src).promise;}).then(function(pdf){wrap.innerHTML='';var chain=Promise.resolve();
-  for(var i=1;i<=pdf.numPages;i++){(function(p){chain=chain.then(function(){return pdf.getPage(p).then(function(page){
-    var w=(wrap.clientWidth-20)||600;var vp=page.getViewport({scale:1});var sc=Math.min(2,w/vp.width);var v2=page.getViewport({scale:sc});
-    var c=document.createElement('canvas');var dpr=Math.min(2,window.devicePixelRatio||1);c.width=Math.ceil(v2.width*dpr);c.height=Math.ceil(v2.height*dpr);c.style.width='100%';
-    wrap.appendChild(c);var ctx=c.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);return page.render({canvasContext:ctx,viewport:v2,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null,background:'#fff'}).promise;});});})(i);}
-  return chain;}).catch(function(){iframeFallback(fallbackUrl);});}
+var PDF=null,ZOOM=1,GEN=0;
+function drawPdf(){var wrap=$('#omr-canvas');if(!PDF)return Promise.resolve();var g=++GEN;var keepTop=wrap.scrollTop/(wrap.scrollHeight||1);wrap.innerHTML='';wrap.classList.toggle('zoomed',ZOOM>1.001);$('#omr-zv').textContent=Math.round(ZOOM*100)+'%';
+  var chain=Promise.resolve();var base=(wrap.clientWidth-20)||600;
+  for(var i=1;i<=PDF.numPages;i++){(function(p){chain=chain.then(function(){if(g!==GEN)return;return PDF.getPage(p).then(function(page){if(g!==GEN)return;
+    var vp=page.getViewport({scale:1});var sc=base/vp.width*ZOOM;var v2=page.getViewport({scale:sc});
+    var c=document.createElement('canvas');var dpr=Math.min(2,window.devicePixelRatio||1);c.width=Math.ceil(v2.width*dpr);c.height=Math.ceil(v2.height*dpr);c.style.width=(ZOOM>1.001?Math.round(v2.width)+'px':'100%');
+    wrap.appendChild(c);var ctx=c.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+    return page.render({canvasContext:ctx,viewport:v2,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null,background:'#fff'}).promise.then(function(){if(p===1)wrap.scrollTop=keepTop*wrap.scrollHeight;});});});})(i);}
+  return chain;}
+function renderPdf(src,fallbackUrl){openWrap();var wrap=$('#omr-canvas');wrap.hidden=false;$('#omr-frame').hidden=true;$('#omr-zoom').hidden=false;wrap.innerHTML='<div class="omr-loading">문제지 불러오는 중…</div>';
+ loadPjs().then(function(lib){return lib.getDocument(src).promise;}).then(function(pdf){PDF=pdf;return drawPdf();}).catch(function(){$('#omr-zoom').hidden=true;iframeFallback(fallbackUrl);});}
+(function(){var zb=$('#omr-zoom');if(!zb)return;zb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!PDF)return;var z=b.getAttribute('data-z');
+  if(z==='+')ZOOM=Math.min(3,Math.round((ZOOM+0.25)*100)/100);else if(z==='-')ZOOM=Math.max(0.5,Math.round((ZOOM-0.25)*100)/100);else ZOOM=1;drawPdf();});
+ var rt=null;window.addEventListener('resize',function(){if(!PDF||ZOOM>1.001)return;clearTimeout(rt);rt=setTimeout(drawPdf,300);});})();
 function showPdf(url){if(!url)return;var nt=$('#omr-newtab');nt.href=url;nt.hidden=false;renderPdf(url,url);}
 var _vpdf=qp('pdf');if(_vpdf)showPdf(_vpdf);
 $('#omr-file').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;$('#omr-newtab').hidden=true;
