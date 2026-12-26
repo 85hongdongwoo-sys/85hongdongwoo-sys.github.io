@@ -1,0 +1,956 @@
+{
+ "exam": "go2-11",
+ "year": "2020",
+ "subj": "eng",
+ "name": "2020년 고2 11월 모의고사 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-26",
+ "agree": 28,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 4,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 7,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 9,
+   "answer": 5,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "댄스 동아리 주장 Nancy Watson이 교장에게 쓴 편지로, 운동장 연습 금지 때문에 겪는 어려움을 알리고 있어요.",
+   "area": "글의 목적",
+   "why": "글쓴이는 운동장을 조심해서 쓰겠다고 약속하며 결정을 재고해 달라고 부탁해요. 따라서 목적은 운동장 사용 허락 요청이에요.",
+   "wrong": [
+    "① 수상 실적은 자기소개일 뿐 보고가 목적이 아니에요.",
+    "② 특별 공연 홍보 내용은 없어요.",
+    "③ 동아리실 시설 보수 이야기는 나오지 않아요.",
+    "⑤ 부원 모집 기간 연장은 언급되지 않아요."
+   ],
+   "key": [
+    "school field",
+    "practice",
+    "allow"
+   ],
+   "summary": "운동장에서 춤 연습을 하게 해 달라는 요청 편지예요.",
+   "status": "ok",
+   "steps": [
+    "첫머리에서 자신이 댄스 동아리 주장이며 동아리가 많은 상을 받았다고 소개해요.",
+    "However 뒤에서 학교가 운동장 연습을 허락하지 않아 연습 시간이 줄어든다는 문제를 제기해요.",
+    "Therefore, I'm asking you to allow us to use the school field for our dance practice에서 요청 내용이 분명히 드러나요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "방학 첫날 집에 달려온 Ryan이 여행을 기대했다가 시골 농장에서 여름을 보내야 한다는 말을 듣는 장면이에요.",
+   "area": "심경 변화",
+   "why": "기대에 부풀었던 마음이 농장에서 지내야 한다는 말에 한순간에 사라졌으므로 '신난 → 실망한'이 맞아요.",
+   "wrong": [
+    "② 처음에 화가 나 있지 않았고 후회하는 장면도 없어요.",
+    "③ 처음이 짜증 난 상태가 아니고 끝도 만족이 아니에요.",
+    "④ 긴장했다가 안도하는 흐름과 반대예요.",
+    "⑤ 질투할 대상이 나오지 않아요."
+   ],
+   "key": [
+    "soared",
+    "groaned",
+    "sighed"
+   ],
+   "summary": "신났다가 실망으로 바뀌는 심경이에요.",
+   "status": "ok",
+   "steps": [
+    "처음에 Ryan's heart soared like a balloon, Are we going to Disneyland?, His eyes beamed에서 들뜬 기대감이 보여요.",
+    "엄마가 삼촌·숙모 댁에서 여름 내내 지낸다고 하자 Ryan groaned가 나와요.",
+    "The anticipation he had felt disappeared in a flash, miserable weeks, He sighed에서 실망이 드러나요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "상대의 생각을 바꾸려 할 때 논리로 밀어붙이기보다 열린 질문을 던지라는 글이에요.",
+   "area": "필자의 주장",
+   "why": "사람은 자기가 먼저 떠올렸다고 생각하는 생각을 더 잘 받아들이므로, 스스로 관점을 돌아보게 하는 질문을 하라는 것이 필자의 주장이에요.",
+   "wrong": [
+    "① 신뢰와 일관된 행동은 다루지 않아요.",
+    "② 질문에 담긴 상대 의도 파악이 아니라 내가 질문을 던지는 것이 핵심이에요.",
+    "③ 자기 가치관에서 벗어나라는 말은 없어요.",
+    "④ 대인 관계 유지와 배려가 주제가 아니에요."
+   ],
+   "key": [
+    "open-ended questions",
+    "convince",
+    "assumptions"
+   ],
+   "summary": "설득하려면 상대가 스스로 돌아보게 하는 질문을 하세요.",
+   "status": "ok",
+   "steps": [
+    "사람들은 보통 논리적 주장이나 열정적 호소로 설득하려 하지만 잘 통하지 않는다고 해요.",
+    "상대가 설득당한다고 느끼면 마음의 셔터가 내려간다고 설명해요.",
+    "You'll have better luck if you ask well-chosen, open-ended questions와 마지막 문장 Ask someone ... to look at their own views from another angle이 주장이에요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "학교 교육은 과학자들의 실패와 시행착오는 빼고 성공만 보여 준다는 글이에요.",
+   "area": "밑줄 의미 추론",
+   "why": "lead는 실패와 과정, gold는 빛나는 성공을 뜻하므로, 과정과 오류는 빼고 성공만 드러낸다는 ⑤가 알맞아요.",
+   "wrong": [
+    "① 과학자들 사이의 관계는 다루지 않아요.",
+    "② 이론 확립의 어려움을 강조하는 게 아니라 오히려 숨긴다는 내용이에요.",
+    "③ 여러 나라 과학자 이야기를 섞는다는 말은 없어요.",
+    "④ 개인 생활과 업적의 비교가 아니라 성공과 실패 과정의 비교예요."
+   ],
+   "key": [
+    "lead to gold",
+    "alchemy",
+    "misconceptions"
+   ],
+   "summary": "교육은 과학자의 실패는 지우고 성공만 보여 줘요.",
+   "status": "ok",
+   "steps": [
+    "교과서는 사람들이 헤맸던 다른 길, 잘못된 단서, 오해를 무시한다고 해요.",
+    "뉴턴이 법칙을 다듬은 세월이나 실패한 연금술 실험은 수업에 나오지 않는다고 해요.",
+    "납을 금으로 바꾼다는 것은 실패(납)는 숨기고 성공(금)만 남긴다는 비유예요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "성공은 혼자 뛰어난 것이 아니라 주변 사람들과 얼마나 잘 연결되는지에 달려 있다는 글이에요.",
+   "area": "글의 요지",
+   "why": "최고의 성과는 가장 뛰어난 사람이 아니라 '가장 잘 어울리는 사람'이 낸다는 내용이므로 ③이 맞아요.",
+   "wrong": [
+    "① 업무 배분 효율은 다루지 않아요.",
+    "② 유연한 사고와 의사소통은 언급되지 않아요.",
+    "④ 비판적 사고는 나오지 않아요.",
+    "⑤ 글이 반박하는 기존 통념이에요."
+   ],
+   "key": [
+    "survival of the best fit",
+    "connect",
+    "ecosystem"
+   ],
+   "summary": "성공은 주변 사람들과 잘 어울리는 능력에서 와요.",
+   "status": "ok",
+   "steps": [
+    "조직은 개인 실적으로 성과를 평가하며 '적자생존'을 믿는다고 소개해요.",
+    "But this formula is inaccurate로 이 생각을 반박해요.",
+    "success is ... how well you are able to connect with, contribute to, and benefit from the ecosystem of people around you가 요지예요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "숲에서 길을 잃으면 원을 그리며 걷게 되는 이유들을 설명하는 글이에요.",
+   "area": "글의 주제",
+   "why": "글 전체가 사람이 원을 그리며 걷게 되는 원인을 나열하므로 ②가 주제예요.",
+   "wrong": [
+    "① 머릿속 지도 만들기 능력은 다루지 않아요.",
+    "③ 자연계의 우세성 일반이 아니라 사람의 걸음이 주제예요.",
+    "④ 집으로 돌아가게 돕는 본능 이야기가 아니에요.",
+    "⑤ 방향 찾는 해결책은 제시하지 않아요."
+   ],
+   "key": [
+    "walk in a circle",
+    "legs",
+    "dominant hand"
+   ],
+   "summary": "사람이 원을 그리며 걷게 되는 요인들이에요.",
+   "status": "ok",
+   "steps": [
+    "길 잃은 사람은 자기도 모르게 원을 그리며 걷는다고 소개해요.",
+    "가장 큰 이유는 두 다리 길이가 다르기 때문이라고 해요.",
+    "배낭 무게로 균형이 깨지는 것, 주로 쓰는 손 쪽으로 도는 경향도 이유로 들어요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "거래와 계약에서 정확하고 명확한 언어가 신뢰와 분쟁 해결을 돕는다는 글이에요.",
+   "area": "글의 제목",
+   "why": "핵심은 언어의 정확성이 경제 거래를 성공시키는 열쇠라는 것이므로 ②가 알맞아요.",
+   "wrong": [
+    "① 말보다 믿을 만한 물건으로 신뢰를 얻으라는 것은 글과 반대예요.",
+    "③ 언어 장벽 극복의 어려움이 아니라 정확한 언어의 효과가 중심이에요.",
+    "④ 경제 성장과 세계의 복잡성 관계는 주제가 아니에요.",
+    "⑤ 지나친 자신감은 나오지 않아요."
+   ],
+   "key": [
+    "precise language",
+    "trade",
+    "mutual confidence"
+   ],
+   "summary": "정확한 언어가 경제 거래 성공의 열쇠예요.",
+   "status": "ok",
+   "steps": [
+    "명확한 언어는 서로의 신뢰에 큰 도움이 된다고 시작해요.",
+    "재산·계약·거래에서 개념이 정확하지 않으면 오해와 불신이 생긴다고 해요.",
+    "중세 후기 경제가 복잡해지며 정확한 소통이 더 필요해졌고, 실크로드도 통역사 덕분에 돌아갔다고 예를 들어요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "2016년 캐나다 여섯 도시의 대중교통·걷기·자전거 통근 비율 도표예요.",
+   "area": "도표",
+   "why": "20.4 ÷ 2.3 ≈ 8.9이므로 'over ten times higher'는 도표와 맞지 않아요.",
+   "wrong": [
+    "① 모든 도시에서 대중교통 최고, 자전거 최저예요.",
+    "② 걷기 비율이 5.2%로 같아요.",
+    "④ 오타와는 대중교통 4위, 걷기·자전거는 1위예요.",
+    "⑤ 11.3·3.7·1이 14.4·4.7·1.5보다 모두 낮아요."
+   ],
+   "key": [
+    "public transit",
+    "ten times",
+    "Vancouver"
+   ],
+   "summary": "밴쿠버 대중교통은 자전거의 10배가 안 돼요.",
+   "status": "ok",
+   "steps": [
+    "① 여섯 도시 모두 대중교통이 가장 높고 자전거가 가장 낮아요(맞음).",
+    "② 토론토와 몬트리올 걷기는 모두 5.2%, 대중교통은 24.3%와 22.3%로 달라요(맞음).",
+    "③ 밴쿠버 대중교통 20.4%는 자전거 2.3%의 약 8.9배라 10배가 넘지 않아요(틀림).",
+    "④·⑤ 오타와는 대중교통 4위, 걷기 7.1%·자전거 2.5%로 1위이고, 에드먼턴은 세 항목 모두 캘거리보다 낮아요(맞음)."
+   ]
+  },
+  {
+   "n": 26,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "미국 최초의 흑인 여성 올림픽 금메달리스트 Alice Coachman의 생애를 소개하는 글이에요.",
+   "area": "내용 일치",
+   "why": "재능은 초등학교 때부터 눈에 띄었다고 했으므로 '고등학교 때부터'라는 ②가 일치하지 않아요.",
+   "wrong": [
+    "① running barefoot along the dirt roads near her home과 일치해요.",
+    "③ setting both an Olympic and an American record와 일치해요.",
+    "④ the first black woman to win an Olympic gold medal과 일치해요.",
+    "⑤ She is in nine different Halls of Fame과 일치해요."
+   ],
+   "key": [
+    "elementary school",
+    "high jump",
+    "Hall of Fame"
+   ],
+   "summary": "재능은 고등학교가 아니라 초등학교 때부터 보였어요.",
+   "status": "ok",
+   "steps": [
+    "인종 차별로 시설을 못 써 집 근처 흙길을 맨발로 달렸다고 해요(① 일치).",
+    "Her talent in track and field was noticeable as early as elementary school이라고 했어요.",
+    "1948 런던 올림픽 높이뛰기에서 올림픽·미국 기록을 세우고 흑인 여성 최초 금메달, 9개의 명예의 전당에 올랐어요(③④⑤ 일치)."
+   ]
+  },
+  {
+   "n": 27,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "헌 물건을 기부하는 Zero Waste Day 2020 행사 안내문이에요.",
+   "area": "안내문 불일치",
+   "why": "접수가 거절된 물건은 가져가야 하고 버릴 곳이 없다고 했으므로 ⑤가 일치하지 않아요.",
+   "wrong": [
+    "① rain or shine과 일치해요.",
+    "② All sizes of clothes and shoes MUST BE DRY와 일치해요.",
+    "③ Worn or torn is fine과 일치해요.",
+    "④ All data on the device must be deleted와 일치해요."
+   ],
+   "key": [
+    "rain or shine",
+    "drop off",
+    "donate"
+   ],
+   "summary": "거절된 물건은 현장에서 버릴 수 없어요.",
+   "status": "ok",
+   "steps": [
+    "rain or shine이므로 우천 시에도 진행돼요(① 일치).",
+    "옷·신발은 MUST BE DRY, 침구는 해지거나 찢어져도 되고, 전자 기기 정보는 삭제해야 해요(②③④ 일치).",
+    "Note에 받지 않는 물품은 집에 가져갈 준비를 하라며 There is no place for you to drop off garbage라고 해요."
+   ]
+  },
+  {
+   "n": 28,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "수화 강좌의 일정·수준·유의 사항을 알리는 안내문이에요.",
+   "area": "안내문 일치",
+   "why": "Class #1은 수화 경험이 없어도 들을 수 있으므로 ③이 안내문과 일치해요.",
+   "wrong": [
+    "① all children must be accompanied by an adult와 맞지 않아요.",
+    "② 각 반은 주 2일 수업이에요.",
+    "④ 폐강 시에는 환불해 준다는 예외가 있어요.",
+    "⑤ Registration is available only online이라 현장 등록은 안 돼요."
+   ],
+   "key": [
+    "Class #1",
+    "experience",
+    "online"
+   ],
+   "summary": "경험 없이도 들을 수 있는 반이 있어요.",
+   "status": "ok",
+   "steps": [
+    "모든 연령이 참여 가능하지만 어린이는 어른과 함께 와야 해요(① 불일치).",
+    "Class #1은 월·화, Class #2는 수·목이라 각 반은 주 2일이에요(② 불일치).",
+    "Class #1은 No previous sign language experience is required라고 했어요.",
+    "환불은 수강 인원 부족으로 폐강할 때는 가능하고, 등록은 온라인으로만 받아요(④⑤ 불일치)."
+   ]
+  },
+  {
+   "n": 29,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "곤충의 바깥 껍질, 숨구멍, 혈림프, 신경계가 사람과 다르다는 글의 어법 문제예요.",
+   "area": "어법",
+   "why": "피가 혈관에 담기는 수동 관계이므로 현재분사 containing이 아니라 contained가 맞아요.",
+   "wrong": [
+    "① 주어 One에 맞춘 단수 동사 lies예요.",
+    "② take in air를 꾸미는 부사로 알맞아요.",
+    "④ each ~ segments를 가리키는 단수 its예요.",
+    "⑤ 뒤에 완전한 절이 오고 ways in which ~ 구조로 맞아요."
+   ],
+   "key": [
+    "분사의 능동·수동",
+    "contained",
+    "주어-동사 수일치"
+   ],
+   "summary": "피는 혈관에 '담겨 있는' 것이라 contained예요.",
+   "status": "ok",
+   "steps": [
+    "① 주어가 One of the keys(단수)이므로 lies가 맞아요.",
+    "② 동사 take in을 꾸미는 부사 passively가 맞아요.",
+    "③ blood는 혈관 속에 '담겨 있는' 것이므로 수동의 과거분사 contained가 와야 해요.",
+    "④ each of the body segments를 받는 단수 소유격 its, ⑤ the many ways를 받는 전치사+관계대명사 in which는 맞아요."
+   ]
+  },
+  {
+   "n": 30,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "건축 환경에서 디자인이 사람의 인지와 정체성까지 만든다는 글의 어휘 문제예요.",
+   "area": "어휘(네모)",
+   "why": "irrelevant – distinction – shape이 문맥에 맞으므로 ⑤예요.",
+   "wrong": [
+    "① (A) relevant는 디자인이 무시된다는 흐름과 반대예요.",
+    "② relevant, connection, overlook 모두 문맥과 반대예요.",
+    "③ (C) overlook은 디자인이 영향을 준다는 흐름과 맞지 않아요.",
+    "④ (B) connection, (C) overlook이 틀려요."
+   ],
+   "key": [
+    "irrelevant",
+    "distinction",
+    "shape"
+   ],
+   "summary": "디자인은 사람의 인지와 정체성을 만들어요.",
+   "status": "ok",
+   "steps": [
+    "(A) 안전과 기능은 꼭 지켜야 하지만 디자인은 too often '관련 없다(irrelevant)'고 여겨진다는 흐름이에요.",
+    "(B) 건축과 그냥 건물이 다르다는 생각이므로 둘 사이의 '구분(distinction)'이에요.",
+    "(C) 디자인 요소가 사람의 인지·감정·행동을 '형성한다(shape)'고 해야 뒤의 정체성 구성과 이어져요."
+   ]
+  },
+  {
+   "n": 31,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "지구 대기가 원시 생명체의 출현과 진화로 바뀌어 왔다는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "대기 구성이 생물 활동으로 바뀌어 왔다는 글이므로 '생명의 결과물'이 빈칸에 알맞아요.",
+   "wrong": [
+    "① 대기 변화는 오히려 고등 생물 진화를 가능하게 했어요.",
+    "③ 원시 문화의 기록과는 상관없어요.",
+    "④ 대기는 계속 변했으므로 자연의 불변성과 반대예요.",
+    "⑤ 종 사이의 협력은 나오지 않아요."
+   ],
+   "key": [
+    "atmosphere",
+    "oxygen",
+    "consequence"
+   ],
+   "summary": "지금의 대기는 생명이 만들어 낸 결과예요.",
+   "status": "ok",
+   "steps": [
+    "원시 대기는 수증기·이산화탄소·이산화황·질소였다고 해요.",
+    "원시 생물이 산소를 내놓고 이산화탄소를 분해하면서 대기가 바뀌기 시작했어요.",
+    "식물이 땅에 퍼지면서 산소가 지금 수준까지 늘었다는 과정을 보여 줘요.",
+    "따라서 오늘날 대기는 생명 유지의 조건일 뿐 아니라 생명이 만든 결과라는 결론이에요."
+   ]
+  },
+  {
+   "n": 32,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "음악이 감정 기억과 얽혀 있어 같은 음악이 기억을 생생히 되살린다는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "'비슷한 맥락의 재현'이 기억 회복을 돕는다고 했으므로, 같은 음악을 다시 듣는 ③이 알맞아요.",
+   "wrong": [
+    "① 기억을 철저히 분석하는 것은 맥락 효과와 관련 없어요.",
+    "② 저장 공간 늘리기는 나오지 않아요.",
+    "④ 배경 음악 없이 재구성하는 것은 글과 반대예요.",
+    "⑤ 음악 실력 향상은 관련 없어요."
+   ],
+   "key": [
+    "emotional memory",
+    "contextual effects",
+    "retrieval"
+   ],
+   "summary": "같은 음악을 다시 들으면 그때 기억이 생생해져요.",
+   "status": "ok",
+   "steps": [
+    "감정과 관련된 기억은 더 깊이 새겨지고 오래 떠오른다고 해요.",
+    "음악은 감정을 강하게 불러일으키므로 중요한 사건의 기억이 깊이 저장돼요.",
+    "기억이 저장될 때와 비슷한 맥락이 다시 만들어지면 떠올리기가 쉬워진다고 해요.",
+    "그러므로 그 사건과 연결된 같은 음악을 다시 듣는 것이 기억을 활성화한다는 결론이에요."
+   ]
+  },
+  {
+   "n": 33,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "인류와 가축이 포유류 생물량의 97%를 차지하게 된 변화를 보여 주는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "instead of the other way around(자연이 우리를 누르는 것 대신)와 짝을 이루려면 '우리가 자연에 자신을 강요하는 것'이 맞으므로 ①이에요.",
+   "wrong": [
+    "② 생태적 영향을 줄이는 것은 글과 반대예요.",
+    "③ 포유류에게 땅을 내주지 않고 오히려 빼앗았어요.",
+    "④ 생물 다양성을 키운 것이 아니라 줄였어요.",
+    "⑤ 환경에 이로운 일이 아니에요."
+   ],
+   "key": [
+    "biomass",
+    "domesticated",
+    "shape it to our own ends"
+   ],
+   "summary": "인간은 자연에 순응하지 않고 자연을 지배해 왔어요.",
+   "status": "ok",
+   "steps": [
+    "옛날 인류 전체 무게는 북미 들소의 3분의 2 정도였다고 해요.",
+    "산업 시대에 인구가 폭발하고 들소·코끼리를 대량으로 죽였어요.",
+    "지금 인간과 가축은 포유류 생물량의 97%이고, 마지막 문장에서 환경에 제한받는 대신 환경을 우리 목적에 맞게 바꿨다고 해요."
+   ]
+  },
+  {
+   "n": 34,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "사람들은 확실성을 찾아 익숙한 곳만 뒤지다가 미지와 마주하는 힘을 잃는다는 글이에요.",
+   "area": "빈칸 추론",
+   "why": "시간이 지나면서 안전해 보이는 곳에만 머무르게 되므로 '알지 못하는 것과 상호작용하는 능력을 잃는다'가 알맞아요.",
+   "wrong": [
+    "① 장단점을 따지는 것은 안전한 해결 추구와 다른 말이에요.",
+    "② 모호함을 견디는 인내를 기르는 것은 글의 흐름과 반대예요.",
+    "③ 모험을 즐긴다는 것은 반대 내용이에요.",
+    "④ 복잡한 문제를 풀며 통찰을 얻는다는 것도 반대예요."
+   ],
+   "key": [
+    "certainty",
+    "street lamp",
+    "the unknown"
+   ],
+   "summary": "확실성만 좇다 보면 미지와 마주할 힘을 잃어요.",
+   "status": "ok",
+   "steps": [
+    "우리는 불확실한 곳에서 확실성을, 혼돈 속에서 질서를 찾는다고 해요.",
+    "하라리의 말처럼 세상을 이해하기보다 통제하려 하고, 쉬운 공식을 찾는다고 해요.",
+    "가로등 아래서만 열쇠를 찾는 취객처럼, 위험한 어둠 속으로 가지 않고 현재 상태에 머문다고 해요."
+   ]
+  },
+  {
+   "n": 35,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "17세기 아프리카에서 머리카락이 지닌 영적 의미를 설명하는 글이에요.",
+   "area": "무관한 문장",
+   "why": "글은 머리카락의 '영적' 의미를 다루는데 ③만 사교 활동 이야기이므로 관계 없는 문장이에요.",
+   "wrong": [
+    "① 머리카락이 힘의 원천이자 주술에 쓰였다는 영적 의미예요.",
+    "② 몸 가장 높은 곳이라 신과 소통했다는 내용이에요.",
+    "④ 신의 소통이 머리카락을 통해 영혼에 간다는 인용이에요.",
+    "⑤ 카메룬의 주술사 예시로 영적 의미를 뒷받침해요."
+   ],
+   "key": [
+    "spiritual significance",
+    "hair",
+    "divine spirits"
+   ],
+   "summary": "③만 영적 의미가 아닌 사교 이야기예요.",
+   "status": "ok",
+   "steps": [
+    "머리를 통제·소통·정체성의 중심으로 보았다고 시작해요.",
+    "①②④⑤는 머리카락이 힘의 원천, 신과 소통하는 수단, 신의 메시지가 지나는 통로, 약효를 지키는 도구였다는 영적 의미예요.",
+    "③은 서로 머리를 땋으며 사교하고 전통을 물려주었다는 사회적 기능이라 흐름에서 벗어나요."
+   ]
+  },
+  {
+   "n": 36,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Granovetter의 연구로 약한 인맥이 새로운 일자리 정보를 준다는 글이에요.",
+   "area": "글의 순서",
+   "why": "주어진 글 → (C) 연구 결과 → (A) 그 의미와 약한 관계 소개 → (B) 약한 관계 정보의 새로움 순서라 ④예요.",
+   "wrong": [
+    "① (A)의 This가 가리킬 내용이 주어진 글에는 없어요.",
+    "② (B)의 Their가 가리킬 대상이 먼저 나와야 해요.",
+    "③ (B)가 맨 앞에 올 수 없어요.",
+    "⑤ (B)는 (A)의 weaker relationships 뒤에 와야 해요."
+   ],
+   "key": [
+    "weak ties",
+    "strong ties",
+    "novel information"
+   ],
+   "summary": "연구 결과 → 의미 → 약한 유대의 장점 순이에요.",
+   "status": "ok",
+   "steps": [
+    "주어진 글은 일자리 정보가 약한 유대와 강한 유대 중 어디로 흐르는지 조사했다는 내용이에요.",
+    "(C) He found that으로 결과를 바로 이어 말하고, 강한 유대는 우리와 닮은 사람이라고 해요.",
+    "(A) This means는 닮은 사람이라 이미 아는 정보일 수 있다고 풀이하고, 약한 관계는 멀리 있는 사람이라고 해요.",
+    "(B) Their information is more novel은 (A)의 약한 관계 사람들의 정보를 설명해요."
+   ]
+  },
+  {
+   "n": 37,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "현대 기술이 없던 수렵 채집 문화도 풍요로웠지만 지금 사라지고 있다는 글이에요.",
+   "area": "글의 순서",
+   "why": "(C) 도구가 단순했던 문화 → (B) 그래도 풍요로웠던 삶 → (A) 지금 사라지는 현실이므로 ⑤예요.",
+   "wrong": [
+    "① (A)의 this remains true가 가리킬 내용이 먼저 와야 해요.",
+    "② (B)의 They가 가리킬 수렵 채집인은 (C)에서 나와요.",
+    "③ (B)가 맨 앞에 오면 They가 무엇인지 알 수 없어요.",
+    "④ (A)는 (B)의 '삶을 지키려 싸웠다' 다음에 와야 자연스러워요."
+   ],
+   "key": [
+    "hunter-gatherers",
+    "culture",
+    "tools"
+   ],
+   "summary": "단순한 도구 → 풍요로운 삶 → 사라지는 현실 순이에요.",
+   "status": "ok",
+   "steps": [
+    "주어진 글은 인류 문화사 대부분에서 컴퓨터 같은 것은 없었다고 해요.",
+    "(C)는 수십만 년 동안 움직이는 부품이 있는 도구가 없었고, 그들을 불쌍히 여기면 실수라고 해요.",
+    "(B) They는 수렵 채집인을 받아, 그들이 깊은 지식과 풍요로운 삶을 지녔다고 설명해요.",
+    "(A)는 그 삶이 지키려 싸울 만한 것이었는데 슬프게도 지금도 마지막 부족들이 밀려나고 있다고 마무리해요."
+   ]
+  },
+  {
+   "n": 38,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "액체는 압축되지 않고 흘러야 해서 빠르게 부딪치면 위험하다는 글이에요.",
+   "area": "문장 삽입",
+   "why": "물이 흘러 비켜나야 한다는 문장과 that force 사이, 즉 ④에 넣어야 흐름이 이어져요.",
+   "wrong": [
+    "① 액체가 압축되지 않는다는 설명 중간이라 아직 흐름 이야기가 없어요.",
+    "② 강과 수도꼭지 예시 앞에 넣으면 순서가 어긋나요.",
+    "③ 다이빙 예시가 나오기 전이라 the flowing이 무엇인지 불분명해요.",
+    "⑤ that force가 가리킬 대상이 없어져요."
+   ],
+   "key": [
+    "flow",
+    "pushes back",
+    "that force"
+   ],
+   "summary": "'밀어내는 힘' 뒤에 that force가 와야 해요.",
+   "status": "ok",
+   "steps": [
+    "거품은 압축되지만 액체는 대신 흐른다고 설명해요.",
+    "③ 뒤에서 다이빙대에서 뛰어 물에 닿으면 물이 흘러 비켜나야 한다고 해요.",
+    "주어진 문장은 그 흐름에 시간이 걸려 너무 빠르면 물이 밀어낸다고 해요.",
+    "④ 뒤의 It's that force가 주어진 문장의 '밀어내는 힘'을 가리켜요."
+   ]
+  },
+  {
+   "n": 39,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "생각과 행동은 친구의 친구의 친구까지, 세 단계까지만 전해진다는 글이에요.",
+   "area": "문장 삽입",
+   "why": "전염의 증거 다음에 However로 한계를 말하고, 그 이유를 This is because가 이어 주므로 ③이에요.",
+   "wrong": [
+    "① 앞은 연구 소개라 However로 반박할 내용이 없어요.",
+    "② 전염의 증거가 나오기 전이에요.",
+    "④ 이유 설명 중간에 끼어들면 흐름이 끊겨요.",
+    "⑤ 마지막 모방 문장 뒤에 오면 This is because와 연결되지 않아요."
+   ],
+   "key": [
+    "three degrees",
+    "contagion",
+    "stronger connection"
+   ],
+   "summary": "전염 증거 → 한계(However) → 이유 순이에요.",
+   "status": "ok",
+   "steps": [
+    "최근 연구에서 생각과 감정도 사회 관계망을 통해 전해진다고 해요.",
+    "공부하는 룸메이트, 많이 먹는 사람 옆의 식사자 예시가 나와요.",
+    "주어진 문장은 However로 그래도 세 단계 너머로는 전하지 못한다고 해요.",
+    "③ 뒤 This is because는 '전달에는 더 강한 연결이 필요하다'며 세 단계 한계의 이유를 설명해요."
+   ]
+  },
+  {
+   "n": 40,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "가짜 정보 자체에는 흔들리지 않던 기억이 다른 사람들의 가짜 답에는 바뀌었다는 실험이에요.",
+   "area": "요약문 완성",
+   "why": "(A) stable, (B) falsified가 실험 결과와 맞아 ①이에요.",
+   "wrong": [
+    "② fragile은 거짓 정보에 흔들리지 않았다는 내용과 반대예요.",
+    "③ intensified는 기억이 강해졌다는 뜻이라 틀려요.",
+    "④ fragile·solidified 모두 반대예요.",
+    "⑤ maintained는 기억이 바뀌었다는 내용과 반대예요."
+   ],
+   "key": [
+    "memory",
+    "false information",
+    "group"
+   ],
+   "summary": "정보만으론 안정, 남의 가짜 답엔 기억이 왜곡돼요.",
+   "status": "ok",
+   "steps": [
+    "참가자들은 영상을 본 직후와 4일 뒤에도 세부 내용을 잘 기억했어요.",
+    "거짓 정보를 줘도 기억이 흔들리지 않았다고 해요(A=안정적).",
+    "다른 참가자의 가짜 답을 보자 잘못된 답에 끌렸고, 나중에도 진실과 허구를 구별하지 못했어요(B=왜곡됨)."
+   ]
+  },
+  {
+   "n": 41,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "사교성이 인류의 뇌와 공간 능력을 발달시켰고 네안데르탈인과 달리 살아남게 했다는 글이에요.",
+   "area": "장문 제목",
+   "why": "사회적 관계망이 진화에서 유리했다는 것이 중심 내용이므로 ①이 제목이에요.",
+   "wrong": [
+    "② 가족 곁에 머물렀다는 것은 반대예요. 가족 너머로 관계가 넓었어요.",
+    "③ 길을 나누어 갔다는 내용은 없어요.",
+    "④ 일부 사람의 관계 어려움은 다루지 않아요.",
+    "⑤ 의사소통 기술이 아니라 뇌와 공간 능력 발달이 중심이에요."
+   ],
+   "key": [
+    "sociability",
+    "wayfinding",
+    "Neanderthals"
+   ],
+   "summary": "사회 관계망은 진화상의 이점이었어요.",
+   "status": "ok",
+   "steps": [
+    "사교성이 복잡한 뇌 진화를 이끌었다고 시작해요.",
+    "넓은 사회 관계망을 유지하려고 길 찾기 능력이 발달했다고 해요.",
+    "멀리 다니지 않은 네안데르탈인은 공간 능력을 기르지 못하고 멸종했다고 대조해요."
+   ]
+  },
+  {
+   "n": 42,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "사교성과 길 찾기 능력에 관한 같은 글의 어휘 문제예요.",
+   "area": "장문 어휘",
+   "why": "네안데르탈인이 친구가 적어 멸종했다는 흐름이므로 (e)는 useless가 아니라 valuable(귀중한) 같은 말이 맞아요.",
+   "wrong": [
+    "① (a) not unusual은 먼 여행이 흔했다는 뜻으로 맞아요.",
+    "② (b) 관계를 기억해야 했다는 문맥에 맞아요.",
+    "③ (c) 관계망을 유지한다는 문맥에 맞아요.",
+    "④ (d) 이웃과 연락하며 능력을 길렀다는 문맥에 맞아요."
+   ],
+   "key": [
+    "useless",
+    "valuable",
+    "circle of friends"
+   ],
+   "summary": "(e)는 '가장 귀중한 것'이어야 해요.",
+   "status": "ok",
+   "steps": [
+    "(a) 먼 거리 여행이 드물지 않았다(not unusual)는 맞아요.",
+    "(b) 누가 누구와 연결됐는지(connections), (c) 관계망을 유지(maintain), (d) 능력을 발달(developed)시켰다는 모두 맞아요.",
+    "(e) 선사 시대 황무지에서 친구 집단만큼 '쓸모없는' 것은 없었다고 하면 글 전체와 반대예요."
+   ]
+  },
+  {
+   "n": 43,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "힘든 해를 보낸 엄마 Martha를 위해 Emma가 산타에게 편지를 쓰고, 이웃이 답장을 보낸 이야기예요.",
+   "area": "장문 순서",
+   "why": "(A) → (C) 그날 밤 편지 → (B) 다음 날 아침 → (D) 상자 속 카드 순서라 ②예요.",
+   "wrong": [
+    "① (B)의 다음 날 아침 이야기 앞에 편지를 쓴 밤이 와야 해요.",
+    "③ (D)의 상자는 (B)에서 처음 발견돼요.",
+    "④ (D)가 먼저 오면 상자가 갑자기 나와요.",
+    "⑤ (D)가 (C) 앞에 올 수 없어요."
+   ],
+   "key": [
+    "letter to Santa",
+    "red box",
+    "Amelia"
+   ],
+   "summary": "편지 → 다음 날 아침 → 상자 속 카드 순이에요.",
+   "status": "ok",
+   "steps": [
+    "(A)에서 Martha는 오늘 밤 산타가 온다고 말해요.",
+    "(C) That night, Emma가 엄마의 웃음과 동생 선물을 부탁하는 편지를 써서 문밖에 둬요.",
+    "(B) 다음 날 아침 Emma가 산타가 왔다며 달려오고 Martha는 방에서 작은 빨간 상자를 발견해요.",
+    "(D) 상자 안의 카드는 편지를 주운 Amelia가 보낸 것이었어요."
+   ]
+  },
+  {
+   "n": 44,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "(a)~(e)가 Martha와 Emma 중 누구를 가리키는지 찾는 문제예요.",
+   "area": "지칭 추론",
+   "why": "(b)만 Emma이고 나머지는 모두 Martha이므로 ②예요.",
+   "wrong": [
+    "① (a)는 Martha예요.",
+    "③ (c)는 Martha예요.",
+    "④ (d)는 카드를 받은 Martha예요.",
+    "⑤ (e)는 눈물을 흘린 Martha예요."
+   ],
+   "key": [
+    "Martha",
+    "Emma",
+    "pronoun"
+   ],
+   "summary": "(b)만 Emma를 가리켜요.",
+   "status": "ok",
+   "steps": [
+    "(a) her little girl의 her는 말하는 엄마 Martha예요.",
+    "(b) 양말에서 사탕을 찾았을 사람은 딸 Emma예요.",
+    "(c) 잘 웃지 않는 사람은 Emma가 말하는 엄마, (d) 카드를 연 사람, (e) 눈물이 흐른 뺨의 주인도 Martha예요."
+   ]
+  },
+  {
+   "n": 45,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Martha와 Emma 이야기의 세부 내용 확인 문제예요.",
+   "area": "장문 내용 불일치",
+   "why": "상자를 본 곳은 Martha 자신의 방이 아니라 Emma의 방이므로 ③이 틀려요.",
+   "wrong": [
+    "① this year had been especially hard for Martha와 일치해요.",
+    "② Fred loves his toys, too와 일치해요.",
+    "④ (C)에서 편지를 썼어요.",
+    "⑤ Mommy, this is for you from Santa라며 카드를 내밀었어요."
+   ],
+   "key": [
+    "Emma's room",
+    "red box",
+    "card"
+   ],
+   "summary": "빨간 상자는 Emma의 방에 있었어요.",
+   "status": "ok",
+   "steps": [
+    "this year had been especially hard for Martha라 ①은 맞아요.",
+    "Fred loves his toys, too라 ②도 맞아요.",
+    "Martha ran into Emma's room and saw a small red box라고 했으므로 상자는 Emma의 방에 있었어요.",
+    "Emma가 편지를 썼고, 카드를 내밀며 산타가 보냈다고 했어요(④⑤ 맞음)."
+   ]
+  }
+ ]
+}

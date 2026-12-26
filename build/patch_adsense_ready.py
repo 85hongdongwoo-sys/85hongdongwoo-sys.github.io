@@ -96,12 +96,13 @@ def graph_svg(g):
             o.append('<polygon points="%s" fill="#4A4FB8" fill-opacity=".15"/>' % ' '.join(pts))
         cols = ['#4A4FB8', '#B4234A', '#1F8A70']
         for i, c in enumerate(g.get('curves') or []):
-            f = _f(c['expr']); seg = []; segs = []
+            f = _f(c['expr']); seg = []; segs = []; clip0 = 'max(' in c['expr'].replace(' ', '') and 'sqrt' in c['expr']
             for k in range(401):
                 x = x0 + (x1 - x0) * k / 400
                 try:
                     y = f(x)
                     if isinstance(y, complex) or y != y or abs(y) > 1e6: raise ValueError
+                    if clip0 and abs(y) < 1e-12: raise ValueError
                     if y0 - (y1 - y0) <= y <= y1 + (y1 - y0): seg.append('%.1f,%.1f' % (sx(x), sy(max(min(y, y1 + (y1 - y0) * .2), y0 - (y1 - y0) * .2))))
                     else: raise ValueError
                 except Exception:
