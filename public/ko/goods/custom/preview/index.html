@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가족 일러스트 — 그림 확인 | 아트트립 스튜디오</title><meta name="description" content="가족 일러스트 — 그림 확인 — 아트트립 스튜디오. 결제 전에 그림을 먼저 보여 드리고, 모든 상품 무료배송이에요."><meta name="robots" content="noindex">
+<link rel="canonical" href="https://arttripstudio.com/ko/goods/custom/preview/"><link rel="stylesheet" href="/ko/goods/goods.css?v=1">
+<meta property="og:title" content="가족 일러스트 — 그림 확인"><meta property="og:description" content="가족 일러스트 — 그림 확인 — 아트트립 스튜디오. 결제 전에 그림을 먼저 보여 드리고, 모든 상품 무료배송이에요."><meta property="og:image" content="https://arttripstudio.com/ko/goods/img/m26.jpg">
+</head><body><div class="sitebar"><a href="/ko">아트트립 스튜디오</a> › 집으로 보내 드리는 상품</div><div class="phone">
+<div class="top"><a class="bk" href="/ko/goods/custom/upload/" aria-label="뒤로">‹</a><a class="logo" href="/ko/goods/">Arttrip</a><div class="sp"><a href="/ko/goods/all/">상품 찾기</a><a href="/ko/goods/cart/">장바구니</a></div></div>
+<div class="pad">
+<div class="prog"><i class="on"></i><i class="on"></i><i></i></div>
+<div class="lbl">2단계 / 3</div>
+<div class="t1">이렇게 그려 드려요 <small style="font-size:12px;color:var(--mute);font-weight:400">(예시 그림)</small></div>
+<div class="cmp"><div><img src="/ko/goods/img/illus.jpg" alt="완성 일러스트"><span>완성 그림</span></div><div><img src="/ko/goods/img/m26.jpg" alt="액자에 넣은 모습"><span>액자에 넣으면</span></div></div>
+<div class="sp14"></div>
+<div class="box"><b id="rc">다시 그리기 2번 남았어요</b><br>"아빠 머리를 더 짧게", "아기 옷을 노란색으로"처럼 적어 주시면 고쳐서 다시 보여 드려요.</div>
+<div class="sp8"></div>
+<div class="field">고칠 점 적기 (선택)</div>
+<div class="two"><button class="pill ghost" id="redo">다시 그리기</button><a class="pill" href="/ko/goods/custom/products/">이 그림으로 할게요</a></div>
+</div>
+</div><script>
+var $=function(q){return document.querySelector(q)},$$=function(q){return document.querySelectorAll(q)};
+var MULTI=location.pathname.indexOf('/custom/products')>=0;
+$$('.chips:not(.rf)').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('span');if(!t)return;c.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});t.classList.add('on')})});
+$$('.opt').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('.opt>div');if(!t||/준비 중/.test(t.textContent))return;if(!MULTI)c.querySelectorAll(':scope>div').forEach(function(x){x.classList.remove('on')});t.classList.toggle('on',MULTI?!t.classList.contains('on'):true)})});
+$$('.prod>div').forEach(function(d){d.addEventListener('click',function(){d.classList.toggle('on')})});
+$$('.rf').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('span');if(!t)return;c.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});t.classList.add('on');var r=t.dataset.r;$$('.card').forEach(function(k){k.classList.toggle('hide',r!=='all'&&k.dataset.r!==r)})})});
+var rc=2,rd=$('#redo');if(rd)rd.onclick=function(){if(rc>0)rc--;var x=$('#rc');if(x)x.textContent=rc?'다시 그리기 '+rc+'번 남았어요':'다시 그리기를 모두 썼어요'};
+var ad=$('#addr');if(ad)ad.onclick=function(){var go=function(){new daum.Postcode({oncomplete:function(d){var z=$('#zip');if(z)z.textContent=d.zonecode;var f=$$('.field');f.forEach(function(x){if(x.textContent==='기본 주소')x.textContent=d.roadAddress||d.address})}}).open()};if(window.daum&&daum.Postcode)return go();var s=document.createElement('script');s.src='https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';s.onload=go;document.head.appendChild(s)};
+var nt=$('#notify');if(nt)nt.onclick=function(){var v=($('#nf')||{}).value||'';location.href='mailto:hello@arttripstudio.com?subject='+encodeURIComponent('[아트트립] 집으로 보내 드리는 상품 출시 알림 신청')+'&body='+encodeURIComponent('출시되면 알려 주세요. 연락처: '+v);nt.textContent='메일 앱에서 보내기를 눌러 주세요'};
+</script></body></html>

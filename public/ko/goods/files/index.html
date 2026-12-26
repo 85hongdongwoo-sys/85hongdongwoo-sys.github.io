@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파일로 받기 — 템플릿·퍼즐북 | 아트트립 스튜디오</title><meta name="description" content="파일로 받기 — 템플릿·퍼즐북 — 아트트립 스튜디오. 결제 전에 그림을 먼저 보여 드리고, 모든 상품 무료배송이에요.">
+<link rel="canonical" href="https://arttripstudio.com/ko/goods/files/"><link rel="stylesheet" href="/ko/goods/goods.css?v=1">
+<meta property="og:title" content="파일로 받기 — 템플릿·퍼즐북"><meta property="og:description" content="파일로 받기 — 템플릿·퍼즐북 — 아트트립 스튜디오. 결제 전에 그림을 먼저 보여 드리고, 모든 상품 무료배송이에요."><meta property="og:image" content="https://arttripstudio.com/ko/goods/img/m26.jpg">
+</head><body><div class="sitebar"><a href="/ko">아트트립 스튜디오</a> › 집으로 보내 드리는 상품</div><div class="phone" style="--acc:#4a68a8;--soft:#edf1f9">
+<div class="top"><a class="bk" href="/ko/goods/" aria-label="뒤로">‹</a><a class="logo" href="/ko/goods/">Arttrip</a><div class="sp"><a href="/ko/goods/all/">상품 찾기</a><a href="/ko/goods/cart/">장바구니</a></div></div>
+<nav class="gnb"><a href="/ko/goods/custom/">맞춤 그림</a><a href="/ko/goods/places/">동네·여행 풍경</a><a href="/ko/goods/art/">명화</a><a class="on" href="/ko/goods/files/">파일로 받기</a><a href="/ko/goods/gift/">선물 고르기</a></nav>
+<div class="pad">
+<div class="lbl">파일로 받는 상품</div>
+<div class="t1">집에서 바로 뽑아 쓰는 파일</div>
+<p class="mute" style="margin:0 0 12px">템플릿·퍼즐북·프린터블 그림을 파일로 드려요. 배송 없이 파일로 받아 몇 번이든 인쇄할 수 있어요. 지금 있는 상품은 아트트립 상점에서 볼 수 있어요.</p>
+<div class="t2" style="margin-top:4px">무엇이 필요하세요?</div>
+<div class="chips"><a href="/ko/shop/c">플래너·템플릿</a><a href="/ko/shop/c">퍼즐북</a><a href="/ko/shop/c">컬러링</a><a href="/ko/shop/c">벽 그림</a><a href="/ko/shop/c">카드·초대장</a><a href="/ko/shop/c">스티커 도안</a></div>
+<div class="t2">많이 받는 파일</div>
+<a class="pill" href="/ko/shop/c" style="margin:6px 0 4px">지금 받을 수 있는 파일 상품 보기 ›</a>
+
+<div class="t2">받는 방법</div><div class="box"><b>받는 방법</b><br>결제가 끝나면 받기 버튼과 메일 링크로 파일을 드려요. 인쇄는 집 프린터나 동네 인쇄소에서 하시면 돼요. 내용물 언어는 상품마다 적어 드려요.</div>
+<div class="trust"><div>한 개부터<br>주문 제작</div><div>가족 그림은<br>2번 다시 그려요</div><div>파손·불량<br>무료 다시 제작</div></div>
+</div>
+</div><script>
+var $=function(q){return document.querySelector(q)},$$=function(q){return document.querySelectorAll(q)};
+var MULTI=location.pathname.indexOf('/custom/products')>=0;
+$$('.chips:not(.rf)').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('span');if(!t)return;c.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});t.classList.add('on')})});
+$$('.opt').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('.opt>div');if(!t||/준비 중/.test(t.textContent))return;if(!MULTI)c.querySelectorAll(':scope>div').forEach(function(x){x.classList.remove('on')});t.classList.toggle('on',MULTI?!t.classList.contains('on'):true)})});
+$$('.prod>div').forEach(function(d){d.addEventListener('click',function(){d.classList.toggle('on')})});
+$$('.rf').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('span');if(!t)return;c.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});t.classList.add('on');var r=t.dataset.r;$$('.card').forEach(function(k){k.classList.toggle('hide',r!=='all'&&k.dataset.r!==r)})})});
+var rc=2,rd=$('#redo');if(rd)rd.onclick=function(){if(rc>0)rc--;var x=$('#rc');if(x)x.textContent=rc?'다시 그리기 '+rc+'번 남았어요':'다시 그리기를 모두 썼어요'};
+var ad=$('#addr');if(ad)ad.onclick=function(){var go=function(){new daum.Postcode({oncomplete:function(d){var z=$('#zip');if(z)z.textContent=d.zonecode;var f=$$('.field');f.forEach(function(x){if(x.textContent==='기본 주소')x.textContent=d.roadAddress||d.address})}}).open()};if(window.daum&&daum.Postcode)return go();var s=document.createElement('script');s.src='https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';s.onload=go;document.head.appendChild(s)};
+var nt=$('#notify');if(nt)nt.onclick=function(){var v=($('#nf')||{}).value||'';location.href='mailto:hello@arttripstudio.com?subject='+encodeURIComponent('[아트트립] 집으로 보내 드리는 상품 출시 알림 신청')+'&body='+encodeURIComponent('출시되면 알려 주세요. 연락처: '+v);nt.textContent='메일 앱에서 보내기를 눌러 주세요'};
+</script></body></html>

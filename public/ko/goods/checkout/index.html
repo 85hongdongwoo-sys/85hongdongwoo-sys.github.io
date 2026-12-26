@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결제 | 아트트립 스튜디오</title><meta name="description" content="결제 — 아트트립 스튜디오. 결제 전에 그림을 먼저 보여 드리고, 모든 상품 무료배송이에요."><meta name="robots" content="noindex">
+<link rel="canonical" href="https://arttripstudio.com/ko/goods/checkout/"><link rel="stylesheet" href="/ko/goods/goods.css?v=1">
+<meta property="og:title" content="결제"><meta property="og:description" content="결제 — 아트트립 스튜디오. 결제 전에 그림을 먼저 보여 드리고, 모든 상품 무료배송이에요."><meta property="og:image" content="https://arttripstudio.com/ko/goods/img/m26.jpg">
+</head><body><div class="sitebar"><a href="/ko">아트트립 스튜디오</a> › 집으로 보내 드리는 상품</div><div class="phone">
+<div class="top"><a class="bk" href="/ko/goods/cart/" aria-label="뒤로">‹</a><a class="logo" href="/ko/goods/">Arttrip</a></div>
+<div class="pad">
+<span class="badge">출시 준비 중</span>
+<div class="t1" style="margin-top:8px">곧 주문을 받아요</div>
+<p class="mute" style="margin:0 0 12px">결제 준비를 마치면 가장 먼저 알려 드릴게요.</p>
+<input class="field" id="nf" type="text" inputmode="email" placeholder="휴대폰 번호 또는 이메일" aria-label="휴대폰 번호 또는 이메일" style="width:100%;font:inherit">
+<button class="pill" id="notify">메일로 출시 알림 신청하기</button>
+<div class="sp14"></div>
+<span class="ok">출시 후 결제 방법</span>
+<div class="t2">결제 방법</div>
+<div class="pay"><div>신용·체크카드<br><small>비자·마스터·국내 카드</small></div><div>토스페이</div><div>네이버페이</div></div>
+<div class="sp14"></div>
+<div class="pill off">49,800원 결제하기</div>
+<div class="sp14"></div>
+<div class="box"><b>결제 뒤에 자동으로 되는 일</b><br>① 주문 확인 문자 → ② 제작처에 주문 전달→ ③ 제작·발송 → ④ 송장번호 문자</div>
+</div>
+<div class="foot">상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 · 주소 · 고객센터</div>
+</div><script>
+var $=function(q){return document.querySelector(q)},$$=function(q){return document.querySelectorAll(q)};
+var MULTI=location.pathname.indexOf('/custom/products')>=0;
+$$('.chips:not(.rf)').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('span');if(!t)return;c.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});t.classList.add('on')})});
+$$('.opt').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('.opt>div');if(!t||/준비 중/.test(t.textContent))return;if(!MULTI)c.querySelectorAll(':scope>div').forEach(function(x){x.classList.remove('on')});t.classList.toggle('on',MULTI?!t.classList.contains('on'):true)})});
+$$('.prod>div').forEach(function(d){d.addEventListener('click',function(){d.classList.toggle('on')})});
+$$('.rf').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('span');if(!t)return;c.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});t.classList.add('on');var r=t.dataset.r;$$('.card').forEach(function(k){k.classList.toggle('hide',r!=='all'&&k.dataset.r!==r)})})});
+var rc=2,rd=$('#redo');if(rd)rd.onclick=function(){if(rc>0)rc--;var x=$('#rc');if(x)x.textContent=rc?'다시 그리기 '+rc+'번 남았어요':'다시 그리기를 모두 썼어요'};
+var ad=$('#addr');if(ad)ad.onclick=function(){var go=function(){new daum.Postcode({oncomplete:function(d){var z=$('#zip');if(z)z.textContent=d.zonecode;var f=$$('.field');f.forEach(function(x){if(x.textContent==='기본 주소')x.textContent=d.roadAddress||d.address})}}).open()};if(window.daum&&daum.Postcode)return go();var s=document.createElement('script');s.src='https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';s.onload=go;document.head.appendChild(s)};
+var nt=$('#notify');if(nt)nt.onclick=function(){var v=($('#nf')||{}).value||'';location.href='mailto:hello@arttripstudio.com?subject='+encodeURIComponent('[아트트립] 집으로 보내 드리는 상품 출시 알림 신청')+'&body='+encodeURIComponent('출시되면 알려 주세요. 연락처: '+v);nt.textContent='메일 앱에서 보내기를 눌러 주세요'};
+</script></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>장바구니·배송지 | 아트트립 스튜디오</title><meta name="description" content="장바구니·배송지 — 아트트립 스튜디오. 결제 전에 그림을 먼저 보여 드리고, 모든 상품 무료배송이에요."><meta name="robots" content="noindex">
+<link rel="canonical" href="https://arttripstudio.com/ko/goods/cart/"><link rel="stylesheet" href="/ko/goods/goods.css?v=1">
+<meta property="og:title" content="장바구니·배송지"><meta property="og:description" content="장바구니·배송지 — 아트트립 스튜디오. 결제 전에 그림을 먼저 보여 드리고, 모든 상품 무료배송이에요."><meta property="og:image" content="https://arttripstudio.com/ko/goods/img/m26.jpg">
+</head><body><div class="sitebar"><a href="/ko">아트트립 스튜디오</a> › 집으로 보내 드리는 상품</div><div class="phone">
+<div class="top"><a class="bk" href="/ko/goods/places/seoul-poster/" aria-label="뒤로">‹</a><a class="logo" href="/ko/goods/">Arttrip</a><div class="sp"><a href="/ko/goods/all/">상품 찾기</a><a href="/ko/goods/cart/">장바구니</a></div></div>
+<div class="pad">
+<div class="t1">장바구니</div>
+<div class="line"><img src="/ko/goods/img/m26.jpg" alt=""><div><b>가족 일러스트 탁상용 원목 액자</b>8×10 · 내추럴</div><span>29,900원</span></div>
+<div class="line"><img src="/ko/goods/img/m22.jpg" alt=""><div><b>가족 일러스트 본차이나 머그컵</b>S 350ml</div><span>19,900원</span></div>
+<div class="t2">받는 분</div>
+<div class="field">이름</div>
+<div class="field">휴대폰 번호</div>
+<div class="row" style="gap:8px"><div class="field" id="zip" style="flex:1;margin:0">우편번호</div><button class="pill ghost" id="addr" style="width:auto;padding:0 16px;min-height:44px">주소 찾기</button></div>
+<div class="sp8"></div>
+<div class="field">기본 주소</div>
+<div class="field">상세 주소 (동·호수)</div>
+<div class="field">배송 메모 (선택) · 예: 문 앞에 놓아 주세요</div>
+<div class="sum">
+<div class="row"><span>상품 2개</span><span>49,800원</span></div>
+<div class="row"><span>배송비</span><span>무료</span></div>
+<div class="row tot"><span>결제할 금액</span><span>49,800원</span></div>
+</div>
+<div class="sp14"></div>
+<label class="mute" style="display:flex;gap:8px;align-items:flex-start"><span>☐</span><span>주문 제작 상품이라 만들기 시작한 뒤에는 단순 변심 취소·환불이 어렵다는 것을 확인했어요.</span></label>
+<div class="sp8"></div>
+<label class="mute" style="display:flex;gap:8px;align-items:flex-start"><span>☐</span><span>받는 분 이름·주소·연락처를 제작·배송 업체에 전달하는 것에 동의해요.</span></label>
+<div class="sp14"></div>
+<a class="pill" href="/ko/goods/checkout/">주문하기 (출시 알림)</a>
+</div>
+</div><script>
+var $=function(q){return document.querySelector(q)},$$=function(q){return document.querySelectorAll(q)};
+var MULTI=location.pathname.indexOf('/custom/products')>=0;
+$$('.chips:not(.rf)').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('span');if(!t)return;c.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});t.classList.add('on')})});
+$$('.opt').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('.opt>div');if(!t||/준비 중/.test(t.textContent))return;if(!MULTI)c.querySelectorAll(':scope>div').forEach(function(x){x.classList.remove('on')});t.classList.toggle('on',MULTI?!t.classList.contains('on'):true)})});
+$$('.prod>div').forEach(function(d){d.addEventListener('click',function(){d.classList.toggle('on')})});
+$$('.rf').forEach(function(c){c.addEventListener('click',function(e){var t=e.target.closest('span');if(!t)return;c.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});t.classList.add('on');var r=t.dataset.r;$$('.card').forEach(function(k){k.classList.toggle('hide',r!=='all'&&k.dataset.r!==r)})})});
+var rc=2,rd=$('#redo');if(rd)rd.onclick=function(){if(rc>0)rc--;var x=$('#rc');if(x)x.textContent=rc?'다시 그리기 '+rc+'번 남았어요':'다시 그리기를 모두 썼어요'};
+var ad=$('#addr');if(ad)ad.onclick=function(){var go=function(){new daum.Postcode({oncomplete:function(d){var z=$('#zip');if(z)z.textContent=d.zonecode;var f=$$('.field');f.forEach(function(x){if(x.textContent==='기본 주소')x.textContent=d.roadAddress||d.address})}}).open()};if(window.daum&&daum.Postcode)return go();var s=document.createElement('script');s.src='https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';s.onload=go;document.head.appendChild(s)};
+var nt=$('#notify');if(nt)nt.onclick=function(){var v=($('#nf')||{}).value||'';location.href='mailto:hello@arttripstudio.com?subject='+encodeURIComponent('[아트트립] 집으로 보내 드리는 상품 출시 알림 신청')+'&body='+encodeURIComponent('출시되면 알려 주세요. 연락처: '+v);nt.textContent='메일 앱에서 보내기를 눌러 주세요'};
+</script></body></html>

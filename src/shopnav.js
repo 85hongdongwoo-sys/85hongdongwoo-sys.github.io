@@ -91,7 +91,7 @@ export function needButton(lang) {
 
 export function catBar(lang, L) {
   const tx = tx3(lang);
-  return `<nav class="wrap cnav" aria-label="${tx('Categories', '카테고리', 'カテゴリー')}"><a href="/custom" style="color:#4f46e5;font-weight:700">✦ ${tx('Made for you', '맞춤 제작', 'オーダーメイド')}</a>${CATS.map((c) => c.soon
+  return `<nav class="wrap cnav" aria-label="${tx('Categories', '카테고리', 'カテゴリー')}">${lang === 'ko' ? '<a href="/ko/goods/" style="color:#4f46e5;font-weight:700">✦ 맞춤 상품<sup>NEW</sup></a>' : ''}<a href="/custom" style="color:#4f46e5;font-weight:700">✦ ${tx('Made for you', '맞춤 제작', 'オーダーメイド')}</a>${CATS.map((c) => c.soon
     ? `<span title="${tx('Coming soon', '준비 중', '準備中')}">${pick(lang, c.n)}<sup>${tx('SOON', '준비 중', '準備中')}</sup></span>`
     : `<a href="${L(lang, c.href)}">${pick(lang, c.n)}${c.isNew ? `<sup>NEW</sup>` : ''}</a>`).join('')}</nav>`;
 }
@@ -117,7 +117,7 @@ const TOP_CSS = `<style>
 .bc small{display:block;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3730a3;margin-bottom:8px}.bc b{display:block;font:700 24px/1.25 Inter,'Noto Sans KR',sans-serif}.bc em{display:inline-flex;margin-top:14px;height:42px;padding:0 16px;border-radius:12px;background:#4f46e5;color:#fff;font:600 15px Inter,sans-serif;font-style:normal;align-items:center}
 .bc img{width:160px;height:160px;object-fit:cover;border-radius:16px;flex:none;animation:floaty 3.2s ease-in-out infinite}@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 .bctl{position:absolute;right:46px;bottom:14px;z-index:5;display:flex;align-items:center;gap:4px;background:rgba(27,27,58,.6);color:#fff;border-radius:999px;padding:3px 5px 3px 12px;font:600 13px Inter,sans-serif}.bctl button{width:26px;height:26px;border:0;border-radius:50%;background:none;color:#fff;font-size:16px;cursor:pointer}.bctl button:hover{background:rgba(255,255,255,.2)}
-.ctiles{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;padding-top:18px;padding-bottom:28px}
+.ctiles{display:grid;grid-template-columns:repeat(var(--n,11),minmax(0,1fr));gap:6px;padding-top:18px;padding-bottom:28px}
 .ctile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 2px;border-radius:16px;color:#1b1b3a;font-weight:600;font-size:14px;line-height:1.25;text-align:center;text-decoration:none;position:relative}
 .ctile svg{width:58px;height:58px;transition:transform .25s}.ctile:hover svg{transform:translateY(-5px)}a.ctile:hover{background:#f7f8fc}div.ctile{color:#8a8da3}div.ctile svg{opacity:.55}
 .ctile .nw{position:absolute;top:2px;font:700 10px Inter,sans-serif;color:#fff;background:#c2410c;border-radius:999px;padding:1px 6px}
@@ -137,7 +137,9 @@ export function homeTop(lang, L, esc, slides) {
   ].map(([n, h]) => `<a href="${L(lang, h)}">${esc(n)}</a>`).join('');
   const n = slides.length;
   const stack = slides.map((s, i) => `<a class="bc" data-p="${i}" href="${L(lang, s.href)}" style="background:${s.bg}"${i ? ' tabindex="-1"' : ''}><div style="flex:1;min-width:0"><small>${esc(s.kicker)}</small><b>${esc(s.title)}</b><em>${tx('Shop now', '바로 보기', '見てみる')}</em></div><img src="${s.img}" alt="" ${i ? 'loading="lazy"' : ''}></a>`).join('');
-  const tiles = CATS.map((c) => {
+  const GOODS_SVG = '<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="9" width="42" height="38" rx="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3"/><rect x="13" y="15" width="30" height="26" rx="2" fill="#EEF0FA"/><circle cx="22" cy="25" r="4" fill="#F59E0B"/><circle cx="34" cy="25" r="4" fill="#0EA5A4"/><path d="M15 39c2-6 5-8 7-8s5 2 6 5c1-3 4-5 6-5s5 2 7 8" fill="#4F46E5"/><path d="M28 3l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#E11D74"/></svg>';
+  const goodsTile = lang === 'ko' ? `<a class="ctile" href="/ko/goods/"><span class="nw">NEW</span>${GOODS_SVG}맞춤 상품</a>` : '';
+  const tiles = goodsTile + CATS.map((c) => {
     const inner = `${c.isNew ? `<span class="nw">${c.soon ? tx('SOON', '준비 중', '準備中') : 'NEW'}</span>` : ''}${TILE_SVG[c.ic]}${pick(lang, c.n)}`;
     return c.soon ? `<div class="ctile" title="${tx('Coming soon', '준비 중', '準備中')}">${inner}</div>` : `<a class="ctile" href="${L(lang, c.href)}">${inner}</a>`;
   }).join('') + `<a class="ctile" href="${L(lang, '/shop/c')}">${TILE_SVG[10]}${tx('All categories', '전체 보기', 'すべて')}</a>`;
@@ -145,6 +147,6 @@ export function homeTop(lang, L, esc, slides) {
 <form class="hsrch" action="${L(lang, '/shop/c')}" role="search"><input name="q" placeholder="${tx('What are you looking for?', '어떤 인쇄물이 필요하세요?', '何をお探しですか？')}" aria-label="${tx('Search', '검색', '検索')}"><button aria-label="${tx('Search', '검색', '検索')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
 <div class="hchips">${chips}</div></div>
 <div class="bstk" aria-roledescription="carousel">${stack}<div class="bctl"><span class="bno">1 / ${n}</span><button type="button" class="bpv" aria-label="${tx('Previous', '이전', '前へ')}">‹</button><button type="button" class="bnx" aria-label="${tx('Next', '다음', '次へ')}">›</button></div></div></section>
-<nav class="wrap ctiles" aria-label="${tx('Categories', '카테고리', 'カテゴリー')}">${tiles}</nav>
+<nav class="wrap ctiles"${lang === 'ko' ? ' style="--n:12"' : ''} aria-label="${tx('Categories', '카테고리', 'カテゴリー')}">${tiles}</nav>
 <script>(function(){var r=document.querySelector('.bstk');if(!r)return;var c=[].slice.call(r.querySelectorAll('.bc')),n=c.length,i=0,t;function go(k){i=(k+n)%n;c.forEach(function(e,j){var p=(j-i+n)%n;e.setAttribute('data-p',p);e.tabIndex=p?-1:0});r.querySelector('.bno').textContent=(i+1)+' / '+n}function auto(){clearInterval(t);t=setInterval(function(){go(i+1)},5000)}r.querySelector('.bpv').onclick=function(){go(i-1);auto()};r.querySelector('.bnx').onclick=function(){go(i+1);auto()};r.onmouseenter=function(){clearInterval(t)};r.onmouseleave=auto;auto()})();</script>`;
 }
