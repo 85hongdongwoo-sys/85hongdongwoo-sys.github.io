@@ -33,6 +33,7 @@ TOOLS = {
     'moneyapps': ('/life/money-apps.html', '돈 버는 앱 추천·앱테크 계산기', '걷기·설문·퀴즈 앱 11개 비교, 한 달 수익 계산'),
     'janggi':    ('/life/janggi.html', '홍장기 · 장기 게임', '컴퓨터 4단계·둘이 두기, 장군·멍군 음성'),
     'notepad':   ('/life/online-notepad.html', '온라인 메모장', '자동저장·여러 메모·찾기바꾸기, 무료'),
+    'insta':     ('/life/insta-follow.html', '인스타 맞팔 확인', '언팔한 사람·맞팔 안 한 사람 찾기, 로그인 없이'),
     'auction':   ('/life/auction-1st.html', '1회 유찰 경매 물건 (아파트·오피스텔)', '서울·경기·인천 안전도 등급·예상 낙찰가·수익'),
 }
 
@@ -73,9 +74,10 @@ TARGETS = {
     'drive/parking.html':          ['measure'],
     'calendar/baby-age.html':      ['naming'],
     'life/birth-checklist.html':   ['naming'],
-    'test/love-style.html':        ['kakao'],
-    'test/attachment.html':        ['kakao'],
-    'test/conflict.html':          ['kakao'],
+    'test/love-style.html':        ['kakao', 'insta'],
+    'test/attachment.html':        ['kakao', 'insta'],
+    'test/conflict.html':          ['kakao', 'insta'],
+    'life/kakao-chat-analysis.html':['insta'],
     'life/omok.html':              ['janggi'],
     'life/chess.html':             ['janggi'],
     'life/chess-clock.html':       ['janggi'],
