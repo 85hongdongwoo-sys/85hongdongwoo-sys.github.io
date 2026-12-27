@@ -382,6 +382,12 @@ if os.path.exists(sp):
     for u in ['/design/screen-light.html', '/life/insta-follow.html', '/life/auction-1st.html', '/life/apt-price.html', '/ipsi/g/fsm.html'] + ['/ipsi/g/fsm/g%d-%d.html' % (g, r) for g in (1, 2, 3) for r in (1, 2, 3)]:
         if os.path.exists(os.path.join(root, u.lstrip('/'))) and '<loc>%s%s</loc>' % (B, u) not in sm:
             sm = sm.replace('</urlset>', '<url><loc>%s%s</loc><lastmod>2026-12-26</lastmod></url>\n</urlset>' % (B, u), 1)
+    for u in ['/life/baby-name-rank.html', '/life/kakao-chat-analysis.html', '/life/insta-follow.html']:   # 2026-12-27 새 페이지·제목 바꾼 페이지
+        if os.path.exists(os.path.join(root, u.lstrip('/'))):
+            if '<loc>%s%s</loc>' % (B, u) not in sm:
+                sm = sm.replace('</urlset>', '<url><loc>%s%s</loc><lastmod>2026-12-27</lastmod></url>\n</urlset>' % (B, u), 1)
+            else:
+                sm = re.sub(r'(<loc>%s</loc>\s*<lastmod>)[^<]*' % re.escape(B + u), r'\g<1>2026-12-27', sm, count=1)
     open(sp, 'w', encoding='utf-8').write(sm)
     print('sitemap urls', n0, '->', sm.count('<url>'))
 print('haeseol pages', withhs, '| noindex 기출', len(noidx), '| 출처 칸', nsrc, '| 하단 링크', nfoot)

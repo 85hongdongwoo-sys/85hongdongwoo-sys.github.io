@@ -99,7 +99,8 @@ def auto_rows(cat, tools):
     rows = []
     for f in cat['filters']:
         us = [t['u'] for t in tools if t['c'] == f]
-        us.sort(key=lambda u: (0 if u in APPS else 1, u))
+        pin = cat.get('pin', {}).get(f, [])
+        us.sort(key=lambda u: (0 if u in APPS else 1 if u in pin else 2, pin.index(u) if u in pin else 0, u))
         if us:
             rows.append((f, [(None, us[:10])]))
     return rows

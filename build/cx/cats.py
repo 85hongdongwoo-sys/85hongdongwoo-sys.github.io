@@ -107,6 +107,8 @@ LIVING = {
                  '/calendar/alarm-clock.html': '시계', '/calendar/big-clock.html': '시계', '/calendar/multi-timer.html': '시계', '/calendar/interval-timer.html': '시계'},
     'exclude': GAMES + CARTRIP,
     'filters': ['날짜', '달력', '직장', '생활', '건강', '법률', '시계'],
+    # 분류 줄에서 앞쪽에 세울 도구 (2026-12-27: 카톡 대화 분석·인스타 맞팔 확인·아기 이름 순위가 '생활' 줄 10칸 안에 보이게)
+    'pin': {'생활': ['/life/kakao-chat-analysis.html', '/life/insta-follow.html', '/life/baby-name-rank.html']},
     'bundles': [('설 준비', ['/life/charye.html', '/life/holiday-greetings.html', '/life/envelope.html', '/calendar/dday.html']),
                 ('2027 휴가 짜기', ['/calendar/holidays.html', '/calendar/vacation-planner.html', '/calendar/print.html']),
                 ('건강 챙기기', ['/medical/health-checkup.html', '/medical/vaccination.html', '/medical/medication-schedule.html', '/medical/appointment-ics.html']),

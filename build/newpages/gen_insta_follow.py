@@ -8,6 +8,9 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hwp'))
 import gen_hwp_tools as G
+G.DATE = '2026-12-27'
+sys.path.insert(0, os.path.join(HERE, 'seo'))
+import insta_body as SEO
 
 IG_CSS = """<style>
 .ig{--p:#6E56D8;--p2:#4F6FE0;--pd:#4B36A8;--ps:#F1EDFD;--pl:#DDD5FA;--tl:#1F9E95;--tld:#137A72;--tls:#E4F6F3;--cr:#E0607E;--crd:#B83A5A;--crs:#FDEBEF;--sk:#3D8FE0;--skd:#2B6FB8;--sks:#E8F2FD;--ink:#1E2340;--sub:#596081;--line:#E2E5F3;--bg:#F6F7FD;--ig:linear-gradient(45deg,#DD2A7B,#8134AF 55%,#515BD4);
@@ -34,7 +37,7 @@ IG_CSS = """<style>
 .ig-badge em:after{content:"";width:8px;height:8px;border:1.6px solid #fff;border-radius:50%}
 .ig-drop h3{margin:0 0 6px;font-size:18px;line-height:1.4;word-break:keep-all}
 .ig-drop p{margin:0 0 14px;font-size:13.5px;color:var(--sub);line-height:1.55;word-break:keep-all}
-.ig-up{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:340px;min-height:56px;border:0;border-radius:16px;background:linear-gradient(120deg,#7A63DC,#5C78E2);color:#fff!important;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(92,90,220,.25)}
+.ig-up{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:340px;min-height:50px;border:0;border-radius:14px;background:linear-gradient(120deg,#8E7BEA,#6C8BEA);color:#fff!important;font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 6px 16px rgba(110,100,230,.22)}
 .ig-up:active{transform:translateY(1px)}
 .ig-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .ig-sub{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -129,6 +132,8 @@ IG_CSS = """<style>
 .ig-prev img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20px rgba(60,60,150,.18);background:#fff}
 .ig-shc{flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:8px}
 .ig-shc .ig-seg{background:#fff;margin:0}
+.ig-pl{margin:0 0 10px}.ig-pl button{flex:1}
+.ig-nums .w.s{color:var(--sub);background:var(--bg)}.ig-nums .w.s b{color:var(--ink)}
 .ig-save{border:1px solid #CFC5F6;border-radius:12px;background:#fff;color:var(--pd)!important;padding:9px 14px;font-size:14.5px;cursor:pointer;font-weight:500}
 .ig-shc small{font-size:12px;color:var(--sub);line-height:1.5}
 .ig-foot{font-size:12px;color:var(--sub);padding:9px 14px 11px;line-height:1.55;border-top:1px solid var(--line);background:#FBFBFE}
@@ -145,7 +150,7 @@ IG_CSS = """<style>
  .ig-nums b{font-size:22px}
  .ig-prev{width:170px}
 }
-@media(max-width:380px){.ig-steps li{font-size:12.5px;gap:5px}.ig-steps i{width:22px;height:22px}.ig-kpi{grid-template-columns:100px minmax(0,1fr)}.ig-nums b{font-size:17px}}
+@media(max-width:380px){.ig-steps li{font-size:12.5px;gap:5px}.ig-steps i{width:22px;height:22px}.ig-steps li,.ig-steps li.ok,.ig-steps li.on{font-weight:400}.ig-kpi{grid-template-columns:100px minmax(0,1fr)}.ig-nums b{font-size:17px}}
 </style>"""
 
 ICON_UP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>'
@@ -186,6 +191,7 @@ IG_HTML = IG_CSS + """
 
    <div id="igRes" hidden>
     <div class="ig-top"><h3 id="igTitle">맞팔 결과</h3><button type="button" class="ig-sbtn" id="igAgain">다른 파일 올리기</button></div>
+    <div class="ig-seg ig-pl" id="igPl" hidden><button type="button" data-p="ig" aria-pressed="true">인스타그램</button><button type="button" data-p="th" aria-pressed="false">스레드</button></div>
     <div class="ig-kpi">
      <div class="ig-ring" id="igRing"></div>
      <div class="ig-nums" id="igNums"></div>
@@ -223,19 +229,24 @@ IG_JS = r"""
 var $=function(i){return document.getElementById(i)};
 var R=$('ig');if(!R)return;
 var KEY='hl_igfollow_v1',MAXH=6;
-var S,cur={tab:'nf',seg:'un',sort:'new',q:'',lim:50},res=null,prev=null,hist=[],demo=false,ratio='story',got={};
+var S,cur={tab:'nf',seg:'un',sort:'new',q:'',lim:50},res=null,prev=null,hist=[],demo=false,ratio='story',got={},DATA,PL='ig',lastPl='ig';
 var COLS=['#6E56D8','#1F9E95','#E0607E','#3D8FE0','#8E6BE0','#2A9BB8','#C8577E','#5A7BE0'];
-function blank(){return {fr:{},fg:{},pd:{},date:0}}
-S=blank();
+function blank(){return {fr:{},fg:{},pd:{},date:0,dead:{fr:0,fg:0}}}
+function reset(){DATA={ig:blank(),th:blank()};PL='ig';S=DATA.ig}
+reset();
+function keyOf(){return KEY+(PL==='th'?'_th':'')}
+function prof(u){return PL==='th'?'https://www.threads.com/@'+encodeURIComponent(u):'https://www.instagram.com/'+encodeURIComponent(u)+'/'}
 function esc(s){return String(s==null?'':s).replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
 function pad(n){return (n<10?'0':'')+n}
 function day(ts){if(!ts)return '';var d=new Date(ts*1000);return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())}
 function num(n){return Number(n||0).toLocaleString('ko-KR')}
 function norm(u){return String(u||'').trim().replace(/^@/,'').replace(/\/+$/,'').toLowerCase()}
-function fromHref(h){var m=String(h||'').match(/instagram\.com\/(?:_u\/)?([A-Za-z0-9._]{1,30})(?:[\/?#]|$)/);return m&&!/^(accounts|explore|p|reel|reels|stories|direct)$/i.test(m[1])?m[1]:''}
+function fromHref(h){var m=String(h||'').match(/(?:instagram\.com|threads\.(?:net|com))\/(?:_u\/)?@?([A-Za-z0-9._]{1,30})(?:[\/?#]|$)/);return m&&!/^(accounts|explore|p|reel|reels|stories|direct)$/i.test(m[1])?m[1]:''}
 function okId(u){return /^[a-z0-9._]{1,30}$/.test(u)}
 function add(map,u,ts){u=norm(u);if(!okId(u))return 0;var t=+ts||0;if(!(u in map))map[u]=t;else if(t&&(!map[u]||t<map[u]))map[u]=t;return 1}
-function kindOf(name){var n=String(name).toLowerCase().split('/').pop();
+function kindOf(name){var pa=String(name).toLowerCase(),n=pa.split('/').pop();
+ /* 스레드: Meta 내보내기의 threads/ 폴더 (your_instagram_activity/threads/followers.json·following.json) */
+ if(/(^|\/)threads\//.test(pa)){if(/^followers(_\d+)?\.(json|html?)$/.test(n))return 'tfr';if(/^following(_\d+)?\.(json|html?)$/.test(n))return 'tfg';return ''}
  if(/^followers(_\d+)?\.(json|html?)$/.test(n))return 'fr';
  if(/^following(_\d+)?\.(json|html?)$/.test(n))return 'fg';
  if(/^pending_follow_requests\.(json|html?)$/.test(n))return 'pd';
@@ -243,14 +254,16 @@ function kindOf(name){var n=String(name).toLowerCase().split('/').pop();
 /* ── JSON: followers_1.json(배열) / following.json({relationships_following:[…]}) / 새 형식(title=아이디, href=/_u/아이디) ── */
 function parseJSON(txt,name){
  var j;try{j=JSON.parse(txt)}catch(e){return 0}
- var k=kindOf(name),arr=null;
+ var k=kindOf(name),arr=null,pl='ig';if(k.charAt(0)==='t'){pl='th';k=k.slice(1)}
  if(Array.isArray(j)){arr=j;k=k||'fr'}
- else if(j&&typeof j==='object'){var ks=Object.keys(j);for(var i=0;i<ks.length;i++){var key=ks[i];if(!Array.isArray(j[key]))continue;
-  var kk=/following/.test(key)?'fg':/follow_requests_sent|pending/.test(key)?'pd':/followers/.test(key)?'fr':'';if(kk){arr=j[key];k=k||kk;break}}}
+ else if(j&&typeof j==='object'){var ks=Object.keys(j);for(var i=0;i<ks.length;i++){var key=ks[i];if(!Array.isArray(j[key])||/unfollowed|blocked|hide|restrict|close_friend/.test(key))continue;
+  var kk=/following/.test(key)?'fg':/follow_requests_sent|pending/.test(key)?'pd':/followers/.test(key)?'fr':'';if(kk){arr=j[key];k=k||kk;if(/text_post_app/.test(key))pl='th';break}}}
  if(!arr||!k)return 0;
- var n=0;arr.forEach(function(it){if(!it||typeof it!=='object')return;var s=(it.string_list_data||[])[0]||{};
-  var u=s.value||fromHref(s.href)||it.title||it.value||fromHref(it.href);n+=add(S[k],u,s.timestamp||it.timestamp)});
- if(n)got[k]=(got[k]||0)+1;return n;
+ var T=DATA[pl],n=0;arr.forEach(function(it){if(!it||typeof it!=='object')return;var s=(it.string_list_data||[])[0]||{};
+  var u=s.value||fromHref(s.href)||it.title||it.value||fromHref(it.href);
+  if(!u){if(k!=='pd')T.dead[k]++;return}  /* 아이디 없이 남은 빈 항목 = 탈퇴·비활성 계정으로 추정 */
+  n+=add(T[k],u,s.timestamp||it.timestamp)});
+ lastPl=pl;if(n)got[pl+k]=(got[pl+k]||0)+1;return n;
 }
 /* ── HTML 형식 내보내기 ── */
 var MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
@@ -261,13 +274,13 @@ function pdate(s){s=String(s||'');var m=s.match(/\b([A-Za-z]{3})[a-z]*\.?\s+(\d{
  else return 0;
  if(y<2010||mo<1||mo>12)return 0;return Math.floor(new Date(y,mo-1,d,12).getTime()/1000)}
 function parseHTML(txt,name){
- var k=kindOf(name);if(!k)return 0;
+ var k=kindOf(name),pl='ig';if(!k)return 0;if(k.charAt(0)==='t'){pl='th';k=k.slice(1)}
  var doc;try{doc=new DOMParser().parseFromString(txt,'text/html')}catch(e){return 0}
- var n=0;doc.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){
+ var n=0;doc.querySelectorAll('a[href*="instagram.com"],a[href*="threads.net"],a[href*="threads.com"]').forEach(function(a){
   var u=fromHref(a.getAttribute('href'));if(!u)return;
   var box=a.closest('._a6-g,.pam')||(a.parentNode&&a.parentNode.parentNode)||a.parentNode;var tx=box?box.textContent.replace(a.textContent,''):'';
-  n+=add(S[k],u,pdate(tx))});
- if(n)got[k]=(got[k]||0)+1;return n;
+  n+=add(DATA[pl][k],u,pdate(tx))});
+ lastPl=pl;if(n)got[pl+k]=(got[pl+k]||0)+1;return n;
 }
 function parseAny(txt,name){return /\.html?$/i.test(name)?parseHTML(txt,name):parseJSON(txt,name)}
 /* ── ZIP (JSZip 은 이때만 불러옴) ── */
@@ -279,7 +292,7 @@ function loadZip(){if(window.JSZip)return Promise.resolve(window.JSZip);if(zipP)
  return zipP}
 function readZip(f){return loadZip().then(function(JZ){return JZ.loadAsync(f)}).then(function(z){var jobs=[];
  z.forEach(function(path,e){if(e.dir||!kindOf(path))return;if(/(^|\/)__MACOSX\//.test(path))return;
-  jobs.push(e.async('string').then(function(t){var n=parseAny(t,path);if(n&&e.date){var ts=Math.floor(e.date.getTime()/1000);if(ts>S.date)S.date=ts}}))});
+  jobs.push(e.async('string').then(function(t){var n=parseAny(t,path);if(n&&e.date){var ts=Math.floor(e.date.getTime()/1000),T=DATA[lastPl];if(ts>T.date)T.date=ts}}))});
  return Promise.all(jobs)})}
 function msg(t,info){var m=$('igMsg');m.innerHTML=t||'';m.className='ig-msg'+(t?' on':'')+(info?' info':'')}
 function loading(on){$('igLoad').classList.toggle('on',!!on)}
@@ -287,15 +300,18 @@ function handle(list){
  var files=[].slice.call(list||[]);if(!files.length)return;msg('');loading(true);demo=false;
  var jobs=files.map(function(f){var nm=f.name||'';
   if(/\.zip$/i.test(nm)||/zip/.test(f.type))return readZip(f).catch(function(e){throw e&&e.message==='zip'?'zipload':'zip'});
-  if(/\.(json|html?)$/i.test(nm))return f.text().then(function(t){var n=parseAny(t,nm);if(n&&f.lastModified){var ts=Math.floor(f.lastModified/1000);if(ts>S.date)S.date=ts}if(!n)got.bad=(got.bad||[]).concat(nm)});
+  if(/\.(json|html?)$/i.test(nm))return f.text().then(function(t){var n=parseAny(t,nm);if(n&&f.lastModified){var ts=Math.floor(f.lastModified/1000),T=DATA[lastPl];if(ts>T.date)T.date=ts}if(!n)got.bad=(got.bad||[]).concat(nm)});
   got.bad=(got.bad||[]).concat(nm);return Promise.resolve()});
  Promise.all(jobs).then(done,function(e){loading(false);
   msg(e==='zipload'?'ZIP을 여는 도구를 불러오지 못했어요. 인터넷 연결을 확인하거나, 압축을 풀고 <b>followers_1.json</b>·<b>following.json</b>을 올려 주세요.':'ZIP 파일을 열지 못했어요. 인스타에서 받은 원래 ZIP인지 확인해 주세요. 나뉘어 온 ZIP은 모두 같이 고르면 돼요.')});
 }
-function haveBox(){var h=$('igHave'),a=Object.keys(S.fr).length,b=Object.keys(S.fg).length;h.hidden=!(a||b);
- h.innerHTML='<span class="'+(a?'y':'')+'">'+(a?'✓ 팔로워 '+num(a)+'명':'팔로워 파일 없음')+'</span><span class="'+(b?'y':'')+'">'+(b?'✓ 팔로잉 '+num(b)+'명':'팔로잉 파일 없음')+'</span>'}
+function haveBox(){var h=$('igHave'),I=DATA.ig,T=DATA.th,a=Object.keys(I.fr).length,b=Object.keys(I.fg).length,c=Object.keys(T.fr).length,d=Object.keys(T.fg).length;h.hidden=!(a||b||c||d);
+ h.innerHTML=(a||b||!(c||d)?'<span class="'+(a?'y':'')+'">'+(a?'✓ 팔로워 '+num(a)+'명':'팔로워 파일 없음')+'</span><span class="'+(b?'y':'')+'">'+(b?'✓ 팔로잉 '+num(b)+'명':'팔로잉 파일 없음')+'</span>':'')+
+  (c||d?'<span class="'+(c&&d?'y':'')+'">'+'스레드 '+(c?'팔로워 '+num(c):'팔로워 없음')+' · '+(d?'팔로잉 '+num(d):'팔로잉 없음')+'</span>':'')}
+function both(T){return Object.keys(T.fr).length&&Object.keys(T.fg).length}
 function done(){
  loading(false);haveBox();
+ PL=both(DATA.ig)||!both(DATA.th)?'ig':'th';S=DATA[PL];
  var a=Object.keys(S.fr).length,b=Object.keys(S.fg).length;
  if(!a&&!b){msg('팔로워·팔로잉 목록을 찾지 못했어요. 내보낼 때 <b>팔로워 및 팔로잉</b>을 골랐는지 확인해 주세요. (안에 <b>connections/followers_and_following</b> 폴더가 있어야 해요)'+(got.bad?'<br>읽지 못한 파일: '+esc(got.bad.slice(0,3).join(', ')):''));got={};return}
  if(!a||!b){msg((a?'팔로워':'팔로잉')+' 목록은 읽었어요. <b>'+(a?'following.json':'followers_1.json')+'</b>도 올려 주세요. (같이 골라도 돼요)',true);return}
@@ -311,11 +327,12 @@ function compute(){
  res={nf:nf,fan:fan,mu:mu,pd:Object.keys(S.pd).filter(function(u){return !(u in fg)}),nfr:Object.keys(fr).length,nfg:Object.keys(fg).length};
  res.rate=res.nfg?Math.round(mu.length/res.nfg*1000)/10:0;
 }
-function loadHist(){try{var h=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(h)?h:[]}catch(e){return []}}
-function saveHist(h){for(var i=0;i<MAXH;i++){try{localStorage.setItem(KEY,JSON.stringify(h));return true}catch(e){if(h.length<=1)break;h=h.slice(1)}}try{localStorage.removeItem(KEY)}catch(e){}return false}
+function loadHist(){try{var h=JSON.parse(localStorage.getItem(keyOf())||'[]');return Array.isArray(h)?h:[]}catch(e){return []}}
+function saveHist(h){for(var i=0;i<MAXH;i++){try{localStorage.setItem(keyOf(),JSON.stringify(h));return true}catch(e){if(h.length<=1)break;h=h.slice(1)}}try{localStorage.removeItem(keyOf())}catch(e){}return false}
 function sameSnap(a,b){return a.fr.length===b.fr.length&&a.fg.length===b.fg.length&&Math.abs(a.d-b.d)<86400*2&&a.fr.slice(0,40).join()===b.fr.slice(0,40).join()}
 function snapshot(){
- var me={d:S.date,fr:Object.keys(S.fr).sort(),fg:Object.keys(S.fg).sort()};
+ var fr=Object.keys(S.fr).sort(),fg=Object.keys(S.fg).sort();
+ var me={d:S.date,fr:fr,fg:fg,ft:fr.map(function(u){return S.fr[u]||0}),gt:fg.map(function(u){return S.fg[u]||0})};
  hist=loadHist();prev=null;
  var dup=-1;hist.forEach(function(h,i){if(sameSnap(h,me))dup=i});
  var older=hist.filter(function(h,i){return i!==dup&&h.d<me.d-3600}).sort(function(x,y){return x.d-y.d});
@@ -329,7 +346,15 @@ function diffCalc(){
  var un=[],gone=[],nw=[];
  prev.fr.forEach(function(u){if(u in S.fr)return;if(pg[u]&&!(u in S.fg))gone.push(u);else un.push(u)});
  Object.keys(S.fr).forEach(function(u){if(!pf[u])nw.push(u)});
- res.diff={un:un,nw:nw,gone:gone,d:prev.d,days:Math.max(0,Math.round((S.date-prev.d)/86400)),pfr:prev.fr.length};
+ /* 아이디 변경 추정: 팔로우한 시각(초)이 똑같은데 아이디만 다른 계정 — 한 쌍만 딱 맞을 때만 묶음 */
+ var ren=[],seenO={},seenN={};
+ function match(oldIds,oldTs,curMap,isOld){var O={},N={};oldIds.forEach(function(u,i){var t=oldTs&&oldTs[i];if(t&&!(u in curMap))(O[t]=O[t]||[]).push(u)});
+  Object.keys(curMap).forEach(function(u){var t=curMap[u];if(t&&!isOld[u])(N[t]=N[t]||[]).push(u)});
+  Object.keys(O).forEach(function(t){if(O[t].length===1&&N[t]&&N[t].length===1&&!seenO[O[t][0]]&&!seenN[N[t][0]]){seenO[O[t][0]]=1;seenN[N[t][0]]=1;ren.push({o:O[t][0],n:N[t][0],t:+t})}})}
+ if(prev.ft){match(prev.fr,prev.ft,S.fr,pf);match(prev.fg,prev.gt,S.fg,pg)}
+ var drop=function(a,m){return a.filter(function(u){return !m[u]})};
+ res.diff={un:drop(un,seenO),nw:drop(nw,seenN),gone:drop(gone,seenO),ren:ren,d:prev.d,days:Math.max(0,Math.round((S.date-prev.d)/86400)),pfr:prev.fr.length};
+ res.renOld={};ren.forEach(function(r){res.renOld[r.n]=r.o});
 }
 /* ── 그리기 ── */
 function setSteps(n){[].forEach.call($('igSteps').children,function(li){var k=+li.dataset.n;li.className=n===3?(k<3?'ok':'on'):(k<3?'on':'');li.querySelector('i').textContent=n===3&&k<3?'✓':k})}
@@ -339,10 +364,12 @@ var TABS=[['nf','맞팔 안 한 사람'],['fan','나만 팔로우받음'],['mu',
 var DESC={nf:'내가 팔로우하는데 <b>나를 팔로우하지 않는</b> 계정이에요. 연예인·브랜드 계정도 여기 들어가요.',fan:'나를 팔로우하지만 <b>내가 팔로우하지 않는</b> 계정(팬)이에요.',mu:'서로 팔로우하는 <b>맞팔</b> 계정이에요.',pd:'내가 팔로우 요청을 보냈지만 아직 <b>수락하지 않은 비공개 계정</b>이에요.'};
 function show(){
  $('igStart').hidden=true;$('igRes').hidden=false;setSteps(3);
- $('igTitle').innerHTML='맞팔 결과'+(demo?'<span class="ig-demo">예시</span>':'')+'<small>'+(S.date?day(S.date)+' 파일 기준':'')+(res.diff?' · 지난번 '+day(res.diff.d)+'과 비교':'')+'</small>';
+ var pl=$('igPl');pl.hidden=!(both(DATA.ig)&&both(DATA.th));[].forEach.call(pl.children,function(b){b.setAttribute('aria-pressed',b.dataset.p===PL)});
+ $('igTitle').innerHTML=(PL==='th'?'스레드 ':'')+'맞팔 결과'+(demo?'<span class="ig-demo">예시</span>':'')+'<small>'+(S.date?day(S.date)+' 파일 기준':'')+(res.diff?' · 지난번 '+day(res.diff.d)+'과 비교':'')+'</small>';
  $('igRing').innerHTML=ring(res.rate);
- var w='';if(res.diff){var d=res.diff;w='<div class="w">지난번('+day(d.d)+', '+d.days+'일 전)보다 <b>언팔 '+num(d.un.length)+'명</b> · 새 팔로워 '+num(d.nw.length)+'명'+(d.gone.length?' · 사라진 계정 '+num(d.gone.length):'')+'</div>'}
+ var w='';if(res.diff){var d=res.diff;w='<div class="w">지난번('+day(d.d)+', '+d.days+'일 전)보다 <b>언팔 '+num(d.un.length)+'명</b> · 새 팔로워 '+num(d.nw.length)+'명'+(d.gone.length?' · 사라진 계정 '+num(d.gone.length):'')+(d.ren.length?' · 아이디 바뀜(추정) '+num(d.ren.length):'')+'</div>'}
  else w='<div class="w">맞팔률 = 맞팔 ÷ 팔로잉. 다음에 새 파일을 올리면 그사이 <b>언팔한 사람</b>을 찾아 드려요.</div>';
+ var dd=S.dead.fr+S.dead.fg;if(dd)w+='<div class="w s">아이디 없이 남은 빈 항목 <b>'+num(dd)+'개</b>는 뺐어요 — 탈퇴·비활성화된 계정으로 추정돼요.</div>';
  $('igNums').innerHTML='<div><small>팔로워</small><b>'+num(res.nfr)+'</b></div><div><small>팔로잉</small><b>'+num(res.nfg)+'</b></div><div><small>맞팔</small><b>'+num(res.mu.length)+'</b></div>'+w;
  if(cur.tab==='pd'&&!res.pd.length)cur.tab='nf';
  drawTabs();drawList();drawCard();
@@ -353,10 +380,10 @@ function drawTabs(){
  $('igTabs').innerHTML=TABS.filter(function(t){return t[0]!=='pd'||res.pd.length}).map(function(t){var c=cnt(t[0]);return '<button type="button" role="tab" data-t="'+t[0]+'" aria-pressed="'+(cur.tab===t[0])+'">'+t[1]+(c!==''?'<em>'+num(c)+'</em>':'')+'</button>'}).join('');
  [].forEach.call($('igTabs').children,function(b){b.onclick=function(){cur.tab=b.dataset.t;cur.lim=50;drawTabs();drawList()}});
 }
-function tsOf(u,t){if(t==='fan'||t==='nw')return S.fr[u]||0;if(t==='pd')return S.pd[u]||0;return S.fg[u]||S.fr[u]||0}
+function tsOf(u,t){if(t==='ren')return S.fr[u]||S.fg[u]||0;if(t==='fan'||t==='nw')return S.fr[u]||0;if(t==='pd')return S.pd[u]||0;return S.fg[u]||S.fr[u]||0}
 function rows(){
  var t=cur.tab,a;
- if(t==='diff'){if(!res.diff)return null;a=res.diff[cur.seg].slice();t=cur.seg}else a=res[t].slice();
+ if(t==='diff'){if(!res.diff)return null;a=cur.seg==='ren'?res.diff.ren.map(function(r){return r.n}):res.diff[cur.seg].slice();t=cur.seg}else a=res[t].slice();
  var q=norm(cur.q);if(q)a=a.filter(function(u){return u.indexOf(q)>=0});
  var s=cur.sort;a.sort(function(x,y){if(s==='abc')return x.localeCompare(y);var d=tsOf(y,t)-tsOf(x,t);return (s==='old'?-d:d)||x.localeCompare(y)});
  return {t:t,a:a};
@@ -369,12 +396,13 @@ function meta(u,t){
  if(t==='pd')return '<span class="ig-tag p">요청 대기</span>'+(S.pd[u]?day(S.pd[u])+' 보냄':'');
  if(t==='un')return '<span class="ig-tag c">언팔</span>'+(u in S.fg?'나는 아직 팔로우 중':'지난번엔 나를 팔로우');
  if(t==='nw')return '<span class="ig-tag t">새 팔로워</span>'+(S.fr[u]?day(S.fr[u]):'')+(u in S.fg?' · 맞팔':'');
- if(t==='gone')return '<span class="ig-tag s">사라짐</span>계정 삭제·비활성화·차단·이름 변경일 수 있어요';
+ if(t==='gone')return '<span class="ig-tag s">사라짐</span>탈퇴·비활성화·차단 중 하나로 추정';
+ if(t==='ren')return '<span class="ig-tag p">아이디 바뀜 추정</span>예전 @'+esc(res.renOld[u]||'')+' · 팔로우 시각이 같아요';
  return '';
 }
 function drawSeg(){
  var g=$('igSeg'),d=res.diff;g.hidden=!(cur.tab==='diff'&&d);if(g.hidden)return;
- var it=[['un','그사이 언팔',d.un.length],['nw','새 팔로워',d.nw.length],['gone','사라진 계정',d.gone.length]];
+ var it=[['un','그사이 언팔',d.un.length],['nw','새 팔로워',d.nw.length],['gone','사라진 계정',d.gone.length]];if(d.ren.length)it.push(['ren','아이디 바뀜(추정)',d.ren.length]);
  g.innerHTML=it.map(function(x){return '<button type="button" data-s="'+x[0]+'" aria-pressed="'+(cur.seg===x[0])+'">'+x[1]+' '+num(x[2])+'</button>'}).join('');
  [].forEach.call(g.children,function(b){b.onclick=function(){cur.seg=b.dataset.s;cur.lim=50;drawList()}});
 }
@@ -388,12 +416,13 @@ function trend(){
  el.innerHTML='<div class="ig-trend"><p>올린 파일별 팔로워 수 (이 기기에 저장된 최근 '+pts.length+'번)</p>'+s+'</svg></div>';
 }
 function drawList(){
- var t=cur.tab;$('igDesc').innerHTML=t==='diff'?(res.diff?'지난번 파일('+day(res.diff.d)+')과 이번 파일을 비교했어요. <b>사라진 계정</b>은 맞팔이었다가 두 목록에서 모두 빠진 계정이라 계정 삭제·비활성화·차단·이름 변경 중 무엇인지는 알 수 없어요.':''):DESC[t];
+ var t=cur.tab;$('igDesc').innerHTML=t==='diff'?(res.diff?'지난번 파일('+day(res.diff.d)+')과 이번 파일을 비교했어요. <b>사라진 계정</b>은 맞팔이었다가 두 목록에서 모두 빠진 계정이에요. 팔로우 시각이 똑같은 새 아이디가 있으면 <b>아이디 바뀜(추정)</b>으로 따로 묶었어요.':''):DESC[t];
  drawSeg();trend();
  var r=rows(),L=$('igList');
  if(!r){L.innerHTML='<div class="ig-empty"><b>처음 올린 파일이에요.</b><br>이번 결과(아이디 목록·날짜)를 이 기기에 저장해 두었어요.<br>다음에 새로 받은 파일을 올리면 그사이 <b>언팔한 사람</b>·<b>새 팔로워</b>·<b>사라진 계정</b>이 여기 나와요.<br><small>한 달에 한 번 정도 받아 올리면 좋아요.</small></div>';return}
  if(!r.a.length){L.innerHTML='<div class="ig-empty">'+(cur.q?'검색한 아이디가 없어요.':t==='diff'&&cur.seg==='un'?'그사이 언팔한 사람이 없어요. 🎉':'해당하는 계정이 없어요.')+'</div>';return}
  var h=r.a.slice(0,cur.lim).map(function(u){var href='https://www.instagram.com/'+encodeURIComponent(u)+'/';
+  href=prof(u);
   return '<div class="ig-it">'+av(u)+'<div class="l"><a class="u" href="'+href+'" target="_blank" rel="noopener nofollow">@'+esc(u)+'</a><div class="m">'+meta(u,r.t)+'</div></div><a class="ig-go" href="'+href+'" target="_blank" rel="noopener nofollow">프로필</a></div>'}).join('');
  if(r.a.length>cur.lim)h+='<div style="padding:4px 0 10px"><button type="button" class="ig-sbtn ig-more" id="igMore">더 보기 ('+num(r.a.length-cur.lim)+'명)</button></div>';
  L.innerHTML=h;var m=$('igMore');if(m)m.onclick=function(){cur.lim+=200;drawList()};
@@ -413,28 +442,29 @@ function drawCard(){
  var st=ratio==='story',cx=W/2,y0=st?340:110;
  /* 작은 인스타 포인트 */
  var ig=c.createLinearGradient(cx-150,y0-40,cx-110,y0);ig.addColorStop(0,'#DD2A7B');ig.addColorStop(.6,'#8134AF');ig.addColorStop(1,'#515BD4');
- c.font='500 44px '+F;var lab='인스타 맞팔 리포트',lw=c.measureText(lab).width,bx=cx-(lw+80)/2;
+ c.font='500 44px '+F;var lab=PL==='th'?'스레드 맞팔 리포트':'인스타 맞팔 리포트',lw=c.measureText(lab).width,bx=cx-(lw+80)/2;
  c.fillStyle='rgba(255,255,255,.16)';rr(c,bx-20,y0-58,lw+120,84,42);c.fill();
  c.fillStyle=ig;rr(c,bx,y0-44,56,56,16);c.fill();c.strokeStyle='#fff';c.lineWidth=5;c.beginPath();c.arc(bx+28,y0-16,12,0,7);c.stroke();
  c.fillStyle='#fff';c.textAlign='left';c.textBaseline='middle';c.fillText(lab,bx+76,y0-16);
  c.textAlign='center';c.font='400 36px '+F;c.fillStyle='rgba(255,255,255,.82)';c.fillText((S.date?day(S.date):'')+' 기준',cx,y0+64);
  /* 링 */
- var ry=st?y0+470:y0+330,rad=st?250:190,p=Math.min(100,res.rate)/100;
+ var ry=st?y0+470:y0+300,rad=st?250:160,p=Math.min(100,res.rate)/100;
  c.lineWidth=st?46:36;c.strokeStyle='rgba(255,255,255,.22)';c.beginPath();c.arc(cx,ry,rad,0,Math.PI*2);c.stroke();
  var rg=c.createLinearGradient(cx-rad,ry-rad,cx+rad,ry+rad);rg.addColorStop(0,'#FFFFFF');rg.addColorStop(1,'#A6F0E6');
  c.strokeStyle=rg;c.lineCap='round';c.beginPath();c.arc(cx,ry,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.005,p));c.stroke();c.lineCap='butt';
- c.fillStyle='#fff';c.font='600 '+(st?140:120)+'px '+F;c.fillText(res.rate+'%',cx,ry-6);
- c.font='400 '+(st?44:38)+'px '+F;c.fillStyle='rgba(255,255,255,.88)';c.fillText('맞팔률',cx,ry+(st?100:82));
+ c.fillStyle='#fff';c.font='600 '+(st?140:94)+'px '+F;c.fillText(res.rate+'%',cx,ry-6);
+ c.font='400 '+(st?44:38)+'px '+F;c.fillStyle='rgba(255,255,255,.88)';c.fillText('맞팔률',cx,ry+(st?100:66));
  /* 숫자 3칸 */
- var by=st?ry+rad+130:ry+rad+70,bw=st?290:296,bh=st?200:170,gap=st?30:24,sx=cx-(bw*3+gap*2)/2;
+ var by=st?ry+rad+130:ry+rad+60,bw=st?290:296,bh=st?200:170,gap=st?30:24,sx=cx-(bw*3+gap*2)/2;
  [['팔로워',res.nfr],['팔로잉',res.nfg],['맞팔',res.mu.length]].forEach(function(x,i){var X=sx+i*(bw+gap);c.fillStyle='rgba(255,255,255,.14)';rr(c,X,by,bw,bh,36);c.fill();
   c.fillStyle='rgba(255,255,255,.85)';c.font='400 '+(st?38:34)+'px '+F;c.fillText(x[0],X+bw/2,by+(st?62:52));
   var s=num(x[1]);c.fillStyle='#fff';var fs=st?76:66;c.font='600 '+fs+'px '+F;while(c.measureText(s).width>bw-30&&fs>36){fs-=4;c.font='600 '+fs+'px '+F}c.fillText(s,X+bw/2,by+(st?135:115))});
  /* 언팔 줄 */
- var ly=by+bh+(st?110:68);
+ var ly=by+bh+(st?110:56);
  if(res.diff){var t='이번에 언팔 '+num(res.diff.un.length)+'명 · 새 팔로워 '+num(res.diff.nw.length)+'명';c.font='500 '+(st?46:40)+'px '+F;var tw=c.measureText(t).width;c.fillStyle='rgba(255,255,255,.95)';rr(c,cx-tw/2-44,ly-46,tw+88,92,46);c.fill();c.fillStyle='#4B36A8';c.fillText(t,cx,ly)}
  else{c.font='400 '+(st?40:36)+'px '+F;c.fillStyle='rgba(255,255,255,.9)';c.fillText('맞팔 안 한 사람 '+num(res.nf.length)+'명 · 나만 팔로우받음 '+num(res.fan.length)+'명',cx,ly)}
- c.font='400 '+(st?34:30)+'px '+F;c.fillStyle='rgba(255,255,255,.7)';c.fillText('honglife.co.kr · 인스타 맞팔 확인',cx,H-(st?170:56));
+ c.font='600 '+(st?58:42)+'px '+F;c.fillStyle='#fff';c.fillText('맞팔률 '+res.rate+'% — 너는?',cx,H-(st?250:108));
+ c.font='400 '+(st?32:28)+'px '+F;c.fillStyle='rgba(255,255,255,.85)';c.fillText((PL==='th'?'스레드도 ':'')+'내 맞팔률 확인 → honglife.co.kr/life/insta-follow.html',cx,H-(st?175:52));
  cv.toBlob(function(b){if(!b)return;var img=$('igCardImg');if(img._u)URL.revokeObjectURL(img._u);img._u=URL.createObjectURL(b);img.src=img._u;img.width=W;img.height=H;img._b=b});
 }
 /* ── 예시 (저장 안 함) ── */
@@ -442,12 +472,16 @@ function rnd(s){return function(){s=(s*1103515245+12345)&0x7fffffff;return s/0x7
 function sample(){
  var r=rnd(7),A='minji,seoyeon,jiwoo,hayoon,doyun,siwoo,juwon,yuna,eunwoo,haeun,coffee,daily,travel,photo,studio,cafe,film,run,book,cook'.split(','),B='_kim,.lee,_park,.choi,_jung,.han,_seoul,.busan,_diary,.log,_official,_99,.zip,_x'.split(',');
  var ids=[];while(ids.length<520){var u=A[Math.floor(r()*A.length)]+B[Math.floor(r()*B.length)]+(r()<.6?Math.floor(r()*99):'');if(ids.indexOf(u)<0)ids.push(u)}
- S=blank();got={};var now=Math.floor(Date.now()/1000),t=function(){return now-Math.floor(r()*86400*1500)-86400*40};
+ reset();got={};var now=Math.floor(Date.now()/1000),t=function(){return now-Math.floor(r()*86400*1500)-86400*40};
  ids.slice(0,300).forEach(function(u){S.fr[u]=t()});ids.slice(60,410).forEach(function(u){S.fg[u]=t()});ids.slice(410,416).forEach(function(u){S.pd[u]=t()});
  ids.slice(470,480).forEach(function(u){S.fr[u]=now-86400*Math.floor(r()*30)});
  S.date=now;demo=true;compute();
  var pfr=Object.keys(S.fr).filter(function(u){return ids.indexOf(u)<470}).concat(ids.slice(300,308)).concat(ids.slice(480,483)),pfg=Object.keys(S.fg).concat(ids.slice(480,483));
- prev={d:now-86400*31,fr:pfr,fg:pfg};hist=[{d:now-86400*92,fr:pfr.slice(0,288),fg:[]},{d:now-86400*61,fr:pfr.slice(0,301),fg:[]},prev,{d:now,fr:Object.keys(S.fr),fg:[]}];
+ /* 아이디 바뀐 예시 2명: 지난번 아이디 → 이번 아이디 (팔로우 시각 같음) */
+ ids.slice(490,492).forEach(function(u,i){var ts=now-86400*(400+i*30);S.fr['new_'+u]=ts;S.fg['new_'+u]=ts});S.dead={fr:2,fg:1};compute();
+ pfr=pfr.concat(ids.slice(490,492));pfg=pfg.concat(ids.slice(490,492));
+ var ft=pfr.map(function(u){return S.fr[u]||(ids.indexOf(u)>=490?now-86400*(400+(ids.indexOf(u)-490)*30):0)}),gt=pfg.map(function(u){return S.fg[u]||(ids.indexOf(u)>=490?now-86400*(400+(ids.indexOf(u)-490)*30):0)});
+ prev={d:now-86400*31,fr:pfr,fg:pfg,ft:ft,gt:gt};hist=[{d:now-86400*92,fr:pfr.slice(0,288),fg:[]},{d:now-86400*61,fr:pfr.slice(0,301),fg:[]},prev,{d:now,fr:Object.keys(S.fr),fg:[]}];
  diffCalc();cur.tab='nf';show();
 }
 /* ── 이벤트 ── */
@@ -457,82 +491,47 @@ var dz=$('igDrop');['dragenter','dragover'].forEach(function(e){dz.addEventListe
 dz.addEventListener('drop',function(ev){if(ev.dataTransfer&&ev.dataTransfer.files)handle(ev.dataTransfer.files)});
 $('igSample').onclick=sample;
 $('igCopyUrl').onclick=function(){copyText(location.origin+location.pathname,this,'주소 복사됨')};
-$('igAgain').onclick=function(){S=blank();got={};res=null;prev=null;demo=false;cur.q='';$('igQ').value='';$('igRes').hidden=true;$('igStart').hidden=false;haveBox();msg('');setSteps(1);try{$('igDrop').scrollIntoView({block:'center'})}catch(e){}};
+$('igPl').onclick=function(e){var b=e.target.closest('button');if(!b||b.dataset.p===PL)return;PL=b.dataset.p;S=DATA[PL];cur.tab='nf';cur.seg='un';cur.lim=50;compute();snapshot();show()};
+$('igAgain').onclick=function(){reset();got={};res=null;prev=null;demo=false;cur.q='';$('igQ').value='';$('igRes').hidden=true;$('igStart').hidden=false;haveBox();msg('');setSteps(1);try{$('igDrop').scrollIntoView({block:'center'})}catch(e){}};
 $('igQ').oninput=function(){cur.q=this.value;cur.lim=50;drawList()};
 $('igSort').onchange=function(){cur.sort=this.value;drawList()};
 $('igCopy').onclick=function(){var a=curIds();if(!a.length)return;copyText(a.map(function(u){return '@'+u}).join('\n'),this,a.length+'명 복사됨')};
-$('igCsv').onclick=function(){var r=rows();if(!r||!r.a.length)return;var csv='\ufeff아이디,프로필 링크,날짜\n'+r.a.map(function(u){return u+',https://www.instagram.com/'+u+'/,'+day(tsOf(u,r.t))}).join('\n');dl(new Blob([csv],{type:'text/csv'}),'insta_'+(r.t)+'_'+day(S.date).replace(/\./g,'')+'.csv')};
+$('igCsv').onclick=function(){var r=rows();if(!r||!r.a.length)return;var csv='\ufeff아이디,프로필 링크,날짜\n'+r.a.map(function(u){return u+','+prof(u)+','+day(tsOf(u,r.t))}).join('\n');dl(new Blob([csv],{type:'text/csv'}),(PL==='th'?'threads_':'insta_')+(r.t)+'_'+day(S.date).replace(/\./g,'')+'.csv')};
 [].forEach.call($('igRatio').children,function(b){b.onclick=function(){ratio=b.dataset.r;[].forEach.call($('igRatio').children,function(x){x.setAttribute('aria-pressed',x===b)});drawCard()}});
 $('igSave').onclick=function(){var b=$('igCardImg')._b;if(b)dl(b,'insta_mutual_'+(ratio==='story'?'story':'square')+'.png')};
-$('igForget').onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}toast(this,'지웠어요')};
+$('igForget').onclick=function(){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_th')}catch(e){}toast(this,'지웠어요')};
 if(/Instagram/i.test(navigator.userAgent))$('igApp').hidden=false;
 })();"""
 
 
 def body_rel():
     items = [
-        ('/life/kakao-chat-analysis.html', '카톡 대화 분석기', '단톡방 통계·수다왕, 내 기기 안에서만'),
+        ('/life/kakao-chat-analysis.html', '카톡 대화 분석', '썸 분석·단톡방 순위·2026 결산'),
         ('/design/sns-profile.html', 'SNS 프로필 사진 만들기', '인스타·카톡 프로필 이미지'),
         ('/design/youtube-thumbnail.html', '유튜브 썸네일 만들기', '쇼츠·릴스 표지 디자인'),
     ]
     li = ''.join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (u, t, d) for u, t, d in items)
-    return '<section class="card rel"><h2>관련 생활 도구</h2><ul>' + li + '</ul></section>'
+    return '<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>' + li + '</ul></section>'
 
 
-NAME = '인스타 맞팔 확인 – 언팔한 사람·맞팔 안 한 사람 찾기'
+NAME = '인스타 맞팔 확인·인스타 언팔 확인 – 맞팔 아닌 사람 찾기'
 P = dict(
-    slug='insta-follow', url='/life/insta-follow.html', sec=('생활·행정', '/life/'),
+    slug='insta-follow', url='/life/insta-follow.html', sec=('생활·건강', '/living/'),
     crumb3=' › 인스타 맞팔 확인', nosafe=True, warn='',
     name=NAME,
-    desc='인스타 맞팔 안 한 사람, 나를 언팔한 사람을 비밀번호 없이 확인하세요. 인스타 ‘내 정보 내보내기’ 파일만 올리면 맞팔·팬·맞팔률, 지난번과 비교한 언팔·새 팔로워까지. 파일은 서버로 안 보내요. 무료.',
+    desc='인스타 맞팔 아닌 사람, 나를 언팔한 사람을 비밀번호 없이 확인하는 인스타 언팔 확인 사이트. 내 정보 파일만 올리면 맞팔률·언팔·새 팔로워·아이디 바뀐 계정까지. 아이폰·갤럭시·PC, 쓰레드 언팔 확인도 무료.',
     h1='인스타 <b>맞팔 확인</b>',
-    lead='인스타에서 받은 팔로워 파일을 올리면 맞팔 안 한 사람, 나만 팔로우받는 사람, 그사이 언팔한 사람이 바로 나와요. 비밀번호·로그인·앱 설치 없이, 인스타 앱 안 브라우저에서도 돼요.',
-    tool=(IG_HTML, '<script>' + IG_JS + '</script>'),
-    body=[
-        ('인스타 맞팔 확인 방법 (3단계)',
-         '<ol><li><b>파일 받기</b> — 인스타 앱 <b>계정 센터 → 내 정보 및 권한 → 내 정보 내보내기</b>에서 ‘팔로워 및 팔로잉’만 골라 <b>기기로 내보내기</b>해요. 기간은 <b>전체 기간</b>, 형식은 <b>JSON</b>을 추천해요.</li>'
-         '<li><b>올리기</b> — 인스타가 만들어 준 ZIP 파일을 위의 <b>파일 올리기</b>로 그대로 골라요. 압축을 풀었다면 <code>followers_1.json</code>과 <code>following.json</code> 두 개를 같이 고르면 돼요.</li>'
-         '<li><b>확인</b> — 팔로워·팔로잉·맞팔 수와 맞팔률이 나오고, 탭을 눌러 <b>맞팔 안 한 사람</b>·<b>나만 팔로우받는 사람</b>·<b>맞팔</b> 명단을 볼 수 있어요. 아이디를 누르면 인스타 프로필이 새 탭으로 열려요.</li></ol>'),
-        ('인스타 언팔 확인 — 누가 나를 언팔했는지 보는 법',
-         '<p>인스타그램은 누가 나를 언팔했는지 알려 주지 않아요. 대신 <b>두 시점의 팔로워 목록을 비교</b>하면 알 수 있어요. 이 도구는 파일을 올릴 때마다 아이디 목록과 날짜를 <b>이 기기(브라우저)에만</b> 저장해 두고, 다음에 새로 받은 파일을 올리면 <b>지난번과 비교</b> 탭에 이렇게 나눠 보여 줘요.</p>'
-         '<ul><li><b>그사이 언팔</b> — 지난번엔 나를 팔로우했는데 이번엔 없는 계정</li><li><b>새로 팔로우</b> — 이번에 새로 생긴 팔로워</li><li><b>목록에서 사라진 계정</b> — 맞팔이었다가 팔로워·팔로잉 두 목록에서 모두 빠진 계정. 계정 삭제·비활성화, 나를 차단, 아이디 변경일 수 있어요.</li></ul>'
-         '<p>한 달에 한 번쯤 파일을 받아 올리면 팔로워 수 변화 그래프도 함께 쌓여요. 같은 휴대폰·같은 브라우저에서 올려야 지난번 기록이 이어져요.</p>'),
-        ('인스타 내 정보 다운로드 — 팔로워 파일 받는 법 (휴대폰·PC)',
-         '<p><b>휴대폰 앱</b>: 내 프로필 → 오른쪽 위 ☰ → <b>계정 센터</b> → <b>내 정보 및 권한</b> → <b>내 정보 내보내기</b> → <b>내보내기 만들기</b> → 계정 선택 → <b>기기로 내보내기</b> → 정보 맞춤 설정에서 <b>팔로워 및 팔로잉</b>만 선택 → 기간 <b>전체 기간</b> · 형식 <b>JSON</b> → <b>내보내기 시작</b>.</p>'
-         '<p><b>PC</b>: instagram.com 왼쪽 아래 <b>더 보기 → 설정 → 계정 센터</b>로 들어가 같은 순서로 하면 돼요. 예전에는 ‘내 정보 다운로드’라는 이름이었어요.</p>'
-         '<p>파일이 준비되면 알림과 메일이 오고, 같은 화면의 <b>사용 가능한 다운로드</b>에서 받을 수 있어요. 팔로워·팔로잉만 고르면 보통 몇 분~몇 시간이면 되고, 다운로드 링크는 <b>4일</b> 동안만 유지돼요. 팔로워가 아주 많으면 <code>followers_1.json</code>, <code>followers_2.json</code>처럼 여러 개로 나뉘는데, ZIP을 그대로 올리면 모두 합쳐서 읽어요.</p>'),
-        ('비밀번호 없이 확인하는 이유 — 언팔 앱이 위험한 까닭',
-         '<p>‘인스타 아이디·비밀번호를 넣으면 언팔한 사람을 알려 준다’는 앱이나 사이트는 계정을 남에게 맡기는 것이라 <b>해킹·스팸 게시·계정 정지</b> 위험이 있어요. 인스타그램도 다른 앱에 비밀번호를 주지 말라고 안내해요.</p>'
-         '<p>이 도구는 인스타그램이 <b>공식으로 내보내 준 파일</b>만 읽고, 그 파일도 서버로 보내지 않고 휴대폰·PC 브라우저 안에서만 처리해요. 인스타 계정에 접속하지 않으니 상대방에게 알림이 가지도 않아요.</p>'),
-        ('인스타 차단 확인은 왜 안 되나요? (정직한 답)',
-         '<p>누가 나를 <b>차단했는지</b>는 인스타그램이 어디에도 알려 주지 않고, 내 정보 파일에도 들어 있지 않아요. 내 파일의 <code>blocked_profiles</code>는 <b>내가 차단한</b> 계정이에요. 그래서 이 도구도, 다른 어떤 도구도 ‘차단’을 확실히 알려 줄 수는 없어요.</p>'
-         '<p>‘목록에서 사라진 계정’은 차단일 수도 있지만 계정 삭제·잠시 비활성화·아이디 변경일 수도 있어요. 아이디를 눌러 프로필이 ‘페이지를 사용할 수 없음’으로 나오면 계정이 없어졌거나 차단됐을 가능성이 있다는 정도로만 참고하세요. 아이디를 바꾼 사람은 새 아이디로 ‘새로 팔로우’에 다시 나타나기도 해요.</p>'),
-        ('비공개 계정·팔로우 요청은 어떻게 나오나요',
-         '<p>내 계정이 비공개여도 내보내기 파일은 똑같이 받을 수 있어서 문제없이 확인돼요. 내가 비공개 계정에 팔로우 요청을 보냈지만 아직 수락되지 않았다면 그 계정은 팔로잉에 들어가지 않고, 파일에 <code>pending_follow_requests</code>가 있으면 <b>보낸 요청</b> 탭에 따로 보여 줘요.</p>'),
-        ('맞팔률이란? 계산 방법',
-         '<p>이 도구의 <b>맞팔률 = 맞팔 수 ÷ 팔로잉 수</b>예요. 내가 팔로우한 사람 중 몇 %가 나를 다시 팔로우하는지 보여 줘요. 연예인·브랜드·뉴스 계정을 많이 팔로우하면 맞팔률이 낮게 나오는 게 자연스러워요. 맞팔 안 한 사람 목록을 <b>오래된 순</b>으로 정렬하면 오래전에 팔로우했는데 아직 맞팔이 없는 계정부터 볼 수 있어요.</p>'),
-        ('숫자가 인스타 프로필과 조금 다를 때',
-         '<p>파일은 <b>내보내기를 시작한 순간</b>의 목록이라 그 뒤 변화는 들어 있지 않아요. 또 비활성화된 계정은 파일에서 빠지지만 프로필 숫자에는 한동안 남아 있을 수 있어서 몇 명 차이가 날 수 있어요. 기간을 ‘지난 1년’ 등으로 골랐다면 그 전에 팔로우한 사람이 빠지니 <b>전체 기간</b>으로 다시 받아 주세요.</p>'),
-        ('HTML로 받았거나 파일이 여러 개일 때',
-         '<p>형식을 <b>HTML</b>로 받았어도 <code>followers_1.html</code>·<code>following.html</code>을 읽을 수 있어요. ZIP이 여러 개로 나뉘어 왔다면 모두 한 번에 고르면 합쳐서 계산해요. 최근 인스타 파일은 팔로잉 목록의 아이디가 <code>title</code> 칸에 들어 있는 새 형식인데, 이것도 자동으로 처리해요.</p>'),
-        ('인스타 앱 안에서 열었을 때',
-         '<p>인스타 프로필 링크·스토리 링크·DM으로 이 페이지를 열면 인스타 앱 안 브라우저에서 바로 쓸 수 있어요. <b>파일 올리기</b>를 누르고 아이폰은 ‘파일’ 앱의 다운로드 폴더, 안드로이드는 ‘내 파일 → 다운로드’에서 ZIP을 고르면 돼요. 파일이 안 보이거나 저장이 안 되면 오른쪽 위 메뉴에서 <b>외부 브라우저로 열기</b>를 눌러 주세요.</p>'
-         '<p class="note">홍라이프 도구는 인스타그램·Meta와 관련 없는 독립 도구예요. Instagram은 Meta Platforms, Inc.의 상표예요.</p>'),
-    ],
-    faq=[('인스타 언팔한 사람 확인할 수 있나요?', '네. 인스타 ‘내 정보 내보내기’ 파일을 지금 한 번, 나중에 한 번 올리면 그사이 나를 언팔한 사람을 보여 줘요. 첫 파일은 이 기기에 저장해 두고 다음 파일과 비교해요.'),
-         ('비밀번호나 로그인이 필요한가요?', '아니요. 인스타 계정에 접속하지 않고, 인스타그램이 공식으로 내보내 준 파일만 읽어요. 비밀번호를 요구하는 언팔 앱은 쓰지 않는 게 안전해요.'),
-         ('올린 파일이 서버로 전송되나요?', '아니요. 파일은 휴대폰·PC 브라우저 안에서만 읽고 어디로도 보내지 않아요. 비교용 아이디 목록만 이 기기에 저장되고, ‘저장 지우기’로 언제든 지울 수 있어요.'),
-         ('누가 나를 차단했는지도 알 수 있나요?', '확실히는 알 수 없어요. 인스타그램은 차단 정보를 파일에도 넣지 않아요. 맞팔이었다가 두 목록에서 모두 사라진 계정을 ‘사라진 계정’으로 보여 주지만, 계정 삭제·비활성화·아이디 변경일 수도 있어요.'),
-         ('상대방에게 알림이 가나요?', '아니요. 인스타 계정에 접속하지 않고 내 파일만 읽어서 누구에게도 알림이 가지 않아요.'),
-         ('인스타 내 정보 파일은 얼마나 걸려서 오나요?', '팔로워 및 팔로잉만 고르면 보통 몇 분~몇 시간이에요. 길면 며칠 걸릴 수 있고, 준비되면 알림과 메일이 와요. 다운로드는 4일 동안만 할 수 있어요.'),
-         ('JSON과 HTML 중 뭘 골라야 하나요?', 'JSON을 추천하지만 HTML로 받아도 읽을 수 있어요.'),
-         ('압축을 풀어야 하나요?', '아니요. 받은 ZIP을 그대로 올리면 돼요. 이미 풀었다면 connections/followers_and_following 폴더의 followers_1.json과 following.json을 같이 고르세요.'),
-         ('팔로워 수가 프로필 숫자와 달라요.', '파일은 내보내기 시작 시점 기준이고, 비활성화된 계정은 파일에서 빠져서 몇 명 차이가 날 수 있어요. 기간을 전체 기간으로 받았는지도 확인하세요.'),
-         ('비공개 계정도 되나요?', '네. 내 계정이 비공개여도 파일을 받을 수 있어요. 아직 수락되지 않은 팔로우 요청은 ‘보낸 요청’ 탭에 따로 나와요.')],
+    lead='인스타 맞팔 확인과 언팔 확인을 한 번에. 받은 팔로워 파일을 올리면 맞팔 아닌 사람(맞팔 안 하는 사람), 나만 팔로우받는 사람, 그사이 언팔한 사람이 바로 나와요. 비밀번호·로그인·앱 설치 없이, 인스타 앱 안 브라우저에서도 돼요.',
+    tool=('<div id="tool">' + IG_HTML + '</div>', '<script>' + IG_JS + '</script>'),
+    body=SEO.BODY,
+    faq=SEO.FAQ,
     rel=body_rel(),
     src='<li><a href="https://help.instagram.com/181231772500920" rel="noopener" target="_blank">Instagram 고객 센터 — 내 정보 사본 다운로드</a></li>'
         '<li><a href="https://accountscenter.instagram.com/info_and_permissions/" rel="noopener" target="_blank">Meta 계정 센터 — 내 정보 및 권한</a></li>',
 )
+
+
+THIN = '<style>.card.guide h2,.card.guide h3,.card.faq h2,.card.rel h2,.card.guide b,.card.guide strong,.card.faq b,.card.faq summary,.card.guide th{font-weight:600}</style>'  # 글자 굵기 600 이하 (2026-12-27)
 
 
 def build():
@@ -541,6 +540,7 @@ def build():
     s = open(dst, encoding='utf-8').read()
     # 한글(HWP) 틀에서 온 무거운 문서 엔진 스크립트는 이 페이지에 필요 없어 뺀다 (인스타 앱 안 브라우저에서 가볍게)
     s = re.sub(r'<script src="/assets/js/(hlpdf|hlocr|hlhwp|hlhwpkit)\.js[^"]*"></script>\n?', '', s)
+    s = s.replace('</head>', THIN + '</head>', 1)
     open(dst, 'w', encoding='utf-8').write(s)
     return url
 
