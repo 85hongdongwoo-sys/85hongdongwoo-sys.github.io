@@ -329,3 +329,23 @@ for x in ('sitemap.xml', 'sitemap-images.xml', 'rss.xml'):
 
 print('fix_redirects: merged %d | internal redirects %d (chain fixed %d, broken fixed %d, noindex added %d) | links rewritten %d, duplicate items dropped %d on %d pages | json %d | sitemap/rss removed %d'
       % (n_merge, len(red), fixed['chain'], fixed['broken'], fixed['noindex'], n_links, n_drop, n_pages, n_json, n_sm))
+
+# ── 마지막) 합친 도구의 옛 페이지 파일은 지운다 (2026-12-27 사용자 요청 "합친 거 없애고 지우고") ──
+# 사이트 안 링크·사이트맵·검색 목록은 위에서 이미 대표 주소로 바뀌었다.
+# 검색·즐겨찾기로 옛 주소에 들어온 사람은 404.html 이 대표 주소로 바로 보내 준다.
+n_del = 0
+for rel in CFG.get('merged', {}):
+    f = os.path.join(root, rel)
+    if os.path.isfile(f):
+        os.remove(f); n_del += 1
+p404 = os.path.join(root, '404.html')
+if os.path.isfile(p404) and CFG.get('merged'):
+    mp = {'/' + k: v for k, v in CFG['merged'].items()}
+    js = ('<script>(function(){var M=%s,p=location.pathname;if(M[p]){var t=M[p],h=t.indexOf("#");'
+          'location.replace(h<0?t+location.search+location.hash:t.slice(0,h)+location.search+(location.hash||t.slice(h)))}})()</script>'
+          % json.dumps(mp, ensure_ascii=False))
+    s = open(p404, encoding='utf-8').read()
+    if 'hl-merged-404' not in s:
+        s = s.replace('<head>', '<head><!--hl-merged-404-->' + js, 1) if '<head>' in s else js + s
+        open(p404, 'w', encoding='utf-8').write(s)
+print('fix_redirects: merged old pages deleted %d (404.html sends old addresses to the new page)' % n_del)
