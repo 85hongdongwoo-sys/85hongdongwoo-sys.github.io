@@ -479,6 +479,73 @@ def apt_keep():
             except Exception: write('apt/%s%s.json' % (code, suf), {'v': 2, 'code': code, 'sido': sd, 'gu': nm, 'cx': {'cols': CX_COLS, 'rows': []}, 'cols': TR_COLS if not suf else RT_COLS, 'rows': []})
     log('apt', 'kept', meta.get('updated')); return True
 
+# ── 오피스텔 매매 실거래가 (경매 도구용: 경매 오피스텔 물건이 있는 시군구만, 최근 12개월) ──
+OFFI_URL = 'https://apis.data.go.kr/1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade'
+OFFI_DEADLINE = 4 * 60  # 초
+
+def _offi_codes():
+    """배포된 경매 목록(auction/list.json)에서 오피스텔 물건의 시군구 코드. 코드가 없으면 시군구 이름으로 APT_REG 에서 찾는다"""
+    try:
+        lst = json.loads(get(LIVE + 'auction/list.json', tries=2)).get('items') or []
+    except Exception as e:
+        log('offi', 'no auction list', repr(e)[:80]); return []
+    name2 = {(sd, nm.replace(' ', '')): c for c, (sd, nm) in APT_REG.items()}
+    out = set()
+    for it in lst:
+        if not isinstance(it, dict) or it.get('type') != 'ofc': continue
+        c = it.get('lawd') or name2.get((it.get('sido'), (it.get('sigungu') or '').replace(' ', ''))) or (it.get('sgg') if it.get('sgg') in APT_REG else '')
+        if c: out.add(c)
+    return sorted(out)
+
+def offi():
+    from concurrent.futures import ThreadPoolExecutor
+    codes = _offi_codes()
+    if not codes: return offi_keep()
+    months = _recent_months(APT_MONTHS); t0 = time.time()
+    try:   # 키 미승인(403 등)이면 바로 건너뛴다
+        _rtms(OFFI_URL, codes[0], months[1])
+    except Exception as e:
+        log('offi', 'probe fail (키 미승인?)', repr(e)[:140]); return offi_keep()
+    raw = {}; errs = [0]
+    def job(code, ym):
+        if time.time() - t0 > OFFI_DEADLINE: return code, None
+        try: return code, _rtms(OFFI_URL, code, ym)
+        except Exception as e:
+            errs[0] += 1
+            if errs[0] <= 6: log('offi', code, ym, 'err', repr(e)[:120])
+            return code, None
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for code, its in ex.map(lambda t: job(*t), [(c, ym) for c in codes for ym in months]):
+            if its is not None: raw.setdefault(code, []).extend(its)
+    total = 0
+    for code in codes:
+        sd, nm = APT_REG.get(code, ['', ''])
+        cx = _Cx(); tr = []; seen = set()
+        for x in raw.get(code, []):
+            if (x.get('cdealType') or '').strip(): continue  # 해제된 거래 제외
+            amt = _i(x.get('dealAmount'))
+            if not amt: continue
+            y = {'aptNm': x.get('offiNm'), 'umdNm': x.get('umdNm'), 'jibun': x.get('jibun'), 'buildYear': x.get('buildYear')}
+            row = [cx.get(y), amt, round(float(x.get('excluUseAr') or 0), 2), _i(x.get('floor')), _date(x), '']
+            if tuple(row[:5]) in seen: continue
+            seen.add(tuple(row[:5])); tr.append(row)
+        tr.sort(key=lambda r: -r[4]); total += len(tr)
+        write('offi/%s.json' % code, {'v': 2, 'kind': 'offi', 'code': code, 'sido': sd, 'gu': nm, 'months': months, 'cx': {'cols': CX_COLS, 'rows': cx.rows}, 'cols': TR_COLS, 'rows': tr})
+    write('offi/meta.json', {'v': 2, 'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'months': months, 'codes': codes, 'count': total})
+    log('offi', 'ok', total, 'codes', len(codes), 'err', errs[0], 'sec', int(time.time() - t0))
+
+def offi_keep():
+    """배포된 오피스텔 파일을 그대로 다시 쓴다(없으면 아무것도 안 씀 → 페이지는 '실거래 자료 준비 중')"""
+    try:
+        meta = json.loads(get(LIVE + 'offi/meta.json', tries=2))
+    except Exception:
+        log('offi', 'no live copy'); return False
+    write('offi/meta.json', meta)
+    for code in meta.get('codes') or []:
+        try: write('offi/%s.json' % code, json.loads(get(LIVE + 'offi/%s.json' % code, tries=2)))
+        except Exception: pass
+    log('offi', 'kept', meta.get('updated')); return True
+
 APT_ONLY = os.environ.get('APT_ONLY') == '1'
 SKIP_APT = os.environ.get('SKIP_APT') == '1'
 if __name__ == '__main__':
@@ -504,6 +571,16 @@ if __name__ == '__main__':
         except Exception as e:
             log('apt', 'FAILED', repr(e)[:300])
             try: apt_keep()
+            except Exception: pass
+        # 오피스텔 실거래가(경매 도구): 아파트와 같은 때 수집, 그 외엔 라이브 유지. 라이브 사본이 없으면 바로 수집
+        try:
+            if DK and (FORCE or (NOW.weekday() == 0 and NOW.hour == 4)):
+                offi()
+            elif not offi_keep() and DK:
+                offi()
+        except Exception as e:
+            log('offi', 'FAILED', repr(e)[:300])
+            try: offi_keep()
             except Exception: pass
     if not APT_ONLY:
         write('status.json', {'run': NOW.strftime('%Y-%m-%d %H:%M'), 'log': LOG[-80:]})

@@ -546,7 +546,7 @@ def body_rel():
 
 NAME = '아파트 실거래가 조회 – 서울·경기·인천 지도로 보기'
 P = dict(
-    slug='apt-price', url='/life/apt-price.html', sec=('생활·행정', '/life/'),
+    slug='apt-price', url='/life/apt-price.html', sec=('투자·부동산', '/invest/'),   # 2026-12-27 분류: 생활·행정 → 투자·부동산 (주소는 그대로)
     crumb3=' › 아파트 실거래가', nosafe=True, warn='',
     name=NAME,
     desc='서울·경기·인천 아파트 매매·전세 실거래가를 네이버 부동산처럼 지도에서 단지별로 보세요. 최근 12개월 거래가·평형별 시세·신고가·직전 대비 오르내림·거래 추이 그래프. 국토교통부 실거래가 공개자료, 무료.',

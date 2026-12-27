@@ -183,39 +183,152 @@ def danji_name(row):
     return ''
 
 
+AREA_MIN, AREA_MAX = 10.0, 300.0   # 아파트·오피스텔 전용면적으로 볼 수 있는 범위(㎡)
+BBOX = (36.8, 38.4, 125.9, 127.95)   # 서울·경기·인천 대략 범위 (위도 min,max, 경도 min,max)
+
+
+def in_bbox(lat, lng):
+    return bool(lat and lng and BBOX[0] <= lat <= BBOX[1] and BBOX[2] <= lng <= BBOX[3])
+
+
+def excl_area(txt):
+    """'… 전유부분의 건물의 표시 … 철근콘크리트구조 20.7830㎡ 대지권의 …' → 20.78. 전유 표시가 없으면 None"""
+    t = strip(txt)
+    m = re.search(r'전유\s*부분.*?(\d+(?:\.\d+)?)\s*㎡', t)
+    if m:
+        v = float(m.group(1))
+        if AREA_MIN <= v <= AREA_MAX: return round(v, 2)
+    return None
+
+
 def parse_area(row):
-    a = num(row.get('maxArea')) or num(row.get('minArea'))
-    if a: return round(a, 2)
-    txt = strip(row.get('areaList')) + ' ' + strip(row.get('pjbBuldList')) + ' ' + strip(row.get('buldList'))
-    m = re.findall(r'(\d+(?:\.\d+)?)\s*㎡', txt)
-    return round(float(m[0]), 2) if m else None
+    """목록 응답의 면적. maxArea·minArea·pjbBuldList 는 '1동 건물 전체 층별 면적'(예: 14층 867㎡)이라
+    전유면적이 아니다(법원 화면 '목록내역'과 대조 확인). 전유 표시가 있거나 ㎡ 값이 딱 하나이고 전용면적 범위일 때만 쓴다.
+    나머지는 물건 상세(pgj15B)의 목록내역에서 채운다."""
+    txt = ' '.join(strip(row.get(k)) for k in ('convAddr', 'pjbBuldList', 'areaList', 'buldList'))
+    a = excl_area(txt)
+    if a: return a
+    vals = sorted({round(float(x), 2) for x in re.findall(r'(\d+(?:\.\d+)?)\s*㎡', txt)})
+    if len(vals) == 1 and AREA_MIN <= vals[0] <= AREA_MAX and not re.search(r'1동의\s*건물|지하\s*\d+층|\d+층\s*[\d.]+\s*㎡.*\d+층', txt):
+        return vals[0]
+    return None
+
+
+def _katec(x, y):
+    """법원 목록의 xCordi·yCordi(KATEC, Bessel TM 중앙경선 128°) → WGS84 (lat, lng). 서울·경기·인천 범위 밖이면 None"""
+    import math
+    try: x = float(x); y = float(y)
+    except Exception: return None
+    if not (100000 < x < 700000 and 300000 < y < 800000): return None
+    a = 6377397.155; f = 1 / 299.1528128; e2 = 2 * f - f * f; k0 = 0.9999
+    lat0 = math.radians(38.0); lon0 = math.radians(128.0); x0, y0 = 400000.0, 600000.0
+    def M(p):
+        return a * ((1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256) * p - (3 * e2 / 8 + 3 * e2 ** 2 / 32 + 45 * e2 ** 3 / 1024) * math.sin(2 * p)
+                    + (15 * e2 ** 2 / 256 + 45 * e2 ** 3 / 1024) * math.sin(4 * p) - (35 * e2 ** 3 / 3072) * math.sin(6 * p))
+    mu = (M(lat0) + (y - y0) / k0) / (a * (1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256))
+    e1 = (1 - math.sqrt(1 - e2)) / (1 + math.sqrt(1 - e2))
+    p1 = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * math.sin(2 * mu) + (21 * e1 ** 2 / 16 - 55 * e1 ** 4 / 32) * math.sin(4 * mu) + (151 * e1 ** 3 / 96) * math.sin(6 * mu)
+    ep2 = e2 / (1 - e2); C1 = ep2 * math.cos(p1) ** 2; T1 = math.tan(p1) ** 2
+    N1 = a / math.sqrt(1 - e2 * math.sin(p1) ** 2); R1 = a * (1 - e2) / (1 - e2 * math.sin(p1) ** 2) ** 1.5
+    D = (x - x0) / (N1 * k0)
+    lat = p1 - (N1 * math.tan(p1) / R1) * (D * D / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * D ** 4 / 24 + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * D ** 6 / 720)
+    lon = lon0 + (D - (1 + 2 * T1 + C1) * D ** 3 / 6 + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * D ** 5 / 120) / math.cos(p1)
+    N = a / math.sqrt(1 - e2 * math.sin(lat) ** 2)   # Bessel → WGS84 (한국 3변수)
+    X = N * math.cos(lat) * math.cos(lon) - 146.43; Y = N * math.cos(lat) * math.sin(lon) + 507.89; Z = N * (1 - e2) * math.sin(lat) + 681.46
+    a2 = 6378137.0; f2 = 1 / 298.257223563; e22 = 2 * f2 - f2 * f2
+    lon2 = math.atan2(Y, X); pp = math.hypot(X, Y); lat2 = math.atan2(Z, pp * (1 - e22))
+    for _ in range(6):
+        lat2 = math.atan2(Z + e22 * (a2 / math.sqrt(1 - e22 * math.sin(lat2) ** 2)) * math.sin(lat2), pp)
+    la, lo = round(math.degrees(lat2), 6), round(math.degrees(lon2), 6)
+    return (la, lo) if in_bbox(la, lo) else None
+
+
+def coords(row):
+    """wgs84Xcordi·wgs84Ycordi 는 정수로 잘려 와서(37, 126) 못 쓴다. 소수 4자리 이상 있을 때만 쓰고, 아니면 KATEC 변환"""
+    def dec(v):
+        s = strip(v)
+        return num(s) if re.fullmatch(r'\d{2,3}\.\d{4,}', s) else None
+    lat, lng = dec(row.get('wgs84Ycordi')), dec(row.get('wgs84Xcordi'))
+    if in_bbox(lat, lng): return lat, lng, 'wgs'
+    k = _katec(row.get('xCordi'), row.get('yCordi'))
+    if k: return k[0], k[1], 'katec'
+    return None, None, ''
+
+
+def lawd_of(sido, sigungu, sgg):
+    """시군구 이름 → 국토부 실거래가 지역코드(LAWD_CD, fetch.py 의 APT_REG). 이름이 다르면 코드가 목록에 있을 때만 그대로"""
+    reg = _apt_reg()
+    nm = re.sub(r'\s+', ' ', sigungu or '').strip()
+    for c, (sd, gnm) in reg.items():
+        if sd == sido and gnm == nm: return c
+    for c, (sd, gnm) in reg.items():   # '고양시덕양구'처럼 띄어쓰기만 다른 경우
+        if sd == sido and gnm.replace(' ', '') == nm.replace(' ', ''): return c
+    return sgg if sgg in reg else ''
+
+
+_REG = {}
+def _apt_reg():
+    if not _REG:
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import fetch as _f
+            _REG.update(_f.APT_REG)
+        except Exception as e:
+            log('no APT_REG', repr(e)[:80])
+    return _REG
+
+
+UNIT_RE = re.compile(r'(?:[가-힣A-Za-z0-9]+동\s*)?(?:제?\s*\d+층\s*)?제?\s*\d+호')
+
+
+def min_price(row):
+    """최저매각가격. minmaePrice 는 직전(유찰된) 회차 값이 남아 있는 일이 많아(실측: 감정가와 같음)
+    다음 공고 기일 최저가 notifyMinmaePrice1 을 먼저 쓴다 (법원 사건 화면 '최저매각가격'과 대조 확인)"""
+    n1 = amt(row.get('notifyMinmaePrice1'))
+    return (n1, 'notify') if n1 else (amt(row.get('minmaePrice')), 'minmae')
 
 
 def parse_row(row):
     t = usage_type(row)
     if not t: return None
-    appr = amt(row.get('gamevalAmt')); minp = amt(row.get('minmaePrice'))
+    appr = amt(row.get('gamevalAmt')); minp, msrc = min_price(row)
     if not appr or not minp: return None
     sido_cd = strip(row.get('srchHjguSidoCd') or row.get('daepyoSidoCd'))[:2]
     sgg = strip(row.get('srchHjguSiguCd') or row.get('daepyoSiguCd'))[:5]
     addr = ' '.join(x for x in (strip(row.get(k)) for k in ('hjguSido', 'hjguSigu', 'hjguDong', 'hjguRd', 'daepyoLotno')) if x)
     full = strip(row.get('printSt')) or strip(row.get('realSt')) or addr
     remarks = strip(row.get('mulBigo'))
-    lat = num(row.get('wgs84Ycordi')); lng = num(row.get('wgs84Xcordi'))
-    if lat and lng and not (33 < lat < 39 and 124 < lng < 132): lat = lng = None
+    lat, lng, llsrc = coords(row)
     case = strip(row.get('srnSaNo') or row.get('printCsNo')) or strip(row.get('saNo'))
-    item = strip(row.get('maemulSer') or row.get('mokmulSer')) or '1'
+    item = strip(row.get('maemulSer')) or '1'
     court = strip(row.get('jiwonNm')); cc = strip(row.get('boCd'))
     flags = sorted({w.replace(' ', '') for w in FLAG_WORDS if w in remarks})
+    sido = SIDO.get(sido_cd, strip(row.get('hjguSido'))[:2])
+    sigungu = strip(row.get('hjguSigu'))
+    unit = strip(row.get('buldList'))
+    if not unit:
+        um = UNIT_RE.search(full); unit = um.group(0) if um else ''
     return {
-        'id': '%s|%s|%s' % (cc, case, item), 'type': t, 'court': court, 'courtCode': cc, 'caseNo': case, 'saNo': strip(row.get('saNo')), 'itemNo': item,
-        'sido': SIDO.get(sido_cd, strip(row.get('hjguSido'))[:2]), 'sidoCode': sido_cd, 'sgg': sgg,
-        'sigungu': strip(row.get('hjguSigu')), 'dong': strip(row.get('hjguDong')), 'addr': full, 'danji': danji_name(row),
-        'area': parse_area(row), 'appraisal': appr, 'minPrice': minp, 'rate': round(minp * 100.0 / appr, 1),
+        'id': '%s|%s|%s' % (cc, case, item), 'pv': 2, 'type': t, 'court': court, 'courtCode': cc, 'caseNo': case, 'saNo': strip(row.get('saNo')), 'itemNo': item,
+        'sido': sido, 'sidoCode': sido_cd, 'sgg': sgg, 'lawd': lawd_of(sido, sigungu, sgg),
+        'sigungu': sigungu, 'dong': strip(row.get('hjguDong')), 'ri': strip(row.get('hjguRd')), 'jibun': strip(row.get('daepyoLotno')),
+        'gq': addr, 'addr': full, 'unit': unit[:30], 'danji': danji_name(row),
+        'area': parse_area(row), 'areaSrc': 'list', 'appraisal': appr, 'minPrice': minp, 'minSrc': msrc, 'rate': round(minp * 100.0 / appr, 1),
         'flbd': amt(row.get('yuchalCnt')), 'saleDate': ymd(row.get('maeGiil')), 'salePlace': strip(row.get('maePlace')),
-        'dept': strip(row.get('jpDeptNm')), 'deptTel': strip(row.get('jpDeptTelNo') or row.get('jdbnTelno')),
+        'dept': strip(row.get('jpDeptNm')), 'deptTel': strip(row.get('jpDeptTelNo') or row.get('tel')),
         'bidType': strip(row.get('ipchalGbncd')), 'status': strip(row.get('mulStatcd')),
-        'remarks': remarks[:400], 'flags': flags, 'lat': lat, 'lng': lng}
+        'remarks': remarks[:400], 'flags': flags, 'lat': lat, 'lng': lng, 'llsrc': llsrc}
+
+
+DEBUG_KEYS = ('gamevalAmt', 'minmaePrice', 'notifyMinmaePrice1', 'notifyMinmaePriceRate1', 'yuchalCnt', 'maeGiil', 'maemulSer', 'mokmulSer',
+              'minArea', 'maxArea', 'areaList', 'pjbBuldList', 'convAddr', 'buldList', 'xCordi', 'yCordi', 'wgs84Xcordi', 'wgs84Ycordi', 'cordiLvl',
+              'srchHjguSiguCd', 'daepyoSiguCd', 'hjguSigu', 'dspslUsgNm')
+
+
+def debug_row(r):
+    """GitHub Actions 로그용: 첫 물건의 키 목록과 숫자·면적·좌표 칸만 (이름·비고는 찍지 않음)"""
+    log('row keys', ','.join(sorted(r.keys()))[:900])
+    log('row vals', json.dumps({k: strip(r.get(k))[:160] for k in DEBUG_KEYS}, ensure_ascii=False)[:1500])
 
 
 def parse_search(j):
@@ -225,23 +338,32 @@ def parse_search(j):
     return rows, total
 
 
-def parse_case(j):
-    """사건 단건 조회 → 기일내역·배당요구종기·청구금액·사건접수·개시결정·관련사건"""
+RSLT = {'002': '유찰'}   # 사건 화면 기일결과 코드 — 확인된 것만 (그 밖은 코드를 숨김)
+
+
+def parse_case(j, item_no=''):
+    """사건 단건 조회 → 그 물건의 기일내역·배당요구종기·청구금액·사건접수·개시결정·관련사건.
+    dlt_rletCsGdsDtsDxdyInf 는 물건번호(dspslGdsSeq)별 행이 섞여 오므로 그 물건 것만 남긴다.
+    이 응답엔 회차별 최저가가 없어 0 → 물건 상세(gdsDspslDxdyLst)에서 채운다."""
     d = (j or {}).get('data') or {}
     b = d.get('dma_csBasInf')
     if not b: return None
     out = {'caseName': strip(b.get('csNm')), 'rcpt': ymd(b.get('csRcptYmd')), 'start': ymd(b.get('csCmdcYmd')),
            'claim': amt(b.get('clmAmt')), 'hist': []}
     for r in d.get('dlt_rletCsGdsDtsDxdyInf') or []:
-        out['hist'].append([strip(r.get('dspslGdsSeq')), ymd(r.get('dspslDxdyYmd')), amt(r.get('lwsDspslPrc')),
-                            strip(r.get('rsltCd') or r.get('dxdyRsltNm') or r.get('auctnDxdyRsltNm'))])
+        seq = strip(r.get('dspslGdsSeq'))
+        if item_no and seq and seq != str(item_no): continue
+        dt = ymd(r.get('dxdyYmd') or r.get('dspslDxdyYmd'))
+        if not dt: continue
+        rc = strip(r.get('auctnDxdyRsltCd'))
+        out['hist'].append([seq, dt, amt(r.get('tsLwsDspslPrc') or r.get('lwsDspslPrc')),
+                            strip(r.get('auctnDxdyRsltNm') or r.get('dxdyRslt')) or RSLT.get(rc, '')])
+    out['hist'].sort(key=lambda h: h[1])
     dl = d.get('dlt_dstrtDemnLstprdDts') or []
     if dl: out['claimDeadline'] = ymd(dl[0].get('dstrtDemnLstprdYmd'))
     rel = d.get('dlt_rletReltCsLst') or []
     if rel: out['related'] = [strip(r.get('userReltCsNo') or r.get('reltCsNo')) for r in rel][:5]
-    hs = [h for h in out['hist'] if h[1]]
-    # 재매각: 기일결과에 '매각' 뒤 다시 기일이 잡혔거나 '재매각' 문구
-    txt = ' '.join(h[3] for h in hs)
+    txt = ' '.join(h[3] for h in out['hist'])
     out['resale'] = ('재매각' in txt) or bool(re.search(r'매각.*(대금미납|미납)', txt))
     return out
 
@@ -317,6 +439,9 @@ def parse_spec_text(txt):
     out = {'base': '', 'baseType': '', 'deadline': '', 'ten': [], 'takeTxt': '', 'surfTxt': '', 'remark': '', 'take': {}, 'takeAmt': 0}
     m = re.search(r'최선순위\s*설정\s*(?:일자)?\s*[:：]?\s*((?:(?:토지|건물|집합건물|토지\s*및\s*건물)\s*[:：]?\s*)?' + _D + r'.{0,20})', t)
     if m: out['base'], out['baseType'] = base_of(m.group(1))
+    # chk: 명세서에서 실제로 찾은 칸 — 못 찾은 칸을 '문제 없음'으로 보지 않도록 페이지가 이 값을 본다
+    out['chk'] = {'base': bool(out['base']), 'take': bool(re.search(r'소멸되지\s*아니하는\s*것', t)),
+                  'ten': bool(re.search(r'배당요구\s*일자|조사된\s*임차\s*내역\s*없|임차\s*내역\s*없음', t))}
     m = re.search(r'배당요구\s*종기\s*[:：]?\s*' + _D, t)
     if m: out['deadline'] = _d(m)
     # 임차인 표
@@ -339,6 +464,14 @@ def parse_spec_text(txt):
 def _gap(a, b):
     try: return (datetime.strptime(b, '%Y-%m-%d') - datetime.strptime(a, '%Y-%m-%d')).days
     except Exception: return -1
+
+
+PART_RE = re.compile(r'^(?:전부|일부|주거|주택|점포|사무실|상가|방\d*칸?|\d+층|지하\d*층?|제?\d+호|\d+동|일부\(.*?\)|[,·/]|및)$')
+
+
+def part_words(s):
+    """점유부분 칸에서 '전부·주거·제703호' 같은 낱말만 남긴다 (이름·기관명 등은 버림)"""
+    return ' '.join(w for w in strip(s).split() if PART_RE.match(w))[:20]
 
 
 def parse_tenants(sec, deadline=''):
@@ -373,7 +506,7 @@ def parse_tenants(sec, deadline=''):
             fix, demd = '', fix   # 날짜가 하나뿐이고 배당요구종기 직전이면 배당요구일로 본다
         src = '권리신고' if '권리' in m.group(0) else '현황조사'
         kind = (re.search(r'임차인|점유자|전세권자|소유자|채무자', val) or re.search(r'$', '')).group(0)
-        rows.append({'who': name_part[0] if name_part and name_part[0] else '', 'part': (name_part[1] if len(name_part) > 1 else '')[:20],
+        rows.append({'who': name_part[0] if name_part and name_part[0] else '', 'part': part_words(name_part[1] if len(name_part) > 1 else ''),
                      'src': src, 'kind': kind, 'in': mv, 'fix': fix, 'dem': 'Y' if demd else ('N' if src == '권리신고' else '?'),
                      'demDate': demd, 'dep': round(dep / 10000) if dep else 0})
     # 같은 사람(현황조사 + 권리신고) 합치기 — 권리신고 값 우선
@@ -409,22 +542,57 @@ def find_key(o, key):
 
 
 def parse_gds(j):
-    """pgj15B 물건 상세 → 명세서 요약(최선순위 설정일자·인수 권리·지상권·비고) + 원문 문서 키"""
+    """pgj15B 물건 상세 → 명세서 요약(dspslGdsDxdyInfo: 최선순위 설정일자·인수 권리·지상권·비고) + 원문 문서 키
+    + 전유면적(gdsDspslObjctLst) + 회차별 최저가(gdsDspslDxdyLst)"""
     r = ((j or {}).get('data') or {}).get('dma_result') or {}
     if not r: return {'specReady': False}
-    bt = strip(find_key(r, 'tprtyRnkHypthcStngDts'))
+    dx = r.get('dspslGdsDxdyInfo') or {}
+    extra = {}
+    # 전유면적: 목적물 목록의 면적 칸·상세 문구에서 '전유부분 … ㎡'
+    objs = r.get('gdsDspslObjctLst') or []
+    for o in objs if isinstance(objs, list) else []:
+        a = excl_area(' '.join(strip(o.get(k)) for k in ('bldDtlDts', 'objctArDts', 'rletDtlDts', 'lstDtlDts')))
+        if not a:
+            ar = [float(x) for x in re.findall(r'(\d+(?:\.\d+)?)\s*㎡', strip(o.get('objctArDts')))]
+            if len(ar) == 1 and AREA_MIN <= ar[0] <= AREA_MAX: a = round(ar[0], 2)
+        if a: extra['area'] = a; break
+    if 'area' not in extra:
+        a = excl_area(json.dumps(r.get('bldSdtrDtlLstAll') or '', ensure_ascii=False))
+        if a: extra['area'] = a
+    # 회차별 최저가
+    hist = []
+    for x in r.get('gdsDspslDxdyLst') or []:
+        dt = ymd(x.get('dxdyYmd')); p = amt(x.get('tsLwsDspslPrc'))
+        if dt and p: hist.append([dt, p, strip(x.get('auctnDxdyRsltNm') or x.get('dxdyRslt')) or RSLT.get(strip(x.get('auctnDxdyRsltCd')), '')])
+    if hist: extra['phist'] = sorted(hist)
+    if not dx: return {'specReady': False, 'extra': extra}
+    bt = strip(dx.get('tprtyRnkHypthcStngDts') or find_key(r, 'tprtyRnkHypthcStngDts'))
     base, kind = base_of(bt)
-    take_txt = strip(find_key(r, 'ndstrcRghCtt')); surf = strip(find_key(r, 'sprfcExstcDts'))
-    rmk = strip(find_key(r, 'dspslGdsRmk'))
+    take_txt = strip(dx.get('ndstrcRghCtt')); surf = strip(dx.get('sprfcExstcDts'))
+    rmk = ' '.join(x for x in (strip(dx.get('gdsSpcfcRmk')), strip(dx.get('dspslGdsRmk'))) if x and not _none(x))
     sp = {'base': base, 'baseType': kind, 'takeTxt': '' if _none(take_txt) else take_txt[:300],
-          'surfTxt': '' if _none(surf) else surf[:300], 'remark': '' if _none(rmk) else rmk[:400], 'src': 'api'}
+          'surfTxt': '' if _none(surf) else surf[:300], 'remark': rmk[:400], 'src': 'api',
+          # 칸이 응답에 있었는지(값이 '없음'이어도 확인한 것) — 없으면 페이지가 '명세서 확인 필요'로 표시
+          'chk': {'base': bool(base), 'take': 'ndstrcRghCtt' in dx, 'ten': False}}
     sp['take'] = take_keys(sp['takeTxt'], sp['surfTxt'], sp['remark'])
     amts = sorted({won(x) for x in re.findall(r'[\d,]{7,}\s*원|\d+\s*억[\d,\s]*(?:만\s*)?원', sp['takeTxt'])} - {0})
     sp['takeAmt'] = sum(amts)
-    dx = r.get('dspslGdsDxdyInfo') or {}
     keys = {'orv': strip(dx.get('orvParam') or find_key(r, 'orvParam')), 'ecdoc': strip(dx.get('dspslGdsSpcfcEcdocId') or find_key(r, 'dspslGdsSpcfcEcdocId'))}
     ready = bool(base or sp['takeTxt'] or sp['remark'] or keys['ecdoc'])
-    return {'specReady': ready, 'spec': sp if ready else None, '_keys': keys}
+    return {'specReady': ready, 'spec': sp if ready else None, '_keys': keys, 'extra': extra}
+
+
+def apply_extra(it, ex):
+    """물건 상세에서 얻은 전유면적·회차별 최저가를 목록 값보다 우선"""
+    if not ex: return
+    if ex.get('area'): it['area'] = ex['area']; it['areaSrc'] = 'detail'
+    ph = ex.get('phist')
+    if ph:
+        it['phist'] = ph
+        cur = next((p for d, p, _ in ph if d == it.get('saleDate')), 0)
+        if cur and cur != it['minPrice']:
+            log('minPrice fix', it['caseNo'], it['itemNo'], it['minPrice'], '->', cur)
+            it['minPrice'] = cur; it['minSrc'] = 'detail'; it['rate'] = round(cur * 100.0 / it['appraisal'], 1)
 
 
 def parse_curst(j):
@@ -435,10 +603,10 @@ def parse_curst(j):
         mv = ymd(t.get('mvinDtlCtt')); fix = ymd(t.get('rgstryCrtcpCfmtnCtt'))
         dep = won(strip(t.get('lesDposDts')))
         if not (mv or dep): continue
-        out.append({'src': '현황조사', 'kind': '임차인', 'part': strip(t.get('lesPartCtt'))[:20], 'use': strip(t.get('lesUsgDts'))[:10],
+        out.append({'src': '현황조사', 'kind': '임차인', 'part': part_words(t.get('lesPartCtt')), 'use': strip(t.get('lesUsgDts'))[:10],
                     'in': mv, 'fix': fix, 'dem': '?', 'demDate': '', 'dep': round(dep / 10000) if dep else 0})
     poss = ' '.join(strip(r.get('gdsPossCtt')) for r in (d.get('dlt_ordTsRlet') or []))[:200]
-    return out[:8], poss
+    return out[:8], poss, ('dlt_ordTsLserLtn' in d)
 
 
 def fetch_spec_pdf_text(cl, it, keys):
@@ -490,12 +658,14 @@ def add_spec(cl, it, use_pdf):
     g = parse_gds(cl.post('/pgj/pgj15B/selectAuctnCsSrchRslt.on', {'dma_srchGdsDtlSrch': {
         'csNo': it['saNo'] or it['caseNo'], 'cortOfcCd': it['courtCode'], 'dspslGdsSeq': it['itemNo'], 'pgmId': 'PGJ151F01'}}, 'gds'))
     it['specReady'] = g['specReady']
+    apply_extra(it, g.get('extra'))
     if not g['specReady']: return
     sp = g.get('spec') or {}
     try:
-        ten, poss = parse_curst(cl.post('/pgj/pgj15B/selectCurstExmndc.on', {'dma_srchCurstExmn': {
+        ten, poss, ten_ok = parse_curst(cl.post('/pgj/pgj15B/selectCurstExmndc.on', {'dma_srchCurstExmn': {
             'cortOfcCd': it['courtCode'], 'csNo': it['saNo'] or it['caseNo'], 'auctnInfOriginDvsCd': '2', 'ordTsCnt': ''}}, 'curst'))
         sp['ten'] = ten
+        if ten_ok: sp['chk']['ten'] = True
         if poss: sp['poss'] = poss
     except Blocked: raise
     except Exception as e:
@@ -509,6 +679,8 @@ def add_spec(cl, it, use_pdf):
                 for k in ('base', 'baseType', 'deadline', 'takeTxt', 'surfTxt', 'remark'):
                     if p[k]: sp[k] = p[k]
                 if p['ten']: sp['ten'] = p['ten']      # 원문 표가 확정일자·배당요구까지 있어 우선
+                c0 = sp.get('chk') or {}
+                sp['chk'] = {k: bool(c0.get(k) or p['chk'].get(k)) for k in ('base', 'take', 'ten')}
                 sp['take'] = dict(sp.get('take') or {}, **p['take'])
                 if p['takeAmt']: sp['takeAmt'] = p['takeAmt']
                 sp['src'] = 'pdf'
@@ -550,21 +722,28 @@ def collect(cl):
         page = 1
         while page <= 20:
             rows, total = parse_search(cl.post('/pgj/pgjsearch/searchControllerMain.on', search_body(sd, page, 50, d_from, d_to), 'search'))
+            if rows and page == 1: debug_row(rows[0])
             for r in rows:
                 it = parse_row(r)
                 if it and it['flbd'] == 1 and it['id'] not in items: items[it['id']] = it
             log(SIDO[sd], 'page', page, 'rows', len(rows), 'total', total, 'kept', len(items))
             if not rows or page * 50 >= total: break
             page += 1
-    return list(items.values())
+    out = list(items.values())
+    hi = sum(1 for x in out if x['rate'] >= 99)
+    log('rate>=99%', hi, 'of', len(out), 'minSrc', {k: sum(1 for x in out if x['minSrc'] == k) for k in ('notify', 'minmae')},
+        'area', sum(1 for x in out if x['area']), 'coords', sum(1 for x in out if x['lat']))
+    return out
 
 
 def main():
     lv = live()
     sample = os.environ.get('AUC_SAMPLE')
-    if not sample and not FORCE and lv and str(lv.get('updated', ''))[:10] == NOW.strftime('%Y-%m-%d'):
-        return keep(lv, 'already today')          # 하루 1번만 수집
-    old = {x['id']: x for x in (lv or {}).get('items', []) if isinstance(x, dict) and 'id' in x}
+    fresh = lv and lv.get('items') and all(isinstance(x, dict) and x.get('pv') == 2 for x in lv['items'][:20])
+    if not sample and not FORCE and fresh and str(lv.get('updated', ''))[:10] == NOW.strftime('%Y-%m-%d'):
+        return keep(lv, 'already today')          # 하루 1번만 수집 (옛 형식이면 오늘 받았어도 다시)
+    # 어제 받은 상세는 재사용 — 단 이번 형식(pv 2)으로 받은 것만 (옛 값은 최저가·면적·기일·명세서 칸이 틀렸음)
+    old = {x['id']: x for x in (lv or {}).get('items', []) if isinstance(x, dict) and 'id' in x and x.get('pv') == 2}
     if sample:   # 저장된 응답으로 시험: {"search":[응답...], "case":{"법원|사건":응답}}
         s = json.load(open(sample, encoding='utf-8'))
         items = []
@@ -575,21 +754,24 @@ def main():
         for it in items:
             c = s.get('case', {}).get(it['courtCode'] + '|' + it['caseNo'])
             if c:
-                cd = parse_case(c)
+                cd = parse_case(c, it['itemNo'])
                 if cd: it.update(cd)
             g = s.get('gds', {}).get(it['id'])           # {"id": pgj15B 응답}
             if g:
-                gg = parse_gds(g); it['specReady'] = gg['specReady']
+                gg = parse_gds(g); it['specReady'] = gg['specReady']; apply_extra(it, gg.get('extra'))
                 if gg.get('spec'): it['spec'] = gg['spec']
             cu = s.get('curst', {}).get(it['id'])        # {"id": 현황조사서 응답}
             if cu and it.get('spec') is not None:
-                ten, poss = parse_curst(cu); it['spec']['ten'] = ten
+                ten, poss, ten_ok = parse_curst(cu); it['spec']['ten'] = ten
+                if ten_ok: it['spec']['chk']['ten'] = True
                 if poss: it['spec']['poss'] = poss
             tx = s.get('spectext', {}).get(it['id'])     # {"id": 명세서 원문 텍스트}
             if tx:
                 p = parse_spec_text(tx); sp = it.get('spec') or {}
                 for k in ('base', 'baseType', 'deadline', 'takeTxt', 'surfTxt', 'remark', 'ten', 'take', 'takeAmt'):
                     if p[k]: sp[k] = p[k]
+                c0 = sp.get('chk') or {}
+                sp['chk'] = {k: bool(c0.get(k) or p['chk'].get(k)) for k in ('base', 'take', 'ten')}
                 sp['src'] = 'pdf'; sp['at'] = NOW.strftime('%Y-%m-%d'); it['spec'] = sp; it['specReady'] = True
         return finish(items, 'sample')
     cl = Client(max_calls=40 + MAX_DETAIL + MAX_SPEC * 3 + MAX_SPEC_PDF * 8)
@@ -603,17 +785,21 @@ def main():
         return keep(lv, 'no items')
     # 사건 상세 (기일내역 등) — 매각기일 가까운 것부터, 어제 받은 것은 재사용
     items.sort(key=lambda x: x['saleDate'] or '9999')
-    n = 0
+    n = 0; case_cache = {}
     for it in items:
         o = old.get(it['id'])
+        if o:   # 물건 상세에서 얻은 전유면적·회차별 최저가
+            apply_extra(it, {'area': o.get('area') if o.get('areaSrc') == 'detail' else None, 'phist': o.get('phist')})
         if o and o.get('hist') is not None:
             for k in ('caseName', 'rcpt', 'start', 'claim', 'hist', 'claimDeadline', 'related', 'resale'):
                 if k in o: it[k] = o[k]
             continue
-        if n >= MAX_DETAIL or time.time() - T0 > TIME_BUDGET: continue
+        ck = it['courtCode'] + '|' + it['caseNo']
+        if ck not in case_cache and (n >= MAX_DETAIL or time.time() - T0 > TIME_BUDGET): continue
         try:
-            j = cl.post('/pgj/pgj15A/selectAuctnCsSrchRslt.on', {'dma_srchCsDtlInf': {'cortOfcCd': it['courtCode'], 'csNo': it['caseNo']}}, 'case')
-            cd = parse_case(j); n += 1
+            if ck not in case_cache:   # 물건번호만 다른 같은 사건은 한 번만 부른다
+                case_cache[ck] = cl.post('/pgj/pgj15A/selectAuctnCsSrchRslt.on', {'dma_srchCsDtlInf': {'cortOfcCd': it['courtCode'], 'csNo': it['caseNo']}}, 'case'); n += 1
+            cd = parse_case(case_cache[ck], it['itemNo'])
             if cd: it.update(cd)
         except Blocked as e:
             log('BLOCKED at case', e, 'stop details'); break
@@ -624,7 +810,7 @@ def main():
     ns = npdf = 0
     for it in items:
         o = old.get(it['id'])
-        if o and o.get('spec') and (o['spec'].get('src') == 'pdf' or npdf >= MAX_SPEC_PDF):
+        if o and o.get('spec') and o['spec'].get('chk') and (o['spec'].get('src') == 'pdf' or npdf >= MAX_SPEC_PDF):
             it['spec'] = o['spec']; it['specReady'] = True; continue
         if ns >= MAX_SPEC or time.time() - T0 > SPEC_BUDGET:
             if o and o.get('spec'): it['spec'] = o['spec']; it['specReady'] = True
