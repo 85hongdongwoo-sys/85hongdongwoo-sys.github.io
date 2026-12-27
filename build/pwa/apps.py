@@ -1,5 +1,6 @@
 # 홈 화면 앱으로 설치 버튼을 보여줄 '매일 쓰는 도구' (경로, 앱 이름(홈 화면 글자), 아이콘 이모지, 아이콘 배경색)
 APPS = [
+    ('/design/screen-light.html', '조명판', '💡', '#F3F0FF'),
     ('/medical/pharmacy-open.html', '문 연 약국', '💊', '#FFF1F3'),
     ('/medical/emergency-room.html', '응급실', '🚑', '#FFF1F3'),
     ('/life/air-quality.html', '미세먼지', '😷', '#EEF4FF'),
