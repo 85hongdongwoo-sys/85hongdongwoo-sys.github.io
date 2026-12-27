@@ -118,7 +118,7 @@ AU_CSS = """<style>
 .near-k{background:#EEF0FF;border-radius:4px;padding:0 4px}
 .au-src{display:inline-block;font-size:11.5px;color:#0E7490;background:#E6F6F8;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
 @media(max-width:420px){.au-kpi{grid-template-columns:1fr 1fr}.au-res b{font-size:16px}.au-nums b{font-size:14px}}
-</style>"""
+.au-nums span small{display:block;font-size:10.5px;color:#7A7FA8;margin-top:1px}.au-t th small{font-weight:400;font-size:11px;color:#7A7FA8}</style>"""
 
 AU_HTML = AU_CSS + """
 <script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=""" + KAKAO_KEY + """&autoload=false&libraries=services,clusterer"></script>
@@ -284,7 +284,7 @@ function gainTxt(a){return a.mk?'<b class="'+(a.gain>=0?'pos':'neg')+'">'+eok(a.
 function card(it,i){var a=it._a,u=unitOf(it),sok=!it.spec||specOK(it,a.o);
  return '<div class="au-card" data-i="'+i+'" tabindex="0"><div class="au-top"><span class="au-g g-'+a.grade+'" title="안전도 '+a.score+'점">'+a.grade+'</span><span class="nm">'+esc(it.danji||it.dong+' '+(it.type==='ofc'?'오피스텔':'아파트'))+'</span>'+(it.spec?(sok?'<span class="au-ty sp" title="매각물건명세서 자동 반영">명세서</span>':'<span class="au-ty chk" title="명세서 일부 칸을 확인하지 못했어요">명세서 확인 필요</span>'):'')+'<span class="au-ty'+(it.type==='ofc'?' ofc':'')+'">'+(it.type==='ofc'?'오피스텔':'아파트')+'</span></div>'+
  (u||multi(it)?'<div class="au-unit">'+(multi(it)?'<span>물건 '+esc(it.itemNo)+'</span>':'')+esc(u)+'</div>':'')+'<div class="au-ad">'+esc(it.sido+' '+it.sigungu+' '+it.dong)+(it.area?' · '+it.area+'㎡('+py(it.area)+'평)':'')+' · '+esc(it.court.replace('지방법원','').replace('지원',' 지원'))+' '+esc(it.caseNo)+'</div>'+
- '<div class="au-nums"><div><span>감정가</span><b>'+eok(it.appraisal)+'</b></div><div><span>최저가</span><b>'+eok(it.minPrice)+'<i>'+Math.round(it.rate)+'%</i></b></div><div><span>시세</span><b>'+(a.mk?eok(a.mk):'<em class="wait">대기</em>')+'</b></div></div>'+
+ '<div class="au-nums"><div><span>감정가<small>법원 평가액</small></span><b>'+eok(it.appraisal)+'</b></div><div><span>최저가<small>이번 입찰 최저</small></span><b>'+eok(it.minPrice)+'<i>'+Math.round(it.rate)+'%</i></b></div><div><span>시세<small>최근 실거래</small></span><b>'+(a.mk?eok(a.mk):'<em class="wait">대기</em>')+'</b></div></div>'+
  '<div class="au-foot"><span>매각 '+md(it.saleDate)+' ('+dday(it.saleDate)+')</span><span>예상 낙찰 <b>'+eok(a.est)+'</b> · 수익 '+gainTxt(a)+'</span></div></div>';
 }
 var VIEW=[];
@@ -342,7 +342,7 @@ var GTXT={A:'권리관계가 깔끔해 보여요. 시세·명도만 확인하면
 function paint(){var it=CUR;if(!it)return;var a=analyze(it),o=a.o,m=a.m;
  var h='<div class="au-ph"><h3 id="auPT">'+esc(it.danji||it.dong)+(unitOf(it)?' '+esc(unitOf(it)):'')+' · '+esc(it.caseNo)+(multi(it)?' (물건 '+esc(it.itemNo)+')':'')+'</h3><button class="au-x" id="auX">닫기</button></div><div class="au-pb">';
  h+='<div class="au-sec"><div class="au-ring">'+ring(a.score,a.grade)+'<div class="t"><b>안전도 '+a.grade+'등급</b><br>'+GTXT[a.grade]+'<div class="au-dl">'+esc(it.addr)+'</div></div></div></div>';
- h+='<div class="au-sec"><h4>물건 정보</h4><div class="au-tw"><table class="au-t"><tr><th>감정가</th><td>'+eok(it.appraisal)+'</td><th>최저가</th><td>'+eok(it.minPrice)+' ('+Math.round(it.rate)+'%)</td></tr>'+
+ h+='<div class="au-sec"><h4>물건 정보</h4><div class="au-tw"><table class="au-t"><tr><th>감정가</th><td>'+eok(it.appraisal)+'</td><th>최저가<br><small>이번 입찰 최저</small></th><td>'+eok(it.minPrice)+' ('+Math.round(it.rate)+'%)</td></tr>'+
   '<tr><th>매각기일</th><td>'+esc(it.saleDate)+' '+dday(it.saleDate)+'</td><th>보증금</th><td>'+eok(a.dep)+' ('+Math.round(a.depR*100)+'%)</td></tr>'+
   '<tr><th>면적</th><td>'+(it.area?it.area+'㎡ ('+py(it.area)+'평)':'-')+'</td><th>법원</th><td>'+esc(it.court)+' '+esc(it.dept||'')+'</td></tr>'+
   (it.claimDeadline?'<tr><th>배당요구종기</th><td>'+esc(it.claimDeadline)+'</td><th>청구금액</th><td>'+eok(it.claim)+'</td></tr>':'')+
