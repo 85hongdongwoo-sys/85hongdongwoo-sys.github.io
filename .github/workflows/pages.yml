@@ -170,6 +170,10 @@ jobs:
         run: python3 build/prune_pages.py _site
       - name: 넘기는 페이지 정리 — 합친 도구 옛 주소 넘김·넘김 사슬/깨진 넘김 고치기·내부 링크를 최종 주소로·사이트맵에서 빼기 (2026-12-27)
         run: python3 build/fix_redirects.py _site
+      - name: 지운 값 페이지로 가는 링크 마지막 정리 + 사이트 전체 깨진 내부 링크 검사 (경고만, 배포는 계속) (2026-12-27)
+        run: |
+          python3 build/remove_thin.py _site relink || true   # 뒤 단계가 지운 값 페이지 링크를 다시 넣었으면 정리
+          python3 build/check_links.py _site || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
