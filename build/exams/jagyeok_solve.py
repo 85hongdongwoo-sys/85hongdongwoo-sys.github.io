@@ -95,7 +95,7 @@ for r in Q['rows']:
     for name, path, seq in r['files']:
         for lab, u in PM.get(seq, []):
             fn = u.rsplit('/', 1)[1]
-            if fn in SKIP: continue
+            if fn in SKIP or not fn.lower().endswith('.pdf'): continue   # 한글 파일(hwp)은 풀이 대상 아님
             x = rule(g, r, lab, fn)
             if not x: continue
             host = next((h for h in HOSTS if os.path.exists(os.path.join(ROOT, h, 'q', fn))), None)

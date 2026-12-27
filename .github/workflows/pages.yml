@@ -31,6 +31,7 @@ jobs:
           python3 build/gx/gen_gx.py || true   # 기출 사이드바 데이터(새 기출·일정) + 일정/공지/추천/출석 페이지
           python3 build/law/gen_law_page.py || true   # 법령검색 + 조문별 기출 페이지 (조문 원문: data/law/articles.json, law-text.yml 이 매주 받음)
           cp -r overlay/. _site/
+          python3 build/merge_tools.py _site || true   # 같은 기능 도구 합치기: 대표 페이지에 옮겨 올 기능·검색어 넣기 (2026-12-27, 목록 build/merged_tools.json)
           python3 build/patch_site.py _site
           python3 build/patch_xp_steps.py _site || true   # 사용 방법 단계 그림: 새 그림 크기·크게 보이기
           python3 build/patch_move3d.py _site || true   # 이사 체크리스트·평수: 이사 짐 3D 쌓기 칸 (2026-12-25)
@@ -167,6 +168,8 @@ jobs:
         run: python3 build/cut_calc_links.py _site
       - name: 정리용 페이지 빼기 — 계산기 사이트로 넘기던 옛 주소·글 짧은 검색 제외 페이지 (2026-12-25)
         run: python3 build/prune_pages.py _site
+      - name: 넘기는 페이지 정리 — 합친 도구 옛 주소 넘김·넘김 사슬/깨진 넘김 고치기·내부 링크를 최종 주소로·사이트맵에서 빼기 (2026-12-27)
+        run: python3 build/fix_redirects.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

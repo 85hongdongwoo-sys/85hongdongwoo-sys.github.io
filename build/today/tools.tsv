@@ -290,7 +290,6 @@
 /doc/anki-viewer.html	Anki 덱 열어 보기·엑셀로 (.apkg 카드 내용 표로 꺼내기)
 /doc/apology-letter.html	반성문 양식 (학교·직장·가정용 반성문 쓰기 PDF)
 /doc/business-card.html	명함 만들기 (인쇄용 명함 PDF, A4 10장)
-/doc/calendar-print.html	달력 만들기 (인쇄용 PDF, 한국 공휴일·음력)
 /doc/career-cert.html	경력증명서 양식 (회사 발급용 PDF)
 /doc/career-description.html	경력기술서 양식 (프로젝트별 경력 정리 PDF·워드)
 /doc/certificate.html	상장·표창장 만들기 (여러 명 한 번에 PDF)
@@ -709,7 +708,6 @@
 /sheet/meal-plan.html	식단표 만들기 (주간·월간 식단표 엑셀)
 /sheet/menu-cost.html	메뉴 원가표 (식당 원가율)
 /sheet/monthly-schedule.html	월간 근무 스케줄표
-/sheet/moving-checklist.html	이사 체크리스트 엑셀 (D-60부터 전입신고까지)
 /sheet/overtime.html	시간외 근무 기록표 (평일·휴일 연장근무 집계)
 /sheet/parttime-hours.html	아르바이트 근무시간 기록표 (주휴수당 자동)
 /sheet/payroll.html	급여 대장 엑셀 (4대보험 자동 공제)
@@ -833,7 +831,6 @@
 /text/hanja-hangul.html	한자 한글 변환 (한자 독음 읽기)
 /text/hashtag.html	해시태그 정리 (중복 제거·띄어쓰기·개수 맞추기)
 /text/josa.html	조사 자동 붙이기 (이름 목록에 을/를·이/가·은/는 맞춰 문장 만들기)
-/text/kakao-analyze.html	카톡 대화 분석
 /text/kakao-excel.html	카톡 대화 엑셀 변환 (대화 내보내기 → 표)
 /text/kana.html	히라가나·가타카나·로마자 변환 + 가나 읽기 퀴즈
 /text/keyword-density.html	블로그 키워드 밀도 (키워드 반복 횟수·비율)

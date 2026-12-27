@@ -507,9 +507,11 @@ def qnet_pages(Q):
                 pdfs = PM.get(f[2])
                 if pdfs:
                     for l, u in pdfs:
-                        lab = f'{l} PDF'; used[lab] += 1
+                        hw = u.lower().endswith(('.hwp', '.hwpx'))   # 낱개 한글 파일도 우리 릴리스에 올림 (2026-12-27)
+                        lab = (qlabel(f[0]) + (' (고화질)' if '고화질' in f[0] else '')) if not f[0].lower().endswith('.zip') else f'{l} PDF'; used[lab] += 1
                         if used[lab] > 1: lab += f' ({used[lab]})'
-                        out.append(f'<a href="{E(u)}" target="_blank" rel="noopener" title="{E(f[0])} 중 {E(l)} (출처: 한국산업인력공단, 공공누리 제1유형)">{E(lab)}</a>')
+                        hc = ' class="l"' if hw else ''
+                        out.append(f'<a{hc} href="{E(u)}" target="_blank" rel="noopener" title="{E(f[0])} 중 {E(l)} (출처: 한국산업인력공단, 공공누리 제1유형)">{E(lab)}</a>')
                     continue
                 lab = qlabel(f[0])
                 if '고화질' in f[0]: lab += ' (고화질)'

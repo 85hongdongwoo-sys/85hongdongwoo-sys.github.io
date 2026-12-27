@@ -25,9 +25,9 @@ TOOLS = {
     'ledboard':  ('/life/led-board.html', 'LED 전광판 만들기', '흐르는 글자 전광판, 응원·행사·홍보'),
     'kbasmr':    ('/life/keyboard-asmr.html', '키보드 타건음 ASMR', '청·갈·적축 타건음, 집중·ASMR'),
     'noise':     ('/life/noise-meter.html', '소음 측정기 (데시벨)', '마이크로 dB 실시간 측정'),
-    'ocr':       ('/image/photo-ocr.html', '사진 글자 추출·번역 (OCR)', '이미지 속 글자 추출+번역'),
+    'ocr':       ('/image/ocr.html', '사진 글자 추출·번역 (OCR)', '이미지 속 글자 추출+번역'),   # 2026-12-27 photo-ocr 합침
     'mirror':    ('/life/mirror.html', '카메라 거울', '앞 카메라 거울, 확대·밝기'),
-    'bigtimer':  ('/life/big-timer.html', '큰 타이머·스톱워치', '전체화면 카운트다운·알림음'),
+    'bigtimer':  ('/calendar/timer.html', '큰 타이머·스톱워치', '전체화면 카운트다운·알림음'),   # 2026-12-27 big-timer 합침
     'neon':      ('/image/neon-sign.html', '네온사인 간판 만들기', '네온 글자 → 정사각 이미지 저장'),
     'kakao':     ('/life/kakao-chat-analysis.html', '카톡 대화 분석', '카톡 썸 분석·단톡방 순위·2026 결산, 무료'),
     'moneyapps': ('/life/money-apps.html', '돈 버는 앱 추천·앱테크 계산기', '걷기·설문·퀴즈 앱 11개 비교, 한 달 수익 계산'),
@@ -50,7 +50,7 @@ TARGETS = {
     'ai/english-study.html':       ['pickle'],
     'ai/image-prompt.html':        ['pickle'],
     'calendar/pomodoro.html':      ['focus', 'bigtimer', 'servertime'],
-    'calendar/timer.html':         ['bigtimer', 'servertime'],
+    'calendar/timer.html':         ['servertime', 'notepad'],
     'calendar/multi-timer.html':   ['bigtimer', 'focus'],
     'calendar/interval-timer.html':['bigtimer', 'focus'],
     'calendar/exam-dday.html':     ['servertime', 'bigtimer'],
@@ -90,7 +90,6 @@ TARGETS = {
     'life/omok.html':              ['janggi'],
     'life/chess.html':             ['janggi'],
     'life/chess-clock.html':       ['janggi'],
-    'life/big-timer.html':         ['notepad'],
     'life/keyboard-asmr.html':     ['notepad'],
 }
 
@@ -164,7 +163,7 @@ for rel in ['life/sms-budget.html', 'life/subsidy.html', 'life/split-bill.html',
 
 # 칼퇴시계(퇴근 시간 계산기) 연결 (2026-12-11): 급여·근무시간·시계 유입 페이지에서
 LEAVE = ('/life/leave-timer.html', '퇴근 시간 계산기 · 퇴근까지 남은 시간 (칼퇴시계)', '출근 시각만 넣으면 퇴근 카운트다운, 야근 수당·주 52시간까지')
-for rel in ['sheet/parttime-hours.html', 'life/min-wage-2027.html', 'sheet/payroll.html', 'life/big-timer.html', 'calendar/payday.html', 'calendar/timer.html']:  
+for rel in ['sheet/parttime-hours.html', 'life/min-wage-2027.html', 'sheet/payroll.html', 'calendar/payday.html', 'calendar/timer.html']:  
     p = os.path.join(root, rel)
     if not os.path.exists(p):
         print('leave link: missing', rel); continue
