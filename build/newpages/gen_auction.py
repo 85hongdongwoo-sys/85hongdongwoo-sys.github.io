@@ -340,7 +340,7 @@ function render(){
  MULTI={};S.items.forEach(function(x){var k=x.courtCode+'|'+x.caseNo;MULTI[k]=(MULTI[k]||0)+1});VIEW=filtered();
  var n=VIEW.length,ga=VIEW.filter(function(x){return x._a.grade==='A'}).length;
  var avgR=n?Math.round(VIEW.reduce(function(s,x){return s+x.rate},0)/n):0;
- var soon=VIEW.filter(function(x){var d=dday(x.saleDate);return d==='오늘'||(/^D-\d$/).test(d)}).length;
+ var soon=VIEW.filter(function(x){var d=dday(x.saleDate);return d==='오늘'||(/^D.[1-7]$/).test(d)}).length;
  $('#auKpi').innerHTML='<div>물건<b>'+n+'건</b></div><div>안전 A등급<b>'+ga+'건</b></div><div>평균 최저가율<b>'+avgR+'%</b></div><div>7일 안 매각<b>'+soon+'건</b></div>';
  $('#auList').innerHTML=n?VIEW.map(card).join(''):'<div class="au-empty">조건에 맞는 1회 유찰 물건이 없어요.<br><span style="font-size:12.5px">매각기일이 2주 안에 잡힌 물건만 공개돼요. 지역·용도를 바꿔 보세요.</span></div>';
  $$('.au-card').forEach(function(el){el.onclick=function(){open(VIEW[+el.dataset.i])};el.onkeydown=function(e){if(e.key==='Enter')el.onclick()}});
