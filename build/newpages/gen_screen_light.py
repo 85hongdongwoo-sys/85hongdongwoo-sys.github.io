@@ -11,6 +11,7 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hwp'))
 import gen_hwp_tools as G
+G.DATE = '2026-12-27'
 
 SL_CSS = """<style>
 .sl{--p:#6E56D8;--pd:#4B36A8;--ps:#F1EDFD;--pl:#DDD5FA;--tl:#1F9E95;--tld:#137A72;--tls:#E4F6F3;--cr:#E0607E;--crd:#B83A5A;--crs:#FDEBEF;--sk:#3D8FE0;--skd:#2B6FB8;--sks:#E8F2FD;--ink:#1E2340;--sub:#596081;--line:#E2E5F3;--bg:#F6F7FD;
@@ -103,6 +104,21 @@ SL_CSS = """<style>
 .sl-hud .sl-seg button[aria-pressed=true]{background:#fff;color:#2A2457}
 .sl-toast{position:absolute;left:50%;top:42%;z-index:3;transform:translate(-50%,-50%);background:rgba(18,16,38,.72);color:#fff;border-radius:16px;padding:12px 18px;font-size:16px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:88vw;text-align:center;word-break:keep-all;line-height:1.45}
 .sl-toast.on{opacity:1}
+/* 조절 메뉴 = 페이지 위쪽 도구와 같은 디자인(흰 카드·프리셋 카드·연한 막대) (2026-12-27 "원래 디자인으로") */
+.sl-hud{background:rgba(255,255,255,.94);border:1px solid #E6E4F5;border-radius:20px;box-shadow:0 8px 30px rgba(40,40,110,.18);padding:12px 12px 10px;color:#1E2340}
+.sl-hint{color:#6B6F8E}
+.sl-chips{gap:7px;padding:1px 0 8px}
+.sl-chips button{gap:8px;border:1px solid #E6E4F5;background:#fff;color:#1E2340;border-radius:14px;padding:6px 10px 6px 6px;font-size:13px}
+.sl-chips button i{width:24px;height:24px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(30,35,64,.10)}
+.sl-chips button[aria-pressed=true]{background:#F3F0FF;color:#4B3BB5;border-color:#6E56D8;box-shadow:0 0 0 1px #6E56D8 inset}
+.sl-hud .sl-row{margin:0 0 4px}
+.sl-hud .sl-row label,.sl-hud .sl-row output{color:#6B6F8E;font-size:13px}
+.sl-hud .sl-row output{color:#1E2340}
+.sl-hud .sl-seg{background:#F4F3FB;border-radius:12px;margin:6px 0 0}
+.sl-hud .sl-seg button{color:#6B6F8E;font-size:13px;padding:7px 3px}
+.sl-hud .sl-seg button[aria-pressed=true]{background:#fff;color:#4B3BB5;box-shadow:0 1px 4px rgba(60,70,160,.14)}
+.sl-top button{background:rgba(255,255,255,.94);color:#1E2340;border:1px solid #E6E4F5;box-shadow:0 4px 14px rgba(40,40,110,.14)}
+.sl-top .nm{background:rgba(255,255,255,.78);color:#1E2340;border:1px solid rgba(230,228,245,.9)}
 html.sl-lock,html.sl-lock body{overflow:hidden!important}
 @media(min-width:760px){
  .sl-stage{padding:24px 26px;gap:26px}
@@ -114,7 +130,9 @@ html.sl-lock,html.sl-lock body{overflow:hidden!important}
  .sl-ck{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
  .sl-cols>.sl-sec+.sl-sec{margin-top:0}
- .sl-hud{left:50%;right:auto;width:560px;margin-left:-280px;bottom:16px}
+ .sl-hud{left:16px;right:16px;bottom:16px;padding:14px 18px 12px}
+ .sl-chips button{font-size:14px;padding:7px 14px 7px 7px}
+ .sl-hud .sl-row{grid-template-columns:64px minmax(0,1fr) 64px}
 }
 @media(max-width:370px){.sl-dev{width:96px}.sl-now .nm{font-size:18px}.sl-row{grid-template-columns:62px minmax(0,1fr) 56px}}
 </style>"""
