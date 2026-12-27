@@ -77,3 +77,35 @@ for dp, _, fs in os.walk(root):
         if t != s:
             open(f, 'w', encoding='utf-8').write(t); fixed += 1
 print(f'prune: removed {n_red} calc redirects + {n_thin} thin noindex pages; fixed {fixed} files, unlinked {links} links')
+
+# 3) 구글에 실제로 나오던 옛 계산기 주소 + 영어 옛 주소는 계산기 사이트의 같은 페이지로 바로 넘긴다 (2026-12-27).
+#    내용·링크·사이트맵 없이 이동만 한다. noindex 를 붙이지 않아야 구글이 '이사'로 읽는다.
+#    목록에 없는 옛 주소는 404.html 의 스크립트가 넘긴다. 이미 진짜 도구가 있는 주소는 건드리지 않는다.
+MV = json.load(open(os.path.join(HERE, 'moved_to_calc.json'), encoding='utf-8'))
+n_mv = 0
+for p, t in MV.items():
+    f = os.path.join(root, p)
+    if os.path.exists(f):
+        continue
+    u = 'https://honglifecalc.com' + t
+    os.makedirs(os.path.dirname(f) or root, exist_ok=True)
+    open(f, 'w', encoding='utf-8').write(
+        '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>honglifecalc.com</title><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0; url={u}">'
+        f'<script>location.replace("{u}"+location.search+location.hash)</script></head>'
+        f'<body><p><a href="{u}">{u}</a></p></body></html>')
+    n_mv += 1
+print(f'prune: moved-to-calc stubs {n_mv}')
+# robots.txt 가 폴더째 막아 둔 곳(patch_site.py)에 있는 이동 주소는 하나씩 열어 준다 — 막혀 있으면 구글이 이동을 못 읽는다.
+rp = os.path.join(root, 'robots.txt')
+if os.path.isfile(rp):
+    r = open(rp, encoding='utf-8').read()
+    blocked = re.findall(r'^Disallow: (/\S+)$', r, re.M)
+    al = []
+    for p in sorted(MV):
+        ln = 'Allow: ' + re.sub(r'index\.html$', '', '/' + p) + '$'
+        if any(('/' + p).startswith(b) for b in blocked) and ln not in r:
+            al.append(ln)
+    if al and 'Allow: /\n' in r:
+        open(rp, 'w', encoding='utf-8').write(r.replace('Allow: /\n', 'Allow: /\n' + '\n'.join(al) + '\n', 1))
+    print(f'prune: robots allow {len(al)}')
