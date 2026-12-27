@@ -15,7 +15,10 @@ GitHub Actions 배포 때 실행:  python3 build/pubdata/auction.py _site
 - 표준 라이브러리만 사용 (urllib, http.cookiejar).
 환경변수: AUC_FORCE=1 (오늘 이미 받았어도 다시), AUC_MAX_DETAIL (사건 조회 최대 건수, 기본 120),
           AUC_MAX_SPEC (명세서·현황조사서 조회 최대 물건 수, 기본 60), AUC_SPEC_PDF (명세서 원문 텍스트까지 받을 최대 수, 기본 20, 0=끔)
-          AUC_SAMPLE=파일.json (네트워크 없이 저장된 응답으로 파서 시험)"""
+          AUC_SAMPLE=파일.json (네트워크 없이 저장된 응답으로 파서 시험), AUC_SALE_PAGES (매각결과 시도별 최대 쪽수, 기본 30)
+- 매각결과(실제 낙찰): 매각결과검색 POST /pgj/pgjsearch/selectDspslSchdRsltSrch.on 을 시도별로 받아 sales.json 에 최근 183일 쌓고
+  rates.json(시군구·시도·수도권 × 아파트/오피스텔 × 유찰 0/1/2회 이상 낙찰가율 중앙값·25~75%·건수, 시도별 월 추이)을 만든다.
+  법원은 매각기일 다음날부터 7일만 결과를 보여 주므로 6개월치는 매일 쌓아야 채워진다."""
 import json, os, re, sys, time, random, urllib.request, urllib.parse, http.cookiejar
 from datetime import datetime, timedelta, timezone
 
@@ -828,6 +831,166 @@ def main():
     finish(items, 'ok')
 
 
+# ── 매각결과(실제 낙찰) → 낙찰가율 표 /data/pub/auction/rates.json ──
+# 화면: 경매물건 > 매각결과검색 (PGJ158M01 → PGJ158M02). 요청은 물건상세검색과 같은 본문 모양(statNum 3)으로
+#   POST /pgj/pgjsearch/selectDspslSchdRsltSrch.on  {dma_pageInfo, dma_srchGdsDtlSrchInfo}
+# 법원은 매각기일 다음날부터 7일 동안만 그 기일의 결과를 보여 준다 → 매일 받은 결과를 sales.json 에 쌓아(최근 183일) 표를 만든다.
+SALES_LIVE = 'https://honglife.co.kr/data/pub/auction/sales.json'
+RATES_LIVE = 'https://honglife.co.kr/data/pub/auction/rates.json'
+SALE_DAYS = 183
+SALE_PAGES = int(os.environ.get('AUC_SALE_PAGES', '30') or 30)
+MIN_N = 5
+REF['sale'] = '/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ158M00.xml'
+EXTRA['sale'] = {'submissionid': 'mf_wfm_mainFrame_sbm_selectDspslRsltSrch', 'sc-userid': 'SYSTEM'}
+
+
+def sale_body(sido, page, size=50):
+    """매각결과검색 화면(PGJ158M01)이 넘기는 srchInfo 와 같은 키. 소재지(지번)=시도, 용도 대분류=건물, 매각결과=전체(매각가로 걸러냄)"""
+    return {
+        'dma_pageInfo': {'pageNo': page, 'pageSize': size, 'bfPageNo': '', 'startRowNo': '', 'totalCnt': '', 'totalYn': 'Y', 'groupTotalCount': ''},
+        'dma_srchGdsDtlSrchInfo': {
+            'pgmId': 'PGJ158M01', 'statNum': '3', 'cortStDvs': '2', 'cortOfcCd': '', 'jdbnCd': '', 'csNo': '',
+            'rprsAdongSdCd': sido, 'rprsAdongSggCd': '', 'rprsAdongEmdCd': '', 'rdnmSdCd': '', 'rdnmSggCd': '', 'consonant': '', 'rdnmNo': '',
+            'auctnGdsStatCd': '', 'lclDspslGdsLstUsgCd': '20000', 'mclDspslGdsLstUsgCd': '', 'sclDspslGdsLstUsgCd': '',
+            'dspslAmtMin': '', 'dspslAmtMax': '', 'aeeEvlAmtMin': '', 'aeeEvlAmtMax': '', 'flbdNcntMin': '', 'flbdNcntMax': '', 'lafjOrderBy': ''}}
+
+
+def parse_sale(row):
+    """매각결과 한 줄 → {id,t,sd,sg,ap,sold,mn,d,f} (주소·이름은 저장하지 않음). 매각가가 없으면(유찰 등) None"""
+    t = usage_type(row)
+    if not t: return None
+    ap = amt(row.get('gamevalAmt')); sold = amt(row.get('maeAmt'))
+    if not ap or not sold: return None
+    r = sold / ap
+    if not (0.2 <= r <= 3.0): return None          # 지분·일괄매각 오류값 등
+    remarks = strip(row.get('mulBigo'))
+    if re.search(r'지분\s*매각|공유\s*지분|지분만', remarks): return None   # 지분 매각은 낙찰가율이 크게 낮아 표를 흐림
+    sd_cd = strip(row.get('srchHjguSidoCd') or row.get('daepyoSidoCd'))[:2]
+    sd = SIDO.get(sd_cd, strip(row.get('hjguSido'))[:2])
+    if sd not in ('서울', '경기', '인천'): return None
+    mn = amt(row.get('minmaePrice'))
+    f = row.get('yuchalCnt')
+    f = amt(f) if strip(f) != '' else None
+    if f is None and mn:   # 유찰횟수 칸이 비면 최저가율로 추정 (20%·30% 저감)
+        q = mn / ap
+        import math
+        f = 0 if q > 0.97 else max(1, min(5, round(math.log(q) / math.log(0.7 if sd == '인천' else 0.8))))
+    d = ymd(row.get('maeGiil'))
+    if not d: return None
+    case = strip(row.get('srnSaNo') or row.get('printCsNo')) or strip(row.get('saNo'))
+    return {'id': '%s|%s|%s' % (strip(row.get('boCd')), case, strip(row.get('maemulSer')) or '1'), 't': t, 'sd': sd,
+            'sg': strip(row.get('hjguSigu')), 'ap': ap, 'sold': sold, 'mn': mn, 'd': d, 'f': f or 0}
+
+
+def _q(v, p):
+    """정렬된 v 의 p 분위수(선형 보간)"""
+    if not v: return None
+    k = (len(v) - 1) * p; lo = int(k); hi = min(lo + 1, len(v) - 1)
+    return v[lo] + (v[hi] - v[lo]) * (k - lo)
+
+
+def _stat(rs):
+    v = sorted(round(s['sold'] * 100.0 / s['ap'], 1) for s in rs)
+    return {'n': len(v), 'med': round(_q(v, .5), 1), 'p25': round(_q(v, .25), 1), 'p75': round(_q(v, .75), 1)}
+
+
+def fb(f):
+    return '0' if f <= 0 else '1' if f == 1 else '2'   # 유찰 0회·1회·2회 이상
+
+
+def build_rates(sales):
+    """시군구×용도×유찰(0/1/2+) → 중앙값·건수·25~75%. 시도×용도×유찰·수도권×용도×유찰도 같이(페이지가 5건 미만이면 위로 올려 씀).
+    월별 추이는 시도×용도(유찰 구분 없이)."""
+    g = {'sgg': {}, 'sido': {}, 'cap': {}}
+    for s in sales:
+        b = fb(s['f'])
+        g['sgg'].setdefault('|'.join((s['sd'], s['sg'], s['t'], b)), []).append(s)
+        g['sido'].setdefault('|'.join((s['sd'], s['t'], b)), []).append(s)
+        g['cap'].setdefault('|'.join((s['t'], b)), []).append(s)
+    out = {k: {kk: _stat(v) for kk, v in d.items()} for k, d in g.items()}
+    tr = {}
+    for s in sales:
+        tr.setdefault(s['sd'] + '|' + s['t'], {}).setdefault(s['d'][:7], []).append(s)
+    out['trend'] = {k: [dict(m=m, **_stat(v)) for m, v in sorted(d.items())] for k, d in tr.items()}
+    ds = sorted(s['d'] for s in sales)
+    out.update({'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'n': len(sales), 'from': ds[0] if ds else '', 'to': ds[-1] if ds else '',
+                'minN': MIN_N, 'source': '법원경매정보 매각결과검색(매각된 물건의 감정가·매각가)',
+                'def': '낙찰가율 = 매각가 ÷ 감정가. 유찰 = 그 매각기일 전까지 유찰된 횟수'})
+    return out
+
+
+def fetch_json(url):
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'HongLifeTools/1.0 (+https://honglife.co.kr)'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode('utf-8'))
+    except Exception as e:
+        log('no live', url.rsplit('/', 1)[-1], repr(e)[:100]); return None
+
+
+def write_named(name, obj):
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+
+
+def rates_log(r):
+    log('rates: sales', r['n'], r['from'], '~', r['to'])
+    for k in sorted(r['sido']):
+        x = r['sido'][k]; log('  sido', k, 'n', x['n'], 'med', x['med'], '(%s~%s)' % (x['p25'], x['p75']))
+    top = sorted(r['sgg'].items(), key=lambda kv: -kv[1]['n'])[:12]
+    for k, x in top:
+        log('  sgg', k, 'n', x['n'], 'med', x['med'], '(%s~%s)' % (x['p25'], x['p75']))
+
+
+def sales_main():
+    live_s = fetch_json(SALES_LIVE); live_r = fetch_json(RATES_LIVE)
+    old = [x for x in ((live_s or {}).get('sales') or []) if isinstance(x, dict) and x.get('ap') and x.get('sold')]
+    def keep_live(why):
+        if live_s: write_named('sales.json', live_s)
+        if live_r: write_named('rates.json', live_r)
+        log('sales kept live', why, len(old))
+    sample = os.environ.get('AUC_SAMPLE')
+    new = []
+    if sample:
+        s = json.load(open(sample, encoding='utf-8'))
+        for j in s.get('sales', []):
+            new += [x for x in (parse_sale(r) for r in parse_search(j)[0]) if x]
+        if not s.get('sales') and not old: return keep_live('sample has no sales')
+    else:
+        if not FORCE and live_r and str(live_r.get('updated', ''))[:10] == NOW.strftime('%Y-%m-%d'):
+            return keep_live('already today')
+        cl = Client(max_calls=SALE_PAGES * 3 + 6)
+        try:
+            for sd in SIDO:
+                page = 1; got = 0
+                while page <= SALE_PAGES:
+                    rows, total = parse_search(cl.post('/pgj/pgjsearch/selectDspslSchdRsltSrch.on', sale_body(sd, page), 'sale'))
+                    if rows and page == 1:
+                        log('sale row keys', ','.join(sorted(rows[0].keys()))[:600])
+                        log('sale row vals', json.dumps({k: strip(rows[0].get(k))[:40] for k in ('gamevalAmt', 'maeAmt', 'minmaePrice', 'yuchalCnt', 'maeGiil', 'mulStatcd', 'dspslUsgNm', 'hjguSigu')}, ensure_ascii=False))
+                    ps = [x for x in (parse_sale(r) for r in rows) if x]; new += ps; got += len(ps)
+                    log(SIDO[sd], 'sale page', page, 'rows', len(rows), 'total', total, 'apt/ofc sold', got)
+                    if not rows or page * 50 >= total: break
+                    page += 1
+        except Blocked as e:
+            log('BLOCKED at sales', e)
+        except Exception as e:
+            log('sales FAILED', repr(e)[:200])
+        if not new:
+            return keep_live('no new sales')
+    cut = (NOW - timedelta(days=SALE_DAYS)).strftime('%Y-%m-%d')
+    allm = {}
+    for x in old + new:
+        allm[x['id'] + '|' + x['d']] = x          # 같은 물건·같은 기일은 하나
+    sales = sorted((x for x in allm.values() if x['d'] >= cut), key=lambda x: x['d'])
+    log('sales new', len(new), 'old', len(old), 'kept', len(sales))
+    r = build_rates(sales)
+    write_named('sales.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'source': r['source'], 'days': SALE_DAYS, 'sales': sales})
+    write_named('rates.json', r)
+    rates_log(r)
+
+
 def finish(items, how):
     items.sort(key=lambda x: (x['saleDate'] or '9999', x['sido'], x['addr']))
     write({'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'source': '법원경매정보(courtauction.go.kr) 물건상세검색 공개 목록',
@@ -842,4 +1005,13 @@ if __name__ == '__main__':
     except Exception as e:   # 어떤 경우에도 배포를 막지 않는다
         log('FAILED', repr(e)[:300])
         try: keep(live(), 'exception')
+        except Exception: pass
+    try:   # 매각결과·낙찰가율 표 — 목록과 따로, 실패해도 라이브 사본 유지
+        sales_main()
+    except Exception as e:
+        log('sales exception', repr(e)[:300])
+        try:
+            for nm, u in (('sales.json', SALES_LIVE), ('rates.json', RATES_LIVE)):
+                j = fetch_json(u)
+                if j: write_named(nm, j)
         except Exception: pass
