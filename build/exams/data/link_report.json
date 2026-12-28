@@ -1,5 +1,22 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-28",
  "tested": 563,
- "broken": []
+ "broken": [
+  {
+   "board": "su",
+   "y": "2013",
+   "mon": "수능",
+   "area": "수리",
+   "file": "2013_수능_수리홀수가형문제.pdf",
+   "url": "https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq=56a721588f09a40addffcfdc68776cd1"
+  },
+  {
+   "board": "mo",
+   "y": "2019",
+   "mon": "9월",
+   "area": "국어",
+   "file": "1교시_국어_문제지.pdf",
+   "url": "https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq=fabf18ab4010421d64eeebd02f90ec59"
+  }
+ ]
 }
