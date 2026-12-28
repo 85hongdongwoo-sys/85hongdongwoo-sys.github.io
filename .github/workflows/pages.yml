@@ -174,6 +174,8 @@ jobs:
         run: |
           python3 build/remove_thin.py _site relink || true   # 뒤 단계가 지운 값 페이지 링크를 다시 넣었으면 정리
           python3 build/check_links.py _site || true
+      - name: 페이지 재고 조사 — 종류·글자수 로그만 (사이트 파일은 안 바꿈) (2026-12-29)
+        run: python3 build/inventory.py _site || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
