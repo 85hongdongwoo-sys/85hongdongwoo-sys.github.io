@@ -6,7 +6,7 @@
  "sname": "영어",
  "model": "claude",
  "made": "2026-12-26",
- "agree": 24,
+ "agree": 25,
  "check": "key-match",
  "items": [
   {
@@ -587,18 +587,28 @@
   {
    "n": 24,
    "answer": 4,
-   "ai_pick": 2,
-   "text": "태권도를 정기적으로 ___함으로써 자제력을 배운다는 빈칸을 고르는 문제예요.",
-   "area": "빈칸 추론",
-   "why": "",
-   "wrong": [],
-   "key": [
-    "practicing",
-    "regular basis",
-    "태권도"
+   "ai_pick": 4,
+   "text": "태권도가 세계적으로 인기 있는 이유를 설명하며, 규칙적으로 태권도를 '~함으로써' 자기 통제를 배울 수 있다는 문장의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론(어휘)",
+   "why": "운동을 규칙적으로 하면서 자기 통제력을 기른다는 문맥이므로 '연습하는'이라는 뜻의 practicing이 알맞아요. 그래서 ④가 정답이에요.",
+   "wrong": [
+    "① cleaning(청소하는)은 태권도와 어울리지 않아요.",
+    "② removing(제거하는)은 태권도를 없앤다는 뜻이 되어 문맥과 반대예요.",
+    "③ arresting(체포하는)은 태권도를 수련하는 내용과 전혀 맞지 않아요."
    ],
-   "summary": "",
-   "status": "hold"
+   "key": [
+    "Taekwondo",
+    "practicing",
+    "self-control"
+   ],
+   "summary": "태권도를 규칙적으로 연습하며(practicing) 자기 통제를 배워요.",
+   "status": "ok",
+   "steps": [
+    "빈칸 문장은 'they can learn self-control by ____ it on a regular basis'예요.",
+    "it은 태권도(Taekwondo)를 가리키고, on a regular basis는 '규칙적으로'라는 뜻이에요.",
+    "태권도를 규칙적으로 '연습하면서' 자기 통제를 배운다는 흐름이 자연스러워요.",
+    "practice(연습하다)의 -ing형인 practicing이 들어가야 해요."
+   ]
   },
   {
    "n": 25,
@@ -625,5 +635,6 @@
     "유연성 향상, 자제력 배움 등 이유를 들어요."
    ]
   }
- ]
+ ],
+ "made2": "2026-12-29"
 }
