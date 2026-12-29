@@ -1,0 +1,522 @@
+{
+ "exam": "gukhoe9",
+ "year": "2021",
+ "subj": "eng",
+ "name": "2021 국회직 9급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'These economic policies are inimical to the interests of society.'에서 inimical의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "inimical = harmful(해로운)이라 ④예요.",
+   "wrong": [
+    "① amenable은 '순종하는, ~을 잘 받아들이는'이에요.",
+    "② arduous는 '고된'이에요.",
+    "③ favorable은 '유리한'으로 반대 뜻이에요.",
+    "⑤ pertinent는 '관련 있는'이에요."
+   ],
+   "key": [
+    "inimical",
+    "harmful",
+    "어휘"
+   ],
+   "summary": "inimical = harmful이에요.",
+   "status": "ok",
+   "steps": [
+    "inimical은 '해로운, 적대적인'이라는 뜻이에요.",
+    "정책이 사회의 이익에 해롭다는 문맥과 맞아요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "원자 집단이 에너지를 점점 더 많이 dissipate한다는 문장에서 dissipate의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "dissipate = scatter(흩뿌리다)라 ③이에요.",
+   "wrong": [
+    "① conserve는 '보존하다'로 반대 뜻이에요.",
+    "② create는 '만들다'예요.",
+    "④ secure는 '확보하다'예요.",
+    "⑤ utilize는 '이용하다'예요."
+   ],
+   "key": [
+    "dissipate",
+    "scatter",
+    "어휘"
+   ],
+   "summary": "dissipate = scatter예요.",
+   "status": "ok",
+   "steps": [
+    "dissipate는 '흩뜨리다, 소산시키다'라는 뜻이에요.",
+    "열욕(heat bath)에 둘러싸여 에너지를 흩어 내보낸다는 문맥이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "어법상 옳지 않은 문장을 고르는 문제예요.",
+   "area": "어법-진행형",
+   "why": "상태동사 belong을 진행형으로 쓴 ④가 틀려요.",
+   "wrong": [
+    "① debated는 question을 수식하는 과거분사로 맞아요.",
+    "② wearing은 man을 수식하는 현재분사로 맞아요.",
+    "③ who was going out은 관계절로 맞아요.",
+    "⑤ people은 동명사 knowing의 의미상 주어로 맞아요."
+   ],
+   "key": [
+    "상태동사",
+    "belong",
+    "진행형"
+   ],
+   "summary": "belong은 진행형으로 쓰지 않아요.",
+   "status": "ok",
+   "steps": [
+    "belong은 소유·소속을 나타내는 상태동사라 진행형을 쓰지 않아요.",
+    "that are belonging은 that belong으로 써야 해요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "배심원 교육을 변호사가 악용할 수 있다는 반론에 대해 필자가 '알아야 할 점'을 빈칸으로 묻는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "배심원은 본래 편향되어 있다는 내용이 뒤 문장들과 이어지므로 ①이에요.",
+   "wrong": [
+    "② 배심원이 마음을 바꾸지 않는다는 내용은 없어요.",
+    "③ 판사가 늘 공정하다는 것은 문맥과 무관해요.",
+    "④ 변호사가 거의 설득하지 못한다는 것은 '늘 영향을 주려 한다'는 내용과 어긋나요.",
+    "⑤ 판사가 법정을 좌우한다는 내용은 없어요."
+   ],
+   "key": [
+    "배심원",
+    "편향",
+    "교육"
+   ],
+   "summary": "배심원은 원래 편향되어 있다는 전제가 빈칸이에요.",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤에 배심원 각자가 자기만의 가치관과 믿음을 가지고 들어온다고 해요.",
+    "변호사는 늘 배심원을 자기편으로 끌어오려 한다고 덧붙여요.",
+    "즉 배심원은 원래부터 편향되어 있으니 약간의 편향을 감수하더라도 교육이 낫다는 논리예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "방언과 언어를 구별하는 기준을 빈칸으로 묻는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "다른 언어는 서로 이해할 수 없고 방언은 서로 이해할 수 있다는 기준이므로 mutually intelligible이에요.",
+   "wrong": [
+    "① 같은 민족 배경은 예시의 기준이 아니에요.",
+    "② 문화적 이해 가능성은 언어 소통과 달라요.",
+    "③ 공용어 여부는 언급되지 않았어요.",
+    "④ 같은 방식으로 배우는지는 관련 없어요."
+   ],
+   "key": [
+    "mutually intelligible",
+    "방언",
+    "언어"
+   ],
+   "summary": "서로 알아들을 수 있으면 방언, 아니면 다른 언어예요.",
+   "status": "ok",
+   "steps": [
+    "표준 중국어와 광둥어 화자는 서로 의사소통이 매우 어려워 다른 언어라고 해요.",
+    "덴마크어와 노르웨이어 화자는 쉽게 소통해 같은 언어의 방언이라고 해요.",
+    "따라서 기준은 '서로 알아들을 수 있는가'예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "코모도왕도마뱀에 대한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "글은 피부를 윤이 나게 다듬은 자갈 같다고 묘사했으므로, 피부 표면이 거칠어 보인다는 ②가 일치하지 않아요.",
+   "wrong": [
+    "① largest living members of the lizard family, don't breathe fire와 일치해요.",
+    "③ rest in caves that they've dug, storing up energy for hunting과 일치해요.",
+    "④ hiding in a bush, they lunge at and surprise their prey와 일치해요.",
+    "⑤ carrion을 직접 사냥할 동물보다 고른다고 했어요."
+   ],
+   "key": [
+    "Komodo dragon",
+    "polished gravel",
+    "내용 일치"
+   ],
+   "summary": "피부는 윤나는 자갈 같다고 했어요.",
+   "status": "ok",
+   "steps": [
+    "가장 큰 살아 있는 도마뱀이고 불을 내뿜지 않는다는 것(①), 더운 시간 직접 판 굴에서 쉰다는 것(③)은 글과 같아요.",
+    "덤불에 숨었다가 덮치는 고양이 같은 사냥(④), 죽은 동물을 더 좋아한다는 것(⑤)도 일치해요.",
+    "피부는 'polished gravel(윤이 나는 자갈)'처럼 보인다고 했으므로 '거칠어 보인다'는 글의 묘사와 달라요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "스톡홀름 증후군 글에서 어법상 틀린 부분을 고르는 문제예요.",
+   "area": "어법-수동태",
+   "why": "용어가 Patty Hearst와 연관되는 것이므로 수동태가 필요해 ②가 틀려요.",
+   "wrong": [
+    "① in which는 cases를 받는 전치사+관계대명사로 맞아요.",
+    "③ appeared to develop는 '~하는 것처럼 보였다'로 맞아요.",
+    "④ had been brainwashed는 주장 시점보다 앞선 일을 나타내는 과거완료 수동으로 맞아요.",
+    "⑤ apparently는 형용사 irrational을 꾸미는 부사로 맞아요."
+   ],
+   "key": [
+    "수동태",
+    "be associated with",
+    "어법"
+   ],
+   "summary": "The term is most associated with ~가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "주어 The term은 '연관 짓는' 주체가 아니라 '연관 지어지는' 대상이에요.",
+    "따라서 is most associated with로 수동태를 써야 해요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'Similarly, television gave rise to televise...' 문장이 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "editor 예시 바로 뒤, 'Such forms' 앞인 ③에 들어가야 예시가 이어지고 정리 문장으로 자연스럽게 연결돼요.",
+   "wrong": [
+    "① 아직 역형성 개념이 나오기 전이라 Similarly가 받을 예가 없어요.",
+    "② editor 예시보다 앞이라 Similarly의 비교 대상이 없어요.",
+    "④ 새 역형성이 해마다 생긴다는 뒤 내용(신조어 예)과 맞지 않아요.",
+    "⑤ 장난스러운 조어와 비판 이야기 사이라 흐름이 끊겨요."
+   ],
+   "key": [
+    "back-formation",
+    "Similarly",
+    "문장 삽입"
+   ],
+   "summary": "editor 예 다음, Such forms 앞이 자리예요.",
+   "status": "ok",
+   "steps": [
+    "② 뒤에서 editor가 edit보다 먼저 있었다는 역형성(back-formation) 예를 들어요.",
+    "주어진 문장은 Similarly로 시작해 같은 종류의 예(television→televise 등)를 더 들어요.",
+    "③ 뒤 문장은 'Such forms are known as back-formations'로 앞의 예들을 묶어 이름 붙여요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "1960년대에는 쟁점이 단순하고 흑백이 분명했다는 사란든의 말을 빈칸으로 완성하는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "흑백이 분명했던 과거와 회색인 현재를 대비하는 ⑤가 맞아요.",
+   "wrong": [
+    "① 쟁점이 지금처럼 분명한 적이 없었다는 것은 반대 의미예요.",
+    "② 정치 이야기 빈도는 글의 요지가 아니에요.",
+    "③ 터널 끝의 빛(희망)은 문맥과 무관해요.",
+    "④ 전화위복 속담도 문맥과 맞지 않아요."
+   ],
+   "key": [
+    "black and white",
+    "gray",
+    "대비"
+   ],
+   "summary": "그때는 지금만큼 회색이 아니었어요.",
+   "status": "ok",
+   "steps": [
+    "앞에서 세상이 복잡해지며 쟁점도 복잡해진다고 해요.",
+    "1960년대 쟁점은 더 단순하고 'black and white'였다고 해요.",
+    "따라서 '그때는 지금처럼 회색(애매)하지 않았다'가 이어져요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "피아제의 타율적 도덕성 단계 설명에서 (A), (B)에 알맞은 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "(A)는 규칙 이해 부족의 결과, (B)는 모두가 이기는 이유를 나타내므로 Consequently–because예요.",
+   "wrong": [
+    "② although는 양보라 (B)의 이유 관계와 맞지 않아요.",
+    "③ whereas는 대조라 (B)에 맞지 않아요.",
+    "④ However는 (A)의 결과 관계와 맞지 않고 by the time도 어색해요.",
+    "⑤ in case는 '~할 경우에 대비해'라 (B)에 맞지 않아요."
+   ],
+   "key": [
+    "Consequently",
+    "because",
+    "연결어"
+   ],
+   "summary": "결과 → Consequently, 이유 → because예요.",
+   "status": "ok",
+   "steps": [
+    "(A) 앞: 유아는 규칙을 완전히 이해하지 못해요. 뒤: 그래서 아이들이 각자 조금씩 다른 규칙으로 놀아요 → 결과를 나타내는 Consequently가 어울려요.",
+    "(B) 뒤: 이기는 것이 즐거운 시간을 보내는 것과 같기 때문에 모두 이길 수 있다는 이유예요 → because예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "'public apathy'에서 apathy의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "apathy = indifference라 ⑤예요.",
+   "wrong": [
+    "① anger는 '분노'예요.",
+    "② anxiety는 '불안'이에요.",
+    "③ commotion은 '소동'이에요.",
+    "④ disorder는 '무질서'예요."
+   ],
+   "key": [
+    "apathy",
+    "indifference",
+    "어휘"
+   ],
+   "summary": "apathy = indifference예요.",
+   "status": "ok",
+   "steps": [
+    "apathy는 '무관심, 냉담'이라는 뜻이에요.",
+    "대중의 무관심이 새 집단감염을 불렀다는 문맥이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "'Altruistic people'에서 altruistic의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "altruistic = unselfish(이기적이지 않은)라 ⑤예요.",
+   "wrong": [
+    "① cheerful은 '쾌활한'이에요.",
+    "② ferocious는 '사나운'이에요.",
+    "③ greedy는 '탐욕스러운'으로 반대 뜻이에요.",
+    "④ intolerant는 '편협한'이에요."
+   ],
+   "key": [
+    "altruistic",
+    "unselfish",
+    "어휘"
+   ],
+   "summary": "altruistic = unselfish예요.",
+   "status": "ok",
+   "steps": [
+    "altruistic은 '이타적인'이라는 뜻이에요.",
+    "피부색이나 재산을 따지지 않는다는 문맥과도 맞아요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "미끄러운 비탈길 오류를 정의하는 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "한 가지를 허용하면 연쇄적으로 재앙이 온다고 겁주는 오류이므로 ③이에요.",
+   "wrong": [
+    "① 안전을 위해 모든 걸 해도라는 내용은 예시와 맞지 않아요.",
+    "② 끝이 좋으면 다 좋다는 믿음과는 무관해요.",
+    "④ 남을 겁주려 하면이라는 조건은 오류의 내용이 아니에요.",
+    "⑤ 아무것도 하지 않으면이라는 조건은 예시와 반대예요."
+   ],
+   "key": [
+    "slippery slope",
+    "허용",
+    "연쇄 재앙"
+   ],
+   "summary": "하나를 허용하면 재앙까지 간다는 오류예요.",
+   "status": "ok",
+   "steps": [
+    "예시: 나무 몇 그루 벌목을 허락하면 숲 전체를 잃는다, 낙타 코를 들이면 낙타 전체가 들어온다.",
+    "즉 '하나를 허용하면' 곧바로 재앙으로 미끄러진다는 주장 방식이에요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "어린이의 질문 학습에 관한 글에서 어법상 틀린 부분을 고르는 문제예요.",
+   "area": "어법-관계사",
+   "why": "who 뒤에 완전한 절이 오고 의미상 '그 아이들의 경험'이므로 whose로 고쳐야 해요.",
+   "wrong": [
+    "① pose는 to부정사 to pose의 동사원형으로 맞아요.",
+    "② 동명사 주어 Learning은 단수라 is가 맞아요.",
+    "④ 주어 Children(복수)에 맞춘 stop이 맞아요.",
+    "⑤ stop + 동명사(thinking)는 '~하기를 멈추다'로 맞아요."
+   ],
+   "key": [
+    "whose",
+    "관계대명사",
+    "소유격"
+   ],
+   "summary": "완전한 절 앞 소유 관계는 whose예요.",
+   "status": "ok",
+   "steps": [
+    "③ 뒤 'experience is frustrated'는 주어·동사를 갖춘 완전한 절이에요.",
+    "'그들의 경험'이라는 소유 관계이므로 소유격 관계대명사 whose가 와야 해요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "전통 사회와 산업 사회의 부모-자녀 갈등을 비교하는 글에서 흐름에 맞지 않는 문장을 고르는 문제예요.",
+   "area": "무관한 문장",
+   "why": "문화 간 독립성 차이를 비교하는 흐름 속에서 ④만 갈등의 시기를 말해 흐름을 끊어요.",
+   "wrong": [
+    "① 전통 문화 청소년의 정서·위험 행동이 적다는 보충으로 흐름에 맞아요.",
+    "② 이유를 묻는 질문으로 다음 설명을 이끌어요.",
+    "③ 산업 사회에서 독립 협상이 갈등을 낳는다는 핵심 설명이에요.",
+    "⑤ 전통 사회에서 갈등이 적은 결과를 정리해요."
+   ],
+   "key": [
+    "독립성",
+    "개인주의",
+    "부모-자녀 갈등"
+   ],
+   "summary": "④만 갈등 시기 이야기라 흐름 밖이에요.",
+   "status": "ok",
+   "steps": [
+    "글은 산업 사회에서는 독립이 기대되어 갈등이 많고, 전통 사회에서는 독립 추구가 적어 갈등이 적다고 대비해요.",
+    "④는 갈등이 청소년기, 특히 초기에 많다는 일반적 시기 이야기로 문화 비교 흐름과 관계없어요.",
+    "④를 빼면 ③의 산업 사회 설명에서 'In contrast, in more traditional societies'로 자연스럽게 이어져요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "집단 간 행동 차이의 원인을 빈칸으로 묻는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "두 증거 모두 행동 차이가 유전이 아니라 문화 때문임을 보여 주므로 not genetic이에요.",
+   "wrong": [
+    "② 인간 본성에 내재한다는 것은 증거와 반대예요.",
+    "③ 생물학적 특성과 연관된다는 것도 반대예요.",
+    "④ 진화로 설명된다는 것은 자연선택보다 빠르다는 증거와 반대예요.",
+    "⑤ 알 수 없다는 것은 결론과 맞지 않아요."
+   ],
+   "key": [
+    "not genetic",
+    "문화",
+    "입양"
+   ],
+   "summary": "행동 차이는 유전이 아니라 문화 때문이에요.",
+   "status": "ok",
+   "steps": [
+    "입양아는 생물학적 부모가 아니라 입양된 문화처럼 행동해요.",
+    "집단 행동은 자연선택이 유전자 빈도를 바꾸는 것보다 훨씬 빨리 변해요.",
+    "결론에서 문화적 차이가 유전적 변이보다 훨씬 크다고 해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "규칙 위반자를 벌하고 싶은 감정과 비공식 처벌, 사회 규모에 대한 글의 주제를 묻는 문제예요.",
+   "area": "주제",
+   "why": "사회 규모(복잡한 사회 vs 소규모 사회)에 따라 처벌의 형태와 역할이 달라진다는 내용이라 ②예요.",
+   "wrong": [
+    "① 공식 처벌의 장단점은 다루지 않아요.",
+    "③ 도덕 규범이 사회에 미치는 영향보다 처벌이 규범을 유지하는 방식이 중심이에요.",
+    "④ 가혹한 처벌의 효과는 언급되지 않아요.",
+    "⑤ 국가 안보와 법체계는 무관해요."
+   ],
+   "key": [
+    "informal punishment",
+    "small-scale societies",
+    "사회 규범"
+   ],
+   "summary": "사회 규모와 처벌의 관계가 주제예요.",
+   "status": "ok",
+   "steps": [
+    "사람들은 다시 볼 일 없는 규칙 위반자도 벌하고 싶어 해요.",
+    "복잡한 사회에서는 경찰·법원이 있어 비공식 처벌의 역할을 알기 어렵다고 해요.",
+    "공식 기관이 없는 소규모 사회에서는 처벌이 도덕 규범을 지킨다는 증거가 있다고 해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "어법상 옳지 않은 문장을 고르는 문제예요.",
+   "area": "어법-수 일치",
+   "why": "주어 size가 단수인데 복수 동사 have를 써서 ①이 틀려요.",
+   "wrong": [
+    "② 결정 이전에 대안을 검토한 것을 과거완료로 쓴 것이 맞아요.",
+    "③ so ~ that 구문이 맞아요.",
+    "④ 단수 주어 government에 addresses가 맞아요.",
+    "⑤ agree to abide by가 맞아요."
+   ],
+   "key": [
+    "수 일치",
+    "주어",
+    "단수 동사"
+   ],
+   "summary": "The average size ... has fluctuated가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "①의 주어는 The average size(단수)이고 of humans는 수식어예요.",
+    "단수 주어이므로 have가 아니라 has fluctuated여야 해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'bristle with indignation'에서 indignation의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "indignation = resentment(분개)라 ④예요.",
+   "wrong": [
+    "① argumentation은 '논증'이에요.",
+    "② contemplation은 '숙고'예요.",
+    "③ indulgence는 '탐닉, 관대'예요.",
+    "⑤ quest는 '탐구'예요."
+   ],
+   "key": [
+    "indignation",
+    "resentment",
+    "어휘"
+   ],
+   "summary": "indignation = resentment예요.",
+   "status": "ok",
+   "steps": [
+    "indignation은 부당한 일에 대한 '분개, 분노'예요.",
+    "과잉 간섭 부모를 비웃고 분개하는 기사들이라는 문맥이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "1966년 부모님들이 아팠던 일을 시간 순으로 배열하는 문제예요.",
+   "area": "글의 순서",
+   "why": "사건 발생(C) → 장인 간호 중 연락(B) → 위치토 도착과 회복(A)의 순서예요.",
+   "wrong": [
+    "① (A)가 먼저 오면 위치토로 가는 이유가 없어요.",
+    "② (B)의 'his care'가 누구인지 (C) 없이 알 수 없어요.",
+    "③ (B)가 맨 앞에 올 수 없어요.",
+    "④ (A) 뒤에 (B)의 '아버지가 악화' 연락이 오면 순서가 어긋나요."
+   ],
+   "key": [
+    "글의 순서",
+    "시간 순서",
+    "지시어"
+   ],
+   "summary": "(C) 발병 → (B) 연락 → (A) 귀향이에요.",
+   "status": "ok",
+   "steps": [
+    "(C) 어머니가 다치고 4월에 아버지가 신장을 떼어 냈으며, 같은 때 Dottie의 아버지가 아파 투손으로 갔다고 해요.",
+    "(B) 투손에서 Dottie 아버지의 간호를 바꿔 회복되던 중 아버지가 혼수상태라는 연락을 받아요.",
+    "(A) 위치토로 날아가 병원에 도착하니 아버지가 새 약에 반응하고 회복했어요."
+   ]
+  }
+ ]
+}
