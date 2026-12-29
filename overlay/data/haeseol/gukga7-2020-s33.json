@@ -1,0 +1,506 @@
+{
+ "exam": "gukga7",
+ "year": "2020",
+ "subj": "s33",
+ "name": "2020 국가직 7급 스페인어",
+ "sname": "스페인어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "시계를 안 가져왔다는 A에게 B가 '나도 그런데, 아마 세 시쯤일 거야'라고 추측하는 표현을 고르는 문제예요.",
+   "area": "어휘·문법(추측 표현)",
+   "why": "'deber de + inf.'는 추측 표현이고 las tres에 맞춰 3인칭 복수 deben을 써요. 시계가 없는 상황에서 시간을 짐작하는 말로 자연스러워요.",
+   "wrong": [
+    "① toman de ser는 쓰이지 않는 결합이에요.",
+    "② vienen de ser는 '~에서 오다'라는 뜻으로 추측이 되지 않아요.",
+    "④ pueden은 de를 취하지 않아 'pueden de ser'는 비문이에요."
+   ],
+   "key": [
+    "deber de",
+    "추측",
+    "las tres"
+   ],
+   "summary": "deber de + 동사원형 = 추측 '~일 것이다'",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤에 'de ser las tres'가 이어지므로 'deber de + 동사원형' 구문이 들어갈 자리예요.",
+    "'deber de + 동사원형'은 '~임에 틀림없다/~일 것이다'라는 추측을 나타내요.",
+    "주어가 las tres(복수)이므로 deben de ser가 맞아요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'오늘 밤 전화하지 마. 아마 부모님과 나갈 거야' 뒤 문장에 직설법 salgo가 쓰여 있어, 직설법과 어울리는 표현을 고르는 문제예요.",
+   "area": "문법(직설법·접속법)",
+   "why": "A lo mejor는 '아마'라는 뜻의 부사구로 직설법 동사를 그대로 이어 쓸 수 있어요. 그래서 salgo와 문법적으로 맞는 유일한 선택지예요.",
+   "wrong": [
+    "① Es posible que 뒤에는 접속법 salga가 와야 해요.",
+    "② Es probable que 뒤에도 접속법이 와야 해요.",
+    "④ Ojalá는 소망 표현으로 접속법을 써야 해요."
+   ],
+   "key": [
+    "a lo mejor",
+    "직설법",
+    "접속법"
+   ],
+   "summary": "A lo mejor + 직설법",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤 동사가 직설법 현재 'salgo'예요.",
+    "Es posible que, Es probable que, Ojalá는 뒤에 접속법(salga)을 요구해요.",
+    "A lo mejor(아마)는 직설법과 함께 쓰여요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'선생님이 채점된 시험지를 너에게 주기 전에는 가지 마'에서 sin que 뒤 동사 형태를 고르는 문제예요.",
+   "area": "문법(접속법 현재완료)",
+   "why": "sin que + 접속법 규칙과 주어 el profesor의 3인칭 단수를 모두 만족하는 것은 haya dado예요.",
+   "wrong": [
+    "① ha dado는 직설법이라 sin que 뒤에 쓸 수 없어요.",
+    "② habrá dado는 직설법 미래완료예요.",
+    "③ hayas dado는 2인칭(tú) 형태라 주어 el profesor와 맞지 않아요."
+   ],
+   "key": [
+    "sin que",
+    "접속법",
+    "haya dado"
+   ],
+   "summary": "sin que 뒤는 접속법, 주어 인칭 일치",
+   "status": "ok",
+   "steps": [
+    "sin que는 항상 접속법을 요구해요.",
+    "주절이 명령(No te vayas)으로 현재 시제 축이므로 접속법 현재/현재완료가 와야 해요.",
+    "주어가 el profesor(3인칭 단수)이므로 haya dado가 맞아요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "버스의 마지막 정류장이 어디냐는 질문에 알맞은 대답을 고르는 문제예요.",
+   "area": "의사소통(대화 완성)",
+   "why": "정류장 위치를 묻는 질문에 구체적인 장소 이름으로 답한 것이 ②예요.",
+   "wrong": [
+    "① '방금 떠났어요'는 버스 출발에 대한 말이에요.",
+    "③ '15분마다 출발해요'는 배차 간격이에요.",
+    "④ '좋아요, 그러면 덜 걸리겠네요'는 질문과 무관해요."
+   ],
+   "key": [
+    "última parada",
+    "정류장",
+    "estación"
+   ],
+   "summary": "마지막 정류장 질문 → 장소로 답하기",
+   "status": "ok",
+   "steps": [
+    "질문 ¿cuál es la última parada? 는 마지막 정류장의 이름·장소를 묻고 있어요.",
+    "장소를 알려 주는 대답은 'Es la estación de Chamartín(차마르틴 역이에요)'이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'이 탄산음료는 레몬 맛이 난다', '어제 포도를 킬로당 10페소에 샀다'에 공통으로 들어갈 전치사를 고르는 문제예요.",
+   "area": "어휘(전치사)",
+   "why": "saber a(~맛이 나다)와 가격 표시 a(~에)를 동시에 만족하는 전치사는 a예요.",
+   "wrong": [
+    "② sobre는 '~위에/~에 관하여'라 맛·가격 표현에 맞지 않아요.",
+    "③ contra는 '~에 반대하여'예요.",
+    "④ para는 목적·용도를 나타내 두 문장 모두 어색해요."
+   ],
+   "key": [
+    "saber a",
+    "가격 a",
+    "전치사"
+   ],
+   "summary": "saber a / a ~ pesos por kilo",
+   "status": "ok",
+   "steps": [
+    "'saber a + 명사'는 '~ 맛이 나다'라는 뜻이에요.",
+    "가격·비율을 나타낼 때 'a diez pesos por kilo'처럼 a를 써요.",
+    "두 문장 모두 a가 맞아요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'빵집은 모퉁이를 돌면 있다', '공원을 한 바퀴 산책하러 간다'에 공통으로 들어갈 명사를 고르는 문제예요.",
+   "area": "어휘(관용 표현)",
+   "why": "두 관용 표현 모두 vuelta를 써요.",
+   "wrong": [
+    "① duda(의심)는 두 표현에 들어가지 않아요.",
+    "② zona(지역)는 'a la zona de la esquina'로 쓰지 않아요.",
+    "③ visita는 'dar una visita'가 어색하고 첫 문장에 맞지 않아요."
+   ],
+   "key": [
+    "vuelta",
+    "dar una vuelta",
+    "a la vuelta de la esquina"
+   ],
+   "summary": "vuelta = 모퉁이 돌아 / 한 바퀴",
+   "status": "ok",
+   "steps": [
+    "'a la vuelta de la esquina'는 '모퉁이를 돌아서(곧 근처에)'라는 관용 표현이에요.",
+    "'dar una vuelta'는 '한 바퀴 돌다, 산책하다'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'현금으로(en efectivo) 낼 거니?'의 efectivo와 같은 뜻의 말을 고르는 문제예요.",
+   "area": "어휘(동의어)",
+   "why": "en metálico는 en efectivo와 같은 '현금으로'라는 뜻이에요.",
+   "wrong": [
+    "① cuenta는 계좌·계산서예요.",
+    "② cajón은 서랍이에요.",
+    "③ crédito는 신용(카드)으로 현금과 반대예요."
+   ],
+   "key": [
+    "efectivo",
+    "metálico",
+    "현금"
+   ],
+   "summary": "en efectivo = en metálico",
+   "status": "ok",
+   "steps": [
+    "pagar en efectivo는 '현금으로 지불하다'예요.",
+    "같은 뜻으로 'pagar en metálico'를 써요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'비판을 sin reservas(거리낌 없이) 받아들일 수는 없다'에서 sin reservas와 같은 뜻을 고르는 문제예요.",
+   "area": "어휘(동의어)",
+   "why": "sin reservas는 유보나 숨김 없이라는 뜻이라 francamente와 의미가 같아요.",
+   "wrong": [
+    "② temporalmente는 '일시적으로'예요.",
+    "③ lógicamente는 '논리적으로'예요.",
+    "④ cortésmente는 '정중하게'예요."
+   ],
+   "key": [
+    "sin reservas",
+    "francamente",
+    "동의어"
+   ],
+   "summary": "sin reservas = francamente",
+   "status": "ok",
+   "steps": [
+    "sin reservas는 '숨김없이, 거리낌 없이, 솔직하게'라는 뜻이에요.",
+    "이에 가장 가까운 부사는 francamente(솔직하게)예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "잉카 아타우알파의 몸값을 실은 노새 이야기 문장에서 문법적으로 틀린 밑줄을 고르는 문제예요.",
+   "area": "문법(성·수 일치)",
+   "why": "fueron descifrado는 과거분사가 복수 주어와 일치하지 않아 틀렸어요. descifrados로 고쳐야 해요.",
+   "wrong": [
+    "① tantos는 misterios(남성 복수)와 일치해 맞아요.",
+    "③ el은 앞의 misterio를 대신하는 정관사라 맞아요.",
+    "④ cien은 명사 앞에서 쓰는 형태라 맞아요."
+   ],
+   "key": [
+    "수동태",
+    "과거분사 일치",
+    "descifrados"
+   ],
+   "summary": "ser + 과거분사는 주어와 성·수 일치",
+   "status": "ok",
+   "steps": [
+    "관계절 'que nunca fueron descifrado'의 선행사는 misterios(남성 복수)예요.",
+    "수동태 ser + 과거분사는 주어와 성·수가 일치해야 해서 descifrados가 되어야 해요.",
+    "tantos(misterios와 일치), el(el misterio를 가리킴), cien(libras 앞 cien)은 맞아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "스페인인이 페루에 상륙했을 때 잉카 제국 상황을 다룬 글에서 내용과 다른 것을 고르는 문제예요.",
+   "area": "독해(내용 일치)",
+   "why": "글은 잉카가 내전으로 혼란한 틈을 피사로가 이용했다고 설명하므로 ①이 불일치해요.",
+   "wrong": [
+    "② 쿠스코를 중심으로 에콰도르 북부~칠레 중부에 펼쳐졌다는 내용과 일치해요.",
+    "③ 원주민 반란이 잔혹하게 진압되었다는 내용과 일치해요.",
+    "④ 1534년 쿠스코를 새 식민지의 시작으로 재건했다는 내용과 일치해요."
+   ],
+   "key": [
+    "잉카 제국",
+    "내전",
+    "피사로"
+   ],
+   "summary": "당시 잉카는 내전 중 → 평화롭지 않았음",
+   "status": "ok",
+   "steps": [
+    "글에서 당시 잉카 제국은 우아스카르와 아타우알파 두 왕자 사이 5년간의 내전으로 혼란스러웠다고 해요.",
+    "따라서 '정치적으로 안정되고 평화로웠다'는 ①은 글과 반대예요.",
+    "쿠스코 중심의 넓은 영토, 원주민 반란의 잔혹한 진압, 1534년 쿠스코 재건은 모두 글에 있어요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'나는 그들이 무례하게 말하는 것이 마음에 들지 않는다'를 바르게 옮긴 문장을 고르는 문제예요.",
+   "area": "문법(gustar + que 접속법)",
+   "why": "que절이 주어일 때 gustar는 3인칭 단수, que절 동사는 접속법이므로 ②가 맞아요.",
+   "wrong": [
+    "① 과거형 gustaron에 동사원형 hablar가 이어져 문장 구조가 틀렸어요.",
+    "③ gustan(복수)과 직설법 hablan이 모두 틀렸어요.",
+    "④ gustan은 복수라 que절 주어와 맞지 않아요."
+   ],
+   "key": [
+    "gustar",
+    "que + 접속법",
+    "hablen"
+   ],
+   "summary": "No me gusta que + 접속법",
+   "status": "ok",
+   "steps": [
+    "감정 동사 gustar 뒤 que절은 접속법을 써요.",
+    "que절 전체가 주어(단수 취급)이므로 gusta(단수)를 써요.",
+    "현재 시제이므로 'No me gusta que ellos hablen'이 맞아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'스페인어 수업이 무슨 요일에 있니?'에 알맞은 대답을 고르는 문제예요.",
+   "area": "의사소통(요일)",
+   "why": "수업이 있는 요일을 묻는 질문이라 '목요일마다'인 Los jueves가 알맞아요.",
+   "wrong": [
+    "① Todos los años는 '매년'이에요.",
+    "③ Cada diez minutos는 '10분마다'예요.",
+    "④ Hoy es jueves는 오늘 요일을 말할 뿐 수업 요일 답이 아니에요."
+   ],
+   "key": [
+    "qué días",
+    "los jueves",
+    "요일"
+   ],
+   "summary": "반복 요일 = los + 요일",
+   "status": "ok",
+   "steps": [
+    "¿Qué días...?는 반복되는 요일을 묻는 질문이에요.",
+    "반복 요일은 정관사 복수 'Los jueves(목요일마다)'로 답해요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "부에노스아이레스라는 이름의 유래를 다룬 글에서 알 수 없는 내용을 고르는 문제예요.",
+   "area": "독해(내용 파악)",
+   "why": "글은 오히려 이름이 공기 때문이 아니라고 하며, 공기의 질에 대해서는 말하지 않아요. 그래서 ①은 알 수 없어요.",
+   "wrong": [
+    "② 세비야 항해자들의 수호 성모가 Buen Ayre라는 내용이 있어요.",
+    "③ 가톨릭 신앙에서 이름이 왔다고 했어요.",
+    "④ Pedro de Mendoza가 이름을 붙였다고 했어요."
+   ],
+   "key": [
+    "Buenos Aires",
+    "Buen Ayre",
+    "Pedro de Mendoza"
+   ],
+   "summary": "이름은 성모 신앙에서 유래, 공기 질은 언급 없음",
+   "status": "ok",
+   "steps": [
+    "글은 사람들이 이름이 공기(aire) 때문이라고 믿지만 실제로는 가톨릭 신앙에서 왔다고 해요.",
+    "멘도사가 세비야 항해자들의 성모인 '좋은 공기의 성모(Buen Ayre)'를 기려 붙였다고 해요.",
+    "공기가 맑고 깨끗한지에 대한 정보는 글에 없어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'Elena llegó a la estación con el equipaje a cuestas y se fue a casa en taxi'를 우리말로 옮기는 문제예요.",
+   "area": "해석(관용 표현)",
+   "why": "짐을 짊어진 채 역에 도착해 택시로 집에 갔다는 ③이 원문과 맞아요.",
+   "wrong": [
+    "① 짐을 택배로 보냈다는 뜻은 없어요.",
+    "② 가방을 비싸게 샀다는 내용은 없어요.",
+    "④ cuesta(언덕)로 오해한 번역이에요."
+   ],
+   "key": [
+    "a cuestas",
+    "equipaje",
+    "en taxi"
+   ],
+   "summary": "a cuestas = 짊어지고",
+   "status": "ok",
+   "steps": [
+    "'a cuestas'는 '등에 지고, 짊어지고'라는 뜻이에요.",
+    "llegó a la estación은 역에 도착했다, se fue a casa en taxi는 택시로 집에 갔다예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'Acaba de irse el profesor que quiere ver ese estudiante'의 뜻을 고르는 문제예요.",
+   "area": "해석(관계절·전치사 a)",
+   "why": "사람 목적어 표지 a가 없으므로 학생이 보고 싶어 하는 주체예요. 그 교수가 방금 떠났다는 ①이 맞아요.",
+   "wrong": [
+    "② 교수가 학생을 보고 싶어 하려면 'a ese estudiante'가 되어야 해요.",
+    "③ 떠난 사람은 교수지만 이유절로 바꾼 해석이라 틀려요.",
+    "④ 떠난 사람을 학생으로 본 해석이라 틀려요."
+   ],
+   "key": [
+    "acabar de",
+    "관계절",
+    "인칭 a"
+   ],
+   "summary": "인칭 a 없음 → 학생이 관계절 주어",
+   "status": "ok",
+   "steps": [
+    "주절은 'el profesor가 방금 떠났다(acaba de irse)'예요.",
+    "관계절에서 사람 목적어 앞에는 a가 붙어야 하는데 ese estudiante 앞에 a가 없어요.",
+    "따라서 ese estudiante가 관계절의 주어이고 que는 목적어 → '그 학생이 보고 싶어 하는 교수'예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'선생님은 학생들이 학교에서 담배 피우는 것을 금지한다'를 옮긴 것 중 틀린 것을 고르는 문제예요.",
+   "area": "문법(prohibir 구문)",
+   "why": "금지 동사 뒤 que절은 접속법이어야 하는데 ④는 직설법이라 옳지 않아요.",
+   "wrong": [
+    "① prohíbe que + 접속법 fumen으로 맞아요.",
+    "② les prohíbe ... fumar(동사원형)로 맞아요.",
+    "③ les prohíbe ... que fumen(접속법)으로 맞아요."
+   ],
+   "key": [
+    "prohibir",
+    "접속법",
+    "fumen"
+   ],
+   "summary": "금지·명령 동사 + que + 접속법",
+   "status": "ok",
+   "steps": [
+    "prohibir는 '동사원형' 또는 'que + 접속법'을 취해요.",
+    "①은 que + 접속법(fumen), ②는 간접목적어 + 동사원형, ③은 간접목적어 + que + 접속법으로 모두 맞아요.",
+    "④는 que 뒤에 직설법 fuman을 써서 틀렸어요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'이것이 흡혈귀와 관련이 있다면 어디를 찾아야 할지 정확히 안다'의 빈칸을 채우는 문제예요.",
+   "area": "문법(관용 표현·의문사)",
+   "why": "tener que ver con에서 ver, saber dónde buscar에서 dónde가 들어가야 해요.",
+   "wrong": [
+    "① ve는 활용형이라 tener ... que 뒤에 올 수 없고 porque도 어색해요.",
+    "② ve와 cuyo 모두 맞지 않아요.",
+    "③ lo cual은 의문사 자리에 쓸 수 없어요."
+   ],
+   "key": [
+    "tener que ver con",
+    "dónde",
+    "buscar"
+   ],
+   "summary": "tener que ver con / saber dónde + inf.",
+   "status": "ok",
+   "steps": [
+    "'tener algo que ver con'은 '~와 관련이 있다'는 관용 표현이라 ㉠은 동사원형 ver예요.",
+    "'saber dónde + 동사원형'은 '어디서 ~할지 알다'예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "영화관 관객 감소 이유를 설명한 글의 결론 빈칸을 채우는 문제예요.",
+   "area": "독해(빈칸 추론)",
+   "why": "글 전체가 영화관 대신 집에서 영화를 보는 경향을 말하므로 ③이 알맞아요.",
+   "wrong": [
+    "① 영화가 지루하다는 내용은 없어요.",
+    "② 피자와 콜라를 영화관에 가져간다는 뜻이 아니에요.",
+    "④ 집에서 최신작을 보는 것을 선호한다는 글과 반대예요."
+   ],
+   "key": [
+    "espectadores",
+    "en casa",
+    "preferir"
+   ],
+   "summary": "집에서 보는 쪽 선호",
+   "status": "ok",
+   "steps": [
+    "관객 감소와 입장권 판매 하락을 말하며, 집의 음향과 화면이 좋아졌다고 해요.",
+    "친구와 최신 개봉작을 보러 가던 의식이 소파에서 '피자와 콜라'로 바뀌었다고 해요.",
+    "따라서 요즘 세대는 영화관보다 집에서 영화 보기를 선호한다는 결론이 맞아요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "스페인 인구 고령화 현황과 대책 필요성을 다룬 글의 주제를 고르는 문제예요.",
+   "area": "독해(주제)",
+   "why": "글은 고령화로 생기는 문제를 짚고 대책 마련을 촉구하므로 ②가 주제예요.",
+   "wrong": [
+    "① 요양 시설 확충은 글에 직접 나오지 않아요.",
+    "③ 노인 돌봄 서비스 향상만 다루는 글이 아니에요.",
+    "④ 병원 입원 제도 개선은 언급되지 않아요."
+   ],
+   "key": [
+    "envejecimiento",
+    "고령화",
+    "sostenibilidad"
+   ],
+   "summary": "고령화 문제와 해결 방안",
+   "status": "ok",
+   "steps": [
+    "출생아 수 21.4% 감소, 기대수명 83.2세, 2052년 비경제활동인구 1명당 일하는 사람 1명 남짓이라는 자료를 제시해요.",
+    "제도 지속 가능성이 위협받으며 고령화 효과를 줄이는 대책, 국가 합의, 연령 차별 반대 정책이 필요하다고 해요.",
+    "핵심은 인구 노령화로 생기는 문제와 해결 방안이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "히스패닉 사람들의 여가 생활과 광장 문화를 다룬 글에서 내용과 다른 것을 고르는 문제예요.",
+   "area": "독해(내용 일치)",
+   "why": "글은 '거의 모든(casi todas)' 광장과 '일부(algunas)' 분수를 말하므로 ①이 불일치해요.",
+   "wrong": [
+    "② 거리, 특히 시내 중심가에 온갖 활동이 많다고 했어요.",
+    "③ 현재 순간을 즐기고 즉흥적으로 하는 것을 좋아한다고 했어요.",
+    "④ 일부 마을에서 도미노·카드놀이를 한다고 했어요."
+   ],
+   "key": [
+    "plaza",
+    "casi todas",
+    "algunas"
+   ],
+   "summary": "casi todas / algunas를 '모든'으로 바꾸면 틀림",
+   "status": "ok",
+   "steps": [
+    "글은 'En casi todas las plazas hay bancos y árboles, y algunas tienen una fuente'라고 해요.",
+    "즉 거의 모든 광장에 벤치와 나무가 있고, 분수는 일부 광장에만 있어요.",
+    "'모든 광장마다 분수가 있다'는 ①은 글과 달라요."
+   ]
+  }
+ ]
+}
