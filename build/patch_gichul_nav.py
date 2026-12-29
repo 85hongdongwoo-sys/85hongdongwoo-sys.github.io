@@ -171,6 +171,10 @@ if _imr:
 if _NS:  # 대입 줄: 수능·9월·6월 모평 다음에 '논술' (대학 논술 기출 목록)
     _dr = dict(ROWS)['대입']
     _dr.insert(min(3, len(_dr)), ('논술', '/ipsi/g/nonsul.html'))
+# 목차 순서 (2026-12-29 사용자 결정): 연도별 · 공무원 · 과목별 · 임용고사 · 자격증 · 대입
+ROWS = [(('임용고사' if k == '임용' else k), v) for k, v in ROWS]
+_ORD = ['연도별', '공무원', '과목별', '임용고사', '자격증', '대입']
+ROWS.sort(key=lambda r: _ORD.index(r[0]) if r[0] in _ORD else len(_ORD))
 CSS = '''<style id="gxn-css">
 .hl-rv{opacity:1!important;transform:none!important}
 .gxn{margin:0 0 14px;border:1px solid #E1E3F2;border-radius:16px;background:#fff;overflow:hidden}
@@ -403,16 +407,22 @@ def hub_extra():
 .gxh-a{border:1px solid #E1E3F2;border-radius:16px;background:#fff;padding:12px 14px}.gxh-a h3{margin:2px 0 6px;font-size:15px}.gxh-a h3+div,.gxh-a>div{margin-bottom:12px}
 .gxh-a a{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px dashed #D3D6EC;color:#1B1E3A;text-decoration:none;font-size:14px}.gxh-a a em{font-style:normal;font-weight:800;color:#B4234A;white-space:nowrap}
 .gxh-none{display:none;padding:12px 0;font-size:14px;color:#4D5480}
+.gxh-pg{display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px 0 4px}.gxh-pg button{min-width:36px;height:36px;padding:0 8px;border:1px solid #C9CDE6;border-radius:8px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:#1B1E3A}.gxh-pg button.on{background:#1B1E3A;color:#fff;border-color:#1B1E3A}.gxh-pg span{color:#8A90B4;padding:0 2px}
 #gx-list.hl-rv{opacity:1!important;transform:none!important}</style>'''
             '<div class="gxh-w"><section class="card" id="gx-list"><a class="gxh-b" href="%s"><b>새로 올라온 기출</b> · %s ▶</a>'
             '<div class="gxh-t"><button type="button" class="on" data-f="">전체</button><button type="button" data-f="공무원">공무원</button>'
-            '<button type="button" data-f="자격증">자격증</button><button type="button" data-f="임용">임용</button><button type="button" data-f="대입">대입</button><span style="flex:1"></span>'
-            '<span class="gxh-yl" style="font-size:13px;color:#4D5480"></span></div><div class="gxh-l">%s</div><p class="gxh-none">이 기출은 지금 공식 사이트에서 문제·정답을 받아 정리하는 중이에요. 준비되면 여기에 바로 풀기로 올라와요.</p></section>'
+            '<button type="button" data-f="임용">임용고사</button><button type="button" data-f="자격증">자격증</button><button type="button" data-f="대입">대입</button><span style="flex:1"></span>'
+            '<span class="gxh-yl" style="font-size:13px;color:#4D5480"></span></div><div class="gxh-l">%s</div><p class="gxh-none">이 기출은 지금 공식 사이트에서 문제·정답을 받아 정리하는 중이에요. 준비되면 여기에 바로 풀기로 올라와요.</p><nav class="gxh-pg" aria-label="기출 목록 쪽"></nav></section>'
             '%s</div>'
-            '<script>(function(){var s=document.getElementById("gx-list"),y=(location.search.match(/[?&]y=(\\d{4})/)||[])[1]||"",kw=decodeURIComponent((location.search.match(/[?&]k=([^&#]+)/)||[])[1]||""),f="";'
-            'function go(){var n=0;s.querySelectorAll(".gxh-i").forEach(function(a){var ok=(!f||a.dataset.c===f)&&(!y||a.dataset.y===y)&&(!kw||a.dataset.k.indexOf(kw)>=0);a.style.display=ok?"":"none";if(ok)n++});'
-            's.querySelector(".gxh-none").style.display=n?"none":"block";s.querySelector(".gxh-yl").textContent=kw?"‘"+kw+"’ 기출":y?y+"년 기출":"최신순"}'
-            's.querySelectorAll(".gxh-t button").forEach(function(b){b.addEventListener("click",function(){f=b.dataset.f;s.querySelectorAll(".gxh-t button").forEach(function(o){o.classList.toggle("on",o===b)});go()})});go();'
+            '<script>(function(){var s=document.getElementById("gx-list"),y=(location.search.match(/[?&]y=(\\d{4})/)||[])[1]||"",kw=decodeURIComponent((location.search.match(/[?&]k=([^&#]+)/)||[])[1]||""),f="",pg=1,PER=30,A=[].slice.call(s.querySelectorAll(".gxh-i")),P=s.querySelector(".gxh-pg");'
+            'function btn(t,p,on,lb){return \'<button type="button" data-p="\'+p+\'"\'+(on?\' class="on" aria-current="page"\':"")+(lb?\' aria-label="\'+lb+\'"\':"")+">"+t+"</button>"}'
+            'function go(sc){var M=A.filter(function(a){return(!f||a.dataset.c===f)&&(!y||a.dataset.y===y)&&(!kw||a.dataset.k.indexOf(kw)>=0)}),N=Math.max(1,Math.ceil(M.length/PER));if(pg>N)pg=N;'
+            'A.forEach(function(a){a.style.display="none"});M.slice((pg-1)*PER,pg*PER).forEach(function(a){a.style.display=""});'
+            's.querySelector(".gxh-none").style.display=M.length?"none":"block";s.querySelector(".gxh-yl").textContent=(kw?"‘"+kw+"’ 기출":y?y+"년 기출":"최신순")+(M.length?" · "+M.length.toLocaleString()+"개":"");'
+            'var h="";if(N>1){if(pg>1)h+=btn("‹ 이전",pg-1,0,"이전 쪽");var L=[1,N];for(var k=pg-2;k<=pg+2;k++)if(k>1&&k<N)L.push(k);L.sort(function(a,b){return a-b});var last=0;L.forEach(function(k){if(k===last)return;if(k-last>1)h+="<span>…</span>";h+=btn(k,k,k===pg,k+"쪽");last=k});if(pg<N)h+=btn("다음 ›",pg+1,0,"다음 쪽")}P.innerHTML=h;'
+            'if(sc){var t=s.getBoundingClientRect().top+scrollY-70;scrollTo({top:t,behavior:"smooth"})}}'
+            'P.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;pg=+b.dataset.p;go(1)});'
+            's.querySelectorAll(".gxh-t button").forEach(function(b){b.addEventListener("click",function(){f=b.dataset.f;pg=1;s.querySelectorAll(".gxh-t button").forEach(function(o){o.classList.toggle("on",o===b)});go()})});go();'
             'document.querySelectorAll("#gxn .gxn-s a").forEach(function(a){var h=decodeURIComponent(a.getAttribute("href"));if((y&&h.indexOf("y="+y+"#")>=0)||(kw&&h.indexOf("k="+kw+"#")>=0))a.classList.add("on")});})();</script>'
             % (new['url'], new['title'], li, ''))   # 오른쪽 칸은 기출 사이드바(#gxsb)가 대신함 (2026-12-20)
 
