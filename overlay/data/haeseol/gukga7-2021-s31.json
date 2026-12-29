@@ -1,0 +1,638 @@
+{
+ "exam": "gukga7",
+ "year": "2021",
+ "subj": "s31",
+ "name": "2021 국가직 7급 스페인어",
+ "sname": "스페인어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "이메일에 쓰는 @ 기호의 스페인어 이름을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "@ 기호는 스페인어로 arroba라고 불러요.",
+   "wrong": [
+    "② tilde는 ñ 위의 물결표나 강세 부호예요.",
+    "③ signo는 '기호' 일반을 뜻해요.",
+    "④ acento는 강세(부호)예요."
+   ],
+   "key": [
+    "arroba",
+    "correo electrónico",
+    "기호"
+   ],
+   "summary": "@ = arroba예요.",
+   "status": "ok",
+   "steps": [
+    "그림의 기호는 @예요.",
+    "'Se usa en el correo electrónico(이메일에 쓰인다)'라는 단서가 있어요.",
+    "스페인어로 @는 arroba라고 해요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "강세 위치(끝에서 몇 번째 음절인지)가 다른 단어를 고르는 문제예요.",
+   "area": "발음-강세",
+   "why": "나머지는 모두 끝에서 둘째 음절 강세인데 familiaridad만 마지막 음절에 강세가 와요.",
+   "wrong": [
+    "① familia는 끝에서 둘째 음절 강세예요.",
+    "② familiares도 끝에서 둘째 음절 강세예요.",
+    "④ familiarizan도 n으로 끝나 끝에서 둘째 음절 강세예요."
+   ],
+   "key": [
+    "강세 규칙",
+    "llana",
+    "aguda"
+   ],
+   "summary": "d로 끝나는 familiaridad만 마지막 음절 강세예요.",
+   "status": "ok",
+   "steps": [
+    "familia(fa-mi-lia)는 끝에서 둘째 음절에 강세가 있는 llana예요.",
+    "familiares(-lia-res), familiarizan(-ri-zan)도 끝에서 둘째 음절 강세예요.",
+    "familiaridad는 d로 끝나 마지막 음절 -dad에 강세가 있는 aguda예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "mano와 foto에 맞는 정관사를 고르는 문제예요.",
+   "area": "문법-관사",
+   "why": "mano와 foto는 모두 -o로 끝나는 예외적 여성명사라서 la를 써요.",
+   "wrong": [
+    "① 둘 다 el로 쓰면 틀려요.",
+    "② mano에 el을 쓰면 틀려요.",
+    "③ foto에 el을 쓰면 틀려요."
+   ],
+   "key": [
+    "la mano",
+    "la foto",
+    "여성명사"
+   ],
+   "summary": "la mano, la foto예요.",
+   "status": "ok",
+   "steps": [
+    "mano는 -o로 끝나지만 여성명사예요(la mano).",
+    "foto는 fotografía의 줄임말이라 여성명사예요(la foto).",
+    "따라서 둘 다 la예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "관계대명사 quien 앞에 올 전치사를 고르는 문제예요.",
+   "area": "문법-관계사",
+   "why": "사람 직접목적어 앞 a와 confiar en의 en이 관계절 앞으로 나와요.",
+   "wrong": [
+    "① de는 두 동사와 어울리지 않아요.",
+    "③ 전치사 순서가 뒤바뀌었어요.",
+    "④ contra는 confiar와 쓰지 않아요."
+   ],
+   "key": [
+    "a quienes",
+    "confiar en",
+    "관계대명사"
+   ],
+   "summary": "visitar a, confiar en이에요.",
+   "status": "ok",
+   "steps": [
+    "visitar는 사람 목적어 앞에 전치사 a를 써요: visité a los parientes.",
+    "confiar는 en을 써요: confiar en alguien.",
+    "따라서 a quienes, en quien이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "중복 목적격 대명사를 고르는 문제예요.",
+   "area": "문법-대명사",
+   "why": "직접목적어 las niñas는 las, 간접목적어 tu padre는 le로 받아요.",
+   "wrong": [
+    "① los는 남성 복수라 틀려요.",
+    "② les는 간접목적어, lo는 직접목적어라 둘 다 틀려요.",
+    "③ les는 간접목적어라 recoger의 목적어에 맞지 않아요."
+   ],
+   "key": [
+    "직접목적어",
+    "간접목적어",
+    "중복"
+   ],
+   "summary": "las niñas → las, tu padre → le예요.",
+   "status": "ok",
+   "steps": [
+    "A las niñas는 recoger의 직접목적어이고 여성 복수라 las예요.",
+    "A tu padre는 hacer la compra의 간접목적어(~에게 해 준다)라 le예요.",
+    "따라서 las, le예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "시험을 다 끝낸 친구에게 할 알맞은 말을 고르는 문제예요.",
+   "area": "의사소통",
+   "why": "시험을 다 끝낸 상대를 부러워하며 축하하는 상황이라 Felicidades가 알맞아요.",
+   "wrong": [
+    "① Cómo no는 '물론이지'예요.",
+    "② Igualmente는 '너도'예요.",
+    "④ Bienvenidos는 '환영합니다'예요."
+   ],
+   "key": [
+    "Felicidades",
+    "Te envidio",
+    "축하"
+   ],
+   "summary": "축하는 ¡Felicidades!예요.",
+   "status": "ok",
+   "steps": [
+    "A는 시험이 남았고 B는 이미 다 끝냈어요.",
+    "A가 'Te envidio(부럽다)'라고 하므로 축하하는 말이 자연스러워요.",
+    "¡Felicidades!는 '축하해!'예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "왜 안 먹냐는 질문에 알맞은 답을 고르는 문제예요.",
+   "area": "의사소통",
+   "why": "안 먹는 이유로는 배가 고프지 않다는 말이 맞아요.",
+   "wrong": [
+    "① tengo apetito는 '식욕이 있다'라 맥락과 반대예요.",
+    "② tengo razón은 '내 말이 맞다'예요.",
+    "③ no tengo miedo는 '무섭지 않다'예요."
+   ],
+   "key": [
+    "tener hambre",
+    "cansada",
+    "이유"
+   ],
+   "summary": "no tengo hambre = 배고프지 않아요.",
+   "status": "ok",
+   "steps": [
+    "A는 '왜 안 먹어?'라고 물어요.",
+    "B는 '피곤하고 ~해서'라고 이유를 말해요.",
+    "먹지 않는 이유로 '배가 고프지 않다(no tengo hambre)'가 자연스러워요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'갑자기 울기 시작했다'를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "번역(한→서)",
+   "why": "ponerse a(시작하다)와 de repente(갑자기)가 모두 들어간 ③이 맞아요.",
+   "wrong": [
+    "① despacio는 '천천히'예요.",
+    "② con prisa는 '서둘러'이고 불완료과거라 어색해요.",
+    "④ acaba de llorar는 '막 울음을 그쳤다/막 울었다'예요."
+   ],
+   "key": [
+    "ponerse a",
+    "de repente",
+    "llorar"
+   ],
+   "summary": "갑자기 울기 시작하다 = se puso a llorar de repente예요.",
+   "status": "ok",
+   "steps": [
+    "'~하기 시작하다'는 ponerse a + 동사원형으로 쓸 수 있어요.",
+    "'갑자기'는 de repente예요.",
+    "El niño se puso a llorar de repente가 정확해요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'내가 여기 남은 이유'를 관계사로 옮긴 것을 고르는 문제예요.",
+   "area": "번역(한→서)",
+   "why": "'~한 이유'는 전치사 por를 써서 la razón por la que로 표현해요.",
+   "wrong": [
+    "② a la que는 전치사가 틀려요.",
+    "③ sin la que는 '그것 없이'라 뜻이 달라요.",
+    "④ 전치사 없이 que만 쓰면 부정확해요."
+   ],
+   "key": [
+    "la razón por la que",
+    "관계사",
+    "quedarse"
+   ],
+   "summary": "이유 = la razón por la que예요.",
+   "status": "ok",
+   "steps": [
+    "'이유'는 la razón이고 '그 이유로'는 por la razón이에요.",
+    "관계절에서는 la razón por la que가 돼요.",
+    "quedarse는 '남다'예요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'방을 예약해 두었다'를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "번역(한→서)",
+   "why": "tener + 과거분사(목적어와 일치)는 '~해 둔 상태'를 나타내요.",
+   "wrong": [
+    "② estar reservado는 펠리페 자신이 예약된 것이 되어 틀려요.",
+    "③ 수동 의미로 펠리페가 예약한 행위가 드러나지 않아요.",
+    "④ se reserva는 현재 '예약된다'라 시제·의미가 달라요."
+   ],
+   "key": [
+    "tener + 과거분사",
+    "reservada",
+    "결과 상태"
+   ],
+   "summary": "tiene reservada = 예약해 두었다예요.",
+   "status": "ok",
+   "steps": [
+    "'~해 두었다(결과 상태)'는 tener + 과거분사로 나타내요.",
+    "과거분사는 목적어와 성·수 일치해요: una habitación → reservada.",
+    "Felipe tiene reservada una habitación이 맞아요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Por mucho que ~를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "번역(서→한)",
+   "why": "'그 차가 아무리 마음에 들어도 사지 않을 것이다'가 정확한 번역이에요.",
+   "wrong": [
+    "② '조금 마음에 들지만'은 por mucho que의 뜻이 아니에요.",
+    "③ 마음에 들지 않는다는 뜻이 아니에요.",
+    "④ 비싸다는 내용은 없어요."
+   ],
+   "key": [
+    "por mucho que",
+    "양보",
+    "접속법"
+   ],
+   "summary": "Por mucho que = 아무리 ~해도예요.",
+   "status": "ok",
+   "steps": [
+    "Por mucho que + 접속법은 '아무리 ~해도'라는 양보예요.",
+    "me guste ese coche는 '그 차가 마음에 든다'예요.",
+    "no voy a comprarlo는 '사지 않을 것이다'예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "El conductor del turismo의 뜻을 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "번역(서→한)",
+   "why": "'승용차 운전자가 자신의 보험회사에 이메일을 쓴다'가 맞아요.",
+   "wrong": [
+    "① 관광가이드·안전에 대한 내용이 아니에요.",
+    "② 관광객이 아니라 운전자예요.",
+    "③ 동승자가 아니라 보험회사예요."
+   ],
+   "key": [
+    "turismo(승용차)",
+    "compañía de seguros",
+    "conductor"
+   ],
+   "summary": "turismo = 승용차예요.",
+   "status": "ok",
+   "steps": [
+    "스페인에서 turismo는 '승용차'라는 뜻도 있어요.",
+    "conductor는 '운전자', compañía de seguros는 '보험회사'예요.",
+    "su는 운전자 자신의 것이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Nada más entrar의 뜻을 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "번역(서→한)",
+   "why": "nada más entrar는 '들어가자마자'라서 ①이 정확해요.",
+   "wrong": [
+    "② 들어갈 생각을 하지 않는다는 뜻이 아니에요.",
+    "③ '들어가지도 않은 채'가 아니에요.",
+    "④ 내가 들어가기 싫다는 내용이 없어요."
+   ],
+   "key": [
+    "nada más + 원형",
+    "~하자마자",
+    "conocer"
+   ],
+   "summary": "Nada más entrar = 들어가자마자예요.",
+   "status": "ok",
+   "steps": [
+    "Nada más + 동사원형은 '~하자마자'예요.",
+    "que no conozco는 '내가 모르는'이에요.",
+    "'들어가자마자 후안은 내가 모르는 두 소년과 이야기를 시작한다'예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "sentido가 '방향'의 뜻으로 쓰인 것을 고르는 문제예요.",
+   "area": "어휘-다의어",
+   "why": "④의 sentido contrario는 역주행하는 '반대 방향'이라 같은 의미예요.",
+   "wrong": [
+    "① sentido del humor는 '유머 감각'이에요.",
+    "② no tener sentido는 '의미가 없다'예요.",
+    "③ sentido del gusto는 '미각(감각)'이에요."
+   ],
+   "key": [
+    "sentido",
+    "방향",
+    "시계 방향"
+   ],
+   "summary": "sentido = 방향(시계 방향, 반대 방향)이에요.",
+   "status": "ok",
+   "steps": [
+    "en el sentido de las agujas del reloj는 '시계 방향으로'예요.",
+    "여기서 sentido는 '방향'이에요.",
+    "en el sentido contrario(반대 방향)도 '방향'의 뜻이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "두 사람이 칼로 겨루는 격투 스포츠를 고르는 문제예요.",
+   "area": "독해-내용",
+   "why": "사브르·에페·플뢰레로 나뉘는 스포츠는 펜싱(la esgrima)이에요.",
+   "wrong": [
+    "① el remo는 조정이에요.",
+    "③ la lucha libre는 레슬링이에요.",
+    "④ el tiro con arco는 양궁이에요."
+   ],
+   "key": [
+    "esgrima",
+    "sable",
+    "florete"
+   ],
+   "summary": "사브르·에페·플뢰레 = 펜싱이에요.",
+   "status": "ok",
+   "steps": [
+    "두 사람이 맞서는 격투 스포츠예요.",
+    "arma blanca(칼)로 서로 찔러야 해요.",
+    "sable, espada, florete 세 종목은 펜싱이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Quiere que 뒤에 올 동사 형태를 고르는 문제예요.",
+   "area": "문법-접속법",
+   "why": "바람을 나타내는 querer que 뒤에는 접속법 현재 sigamos가 와요.",
+   "wrong": [
+    "② seguimos는 직설법이에요.",
+    "③ hemos seguido는 직설법 현재완료예요.",
+    "④ hayamos seguido는 완료라 ahora와 맞지 않아요."
+   ],
+   "key": [
+    "querer que",
+    "접속법",
+    "sigamos"
+   ],
+   "summary": "Quiere que sigamos예요.",
+   "status": "ok",
+   "steps": [
+    "querer que + 접속법을 써요.",
+    "주절이 현재(quiere)이고 '지금 계속하기'를 원하므로 접속법 현재예요.",
+    "seguir의 1인칭 복수 접속법 현재는 sigamos예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "De joven ~ cuatro años en México의 동사 시제를 고르는 문제예요.",
+   "area": "문법-시제",
+   "why": "기간이 한정된 과거의 완결된 일이라 단순과거 viví가 맞아요.",
+   "wrong": [
+    "② viva는 접속법이에요.",
+    "③ viviré는 미래예요.",
+    "④ viviera는 접속법 과거예요."
+   ],
+   "key": [
+    "단순과거",
+    "De joven",
+    "viví"
+   ],
+   "summary": "정해진 기간의 과거 = 단순과거 viví예요.",
+   "status": "ok",
+   "steps": [
+    "De joven(젊었을 때)은 과거예요.",
+    "cuatro años처럼 기간이 정해진 완결된 일은 단순과거를 써요.",
+    "vivir의 1인칭 단순과거는 viví예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "가격을 묻는 표현으로 적절하지 않은 것을 고르는 문제예요.",
+   "area": "의사소통",
+   "why": "Cómo le pongo는 가격을 묻는 표현이 아니라서 들어갈 수 없어요.",
+   "wrong": [
+    "① Cuánto vale는 '얼마예요'예요.",
+    "② Cuánto cuesta도 '얼마예요'예요.",
+    "④ Qué precio tiene도 가격을 물어요."
+   ],
+   "key": [
+    "가격 묻기",
+    "Cuánto cuesta",
+    "Cómo le pongo"
+   ],
+   "summary": "Cómo le pongo는 가격 질문이 아니에요.",
+   "status": "ok",
+   "steps": [
+    "B가 'Noventa euros'라고 답하므로 가격을 묻는 말이 들어가요.",
+    "Cuánto vale, Cuánto cuesta, Qué precio tiene는 모두 가격을 물어요.",
+    "Cómo le pongo는 '어떻게 드릴까요'라는 점원의 말이에요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "부정관사 un이 들어가야 할 곳을 고르는 문제예요.",
+   "area": "문법-관사",
+   "why": "encontró en la acera un billete de cien dólares가 되어야 하므로 ㉡이에요.",
+   "wrong": [
+    "① Qué suerte에는 un을 쓰지 않아요.",
+    "③ de 뒤 숫자(cien) 앞에는 un을 쓰지 않아요.",
+    "④ otro 앞에는 un을 쓰지 않아요."
+   ],
+   "key": [
+    "부정관사",
+    "otro",
+    "qué"
+   ],
+   "summary": "un은 billete 앞(㉡)에만 들어가요.",
+   "status": "ok",
+   "steps": [
+    "¡Qué suerte!처럼 감탄문 qué 뒤에는 un을 쓰지 않아요.",
+    "'인도에서 100달러짜리 지폐 한 장을 발견했다'에서 billete 앞에 un이 필요해요.",
+    "de cien dólares 앞, otro 앞에는 un을 쓰지 않아요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "글에서 알 수 있는 내용을 고르는 문제예요.",
+   "area": "독해-내용",
+   "why": "마지막 문장이 '스페인 독감'이라는 이름의 유래를 설명해요.",
+   "wrong": [
+    "① 증상은 나오지 않아요.",
+    "② 발병 원인은 나오지 않아요.",
+    "③ 희생자 규모는 나오지 않아요."
+   ],
+   "key": [
+    "Gripe Española",
+    "중립국",
+    "명칭 유래"
+   ],
+   "summary": "검열 없이 보도한 스페인 때문에 '스페인 독감'이 됐어요.",
+   "status": "ok",
+   "steps": [
+    "독감의 시작지는 프랑스·중국·미국 포트라일리 등 여러 설이 있다고 해요.",
+    "스페인은 1차 대전 중립국이라 질병 보도를 검열하지 않았어요.",
+    "유일하게 보도한 나라라서 '스페인 독감'으로 불리게 되었다고 해요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "토마티나에 대한 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "신발을 벗고 참여한다는 내용은 글에 없어요.",
+   "wrong": [
+    "① 수호성인 축제 주간에 열려 옳아요.",
+    "② 8월 28일 부뇰에서 열려 옳아요.",
+    "③ 한 시간에 5만 kg이 쓰여 옳아요."
+   ],
+   "key": [
+    "Tomatina",
+    "Buñol",
+    "San Luis Bertrán"
+   ],
+   "summary": "신발을 벗는다는 언급은 없어요.",
+   "status": "ok",
+   "steps": [
+    "발렌시아 부뇰에서 매년 8월 28일에 열린다고 해요.",
+    "수호성인 San Luis Bertrán 축제 기간 행사예요.",
+    "한 시간에 5만 kg의 토마토가 쓰인다고 해요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "마테차에 대한 내용과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "마테는 아르헨티나에서 시리아·레바논으로 전해졌어요. 시리아·레바논에서 아르헨티나로 들어갔다는 ③은 방향이 반대예요.",
+   "wrong": [
+    "① 설탕을 넣어 마시기도 해요.",
+    "② 스페인 식민 이전(época prehispánica)부터 소비됐어요.",
+    "④ 잎의 타닌 때문에 쓴맛이 나요."
+   ],
+   "key": [
+    "yerba mate",
+    "Siria",
+    "emigrar"
+   ],
+   "summary": "마테는 아르헨티나 → 시리아·레바논으로 전해졌어요.",
+   "status": "ok",
+   "steps": [
+    "설탕으로 조금 달게 마시는 사람도 있다고 해요.",
+    "선스페인 시대부터 남미에서 마셨다고 해요.",
+    "시리아·레바논에는 아르헨티나로 이민 갔다 돌아온 사람들이 가져갔어요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "책의 날 행사에 대한 내용과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "행사를 마련한 곳은 스페인 문화부가 아니라 마드리드 시청이에요.",
+   "wrong": [
+    "① 마스크·안전거리를 지키며 즐겨 일치해요.",
+    "② 독서·출판·지적재산권 보호 촉진이 목적이에요.",
+    "④ 대부분 판매처에서 10 % 할인해요."
+   ],
+   "key": [
+    "Día del Libro",
+    "Ayuntamiento",
+    "10 %"
+   ],
+   "summary": "주최는 문화부가 아니라 마드리드 시청이에요.",
+   "status": "ok",
+   "steps": [
+    "마스크와 거리두기를 지키며 즐길 수 있다고 해요.",
+    "목적은 독서·출판·지적재산권 보호 촉진이에요.",
+    "행사는 마드리드 시청(Ayuntamiento)이 마련했어요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "유럽 프로축구 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "레알 마드리드와 바르셀로나가 유럽에서 가장 돈을 많이 번다는 내용은 없어요.",
+   "wrong": [
+    "① 가장 많은 팬을 가진 스포츠라고 해 일치해요.",
+    "③ 각 리그 우승팀이 챔피언스리그에서 겨뤄요.",
+    "④ 거의 모든 대륙의 팬이 엘 클라시코를 즐겨요."
+   ],
+   "key": [
+    "El Clásico",
+    "Liga de Campeones",
+    "aficionados"
+   ],
+   "summary": "두 클럽의 수입 순위는 언급되지 않아요.",
+   "status": "ok",
+   "steps": [
+    "유럽 프로축구가 가장 인기 있는 스포츠라고 해요.",
+    "각 리그 우승팀은 챔피언스리그에서 겨뤄요.",
+    "엘 클라시코는 전 세계 팬을 사로잡는다고 해요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "라틴아메리카 대기업과 다국적 기업에 대한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "글은 부르주아와 국가가 연합한다고 했으므로 각자 이익만 추구한다는 ③은 일치하지 않아요.",
+   "wrong": [
+    "① 결정적 통제권이 외국 손에 있어 일치해요.",
+    "② 기술이 종속을 더 키운다고 해 일치해요.",
+    "④ 다국적 기업이 불리한 조건을 부과한다고 해요."
+   ],
+   "key": [
+    "transnacionales",
+    "dependencia",
+    "burguesía"
+   ],
+   "summary": "부르주아와 국가는 연합하고 있어요.",
+   "status": "ok",
+   "steps": [
+    "결정적 통제권은 외국인 손에 있다고 해요.",
+    "다국적 기업이 가져온 기술이 종속을 키운다고 해요.",
+    "부르주아와 국가가 기술 영향력에 맞서 함께 손잡고 있다고 해요."
+   ]
+  }
+ ]
+}

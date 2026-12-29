@@ -1,0 +1,641 @@
+{
+ "exam": "gukga7",
+ "year": "2021",
+ "subj": "s26",
+ "name": "2021 국가직 7급 불어",
+ "sname": "불어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "마지막 자음이 발음되는 단어를 고르는 문제예요.",
+   "area": "발음",
+   "why": "maïs(옥수수)는 [mais]로 끝 s를 소리 내요. 나머지 단어는 마지막 자음이 묵음이라 ②가 답이에요.",
+   "wrong": [
+    "① chat의 t는 묵음이에요.",
+    "③ blanc의 c는 묵음이에요.",
+    "④ monsieur의 r은 묵음이에요."
+   ],
+   "key": [
+    "어말 자음",
+    "트레마",
+    "묵음"
+   ],
+   "summary": "maïs는 끝 s를 발음해요.",
+   "status": "ok",
+   "steps": [
+    "프랑스어는 보통 어말 자음을 발음하지 않아요.",
+    "maïs는 트레마(ï) 때문에 [ma-is]로 읽고 끝의 s도 발음해요.",
+    "chat, blanc, monsieur는 끝 자음이 묵음이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "형용사에서 파생된 부사가 틀린 것을 고르는 문제예요.",
+   "area": "어휘-부사",
+   "why": "courant의 부사는 couramment이에요. courantement은 없는 형태라 ④가 틀려요.",
+   "wrong": [
+    "① seul → seulement은 맞아요.",
+    "② évident → évidemment은 맞아요.",
+    "③ négatif → négativement(여성형+ment)은 맞아요."
+   ],
+   "key": [
+    "-amment",
+    "-emment",
+    "부사 파생"
+   ],
+   "summary": "-ant 형용사는 -amment 부사가 돼요.",
+   "status": "ok",
+   "steps": [
+    "-ent로 끝나는 형용사는 -emment, -ant는 -amment이 돼요.",
+    "évident → évidemment은 맞아요.",
+    "courant은 -ant이므로 couramment이 돼야 해요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "빈칸에 알맞은 관계대명사를 고르는 문제예요.",
+   "area": "문법-관계대명사",
+   "why": "on a peur de la chose → la chose dont on a peur. 그래서 dont이 알맞아요.",
+   "wrong": [
+    "② où는 장소·시간 선행사에 써요.",
+    "③ que는 직접목적어일 때 써요.",
+    "④ qui는 주어일 때 써요."
+   ],
+   "key": [
+    "dont",
+    "avoir peur de",
+    "관계대명사"
+   ],
+   "summary": "de로 이어지는 동사구에는 dont을 써요.",
+   "status": "ok",
+   "steps": [
+    "avoir peur de qch(~을 두려워하다)는 전치사 de를 취해요.",
+    "de + 선행사를 대신하는 관계대명사는 dont이에요.",
+    "'사람들이 두려워하는 것'이라는 뜻이 돼요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'일주일 전에 메일을 보냈다'에 맞는 표현을 고르는 문제예요.",
+   "area": "문법-시간 표현",
+   "why": "Je lui ai envoyé un courriel il y a déjà une semaine(이미 일주일 전에 보냈다)이 자연스러워요. 그래서 ④예요.",
+   "wrong": [
+    "① avec는 '~와 함께'라 맞지 않아요.",
+    "② dans는 미래 시점 '~후에'예요.",
+    "③ depuis는 지속 상태와 어울려 일회적 발송과 맞지 않아요."
+   ],
+   "key": [
+    "il y a",
+    "복합과거",
+    "depuis"
+   ],
+   "summary": "끝난 일의 '~ 전'은 il y a예요.",
+   "status": "ok",
+   "steps": [
+    "동사가 복합과거(ai envoyé)로 한 번 끝난 동작이에요.",
+    "끝난 동작의 시점 '~ 전에'는 il y a를 써요.",
+    "depuis는 지속되는 상태에 써요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "전화 통화에서 '누구세요?'에 해당하지 않는 표현을 고르는 문제예요.",
+   "area": "의사소통-전화",
+   "why": "빈칸은 상대의 신원을 묻는 말이어야 해요. ④는 신원을 묻는 표현이 아니라 옳지 않아요.",
+   "wrong": [
+    "① '전화하신 분은 누구세요?'라는 뜻이에요.",
+    "② '누구시라고 전할까요?'라는 뜻이에요.",
+    "③ '아가씨는 누구…?'라고 이름을 묻는 말이에요."
+   ],
+   "key": [
+    "à l'appareil",
+    "de la part de qui",
+    "전화 표현"
+   ],
+   "summary": "전화로 신원을 물을 때 Qui est à l'appareil?를 써요.",
+   "status": "ok",
+   "steps": [
+    "B가 'Je suis Yuna'라고 답했으니 A는 상대가 누구인지 물었어요.",
+    "Qui est à l'appareil?, C'est de la part de qui?, Vous êtes mademoiselle...?는 모두 신원을 묻는 말이에요.",
+    "Alors, vous êtes en ligne는 '그럼 통화 중이시네요'라 맞지 않아요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "대명사 en으로 대답할 수 없는 의문문을 고르는 문제예요.",
+   "area": "문법-대명사",
+   "why": "Aimez-vous vos parents? → Oui, je les aime. en이 아니라 les를 쓰므로 ②가 답이에요.",
+   "wrong": [
+    "① J'en ai(동물을 키워요)로 답할 수 있어요.",
+    "③ J'en ai deux로 답할 수 있어요.",
+    "④ J'en suis fier로 답할 수 있어요."
+   ],
+   "key": [
+    "en",
+    "les",
+    "직접목적보어"
+   ],
+   "summary": "소유형용사가 붙은 직접목적어는 les로 받아요.",
+   "status": "ok",
+   "steps": [
+    "en은 de+명사, 부분관사·부정관사 복수 des, 수량 표현을 대신해요.",
+    "des animaux, combien de frères, fier de는 모두 en으로 받을 수 있어요.",
+    "vos parents는 정관사·소유형용사가 붙은 직접목적어라 les로 받아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "부정문의 관사와 기호 동사 뒤 관사를 고르는 문제예요.",
+   "area": "문법-관사",
+   "why": "Je ne veux pas de thé. J'aime le café.가 맞아요.",
+   "wrong": [
+    "② aimer 뒤에 부분관사 du는 쓰지 않아요.",
+    "③ 부정문에서 du는 de로 바뀌어야 해요.",
+    "④ 부정의 부분관사 자리에 le는 맞지 않아요."
+   ],
+   "key": [
+    "부정의 de",
+    "정관사",
+    "기호 동사"
+   ],
+   "summary": "부정문 de, 기호 동사 뒤 정관사.",
+   "status": "ok",
+   "steps": [
+    "부정문에서 부분관사는 de로 바뀌어요: pas de thé.",
+    "aimer 같은 기호 동사 뒤에는 총칭의 정관사를 써요: le café.",
+    "따라서 (가) de, (나) le예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "글의 성격과 가장 가까운 곳을 고르는 문제예요.",
+   "area": "독해-글의 출처",
+   "why": "우리 주거단지의 입지와 교통을 소개하는 글은 부동산 중개소 광고에 가장 가까워요.",
+   "wrong": [
+    "① 주유소와 관계없어요.",
+    "③ 관광안내소는 관광지를 소개해요.",
+    "④ 역 안내소는 기차 정보를 주는 곳이에요."
+   ],
+   "key": [
+    "résidence",
+    "입지",
+    "Agence immobilière"
+   ],
+   "summary": "주거지 입지 홍보는 부동산 광고예요.",
+   "status": "ok",
+   "steps": [
+    "'Notre résidence'가 센강과 역 근처에 있다고 홍보해요.",
+    "교통(버스, 기차, 고속도로) 접근성을 강조해요.",
+    "주거지 매물 광고이므로 부동산 중개소가 어울려요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "tenir compte de와 의미가 같은 것을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "tenir compte de qch = considérer qch(고려하다). 그래서 ③이에요.",
+   "wrong": [
+    "① prendre는 '잡다·취하다'예요.",
+    "② valoriser는 '가치를 높이다'예요.",
+    "④ comprendre는 '이해하다'예요."
+   ],
+   "key": [
+    "tenir compte de",
+    "considérer",
+    "숙어"
+   ],
+   "summary": "tenir compte de = 고려하다.",
+   "status": "ok",
+   "steps": [
+    "tenir compte de는 '~을 고려하다'라는 뜻이에요.",
+    "'현실을 반드시 고려해야 한다'는 문장이에요.",
+    "considérer가 같은 뜻이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "밑줄 친 조건법 중 용법이 다른 것을 고르는 문제예요.",
+   "area": "문법-조건법",
+   "why": "①의 viendrait는 과거 시점에서 본 미래(futur dans le passé)예요. 나머지는 가정의 결과를 나타내는 법(mood)으로 쓰였어요.",
+   "wrong": [
+    "② 'à ta place'라는 가정의 결과예요.",
+    "③ 'sans toi'라는 가정의 결과예요.",
+    "④ si + 반과거의 결과절이에요."
+   ],
+   "key": [
+    "조건법",
+    "과거 속 미래",
+    "가정"
+   ],
+   "summary": "간접화법의 조건법은 과거 속 미래예요.",
+   "status": "ok",
+   "steps": [
+    "①은 주절이 과거(demandait)라 간접화법에서 '과거 속 미래'를 나타내요.",
+    "②③④는 가정(à ta place, sans toi, si 절)에 따른 결과를 나타내는 조건법이에요.",
+    "①만 시제 일치 용법이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "전치사가 잘못 쓰인 문장을 고르는 문제예요.",
+   "area": "문법-전치사",
+   "why": "'만나서 반갑다'는 être heureux de faire votre connaissance예요. à를 쓴 ④가 틀려요.",
+   "wrong": [
+    "① en 1960은 맞아요.",
+    "② à 7 heures는 맞아요.",
+    "③ avoir tort de는 맞아요."
+   ],
+   "key": [
+    "heureux de",
+    "avoir tort de",
+    "전치사"
+   ],
+   "summary": "heureux 뒤에는 de + 부정법이에요.",
+   "status": "ok",
+   "steps": [
+    "연도 앞에는 en을 써요(en 1960).",
+    "시각 앞에는 à를 써요(à 7 heures).",
+    "avoir tort de + 부정법이 맞아요.",
+    "être heureux de faire votre connaissance가 맞아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "구인 광고 내용과 관련 없는 것을 고르는 문제예요.",
+   "area": "독해-세부 내용",
+   "why": "광고에 나이 제한은 나오지 않아요. 그래서 ①이 관련 없어요.",
+   "wrong": [
+    "② 운전면허를 요구해요.",
+    "③ 토·일요일에 쉬어요.",
+    "④ 파트타임 판매원을 찾아요."
+   ],
+   "key": [
+    "mi-temps",
+    "permis de conduire",
+    "jours de repos"
+   ],
+   "summary": "광고에 나이 제한은 없어요.",
+   "status": "ok",
+   "steps": [
+    "mi-temps는 파트타임이에요.",
+    "permis de conduire는 운전면허예요.",
+    "jours de repos samedi et dimanche는 토·일 휴무예요.",
+    "나이 조건은 없어요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Marie의 편지 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "부모님이 반대해서 원하는 것을 살 권리가 없다고 했으므로 ④가 일치해요.",
+   "wrong": [
+    "① 몇 년이 아니라 몇 달 모았어요.",
+    "② 스마트폰이 아니라 텔레비전이에요.",
+    "③ 노인이 아니라 아이를 돌봐요(baby-sitting)."
+   ],
+   "key": [
+    "quelques mois",
+    "baby-sitting",
+    "avoir le droit de"
+   ],
+   "summary": "Marie는 원하는 물건을 마음대로 살 수 없어요.",
+   "status": "ok",
+   "steps": [
+    "quelques mois는 '몇 달'이라 ①은 틀려요.",
+    "사고 싶은 것은 텔레비전이라 ②는 틀려요.",
+    "이웃 아이를 돌보는 베이비시터라 ③은 틀려요.",
+    "Je n'ai pas le droit d'acheter ce que je veux에서 ④가 맞아요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Luis의 편지 내용과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "Paulina는 Luis(19세)보다 나이가 많은 23세라 여동생이 아니라 누나예요. 그래서 ④가 일치하지 않아요.",
+   "wrong": [
+    "① 독서와 축구를 좋아한다고 했어요.",
+    "② Bogotá에서 학생이라고 했어요.",
+    "③ 스페인어, 영어, 프랑스어를 한다고 했어요."
+   ],
+   "key": [
+    "sœur",
+    "vingt-trois ans",
+    "dix-neuf ans"
+   ],
+   "summary": "Paulina는 23세라 누나예요.",
+   "status": "ok",
+   "steps": [
+    "Luis는 19세, Paulina는 23세예요.",
+    "sœur는 자매로, 나이로 보면 누나예요.",
+    "Paulina는 프랑스에서 공부하는 대학생이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "프랑스 식사 예절 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "음식에 대해 말하면 주인이 그 관심을 고마워한다고 했어요. 평가하는 것이 예의에 어긋난다는 ③은 일치하지 않아요.",
+   "wrong": [
+    "① 지켜야 할 예절이 있다고 했어요.",
+    "② 와인을 직접 따르지 말라고 했어요.",
+    "④ 첫 문장 내용과 같아요."
+   ],
+   "key": [
+    "étiquette",
+    "apprécier",
+    "nourriture"
+   ],
+   "summary": "음식 이야기는 주인이 반겨요.",
+   "status": "ok",
+   "steps": [
+    "프랑스인은 먹는 것만큼 음식 이야기를 즐겨요.",
+    "먹고 있는 음식에 대해 말하는 것을 주인이 좋아해요.",
+    "와인은 스스로 따르지 말고 기다려야 해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대화의 중심 주제를 고르는 문제예요.",
+   "area": "독해-주제",
+   "why": "inondation은 홍수라는 뜻이고, 대화는 1910년 파리 대홍수를 다뤄요.",
+   "wrong": [
+    "② 배는 홍수 때 이동 수단으로 나올 뿐이에요.",
+    "③ 전염병 이야기는 없어요.",
+    "④ 휴가 이야기는 없어요."
+   ],
+   "key": [
+    "inondation",
+    "1910년",
+    "파리"
+   ],
+   "summary": "대화의 주제는 파리 홍수예요.",
+   "status": "ok",
+   "steps": [
+    "Sophie는 파리의 inondations(홍수) 보도를 봤다고 해요.",
+    "1910년 1월 물이 넘쳐 배로 다녔다고 설명해요.",
+    "대화 전체가 홍수 이야기예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "외출 실태 조사 결과와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "Ce sont les boîtes de nuit qu'ils aiment le moins라고 했으므로 대부분이 클럽을 매우 좋아한다는 ②는 틀려요.",
+   "wrong": [
+    "① 최근 조사가 맞아요.",
+    "③ 한 달 기준 70%가 외출해요.",
+    "④ 식당이 1위, 콘서트는 훨씬 뒤예요."
+   ],
+   "key": [
+    "enquête",
+    "boîtes de nuit",
+    "le moins"
+   ],
+   "summary": "프랑스인은 클럽을 가장 덜 좋아해요.",
+   "status": "ok",
+   "steps": [
+    "'récente enquête'라 최근 조사예요.",
+    "나이트클럽은 가장 덜 좋아한다고 했어요.",
+    "70%가 한 달에 한 번 외출하고, 식당 다음이 영화관, 콘서트는 훨씬 뒤예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'작년에 나는 목요일마다 시장에 갔다'를 옮긴 문장을 고르는 문제예요.",
+   "area": "작문-시제",
+   "why": "반복된 과거 습관이므로 반과거 + le jeudi를 쓴 ①이 맞아요.",
+   "wrong": [
+    "② au jeudi는 쓰지 않아요.",
+    "③ 복합과거와 au jeudi 모두 맞지 않아요.",
+    "④ 복합과거는 반복 습관을 나타내기에 맞지 않아요."
+   ],
+   "key": [
+    "반과거",
+    "le jeudi",
+    "습관"
+   ],
+   "summary": "과거 습관은 반과거 + le jeudi.",
+   "status": "ok",
+   "steps": [
+    "과거의 반복 습관은 반과거(j'allais)로 써요.",
+    "'목요일마다'는 정관사 le jeudi예요.",
+    "au jeudi는 틀린 표현이에요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "대명동사 복합과거의 과거분사 일치가 틀린 것을 고르는 문제예요.",
+   "area": "문법-과거분사 일치",
+   "why": "직접목적어 les mains가 동사 뒤에 있으니 과거분사는 일치하지 않아요. lavée로 쓴 ③이 틀려요.",
+   "wrong": [
+    "① se가 직접목적어라 saluées가 맞아요.",
+    "② 서로 사랑했다는 뜻으로 aimés가 맞아요.",
+    "④ 남성 화자라면 levé가 맞아요."
+   ],
+   "key": [
+    "과거분사 일치",
+    "대명동사",
+    "직접목적어"
+   ],
+   "summary": "직접목적어가 뒤에 오면 과거분사 불일치예요.",
+   "status": "ok",
+   "steps": [
+    "재귀대명사가 직접목적어일 때 과거분사를 일치시켜요.",
+    "Elle s'est lavé les mains에서 직접목적어는 les mains이고 se는 간접목적어예요.",
+    "직접목적어가 뒤에 오므로 일치하지 않아 lavé가 맞아요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "tout의 의미가 다른 것을 고르는 문제예요.",
+   "area": "어휘-tout",
+   "why": "②③④의 tous/toutes les + 수량은 '~마다'라는 간격을 나타내요. ①은 '모든 사람'이라 의미가 달라요.",
+   "wrong": [
+    "② 사흘마다라는 뜻이에요.",
+    "③ 1킬로미터마다라는 뜻이에요.",
+    "④ 15분마다라는 뜻이에요."
+   ],
+   "key": [
+    "tout le monde",
+    "tous les",
+    "~마다"
+   ],
+   "summary": "tous les + 수량은 '~마다'예요.",
+   "status": "ok",
+   "steps": [
+    "Tout le monde는 '모든 사람(모두)'이에요.",
+    "tous les trois jours, tous les kilomètres, toutes les quinze minutes는 '~마다'예요.",
+    "①만 '전체'의 뜻이에요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문법적으로 옳지 않은 문장을 고르는 문제예요.",
+   "area": "문법-접속법",
+   "why": "après que 뒤에는 직설법을 써야 하므로 접속법 finisse를 쓴 ④가 옳지 않아요.",
+   "wrong": [
+    "① il faut que + 접속법 j'aille가 맞아요.",
+    "② vouloir que + 접속법 vienne가 맞아요.",
+    "③ souhaiter que + 접속법 réussisses가 맞아요."
+   ],
+   "key": [
+    "après que",
+    "직설법",
+    "접속법"
+   ],
+   "summary": "après que + 직설법이 규범이에요.",
+   "status": "ok",
+   "steps": [
+    "il faut que, vouloir que, souhaiter que 뒤에는 접속법을 써요.",
+    "après que는 이미 일어난 사실이라 규범상 직설법을 써요.",
+    "après qu'il a fini (ses devoirs)가 맞는 형태예요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'이 책을 읽고 나서 빌려 드리겠다'를 옮긴 문장을 고르는 문제예요.",
+   "area": "작문-전미래",
+   "why": "Quand j'aurai lu ce livre, je vous le prêterai.가 맞아요. 1·2인칭 간접목적 대명사는 le 앞에 와요.",
+   "wrong": [
+    "① 반과거라 과거의 의미가 돼요.",
+    "③ 복합과거와 근접미래라 시제가 맞지 않아요.",
+    "④ le vous 어순이 틀려요."
+   ],
+   "key": [
+    "전미래",
+    "대명사 어순",
+    "quand"
+   ],
+   "summary": "quand + 전미래, vous le 어순.",
+   "status": "ok",
+   "steps": [
+    "미래 이전 완료는 전미래(j'aurai lu)로 써요.",
+    "대명사 순서는 vous(간접) 앞, le(직접) 뒤: je vous le prêterai.",
+    "②가 시제와 어순 모두 맞아요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'혼동하는 일이 드물지 않다'를 옮긴 문장을 고르는 문제예요.",
+   "area": "작문",
+   "why": "Il n'est pas rare de confondre ...는 '혼동하는 일이 드물지 않다'예요. 그래서 ③이에요.",
+   "wrong": [
+    "① '쉽게 혼동되지 않는다'로 뜻이 반대예요.",
+    "② '혼동하는 것은 예외적이다'로 뜻이 반대예요.",
+    "④ '찾기 쉽다'로 다른 내용이에요."
+   ],
+   "key": [
+    "n'est pas rare",
+    "confondre",
+    "champignons"
+   ],
+   "summary": "'드물지 않다' = il n'est pas rare.",
+   "status": "ok",
+   "steps": [
+    "'드물지 않다'는 n'est pas rare예요.",
+    "il n'est pas rare de + 부정법 구조를 써요.",
+    "③이 의미를 정확히 옮겼어요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "글이 설명하는 대상을 고르는 문제예요.",
+   "area": "독해-대상 추론",
+   "why": "프랑수아 1세가 지은 르네상스 건축물이므로 Château(성)가 가장 알맞아요.",
+   "wrong": [
+    "① 숲이 아니에요.",
+    "③ 마을이 아니에요.",
+    "④ 그림이 아니에요."
+   ],
+   "key": [
+    "François Ier",
+    "Renaissance",
+    "édifice"
+   ],
+   "summary": "설명 대상은 루아르의 성이에요.",
+   "status": "ok",
+   "steps": [
+    "르네상스 걸작이고 프랑수아 1세가 1519년 건축을 명령했어요.",
+    "궁전(palais)에 감동받아 지은 '건축물(édifice)'이에요.",
+    "루아르 강 근처의 성(샹보르)이에요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "사탕 소비 조사 글과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "C'est une passion gourmande qui commence dès le plus jeune âge라고 했으므로 ③이 일치해요.",
+   "wrong": [
+    "① 어른이 아이만큼 혹은 더 먹는다고 했어요.",
+    "② 사탕은 즐거움과 위안을 준다고 했어요.",
+    "④ 4kg은 평균이지 모든 사람이 그보다 많이 먹는 것은 아니에요."
+   ],
+   "key": [
+    "dès le plus jeune âge",
+    "en moyenne",
+    "bonbons"
+   ],
+   "summary": "사탕 사랑은 어릴 때부터 시작돼요.",
+   "status": "ok",
+   "steps": [
+    "평균 1인당 연 4kg을 먹어요.",
+    "사탕에 대한 열정은 아주 어릴 때 시작돼요.",
+    "어른도 아이만큼 혹은 더 먹고, 즐겁게 먹어요."
+   ]
+  }
+ ]
+}
