@@ -236,7 +236,13 @@ try{S.ov=JSON.parse(localStorage.getItem('hl_auc_ov_v1')||'{}')}catch(e){}
 function saveOv(){try{localStorage.setItem('hl_auc_ov_v1',JSON.stringify(S.ov))}catch(e){}}
 
 // ── 실거래가 (아파트 /data/pub/apt, 오피스텔 /data/pub/offi · v2: cx[seq,apt,dong,jibun,road,year] + rows[c,amt,area,floor,date(YYMMDD),bdong]) ──
-function dkey(it){return (it.type==='ofc'?'offi':'apt')+'/'+(it.lawd||it.sgg||'')}
+// 법원 자료에 남은 옛 시군구 이름(인천 중구·동구·서구 → 2026-07 제물포·영종·서해·검단구, 화성시 → 2026-02 4개 구, 부천시 → 3개 구):
+// 수집기(auction.py)가 동 이름으로 새 코드를 넣지만(lawd), 못 넣었으면 후보 구 파일을 모두 읽고 동으로 가른다.
+var OLDGU={'인천|중구':['28155','28125'],'인천|동구':['28125'],'인천|서구':['28275','28290'],'경기|화성시':['41591','41593','41595','41597'],'경기|부천시':['41192','41194','41196']};
+function codesOf(it){if(it.lawd)return [it.lawd];var o=OLDGU[it.sido+'|'+String(it.sigungu||'').replace(/\s/g,'')];return o||(it.sgg?[it.sgg]:[])}
+// alt=true: 다른 종류 신고 자료(오피스텔 물건 → 아파트 매매, 아파트 물건 → 오피스텔 매매). 같은 건물이 국토부에 다른 종류로 신고된 경우가 있다.
+function dkeys(it,alt){var k=(it.type==='ofc')!==!!alt?'offi':'apt';return codesOf(it).map(function(c){return k+'/'+c})}
+function dkey(it){return dkeys(it)[0]||''}
 function loadDeals(k){
  if(!k||/\/$/.test(k))return Promise.resolve(null);
  if(S.apt[k]!==undefined)return Promise.resolve(S.apt[k]);
@@ -248,22 +254,54 @@ function loadDeals(k){
   }
   S.apt[k]=out;return out});
 }
-function norm(s){return String(s||'').replace(/\(.*?\)/g,'').replace(/아파트|APT|apt|오피스텔|\s|[0-9]+동$/g,'').replace(/제?([0-9]+)차/g,'$1').toLowerCase()}
-function jb(s){return String(s||'').replace(/\s/g,'')}
-// 같은 단지: 동+지번이 같으면 우선, 아니면 단지 이름. 비슷한 면적 = 전용 ±10%
-function market(it){
- var deals=S.apt[dkey(it)];if(deals===undefined)return null;if(!deals)return {none:1};
- var n=norm(it.danji),j=jb(it.jibun);
- var same=deals.filter(function(x){if(it.dong&&x.dong&&x.dong!==it.dong)return false;if(j&&x.jibun&&jb(x.jibun)===j)return true;var a=norm(x.apt);return n.length>=2&&a&&(a===n||(a.length>=3&&n.indexOf(a)>=0)||(n.length>=3&&a.indexOf(n)>=0))});
- if(!same.length)return {n:0,all:0,list:[]};
+// 단지 이름 맞추기: 띄어쓰기·'아파트'·'주상복합'·'주건축물제1동'·괄호·'제2차'·e편한세상/이편한세상 차이를 없앤다. 괄호 안을 뺀 것과 살린 것 둘 다 비교
+function norm1(s){return String(s||'').replace(/주건축물\s*제?\s*\d*\s*동?/g,'').replace(/[Ⅱ]/g,'2').replace(/[Ⅲ]/g,'3').replace(/[Ⅰ]/g,'1').replace(/e-?편한세상|이-?편한세상/gi,'이편한세상')
+ .replace(/아파트|APT|apt|오피스텔|주상복합|\s|[-·.,'"_]/g,'').replace(/[0-9]+동$/,'').replace(/제?([0-9]+)차/g,'$1').toLowerCase()}
+function names(s){var a=norm1(String(s||'').replace(/\(.*?\)|（.*?）/g,'')),b=norm1(String(s||'').replace(/[()（）\[\]]/g,''));return a===b?[a]:[a,b]}
+// 이름 점수: 같으면 2, 한쪽이 다른 쪽을 품으면(3글자 이상) 짧은 길이/긴 길이, 아니면 0
+function nameSc(A,B){var b=0;for(var i=0;i<A.length;i++)for(var j=0;j<B.length;j++){var n=A[i],a=B[j];if(n.length<2||!a)continue;if(a===n)return 2;if((a.length>=3&&n.indexOf(a)>=0)||(n.length>=3&&a.indexOf(n)>=0))b=Math.max(b,Math.min(a.length,n.length)/Math.max(a.length,n.length))}return b}
+function nameEq(A,B){return nameSc(A,B)>0}
+function jb(s){return String(s||'').replace(/\s|번지/g,'')}
+// 동: 국토부 자료는 읍·면이면 '봉담읍 상리'처럼 리까지 붙어 온다 → 첫 낱말로 비교하고, 리가 둘 다 있으면 리도 같아야 같은 곳
+function dongOk(it,x){if(!it.dong||!x.dong||x.dong===it.dong)return true;var a=String(x.dong).split(' ');if(a[0]!==it.dong)return false;return !(it.ri&&a[1]&&a[1]!==it.ri)}
+function med(v){v=v.slice().sort(function(a,b){return a-b});return v[Math.floor(v.length/2)]}
+// 같은 단지: 동(읍·면·리)+지번이 같거나, 같은 동에서 단지 이름이 같으면. 비슷한 면적 = 전용 ±10%.
+// ±10% 거래가 없으면 같은 단지 다른 면적(±35% 안) 최근 거래의 ㎡당 가격 중앙값 × 이 물건 전용면적으로 환산(approx, 참고값)
+function matchDeals(it,deals){
+ var N=names(it.danji),j=jb(it.jibun);
+ var J=[],M=[];deals.forEach(function(x){if(!dongOk(it,x))return;if(j&&x.jibun&&jb(x.jibun)===j)J.push(x);else if(nameEq(N,names(x.apt)))M.push(x)});
+ // 지번이 같은 거래가 있으면 그것만(주소가 가장 확실), 없으면 이름이 맞는 거래. 한 묶음에 단지가 여럿이면(예: 같은 지번 산들마을 청구·서광) 이름이 가장 잘 맞는 단지만
+ var same=J.length?J:M;
+ if(same.length){var sc={},best=0;same.forEach(function(x){if(sc[x.apt]===undefined){sc[x.apt]=nameSc(N,names(x.apt));best=Math.max(best,sc[x.apt])}});
+  if(Object.keys(sc).length>1&&best>0)same=same.filter(function(x){return sc[x.apt]===best})}
+ if(!same.length)return {n:0,all:0,list:[],why:'nocx'};
  same.sort(function(a,b){return b.date.localeCompare(a.date)});
  var ar=it.area||0;same.forEach(function(x){x.near=ar?Math.abs(x.area-ar)<=ar*.1:false});
  var near=ar?same.filter(function(x){return x.near}):[];
  var use=near.slice(0,8);
  var r={n:near.length,all:same.length,name:same[0].apt,list:same.slice(0,20),recent:use.slice(0,5)};
- if(use.length){var v=use.map(function(x){return x.amt}).sort(function(a,b){return a-b});r.med=v[Math.floor(v.length/2)]*10000}
+ if(use.length)r.med=med(use.map(function(x){return x.amt}))*10000;
+ else if(!ar)r.why='noarea';
+ else{var ap=same.filter(function(x){return x.area>0&&Math.abs(x.area-ar)<=ar*.35}).slice(0,8);
+  if(ap.length){r.med=Math.round(med(ap.map(function(x){return x.amt/x.area}))*ar)*10000;r.approx=1;r.nap=ap.length;r.apr=[Math.min.apply(null,ap.map(function(x){return x.area})),Math.max.apply(null,ap.map(function(x){return x.area}))]}
+  else r.why='area'}
  return r;
 }
+function dealsOf(keys){var out=[],any=false,pend=false;keys.forEach(function(k){var d=S.apt[k];if(d===undefined)pend=true;else if(d){any=true;out=out.concat(d)}});return pend?undefined:(any?out:null)}
+function market(it){
+ var p=dealsOf(dkeys(it));if(p===undefined)return null;
+ var r=p?matchDeals(it,p):{none:1,why:'nodata'};
+ if(!r.med||r.approx){var q=dealsOf(dkeys(it,true));if(q){var r2=matchDeals(it,q);if(r2.med&&(!r.med||!r2.approx)){r2.alt=1;return r2}if(!r.med&&!r.all&&r2.all){r2.alt=1;r=r2}}}
+ return r;
+}
+// 시세가 '대기'인 이유 (카드 작은 글씨·분석 창)
+function whyShort(it,m){if(!m)return '불러오는 중';var w=m.why;return w==='nodata'?'자료 없음':w==='nocx'?'거래 없음':w==='area'?'면적 다름':w==='noarea'?'면적 모름':'최근 실거래'}
+function whyLong(it,m){var KN=it.type==='ofc'?'오피스텔':'아파트';if(!m)return '실거래 자료를 불러오는 중이에요.';var w=m.why;
+ if(w==='nodata')return (it.type==='ofc'?'국토교통부 오피스텔 매매 신고 자료를 아직 받지 못했어요(자료 연결 준비 중)':'이 지역 국토교통부 아파트 매매 신고 자료를 아직 받지 못했어요')+' — 근거 없는 시세는 넣지 않아요. 시세를 알면 아래 칸에 직접 넣어 주세요.';
+ if(w==='nocx')return '최근 12개월 동안 이 단지('+esc(it.dong+(it.ri?' '+it.ri:'')+' '+(it.jibun||''))+')로 신고된 '+KN+' 매매 거래가 없어요'+(it.type==='ofc'?'':'(도시형생활주택·다세대로 신고된 건물일 수도 있어요)')+' — 시세를 직접 넣어 주세요.';
+ if(w==='area')return '같은 단지 거래는 '+m.all+'건 있지만 이 물건 전용 '+it.area+'㎡와 면적이 많이 달라(±35% 밖) 시세로 쓰지 않았어요 — 시세를 직접 넣어 주세요.';
+ if(w==='noarea')return '같은 단지 거래는 '+m.all+'건 있지만 이 물건 전용면적을 몰라 비교하지 못했어요 — 시세를 직접 넣어 주세요.';
+ return ''}
 
 // ── 안전도 판단 ──
 var TAKE={jeonse:['선순위 전세권',30,'배당요구를 하지 않은 선순위 전세권은 낙찰자가 전세금을 떠안아요.'],gacheo:['선순위 가처분',35,'말소기준권리보다 앞선 가처분은 소멸하지 않아 소유권을 잃을 수도 있어요.'],gadeung:['선순위 소유권이전청구권 가등기',35,'본등기가 되면 낙찰자의 소유권이 사라질 수 있어요.'],yuchi:['유치권 신고',25,'공사대금 등 유치권은 등기 없이 주장돼요. 성립 여부·점유 확인이 필요해요.'],jisang:['법정지상권',25,'토지·건물 소유자가 달라 건물을 쓰는 데 제약이 생길 수 있어요.'],daeji:['대지권 미등기',18,'대지권 가격이 감정가에 들어갔는지, 분양대금 완납 여부를 확인해야 해요.'],tojib:['토지 별도등기',15,'토지에 따로 근저당 등이 있어 인수 여부를 매각물건명세서로 확인해야 해요.'],yego:['예고등기',20,'소송 결과에 따라 등기가 바뀔 수 있다는 경고예요.'],jibun:['지분 매각',30,'일부 지분만 팔려 사용·처분이 어렵고 공유물분할 소송이 필요할 수 있어요.']};
@@ -311,11 +349,13 @@ function analyze(it){
   else if(r<.92)why.push(['ok','감정가가 최근 실거래 중간값('+eok(m.med)+')보다 '+Math.round((1-r)*100)+'% 낮아 가격 면에서 유리해요.']);
   else why.push(['ok','감정가가 최근 실거래 중간값('+eok(m.med)+')과 비슷해요.']);
   if(it.minPrice>m.med){why.push(['bad','최저가가 이미 시세보다 높아요 — 낙찰받아도 손해일 가능성이 커요.']);sc-=15}
-  if(m.n<2){why.push(['warn','같은 단지·비슷한 면적 최근 거래가 '+m.n+'건뿐이라 시세 근거가 약해요.']);sc-=5}
-  else why.push(['info','같은 단지 비슷한 면적 최근 거래 '+m.n+'건 기준 (단지 전체 '+m.all+'건).']);
- }else if(!o.mkt&&(!m||m.none)){why.push(['info','실거래 자료 준비 중이라 시세 비교를 아직 못 했어요. 시세를 알면 아래 칸에 직접 넣어 주세요.'])}
- else if(!o.mkt&&m.all&&!m.n){why.push(['warn','같은 단지 거래는 '+m.all+'건 있지만 '+(it.area?'비슷한 면적(±10%) 거래가 없어요':'이 물건 전용면적을 몰라 비교하지 못했어요')+' — 시세를 직접 넣어 주세요.']);sc-=4}
- else if(!o.mkt){why.push(['warn','같은 단지 실거래를 찾지 못했어요 — 시세를 직접 넣어 주세요(네이버 부동산·국토부 실거래가).']);sc-=6}
+  var ALT=m.alt?' <em>('+(it.type==='ofc'?'아파트':'오피스텔')+' 매매로 신고된 같은 건물 거래)</em>':'';
+  if(m.approx){why.push(['warn','같은 단지에 전용 '+it.area+'㎡와 비슷한 면적(±10%) 거래가 없어, 다른 면적('+m.apr[0]+'~'+m.apr[1]+'㎡) 최근 거래 '+m.nap+'건의 <b>㎡당 가격으로 환산</b>한 참고 시세예요.'+ALT]);sc-=3}
+  else if(m.n<2){why.push(['warn','같은 단지·비슷한 면적 최근 거래가 '+m.n+'건뿐이라 시세 근거가 약해요.'+ALT]);sc-=5}
+  else why.push(['info','같은 단지 비슷한 면적 최근 거래 '+m.n+'건 기준 (단지 전체 '+m.all+'건).'+ALT]);
+ }else if(!o.mkt&&(!m||m.none)){why.push(['info',whyLong(it,m)])}
+ else if(!o.mkt&&(m.why==='area'||m.why==='noarea')){why.push(['warn',whyLong(it,m)]);sc-=4}
+ else if(!o.mkt){why.push(['warn',whyLong(it,m)+' (네이버 부동산·국토부 실거래가 공개시스템에서 확인)']);sc-=6}
  if(it.resale||(it.flags||[]).indexOf('재매각')>=0){why.push(['bad','<b>재매각</b> 물건 — 앞 낙찰자가 대금을 내지 않았어요. 보증금이 20%로 오르는 경우가 많고, 포기한 이유(인수 권리 등)를 꼭 확인하세요.']);sc-=15}
  if((it.flags||[]).indexOf('특별매각조건')>=0){why.push(['warn','특별매각조건이 있어요(보증금 20%, 농지취득자격 등). 매각물건명세서에서 조건을 확인하세요.']);sc-=5}
  if(!TL.list.length&&(it.flags||[]).indexOf('대항력')>=0){why.push(['bad','비고에 <b>대항력 있는 임차인</b> 문구가 있어요 — 매각물건명세서에서 배당요구·확정일자를 확인해 아래 임차인 칸에 넣어 주세요.']);sc-=15}
@@ -362,7 +402,7 @@ function gainTxt(a){return a.mk?'<b class="'+(a.gain>=0?'pos':'neg')+'">'+eok(a.
 function card(it,i){var a=it._a,u=unitOf(it),sok=!it.spec||specOK(it,a.o);
  return '<div class="au-card" data-i="'+i+'" tabindex="0"><div class="au-top"><span class="au-g g-'+a.grade+'" title="안전도 '+a.score+'점">'+a.grade+'</span><span class="nm">'+esc(it.danji||it.dong+' '+(it.type==='ofc'?'오피스텔':'아파트'))+'</span>'+(it.spec?(sok?'<span class="au-ty sp" title="매각물건명세서 자동 반영">매각물건명세서</span>':'<span class="au-ty chk" title="명세서 일부 칸을 확인하지 못했어요">매각물건명세서 확인 필요</span>'):'')+'<span class="au-ty'+(it.type==='ofc'?' ofc':'')+'">'+(it.type==='ofc'?'오피스텔':'아파트')+'</span></div>'+
  (u||multi(it)?'<div class="au-unit">'+(multi(it)?'<span>물건 '+esc(it.itemNo)+'</span>':'')+esc(u)+'</div>':'')+'<div class="au-ad">'+esc(it.sido+' '+it.sigungu+' '+it.dong)+(it.area?' · '+it.area+'㎡('+py(it.area)+'평)':'')+' · '+esc(it.court.replace('지방법원','').replace('지원',' 지원'))+' '+esc(it.caseNo)+'</div>'+
- '<div class="au-nums"><div><span>감정가<small>법원 평가액</small></span><b>'+eok(it.appraisal)+'</b></div><div><span>최저가<small>이번 입찰 최저</small></span><b>'+eok(it.minPrice)+'<i>'+Math.round(it.rate)+'%</i></b></div><div><span>시세<small>최근 실거래</small></span><b>'+(a.mk?eok(a.mk):'<em class="wait">대기</em>')+'</b></div></div>'+
+ '<div class="au-nums"><div><span>감정가<small>법원 평가액</small></span><b>'+eok(it.appraisal)+'</b></div><div><span>최저가<small>이번 입찰 최저</small></span><b>'+eok(it.minPrice)+'<i>'+Math.round(it.rate)+'%</i></b></div><div><span>시세<small>'+(a.o.mkt?'직접 넣은 값':a.m&&a.m.med?(a.m.approx?'㎡당 환산':'최근 실거래'):whyShort(it,a.m))+'</small></span><b>'+(a.mk?(!a.o.mkt&&a.m&&a.m.approx?'≈':'')+eok(a.mk):'<em class="wait" title="'+esc(whyLong(it,a.m).replace(/<[^>]+>/g,''))+'">대기</em>')+'</b></div></div>'+
  '<div class="au-foot"><span>매각 '+md(it.saleDate)+' ('+dday(it.saleDate)+')</span><span>예상 낙찰 <b>'+eok(a.est)+'</b>'+(a.R.approx&&!a.o.rate?'<small class="apx">대략</small>':'')+' · 수익 '+gainTxt(a)+'</span></div></div>';
 }
 var VIEW=[];
@@ -536,11 +576,10 @@ function paint(){var it=CUR;if(!it)return;var a=analyze(it),o=a.o,m=a.m;
   '<p class="au-note"><b>계산 방법</b> 예상 낙찰가 = 감정가 × 이 물건과 같은 <b>시·군·구·용도·유찰 횟수</b> 물건이 실제로 낙찰된 가격의 감정가 대비 비율(낙찰가율) <b>중앙값</b>이에요. 추천 범위는 그 낙찰가율의 가운데 절반(25~75%) 범위예요. 같은 시·군·구 낙찰이 5건 미만이면 시·도, 그것도 적으면 서울·경기·인천 전체 기준을 써요. 계산값이 이번 입찰 최저가보다 낮으면 최저가로 맞춰요. 수익은 양도세·대출이자·보유세를 빼기 전 금액이에요.'+(RT&&RT.n?'<br><b>낙찰가율 자료</b> 법원경매정보 매각결과 '+RT.n.toLocaleString()+'건 ('+esc(RT.from)+'~'+esc(RT.to)+')':'')+'</p>'+
   '</div>';
  // 같은 단지 최근 실거래
- var KN=it.type==='ofc'?'오피스텔':'아파트';
+ var KN=(it.type==='ofc')!==!!(m&&m.alt)?'오피스텔':'아파트';
  h+='<div class="au-sec"><h4>같은 단지 최근 실거래 <span class="au-src">'+KN+' 매매</span></h4>';
- if(!m||m.none)h+='<p class="au-note" style="margin:0">실거래 자료 준비 중이에요. 국토교통부 '+KN+' 매매 신고 자료를 받아 오면 여기에 같은 단지 거래가 나와요.</p>';
- else if(!m.list||!m.list.length)h+='<p class="au-note" style="margin:0">최근 12개월 동안 이 단지('+esc(it.dong+' '+(it.jibun||''))+')로 신고된 매매 거래를 찾지 못했어요.</p>';
- else h+='<div class="au-tw"><table class="au-t au-deal"><tr><th>계약일</th><th>층</th><th>전용</th><th>거래가</th></tr>'+m.list.map(function(x){return '<tr'+(x.near?' class="near"':'')+'><td>'+esc(x.date)+'</td><td>'+(x.floor||'-')+'층</td><td>'+x.area+'㎡</td><td>'+eok(x.amt*10000)+'</td></tr>'}).join('')+'</table></div><p class="au-dl">'+esc(m.name||'')+' · 최근 12개월 '+m.all+'건 중 최근 '+m.list.length+'건'+(it.area?' · <span class="near-k">색칠한 줄</span>은 이 물건 전용 '+it.area+'㎡와 비슷한 면적(±10%)이고, 시세는 이 거래들의 중간값이에요':' · 이 물건 전용면적을 몰라 시세는 직접 넣어 주세요')+'</p>';
+ if(!m||m.none||!m.list||!m.list.length)h+='<p class="au-note" style="margin:0">'+whyLong(it,m)+'</p>';
+ else h+='<div class="au-tw"><table class="au-t au-deal"><tr><th>계약일</th><th>층</th><th>전용</th><th>거래가</th></tr>'+m.list.map(function(x){return '<tr'+(x.near?' class="near"':'')+'><td>'+esc(x.date)+'</td><td>'+(x.floor||'-')+'층</td><td>'+x.area+'㎡</td><td>'+eok(x.amt*10000)+'</td></tr>'}).join('')+'</table></div><p class="au-dl">'+esc(m.name||'')+' · 최근 12개월 '+m.all+'건 중 최근 '+m.list.length+'건'+(m.alt?' · '+(it.type==='ofc'?'아파트':'오피스텔')+' 매매로 신고된 같은 건물 거래예요':'')+(!it.area?' · 이 물건 전용면적을 몰라 시세는 직접 넣어 주세요':m.approx?' · 비슷한 면적(±10%) 거래가 없어 '+m.apr[0]+'~'+m.apr[1]+'㎡ 거래 '+m.nap+'건의 ㎡당 가격 중간값 × '+it.area+'㎡로 환산했어요(참고값)':m.med?' · <span class="near-k">색칠한 줄</span>은 이 물건 전용 '+it.area+'㎡와 비슷한 면적(±10%)이고, 시세는 이 거래들의 중간값이에요':' · '+whyLong(it,m))+'</p>';
  h+='</div>';
  h+='<div class="au-warn"><b>참고용 · 투자 권유 아님</b> — 이 화면은 공개된 경매 정보와 입력값으로 계산한 추정이에요. 입찰 전에 반드시 법원 매각물건명세서·현황조사서·감정평가서와 최신 등기부를 직접 확인하고, 현장 조사와 전문가 상담을 거치세요.</div><button class="au-btn" id="auReset">입력 초기화</button></div>';
  $('#auPan').innerHTML=h;bind();placeLoc(it);
@@ -676,8 +715,11 @@ Promise.all([RTP]).then(function(){return fetch('/data/pub/auction/list.json',{c
  S.items=d.items.filter(function(x){return x.flbd===1||x.flbd===undefined});
  $('#auUpd').textContent='업데이트 '+(d.updated||'')+' · 법원경매정보 공개 목록 · 매각기일 2주 안 물건';
  fillSgg();render();initMap();
- var codes={};S.items.forEach(function(x){codes[dkey(x)]=1});
- Promise.all(Object.keys(codes).slice(0,90).map(loadDeals)).then(function(){render();var h=decodeURIComponent(location.hash.slice(1));if(h){var it=S.items.filter(function(x){return x.id===h})[0];if(it)open(it)}});
+ var codes={};S.items.forEach(function(x){dkeys(x).forEach(function(k){codes[k]=1})});
+ Promise.all(Object.keys(codes).slice(0,120).map(loadDeals)).then(function(){
+  // 2단계: 시세를 못 찾은 물건만 다른 종류 신고 자료(오피스텔↔아파트)를 더 읽는다
+  var more={};S.items.forEach(function(x){var m=market(x);if(m&&(!m.med||m.approx))dkeys(x,true).forEach(function(k){if(S.apt[k]===undefined)more[k]=1})});
+  return Promise.all(Object.keys(more).slice(0,80).map(loadDeals))}).then(function(){render();var h=decodeURIComponent(location.hash.slice(1));if(h){var it=S.items.filter(function(x){return x.id===h})[0];if(it)open(it)}});
 });
 })();</script>
 

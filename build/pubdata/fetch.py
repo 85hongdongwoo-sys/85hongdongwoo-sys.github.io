@@ -366,13 +366,31 @@ class _Cx:
             r = self.rows[self.idx[k]]
             if not r[4] and x.get('roadNm'): r[4] = x.get('roadNm').strip()
         return self.idx[k]
+    def add(self, r):
+        """이미 만든 단지 표의 한 줄(옛 파일)을 그대로 넣는다"""
+        k = r[0] or (r[2] + '|' + r[3] + '|' + r[1])
+        if k not in self.idx: self.idx[k] = len(self.rows); self.rows.append(list(r))
+        return self.idx[k]
 
-def apt():
+def _old_apt(code, suf=''):
+    """이미 써 둔(또는 배포된) 지역 파일 — 이번에 못 받은 달을 채울 때 쓴다"""
+    try:
+        with open(os.path.join(OUT, 'apt', '%s%s.json' % (code, suf)), encoding='utf-8') as fp: j = json.load(fp)
+        if j.get('rows'): return j
+    except Exception: pass
+    try: return json.loads(get(LIVE + 'apt/%s%s.json' % (code, suf), tries=1))
+    except Exception: return None
+
+def _ym(d):
+    return '20%04d' % (int(d) // 100)   # YYMMDD → YYYYMM
+
+def apt(only=None):
+    """only: 이 시군구 코드만 다시 받는다(배포본에 빠진 지역 채우기). 나머지 지역·meta 합계는 이미 써 둔 파일 유지"""
     from concurrent.futures import ThreadPoolExecutor
     TB = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev'
     RB = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent'
     months = _recent_months(APT_MONTHS); t0 = time.time()
-    raw_t, raw_r = {}, {}; errs = {'t': 0, 'r': 0}; ok = {'t': 0, 'r': 0}
+    raw_t, raw_r = {}, {}; errs = {'t': 0, 'r': 0}; ok = {'t': 0, 'r': 0}; gotm = {'t': {}, 'r': {}}
     rent_on = [True]
     def job(kind, code, ym):
         if time.time() - t0 > APT_DEADLINE: return kind, code, ym, None
@@ -385,7 +403,8 @@ def apt():
             if errs[kind] <= 12: log('apt', kind, code, ym, 'err', repr(e)[:140])
             if kind == 'r' and ok['r'] == 0 and errs['r'] >= 6: rent_on[0] = False  # 전월세 키 미승인 → 조용히 건너뜀
             return kind, code, ym, None
-    codes = list(APT_REG) + list(APT_LEGACY)
+    regs = [c for c in (only or APT_REG) if c in APT_REG]
+    codes = regs + [o for o, news in APT_LEGACY.items() if any(n in regs for n in news)]
     # 매매도 먼저 한 번 시험: 키 미승인(403 등)이면 1,000번 헛호출하지 않고 바로 라이브 유지
     tb_ok = False
     for cand in (TB, 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade'):
@@ -395,22 +414,24 @@ def apt():
         except Exception as e:
             log('apt', 'trade probe fail', cand.rsplit('/', 1)[-1], repr(e)[:140])
     if not tb_ok:
-        apt_keep(); return
+        if not only: apt_keep()
+        return
     tasks = [('t', c, ym) for c in codes for ym in months]
     # 전월세는 먼저 한 번 시험해 보고(강남구 이번 달), 되면 전부 받는다
     try:
         _rtms(RB, '11680', months[1]); ok['r'] = 1
     except Exception as e:
         rent_on[0] = False; log('apt', 'rent off', repr(e)[:140])
-    if rent_on[0]: tasks += [('r', c, ym) for c in APT_REG for ym in months]
+    if rent_on[0]: tasks += [('r', c, ym) for c in regs for ym in months]
     with ThreadPoolExecutor(max_workers=8) as ex:
         for kind, code, ym, its in ex.map(lambda t: job(*t), tasks):
             if its is None: continue
-            ok[kind] += 1
+            ok[kind] += 1; gotm[kind].setdefault(code, set()).add(ym)
             (raw_t if kind == 't' else raw_r).setdefault(code, []).extend(its)
     log('apt', 'calls', _APT_CALLS[0], 'ok', ok, 'err', errs, 'sec', int(time.time() - t0))
     if ok['t'] == 0:  # 전부 실패(키 미승인 등) → 라이브 유지(없으면 빈 파일)
-        apt_keep(); return
+        if not only: apt_keep()
+        return
     # 옛 화성시 코드 거래 → 동 이름으로 새 구에 넣기
     for old, news in APT_LEGACY.items():
         dmap = {}
@@ -419,11 +440,11 @@ def apt():
         moved = 0
         for x in raw_t.pop(old, []):
             nc = dmap.get((x.get('umdNm') or '').strip())
-            if nc: raw_t.setdefault(nc, []).append(x); moved += 1
+            if nc and nc in regs: raw_t.setdefault(nc, []).append(x); moved += 1
         log('apt', 'legacy', old, 'moved', moved)
-    summ = {}; total = 0
-    live_meta = None
-    for code, (sd, nm) in APT_REG.items():
+    summ = {}; total = 0; part = []
+    for code in regs:
+        sd, nm = APT_REG[code]
         cx = _Cx(); tr = []; seen = set()
         for x in raw_t.get(code, []):
             if (x.get('cdealType') or '').strip(): continue  # 해제된 거래 제외
@@ -439,8 +460,23 @@ def apt():
             if not dep and not _i(x.get('monthlyRent')): continue
             ct = (x.get('contractType') or '').strip()
             rt.append([cx.get(x), dep, _i(x.get('monthlyRent')), round(float(x.get('excluUseAr') or 0), 2), _i(x.get('floor')), _date(x), 1 if ct == '신규' else 2 if ct == '갱신' else 0])
+        # 시간 제한·연결 끊김으로 못 받은 달은 옛 파일(배포본)의 그 달 거래로 채운다 → 다음 실행에서 그 지역을 다시 받는다(meta.part)
+        miss_t = set(months) - gotm['t'].get(code, set()); miss_r = set(months) - gotm['r'].get(code, set())
+        if miss_t:
+            part.append(code)
+            old = _old_apt(code)
+            if old and (old.get('cx') or {}).get('rows'):
+                ocx = old['cx']['rows']
+                for r in old.get('rows') or []:
+                    if len(r) >= 5 and r[0] < len(ocx) and _ym(r[4]) in miss_t:
+                        row = [cx.add(ocx[r[0]]), r[1], r[2], r[3], r[4], r[5] if len(r) > 5 else '']
+                        if tuple(row[:5]) not in seen: seen.add(tuple(row[:5])); tr.append(row)
+                if miss_r:
+                    oldr = _old_apt(code, '.r')
+                    for r in (oldr or {}).get('rows') or []:
+                        if len(r) >= 6 and r[0] < len(ocx) and _ym(r[5]) in miss_r: rt.append([cx.add(ocx[r[0]])] + list(r[1:]))
         tr.sort(key=lambda r: -r[4]); rt.sort(key=lambda r: -r[5])
-        got = code in raw_t
+        got = code in raw_t or bool(tr)
         if not got:  # 이 지역만 실패 → 배포된 파일 유지 시도
             try:
                 write('apt/%s.json' % code, json.loads(get(LIVE + 'apt/%s.json' % code, tries=1))); log('apt', code, 'kept')
@@ -454,9 +490,17 @@ def apt():
         amts = sorted(r[1] for r in tr)
         summ[code] = [len(tr), round(pp[len(pp) // 2]) if pp else 0, amts[len(amts) // 2] if amts else 0, len(cx.rows), len(rt)]
         total += len(tr)
+    if only:   # 빠진 지역만 채웠으면 meta 는 이미 써 둔 것에 합친다
+        try:
+            with open(os.path.join(OUT, 'apt', 'meta.json'), encoding='utf-8') as fp: meta = json.load(fp)
+            meta.setdefault('sum', {}).update(summ); meta['count'] = sum(v[0] for v in meta['sum'].values() if v)
+            meta['part'] = sorted((set(meta.get('part') or []) - set(regs)) | set(part))
+            meta['filled'] = sorted(summ); meta['fill_at'] = NOW.strftime('%Y-%m-%d %H:%M'); write('apt/meta.json', meta)
+        except Exception as e: log('apt', 'meta merge failed', repr(e)[:120])
+        log('apt', 'filled', sorted(summ), 'trades', total, 'part', len(part)); return
     write('apt/meta.json', {'v': 2, 'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'months': months, 'regions': APT_REG, 'sum': summ,
-                            'rent': bool(rent_on[0] and ok['r'] > 1), 'count': total, 'cols': {'cx': CX_COLS, 'tr': TR_COLS, 'rt': RT_COLS}})
-    log('apt', 'ok', total, 'regions', len(summ))
+                            'rent': bool(rent_on[0] and ok['r'] > 1), 'count': total, 'part': sorted(part), 'cols': {'cx': CX_COLS, 'tr': TR_COLS, 'rt': RT_COLS}})
+    log('apt', 'ok', total, 'regions', len(summ), 'part', len(part), part[:12])
 
 def apt_empty():
     for code, (sd, nm) in APT_REG.items():
@@ -464,6 +508,16 @@ def apt_empty():
         write('apt/%s.r.json' % code, {'v': 2, 'code': code, 'cols': RT_COLS, 'rows': []})
     write('apt/meta.json', {'v': 2, 'updated': '', 'months': [], 'regions': APT_REG, 'sum': {}, 'rent': False, 'count': 0, 'empty': True,
                             'cols': {'cx': CX_COLS, 'tr': TR_COLS, 'rt': RT_COLS}})
+
+APT_MISSING = []   # apt_keep 에서 배포본을 못 읽은(또는 빈 자리 파일인) 지역
+APT_FILL_MAX = 20
+
+def _fill_due(hours=3):
+    try:
+        with open(os.path.join(OUT, 'apt', 'meta.json'), encoding='utf-8') as fp: at = json.load(fp).get('fill_at') or ''
+        return not at or (NOW.replace(tzinfo=None) - datetime.strptime(at, '%Y-%m-%d %H:%M')).total_seconds() >= hours * 3600
+    except Exception:
+        return True
 
 def apt_keep():
     """배포된 파일을 그대로 다시 쓴다. 라이브 사본이 없거나 옛 형식이면 빈 파일이라도 써 두고 False"""
@@ -473,11 +527,20 @@ def apt_keep():
     except Exception as e:
         log('apt', 'no live copy', repr(e)[:80]); apt_empty(); return False
     write('apt/meta.json', meta)
+    del APT_MISSING[:]
     for code, (sd, nm) in APT_REG.items():
         for suf in ('', '.r'):
-            try: write('apt/%s%s.json' % (code, suf), json.loads(get(LIVE + 'apt/%s%s.json' % (code, suf), tries=2)))
-            except Exception: write('apt/%s%s.json' % (code, suf), {'v': 2, 'code': code, 'sido': sd, 'gu': nm, 'cx': {'cols': CX_COLS, 'rows': []}, 'cols': TR_COLS if not suf else RT_COLS, 'rows': []})
-    log('apt', 'kept', meta.get('updated')); return True
+            try:
+                j = json.loads(get(LIVE + 'apt/%s%s.json' % (code, suf), tries=2))
+                # 배포본이 빈 자리 파일인데 meta 에는 거래가 있다고 돼 있으면(앞 배포에서 파일이 빠졌던 흔적) 다시 받을 지역으로
+                if not suf and not j.get('rows') and ((meta.get('sum') or {}).get(code) or [0])[0] > 0: APT_MISSING.append(code)
+                write('apt/%s%s.json' % (code, suf), j)
+            except Exception:
+                if not suf: APT_MISSING.append(code)
+                write('apt/%s%s.json' % (code, suf), {'v': 2, 'code': code, 'sido': sd, 'gu': nm, 'cx': {'cols': CX_COLS, 'rows': []}, 'cols': TR_COLS if not suf else RT_COLS, 'rows': []})
+    for c in meta.get('part') or []:   # 앞 수집에서 일부 달을 못 받은 지역도 다시
+        if c in APT_REG and c not in APT_MISSING: APT_MISSING.append(c)
+    log('apt', 'kept', meta.get('updated'), 'missing', len(APT_MISSING), APT_MISSING[:12]); return True
 
 # ── 오피스텔 매매 실거래가 (경매 도구용: 경매 오피스텔 물건이 있는 시군구만, 최근 12개월) ──
 OFFI_URL = 'https://apis.data.go.kr/1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade'
@@ -493,9 +556,22 @@ def _offi_codes():
     out = set()
     for it in lst:
         if not isinstance(it, dict) or it.get('type') != 'ofc': continue
-        c = it.get('lawd') or name2.get((it.get('sido'), (it.get('sigungu') or '').replace(' ', ''))) or (it.get('sgg') if it.get('sgg') in APT_REG else '')
+        key = (it.get('sido'), (it.get('sigungu') or '').replace(' ', ''))
+        c = it.get('lawd') or name2.get(key) or (it.get('sgg') if it.get('sgg') in APT_REG else '')
         if c: out.add(c)
-    return sorted(out)
+        else: out.update(OLD_GU_CODES.get(key, []))   # 옛 이름(인천 중구·서구, 화성시 등)이면 새 구 후보 모두
+    return sorted(c for c in out if c in APT_REG)
+
+# 법원 목록에 남은 개편 전 시군구 이름 → 새 구 코드 후보 (build/pubdata/auction.py 의 OLD_GU 와 같게)
+OLD_GU_CODES = {('인천', '중구'): ['28155', '28125'], ('인천', '동구'): ['28125'], ('인천', '서구'): ['28275', '28290'],
+                ('경기', '화성시'): ['41591', '41593', '41595', '41597'], ('경기', '부천시'): ['41192', '41194', '41196']}
+
+def _file_dongs(kind, code):
+    try:
+        with open(os.path.join(OUT, kind, code + '.json'), encoding='utf-8') as fp:
+            return {str(r[2]) for r in (json.load(fp).get('cx') or {}).get('rows') or [] if len(r) > 2 and r[2]}
+    except Exception:
+        return set()
 
 def offi():
     from concurrent.futures import ThreadPoolExecutor
@@ -505,7 +581,7 @@ def offi():
     try:   # 키 미승인(403 등)이면 바로 건너뛴다
         _rtms(OFFI_URL, codes[0], months[1])
     except Exception as e:
-        log('offi', 'probe fail (키 미승인?)', repr(e)[:140]); return offi_keep()
+        log('offi', 'probe fail (키 미승인? data.go.kr 에서 국토교통부_오피스텔 매매 실거래가 자료 활용신청 필요)', repr(e)[:140]); return offi_keep()
     raw = {}; errs = [0]
     def job(code, ym):
         if time.time() - t0 > OFFI_DEADLINE: return code, None
@@ -514,9 +590,21 @@ def offi():
             errs[0] += 1
             if errs[0] <= 6: log('offi', code, ym, 'err', repr(e)[:120])
             return code, None
+    legacy = {old: news for old, news in APT_LEGACY.items() if any(n in codes for n in news)}
     with ThreadPoolExecutor(max_workers=6) as ex:
-        for code, its in ex.map(lambda t: job(*t), [(c, ym) for c in codes for ym in months]):
+        for code, its in ex.map(lambda t: job(*t), [(c, ym) for c in codes + list(legacy) for ym in months]):
             if its is not None: raw.setdefault(code, []).extend(its)
+    # 옛 화성시 코드(분구 전) 거래 → 동 이름으로 새 구에 (동 이름은 오피스텔 자료와 이미 써 둔 아파트 파일에서)
+    for old, news in legacy.items():
+        dmap = {}
+        for nc in news:
+            for x in raw.get(nc, []): dmap.setdefault((x.get('umdNm') or '').strip(), nc)
+            for d in _file_dongs('apt', nc): dmap.setdefault(d, nc)
+        moved = 0
+        for x in raw.pop(old, []):
+            nc = dmap.get((x.get('umdNm') or '').strip())
+            if nc and nc in codes: raw.setdefault(nc, []).append(x); moved += 1
+        log('offi', 'legacy', old, 'moved', moved)
     total = 0
     for code in codes:
         sd, nm = APT_REG.get(code, ['', ''])
@@ -562,12 +650,21 @@ if __name__ == '__main__':
             try: fn()  # 사이트에 아직 파일이 없으면 지금 한 번 받는다
             except Exception as e: log(name, 'FAILED(first)', repr(e)[:300])
     # 아파트 실거래가: 수동(FORCE) 또는 월요일 새벽에 수집, 그 외엔 라이브 유지. 라이브 사본이 없으면 바로 수집 (EV 전용 실행 때는 건너뜀)
+    if EV_ONLY and not SKIP_APT:
+        # 낮 시간 전기차 전용 실행에서도 아파트·오피스텔 파일은 배포본을 그대로 다시 써야 한다.
+        # (예전엔 이 단계를 통째로 건너뛰어, 그 배포 동안 /data/pub/apt·offi 가 사이트에서 사라져 경매 도구 시세가 전부 '대기'가 됐다)
+        try: apt_keep()
+        except Exception as e: log('apt', 'keep FAILED', repr(e)[:200])
+        try: offi_keep()
+        except Exception as e: log('offi', 'keep FAILED', repr(e)[:200])
     if not EV_ONLY and not SKIP_APT:
         try:
             if DK and (FORCE or (NOW.weekday() == 0 and NOW.hour == 4)):
                 apt()
             elif not apt_keep() and DK:
                 apt()  # 사이트에 아직 파일이 없으면 지금 한 번 받는다
+            elif APT_MISSING and DK and _fill_due():
+                apt(only=list(APT_MISSING)[:APT_FILL_MAX])  # 배포본에서 빠진(일부 달 빠진) 지역만 다시 받는다 — 3시간에 한 번, 한 번에 20곳까지(하루 호출 한도 보호)
         except Exception as e:
             log('apt', 'FAILED', repr(e)[:300])
             try: apt_keep()

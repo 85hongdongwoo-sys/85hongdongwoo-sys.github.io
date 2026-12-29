@@ -258,15 +258,65 @@ def coords(row):
     return None, None, ''
 
 
-def lawd_of(sido, sigungu, sgg):
-    """시군구 이름 → 국토부 실거래가 지역코드(LAWD_CD, fetch.py 의 APT_REG). 이름이 다르면 코드가 목록에 있을 때만 그대로"""
+# 법원 목록에는 행정구역 개편 전 이름·코드가 남아 있다(인천 중구 28110·동구 28140·서구 28260 → 2026-07 제물포·영종·서해·검단구,
+# 화성시 41590 → 2026-02 만세·효행·병점·동탄구, 부천시 41190 → 원미·소사·오정구). 이름만으로는 새 구를 모르니 동 이름으로 고른다.
+OLD_GU = {('인천', '중구'): ['28155', '28125'], ('인천', '동구'): ['28125'], ('인천', '서구'): ['28275', '28290'],
+          ('경기', '화성시'): ['41591', '41593', '41595', '41597'], ('경기', '부천시'): ['41192', '41194', '41196']}
+# 실거래 파일을 못 읽을 때 쓰는 동 목록(법정동). 영종구 = 옛 중구 영종·용유 지역, 검단구 = 옛 서구 검단 지역
+STATIC_DONG = {'28155': {'운남동', '운서동', '운북동', '중산동', '을왕동', '남북동', '덕교동', '무의동'},
+               '28290': {'마전동', '당하동', '원당동', '불로동', '대곡동', '금곡동', '오류동', '왕길동'}}
+OLD_DEFAULT = {('인천', '중구'): '28125', ('인천', '서구'): '28275'}   # 위 동 목록에 없으면 나머지 구
+_DONGS = {}
+
+
+def _dongs(code):
+    """배포 폴더의 실거래 파일(apt·offi)에 나오는 그 구의 동 이름(읍·면은 첫 낱말)"""
+    if code not in _DONGS:
+        out = set()
+        for kind in ('apt', 'offi'):
+            try:
+                with open(os.path.join(SITE, 'data', 'pub', kind, code + '.json'), encoding='utf-8') as f:
+                    for r in (json.load(f).get('cx') or {}).get('rows') or []:
+                        if len(r) > 2 and r[2]: out.add(str(r[2]).split(' ')[0])
+            except Exception:
+                pass
+        _DONGS[code] = out
+    return _DONGS[code]
+
+
+def lawd_of(sido, sigungu, sgg, dong=''):
+    """시군구 이름 → 국토부 실거래가 지역코드(LAWD_CD, fetch.py 의 APT_REG). 옛 이름이면 동 이름으로 새 구 코드,
+    그 밖에 이름이 다르면 코드가 목록에 있을 때만 그대로"""
     reg = _apt_reg()
     nm = re.sub(r'\s+', ' ', sigungu or '').strip()
     for c, (sd, gnm) in reg.items():
         if sd == sido and gnm == nm: return c
     for c, (sd, gnm) in reg.items():   # '고양시덕양구'처럼 띄어쓰기만 다른 경우
         if sd == sido and gnm.replace(' ', '') == nm.replace(' ', ''): return c
+    key = (sido, nm.replace(' ', ''))
+    cands = OLD_GU.get(key)
+    if cands:
+        if len(cands) == 1: return cands[0]
+        d = (dong or '').strip().split(' ')[0]
+        if d:
+            hits = [c for c in cands if d in _dongs(c)]
+            if len(hits) == 1: return hits[0]
+            st = [c for c in cands if d in STATIC_DONG.get(c, ())]
+            if st: return st[0]
+            if hits: return hits[0]
+        return OLD_DEFAULT.get(key, '')
     return sgg if sgg in reg else ''
+
+
+def fix_lawd(items):
+    """목록을 쓸 때마다(새로 받든 라이브 사본을 유지하든) 실거래 지역코드를 다시 맞춘다"""
+    reg = _apt_reg(); n = 0
+    for it in items or []:
+        if not isinstance(it, dict) or (it.get('lawd') and it['lawd'] in reg): continue
+        c = lawd_of(it.get('sido'), it.get('sigungu'), it.get('sgg'), it.get('dong'))
+        if c and c != it.get('lawd'): it['lawd'] = c; n += 1
+    left = sum(1 for it in items or [] if isinstance(it, dict) and not it.get('lawd'))
+    log('lawd fixed', n, 'still empty', left)
 
 
 _REG = {}
@@ -313,7 +363,7 @@ def parse_row(row):
         um = UNIT_RE.search(full); unit = um.group(0) if um else ''
     return {
         'id': '%s|%s|%s' % (cc, case, item), 'pv': 2, 'type': t, 'court': court, 'courtCode': cc, 'caseNo': case, 'saNo': strip(row.get('saNo')), 'itemNo': item,
-        'sido': sido, 'sidoCode': sido_cd, 'sgg': sgg, 'lawd': lawd_of(sido, sigungu, sgg),
+        'sido': sido, 'sidoCode': sido_cd, 'sgg': sgg, 'lawd': lawd_of(sido, sigungu, sgg, strip(row.get('hjguDong'))),
         'sigungu': sigungu, 'dong': strip(row.get('hjguDong')), 'ri': strip(row.get('hjguRd')), 'jibun': strip(row.get('daepyoLotno')),
         'gq': addr, 'addr': full, 'unit': unit[:30], 'danji': danji_name(row),
         'area': parse_area(row), 'areaSrc': 'list', 'appraisal': appr, 'minPrice': minp, 'minSrc': msrc, 'rate': round(minp * 100.0 / appr, 1),
@@ -697,6 +747,8 @@ def add_spec(cl, it, use_pdf):
 
 # ── 저장·라이브 유지 ──
 def write(obj):
+    try: fix_lawd(obj.get('items'))
+    except Exception as e: log('fix_lawd err', repr(e)[:120])
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'list.json'), 'w', encoding='utf-8') as f:
         json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
