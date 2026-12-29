@@ -1,0 +1,514 @@
+{
+ "exam": "police2",
+ "year": "2021",
+ "subj": "eng",
+ "name": "2021 경찰 순경 2차 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 concocted와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "concocted는 '지어냈다'는 뜻이라 fabricated가 가장 가까워요.",
+   "wrong": [
+    "① confided는 '털어놓았다'예요.",
+    "② abated는 '줄어들었다, 약해졌다'예요.",
+    "④ refuted는 '반박했다'예요."
+   ],
+   "key": [
+    "concoct",
+    "fabricate",
+    "날조"
+   ],
+   "summary": "concoct = fabricate(꾸며내다)예요.",
+   "status": "ok",
+   "steps": [
+    "문장은 '피고인이 더 가벼운 형을 받으려고 이야기를 ___했다'는 뜻이에요.",
+    "concoct는 '(이야기·변명을) 꾸며내다, 지어내다'라는 뜻이에요.",
+    "같은 뜻의 단어는 fabricate(날조하다)예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 pseudonymous와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "필명을 쓴다는 것은 실명을 숨긴다는 뜻이므로 cryptonymous가 가장 가까워요.",
+   "wrong": [
+    "① antonymous는 '반의어의'예요.",
+    "③ unanimous는 '만장일치의'예요.",
+    "④ synonymous는 '동의어의, 같은 뜻의'예요."
+   ],
+   "key": [
+    "pseudonymous",
+    "cryptonymous",
+    "필명"
+   ],
+   "summary": "가명을 쓰는 = 이름을 숨긴이에요.",
+   "status": "ok",
+   "steps": [
+    "pseudo-는 '가짜', -nym은 '이름'이라는 뜻이에요.",
+    "pseudonymous는 '필명(가명)을 쓰는'이라는 뜻이에요.",
+    "crypt-(숨겨진)+-nym인 cryptonymous가 '본명을 숨긴'이라는 뜻으로 가장 가까워요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "두 문장 빈칸에 공통으로 들어갈 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "be reminiscent of(~을 떠올리게 하다)가 두 문장 모두에 맞아 ①이에요.",
+   "wrong": [
+    "② reminding은 'be reminding of' 형태로 쓰지 않아요.",
+    "③ retrogressive는 '퇴보하는'이라 맞지 않아요.",
+    "④ renouncing은 '포기하는'이라 맞지 않아요."
+   ],
+   "key": [
+    "reminiscent",
+    "연상시키다",
+    "be ~ of"
+   ],
+   "summary": "be reminiscent of = ~을 연상시키다예요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장은 '소현의 웃음이 아버지를 강하게 ___했다'는 뜻이에요.",
+    "be reminiscent of는 '~을 연상시키다'라는 뜻이에요.",
+    "둘째 문장도 '장식이 시립 문화센터를 연상시켰다'로 자연스러워요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "㉠, ㉡ 빈칸에 들어갈 단어 짝을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "felled와 tangible의 짝인 ③이 맞아요.",
+   "wrong": [
+    "① fallen은 자동사라 수동태가 안 돼요.",
+    "② tenacious는 '끈질긴'이라 증거에 맞지 않아요.",
+    "④ fallen, tenacious 모두 맞지 않아요."
+   ],
+   "key": [
+    "fell",
+    "tangible",
+    "수동태"
+   ],
+   "summary": "나무를 베다=fell, 확실한 증거=tangible evidence예요.",
+   "status": "ok",
+   "steps": [
+    "㉠은 감염된 나무를 '베어서' 태워야 한다는 뜻이라 fell(베다)의 과거분사 felled가 맞아요.",
+    "fallen은 자동사 fall(떨어지다)의 과거분사라 수동태로 쓸 수 없어요.",
+    "㉡은 소송을 하려면 '확실한, 실체가 있는' 증거가 필요하다는 뜻이라 tangible이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "문맥에 맞는 형용사를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "divisive와 intoxicated의 짝인 ④가 맞아요.",
+   "wrong": [
+    "① divisible은 '나눌 수 있는'이라 맞지 않아요.",
+    "② intoxicating은 '취하게 만드는'이에요.",
+    "③ 두 단어 모두 맞지 않아요."
+   ],
+   "key": [
+    "divisive",
+    "intoxicated",
+    "분사형 형용사"
+   ],
+   "summary": "분열을 일으키는=divisive, 취한=intoxicated예요.",
+   "status": "ok",
+   "steps": [
+    "㉠ 실업이 사회를 '분열시키는'이라는 뜻이 맞으므로 divisive예요(divisible은 '나눌 수 있는').",
+    "㉡ 운전자가 '술에 취한' 상태이므로 intoxicated예요.",
+    "intoxicating은 '취하게 하는'이라 사람 상태를 나타내지 않아요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "어법상 맞는 문장을 고르는 문제예요.",
+   "area": "어법",
+   "why": "need repairing은 need to be repaired와 같은 뜻으로 어법상 맞아요.",
+   "wrong": [
+    "② disappear는 자동사라 수동태가 안 돼요.",
+    "③ access는 불가산이라 an을 빼야 해요.",
+    "④ accompany는 타동사라 with를 빼야 해요."
+   ],
+   "key": [
+    "need -ing",
+    "자동사",
+    "타동사"
+   ],
+   "summary": "need + -ing는 수동 의미예요.",
+   "status": "ok",
+   "steps": [
+    "need + 동명사(-ing)는 수동의 뜻(수리될 필요가 있다)을 나타내 ①은 맞아요.",
+    "disappear는 자동사라 수동태(has been disappeared)로 쓸 수 없어요.",
+    "gain access to에서 access는 불가산명사라 관사 an을 쓰지 않고, accompany는 타동사라 with가 필요 없어요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "비슷한 뜻으로 바꿔 쓴 문장 중 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "seem to부정사로 바꿀 때는 that절의 주어 he를 문장 주어로 올려야 하므로 ②가 틀렸어요.",
+   "wrong": [
+    "① should have waited는 하지 않은 일에 대한 후회라 맞아요.",
+    "③ No matter how = However라 맞아요.",
+    "④ need not have p.p.는 '할 필요가 없었는데 했다'라 맞아요."
+   ],
+   "key": [
+    "seem to부정사",
+    "완료부정사",
+    "주어 상승"
+   ],
+   "summary": "It seems that he ~ → He seems to ~예요.",
+   "status": "ok",
+   "steps": [
+    "It seems that he forgot은 주어를 살려 He seems to have forgotten으로 바꿔야 해요.",
+    "②는 주어를 It으로 두어 '그것이 잊은 것 같다'는 엉뚱한 문장이 됐어요.",
+    "should have p.p., however, need not have p.p. 바꿔 쓰기는 모두 맞아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 부분 중 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "outweigh는 '~보다 더 크다'라는 타동사라 outweigh the disadvantages로 써야 하므로 ㉢이 틀렸어요.",
+   "wrong": [
+    "① ㉠ such as 예시 표현이 맞아요.",
+    "② ㉡ to park는 a place를 꾸미는 to부정사라 맞아요.",
+    "④ ㉣ the largest는 최상급 동격 삽입으로 맞아요."
+   ],
+   "key": [
+    "outweigh",
+    "타동사",
+    "전치사"
+   ],
+   "summary": "outweigh 뒤에 to를 쓰지 않아요.",
+   "status": "ok",
+   "steps": [
+    "㉠ such as는 예시를 이끌어 맞아요.",
+    "㉡ 동명사구 finding a place to park가 주어 일부로 맞아요.",
+    "㉢ outweigh는 타동사라 목적어 앞에 to가 필요 없어요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "우리말을 영어로 옮긴 문장 중 맞는 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "It is essential that 주어 + (should) 동사원형 구문을 바르게 쓴 ①이 맞아요.",
+   "wrong": [
+    "② 부정문 뒤에는 much more가 아니라 much less를 써요.",
+    "③ 정책이 '논의된' 것이라 As discussed가 맞아요.",
+    "④ 완전한 절 앞이라 which가 아니라 where(in which)를 써야 해요."
+   ],
+   "key": [
+    "가정법 현재",
+    "much less",
+    "관계부사"
+   ],
+   "summary": "essential that + 동사원형이에요.",
+   "status": "ok",
+   "steps": [
+    "essential 같은 필요·당위 형용사 뒤 that절은 (should) + 동사원형을 써요.",
+    "그래서 every employee wear가 맞아요.",
+    "부정문 뒤 '하물며 ~않다'는 much less(still less)를 써야 하고, 분사구문은 As discussed, 관계사는 where가 필요해요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대화가 어색한 것을 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "상을 받고 싶다는 분명한 말에 '무슨 말을 하려는 거냐'고 되묻는 ①이 가장 어색해요.",
+   "wrong": [
+    "② 반반 내자는 말에 '나는 상관없어'라 자연스러워요.",
+    "③ 쿠키가 더 있냐는 말에 '마음껏 먹어'라 자연스러워요.",
+    "④ 파일 전달 부탁에 '맡겨 둬, 곧 만날 거야'라 자연스러워요."
+   ],
+   "key": [
+    "get at",
+    "Help yourself",
+    "Consider it done"
+   ],
+   "summary": "What are you getting at? = 무슨 뜻이야?예요.",
+   "status": "ok",
+   "steps": [
+    "A가 대회에서 상을 받고 싶다고 했어요.",
+    "B의 'What are you getting at?'은 '무슨 말을 하려는 거야?'라는 뜻이에요.",
+    "분명하게 말한 바람에 그 속뜻을 묻는 것은 어색해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "밑줄 친 대명사 중 가리키는 대상이 다른 것을 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "㉠㉡㉢은 canals, ㉣은 boats를 가리키므로 ④예요.",
+   "wrong": [
+    "① ㉠은 운하예요.",
+    "② ㉡은 운하예요.",
+    "③ ㉢은 운하예요."
+   ],
+   "key": [
+    "canals",
+    "locks",
+    "지칭"
+   ],
+   "summary": "㉣만 배를 가리켜요.",
+   "status": "ok",
+   "steps": [
+    "㉠ They는 깊이와 수용 선박 크기가 다양한 '운하'예요.",
+    "㉡ they can accommodate, ㉢ whether they use locks도 '운하'예요.",
+    "㉣은 운하를 지나가며 올려지고 내려지는 '배'를 가리켜요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "고대 로마의 밀랍판과 파피루스에 관한 글의 내용과 다른 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "파피루스는 너비 6인치·높이 10인치이고 짧은 편지용이었으므로 '10인치 너비, 긴 편지에 적합'이라는 ②가 일치하지 않아요.",
+   "wrong": [
+    "① 답을 같은 판에 적어 바로 돌려보냈다는 내용과 같아요.",
+    "③ 짧은 거리 빠른 응답용이라는 내용과 같아요.",
+    "④ 지우고 재사용했다는 내용과 같아요."
+   ],
+   "key": [
+    "wax tablets",
+    "papyrus",
+    "내용 일치"
+   ],
+   "summary": "파피루스는 6인치 너비, 짧은 편지용이에요.",
+   "status": "ok",
+   "steps": [
+    "밀랍판은 빠른 답을 기대하는 짧은 거리 메시지에 썼고, 같은 판에 답을 적어 돌려보냈어요.",
+    "밀랍판은 철필의 평평한 끝으로 밀랍을 고르게 해 지우고 재사용했어요.",
+    "파피루스 한 장은 너비 약 6인치, 높이 10인치로 짧은 편지에 충분한 크기였어요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "<보기> 문장이 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "<보기>가 방어기제 개념을 먼저 꺼내야 프로이트의 말이 이어지므로 ㉡ 자리가 알맞아요.",
+   "wrong": [
+    "① ㉠ 뒤 In this instance, thus는 앞 문장을 바로 이어받아야 해요.",
+    "③ ㉢ 뒤 This self-defense mechanism은 이미 방어기제가 언급된 뒤라 프로이트 문장 다음이 맞아요.",
+    "④ ㉣ 뒤는 사람마다 다르다는 부연이에요."
+   ],
+   "key": [
+    "defense mechanism",
+    "Freud",
+    "문장 삽입"
+   ],
+   "summary": "방어기제 정의 → 프로이트 인용 순서예요.",
+   "status": "ok",
+   "steps": [
+    "<보기>는 '이런 관점에서 유머는 방어기제'라고 정리하는 문장이에요.",
+    "㉡ 앞은 부정적 감정의 에너지가 웃음으로 풀린다는 설명이고, ㉡ 뒤는 프로이트가 유머를 '최고의 방어기제'라 했다는 내용이에요.",
+    "방어기제 개념이 처음 나와야 'even ~ the highest of the defense mechanisms'가 자연스럽게 이어져요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "굴절로 물속 물체가 왜곡되어 보이는 원리를 다룬 글의 순서를 고르는 문제예요.",
+   "area": "글의 순서",
+   "why": "㉡ 'these rays' → ㉢ 'It does this' → ㉠ 빨대 예시의 결론 순서가 자연스러워 ③이에요.",
+   "wrong": [
+    "① ㉠의 빨대 결론이 빨대 예시보다 먼저 나올 수 없어요.",
+    "② ㉠이 처음에 올 수 없어요.",
+    "④ ㉢의 It이 가리킬 뇌가 앞에 없어요."
+   ],
+   "key": [
+    "refraction",
+    "글의 순서",
+    "지시어"
+   ],
+   "summary": "눈→뇌→빨대 예시 순서예요.",
+   "status": "ok",
+   "steps": [
+    "<보기>는 굴절이 빛의 방향을 바꾼다고 했어요.",
+    "㉡ 그 빛이 눈에 들어오면 뇌가 빛이 온 방향을 기준으로 상을 만들어요.",
+    "㉢ 뇌가 굴절을 고려하지 않아 왜곡이 생기고, 물컵 속 빨대 예를 들어요.",
+    "㉠ 빛이 실제보다 수면 가까이서 온 것처럼 보여 빨대가 굽어 보여요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "빈칸 ㉠, ㉡에 들어갈 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "㉠ Similarly, ㉡ For example인 ①이 맞아요.",
+   "wrong": [
+    "② However, Therefore는 흐름에 맞지 않아요.",
+    "③ In contrast는 ㉡ 뒤 예시와 맞지 않아요.",
+    "④ Nevertheless는 맞지 않아요."
+   ],
+   "key": [
+    "Similarly",
+    "For example",
+    "연결어"
+   ],
+   "summary": "비슷한 예 추가 → Similarly, 주장 뒷받침 → For example이에요.",
+   "status": "ok",
+   "steps": [
+    "㉠ 앞은 물고기 몸이 헤엄에 맞다는 예이고, 뒤는 새·모기 날개도 비행을 보여준다는 비슷한 예라 Similarly예요.",
+    "㉡ 앞은 생물학적 단서가 꼭 있는 건 아니라는 주장이고, 뒤는 새의 둥지 짓기 같은 예시예요.",
+    "그래서 ㉡은 For example이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "팀 성과에 재능이 미치는 영향을 다룬 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "선수들 사이의 상호 의존 정도, 즉 task interdependence가 종목을 구분하는 요인이라 ④예요.",
+   "wrong": [
+    "① 재능 수준은 연구의 변수이지 구분 요인이 아니에요.",
+    "② 성과 정도는 결과일 뿐이에요.",
+    "③ 팀 전략은 글에서 말한 요인이 아니에요."
+   ],
+   "key": [
+    "task interdependence",
+    "coordinate",
+    "빈칸 추론"
+   ],
+   "summary": "조율 필요성 = 과업 상호의존성이에요.",
+   "status": "ok",
+   "steps": [
+    "축구·농구는 재능 있는 선수가 70%를 넘으면 성과가 떨어졌지만 야구는 계속 올랐어요.",
+    "연구자들은 팀원들이 행동을 얼마나 조율해야 하는지를 핵심 요인으로 봤어요.",
+    "야구는 개인 성과가 동료에게 덜 의존해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "개발도상국 기술 정책에 관한 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "글의 주제가 기술 정책이고 이를 전통 부문에도 똑같이 적용해야 한다는 결론이라 ④가 알맞아요.",
+   "wrong": [
+    "① 자본 자유화는 글에 나오지 않아요.",
+    "② 정치 혁신은 글의 초점이 아니에요.",
+    "③ 산업 착취는 글의 내용과 반대예요."
+   ],
+   "key": [
+    "technology policy",
+    "traditional sector",
+    "빈칸 추론"
+   ],
+   "summary": "전통 부문에도 기술 정책을 똑같이예요.",
+   "status": "ok",
+   "steps": [
+    "글은 기술 정책이 현대 부문의 수요만 맞추면 전통 부문의 자원이 낭비된다고 했어요.",
+    "경제 변화는 모든 부문에서 일어나야 한다고 정리했어요.",
+    "따라서 전통 부문의 '기술 정책과 그 시행'도 현대 부문만큼 강조해야 해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "창의성에 관한 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "창의성은 번뜩이는 영감보다 오랜 노력과 준비로 길러진다는 뜻의 ①이 알맞아요.",
+   "wrong": [
+    "② 확산적 사고는 글에서 다루지 않아요.",
+    "③ 여러 해결책 검토는 글의 초점이 아니에요.",
+    "④ 독창적 시각은 준비·숙성 과정과 관계가 없어요."
+   ],
+   "key": [
+    "creativity",
+    "incubation",
+    "perspiration"
+   ],
+   "summary": "창의성은 오랜 노력으로 길러져요.",
+   "status": "ok",
+   "steps": [
+    "글은 획기적 아이디어가 갑자기 오는 것이 아니라 오랜 준비와 숙성 기간을 거친다고 했어요.",
+    "안드레아센의 연구와 킹 목사의 연설 예도 오랜 준비 뒤에 아이디어가 나온다는 점을 보여줘요.",
+    "perspiration(땀, 노력)은 오랜 준비와 노력을 뜻해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "플롯 트위스트에 관한 글의 주제를 고르는 문제예요.",
+   "area": "주제",
+   "why": "서사 기법(플롯 트위스트)의 다양한 유형을 소개하므로 ③이 주제예요.",
+   "wrong": [
+    "① 새로운 트위스트의 유용성은 다루지 않아요.",
+    "② 주인공의 본성은 예시일 뿐이에요.",
+    "④ 여러 유형을 합치는 방법은 나오지 않아요."
+   ],
+   "key": [
+    "plot twist",
+    "narrative technique",
+    "주제"
+   ],
+   "summary": "플롯 트위스트의 유형 소개예요.",
+   "status": "ok",
+   "steps": [
+    "글은 플롯 트위스트를 정의하고 여러 범주가 있다고 했어요.",
+    "믿을 수 없는 화자, 아나그노리시스, 플래시백을 예로 들었어요.",
+    "결국 한 서사 기법의 여러 유형을 설명하는 글이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "음악의 문화 간 소통에 관한 글의 요지를 완성하는 문제예요.",
+   "area": "요지",
+   "why": "음악이 공통된 감정을 주어 소통 매개체가 된다는 ③이 요지에 맞아요.",
+   "wrong": [
+    "① 두 집단 사이의 중재는 글에 없어요.",
+    "② 문장이 어색하고 글 내용과 관계없어요.",
+    "④ 인간 본성을 꿰뚫어 보는 원천은 요지가 아니에요."
+   ],
+   "key": [
+    "cross-cultural communication",
+    "deep structure",
+    "요지"
+   ],
+   "summary": "음악은 공통 감정을 주는 소통 매개체예요.",
+   "status": "ok",
+   "steps": [
+    "바흐·베토벤, 비틀스, 벤다족 노래가 다른 문화와 시대에도 감동을 줘요.",
+    "필자는 음악의 깊은 구조에 인간 정신에 공통된 요소가 있다고 봐요.",
+    "그래서 음악은 문화를 넘는 소통 수단이 될 수 있어요."
+   ]
+  }
+ ]
+}
