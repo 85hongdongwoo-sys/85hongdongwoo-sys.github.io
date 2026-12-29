@@ -1,0 +1,650 @@
+{
+ "exam": "gukga7",
+ "year": "2022",
+ "subj": "s26",
+ "name": "2022 국가직 7급 불어",
+ "sname": "불어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "마지막 자음이 발음되지 않는 단어를 고르는 문제예요.",
+   "area": "불어 발음",
+   "why": "fusil의 마지막 l은 발음하지 않는 예외 단어예요. 그래서 ③이에요.",
+   "wrong": [
+    "① lys: s를 발음해요.",
+    "② fleur: r을 발음해요.",
+    "④ cuiller: r을 발음해요."
+   ],
+   "key": [
+    "묵음",
+    "어말 자음",
+    "fusil"
+   ],
+   "summary": "fusil의 l은 묵음이에요.",
+   "status": "ok",
+   "steps": [
+    "lys는 [lis]로 끝의 s를 발음해요.",
+    "fleur, cuiller는 끝의 r을 발음해요([flœʁ], [kɥijɛʁ]).",
+    "fusil은 [fyzi]로 끝의 l이 묵음이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "세 빈칸에 공통으로 들어갈 동사를 고르는 문제예요.",
+   "area": "불어 어휘",
+   "why": "세 표현 모두 faire를 써요. '나이 들어 보이지 않다, 병원을 돌다, 아이들을 웃기다'가 돼서 fait가 알맞아요.",
+   "wrong": [
+    "② semble: faire le tour, faire rire 자리에 안 맞아요.",
+    "③ laisse: 앞의 두 빈칸에 안 맞아요.",
+    "④ paraît: 앞의 두 빈칸에 안 맞아요."
+   ],
+   "key": [
+    "faire",
+    "사역",
+    "관용 표현"
+   ],
+   "summary": "ne pas faire son âge, faire le tour, faire rire.",
+   "status": "ok",
+   "steps": [
+    "ne fait pas son âge: 나이보다 젊어 보인다는 관용 표현이에요.",
+    "faire le tour des hôpitaux: 병원들을 돌아다니다예요.",
+    "faire rire: 웃게 하다(사역)예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "과거 사실의 반대를 가정하는 si 구문의 시제를 고르는 문제예요.",
+   "area": "불어 조건법",
+   "why": "주절이 조건법 과거이므로 si절에는 대과거 avait accepté가 와야 해요.",
+   "wrong": [
+    "① 현재형은 현재·미래 가정이에요.",
+    "② 복합과거는 이 구문에 안 맞아요.",
+    "④ si 뒤에는 조건법을 쓰지 않아요."
+   ],
+   "key": [
+    "si 가정문",
+    "대과거",
+    "조건법 과거"
+   ],
+   "summary": "Si + 대과거, 조건법 과거.",
+   "status": "ok",
+   "steps": [
+    "주절이 조건법 과거(l'aurait sauvée)예요.",
+    "과거 사실 반대 가정은 si + 대과거, 조건법 과거예요.",
+    "대과거는 avait accepté예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "빈칸 글자를 이어서 만드는 낱말을 고르는 문제예요.",
+   "area": "불어 어휘",
+   "why": "각 줄의 빈칸을 채우면 o, r, a, n, g, e가 나와 orange가 돼요.",
+   "wrong": [
+    "① entrer와 글자가 맞지 않아요.",
+    "② erreur와 글자가 맞지 않아요.",
+    "③ organe는 마지막 두 글자가 맞지 않아요."
+   ],
+   "key": [
+    "전치사",
+    "낱말 퍼즐",
+    "orange"
+   ],
+   "summary": "contre, sur, devant, dans, gauche, entre → orange.",
+   "status": "ok",
+   "steps": [
+    "c_ntre → contre(o), su_ → sur(r)이에요.",
+    "dev_nt → devant(a), da_s → dans(n)이에요.",
+    "_auche → gauche(g), entr_ → entre(e)예요.",
+    "이어 읽으면 o-r-a-n-g-e예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 전치사가 잘못 쓰인 문장을 고르는 문제예요.",
+   "area": "불어 전치사",
+   "why": "se souvenir는 de를 취하므로 sur mon visage가 아니라 de mon visage여야 해요. 그래서 ③이에요.",
+   "wrong": [
+    "① chez le coiffeur는 맞아요.",
+    "② se moquer de는 맞아요.",
+    "④ par jour는 맞아요."
+   ],
+   "key": [
+    "se souvenir de",
+    "se moquer de",
+    "par"
+   ],
+   "summary": "se souvenir de가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "aller chez + 사람(미용사 집/가게)은 맞아요.",
+    "se moquer de: ~를 놀리다로 맞아요.",
+    "se souvenir de: ~를 기억하다라서 sur가 아니라 de여야 해요.",
+    "trois fois par jour: 하루에 세 번으로 맞아요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "대명사 Il의 용법이 다른 것을 고르는 문제예요.",
+   "area": "불어 비인칭",
+   "why": "①②④는 비인칭 주어인데 ③ Il pleure는 3인칭 남성 인칭대명사예요.",
+   "wrong": [
+    "① 비인칭 날씨 표현이에요.",
+    "② 비인칭 날씨 표현이에요.",
+    "④ 비인칭 날씨 표현이에요."
+   ],
+   "key": [
+    "비인칭 il",
+    "pleurer",
+    "pleuvoir"
+   ],
+   "summary": "Il pleure는 '그가 운다'예요.",
+   "status": "ok",
+   "steps": [
+    "Il gèle, Il neige, Il fait froid는 날씨를 나타내는 비인칭 il이에요.",
+    "Il pleure는 '그가 운다'로 사람을 가리키는 인칭대명사예요.",
+    "pleuvoir(비 오다)의 Il pleut과 헷갈리지 않아야 해요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "수동태 문장의 빈칸에 알맞은 형태를 고르는 문제예요.",
+   "area": "불어 수동태",
+   "why": "여성 단수 주어에 맞춰 a été accordée par가 돼요. 그래서 ④예요.",
+   "wrong": [
+    "① 과거분사 일치와 전치사가 틀려요.",
+    "② 과거분사가 여성형이 아니에요.",
+    "③ 복수형이라 주어와 안 맞아요."
+   ],
+   "key": [
+    "수동태",
+    "과거분사 일치",
+    "par"
+   ],
+   "summary": "a été accordée par.",
+   "status": "ok",
+   "steps": [
+    "주어 L'autorisation은 여성 단수예요.",
+    "수동태 과거: a été + 과거분사(주어와 성·수 일치)예요.",
+    "행위자는 par로 나타내요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대명사 y, en, à eux가 잘못 쓰인 대답을 고르는 문제예요.",
+   "area": "불어 대명사",
+   "why": "'병원에서 막 나왔다'는 sortir de라서 j'en sors가 맞아요. j'y sors라고 한 ①이 틀려요.",
+   "wrong": [
+    "② parler de → en으로 맞아요.",
+    "③ penser à + 사람 → à eux로 맞아요.",
+    "④ du chocolat → en으로 맞아요."
+   ],
+   "key": [
+    "en",
+    "y",
+    "penser à"
+   ],
+   "summary": "de + 장소는 en으로 받아요.",
+   "status": "ok",
+   "steps": [
+    "sortir de l'hôpital처럼 de + 장소는 en으로 받아요.",
+    "parler de는 en으로 받아요.",
+    "penser à + 사람은 à eux(강세형)로 받아요.",
+    "부분관사 du chocolat은 en으로 받아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "문법적으로 옳은 문장을 고르는 문제예요.",
+   "area": "불어 과거분사 일치",
+   "why": "①만 문법적으로 맞고 나머지는 과거분사 일치나 대명사 선택이 틀려요.",
+   "wrong": [
+    "② téléphoné여야 해요.",
+    "③ l'ont prévenu여야 해요.",
+    "④ se sont lavé les mains여야 해요."
+   ],
+   "key": [
+    "대명동사",
+    "과거분사 일치",
+    "직접목적어"
+   ],
+   "summary": "se téléphoner, se laver les mains는 일치하지 않아요.",
+   "status": "ok",
+   "steps": [
+    "avoir 조동사는 앞에 직접목적어가 없으면 일치하지 않아요 — ont salué 맞아요.",
+    "se téléphoner는 간접목적(à l'un l'autre)이라 téléphoné로 일치하지 않아요.",
+    "prévenir는 직접목적어를 받아 lui가 아니라 l'이어야 해요.",
+    "se laver les mains는 직접목적어가 les mains라 lavé로 일치하지 않아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "결과를 나타내는 연결어가 아닌 것을 고르는 문제예요.",
+   "area": "불어 접속사",
+   "why": "afin que는 목적을 나타내므로 결과 연결어가 아니에요. 그래서 ④예요.",
+   "wrong": [
+    "① donc은 결과예요.",
+    "② par conséquent는 결과예요.",
+    "③ de sorte que(직설법)는 결과예요."
+   ],
+   "key": [
+    "afin que",
+    "de sorte que",
+    "결과·목적"
+   ],
+   "summary": "afin que는 목적이에요.",
+   "status": "ok",
+   "steps": [
+    "donc, par conséquent는 '그러므로'(결과)예요.",
+    "de sorte que + 직설법은 '그 결과'예요.",
+    "afin que + 접속법은 '~하도록'(목적)이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "케이크 주문 대화에서 '몇 명용'을 묻는 표현을 고르는 문제예요.",
+   "area": "불어 의문사",
+   "why": "'몇 명용 케이크인가요?'는 pour combien de personnes예요.",
+   "wrong": [
+    "① qui는 '누구'예요.",
+    "② quoi는 '무엇'이에요.",
+    "③ lequel은 '어느 것'이에요."
+   ],
+   "key": [
+    "combien de",
+    "의문사",
+    "수량"
+   ],
+   "summary": "pour combien de personnes?",
+   "status": "ok",
+   "steps": [
+    "뒤에 de personnes가 있고 대답이 '5명'이에요.",
+    "수량을 묻는 의문사는 combien de예요.",
+    "qui, quoi, lequel은 수량을 묻지 않아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "프랑스인과 빵에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "불어 독해",
+   "why": "la consommation de pain a considérablement baissé가 ④ '전보다 빵을 덜 먹는다'와 일치해요.",
+   "wrong": [
+    "① 바게트 가격 이야기는 없어요.",
+    "② 베레모는 사라졌다고 했어요.",
+    "③ 늘 바게트인 건 아니라고 했어요."
+   ],
+   "key": [
+    "consommation",
+    "baisser",
+    "baguette"
+   ],
+   "summary": "빵 소비가 크게 줄었어요.",
+   "status": "ok",
+   "steps": [
+    "빵은 매 끼니를 함께하는 기본 식품이라고 했어요.",
+    "베레모는 사라졌고 빵 소비는 최근 수십 년간 크게 줄었다고 했어요.",
+    "그래도 프랑스인은 빵에 애착이 있지만 늘 바게트는 아니라고 했어요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "은행 강도 사건 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "불어 독해",
+   "why": "은행이 사람들로 붐볐다고 했으니 '한가했다'는 ①이 일치하지 않아요.",
+   "wrong": [
+    "② 오전 10시라 일치해요.",
+    "③ 2명 체포, 1명 도주로 일치해요.",
+    "④ 책상 밑 경보장치로 일치해요."
+   ],
+   "key": [
+    "pleine de monde",
+    "caissier",
+    "alarme"
+   ],
+   "summary": "은행은 붐볐어요.",
+   "status": "ok",
+   "steps": [
+    "오전 10시쯤이라고 했어요.",
+    "은행은 사람으로 가득했다(pleine de monde)고 했어요.",
+    "두 명은 체포되고 한 명은 금고를 들고 도망쳤어요.",
+    "출납원이 책상 밑 경보장치로 경찰에 알렸어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "헌혈에 관한 글로 알 수 없는 것을 고르는 문제예요.",
+   "area": "불어 독해",
+   "why": "글에는 헌혈로 치료받는 사람 수만 있고 헌혈자 수는 정확히 나오지 않아요. 그래서 ③은 알 수 없어요.",
+   "wrong": [
+    "① 수혈 전 분석한다고 했어요.",
+    "② 지켜야 할 조건이 있다고 했어요.",
+    "④ 많은 사람을 치료한다는 내용에서 알 수 있어요."
+   ],
+   "key": [
+    "don de sang",
+    "donneurs",
+    "analysé"
+   ],
+   "summary": "헌혈자 수는 글에 없어요.",
+   "status": "ok",
+   "steps": [
+    "매년 100만 명 넘는 사람이 헌혈 덕분에 치료받는다고 했어요.",
+    "헌혈 조건(건강, 18~70세, 50kg 이상)이 있어요.",
+    "피는 바로 수혈하지 않고 먼저 분석해요.",
+    "헌혈자 수가 정확히 몇 명인지는 나오지 않아요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "기차표 구매 대화의 빈칸 순서를 고르는 문제예요.",
+   "area": "불어 대화 완성",
+   "why": "대답과 질문을 짝지으면 ㄷ–ㄱ–ㄹ–ㄴ 순서라 ②예요.",
+   "wrong": [
+    "① 첫 빈칸에 도착 시각이 올 수 없어요.",
+    "③ 두 번째 빈칸에 Je vous en prie가 올 수 없어요.",
+    "④ 첫 빈칸에 결제 방법을 물을 수 없어요."
+   ],
+   "key": [
+    "Vous partez quand",
+    "Je vous en prie",
+    "대화 순서"
+   ],
+   "summary": "ㄷ–ㄱ–ㄹ–ㄴ.",
+   "status": "ok",
+   "steps": [
+    "A가 '내일 오후 초'라고 답하니 앞은 Vous partez quand?(ㄷ)예요.",
+    "'몇 시에 도착해요?' 다음은 A 16h 15 à Colmar(ㄱ)예요.",
+    "'카드로요' 앞은 Vous payez comment?(ㄹ)예요.",
+    "Merci bien 다음은 Je vous en prie(ㄴ)예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "de part et d'autre와 의미가 같은 표현을 고르는 문제예요.",
+   "area": "불어 관용 표현",
+   "why": "de part et d'autre는 양쪽을 가리켜 de chaque côté와 의미가 같아요.",
+   "wrong": [
+    "① de la part는 '~의 쪽에서/~로부터'예요.",
+    "② tout le long은 '~을 따라 내내'예요.",
+    "④ de temps à autre는 '가끔'이에요."
+   ],
+   "key": [
+    "de part et d'autre",
+    "de chaque côté",
+    "관용 표현"
+   ],
+   "summary": "양쪽 = de chaque côté.",
+   "status": "ok",
+   "steps": [
+    "de part et d'autre de ~는 '~의 양쪽에서'예요.",
+    "de chaque côté는 '각 쪽에서'로 같은 뜻이에요.",
+    "de temps à autre는 '가끔', tout le long은 '내내'예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "금연과 관련 없는 내용을 고르는 문제예요.",
+   "area": "불어 어휘",
+   "why": "①은 화재 안전 문구이고 나머지는 흡연 경고 문구예요.",
+   "wrong": [
+    "② 흡연 경고예요.",
+    "③ 흡연 경고예요.",
+    "④ 간접흡연 경고예요."
+   ],
+   "key": [
+    "fumer",
+    "détecteur de fumée",
+    "금연"
+   ],
+   "summary": "연기 감지기는 금연과 무관해요.",
+   "status": "ok",
+   "steps": [
+    "② 흡연자는 일찍 죽는다예요.",
+    "③ 흡연은 피부 노화를 일으킨다예요.",
+    "④ 아이들에게 담배 연기를 마시게 하지 말라예요.",
+    "① 화재(연기) 감지기 의무 설치예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "파리 뉘 블랑슈 행사 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "불어 독해",
+   "why": "행사 목적에 도농 상생은 없어서 ①이 일치하지 않아요.",
+   "wrong": [
+    "② 누구나 예술을 접하게 하는 목적이 있어요.",
+    "③ 2002년부터 매년 열려요.",
+    "④ 무료 입장이 가능해요."
+   ],
+   "key": [
+    "Nuit Blanche",
+    "art contemporain",
+    "gratuitement"
+   ],
+   "summary": "도농 상생은 목적이 아니에요.",
+   "status": "ok",
+   "steps": [
+    "2002년부터 매년 현대 미술 야간 행사를 연다고 했어요.",
+    "박물관·문화기관 등에 무료로 들어갈 수 있어요.",
+    "목적은 예술 접근성, 도시 공간 가치, 친목의 순간이에요.",
+    "도시와 농촌의 상생은 언급되지 않아요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "껍데기, 흰자, 노른자를 설명하는 글이 가리키는 것을 고르는 문제예요.",
+   "area": "불어 어휘",
+   "why": "껍데기·흰자·노른자와 병아리가 나오므로 달걀(œuf)이에요.",
+   "wrong": [
+    "① lait는 우유예요.",
+    "③ gâteau는 케이크예요.",
+    "④ beurre는 버터예요."
+   ],
+   "key": [
+    "coquille",
+    "poussin",
+    "œuf"
+   ],
+   "summary": "달걀을 설명한 글이에요.",
+   "status": "ok",
+   "steps": [
+    "coquille(껍데기)로 둘러싸여 있어요.",
+    "안에 흰 액체와 노란 공이 있다고 했어요.",
+    "병아리(poussin)가 자란다고 했어요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'당신이 내 생일을 축하해 주지 않은 지 4년이 되었다'를 잘못 옮긴 것을 고르는 문제예요.",
+   "area": "불어 작문",
+   "why": "①의 il y a quatre ans는 '4년 전'이라는 과거 시점이라 '4년째'라는 의미가 안 돼요.",
+   "wrong": [
+    "② depuis quatre ans로 맞아요.",
+    "③ Il y a quatre ans que로 맞아요.",
+    "④ Cela fait quatre ans que로 맞아요."
+   ],
+   "key": [
+    "depuis",
+    "il y a … que",
+    "cela fait … que"
+   ],
+   "summary": "문장 끝 il y a는 '~전에'예요.",
+   "status": "ok",
+   "steps": [
+    "기간 표현 depuis, Il y a … que, Cela fait … que는 '~한 지 …가 되었다'예요.",
+    "Il y a quatre ans를 문장 끝에 두면 '4년 전에'라는 뜻이에요.",
+    "①은 '4년 전에 축하하지 않았다'가 돼 뜻이 달라요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'숙제를 하고 나서 잘 것이다'를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "불어 시제",
+   "why": "먼저 끝날 일은 전미래, 나중 일은 단순미래로 써서 ②예요.",
+   "wrong": [
+    "① 시제가 뒤바뀌었어요.",
+    "③ 주절이 전미래라 틀려요.",
+    "④ 주절이 전미래라 틀려요."
+   ],
+   "key": [
+    "전미래",
+    "단순미래",
+    "quand"
+   ],
+   "summary": "Quand j'aurai fait…, je dormirai.",
+   "status": "ok",
+   "steps": [
+    "미래 두 행위 중 먼저 끝나는 행위는 전미래예요.",
+    "quand 뒤 숙제는 전미래 j'aurai fait예요.",
+    "그다음 잘 것은 단순미래 je dormirai예요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "알렉상드르에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "불어 독해",
+   "why": "마지막 부분이 ④ 내용과 일치해요.",
+   "wrong": [
+    "① '막' 그만둔 것이라 오래전부터가 아니에요.",
+    "② 여행이 아니라 가족 때문이에요.",
+    "③ 후회하지 않는다고 했어요."
+   ],
+   "key": [
+    "venir de",
+    "transports en commun",
+    "économie"
+   ],
+   "summary": "출퇴근을 안 해 시간과 돈을 아껴요.",
+   "status": "ok",
+   "steps": [
+    "vient de renoncer: 최근에 고연봉 자리를 그만뒀어요.",
+    "가족과 시간을 더 보내기 위해서였어요.",
+    "25% 덜 벌지만 후회하지 않아요.",
+    "대중교통을 타지 않아 시간과 돈을 많이 절약해요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "카페 테라스 장면 글과 일치하는 것을 고르는 문제예요.",
+   "area": "불어 독해",
+   "why": "elle s'assoit en face de moi가 ② '마주 보고 앉는다'와 일치해요.",
+   "wrong": [
+    "① 여인은 움직이지 않았어요.",
+    "③ 가방만 건네고 떠났어요.",
+    "④ 금발이 아니라 très brun이에요."
+   ],
+   "key": [
+    "en face de",
+    "immobile",
+    "brun"
+   ],
+   "summary": "친구는 내 맞은편에 앉았어요.",
+   "status": "ok",
+   "steps": [
+    "신호가 바뀌어도 여인은 조각상처럼 움직이지 않았어요.",
+    "남자는 짙은 갈색 머리에 콧수염이 있고 가방만 건네고 떠났어요.",
+    "친구가 도착해 나를 안고 내 맞은편에 앉았어요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "파리 지하 통로에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "불어 독해",
+   "why": "해방 당시 프랑스 국내군 사령부가 카타콤에 있었다는 내용이 ②와 일치해요.",
+   "wrong": [
+    "① 유골은 하수도 공사가 아니라 묘지에서 옮겨 왔어요.",
+    "③ 2차 세계대전 희생자 유골 이야기는 없어요.",
+    "④ 모든 통로가 아니고 지하철·하수도·탄광도 있어요."
+   ],
+   "key": [
+    "catacombes",
+    "Libération",
+    "ossements"
+   ],
+   "summary": "파리 해방 때 사령부가 카타콤에 있었어요.",
+   "status": "ok",
+   "steps": [
+    "지하 통로에는 지하철, 하수도, 카타콤이 있어요.",
+    "카타콤은 건축용 돌을 캐며 생겼고 일부는 옛 탄광이에요.",
+    "1944년 파리 해방 때 FFI 지휘관이 카타콤에 사령부를 두었어요.",
+    "유골은 18세기 말 묘지에서 옮겨 왔어요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "젊은 독자에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "불어 독해",
+   "why": "32%(2004)와 30%(2000)를 비교하면 소폭 증가라 ④가 일치해요.",
+   "wrong": [
+    "① 감소가 아니라 유지돼요.",
+    "② 판매는 증가했어요.",
+    "③ 비독서층은 젊은층이 더 적어요."
+   ],
+   "key": [
+    "lecteurs",
+    "légère augmentation",
+    "littérature de jeunesse"
+   ],
+   "summary": "2004년 32%로 2000년보다 소폭 증가.",
+   "status": "ok",
+   "steps": [
+    "젊은 독자 수는 유지되고 있다고 했어요.",
+    "2004년 15~24세 32%가 월 1권 이상 읽어 2000년 30%보다 소폭 늘었어요.",
+    "18~24세 비독서층은 1%, 65세 이상은 10%예요.",
+    "청소년 문학 판매는 2004년 12%, 2005년 5.5% 늘었어요."
+   ]
+  }
+ ]
+}
