@@ -1,0 +1,517 @@
+{
+ "exam": "police1",
+ "year": "2017",
+ "subj": "eng",
+ "name": "2017 경찰 순경 1차 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "밑줄 친 ingenuous와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "ingenuous와 naive는 모두 '순진한, 꾸밈없는'라는 뜻이라 바꿔 써도 문장 의미가 같아요.",
+   "wrong": [
+    "② tenacious: 끈질긴 — 뜻이 달라요.",
+    "③ sensible: 분별 있는 — 뜻이 달라요.",
+    "④ preliminary: 예비의 — 뜻이 달라요."
+   ],
+   "key": [
+    "ingenuous",
+    "naive",
+    "동의어"
+   ],
+   "summary": "ingenuous = naive예요.",
+   "status": "ok",
+   "steps": [
+    "ingenuous는 '순진한, 꾸밈없는'라는 뜻이에요.",
+    "문장 맥락에서도 그 뜻이 자연스러운지 확인해요.",
+    "선택지 중 같은 뜻은 naive예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 notorious와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "notorious와 infamous는 모두 '악명 높은'라는 뜻이라 바꿔 써도 문장 의미가 같아요.",
+   "wrong": [
+    "① innocent: 무죄의 — 뜻이 달라요.",
+    "③ passive: 수동적인 — 뜻이 달라요.",
+    "④ marvelous: 놀라운 — 뜻이 달라요."
+   ],
+   "key": [
+    "notorious",
+    "infamous",
+    "동의어"
+   ],
+   "summary": "notorious = infamous예요.",
+   "status": "ok",
+   "steps": [
+    "notorious는 '악명 높은'라는 뜻이에요.",
+    "문장 맥락에서도 그 뜻이 자연스러운지 확인해요.",
+    "선택지 중 같은 뜻은 infamous예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "밑줄 친 conspiring와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "conspiring와 plotting는 모두 '공모하다, 음모를 꾸미다'라는 뜻이라 바꿔 써도 문장 의미가 같아요.",
+   "wrong": [
+    "② colliding: 충돌하다 — 뜻이 달라요.",
+    "③ reconciling: 화해시키다 — 뜻이 달라요.",
+    "④ irritating: 짜증 나게 하다 — 뜻이 달라요."
+   ],
+   "key": [
+    "conspiring",
+    "plotting",
+    "동의어"
+   ],
+   "summary": "conspiring = plotting예요.",
+   "status": "ok",
+   "steps": [
+    "conspiring는 '공모하다, 음모를 꾸미다'라는 뜻이에요.",
+    "문장 맥락에서도 그 뜻이 자연스러운지 확인해요.",
+    "선택지 중 같은 뜻은 plotting예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "밑줄 친 malicious와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "malicious와 spiteful는 모두 '악의적인'라는 뜻이라 바꿔 써도 문장 의미가 같아요.",
+   "wrong": [
+    "① innocuous: 무해한 — 반대 뜻이에요.",
+    "② malleable: 잘 변하는 — 뜻이 달라요.",
+    "③ ambivalent: 양면적인 — 뜻이 달라요."
+   ],
+   "key": [
+    "malicious",
+    "spiteful",
+    "동의어"
+   ],
+   "summary": "malicious = spiteful예요.",
+   "status": "ok",
+   "steps": [
+    "malicious는 '악의적인'라는 뜻이에요.",
+    "문장 맥락에서도 그 뜻이 자연스러운지 확인해요.",
+    "선택지 중 같은 뜻은 spiteful예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "두 문장의 빈칸에 들어갈 부사(구동사)를 고르는 문제예요.",
+   "area": "어휘-구동사",
+   "why": "close down(폐업하다), see off(배웅하다)가 문맥에 딱 맞으므로 ②예요.",
+   "wrong": [
+    "① close off는 '차단하다', see on은 쓰지 않는 표현이에요.",
+    "③ close on, see off 중 ㉠이 맞지 않아요.",
+    "④ close out(정리하다), see in(맞아들이다)은 문맥에 맞지 않아요."
+   ],
+   "key": [
+    "close down",
+    "see off",
+    "구동사"
+   ],
+   "summary": "폐업 close down, 배웅 see off예요.",
+   "status": "ok",
+   "steps": [
+    "㉠ 가게가 몇 년 전 '문을 닫았다(폐업)'는 close down이에요.",
+    "㉡ 역까지 가서 '배웅했다'는 see her off예요.",
+    "두 조합이 맞는 것은 down–off예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "A·B 대화 중 어색한 것을 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "감사 인사에는 You're welcome 같은 답이 와야 하는데 ①은 유감 표현이라 어색해요.",
+   "wrong": [
+    "② Need a hand?–No thanks는 자연스러워요.",
+    "③ I'm a stranger here는 길 안내 거절로 자연스러워요.",
+    "④ 허락 요청에 Certainly로 답해 자연스러워요."
+   ],
+   "key": [
+    "감사 표현",
+    "응답",
+    "생활영어"
+   ],
+   "summary": "고맙다는 말에 I'm sorry to hear that은 어색해요.",
+   "status": "ok",
+   "steps": [
+    "① A가 '정말 고맙다'고 했는데 B가 '그것참 안됐다'고 답해 어울리지 않아요.",
+    "② 도움 제안에 괜찮다고 거절하는 자연스러운 대화예요.",
+    "③ 길을 물었는데 여기 처음이라 모른다고 답하는 자연스러운 대화예요.",
+    "④ 4시쯤 돌아와도 되냐는 물음에 그러라고 답하는 자연스러운 대화예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "balance your household budget과 뜻이 가까운 표현을 고르는 문제예요.",
+   "area": "어휘-관용표현",
+   "why": "make ends meet가 '빚지지 않고 살림을 꾸리다'라는 뜻이라 밑줄과 같아요.",
+   "wrong": [
+    "② hit the ceiling은 '몹시 화내다'예요.",
+    "③ beat around the bush는 '돌려 말하다'예요.",
+    "④ brush up on은 '(실력을) 다시 다듬다'예요."
+   ],
+   "key": [
+    "make ends meet",
+    "가계",
+    "관용표현"
+   ],
+   "summary": "살림 맞추기 = make ends meet예요.",
+   "status": "ok",
+   "steps": [
+    "밑줄은 '가계 수지를 맞추다'는 뜻이에요.",
+    "make ends meet는 '수입 안에서 살림을 꾸려가다'라는 관용표현이에요.",
+    "술·담배에 돈을 많이 쓰면 살림을 맞출 수 없다는 문맥과도 맞아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "세 문장의 빈칸에 어법상 맞는 표현 조합을 고르는 문제예요.",
+   "area": "어법",
+   "why": "quitting–of–embarrassed 조합이 모두 어법에 맞아 ③이에요.",
+   "wrong": [
+    "① to quit, on이 틀렸어요.",
+    "② to quit, embarrassing이 틀렸어요.",
+    "④ on, embarrassing이 틀렸어요."
+   ],
+   "key": [
+    "consider -ing",
+    "accuse A of B",
+    "감정 분사"
+   ],
+   "summary": "consider+동명사, accuse of, 사람 감정은 -ed예요.",
+   "status": "ok",
+   "steps": [
+    "㉠ consider는 동명사를 목적어로 쓰므로 quitting이에요.",
+    "㉡ accuse A of B(B로 A를 고발하다)라 of예요.",
+    "㉢ 주어가 당황한 감정을 느끼므로 과거분사 embarrassed예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 부분 중 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "what은 선행사를 포함하는 관계대명사라 선행사 passages 뒤에 올 수 없어요. 그래서 ㉢이 틀렸어요.",
+   "wrong": [
+    "① Most+복수명사는 맞는 표현이에요.",
+    "② 형용사가 명사를 수식해 맞아요.",
+    "④ attribute A to B의 to는 맞아요."
+   ],
+   "key": [
+    "관계대명사 what",
+    "선행사",
+    "attribute A to B"
+   ],
+   "summary": "선행사가 있으면 what 대신 that/which를 써요.",
+   "status": "ok",
+   "steps": [
+    "㉠ Most readers는 '대부분의 독자'로 맞아요.",
+    "㉡ distinctive는 명사 styles를 꾸미는 형용사로 맞아요.",
+    "㉢ passages라는 선행사가 있으므로 what이 아니라 관계대명사 that/which가 와야 해요.",
+    "㉣ attribute A to B 구문의 to로 맞아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "우리말 문장을 가장 바르게 영작한 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "④는 도치(were police actions), focused on, to be involved in이 모두 맞아요.",
+   "wrong": [
+    "① 도치 어순이 were solely focused police actions로 잘못됐어요.",
+    "② 도치가 없고 to be required involve도 틀렸어요.",
+    "③ 도치가 없고 involved 앞 수동 형태가 맞지 않아요."
+   ],
+   "key": [
+    "부정어 도치",
+    "No longer",
+    "수동태"
+   ],
+   "summary": "No longer 문두 → 조동사/be + 주어 도치예요.",
+   "status": "ok",
+   "steps": [
+    "부정어구 No longer가 문두에 오면 주어·동사가 도치돼요: were police actions.",
+    "'초점이 맞춰지다'는 수동 focused on이에요.",
+    "'관여되도록 요구되었다'는 were required to be involved in이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "범죄 억제에 관한 글의 빈칸에 들어갈 속담을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "빈칸 뒤 설명이 '미리 막는 것이 최선'이므로 prevention is better than cure가 들어가요.",
+   "wrong": [
+    "① 관습이 법을 지배한다는 뜻이라 무관해요.",
+    "② 실천이 교훈보다 낫다는 뜻이라 무관해요.",
+    "③ 눈에는 눈은 보복을 뜻해 예방과 반대예요."
+   ],
+   "key": [
+    "deterrence",
+    "prevention",
+    "속담"
+   ],
+   "summary": "범죄는 일어나기 전에 막는 게 최선 = 예방이 치료보다 나아요.",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤에 '범죄를 통제하는 최선은 억제, 즉 애초에 일어나지 않게 막는 것'이라는 설명이 있어요.",
+    "교육·사회 프로그램과 경찰 증원도 예방 수단으로 제시돼요.",
+    "예방이 치료보다 낫다는 속담이 이 뜻과 맞아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "태극권에 관한 글의 제목을 고르는 문제예요.",
+   "area": "제목",
+   "why": "글 전체가 태극권과 균형 단련을 다루므로 '균형을 위한 최고의 운동: 태극권'이 알맞아요.",
+   "wrong": [
+    "① 한 발 균형은 글에 없어요.",
+    "③ 춤 실력 향상은 비유일 뿐 주제가 아니에요.",
+    "④ 낙상 감소는 언급되지 않았어요."
+   ],
+   "key": [
+    "Taichi",
+    "balance",
+    "제목"
+   ],
+   "summary": "태극권 = 균형 운동이라는 글이에요.",
+   "status": "ok",
+   "steps": [
+    "태극권은 느린 동작과 호흡으로 몸을 운동시키고 마음을 진정시킨다고 해요.",
+    "자세를 바꾸며 무게를 옮겨 균형을 시험한다고 강조해요.",
+    "즉 균형에 좋은 운동인 태극권을 소개하는 글이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "물에 관한 글의 빈칸에 들어갈 연결어 조합을 고르는 문제예요.",
+   "area": "연결어",
+   "why": "예시–첨가–역접 흐름이라 For instance–In addition–However인 ①이에요.",
+   "wrong": [
+    "② Otherwise(그렇지 않으면), Consequently(그 결과)는 흐름에 안 맞아요.",
+    "③ Furthermore는 ㉠의 예시와 안 맞아요.",
+    "④ Consequently는 ㉡의 첨가와 안 맞아요."
+   ],
+   "key": [
+    "For instance",
+    "In addition",
+    "However"
+   ],
+   "summary": "예시 → 첨가 → 역접이에요.",
+   "status": "ok",
+   "steps": [
+    "㉠ 앞 '모든 생물은 물을 포함한다' 뒤에 사람·새·과일의 예가 나오므로 For instance예요.",
+    "㉡ 생물 이야기에 지구 표면의 70%가 물이라는 정보를 더하므로 In addition이에요.",
+    "㉢ 물이 많다고 한 뒤 대부분이 바닷물이라 쓸 물은 적다고 반전하므로 However예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "지방에 관한 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "글 전체가 지방의 여러 필수 기능을 설명하므로 ④가 요지예요.",
+   "wrong": [
+    "① 글은 나쁜 이미지에 반대하는 내용이에요.",
+    "② 세부 내용 하나일 뿐 요지가 아니에요.",
+    "③ 세부 내용이고 표현도 정확하지 않아요."
+   ],
+   "key": [
+    "fats",
+    "essential",
+    "요지"
+   ],
+   "summary": "지방은 몸에 꼭 필요한 기능을 해요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장에서 지방이 나쁜 이미지를 가졌어도 꼭 필요하다는 점을 잊지 말라고 해요.",
+    "에너지 저장, 단열·완충·윤활, 지용성 비타민 이용, 성장·면역·소화 등 역할을 나열해요.",
+    "즉 지방이 중요한 기능을 한다는 것이 요지예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "유토피아 공동체에 관한 글의 빈칸 단어를 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "사회는 인간이 만든 것이므로 인간이 바꿀 수 있다는 흐름이라 altered가 맞아요.",
+   "wrong": [
+    "① perpetuated(영속되다)는 '영원하지 않다'와 반대예요.",
+    "③ implicated(연루되다)는 문맥에 맞지 않아요.",
+    "④ eulogized(찬양되다)는 문맥에 맞지 않아요."
+   ],
+   "key": [
+    "utopian",
+    "social change",
+    "altered"
+   ],
+   "summary": "사람이 만든 사회는 사람이 바꿀 수 있어요.",
+   "status": "ok",
+   "steps": [
+    "유토피아 공동체는 살아남지 못해도 사회 변화의 등대 역할을 한다고 해요.",
+    "지금 있는 것은 영원하지 않으며 사회는 사람이 만든 것이라는 근거가 나와요.",
+    "따라서 사회는 사람에 의해 '바뀔' 수 있다는 말이 와야 해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "범죄 원인에 관한 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "범죄는 근본적으로 사회 여건이 만든 결과라는 것이 요지라 ③이에요.",
+   "wrong": [
+    "① 과거 처벌은 도입 소개일 뿐이에요.",
+    "② 범죄 증가는 언급되지 않았어요.",
+    "④ 선진국 이야기는 없어요."
+   ],
+   "key": [
+    "criminology",
+    "society",
+    "요지"
+   ],
+   "summary": "범죄의 주요 원인은 사회 여건이에요.",
+   "status": "ok",
+   "steps": [
+    "과거엔 범죄자를 죄인으로 보고 엄하게 벌했다고 해요.",
+    "현대 범죄학자들은 사회 자체가 범죄에 큰 책임이 있다고 봐요.",
+    "빈곤·열악한 주거·교육 부족 등 사회적 실패가 범죄 원인이라고 해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "불법 다운로드에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "노점 상인에 관한 내용은 본문에 전혀 없으므로 ③이 일치하지 않아요.",
+   "wrong": [
+    "① form of theft와 일치해요.",
+    "② not even aware that file sharing is illegal과 일치해요.",
+    "④ online clubs ... low monthly fee와 일치해요."
+   ],
+   "key": [
+    "illegal downloads",
+    "file sharing",
+    "내용 일치"
+   ],
+   "summary": "노점상 이야기는 본문에 없어요.",
+   "status": "ok",
+   "steps": [
+    "어떤 사람은 절도의 한 형태로 본다고 해서 ①은 일치해요.",
+    "많은 사람이 파일 공유가 불법인지도 모른다고 해서 ②는 일치해요.",
+    "월 이용료를 내는 불법 공유 온라인 클럽이 있다고 해서 ④는 일치해요.",
+    "불법 복제물을 파는 노점상 이야기는 글에 없어요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "글로리아 완에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "가야금 소리는 다른 현악기로 흉내 낼 수 없다는 진술이 ③과 일치해요.",
+   "wrong": [
+    "① 주로 중국 전통음악을 공부해요.",
+    "② 졸업이 아니라 입학(시작)이에요.",
+    "④ 한 가지가 아니라 다양한 소리가 매력이라고 했어요."
+   ],
+   "key": [
+    "Gayageum",
+    "emulated",
+    "내용 일치"
+   ],
+   "summary": "가야금 소리는 다른 현악기로 낼 수 없다고 했어요.",
+   "status": "ok",
+   "steps": [
+    "그는 주로 중국 전통음악을 공부한다고 해요.",
+    "이번 가을에 대학원 공부를 '시작한다'고 했어요.",
+    "가야금 소리는 다른 현악기로 흉내 낼 수 없다고 설명했어요.",
+    "가야금이 낼 수 있는 여러 소리 때문에 매력적이라고 했어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "소리 상징 실험에 관한 글의 빈칸 조합을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "㉠ attitudes about sound symbolism, ㉡ instead 조합이라 ②예요.",
+   "wrong": [
+    "① moreover는 기대와 다른 결과를 잇기에 맞지 않아요.",
+    "③ 소리 속도 인식은 글 내용과 무관해요.",
+    "④ ㉠이 글 내용과 맞지 않아요."
+   ],
+   "key": [
+    "sound symbolism",
+    "instead",
+    "mal/mil"
+   ],
+   "summary": "우연 기대 대신 80%가 일치 → instead예요.",
+   "status": "ok",
+   "steps": [
+    "글은 사람들이 특정 소리에 일관된 느낌을 갖는다는 '소리 상징에 대한 태도'를 다뤄요 → ㉠.",
+    "우연이면 반반이어야 했는데 '대신' 80%가 mal=큰 탁자라고 했어요 → ㉡ instead.",
+    "소리의 속도 인식은 글과 무관해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "가르침에 관한 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "모든 사람이 가르칠 수 있는 잠재력을 가졌다는 것이 요지라 ②예요.",
+   "wrong": [
+    "① 주입식은 글이 비판하는 통념이에요.",
+    "③ 글이 반박하는 통념이에요.",
+    "④ 학생의 자세는 주제가 아니에요."
+   ],
+   "key": [
+    "teaching",
+    "potential",
+    "요지"
+   ],
+   "summary": "누구나 교사가 될 잠재력이 있어요.",
+   "status": "ok",
+   "steps": [
+    "가르침이 긴 훈련과 자격이 필요한 전문 활동이라는 통념을 먼저 소개해요.",
+    "However 뒤에 가르침은 특정 집단만의 영역이 아니며 기술이 있으면 누구나 나눌 수 있다고 해요.",
+    "마지막에 모두가 교사로서의 잠재력을 깨달아야 한다고 결론 내려요."
+   ]
+  }
+ ]
+}
