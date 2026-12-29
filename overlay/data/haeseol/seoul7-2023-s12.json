@@ -1,0 +1,513 @@
+{
+ "exam": "seoul7",
+ "year": "2023",
+ "subj": "s12",
+ "name": "2023 서울시 7급 수의약리학",
+ "sname": "수의약리학",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "약동학이 다루는 영역이 아닌 것을 고르는 문제예요.",
+   "area": "약동학",
+   "why": "약물-수용체 상호작용은 '약이 몸에 무엇을 하는가'를 다루는 약력학이에요. 약동학은 '몸이 약에 무엇을 하는가'를 다뤄요.",
+   "wrong": [
+    "① 흡수와 배설은 약동학의 핵심 과정이에요.",
+    "③ 분포와 대사도 약동학 영역이에요.",
+    "④ 약동학 자료는 투약경로·용량 설정에 직접 쓰여요."
+   ],
+   "key": [
+    "약동학",
+    "ADME",
+    "약력학"
+   ],
+   "summary": "수용체 상호작용은 약력학, ADME는 약동학이에요.",
+   "status": "ok",
+   "steps": [
+    "약동학은 약물의 흡수·분포·대사·배설(ADME)을 다뤄요.",
+    "약물과 수용체의 상호작용은 약력학(pharmacodynamics)의 영역이에요.",
+    "투약경로·용량 결정은 약동학 자료에 근거해요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "미성숙·성충 심장사상충을 모두 죽이며 개에만 쓰는 성충구제제를 고르는 문제예요.",
+   "area": "구충제",
+   "why": "Melarsomine은 개 심장사상충 성충(및 미성숙충)을 죽이는 유기비소제로, 고양이에게는 금기예요.",
+   "wrong": [
+    "① Albendazole은 벤즈이미다졸계 선충·조충 구충제예요.",
+    "② Levamisole은 니코틴성 작용 선충 구충제로 심장사상충 표준 치료제가 아니에요.",
+    "④ Praziquantel은 조충·흡충 구충제예요."
+   ],
+   "key": [
+    "Melarsomine",
+    "심장사상충",
+    "성충구제"
+   ],
+   "summary": "개 심장사상충 성충 치료제는 Melarsomine이에요.",
+   "status": "ok",
+   "steps": [
+    "보기의 '성충까지 제거', '개에만 사용, 고양이 금기'라는 단서를 확인해요.",
+    "Melarsomine은 비소계 성충구제제로 개 심장사상충 치료의 표준약이에요.",
+    "고양이에서는 충체 급사로 인한 폐색전·쇼크 위험 때문에 쓰지 않아요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "카테콜아민에 대한 설명 중 틀린 것을 고르는 문제예요.",
+   "area": "자율신경약",
+   "why": "카테콜아민은 길항제가 아니라 아드레날린성 작용제예요. 그래서 ①이 틀렸어요.",
+   "wrong": [
+    "② Isoproterenol은 β2 작용으로 혈관을 확장해 말초저항과 평균혈압을 낮춰요.",
+    "③ 극성이 커서 경구 흡수가 거의 안 되고 BBB 통과도 어려워요.",
+    "④ MAO와 COMT가 카테콜아민의 주요 대사효소예요."
+   ],
+   "key": [
+    "카테콜아민",
+    "작용제",
+    "MAO·COMT"
+   ],
+   "summary": "카테콜아민은 아드레날린성 '작용제'예요.",
+   "status": "ok",
+   "steps": [
+    "에피네프린·노르에피네프린·도파민은 아드레날린 수용체를 자극하는 효능제(작용제)예요.",
+    "Isoproterenol은 β 효능제로 혈관 확장→말초저항 감소로 평균혈압을 낮춰요.",
+    "카테콜아민은 경구 흡수가 나쁘고 BBB를 잘 통과하지 못하며 MAO·COMT로 대사돼요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "항부정맥제 Vaughan Williams 분류와 약물 짝이 틀린 것을 고르는 문제예요.",
+   "area": "항부정맥제",
+   "why": "Captopril은 ACE 억제제이므로 Class I(Na 통로 차단제)에 해당하지 않아요.",
+   "wrong": [
+    "② Metoprolol은 β1 차단제로 Class II가 맞아요.",
+    "③ Amiodarone은 K 통로 차단제로 Class III가 맞아요.",
+    "④ Verapamil은 Ca 통로 차단제로 Class IV가 맞아요."
+   ],
+   "key": [
+    "Vaughan Williams",
+    "Na 통로 차단",
+    "captopril"
+   ],
+   "summary": "Captopril은 항부정맥제가 아니라 ACE 억제제예요.",
+   "status": "ok",
+   "steps": [
+    "Class I은 Na 통로 차단제(lidocaine, procainamide 등)예요.",
+    "Class II는 β차단제(metoprolol), Class III는 K 통로 차단제(amiodarone), Class IV는 Ca 통로 차단제(verapamil)예요.",
+    "Captopril은 ACE 억제제로 항부정맥제가 아니에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "SSRI에 속하는 항우울제를 고르는 문제예요.",
+   "area": "항우울제",
+   "why": "Fluoxetine은 대표적 SSRI로 수의학에서도 분리불안 등 행동치료에 쓰여요.",
+   "wrong": [
+    "① Clomipramine은 삼환계 항우울제예요.",
+    "② Doxepin은 삼환계 항우울제예요.",
+    "④ Imipramine은 삼환계 항우울제예요."
+   ],
+   "key": [
+    "SSRI",
+    "Fluoxetine",
+    "TCA"
+   ],
+   "summary": "SSRI는 Fluoxetine이에요.",
+   "status": "ok",
+   "steps": [
+    "SSRI는 세로토닌 재흡수만 선택적으로 막는 약이에요.",
+    "Fluoxetine이 대표적인 SSRI예요.",
+    "Clomipramine·Doxepin·Imipramine은 삼환계 항우울제(TCA)예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "여러 항종양제가 작용하고 DNA 합성이 일어나는 세포주기를 고르는 문제예요.",
+   "area": "항종양제",
+   "why": "DNA 합성이 일어나는 시기는 S기이며, methotrexate·5-FU 등 여러 항종양제가 이 시기에 작용해요.",
+   "wrong": [
+    "① G1기는 DNA 합성 전 성장기예요.",
+    "③ G2기는 DNA 합성 후 분열 준비기예요.",
+    "④ M기는 유사분열기로 빈카알칼로이드 등이 작용해요."
+   ],
+   "key": [
+    "세포주기",
+    "S기",
+    "DNA 합성"
+   ],
+   "summary": "DNA 합성 = S기예요.",
+   "status": "ok",
+   "steps": [
+    "세포주기는 G1→S→G2→M으로 진행돼요.",
+    "DNA 복제(합성)는 S기에 일어나요.",
+    "대사길항제 등 많은 주기특이성 항암제가 S기에 작용해요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "고리작용 이뇨제에 대한 설명 중 틀린 것을 고르는 문제예요.",
+   "area": "이뇨제",
+   "why": "①은 thiazide 이뇨제의 작용 부위·기전을 설명하고 있어 고리이뇨제 설명으로 틀려요.",
+   "wrong": [
+    "② Furosemide는 소변 Ca2+ 배설을 늘려 고칼슘혈증 치료에 쓸 수 있어요.",
+    "③ 고리이뇨제는 빠르게 흡수되고 강력한 이뇨효과를 보여요.",
+    "④ Torsemide는 furosemide와 같은 NKCC2 차단 기전이에요."
+   ],
+   "key": [
+    "고리이뇨제",
+    "NKCC2",
+    "thiazide"
+   ],
+   "summary": "원위세뇨관 Na-Cl 차단은 thiazide, 고리이뇨제는 헨레고리 NKCC2 차단이에요.",
+   "status": "ok",
+   "steps": [
+    "고리이뇨제는 헨레고리 굵은 상행각의 Na+-K+-2Cl- 공동수송체를 차단해요.",
+    "원위세뇨관 앞부분의 Na+-Cl- 공동수송 차단은 thiazide계의 기전이에요.",
+    "Furosemide는 Ca2+ 배설을 늘려 고칼슘혈증 치료에 쓰이고, torsemide도 같은 기전이에요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "인슐린 분비를 자극하지 않고 간 포도당 유출을 줄이는 경구 혈당강하제를 고르는 문제예요.",
+   "area": "내분비약",
+   "why": "Metformin은 인슐린 분비 없이 간 포도당 생성과 장 흡수를 줄여 저혈당 위험이 적은 경구 혈당강하제예요.",
+   "wrong": [
+    "① Trilostane은 쿠싱증후군 치료용 스테로이드 합성 억제제예요.",
+    "② Finasteride는 5α-환원효소 억제제로 전립선비대에 써요.",
+    "③ Prostaglandin F2α는 황체 퇴행·분만 유도에 쓰여요."
+   ],
+   "key": [
+    "Metformin",
+    "biguanide",
+    "저혈당 없음"
+   ],
+   "summary": "인슐린 분비 자극 없는 경구 혈당강하제는 Metformin이에요.",
+   "status": "ok",
+   "steps": [
+    "보기: 위장관 포도당 흡수 감소, 간 포도당 신생 감소, 저혈당 거의 없음.",
+    "이는 biguanide계 Metformin의 특징이에요.",
+    "고양이 당뇨병에 음식과 함께 경구 투여하기도 해요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "고칼륨혈증 심전도 소견으로 틀린 것을 고르는 문제예요.",
+   "area": "심혈관약리",
+   "why": "고칼륨혈증에서는 QRS가 축소되는 것이 아니라 넓어져요(연장).",
+   "wrong": [
+    "① P파 진폭 감소·소실은 고칼륨혈증의 소견이에요.",
+    "② R파 진폭 감소도 나타나요.",
+    "④ 높고 뾰족한 T파는 대표적 초기 소견이에요."
+   ],
+   "key": [
+    "고칼륨혈증",
+    "QRS 연장",
+    "T파 첨예화"
+   ],
+   "summary": "고칼륨혈증은 QRS를 넓혀요.",
+   "status": "ok",
+   "steps": [
+    "고칼륨혈증은 막전위를 낮춰 전도를 느리게 해요.",
+    "P파 감소·소실, R파 감소, 뾰족하고 높은 T파가 나타나요.",
+    "전도 지연 때문에 QRS는 넓어져요(연장)."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "전압의존성 Na+ 통로와 Ca2+ 유입을 함께 억제하는 항경련제를 고르는 문제예요.",
+   "area": "항경련제",
+   "why": "Zonisamide는 Na+ 통로와 T형 Ca2+ 통로를 동시에 차단해 흥분성 전달물질 분비를 줄이는 항경련제예요.",
+   "wrong": [
+    "① Xylazine은 α2 효능 진정제로 항경련제가 아니에요.",
+    "② Gabapentin은 Ca 통로 α2δ 결합이 주기전이고 Na 통로 억제는 아니에요.",
+    "③ Phenobarbital은 GABA-A 수용체 증강이 주기전이에요."
+   ],
+   "key": [
+    "Zonisamide",
+    "Na+ 통로",
+    "T형 Ca2+"
+   ],
+   "summary": "Na+·Ca2+ 통로 동시 억제 항경련제는 Zonisamide예요.",
+   "status": "ok",
+   "steps": [
+    "보기 기전: Na+ 통로 억제 + Ca2+(T형) 유입 감소.",
+    "Zonisamide는 Na+ 통로와 T형 Ca2+ 통로를 모두 차단해요.",
+    "Phenobarbital은 GABA-A 수용체, Gabapentin은 α2δ 소단위에 작용하고, Xylazine은 α2 작용 진정제예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "심혈관 질환 약물 설명 중 틀린 것을 고르는 문제예요.",
+   "area": "심혈관약리",
+   "why": "Bipyridine 유도체는 amrinone·milrinone(PDE3 억제제)이에요. Dobutamine은 카테콜아민 β1 효능제라 ②가 틀려요.",
+   "wrong": [
+    "① Spironolactone은 칼륨보존 이뇨제가 맞아요.",
+    "③ ACE 억제제는 Ang I→Ang II 전환을 억제해요.",
+    "④ Ang II 감소로 알도스테론 분비가 줄어요."
+   ],
+   "key": [
+    "Dobutamine",
+    "bipyridine",
+    "ACE 억제제"
+   ],
+   "summary": "Dobutamine은 bipyridine이 아니라 카테콜아민이에요.",
+   "status": "ok",
+   "steps": [
+    "Spironolactone은 알도스테론 길항 칼륨보존 이뇨제예요.",
+    "Dobutamine은 합성 카테콜아민으로 β1 선택적 강심제예요.",
+    "ACE 억제제는 Ang I→Ang II 전환을 막고 알도스테론 분비를 줄여요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "염기성 약물이 주로 결합하는 혈장단백을 고르는 문제예요.",
+   "area": "약동학",
+   "why": "α1-acid glycoprotein은 염기성 약물의 주된 혈장 결합단백이에요.",
+   "wrong": [
+    "① ABCB1(P-gp)은 약물 유출 수송체예요.",
+    "② MRP1도 막 유출 수송체예요.",
+    "③ SGLT는 포도당 수송체예요."
+   ],
+   "key": [
+    "단백결합",
+    "염기성 약물",
+    "α1-산성당단백"
+   ],
+   "summary": "염기성 약물은 α1-acid glycoprotein과 결합해요.",
+   "status": "ok",
+   "steps": [
+    "산성 약물은 주로 알부민과 결합해요.",
+    "염기성 약물은 주로 α1-산성당단백(AAG)과 결합해요.",
+    "나머지는 막 수송체예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "개 공격행동·분리불안, 고양이 탈모증 등에 쓰는 TCA를 고르는 문제예요.",
+   "area": "항우울제",
+   "why": "Amitriptyline은 삼환계 항우울제로 개 분리불안·자해, 고양이 심인성 탈모·과도한 울음에 쓰여요.",
+   "wrong": [
+    "① Diazepam은 벤조디아제핀계 항불안제예요.",
+    "③ Sertraline은 SSRI예요.",
+    "④ Selegiline은 MAO-B 억제제로 인지장애증후군에 써요."
+   ],
+   "key": [
+    "TCA",
+    "Amitriptyline",
+    "행동의학"
+   ],
+   "summary": "행동의학용 TCA는 Amitriptyline이에요.",
+   "status": "ok",
+   "steps": [
+    "TCA(삼환계)를 찾아야 해요.",
+    "Amitriptyline은 개·고양이 행동문제에 쓰는 TCA예요.",
+    "Diazepam은 벤조디아제핀, Sertraline은 SSRI, Selegiline은 MAO-B 억제제예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "purine 합성 저해로 림프구 증식을 막고 개 항문주위 누공에 쓰는 면역억제제를 고르는 문제예요.",
+   "area": "면역조절제",
+   "why": "Azathioprine은 purine 대사 길항으로 림프구 분열을 억제하는 면역억제제로 보기 설명과 일치해요.",
+   "wrong": [
+    "① Leflunomide는 pyrimidine 합성(DHODH) 저해제예요.",
+    "② Doxycycline은 테트라사이클린계 항생제예요.",
+    "③ Tacrolimus는 calcineurin 억제제예요."
+   ],
+   "key": [
+    "Azathioprine",
+    "purine 합성 저해",
+    "항문주위 누공"
+   ],
+   "summary": "purine 합성 저해 면역억제제는 Azathioprine이에요.",
+   "status": "ok",
+   "steps": [
+    "purine 합성 저해 → thiopurine계 약물이에요.",
+    "Azathioprine은 6-MP로 바뀌어 림프구 DNA 합성을 막고, T세포 CD28 공동자극 신호(Rac1)를 차단해요.",
+    "개 면역매개 질환과 항문주위 누공 치료에 쓰여요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "H1-항히스타민제의 효과로 틀린 것을 고르는 문제예요.",
+   "area": "항히스타민제",
+   "why": "H1 차단제는 히스타민에 의한 혈관 반응과 투과성 증가를 '억제'해요. 이를 일으킨다(증가)고 한 ③이 틀려요.",
+   "wrong": [
+    "① 기관지 평활근 수축 이완은 H1 차단 효과예요.",
+    "② 장 평활근 수축 이완도 H1 차단 효과예요.",
+    "④ 가려움 억제는 대표적 효과예요."
+   ],
+   "key": [
+    "H1 차단",
+    "모세혈관 투과성",
+    "가려움"
+   ],
+   "summary": "H1 차단제는 투과성 증가를 막아요.",
+   "status": "ok",
+   "steps": [
+    "H1 차단제는 히스타민에 의한 기관지·장 평활근 수축을 풀어 줘요.",
+    "히스타민의 혈관 반응과 모세혈관 투과성 증가는 차단(억제)해요.",
+    "감각신경 자극을 막아 가려움을 줄여요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "항비만약을 고르는 문제예요.",
+   "area": "내분비약",
+   "why": "Dirlotapide는 개 비만 치료용으로 허가된 MTP 억제제예요.",
+   "wrong": [
+    "① Cyproheptadine은 식욕촉진제로 써요.",
+    "③ Mirtazapine도 식욕촉진·항구토제예요.",
+    "④ Diazepam은 고양이에서 식욕을 자극할 수 있어요."
+   ],
+   "key": [
+    "Dirlotapide",
+    "MTP 억제",
+    "비만"
+   ],
+   "summary": "개 항비만약은 Dirlotapide예요.",
+   "status": "ok",
+   "steps": [
+    "Dirlotapide는 장 MTP 억제제로 개 비만 치료제예요.",
+    "지방 흡수를 줄이고 포만 신호를 늘려 체중을 줄여요.",
+    "나머지 약은 오히려 식욕을 늘릴 수 있어요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "간에서 활성형으로 바뀌고 담즙 배설 비율이 높은 ACE 억제제를 고르는 문제예요.",
+   "area": "심혈관약리",
+   "why": "Benazepril은 담즙 배설 비율이 높아 신부전 동물에 적합한 ACE 억제제예요.",
+   "wrong": [
+    "② Spironolactone은 알도스테론 길항제예요.",
+    "③ Atenolol은 β1 차단제예요.",
+    "④ Digoxin은 강심배당체예요."
+   ],
+   "key": [
+    "Benazepril",
+    "전구약물",
+    "담즙 배설"
+   ],
+   "summary": "담즙 배설이 많은 ACE 억제제는 Benazepril이에요.",
+   "status": "ok",
+   "steps": [
+    "보기에서 ACE 억제제라고 했으므로 '-pril' 약물을 찾아요.",
+    "Benazepril은 전구약물로 간에서 benazeprilat로 활성화돼요.",
+    "담즙·신장 이중 배설이라 신장질환 동물에 선호돼요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Ketoconazole 부작용으로 틀린 것을 고르는 문제예요.",
+   "area": "항진균제",
+   "why": "Ketoconazole은 CYP450 억제제라 다른 약물의 대사를 '촉진'이 아니라 '억제'해 혈중농도를 높여요.",
+   "wrong": [
+    "① 식욕부진·구토는 흔하고 고양이에서 심해요.",
+    "② 담즙정체성 간독성·간효소 상승이 나타나요.",
+    "③ 스테로이드 합성 억제로 번식장애가 올 수 있어요."
+   ],
+   "key": [
+    "Ketoconazole",
+    "CYP450 억제",
+    "간독성"
+   ],
+   "summary": "Ketoconazole은 CYP450을 억제해요.",
+   "status": "ok",
+   "steps": [
+    "Ketoconazole은 소화기 부작용(특히 고양이), 간독성이 있어요.",
+    "스테로이드 합성 억제로 번식장애가 올 수 있어요.",
+    "CYP450을 강하게 억제해 다른 약의 대사를 늦춰요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "국소피부요법 항염증·면역조절 설명 중 틀린 것을 고르는 문제예요.",
+   "area": "피부약리",
+   "why": "Tacrolimus 연고는 사람 피부로 흡수될 수 있어 바를 때 장갑을 끼는 것이 권장돼요. 그래서 ④가 틀려요.",
+   "wrong": [
+    "① 글루코코르티코이드 설명은 맞아요.",
+    "② Tacrolimus 기전 설명은 맞아요.",
+    "③ Imiquimod는 사이토카인 생산을 유도해요."
+   ],
+   "key": [
+    "Tacrolimus",
+    "장갑 착용",
+    "Imiquimod"
+   ],
+   "summary": "Tacrolimus 국소 사용 시 장갑을 껴야 해요.",
+   "status": "ok",
+   "steps": [
+    "글루코코르티코이드는 대표적 국소 항염증제예요.",
+    "Tacrolimus는 calcineurin 억제로 사이토카인을 줄여요.",
+    "Imiquimod는 TLR7 작용으로 IFN-α 등 사이토카인을 늘려요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "경동맥 화학수용체를 자극하는 호흡흥분제를 고르는 문제예요.",
+   "area": "중추신경 흥분제",
+   "why": "Doxapram은 경동맥 화학수용체와 연수 호흡중추를 자극하는 호흡흥분제로 마취 후 호흡억제에 써요.",
+   "wrong": [
+    "① Alfentanil은 오피오이드로 오히려 호흡을 억제해요.",
+    "② Amantadine은 NMDA 길항·항바이러스제예요.",
+    "④ Midazolam은 벤조디아제핀 진정제예요."
+   ],
+   "key": [
+    "Doxapram",
+    "호흡흥분제",
+    "화학수용체"
+   ],
+   "summary": "마취 후 호흡억제 처치제는 Doxapram이에요.",
+   "status": "ok",
+   "steps": [
+    "보기: 호흡중추·경동맥 화학수용체 자극, 마취 후 호흡억제 처치.",
+    "이는 Doxapram의 특징이에요.",
+    "나머지는 마취·진정제 또는 항바이러스·NMDA 약물이에요."
+   ]
+  }
+ ]
+}

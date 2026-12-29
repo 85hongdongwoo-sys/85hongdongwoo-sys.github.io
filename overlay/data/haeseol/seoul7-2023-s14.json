@@ -1,0 +1,513 @@
+{
+ "exam": "seoul7",
+ "year": "2023",
+ "subj": "s14",
+ "name": "2023 서울시 7급 약물학",
+ "sname": "약물학",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "프로스타글란딘 생성을 줄이지 않는 약을 고르는 문제예요.",
+   "area": "소염진통제",
+   "why": "Furosemide는 NKCC2 차단 이뇨제로 COX 억제제가 아니에요. 오히려 신장 PG 합성을 늘린다고 알려져 있어요.",
+   "wrong": [
+    "① Ibuprofen은 비선택적 COX 억제제예요.",
+    "② Diclofenac은 COX 억제제예요.",
+    "④ Meloxicam은 COX-2 선호 억제제예요."
+   ],
+   "key": [
+    "COX",
+    "NSAIDs",
+    "Furosemide"
+   ],
+   "summary": "Furosemide는 NSAID가 아니에요.",
+   "status": "ok",
+   "steps": [
+    "NSAIDs는 COX를 억제해 PG 생성을 줄여요.",
+    "Ibuprofen·Diclofenac·Meloxicam은 모두 NSAIDs예요.",
+    "Furosemide는 고리이뇨제예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "항고혈압약 분류와 약물 짝이 틀린 것을 고르는 문제예요.",
+   "area": "항고혈압약",
+   "why": "Doxazosin은 칼슘채널차단제가 아니라 α1 수용체 차단제라 ①이 틀린 짝이에요.",
+   "wrong": [
+    "② Chlorthalidone은 이뇨제가 맞아요.",
+    "③ Lisinopril은 ACE 억제제가 맞아요.",
+    "④ Telmisartan은 AT1 수용체 차단제가 맞아요."
+   ],
+   "key": [
+    "Doxazosin",
+    "α1 차단제",
+    "항고혈압약"
+   ],
+   "summary": "Doxazosin은 α1 차단제예요.",
+   "status": "ok",
+   "steps": [
+    "Doxazosin은 α1 차단제예요.",
+    "Chlorthalidone은 thiazide 유사 이뇨제, Lisinopril은 ACE 억제제예요.",
+    "Telmisartan은 ARB예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "β2 선택적 효능제 천식 치료제를 고르는 문제예요.",
+   "area": "호흡기약",
+   "why": "Salmeterol은 β2 선택적 장시간 작용 기관지확장제예요.",
+   "wrong": [
+    "① Metoprolol은 β1 차단제예요.",
+    "② Theophylline은 PDE 억제 메틸잔틴이에요.",
+    "③ Isoproterenol은 β1·β2 비선택적이에요."
+   ],
+   "key": [
+    "β2 효능제",
+    "Salmeterol",
+    "천식"
+   ],
+   "summary": "β2 선택적 효능제는 Salmeterol이에요.",
+   "status": "ok",
+   "steps": [
+    "β2 선택적 효능제는 기관지를 확장해요.",
+    "Salmeterol은 장시간형 β2 선택적 효능제(LABA)예요.",
+    "Isoproterenol은 비선택적 β 효능제예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "β3 효능 과민성 방광 치료제를 고르는 문제예요.",
+   "area": "비뇨기약",
+   "why": "Mirabegron은 β3 수용체 효능제로 방광 용적을 늘려 과민성 방광을 치료해요.",
+   "wrong": [
+    "① Bethanechol은 배뇨근을 수축시키는 콜린성 약이에요.",
+    "③ Propiverine은 항무스카린제예요.",
+    "④ Tolterodine은 항무스카린제예요."
+   ],
+   "key": [
+    "β3",
+    "Mirabegron",
+    "과민성 방광"
+   ],
+   "summary": "β3 효능제는 Mirabegron이에요.",
+   "status": "ok",
+   "steps": [
+    "β3 자극은 배뇨근을 이완시켜요.",
+    "Mirabegron이 대표적 β3 효능제예요.",
+    "Propiverine·Tolterodine은 항무스카린제, Bethanechol은 무스카린 효능제예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "정맥주사 가능한 Class IB 항부정맥제를 고르는 문제예요.",
+   "area": "항부정맥제",
+   "why": "Lidocaine은 정맥 투여하는 대표적 Class IB 항부정맥제예요.",
+   "wrong": [
+    "② Verapamil은 Ca 통로 차단제(Class IV)예요.",
+    "③ Ranolazine은 항협심증약이에요.",
+    "④ Dronedarone은 Class III예요."
+   ],
+   "key": [
+    "Class IB",
+    "Lidocaine",
+    "Na 통로"
+   ],
+   "summary": "Class IB 정맥주사제는 Lidocaine이에요.",
+   "status": "ok",
+   "steps": [
+    "Class IB는 Na 통로를 빠르게 결합·해리하는 약이에요.",
+    "Lidocaine이 대표 IB 약물로 정맥주사로 써요.",
+    "Verapamil은 Class IV, Dronedarone은 Class III, Ranolazine은 후기 Na 전류 억제 항협심증약이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "α1과 β를 모두 차단하는 고혈압·심부전 치료제를 고르는 문제예요.",
+   "area": "자율신경약",
+   "why": "Carvedilol은 α1과 β1·β2를 모두 차단해 고혈압과 만성심부전에 써요.",
+   "wrong": [
+    "① Acebutolol은 β1 선택적 차단제예요.",
+    "③ Nebivolol은 β1 선택적·NO 유리 차단제예요.",
+    "④ Pindolol은 비선택 β 차단제예요."
+   ],
+   "key": [
+    "Carvedilol",
+    "α1·β 차단",
+    "심부전"
+   ],
+   "summary": "α1+β 차단제는 Carvedilol이에요.",
+   "status": "ok",
+   "steps": [
+    "α1+β 동시 차단제는 carvedilol, labetalol이에요.",
+    "Carvedilol은 만성심부전에 쓰여요.",
+    "Acebutolol·Pindolol은 ISA가 있는 β 차단제, Nebivolol은 β1 선택적이에요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "AT1 수용체를 차단해 마른기침이 적은 항고혈압약을 고르는 문제예요.",
+   "area": "항고혈압약",
+   "why": "Candesartan은 AT1 수용체 차단제(ARB)예요.",
+   "wrong": [
+    "① Amlodipine은 칼슘채널차단제예요.",
+    "② Benazepril은 ACE 억제제로 기침이 생길 수 있어요.",
+    "③ Bisoprolol은 β1 차단제예요."
+   ],
+   "key": [
+    "ARB",
+    "Candesartan",
+    "bradykinin"
+   ],
+   "summary": "AT1 차단제는 Candesartan이에요.",
+   "status": "ok",
+   "steps": [
+    "ARB는 bradykinin 분해에 영향이 없어 마른기침이 적어요.",
+    "'-sartan'이 ARB예요.",
+    "Candesartan이 ARB예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "GLP-1 수용체에 작용하는 약을 고르는 문제예요.",
+   "area": "당뇨병약",
+   "why": "Liraglutide는 GLP-1 수용체 효능제로 보기 설명과 일치해요.",
+   "wrong": [
+    "① Acarbose는 α-glucosidase 억제제예요.",
+    "② Glyburide는 설폰요소제예요.",
+    "④ Pioglitazone은 PPAR-γ 효능제예요."
+   ],
+   "key": [
+    "GLP-1",
+    "Liraglutide",
+    "인크레틴"
+   ],
+   "summary": "GLP-1 효능제는 Liraglutide예요.",
+   "status": "ok",
+   "steps": [
+    "GLP-1 효능제는 인슐린 분비↑, 글루카곤↓, 위배출 지연을 일으켜요.",
+    "Liraglutide가 GLP-1 수용체 효능제예요.",
+    "나머지는 다른 기전이에요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "항우울약 설명 중 틀린 것을 고르는 문제예요.",
+   "area": "항우울제",
+   "why": "삼환계 항우울제는 부작용 때문에 1차 약이 아니고, 현재 1차 약은 SSRI라 ②가 틀려요.",
+   "wrong": [
+    "① Fluoxetine은 SSRI가 맞아요.",
+    "③ MAOI-tyramine 상호작용(고혈압 위기) 설명이 맞아요.",
+    "④ SNRI는 5-HT·NE 전달을 늘려요."
+   ],
+   "key": [
+    "SSRI",
+    "1차 약",
+    "삼환계"
+   ],
+   "summary": "우울증 1차 약은 SSRI예요.",
+   "status": "ok",
+   "steps": [
+    "Fluoxetine은 SSRI예요.",
+    "주요우울증·불안의 1차 약물은 SSRI(·SNRI)예요.",
+    "MAO 억제제 복용 시 tyramine 식품을 제한해요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "녹내장에 쓰는 탄산탈수효소 억제제를 고르는 문제예요.",
+   "area": "안과약",
+   "why": "Dorzolamide는 점안 탄산탈수효소 억제제로 방수 생성을 줄여요.",
+   "wrong": [
+    "② Carbachol은 방수 유출을 늘리는 콜린성 약이에요.",
+    "③ Brimonidine은 α2 효능제예요.",
+    "④ Levobunolol은 β 차단제예요."
+   ],
+   "key": [
+    "탄산탈수효소",
+    "Dorzolamide",
+    "방수"
+   ],
+   "summary": "녹내장 CAI는 Dorzolamide예요.",
+   "status": "ok",
+   "steps": [
+    "탄산탈수효소 억제제는 모양체 방수 생성을 줄여요.",
+    "점안용 CAI는 dorzolamide·brinzolamide예요.",
+    "Carbachol은 콜린성, Brimonidine은 α2 효능제, Levobunolol은 β 차단제예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "근위세뇨관 요산 재흡수를 줄이는 요산배설촉진제를 고르는 문제예요.",
+   "area": "통풍약",
+   "why": "Probenecid는 근위세뇨관 요산 재흡수를 억제하는 요산배설촉진제예요.",
+   "wrong": [
+    "① Allopurinol은 요산 생성 억제제예요.",
+    "② Colchicine은 미세관 억제 항염제예요.",
+    "④ Febuxostat은 요산 생성 억제제예요."
+   ],
+   "key": [
+    "Probenecid",
+    "요산배설",
+    "URAT1"
+   ],
+   "summary": "요산배설촉진제는 Probenecid예요.",
+   "status": "ok",
+   "steps": [
+    "요산배설촉진제는 URAT1 등을 막아 재흡수를 줄여요.",
+    "Probenecid가 대표 약이에요.",
+    "Allopurinol·Febuxostat은 xanthine oxidase 억제제, Colchicine은 소염제예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "오피오이드 과다 치료용 길항제를 고르는 문제예요.",
+   "area": "진통제",
+   "why": "Naloxone은 μ 수용체 경쟁적 길항제로 오피오이드 과량 시 호흡억제를 되돌려요.",
+   "wrong": [
+    "① Tramadol은 약한 μ 작용제예요.",
+    "② Methadone은 μ 작용제예요.",
+    "③ Nalbuphine은 κ 작용-μ 부분길항제예요."
+   ],
+   "key": [
+    "Naloxone",
+    "길항제",
+    "과량"
+   ],
+   "summary": "오피오이드 해독제는 Naloxone이에요.",
+   "status": "ok",
+   "steps": [
+    "순수 오피오이드 길항제는 naloxone, naltrexone이에요.",
+    "Naloxone이 과량 해독제예요.",
+    "나머지는 작용제 또는 부분작용제예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "DPP-4 억제제를 고르는 문제예요.",
+   "area": "당뇨병약",
+   "why": "Saxagliptin은 DPP-4를 억제해 인크레틴 작용을 늘려요.",
+   "wrong": [
+    "① Dapagliflozin은 SGLT2 억제제예요.",
+    "② Exenatide는 GLP-1 효능제예요.",
+    "④ Pramlintide는 아밀린 유사체예요."
+   ],
+   "key": [
+    "DPP-4",
+    "gliptin",
+    "Saxagliptin"
+   ],
+   "summary": "DPP-4 억제제는 Saxagliptin이에요.",
+   "status": "ok",
+   "steps": [
+    "DPP-4 억제제는 '-gliptin'이에요.",
+    "Saxagliptin이 해당해요.",
+    "나머지는 SGLT2 억제제, GLP-1 효능제, 아밀린 유사체예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Isoniazid에 대한 옳은 설명을 고르는 문제예요.",
+   "area": "항결핵제",
+   "why": "Isoniazid는 pyridoxine 결핍을 일으켜 말초신경염이 생기므로 B6를 함께 줘요.",
+   "wrong": [
+    "② 시신경염은 ethambutol 부작용이에요.",
+    "③ 근육독성이 아니라 간독성·신경독성이 주요해요.",
+    "④ 강력한 CYP 유도제는 rifampin이고 INH는 억제제예요."
+   ],
+   "key": [
+    "Isoniazid",
+    "pyridoxine",
+    "말초신경염"
+   ],
+   "summary": "INH는 B6 결핍을 일으켜요.",
+   "status": "ok",
+   "steps": [
+    "Isoniazid는 비타민 B6(pyridoxine) 결핍을 일으켜 말초신경병증을 유발해요.",
+    "시력장애·적록색맹은 ethambutol 부작용이에요.",
+    "INH는 CYP 억제제이며 주요 독성은 간독성이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "아드레날린 수용체-조직-작용 짝이 틀린 것을 고르는 문제예요.",
+   "area": "자율신경약",
+   "why": "동공 방사근의 α1 자극은 '이완'이 아니라 '수축'으로 산동을 일으켜요.",
+   "wrong": [
+    "① 전립선 α1 자극은 수축이 맞아요.",
+    "③ β1 심장 작용이 맞아요.",
+    "④ β2 기관지 이완이 맞아요."
+   ],
+   "key": [
+    "α1",
+    "동공 방사근",
+    "산동"
+   ],
+   "summary": "α1은 방사근을 수축시켜요.",
+   "status": "ok",
+   "steps": [
+    "α1은 평활근을 수축시켜요.",
+    "동공 방사근의 α1 자극은 수축 → 산동이에요.",
+    "β1은 심박·수축력 증가, β2는 기관지 이완이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "H2 수용체 길항 위산분비억제제를 고르는 문제예요.",
+   "area": "소화기약",
+   "why": "Famotidine은 벽세포 H2 수용체를 차단해 위산 분비를 줄여요.",
+   "wrong": [
+    "① Cetirizine은 2세대 H1 차단제예요.",
+    "③ Fexofenadine은 2세대 H1 차단제예요.",
+    "④ Diphenhydramine은 1세대 H1 차단제예요."
+   ],
+   "key": [
+    "H2 차단",
+    "Famotidine",
+    "위산"
+   ],
+   "summary": "H2 차단제는 Famotidine이에요.",
+   "status": "ok",
+   "steps": [
+    "H2 차단제는 '-tidine'이에요.",
+    "Famotidine이 해당해요.",
+    "나머지는 H1 차단제예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "PGF 유도체 녹내장 치료제를 고르는 문제예요.",
+   "area": "안과약",
+   "why": "Latanoprost는 PGF2α 유도체로 방수 유출을 늘려 안압을 낮춰요.",
+   "wrong": [
+    "② Montelukast는 류코트리엔 수용체 길항제예요.",
+    "③ Pilocarpine은 무스카린 효능제예요.",
+    "④ Timolol은 β 차단제로 방수 생성을 줄여요."
+   ],
+   "key": [
+    "Latanoprost",
+    "PGF2α",
+    "방수 유출"
+   ],
+   "summary": "PGF 유도체는 Latanoprost예요.",
+   "status": "ok",
+   "steps": [
+    "PGF2α 유사체는 포도막공막 경로 방수 유출을 늘려요.",
+    "'-prost'가 해당 약물이에요.",
+    "Latanoprost가 PGF2α 유사체예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "H. pylori 3제요법에서 clarithromycin·amoxicillin과 함께 쓰는 약을 고르는 문제예요.",
+   "area": "소화기약",
+   "why": "3제요법의 남은 한 약은 양성자펌프억제제(Omeprazole)예요.",
+   "wrong": [
+    "① Alosetron은 과민성장증후군 약이에요.",
+    "② Metoclopramide는 D2 길항 위장운동촉진제예요.",
+    "③ Misoprostol은 NSAID 궤양 예방제예요."
+   ],
+   "key": [
+    "3제요법",
+    "PPI",
+    "Omeprazole"
+   ],
+   "summary": "3제요법 = PPI + 두 항생제예요.",
+   "status": "ok",
+   "steps": [
+    "표준 3제요법은 PPI + clarithromycin + amoxicillin이에요.",
+    "Omeprazole이 PPI예요.",
+    "나머지는 5-HT3 길항제, 위장관운동촉진제, PGE1 유사체예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Cyclophosphamide의 출혈성 방광염 예방약을 고르는 문제예요.",
+   "area": "항암제",
+   "why": "Mesna는 thiol기로 acrolein과 결합해 출혈성 방광염을 예방해요.",
+   "wrong": [
+    "① Filgrastim은 호중구감소 치료제예요.",
+    "② Leucovorin은 methotrexate 구제제예요.",
+    "④ Granisetron은 5-HT3 길항 항구토제예요."
+   ],
+   "key": [
+    "Cyclophosphamide",
+    "acrolein",
+    "Mesna"
+   ],
+   "summary": "출혈성 방광염 예방은 Mesna예요.",
+   "status": "ok",
+   "steps": [
+    "Cyclophosphamide 대사체 acrolein이 방광을 손상해요.",
+    "Mesna는 acrolein을 중화해 출혈성 방광염을 막아요.",
+    "Leucovorin은 MTX 해독제, Filgrastim은 G-CSF, Granisetron은 항구토제예요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "VEGF에 결합해 혈관생성을 막는 항암제를 고르는 문제예요.",
+   "area": "항암제",
+   "why": "Bevacizumab은 VEGF-A에 결합하는 단클론항체로 혈관신생을 억제해요.",
+   "wrong": [
+    "② Cetuximab은 EGFR 항체예요.",
+    "③ Pembrolizumab은 PD-1 항체예요.",
+    "④ Rituximab은 CD20 항체예요."
+   ],
+   "key": [
+    "VEGF",
+    "Bevacizumab",
+    "혈관신생"
+   ],
+   "summary": "VEGF 항체는 Bevacizumab이에요.",
+   "status": "ok",
+   "steps": [
+    "VEGF 결합 단클론항체는 bevacizumab이에요.",
+    "신생혈관을 억제해 고형암에 써요.",
+    "나머지는 EGFR, PD-1, CD20 표적 항체예요."
+   ]
+  }
+ ]
+}
