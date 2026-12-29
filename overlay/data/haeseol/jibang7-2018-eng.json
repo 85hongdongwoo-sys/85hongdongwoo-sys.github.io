@@ -1,0 +1,500 @@
+{
+ "exam": "jibang7",
+ "year": "2018",
+ "subj": "eng",
+ "name": "2018 지방직 7급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 19,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 사람의 대화 중 가장 자연스러운 것을 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "long face는 우울한 표정이라는 뜻이에요. 그 이유로 컴퓨터 고장을 추측하는 ③이 자연스러워요.",
+   "wrong": [
+    "① 오늘 밤 빠진다고 했는데 '그럼 오늘 밤에 보자'는 모순이에요.",
+    "② 세금 인상이 불가능하냐는 물음에 승진 이야기로 답해 어긋나요.",
+    "④ 좋은 생각이 안 난다는데 '대신 해 줄 수 없다'며 걱정 말라는 말은 맞지 않아요."
+   ],
+   "key": [
+    "long face",
+    "생활영어",
+    "대화 흐름"
+   ],
+   "summary": "long face = 시무룩한 얼굴이에요.",
+   "status": "ok",
+   "steps": [
+    "③에서 A는 '왜 얼굴이 시무룩하냐(long face)'고 묻고, B는 '컴퓨터가 또 고장 났나 보다'라고 답해요.",
+    "시무룩한 이유를 추측하는 응답이라 흐름이 자연스러워요.",
+    "나머지는 앞말과 대답이 어긋나요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "오두막에 도착해 Brenda의 차가 먼저 와 있는 상황에서 빈칸에 알맞은 말을 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "Brenda가 먼저 도착한 이유를 추측하는 ④가 '우리도 더 일찍 출발했어야 했다'와 자연스럽게 이어져요.",
+   "wrong": [
+    "① 이미 도착했는데 얼마나 더 가야 하냐는 물음은 맞지 않아요.",
+    "② 늘 캠핑 간다는 말은 마지막 말과 연결되지 않아요.",
+    "③ Brenda는 이미 와 있으므로 언제 올지 궁금하다는 말은 모순이에요."
+   ],
+   "key": [
+    "빈칸 대화",
+    "must have p.p.",
+    "추측"
+   ],
+   "summary": "must've left before dawn = 새벽 전에 떠났겠다예요.",
+   "status": "ok",
+   "steps": [
+    "B가 'Brenda의 차가 있다, 우리보다 먼저 왔다'고 말해요.",
+    "A의 마지막 말 '우리도 더 일찍 출발했어야 했어'와 이어지려면 Brenda가 아주 일찍 떠났다는 말이 와야 해요.",
+    "④ '이렇게 일찍 도착하려면 새벽 전에 떠났겠다'가 딱 맞아요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "우리말을 영어로 잘못 옮긴 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "②는 수단(유전자 검사)과 목적(치료법)이 바뀌어 뜻이 달라졌어요.",
+   "wrong": [
+    "① What matters most ... is having competent managers로 바르게 옮겼어요.",
+    "③ make much less money from advertisements로 바르게 옮겼어요.",
+    "④ A currency's value usually reflects the strength of a country's economy로 바르게 옮겼어요."
+   ],
+   "key": [
+    "영작",
+    "목적과 수단",
+    "to부정사"
+   ],
+   "summary": "치료법 안내 = to guide therapy예요.",
+   "status": "ok",
+   "steps": [
+    "②의 우리말은 '치료법을 안내하기 위해 유전자 검사를 이용한다'예요.",
+    "영어는 'using therapy to guide gene tests(유전자 검사를 안내하려고 치료법을 이용한다)'로 목적과 수단이 뒤바뀌었어요.",
+    "바르게 쓰면 using gene tests to guide therapy예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "contingent upon과 뜻이 가장 가까운 것을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "contingent upon = dependent on(~에 좌우되는)이에요.",
+   "wrong": [
+    "① susceptible to는 '~에 영향받기 쉬운'이에요.",
+    "③ obsessed with는 '~에 사로잡힌'이에요.",
+    "④ supportive of는 '~을 지지하는'이에요."
+   ],
+   "key": [
+    "contingent upon",
+    "dependent on",
+    "어휘"
+   ],
+   "summary": "contingent upon = ~에 달린이에요.",
+   "status": "ok",
+   "steps": [
+    "contingent upon은 '~에 달린, ~을 조건으로 하는'이라는 뜻이에요.",
+    "문맥상 채용 제안이 신원 조회 통과에 달려 있다는 의미예요.",
+    "같은 뜻은 dependent on이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "frivolous와 뜻이 가장 가까운 것을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "frivolous는 깊이 없고 가벼운 것을 뜻해 shallow와 가까워요.",
+   "wrong": [
+    "① complex는 '복잡한'으로 반대에 가까워요.",
+    "② polite는 '공손한'이에요.",
+    "④ inclusive는 '포괄적인'이에요."
+   ],
+   "key": [
+    "frivolous",
+    "shallow",
+    "어휘"
+   ],
+   "summary": "frivolous ≈ shallow예요.",
+   "status": "ok",
+   "steps": [
+    "frivolous는 '경솔한, 하찮은, 진지하지 못한'이라는 뜻이에요.",
+    "설명이 독자에게 너무 가볍게 보이면 다른 대안을 생각한다는 문맥이에요.",
+    "가장 가까운 것은 shallow(얕은, 피상적인)예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "enduring과 뜻이 가장 가까운 것을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "enduring = persistent(지속적인)예요.",
+   "wrong": [
+    "① temporary는 '일시적인'으로 반대 뜻이에요.",
+    "② delicate는 '섬세한, 연약한'이에요.",
+    "④ disgraceful은 '수치스러운'이에요."
+   ],
+   "key": [
+    "enduring",
+    "persistent",
+    "어휘"
+   ],
+   "summary": "enduring = 오래가는이에요.",
+   "status": "ok",
+   "steps": [
+    "enduring은 '오래 지속되는'이라는 뜻이에요.",
+    "포에니 전쟁이 로마인 마음에 오래 남는 인상을 남겼다는 문맥이에요.",
+    "같은 뜻은 persistent예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "밑줄 친 부분 중 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "find(발견하다)의 과거는 found예요. founded는 '설립했다'라 어법·의미상 틀려요.",
+   "wrong": [
+    "② elected는 officials를 꾸미는 과거분사로 옳아요.",
+    "③ hosts는 most of its local hosts로 주어 역할을 해 옳아요.",
+    "④ stay는 to pay their bills and (to) stay ... 구조로 병렬되어 옳아요."
+   ],
+   "key": [
+    "find/found",
+    "founded",
+    "과거형"
+   ],
+   "summary": "발견했다 = found예요.",
+   "status": "ok",
+   "steps": [
+    "①은 문맥상 '보고서가 ~을 발견했다'는 뜻이므로 find의 과거형 found가 와야 해요.",
+    "founded는 found(설립하다)의 과거형이라 뜻이 맞지 않아요.",
+    "② elected officials(선출된 공직자), ③ hosts(주어), ④ to pay ... and (to) stay의 병렬 stay는 문제없어요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "우리말을 영어로 잘못 옮긴 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "④는 '전혀 ~하지 못했다'를 Hardly ... before로 옮겨 의미가 틀려요.",
+   "wrong": [
+    "① Be sure to wake me up early tomorrow morning으로 옳아요.",
+    "② manage to get by(그럭저럭 견디다)로 옳아요.",
+    "③ and vice versa(그 반대도 마찬가지)로 옳아요."
+   ],
+   "key": [
+    "Little did I dream",
+    "도치",
+    "Hardly ... before"
+   ],
+   "summary": "전혀 ~ 못했다 = Little did I dream이에요.",
+   "status": "ok",
+   "steps": [
+    "④의 우리말은 '그가 그렇게 유명한 음악가가 되리라고는 전혀 생각하지 못했다'예요.",
+    "Hardly ... before는 '~하자마자 …했다'는 구문이라 뜻이 달라져요.",
+    "바르게는 Little did I dream that he would become such a famous musician이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'그는 옷을 모두 입은 채 물속으로 곧장 걸어갔다'를 가장 잘 옮긴 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "부대상황 with 구문 with all of his clothes on이 '옷을 입은 채'를 정확히 나타내요.",
+   "wrong": [
+    "① While putting on은 '옷을 입는 동안'이라는 동작이라 뜻이 달라요.",
+    "② On wearing은 '입자마자'라는 뜻이에요.",
+    "③ dressing all of his clothes는 어법상 어색하고 '옷을 입히면서'라는 뜻이 돼요."
+   ],
+   "key": [
+    "with 부대상황",
+    "~한 채로",
+    "영작"
+   ],
+   "summary": "옷을 입은 채 = with his clothes on이에요.",
+   "status": "ok",
+   "steps": [
+    "'~한 채로'는 with + 목적어 + 보어(부사/분사) 구문으로 나타내요.",
+    "with all of his clothes on은 '옷을 모두 입은 채로'라는 상태를 나타내요.",
+    "따라서 ④가 가장 정확해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "밑줄 친 부분 중 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "관계대명사 뒤에는 불완전한 절이 와야 하는데 완전한 절이 왔으므로 which는 in which로 고쳐야 해요.",
+   "wrong": [
+    "② refrain from -ing 구조라 wearing이 옳아요.",
+    "③ while visiting은 접속사가 남은 분사구문으로 옳아요.",
+    "④ ban on은 '~에 대한 금지'로 옳아요."
+   ],
+   "key": [
+    "관계대명사",
+    "in which",
+    "완전한 절"
+   ],
+   "summary": "완전한 절 앞에는 전치사+관계대명사예요.",
+   "status": "ok",
+   "steps": [
+    "①은 an incident 뒤에 완전한 문장(an Emirati tourist was arrested)이 오므로 관계대명사 which가 아니라 in which가 필요해요.",
+    "② refrain from 뒤 동명사 wearing은 옳아요.",
+    "③ while visiting(분사구문), ④ bans on(~에 대한 금지)도 옳아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "Healing Touch에 대한 글의 제목을 고르는 문제예요.",
+   "area": "제목",
+   "why": "글은 에너지 의학이 입증되지 않았지만 인기가 높아진다는 대조를 말해요. 그래서 ②가 제목으로 알맞아요.",
+   "wrong": [
+    "① 아시아 기원은 도입부의 세부 정보일 뿐이에요.",
+    "③ 전통 치료와 현대 의학의 비교는 글의 중심이 아니에요.",
+    "④ 에너지장 조작 방법은 다루지 않아요."
+   ],
+   "key": [
+    "에너지 의학",
+    "unproven",
+    "popular"
+   ],
+   "summary": "인기는 있지만 효과는 입증되지 않았어요.",
+   "status": "ok",
+   "steps": [
+    "Healing Touch는 에너지장을 다루는 에너지 의학의 하나로 소개돼요.",
+    "NIH는 효과가 과학적으로 입증되지 않아 가장 논란이 많다고 봐요.",
+    "그런데도 시장에서 인기를 얻고 있다고 하므로 '인기 있지만 입증되지 않음'이 핵심이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "중학생 자녀를 둔 어머니가 가장 스트레스를 받는다는 연구를 다룬 글의 주제를 고르는 문제예요.",
+   "area": "주제",
+   "why": "글의 핵심은 중학생 자녀를 키우는 것이 가장 힘들다는 연구 결과예요.",
+   "wrong": [
+    "① 영유아 돌봄의 보람은 글의 내용과 반대예요.",
+    "③ 지역 사회 활동 참여는 나오지 않아요.",
+    "④ 스트레스와 사춘기의 관계를 직접 다루지는 않아요."
+   ],
+   "key": [
+    "middle school",
+    "stressed",
+    "parenting"
+   ],
+   "summary": "중학생 자녀 양육이 가장 힘들어요.",
+   "status": "ok",
+   "steps": [
+    "육아가 아기 때보다 중학교 시기에 더 힘들어진다는 말로 시작해요.",
+    "연구 결과 12~14세 자녀를 둔 어머니가 가장 스트레스를 받고 우울했다고 해요.",
+    "따라서 주제는 중학생 자녀 양육의 어려움이에요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "어법상 틀린 문장을 고르는 문제예요.",
+   "area": "어법",
+   "why": "locate는 자동사로 '위치하다'라는 뜻으로 쓰지 않아 ③이 틀렸어요.",
+   "wrong": [
+    "① Because of + 명사구 구조로 옳아요.",
+    "② be 80 miles wide in circumference, stands ... tall로 옳아요.",
+    "④ help (to) avoid 구조로 옳아요."
+   ],
+   "key": [
+    "be located",
+    "수동태",
+    "타동사"
+   ],
+   "summary": "위치하다 = be located예요.",
+   "status": "ok",
+   "steps": [
+    "locate는 '~을 위치시키다'라는 타동사라 '위치해 있다'는 수동태 be located로 써요.",
+    "③ The volcano locates ...는 is located로 고쳐야 해요.",
+    "나머지 문장은 문법적으로 문제없어요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "동양과 서양의 차이를 다룬 글의 빈칸 (A), (B)에 알맞은 말을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "(A)는 공격적·비타협적인 서양인 성격, (B)는 우월감을 버리는 변화를 나타내요.",
+   "wrong": [
+    "① cooperative는 (A) 문맥과 반대이고 maintaining은 (B) 문맥과 반대예요.",
+    "② cooperative가 (A)에 맞지 않아요.",
+    "③ sustaining은 우월감을 유지한다는 뜻이라 '대등하게 만난다'와 모순이에요."
+   ],
+   "key": [
+    "uncompromising",
+    "shedding",
+    "동서양 차이"
+   ],
+   "summary": "비타협적인 서양이 우월감을 버리는 중이에요.",
+   "status": "ok",
+   "steps": [
+    "(A) 앞에서 서양인은 다투기 좋아하고 남의 의견을 참지 못한다고 하므로 '타협하지 않는(uncompromising)'이 알맞아요.",
+    "(B) 뒤에 '동양을 대등하게 만난다'고 하므로 우월감을 '버리고(shedding)'가 와야 해요.",
+    "두 조건을 함께 만족하는 것은 ④예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "시각 장애 학생에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "글은 법적 시각 장애인이 큰 글씨 책 등 교재 변형으로 배운다고 했지 교정 렌즈 이야기는 아니에요.",
+   "wrong": [
+    "① 대부분 교정 가능하므로 모든 시력 문제가 장애는 아니라는 내용과 일치해요.",
+    "② 교재를 변형해 가르칠 수 있다는 내용과 일치해요.",
+    "③ 교사가 시력 문제 징후를 알아야 한다는 내용과 일치해요."
+   ],
+   "key": [
+    "legally blind",
+    "corrective lenses",
+    "내용 일치"
+   ],
+   "summary": "교정 렌즈로 고쳐지면 장애로 보지 않아요.",
+   "status": "ok",
+   "steps": [
+    "대부분의 시력 문제는 안경 등으로 교정되며, 교정이 안 될 때만 장애로 봐요.",
+    "법적 시각 장애 학생 80% 이상이 큰 글씨나 보통 글씨 책을 읽을 수 있다고 해요.",
+    "④는 '교정 렌즈 도움으로' 참여한다고 했는데, 교정 렌즈로 교정되면 장애가 아니므로 글과 맞지 않아요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "주어진 글 다음에 이어질 글의 순서를 고르는 문제예요.",
+   "area": "글의 순서",
+   "why": "However로 반전하는 (A), 기업의 광고 투자 (B), 대조하는 Yet의 (C) 순서가 자연스러워요.",
+   "wrong": [
+    "② (B)의 They가 가리킬 대상(기업)이 앞에 없어요.",
+    "③ (C)의 Yet they가 앞 내용 없이 시작돼 어색해요.",
+    "④ (C)가 먼저 오면 대조 대상이 없어요."
+   ],
+   "key": [
+    "However",
+    "대명사 They",
+    "Yet"
+   ],
+   "summary": "A → B → C 순서예요.",
+   "status": "ok",
+   "steps": [
+    "주어진 글은 '노동자를 착취하는 기업을 돕는다면 놀랄 것'이라는 내용이에요.",
+    "(A) However로 '사실 그러고 있을 수 있다'며 다국적 기업의 외주 생산을 말해요.",
+    "(B) They(기업)가 광고에 큰돈을 쓰고, (C) Yet 생산지·노동 조건 공개에는 훨씬 적게 쓴다고 이어져요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'이것들(These)은 Edith가 화학적 변화를 이해하는 데 귀중했다'는 문장이 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "These = clay and glaze tests이므로 그 문장 바로 뒤인 ④에 들어가요.",
+   "wrong": [
+    "① 앞은 가마 운반 이야기라 These가 가리킬 실험이 없어요.",
+    "② 앞도 가마를 지하로 옮기는 내용이에요.",
+    "③ 앞은 두 번째 가마 설치라 실험이 아직 나오지 않았어요."
+   ],
+   "key": [
+    "These",
+    "clay and glaze tests",
+    "문장 삽입"
+   ],
+   "summary": "These는 점토·유약 실험이에요.",
+   "status": "ok",
+   "steps": [
+    "These가 가리킬 복수 대상이 앞에 있어야 해요.",
+    "③ 뒤 문장 '다양한 점토와 유약 실험(clay and glaze tests)을 했다'가 These의 대상이에요.",
+    "④ 뒤 In the process(그 과정에서) 점토 종류가 미적 품질에 영향을 준다는 걸 알았다는 내용이 이어져 자연스러워요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "전문가 의견이 넘쳐나 서로 반대되는 주장이 공존하는 상황을 설명한 글의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "지식이 많아질수록 오히려 판단이 흐려졌다는 역설이므로 less clarity가 맞아요.",
+   "wrong": [
+    "① less ambiguity는 모호함이 줄었다는 뜻이라 반대예요.",
+    "③ more simplicity는 더 단순해졌다는 뜻이라 반대예요.",
+    "④ more intelligibility는 더 이해하기 쉬워졌다는 뜻이라 반대예요."
+   ],
+   "key": [
+    "paradoxically",
+    "anarchy of expertise",
+    "clarity"
+   ],
+   "summary": "전문 지식 증가가 오히려 명확성을 낮췄어요.",
+   "status": "ok",
+   "steps": [
+    "전문가 의견 확산이 '전문성의 무질서'를 불렀다고 해요.",
+    "같은 문제에 정반대 결과가 늘 나와 무엇이 맞는지 알기 어려워진다는 흐름이에요.",
+    "paradoxically(역설적으로) 더 많은 지식이 '덜 명확함'으로 이어졌다는 ②가 알맞아요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "미국인의 평등 의식과 대화 태도에 관한 글에서 흐름에 맞지 않는 문장을 고르는 문제예요.",
+   "area": "무관한 문장",
+   "why": "②만 언어 사용 예절을 이야기해 평등하고 당당한 태도라는 흐름에서 벗어나요.",
+   "wrong": [
+    "① 지나치게 겸손하면 미국 친구가 불편해한다는 내용으로 흐름에 맞아요.",
+    "③ 가끔 선의의 거짓말이 필요하지만 대부분은 진짜 의견을 말해도 된다는 흐름에 맞아요.",
+    "④ 질문해도 되지만 나이·몸무게·수입은 피하라는 다음 내용과 이어져요."
+   ],
+   "key": [
+    "polite but assertive",
+    "무관한 문장",
+    "평등"
+   ],
+   "summary": "모국어 대화 예절은 흐름과 무관해요.",
+   "status": "ok",
+   "steps": [
+    "글은 지나치게 겸손하지도 거만하지도 않은 '공손하지만 당당한 태도'를 권해요.",
+    "②는 미국 친구 앞에서 모국어로 대화하는 것이 무례하다는 내용으로, 지위·당당함과 관계없어요.",
+    "②를 빼면 '그러니 지위와 관계없이 눈을 보고 진심을 말하라'로 자연스럽게 이어져요."
+   ]
+  }
+ ]
+}
