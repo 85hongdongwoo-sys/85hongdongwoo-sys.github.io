@@ -1,0 +1,638 @@
+{
+ "exam": "gumjeong-jung",
+ "year": "2024",
+ "subj": "eng",
+ "name": "2024년 중졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문장 속 밑줄 친 delicious의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "delicious는 '맛있는'이라는 뜻이에요.",
+   "wrong": [
+    "① 쉬운은 easy예요.",
+    "② 가능한은 possible이에요.",
+    "④ 흥미로운은 interesting이에요."
+   ],
+   "key": [
+    "delicious",
+    "형용사",
+    "맛있는"
+   ],
+   "summary": "delicious = 맛있는.",
+   "status": "ok",
+   "steps": [
+    "문장은 '모두가 아이스크림이 ~하다고 생각한다'예요.",
+    "delicious는 음식 맛을 표현하는 형용사예요.",
+    "뜻은 '맛있는'이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "두 단어의 의미 관계가 나머지와 다른 것을 고르는 문제예요.",
+   "area": "어휘 관계",
+   "why": "나머지는 반의어인데 tall-high만 유의어예요.",
+   "wrong": [
+    "① big(큰)-small(작은)은 반의어예요.",
+    "② dry(마른)-wet(젖은)은 반의어예요.",
+    "③ old(나이 든)-young(젊은)은 반의어예요."
+   ],
+   "key": [
+    "반의어",
+    "유의어",
+    "tall"
+   ],
+   "summary": "tall-high만 비슷한 말.",
+   "status": "ok",
+   "steps": [
+    "big-small, dry-wet, old-young은 모두 서로 반대말이에요.",
+    "tall-high는 둘 다 '높은/키가 큰'으로 비슷한 말이에요.",
+    "따라서 관계가 다른 것은 ④예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "A lot of students ___ standing in line의 빈칸에 알맞은 be동사를 고르는 문제예요.",
+   "area": "문법-be동사",
+   "why": "복수 주어이므로 were가 알맞아요.",
+   "wrong": [
+    "① am은 I에만 써요.",
+    "② is는 단수 주어에 써요.",
+    "③ was는 단수 주어의 과거형이에요."
+   ],
+   "key": [
+    "복수 주어",
+    "were",
+    "과거진행"
+   ],
+   "summary": "복수 주어 + were.",
+   "status": "ok",
+   "steps": [
+    "주어 A lot of students는 복수예요.",
+    "복수 주어에 쓰는 be동사는 are 또는 were예요.",
+    "선택지 중 복수형은 were뿐이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "기차역까지 '얼마나 오래' 걸리는지 묻는 의문문을 완성하는 문제예요.",
+   "area": "문법-의문사",
+   "why": "소요 시간을 묻는 표현은 How long이에요.",
+   "wrong": [
+    "② How many는 개수를 물어요.",
+    "③ How often은 빈도를 물어요.",
+    "④ How tall은 키·높이를 물어요."
+   ],
+   "key": [
+    "How long",
+    "take",
+    "소요 시간"
+   ],
+   "summary": "걸리는 시간 = How long.",
+   "status": "ok",
+   "steps": [
+    "'does it take to go'는 시간이 걸린다는 표현이에요.",
+    "걸리는 시간을 물을 때는 How long을 써요.",
+    "How long does it take ~? = ~하는 데 얼마나 걸리나요?"
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "B가 '일곱 시에 일어난다'고 답했으므로 알맞은 의문사를 고르는 문제예요.",
+   "area": "대화-의문사",
+   "why": "때를 물었으므로 When이 알맞아요.",
+   "wrong": [
+    "① How는 방법·상태를 물어요.",
+    "② What은 무엇을 물어요(What time이면 가능).",
+    "④ Which는 선택을 물어요."
+   ],
+   "key": [
+    "When",
+    "get up",
+    "의문사"
+   ],
+   "summary": "시간 대답 → When.",
+   "status": "ok",
+   "steps": [
+    "B는 at seven이라고 시각으로 답했어요.",
+    "시간(때)을 묻는 의문사는 When이에요.",
+    "When do you usually get up? = 보통 언제 일어나니?"
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Can you ride a bike?에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화-응답",
+   "why": "조동사 can과 주어 I를 맞춘 대답은 Yes, I can이에요.",
+   "wrong": [
+    "② don't는 Do로 물었을 때 쓰는 대답이에요.",
+    "③ 주어가 I가 되어야 해요.",
+    "④ I'm not은 be동사 질문에 대한 대답이에요."
+   ],
+   "key": [
+    "Can",
+    "Yes, I can",
+    "조동사"
+   ],
+   "summary": "Can 질문 → can 대답.",
+   "status": "ok",
+   "steps": [
+    "Can you ~?로 물으면 can으로 대답해요.",
+    "주어 you로 물으면 I로 답해요.",
+    "따라서 Yes, I can.이 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'자유 시간(free time)'과 '공짜로(for free)'에 공통으로 들어갈 단어를 고르는 문제예요.",
+   "area": "어휘-다의어",
+   "why": "free는 '한가한'과 '무료의' 뜻을 모두 가져요.",
+   "wrong": [
+    "① busy time은 어울려도 for busy는 쓰지 않아요.",
+    "② close는 두 문장에 모두 맞지 않아요.",
+    "④ hard는 두 문장에 모두 맞지 않아요."
+   ],
+   "key": [
+    "free",
+    "free time",
+    "for free"
+   ],
+   "summary": "free = 한가한/공짜인.",
+   "status": "ok",
+   "steps": [
+    "첫 문장: 여가 시간에 피아노를 친다 → free time.",
+    "둘째 문장: 이 사탕을 공짜로 가져도 된다 → for free.",
+    "두 빈칸 모두 free가 들어가요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "표에서 Tom이 주말에 할 일을 찾는 문제예요.",
+   "area": "표 읽기",
+   "why": "Tom은 빨래(do the laundry)를 해요.",
+   "wrong": [
+    "① 식물 물 주기는 Father가 할 일이에요.",
+    "② Mother는 창문 닦기(clean the windows)로, 창문 닫기가 아니에요.",
+    "④ 쿠키 굽기는 Emma가 할 일이에요."
+   ],
+   "key": [
+    "do the laundry",
+    "Tom",
+    "빨래"
+   ],
+   "summary": "Tom = 빨래하기.",
+   "status": "ok",
+   "steps": [
+    "표의 Tom 칸을 찾아요.",
+    "Tom 칸에는 do the laundry라고 적혀 있어요.",
+    "do the laundry는 '빨래하기'예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "그림 속 소녀가 무엇을 하는지 고르는 문제예요.",
+   "area": "그림 묘사",
+   "why": "이젤에 그림을 그리고 있으므로 drawing a picture예요.",
+   "wrong": [
+    "① 책을 읽고 있지 않아요.",
+    "③ 음악을 듣고 있지 않아요.",
+    "④ 농구를 하고 있지 않아요."
+   ],
+   "key": [
+    "drawing",
+    "이젤",
+    "현재진행형"
+   ],
+   "summary": "이젤 앞 = 그림 그리기.",
+   "status": "ok",
+   "steps": [
+    "그림에서 소녀가 이젤 앞에서 붓을 들고 있어요.",
+    "그림을 그리는 중이에요.",
+    "현재진행형 She is drawing a picture가 알맞아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대화 후 두 사람이 함께 갈 장소를 고르는 문제예요.",
+   "area": "대화-장소",
+   "why": "의사를 만나러 가므로 병원이에요.",
+   "wrong": [
+    "② 서점은 책을 사는 곳이에요.",
+    "③ 문구점은 언급되지 않아요.",
+    "④ 우체국은 언급되지 않아요."
+   ],
+   "key": [
+    "see a doctor",
+    "leg",
+    "병원"
+   ],
+   "summary": "see a doctor → 병원.",
+   "status": "ok",
+   "steps": [
+    "A가 다리가 아파 걷기 힘들다고 해요.",
+    "B가 의사에게 가 보라고(see a doctor) 권해요.",
+    "A가 지금 같이 가 달라 하고 B가 Sure라고 해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "비가 온다는 말 뒤 A가 'No, I don't. I have to buy one.'이라 답한 질문을 고르는 문제예요.",
+   "area": "대화-빈칸",
+   "why": "Do you have an umbrella?에 'No, I don't. 하나 사야 해'가 자연스러워요.",
+   "wrong": [
+    "① 시간을 묻는 질문엔 No, I don't로 답하지 않아요.",
+    "② 안부 질문에 맞지 않아요.",
+    "③ 어디서 샀는지 묻는 질문에 No로 답할 수 없어요."
+   ],
+   "key": [
+    "umbrella",
+    "Do you",
+    "raining"
+   ],
+   "summary": "비 → 우산 있니?",
+   "status": "ok",
+   "steps": [
+    "B는 비가 온다고 말한 뒤 질문을 해요.",
+    "A의 대답 No, I don't는 Do you ~? 질문에 대한 답이에요.",
+    "one은 우산을 가리키므로 '우산 있니?'가 알맞아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대화의 주제를 고르는 문제예요.",
+   "area": "대화-주제",
+   "why": "회의 시간(meeting time)을 바꾸는 이야기예요.",
+   "wrong": [
+    "② 장소는 언급되지 않아요.",
+    "③ 회의 주제는 언급되지 않아요.",
+    "④ 참가자는 언급되지 않아요."
+   ],
+   "key": [
+    "meeting time",
+    "change",
+    "10 a.m."
+   ],
+   "summary": "회의 시간 변경.",
+   "status": "ok",
+   "steps": [
+    "A가 회의 시간이 너무 이르니 바꾸자고 해요.",
+    "B가 오전 10시는 어떠냐고 제안해요.",
+    "A가 훨씬 낫다고 동의해요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "World Food Festival 홍보문에서 알 수 없는 것을 고르는 문제예요.",
+   "area": "실용문",
+   "why": "참가비는 홍보문에 나오지 않아요.",
+   "wrong": [
+    "① 날짜는 April 13th-14th로 나와요.",
+    "② 시간은 11 a.m.-4 p.m.으로 나와요.",
+    "③ 장소는 Seaside Park로 나와요."
+   ],
+   "key": [
+    "World Food Festival",
+    "Date",
+    "Place"
+   ],
+   "summary": "참가비만 없어요.",
+   "status": "ok",
+   "steps": [
+    "Date: 4월 13~14일 → 날짜가 있어요.",
+    "Time: 오전 11시~오후 4시, Place: Seaside Park가 있어요.",
+    "참가비(입장료) 정보는 없어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "방송의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "점심 메뉴 변경을 알리는 방송이에요.",
+   "wrong": [
+    "① 기부금 이야기가 없어요.",
+    "② 학교 규칙 이야기가 없어요.",
+    "③ 새 요리사 소개가 없어요."
+   ],
+   "key": [
+    "lunch menu",
+    "instead",
+    "change"
+   ],
+   "summary": "점심 메뉴 변경 공지.",
+   "status": "ok",
+   "steps": [
+    "내일 점심 메뉴에 대해 알려 줄 것이 있다고 해요.",
+    "원래 메뉴의 오렌지 주스 대신 우유를 준다고 해요.",
+    "변경에 대해 사과해요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "B가 수영장에 가지 못하는 이유를 찾는 문제예요.",
+   "area": "대화-이유",
+   "why": "가족 여행 때문에 못 가요.",
+   "wrong": [
+    "① 수학 시험은 언급되지 않아요.",
+    "③ 치과 예약은 언급되지 않아요.",
+    "④ 축구 경기는 언급되지 않아요."
+   ],
+   "key": [
+    "trip",
+    "family",
+    "weekend"
+   ],
+   "summary": "가족 여행 때문.",
+   "status": "ok",
+   "steps": [
+    "A가 이번 토요일 수영장에 같이 가자고 해요.",
+    "B는 이번 주말에 가족과 여행을 간다고 해요(taking a trip with my family).",
+    "그래서 갈 수 없어요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "모아이에 대한 설명과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "대부분은 4미터이고 20미터는 가장 큰 것이므로 ③이 틀려요.",
+   "wrong": [
+    "① Easter Island에 있다고 나와요.",
+    "② human-shaped stones라고 나와요.",
+    "④ mainly face towards the village라고 나와요."
+   ],
+   "key": [
+    "Moai",
+    "four meters",
+    "Easter Island"
+   ],
+   "summary": "대부분 4m, 최대 20m.",
+   "status": "ok",
+   "steps": [
+    "모아이는 이스터섬에 있는 사람 모양의 돌이에요.",
+    "대부분 약 4미터이고, 가장 큰 것이 약 20미터예요.",
+    "주로 마을 쪽을 향해 있어요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "City Flea Market에 대해 언급되지 않은 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "주차 정보는 나오지 않아요.",
+   "wrong": [
+    "① every Saturday로 요일이 나와요.",
+    "② in front of the History Museum으로 장소가 나와요.",
+    "④ clothes, shoes, books, toys로 품목이 나와요."
+   ],
+   "key": [
+    "Flea Market",
+    "Saturday",
+    "low prices"
+   ],
+   "summary": "주차 정보만 없어요.",
+   "status": "ok",
+   "steps": [
+    "매주 토요일 연다고 해요(요일).",
+    "역사박물관 앞에 있다고 해요(장소).",
+    "옷·신발·책·장난감을 판다고 해요(품목)."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Jimin이 제안한 것을 찾는 문제예요.",
+   "area": "세부 내용",
+   "why": "친구들과 함께 공부하기를 제안했어요.",
+   "wrong": [
+    "② 조용한 장소는 언급되지 않아요.",
+    "③ 계획 세우기는 언급되지 않아요.",
+    "④ 선생님께 질문은 언급되지 않아요."
+   ],
+   "key": [
+    "study group",
+    "suggested",
+    "friends"
+   ],
+   "summary": "스터디 그룹 = 친구와 공부.",
+   "status": "ok",
+   "steps": [
+    "글쓴이는 시험 성적이 나쁜 것이 고민이에요.",
+    "Jimin은 스터디 그룹 만들기를 제안했어요(suggested making a study group).",
+    "친구들과 공부하면 도움이 된다고 했어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "그래프에서 40% 넘는 학생이 관심 있는 것을 고르는 문제예요.",
+   "area": "도표",
+   "why": "45%인 운동하기가 알맞아요.",
+   "wrong": [
+    "② 컴퓨터 게임은 25%예요.",
+    "③ 음악 듣기는 15%예요.",
+    "④ 독서는 10%예요."
+   ],
+   "key": [
+    "forty percent",
+    "graph",
+    "playing sports"
+   ],
+   "summary": "40% 초과 = 운동 45%.",
+   "status": "ok",
+   "steps": [
+    "More than forty percent는 40%보다 많다는 뜻이에요.",
+    "그래프에서 40%를 넘는 항목은 Playing sports(45%)뿐이에요.",
+    "나머지는 25%, 15%, 10%예요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "산에 간 경험을 다룬 글에서 흐름에 맞지 않는 문장을 고르는 문제예요.",
+   "area": "무관한 문장",
+   "why": "새 차 이야기는 흐름과 무관해요.",
+   "wrong": [
+    "① 케이블카로 중턱까지 간 내용은 흐름에 맞아요.",
+    "③ 정상까지 걸어간 내용은 흐름에 맞아요.",
+    "④ 정상에서 단풍을 본 내용은 흐름에 맞아요."
+   ],
+   "key": [
+    "cable car",
+    "autumn leaves",
+    "흐름"
+   ],
+   "summary": "새 차 문장이 무관.",
+   "status": "ok",
+   "steps": [
+    "글은 케이블카를 타고 산 중턱에 가서 정상까지 걸어 단풍을 본 이야기예요.",
+    "②'아빠가 새 차를 샀다'는 산행과 관련이 없어요.",
+    "나머지 문장은 산행 순서에 맞아요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "밑줄 친 It이 가리키는 것을 찾는 문제예요.",
+   "area": "지칭 추론",
+   "why": "It은 Walking(걷기)을 가리켜요.",
+   "wrong": [
+    "① Equipment는 필요 없다고 말한 대상이에요.",
+    "② Life는 걷기의 결과예요.",
+    "③ Stress는 글에 나오지 않아요."
+   ],
+   "key": [
+    "It",
+    "Walking",
+    "health benefits"
+   ],
+   "summary": "It = 걷기.",
+   "status": "ok",
+   "steps": [
+    "앞 문장에서 Walking이 건강에 좋은 점을 준다고 했어요.",
+    "It may help prevent certain diseases의 It은 그 걷기를 받아요.",
+    "뒤 문장도 걷기가 특별한 장비가 필요 없다는 내용이에요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "도서관 규칙에 언급되지 않은 것을 고르는 문제예요.",
+   "area": "실용문",
+   "why": "책에 낙서하지 않기는 규칙에 없어요.",
+   "wrong": [
+    "① 제시간 반납은 있어요.",
+    "② 시끄럽게 하지 않기는 있어요.",
+    "③ 음식 먹지 않기는 있어요."
+   ],
+   "key": [
+    "Library Rules",
+    "return",
+    "noise"
+   ],
+   "summary": "낙서 금지는 없어요.",
+   "status": "ok",
+   "steps": [
+    "Return books on time = 제시간 반납.",
+    "Do not make loud noises = 시끄럽게 하지 않기.",
+    "Do not eat any food = 음식 먹지 않기."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "글의 주제를 고르는 문제예요.",
+   "area": "글의 주제",
+   "why": "화재 발생 시 대처 방법을 설명하는 글이에요.",
+   "wrong": [
+    "① 식생활 이야기가 없어요.",
+    "② 지진 이야기가 없어요.",
+    "④ 전자 제품 이야기가 없어요."
+   ],
+   "key": [
+    "fire",
+    "stairs",
+    "119"
+   ],
+   "summary": "화재 시 행동 요령.",
+   "status": "ok",
+   "steps": [
+    "불이 났을 때 무엇을 해야 하는지 묻으며 시작해요.",
+    "'불이야' 외치기, 젖은 수건으로 얼굴 가리기, 낮은 자세, 계단 이용, 119 신고를 말해요.",
+    "모두 화재 시 행동 요령이에요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "John Brown이 글을 쓴 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "고장 난 신호등 문제를 신고하려는 글이에요.",
+   "wrong": [
+    "① 사과하는 내용이 없어요.",
+    "③ 축하하는 내용이 없어요.",
+    "④ 홍보하는 내용이 없어요."
+   ],
+   "key": [
+    "report",
+    "traffic lights",
+    "broken"
+   ],
+   "summary": "report = 신고.",
+   "status": "ok",
+   "steps": [
+    "I'd like to report a problem on Main Street라고 해요.",
+    "신호등이 고장 나 사고가 날까 걱정이라 해요.",
+    "빨리 와서 점검해 달라고 요청해요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "요가 글 바로 뒤에 이어질 내용을 고르는 문제예요.",
+   "area": "이어질 내용",
+   "why": "마지막 문장에서 다양한 요가 유형을 살펴보자고 했으므로 그 내용이 이어져요.",
+   "wrong": [
+    "① 좋은 점은 이미 앞에서 말했어요.",
+    "③ 시작된 나라는 언급이 없어요.",
+    "④ 주의할 점은 예고되지 않았어요."
+   ],
+   "key": [
+    "types of yoga",
+    "Let's take a look",
+    "이어질 내용"
+   ],
+   "summary": "마지막 문장 → 요가 유형.",
+   "status": "ok",
+   "steps": [
+    "요가의 장점을 먼저 말해요.",
+    "There are a lot of types of yoga라고 해요.",
+    "마지막에 Let's take a look at the various types of yoga라고 해요."
+   ]
+  }
+ ]
+}
