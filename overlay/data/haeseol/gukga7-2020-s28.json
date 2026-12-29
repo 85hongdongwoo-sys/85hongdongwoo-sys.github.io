@@ -1,0 +1,501 @@
+{
+ "exam": "gukga7",
+ "year": "2020",
+ "subj": "s28",
+ "name": "2020 국가직 7급 불어",
+ "sname": "불어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 19,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "마지막 자음이 발음되는 단어를 고르는 문제예요.",
+   "area": "발음",
+   "why": "échec[eʃɛk]는 마지막 자음 c가 발음되므로 정답이에요.",
+   "wrong": [
+    "① coup[ku]: 끝의 p가 발음되지 않아요.",
+    "② outil[uti]: l로 끝나지만 예외적으로 발음되지 않아요.",
+    "③ repas[rəpa]: 끝의 s가 발음되지 않아요."
+   ],
+   "key": [
+    "묵음",
+    "끝 자음",
+    "échec"
+   ],
+   "summary": "échec는 끝 자음 c를 발음해요.",
+   "status": "ok",
+   "steps": [
+    "coup의 p, outil의 l, repas의 s는 모두 끝에서 소리 나지 않는 묵음이에요.",
+    "échec는 끝의 c를 [k]로 발음해요(에셰크).",
+    "끝 자음 c, r, f, l은 대체로 발음된다는 규칙(CaReFuL)도 참고하되 예외(outil)를 기억해요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "B가 '지하철을 탄다'고 답했으니 교통수단(방법)을 묻는 의문사를 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "방법을 묻는 Comment가 '지하철을 탄다'는 대답과 맞아요.",
+   "wrong": [
+    "① Quand: 시간을 묻는 말이라 대답과 맞지 않아요.",
+    "② Pourquoi: 이유를 묻는 말이에요.",
+    "④ Avec qui: 누구와 가는지 묻는 말이에요."
+   ],
+   "key": [
+    "comment",
+    "의문사",
+    "prendre le métro"
+   ],
+   "summary": "수단을 물을 땐 Comment.",
+   "status": "ok",
+   "steps": [
+    "B의 대답 Je prends le métro는 '어떻게' 가는지에 대한 답이에요.",
+    "방법·수단을 묻는 의문사는 comment예요.",
+    "Comment est-ce que tu vas au bureau? = 사무실에 어떻게 가니?"
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "관용 표현 donner un coup de main의 뜻을 묻는 문제예요.",
+   "area": "관용 표현",
+   "why": "coup de main은 '도움'이므로 elle m'a aidé가 같은 뜻이에요.",
+   "wrong": [
+    "② elle m'a frappé: '때렸다'로 글자 그대로의 coup를 잘못 해석한 것이에요.",
+    "③ elle m'a félicité: '축하했다'는 뜻이에요.",
+    "④ elle m'a serré la main: '악수했다'는 뜻이에요."
+   ],
+   "key": [
+    "coup de main",
+    "aider",
+    "관용구"
+   ],
+   "summary": "donner un coup de main = 도와주다.",
+   "status": "ok",
+   "steps": [
+    "donner un coup de main (à qn)은 '~를 도와주다'라는 관용 표현이에요.",
+    "boucler ce dossier는 '이 서류(일)를 마무리하다'예요.",
+    "따라서 '소피가 나를 도와주었다'는 뜻이 돼요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "헤어질 때 쓰는 표현이 아닌 것을 고르는 문제예요.",
+   "area": "의사소통 표현",
+   "why": "soyez la bienvenue는 환영 인사라 작별 표현으로 쓸 수 없어요.",
+   "wrong": [
+    "① bon, je vous laisse: '그럼 이만 가 볼게요'라는 작별 표현이에요.",
+    "③ je dois vous quitter: '이제 가 봐야 해요'라는 작별 표현이에요.",
+    "④ cela m'a fait plaisir de vous rencontrer: '만나서 반가웠어요'라는 작별 인사예요."
+   ],
+   "key": [
+    "작별 표현",
+    "se quitter",
+    "bienvenue"
+   ],
+   "summary": "환영 인사는 작별 표현이 아니에요.",
+   "status": "ok",
+   "steps": [
+    "빈칸에는 se quitter(헤어지다) 전에 쓰는 작별 표현이 들어가야 해요.",
+    "bon, je vous laisse / je dois vous quitter / cela m'a fait plaisir de vous rencontrer는 모두 자리를 뜰 때 쓰는 말이에요.",
+    "soyez la bienvenue는 '환영합니다'로 맞이할 때 쓰는 말이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "대명동사와 신체 부위 표현의 문법을 묻는 문제예요.",
+   "area": "대명동사",
+   "why": "Je me lave les mains가 대명동사+정관사로 바른 문장이에요.",
+   "wrong": [
+    "① Je lui lave ses mains: 자기 손을 씻는 뜻이 되지 않고 소유형용사 사용도 어색해요.",
+    "③ Je me lave mes mains: 대명동사와 소유형용사를 겹쳐 써서 틀려요.",
+    "④ Je m'ai lavé: 대명동사의 복합과거는 avoir가 아니라 être(je me suis lavé)를 써요."
+   ],
+   "key": [
+    "se laver",
+    "정관사",
+    "être 조동사"
+   ],
+   "summary": "신체 부위는 대명동사+정관사.",
+   "status": "ok",
+   "steps": [
+    "신체 부위를 씻을 때는 대명동사 se laver와 정관사(les mains)를 써요.",
+    "대명동사가 있으면 소유형용사(mes)를 함께 쓰지 않아요.",
+    "복합과거는 être를 써서 Je me suis lavé les mains가 돼요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "빈칸에 들어갈 avoir의 활용형이 다른 하나를 고르는 문제예요.",
+   "area": "접속법·조건법",
+   "why": "④는 가정문 주절이라 조건법 aurait, 나머지는 접속법 ait이에요.",
+   "wrong": [
+    "① Il faut qu'elle ait: 필요 표현 뒤 접속법 ait이에요.",
+    "② Vous voudriez qu'elle ait raison: 바람 표현 뒤 접속법 ait이에요.",
+    "③ Bien qu'elle ait peur: 양보 접속사 뒤 접속법 ait이에요."
+   ],
+   "key": [
+    "접속법",
+    "조건법",
+    "si 가정문"
+   ],
+   "summary": "si+반과거 → 주절 조건법.",
+   "status": "ok",
+   "steps": [
+    "Il faut que, vouloir que, bien que 뒤에는 접속법이 와서 qu'elle ait가 돼요.",
+    "Si+반과거(était)의 가정문 주절에는 조건법 현재가 와서 elle aurait가 돼요.",
+    "따라서 ④만 aurait이고 나머지는 ait예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "prendre ses jambes à son cou의 뜻을 묻는 문제예요.",
+   "area": "관용 표현",
+   "why": "관용구의 뜻이 '도망치다'이므로 a pris la fuite가 같아요.",
+   "wrong": [
+    "② 즉시 체포되었다는 뜻으로 반대 상황이에요.",
+    "③ 다리와 목을 다쳤다는 글자 그대로의 오해예요.",
+    "④ 경찰의 다리를 밟고 걸었다는 뜻으로 관계없어요."
+   ],
+   "key": [
+    "prendre ses jambes à son cou",
+    "fuite",
+    "관용구"
+   ],
+   "summary": "도망치다 = prendre la fuite.",
+   "status": "ok",
+   "steps": [
+    "prendre ses jambes à son cou는 '걸음아 날 살려라 도망치다'라는 관용 표현이에요.",
+    "죄수(un détenu)가 경찰을 밀치고 도망친 상황이에요.",
+    "prendre la fuite(도주하다)와 같은 뜻이에요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "빈칸에 들어갈 말이 다른 하나를 고르는 문제예요.",
+   "area": "전치사·대명사",
+   "why": "①만 du, 나머지는 모두 en이에요.",
+   "wrong": [
+    "② en Angleterre: 여성 국가 앞 en이에요.",
+    "③ j'en bois: du café를 받는 중성대명사 en이에요.",
+    "④ en cinquante minutes: 소요 시간을 나타내는 en이에요."
+   ],
+   "key": [
+    "국가명 전치사",
+    "중성대명사 en",
+    "du"
+   ],
+   "summary": "①만 du, 나머지는 en.",
+   "status": "ok",
+   "steps": [
+    "남성 국가명 앞 '~에서'는 du: Je viens du Mexique.",
+    "여성 국가명 앞 '~에서/에'는 en: en Angleterre.",
+    "중성대명사 en: j'en bois / 소요 시간 en cinquante minutes."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "앞에 나온 두 사람을 가리키는 지시대명사를 고르는 문제예요.",
+   "area": "지시대명사",
+   "why": "Celle-ci(누이)와 celui-là(장)가 성과 언급 순서 모두 맞아요.",
+   "wrong": [
+    "① Celui-là / celle-ci: 주어가 남성 celui-là인데 형용사가 여성형 grande라 맞지 않아요.",
+    "② Celle-là / celui-ci: 먼저 언급된 것은 Jean(남성)이라 celle-là가 될 수 없어요.",
+    "③ Celui-ci / celle-là: 주어가 남성 celui-ci인데 grande(여성형)와 맞지 않고, 나중 언급은 sa sœur예요."
+   ],
+   "key": [
+    "celui-ci",
+    "celle-là",
+    "언급 순서"
+   ],
+   "summary": "-ci는 나중 것, -là는 먼저 것.",
+   "status": "ok",
+   "steps": [
+    "-ci는 가까운 것(나중에 언급된 것), -là는 먼 것(먼저 언급된 것)을 가리켜요.",
+    "나중에 나온 sa sœur(여성)는 celle-ci, 먼저 나온 Jean(남성)은 celui-là예요.",
+    "형용사가 여성형 grande이므로 주어도 여성 지시대명사여야 해요.",
+    "'누이가 장보다 키가 크다'가 돼요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "단체 여행 안내문의 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "가방 안쪽에도 이름표를 붙여 달라는 부분과 일치해요.",
+   "wrong": [
+    "② 세관 통과 후 인솔자가 걷어 보관하므로 항상 지니는 것이 아니에요.",
+    "③ 게임기 없이 못 지내는 아이에게는 허락한다고 했어요.",
+    "④ 세관 통과 때는 아이들이 직접 지니고 있어야 해요."
+   ],
+   "key": [
+    "papiers d'identité",
+    "étiquette",
+    "douane"
+   ],
+   "summary": "가방 안쪽에도 이름표를 붙여요.",
+   "status": "ok",
+   "steps": [
+    "아이들은 세관 통과 때 신분증을 직접 지니고, 이후 인솔자(animateur)가 걷어 체류 동안 보관해요.",
+    "가방에는 아이 이름표를 붙이고, 가방 안쪽에도 하나 붙여 달라고 해요(d'en coller une également à l'intérieur).",
+    "전자 게임기는 권하지 않지만 못 놓는 아이에게는 허락한다고 해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "초대장의 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "Carine을 초대했고 Pierre에게도 같이 가자고 하므로 일치해요.",
+   "wrong": [
+    "① Lille에 사는 사람은 받는 사람 Pierre예요.",
+    "② 보낸 사람은 Paul과 Sylvie예요.",
+    "③ 아파트를 빌려 주는 사람은 Julien이에요."
+   ],
+   "key": [
+    "초대장",
+    "prêter",
+    "수신인 주소"
+   ],
+   "summary": "Paul·Sylvie가 Carine과 Pierre를 초대해요.",
+   "status": "ok",
+   "steps": [
+    "편지는 Orléans에서 Paul과 Sylvie가 Pierre에게 보낸 것이고, 오른쪽 주소(Lille)는 받는 사람 Pierre의 주소예요.",
+    "Julien이 Méribel의 아파트를 빌려 준다고 했어요(Julien nous prête son appartement).",
+    "Margot의 친구 Carine을 초대했고, Pierre에게도 함께 가자고 물어요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "관계대명사를 고르는 문제예요.",
+   "area": "관계대명사",
+   "why": "de를 포함하는 dont와 시간 관계사 où가 맞아요.",
+   "wrong": [
+    "① que – où: parler는 de를 요구해 que를 쓸 수 없어요.",
+    "③ où – dont: 순서가 바뀌었어요.",
+    "④ dont – que: au moment 뒤에는 où를 써요."
+   ],
+   "key": [
+    "dont",
+    "où",
+    "parler de"
+   ],
+   "summary": "parler de → dont, moment → où.",
+   "status": "ok",
+   "steps": [
+    "parler de qc 구조이므로 les livres dont je t'ai parlé가 돼요.",
+    "시간 명사 moment 뒤에는 où를 써요: au moment où je pars.",
+    "따라서 dont – où예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "옷 가게 대화를 순서대로 배열하는 문제예요.",
+   "area": "대화 배열",
+   "why": "ㄴ–ㄹ–ㄷ–ㄱ이 묻고 답하는 흐름에 맞아요.",
+   "wrong": [
+    "① ㄱ으로 시작하면 무엇의 색깔인지 알 수 없어요.",
+    "② ㄴ 다음에 ㄷ(Bien sûr!)이 오면 앞 질문이 없어 어색해요.",
+    "④ ㄷ으로 시작할 수 없어요."
+   ],
+   "key": [
+    "대화 순서",
+    "vêtement",
+    "robe"
+   ],
+   "summary": "인사→요청→답변→색깔 질문.",
+   "status": "ok",
+   "steps": [
+    "점원의 첫인사 ㄴ(도와드릴까요?)이 먼저예요.",
+    "손님이 여름옷, 치마나 원피스가 있는지 묻는 ㄹ이 이어져요.",
+    "점원이 원피스가 있다고 답하는 ㄷ, 손님이 색깔을 묻는 ㄱ 순서예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "여행사 직원과 소피의 대화 내용과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "노인 전용 여행사라고 했으므로 다양한 연령층용 프로그램이 있다는 것은 틀려요.",
+   "wrong": [
+    "① 직원이 크루즈를 제안했어요.",
+    "② 소피는 à pied(걸어서) 하는 randonnée를 원해요.",
+    "③ 직원이 en car(관광버스) 여행을 제안했어요."
+   ],
+   "key": [
+    "troisième âge",
+    "randonnée",
+    "croisière"
+   ],
+   "summary": "노인 전용 여행사예요.",
+   "status": "ok",
+   "steps": [
+    "직원은 버스 여행(voyages organisés en car), 크루즈, 클럽 휴가를 차례로 권해요.",
+    "소피는 걷기·말·자전거 여행(randonnée)을 원해요.",
+    "마지막에 직원이 '여기는 노인(troisième âge)을 위한 여행사'라고 말해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "가수 바스티앙의 소식 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "사고 장소는 마르세유 중심가가 아니라 교외예요.",
+   "wrong": [
+    "① 2주 전에 사고 후 바로 입원했으니 일치해요.",
+    "② 수술 후 건강하므로 일치해요.",
+    "④ 공연 재개 전 기다려야 한다는 내용과 일치해요."
+   ],
+   "key": [
+    "banlieue",
+    "opération",
+    "patienter"
+   ],
+   "summary": "사고는 마르세유 교외에서 났어요.",
+   "status": "ok",
+   "steps": [
+    "14일 전에 마르세유 교외(banlieue)에서 교통사고를 당해 곧바로 병원에 실려 갔어요.",
+    "다리 수술 후 건강하다(se porte bien)고 해요.",
+    "의사들은 공연을 다시 하기 전에 기다려야 한다고 해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'~하도록 격려하다'를 바르게 옮긴 문장을 고르는 문제예요.",
+   "area": "작문",
+   "why": "encourager Paul à continuer가 바른 구조예요.",
+   "wrong": [
+    "② encourager는 de가 아니라 à를 써요.",
+    "③ 사람 앞에 à를 붙이지 않고, 부정사 앞도 de가 아니에요.",
+    "④ 사람 앞에 à가 불필요하고 pour도 맞지 않아요."
+   ],
+   "key": [
+    "encourager à",
+    "직접목적어",
+    "continuer"
+   ],
+   "summary": "encourager qn à + 부정사.",
+   "status": "ok",
+   "steps": [
+    "encourager는 직접목적어로 사람을 받아요: encourager Paul.",
+    "부정사 앞에는 à를 써서 encourager qn à faire qc 구조예요.",
+    "continuer ses études = 공부를 계속하다."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'서로를 바라보았다'를 바르게 옮긴 문장을 고르는 문제예요.",
+   "area": "작문",
+   "why": "Ils se sont regardés l'un l'autre가 문법에 맞아요.",
+   "wrong": [
+    "① 대명동사 se가 빠져 상호 의미가 약하고 구조가 틀려요.",
+    "③ 과거분사 일치(regardés)가 없고 à도 불필요해요.",
+    "④ regarder는 직접 타동사라 l'un à l'autre를 쓰지 않아요."
+   ],
+   "key": [
+    "상호 대명동사",
+    "l'un l'autre",
+    "과거분사 일치"
+   ],
+   "summary": "서로 = se + l'un l'autre.",
+   "status": "ok",
+   "steps": [
+    "상호 동작은 대명동사 se regarder로 나타내고, l'un l'autre로 강조해요.",
+    "대명동사 복합과거는 être를 써요: ils se sont regardés.",
+    "regarder는 직접목적어를 받으므로 l'un l'autre에 à가 붙지 않아요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "새 사무실 준비 대화와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "B는 컴퓨터 두 대가 필요하다고 했으므로 원하지 않는다는 것은 틀려요.",
+   "wrong": [
+    "② 휴대전화 없이 지내지 않는다는 말이니 필수품이에요.",
+    "③ 컴퓨터·복사기 등 사무기기가 필요해요.",
+    "④ A가 인터넷 연결을 신청하자고 해요."
+   ],
+   "key": [
+    "ordinateur",
+    "téléphone mobile",
+    "connexion Internet"
+   ],
+   "summary": "B는 컴퓨터가 필요해요.",
+   "status": "ok",
+   "steps": [
+    "B는 컴퓨터 두 대와 복사기가 필요하다고 해요.",
+    "휴대전화가 필요하냐는 물음에 '휴대전화 없는 나를 본 적 있냐'고 답해요(필수).",
+    "A는 인터넷 연결 신청도 해야 한다고 해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "새로운 형태의 폭력에 관한 글의 주제를 고르는 문제예요.",
+   "area": "독해-주제",
+   "why": "온라인에서 늘어나는 폭력을 다루므로 '사이버 범죄의 증가'가 주제예요.",
+   "wrong": [
+    "① 게임의 위험은 언급되지 않아요.",
+    "② 청소년이 언급되지만 '한계와 청소년'은 주제가 아니에요.",
+    "③ 노인 폭력과는 관계없어요."
+   ],
+   "key": [
+    "cyber-criminalité",
+    "harceleurs",
+    "monde virtuel"
+   ],
+   "summary": "주제는 사이버 범죄의 증가예요.",
+   "status": "ok",
+   "steps": [
+    "몰래 찍은 사진·영상을 퍼뜨리겠다는 협박 같은 새 폭력이 생긴다고 해요.",
+    "가상 세계(monde virtuel)에서 가해자들이 사생활과 공공 공간의 경계가 흐려진 점을 이용한다고 해요.",
+    "핵심은 인터넷 범죄의 증가예요."
+   ]
+  }
+ ]
+}
