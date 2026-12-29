@@ -1,0 +1,642 @@
+{
+ "exam": "gukga7",
+ "year": "2023",
+ "subj": "s26",
+ "name": "2023 국가직 7급 불어",
+ "sname": "불어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 ll 철자의 발음이 다른 하나를 고르는 문제예요.",
+   "area": "발음",
+   "why": "habiller만 [j] 발음이라 나머지 셋([l])과 달라요.",
+   "wrong": [
+    "① villette는 ville 계열로 [l]이에요.",
+    "③ tranquille은 [l]로 발음하는 예외 단어예요.",
+    "④ milliardaire는 mille 계열로 [l]이에요."
+   ],
+   "key": [
+    "ill 발음",
+    "[j]",
+    "[l]"
+   ],
+   "summary": "habiller만 [j]",
+   "status": "ok",
+   "steps": [
+    "프랑스어에서 'ill'은 보통 [j]로, 일부 단어(ville, mille, tranquille 계열)는 [l]로 발음해요.",
+    "villette, tranquille, milliardaire(mille 계열)의 ll은 [l]이에요.",
+    "habiller의 ill은 [abije]처럼 [j]로 발음해요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'자전거로/걸어서'를 나타내는 공통 전치사를 고르는 문제예요.",
+   "area": "전치사",
+   "why": "à vélo, à pied 이므로 ①이에요.",
+   "wrong": [
+    "② en vélo는 구어에서 쓰이기도 하지만 en pied는 쓰지 않아요.",
+    "③ par는 이 경우 쓰지 않아요.",
+    "④ avec는 수단 표현이 아니에요."
+   ],
+   "key": [
+    "à pied",
+    "à vélo",
+    "교통수단 전치사"
+   ],
+   "summary": "à vélo, à pied",
+   "status": "ok",
+   "steps": [
+    "교통수단 중 올라타는 것(vélo, cheval)과 pied에는 à를 써요.",
+    "à vélo, à pied 가 관용 표현이에요.",
+    "en은 en métro, en voiture처럼 안에 타는 수단에 써요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "분량 표현과 명사의 결합이 어색한 것을 고르는 문제예요.",
+   "area": "분량 표현",
+   "why": "액상·반죽 상태인 겨자에 morceau를 쓰는 ④가 틀렸어요.",
+   "wrong": [
+    "① 꿀 한 병으로 옳아요.",
+    "② 햄 한 장으로 옳아요.",
+    "③ 껍질콩 1킬로로 옳아요."
+   ],
+   "key": [
+    "분량 표현",
+    "un morceau de",
+    "un pot de"
+   ],
+   "summary": "겨자는 pot, 덩어리는 morceau",
+   "status": "ok",
+   "steps": [
+    "un pot de miel(꿀 한 병), une tranche de jambon(햄 한 조각), un kilo de haricots verts(껍질콩 1킬로)는 자연스러워요.",
+    "un morceau de는 빵·치즈처럼 덩어리 고체에 써요.",
+    "겨자(moutarde)는 un pot de moutarde처럼 병 단위로 말해요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'선생님을 방문한다'를 나타내는 동사를 고르는 문제예요.",
+   "area": "관용 표현",
+   "why": "rendre visite à 구문이므로 ③ rends 가 맞아요.",
+   "wrong": [
+    "① vais는 visite와 결합하지 않아요.",
+    "② veux 뒤에는 동사원형이 와야 해요.",
+    "④ prendre visite는 쓰지 않아요."
+   ],
+   "key": [
+    "rendre visite à",
+    "방문하다",
+    "관용 표현"
+   ],
+   "summary": "rendre visite à qn",
+   "status": "ok",
+   "steps": [
+    "'rendre visite à + 사람'은 '~를 방문하다'라는 관용 표현이에요.",
+    "주어 je에 맞춰 rends 를 써요.",
+    "Quelquefois, je rends visite à mon maître. 가 돼요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "à verse와 의미가 가장 가까운 것을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "'억수같이'는 abondamment(많이)에 해당해요.",
+   "wrong": [
+    "① bientôt는 '곧'이에요.",
+    "② longtemps는 '오래'예요.",
+    "③ au contraire는 '반대로'예요."
+   ],
+   "key": [
+    "à verse",
+    "pleuvoir",
+    "abondamment"
+   ],
+   "summary": "pleuvoir à verse = 비가 많이 오다",
+   "status": "ok",
+   "steps": [
+    "pleuvoir à verse는 '비가 억수같이 쏟아지다'라는 뜻이에요.",
+    "à verse = 많이, 풍부하게예요.",
+    "abondamment(풍부하게)와 의미가 가장 가까워요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "명령문 중 문법적으로 틀린 것을 고르는 문제예요.",
+   "area": "명령법",
+   "why": "-er 동사 tu 명령형에 s를 붙인 ①이 틀렸어요.",
+   "wrong": [
+    "② sortir의 부정 명령형으로 옳아요.",
+    "③ y, 재귀대명사 위치가 옳아요.",
+    "④ être의 vous 명령형으로 옳아요."
+   ],
+   "key": [
+    "명령법",
+    "-er 동사",
+    "대명사 위치"
+   ],
+   "summary": "Passe-moi (s 없음)",
+   "status": "ok",
+   "steps": [
+    "-er 동사 2인칭 단수 명령형은 어미 s를 빼요: Passe!",
+    "대명사가 붙어도 Passe-moi le sel! 이 맞아요.",
+    "Ne sors pas!, Allez-y, servez-vous!, Soyez prudent! 은 모두 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "접속법이 필요한지 판단해 동사형이 틀린 것을 고르는 문제예요.",
+   "area": "접속법",
+   "why": "espérer que 뒤에 접속법 aient를 쓴 ④가 틀렸어요.",
+   "wrong": [
+    "① lire 접속법 lisent 로 옳아요.",
+    "② faire 접속법 fassent 로 옳아요.",
+    "③ choisir 접속법 choisissent 로 옳아요."
+   ],
+   "key": [
+    "접속법",
+    "exiger que",
+    "espérer que"
+   ],
+   "summary": "espérer que + 직설법",
+   "status": "ok",
+   "steps": [
+    "exiger que, demander que 뒤에는 접속법을 써요: lisent, fassent, choisissent 예요.",
+    "espérer que 는 긍정문에서 직설법을 써요.",
+    "따라서 ㉣은 aura(미래)처럼 직설법이어야 해요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "quelque chose 뒤 형용사 연결 전치사를 고르는 문제예요.",
+   "area": "전치사",
+   "why": "quelque chose de + 형용사 규칙이라 ②예요.",
+   "wrong": [
+    "① à는 '할 것'(quelque chose à faire)처럼 동사원형 앞에 써요.",
+    "③ en은 이 구조에 쓰지 않아요.",
+    "④ sur는 이 구조에 쓰지 않아요."
+   ],
+   "key": [
+    "quelque chose de",
+    "형용사",
+    "부정대명사"
+   ],
+   "summary": "quelque chose de classique",
+   "status": "ok",
+   "steps": [
+    "quelque chose, rien, quelqu'un 뒤에 형용사가 오면 de를 넣어요.",
+    "quelque chose de classique 가 돼요.",
+    "형용사는 남성 단수형을 써요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'너는 그것을 나에게 이미 여러 번 말했어'의 대명사 순서를 고르는 문제예요.",
+   "area": "인칭대명사 순서",
+   "why": "me-le 순서와 축약을 지킨 ①이 맞아요.",
+   "wrong": [
+    "② m'as le는 대명사가 조동사 뒤로 갔어요.",
+    "③ l'as me는 순서와 위치가 틀렸어요.",
+    "④ le m'as는 순서가 반대예요."
+   ],
+   "key": [
+    "목적보어 대명사",
+    "대명사 순서",
+    "복합과거"
+   ],
+   "summary": "me + le(l') + as",
+   "status": "ok",
+   "steps": [
+    "간접목적 me와 직접목적 le가 함께 오면 me + le 순서예요.",
+    "모음 앞에서 le → l' 로 축약돼요.",
+    "Mais tu me l'as déjà dit 가 돼요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'두 시간 전부터 기다리고 있어'와 '피아노를 치다'의 빈칸을 채우는 문제예요.",
+   "area": "전치사",
+   "why": "depuis와 du가 맞으므로 ②예요.",
+   "wrong": [
+    "① dans는 '~후에', au는 스포츠에 써요.",
+    "③ pour는 예정 기간, au는 스포츠에 써요.",
+    "④ il y a는 '~전에'(과거 시점)이고 계속을 나타내지 않아요."
+   ],
+   "key": [
+    "depuis",
+    "jouer de",
+    "jouer à"
+   ],
+   "summary": "depuis + 현재, jouer du piano",
+   "status": "ok",
+   "steps": [
+    "현재까지 계속되는 일은 현재형 + depuis 로 나타내요.",
+    "악기 연주는 jouer de + 악기, 스포츠는 jouer à 예요.",
+    "jouer du piano 가 돼요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "남성명사-여성명사 짝이 틀린 것을 고르는 문제예요.",
+   "area": "명사의 성",
+   "why": "serviteur ↔ servante 이므로 servitrice라 한 ④가 틀렸어요.",
+   "wrong": [
+    "① hôtesse가 옳은 여성형이에요.",
+    "② actrice가 옳은 여성형이에요.",
+    "③ menteuse가 옳은 여성형이에요."
+   ],
+   "key": [
+    "여성형",
+    "-eur",
+    "serviteur"
+   ],
+   "summary": "serviteur → servante",
+   "status": "ok",
+   "steps": [
+    "hôte-hôtesse, acteur-actrice, menteur-menteuse는 맞아요.",
+    "-eur 명사 중 동사에서 온 것은 -euse가 많아요.",
+    "serviteur의 여성형은 servante 예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "과거분사 일치·조동사 선택이 틀린 문장을 고르는 문제예요.",
+   "area": "복합과거",
+   "why": "avoir 조동사에 뒤따르는 목적어인데 descendue로 일치시킨 ②가 틀렸어요.",
+   "wrong": [
+    "① 재귀동사 일치 규칙대로 옳아요.",
+    "③ 자동사 passer는 être 조동사로 옳아요.",
+    "④ 앞에 온 직접목적어와 일치해 옳아요."
+   ],
+   "key": [
+    "과거분사 일치",
+    "avoir/être",
+    "descendre"
+   ],
+   "summary": "a descendu un escalier",
+   "status": "ok",
+   "steps": [
+    "Elle s'est lavé les mains: 직접목적어 les mains가 뒤에 있어 일치하지 않아 옳아요.",
+    "descendre가 직접목적어를 가지면 avoir를 쓰고, 목적어가 뒤에 있어 일치하지 않아요: Elle a descendu un escalier.",
+    "Ils sont passés(자동사), invités(앞의 que=garçons와 일치)는 옳아요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "형용사 형태가 틀린 것을 고르는 문제예요.",
+   "area": "형용사",
+   "why": "nouveau를 nouvel로 바꾸지 않은 ③이 틀렸어요.",
+   "wrong": [
+    "① blanches는 여성복수형으로 옳아요.",
+    "② gentils는 남성복수형으로 옳아요.",
+    "④ vieil homme는 무음 h 앞 형태로 옳아요."
+   ],
+   "key": [
+    "nouvel",
+    "vieil",
+    "형용사 특수형"
+   ],
+   "summary": "모음 앞 남성 단수: nouvel",
+   "status": "ok",
+   "steps": [
+    "blanc의 여성복수 blanches, gentil의 남성복수 gentils는 옳아요.",
+    "beau·nouveau·vieux는 모음으로 시작하는 남성 단수 명사 앞에서 bel·nouvel·vieil이 돼요.",
+    "appartement는 모음 시작이라 nouvel appartement 가 맞아요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "미국·프랑스 교수와 학생 비교 글과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "마지막 문장 내용과 일치하는 것은 ④예요.",
+   "wrong": [
+    "① 개인주의에 대한 언급은 없어요.",
+    "② 미국 교수는 수업 밖에서도 학생을 만나요.",
+    "③ 프랑스 교수가 토론을 유도한다는 내용은 없어요."
+   ],
+   "key": [
+    "accessible",
+    "distance",
+    "prendre la parole"
+   ],
+   "summary": "프랑스 학생은 주로 듣기만 해요",
+   "status": "ok",
+   "steps": [
+    "미국 교수는 수업 밖에서 학생과 개별적으로 만나요.",
+    "프랑스 교수는 일정한 거리를 둬요.",
+    "수업 중 프랑스 학생은 대개 교수 말을 듣는 데 만족해요(se contentent d'écouter)."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "차를 도난당했을 때 보험회사에 먼저 할 일을 고르는 문제예요.",
+   "area": "의사소통-상황",
+   "why": "보험회사에 할 첫 행동은 사고 신고이므로 ③이에요.",
+   "wrong": [
+    "① 보험료 납부는 사고 처리와 관계없어요.",
+    "② 경찰을 부르는 것은 보험회사에 하는 일이 아니에요.",
+    "④ 도난 차량은 수리할 수 없어요."
+   ],
+   "key": [
+    "sinistre",
+    "assurance",
+    "déclarer"
+   ],
+   "summary": "보험사엔 déclarer le sinistre",
+   "status": "ok",
+   "steps": [
+    "질문은 '보험회사에 대해 먼저 무엇을 하나요?'예요.",
+    "보험회사에는 사고(sinistre)를 신고해요.",
+    "déclarer le sinistre 가 가장 적절해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "외투 매장 위치를 묻는 질문에 알맞은 대답을 고르는 문제예요.",
+   "area": "의사소통-대화",
+   "why": "장소를 알려 주는 ②가 적절해요.",
+   "wrong": [
+    "① 카드 결제 안내예요.",
+    "③ 식료품점 안내라 맞지 않아요.",
+    "④ 탈의실 위치 안내예요."
+   ],
+   "key": [
+    "rayon",
+    "étage",
+    "위치"
+   ],
+   "summary": "매장 위치 → 층 안내",
+   "status": "ok",
+   "steps": [
+    "질문은 '외투 매장이 어디 있나요?'예요.",
+    "위치를 알려 주는 C'est au deuxième étage(3층이에요)가 알맞아요.",
+    "나머지는 결제·다른 가게·탈의실 안내예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "일과 행복에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "Un tiers ... 문장과 일치하는 ④예요.",
+   "wrong": [
+    "① 저축 이야기는 없어요.",
+    "② 일과 휴식 균형은 언급이 없어요.",
+    "③ 성취감과 행복감(bien-être)을 함께 얻는다고 했어요."
+   ],
+   "key": [
+    "un tiers",
+    "bonheur",
+    "classe sociale"
+   ],
+   "summary": "3분의 1이 일은 행복 요소라 생각해요",
+   "status": "ok",
+   "steps": [
+    "프랑스 인구 3분의 1이 일을 행복의 중요한 요소로 여긴다고 해요.",
+    "노동자·직원에게 일은 물건을 살 돈을 줘요(저축 언급 없음).",
+    "간부·기업주에게는 성취감과 행복감을 줘요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "부동산 대화 빈칸에 들어갈 질문 순서를 고르는 문제예요.",
+   "area": "의사소통-대화 순서",
+   "why": "(다)-(가)-(나)-(라) 순서이므로 ③이에요.",
+   "wrong": [
+    "① 첫 질문이 방 개수가 아니에요.",
+    "② (나)가 맨 앞일 수 없어요.",
+    "④ (라)와 (나)의 순서가 바뀌었어요."
+   ],
+   "key": [
+    "pièces",
+    "orienté",
+    "bail"
+   ],
+   "summary": "방 수→방향→입주 시기→이유",
+   "status": "ok",
+   "steps": [
+    "'거실, 식당, 방 두 개' → 방 개수 질문 (다)예요.",
+    "'거실은 남향, 나머지는 동향' → 방향 질문 (가)예요.",
+    "'현 세입자가 한 달 후 나가요' → 언제 비는지 (나)예요.",
+    "'계약이 그날 끝나서요' → 왜 더 일찍 안 나가는지 (라)예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "여름 축제 안내문으로 알 수 없는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "음식·기념품을 제공한다는 내용은 없으므로 ③이에요.",
+   "wrong": [
+    "① 정원 개최는 글에 있어요.",
+    "② 누구나 초대된다고 했어요.",
+    "④ 날짜·시간이 글에 있어요."
+   ],
+   "key": [
+    "fête de l'été",
+    "invité",
+    "apporter"
+   ],
+   "summary": "음식은 참석자가 가져와요",
+   "status": "ok",
+   "steps": [
+    "dans le jardin → 정원에서 열려요.",
+    "Tout le monde est invité → 누구나 참석해요.",
+    "Vendredi 20 juin, 20 heures → 6월 20일 오후 8시예요.",
+    "음식은 참석자가 가져올 수 있다고 했고, 기념품 제공은 언급이 없어요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "Pierre의 휴가 이야기로 알 수 없는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "지연 원인은 고장이 아니라 파업이라 ②는 알 수 없어요.",
+   "wrong": [
+    "① chez des amis로 알 수 있어요.",
+    "③ 파업으로 제시간에 못 탔어요.",
+    "④ furieux, protestaient로 알 수 있어요."
+   ],
+   "key": [
+    "grève",
+    "en panne",
+    "vacances"
+   ],
+   "summary": "원인은 고장이 아니라 파업",
+   "status": "ok",
+   "steps": [
+    "Pierre는 프로방스의 친구 집에 갔어요(①).",
+    "기차 파업(grève) 때문에 몇 시간 기다렸어요(③).",
+    "승객들이 화가 나 항의했어요(④).",
+    "기차 고장(panne) 이야기는 없어요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "대형 유통업체에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "독점이 소비자에게 이롭지 않다는 ②가 일치해요.",
+   "wrong": [
+    "① 제조업체를 돕는 것이 아니라 압박해요.",
+    "③ 지급 기한이 1년이라 '가장 짧다'가 아니에요.",
+    "④ 소상인은 경쟁에서 밀려나요."
+   ],
+   "key": [
+    "monopole",
+    "distributeur",
+    "consommateur"
+   ],
+   "summary": "독점의 첫 피해자는 소비자",
+   "status": "ok",
+   "steps": [
+    "대형 유통업체는 제조업체에 받아들이기 힘든 조건을 강요해요.",
+    "1년의 지급 기한을 요구하고, 매우 낮은 가격으로 소상인을 없애요.",
+    "독점 상황의 첫 피해자는 소비자예요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "베르됭 조약 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "영토가 통일된 것이 아니라 분할되었으므로 ④가 틀렸어요.",
+   "wrong": [
+    "① succéder ... dignité impériale 로 일치해요.",
+    "② aîné 로 일치해요.",
+    "③ serment ... assistance 로 일치해요."
+   ],
+   "key": [
+    "traité de Verdun",
+    "partage",
+    "serment"
+   ],
+   "summary": "베르됭 조약 = 분할",
+   "status": "ok",
+   "steps": [
+    "Lothaire는 황제 지위를 잇고 싶어 했어요(①).",
+    "En tant qu'aîné → 맏이예요(②).",
+    "Charles와 Louis는 서로 돕기로 서약했어요(③).",
+    "베르됭 조약으로 영토를 나누었어요(partage)."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "덴마크 청년 Hans에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "parfaitement bilingue 이므로 ①이 일치해요.",
+   "wrong": [
+    "② 프랑스에서 태어난 것이 아니라 4살 때 왔어요.",
+    "③ 부모는 외교관이에요.",
+    "④ 프랑스 아이들과 학교를 다녔고 국제학교 언급은 없어요."
+   ],
+   "key": [
+    "bilingue",
+    "diplomate",
+    "Danois"
+   ],
+   "summary": "Hans는 완벽한 이중언어 사용자",
+   "status": "ok",
+   "steps": [
+    "Hans는 외교관 부모와 4살 때 프랑스에 왔어요.",
+    "6년간 프랑스 학교를 다녀 완벽한 이중언어 사용자예요.",
+    "프랑스인으로 착각할 정도로 말을 잘해요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'누구를 원망하세요?'를 불어로 옮기는 문제예요.",
+   "area": "작문",
+   "why": "en vouloir à 구문에 맞는 ③이에요.",
+   "wrong": [
+    "① '누구를 원하세요?'예요.",
+    "② '무엇을 원하세요?'예요.",
+    "④ 전치사 pour는 이 구문에 쓰지 않아요."
+   ],
+   "key": [
+    "en vouloir à",
+    "원망하다",
+    "의문사"
+   ],
+   "summary": "À qui en voulez-vous?",
+   "status": "ok",
+   "steps": [
+    "'~를 원망하다'는 en vouloir à qn 이에요.",
+    "사람을 묻는 의문사는 à qui 가 돼요.",
+    "À qui en voulez-vous? 가 맞아요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'그에게 아들이 집 찾는 것을 도와 달라고 요청했다'를 옮기는 문제예요.",
+   "area": "작문",
+   "why": "두 동사의 전치사 구문을 모두 지킨 ③이에요.",
+   "wrong": [
+    "① 간접목적이어야 하는데 l'(직접목적)을 썼어요.",
+    "② l'과 전치사 à/de가 모두 틀렸어요.",
+    "④ 전치사 à/de가 바뀌었어요."
+   ],
+   "key": [
+    "demander à qn de",
+    "aider qn à",
+    "간접목적 lui"
+   ],
+   "summary": "lui ai demandé d'aider ... à",
+   "status": "ok",
+   "steps": [
+    "demander à qn de + 동사원형 이라 간접목적 lui 를 써요.",
+    "aider qn à + 동사원형 이에요.",
+    "Je lui ai demandé d'aider mon fils à chercher un logement 이에요."
+   ]
+  }
+ ]
+}

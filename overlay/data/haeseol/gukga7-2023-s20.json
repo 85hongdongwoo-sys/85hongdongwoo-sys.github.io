@@ -1,0 +1,617 @@
+{
+ "exam": "gukga7",
+ "year": "2023",
+ "subj": "s20",
+ "name": "2023 국가직 7급 독어",
+ "sname": "독어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 24,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "B가 '한 달에 한 번'이라고 답한 질문의 의문사를 고르는 문제예요.",
+   "area": "의문사",
+   "why": "횟수로 답했으므로 '얼마나 자주 하이킹 가니?'라는 Wie oft가 알맞아요.",
+   "wrong": [
+    "② Wie lange는 기간(얼마나 오래)을 물어요.",
+    "③ Wie fern은 거리를 묻는 표현으로 어색해요.",
+    "④ Wie spät는 시각을 물어요."
+   ],
+   "key": [
+    "Wie oft",
+    "빈도",
+    "Einmal pro Monat"
+   ],
+   "summary": "빈도 대답에는 Wie oft로 물어요.",
+   "status": "ok",
+   "steps": [
+    "B의 대답 Einmal pro Monat는 횟수(빈도)를 말해요.",
+    "빈도를 묻는 의문사는 Wie oft(얼마나 자주)예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "일주일째 클라우스가 '없다'는 뜻의 동사를 고르는 문제예요.",
+   "area": "어휘-동사",
+   "why": "Seit einer Woche fehlt Klaus는 '일주일째 클라우스가 안 보여'라는 뜻으로 대화에 맞아요.",
+   "wrong": [
+    "② hält는 '잡다, 멈추다'예요.",
+    "③ liegt는 '누워 있다, 놓여 있다'예요.",
+    "④ steht는 '서 있다'예요."
+   ],
+   "key": [
+    "fehlen",
+    "결석",
+    "어휘"
+   ],
+   "summary": "자리에 없을 때는 fehlen을 써요.",
+   "status": "ok",
+   "steps": [
+    "B는 클라우스가 영국에서 새 직장을 얻어 더 이상 함께 있지 않다고 해요.",
+    "fehlen은 '빠져 있다, 결석하다'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 3,
+   "text": "Eine Tasse 뒤에 오는 '블랙커피'의 알맞은 형태를 고르는 문제예요.",
+   "area": "형용사 어미변화",
+   "why": "",
+   "wrong": [],
+   "key": [
+    "강변화",
+    "Kaffee",
+    "단위 명사"
+   ],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "앞 문장 전체를 받는 관계대명사를 고르는 문제예요.",
+   "area": "관계대명사",
+   "why": "앞 절 전체 내용이 시장의 사재기를 불러왔다는 뜻이므로 was가 알맞아요.",
+   "wrong": [
+    "① wo는 장소를 받아요.",
+    "③ wer는 불특정한 사람을 받아요.",
+    "④ wie는 관계대명사가 아니에요."
+   ],
+   "key": [
+    "was",
+    "관계대명사",
+    "앞 문장 전체"
+   ],
+   "summary": "앞 문장 전체를 받을 때는 was를 써요.",
+   "status": "ok",
+   "steps": [
+    "빈칸은 '물가 상승률이 16.4%로 올랐다'는 앞 문장 전체를 가리켜요.",
+    "문장 전체를 받는 관계대명사는 was예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "vorhaben과 Verabredung mit의 짝을 고르는 문제예요.",
+   "area": "분리동사와 전치사",
+   "why": "Was hast du am Montagabend vor? / eine Verabredung mit meinem Freund가 자연스러워요.",
+   "wrong": [
+    "② bei는 vorhaben을 만들지 못해요.",
+    "③ Verabredung nach는 쓰지 않아요.",
+    "④ bei, nach 모두 맞지 않아요."
+   ],
+   "key": [
+    "vorhaben",
+    "Verabredung mit",
+    "분리동사"
+   ],
+   "summary": "계획 = vorhaben, 약속 상대 = mit이에요.",
+   "status": "ok",
+   "steps": [
+    "'무엇을 계획하고 있니'는 분리동사 vorhaben이라 문장 끝에 vor가 와요.",
+    "'누구와 약속'은 Verabredung mit + 3격이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "현재완료의 조동사 haben/sein 쓰임이 틀린 것을 고르는 문제예요.",
+   "area": "완료형 조동사",
+   "why": "auf + 4격과 쓰인 treffen은 sein 지배라서 hat을 쓴 ②가 틀려요.",
+   "wrong": [
+    "① kennenlernen은 타동사라 haben이 맞아요.",
+    "③ spielen은 haben이 맞아요.",
+    "④ 목적어(ihr Auto)가 있는 fahren은 haben이 맞아요."
+   ],
+   "key": [
+    "현재완료",
+    "sein 지배",
+    "treffen auf"
+   ],
+   "summary": "auf jemanden treffen은 sein과 써요.",
+   "status": "ok",
+   "steps": [
+    "auf jemanden treffen(우연히 마주치다)은 이동·변화의 의미라 sein과 써요.",
+    "따라서 Auf der Straße ist er auf sie getroffen이 맞아요.",
+    "kennenlernen, spielen, 타동사 fahren(차를 몰다)은 haben을 써요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문법적으로 틀린 문장을 고르는 문제예요.",
+   "area": "접속사 어순",
+   "why": "denn 뒤에는 정치(동사 두 번째) 어순이 와야 하므로 ②가 틀려요.",
+   "wrong": [
+    "① kein ..., sondern ...이 맞게 쓰였어요.",
+    "③ weil은 종속접속사라 동사가 끝에 와서 맞아요.",
+    "④ entweder ... oder ...가 맞게 쓰였어요."
+   ],
+   "key": [
+    "denn",
+    "등위접속사",
+    "어순"
+   ],
+   "summary": "denn 뒤는 동사 두 번째 어순이에요.",
+   "status": "ok",
+   "steps": [
+    "denn은 등위접속사라 뒤 문장의 어순이 바뀌지 않아요(동사 2번째).",
+    "따라서 denn es wurde draußen zu kalt가 맞아요.",
+    "②는 종속절처럼 동사를 끝에 두어 틀려요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "빈에서 리자가 게르트에게 보낸 엽서 내용과 맞지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "선물은 내일 살 예정이므로 '이미 선물을 몇 개 샀다'는 ②가 내용과 달라요.",
+   "wrong": [
+    "① 오늘 저녁 부르크극장에 가요.",
+    "③ 케른트너 거리에는 상점이 많다고 해요.",
+    "④ 방 앞에 슈테판 대성당이 있어 창밖으로 보여요."
+   ],
+   "key": [
+    "Geschenke",
+    "morgen",
+    "Kärntnerstraße"
+   ],
+   "summary": "선물은 아직 안 샀고 내일 살 예정이에요.",
+   "status": "ok",
+   "steps": [
+    "리자는 오늘 저녁 부르크극장에 간다고 해요.",
+    "내일 케른트너 거리에 가서 선물을 찾을 수 있을 거라고 해요.",
+    "즉 선물은 아직 사지 않았어요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "오토 씨의 작은 가게에 대한 글에서 알 수 있는 것을 고르는 문제예요.",
+   "area": "독해-내용 파악",
+   "why": "대형 슈퍼마켓에서 더 싸게 살 수 있다고 하므로 오토 씨 가게가 더 비싸다는 ③을 알 수 있어요.",
+   "wrong": [
+    "① 손님은 점점 줄고 있어요.",
+    "② 가게는 오래된 중심 주거지에 있어요.",
+    "④ 거의 모든 것을 살 수 있고 선반이 가득 차 있어요."
+   ],
+   "key": [
+    "billiger",
+    "Stadtrand",
+    "Dresdner Neustadt"
+   ],
+   "summary": "슈퍼마켓이 더 싸니 오토 씨 가게는 비싸요.",
+   "status": "ok",
+   "steps": [
+    "가게는 드레스덴 노이슈타트(오래된 중심 주거지)에서 가장 오래된 가게예요.",
+    "사람들은 도시 외곽 대형 슈퍼마켓이 더 빠르고 싸다고 말해요.",
+    "따라서 오토 씨 가게는 대형 슈퍼마켓보다 비싸요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'이 전화번호로 저에게 연락하세요'를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "작문-전치사",
+   "why": "Sie können mich unter dieser Telefonnummer erreichen이 맞는 표현이에요.",
+   "wrong": [
+    "① zu mir는 erreichen의 목적어가 될 수 없어요.",
+    "② 전화번호에는 von이 아니라 unter를 써요.",
+    "③ zu mir와 von 모두 틀려요."
+   ],
+   "key": [
+    "erreichen",
+    "unter",
+    "4격"
+   ],
+   "summary": "전화번호로 = unter der Nummer예요.",
+   "status": "ok",
+   "steps": [
+    "erreichen은 4격 목적어를 받는 타동사라 mich가 와요.",
+    "전화번호로 연락할 때는 unter + 3격을 써요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'이 질문은 답하기 쉽지 않다'를 옮긴 것을 고르는 문제예요.",
+   "area": "작문-sein zu 부정사",
+   "why": "sein zu 부정사로 '답하기 쉽지 않다'를 바르게 표현한 ③이 맞아요.",
+   "wrong": [
+    "① 질문이 스스로 대답한다는 뜻이 되어 틀려요.",
+    "② '쉽게 제기되지 않는다'는 뜻이에요.",
+    "④ '이 질문을 하기가 쉽지 않다'는 뜻이에요."
+   ],
+   "key": [
+    "sein zu",
+    "beantworten",
+    "수동 가능"
+   ],
+   "summary": "sein + zu 부정사 = ~하기가 …하다예요.",
+   "status": "ok",
+   "steps": [
+    "sein + zu 부정사는 수동의 가능('~될 수 있다')을 나타내요.",
+    "Diese Frage ist nicht leicht zu beantworten은 '이 질문은 쉽게 답해질 수 없다'는 뜻이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'방문객 수가 100명에서 80명으로 20명 줄었다'를 옮긴 것을 고르는 문제예요.",
+   "area": "작문-증감 표현",
+   "why": "ist von 100 um 20 auf 80 gesunken이 조동사와 전치사 모두 맞아요.",
+   "wrong": [
+    "② sinken은 haben이 아니라 sein과 써요.",
+    "③ 차이는 für가 아니라 um으로 나타내요.",
+    "④ 조동사와 전치사 모두 틀려요."
+   ],
+   "key": [
+    "sinken",
+    "um",
+    "auf"
+   ],
+   "summary": "증감 폭은 um, 결과는 auf예요.",
+   "status": "ok",
+   "steps": [
+    "sinken은 자동사(상태 변화)라 현재완료에 sein을 써요.",
+    "차이는 um, 도달점은 auf, 출발점은 von으로 나타내요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "식당 주문 대화를 순서대로 배열하는 문제예요.",
+   "area": "대화 순서",
+   "why": "인사·주문 질문 → 음식 주문 → 음료 질문 → 음료 주문 순서라 (나)-(가)-(라)-(다)예요.",
+   "wrong": [
+    "② 음료 질문 전에 오렌지주스를 주문할 수 없어요.",
+    "③ 인사(나)가 먼저 와야 해요.",
+    "④ 대화 시작이 질문(라)일 수 없어요."
+   ],
+   "key": [
+    "Was darf es sein?",
+    "주문",
+    "대화 순서"
+   ],
+   "summary": "인사 → 음식 → 음료 질문 → 음료예요.",
+   "status": "ok",
+   "steps": [
+    "(나) 점원이 인사하고 무엇을 드릴지 물어요.",
+    "(가) 손님이 스파게티 볼로네제를 주문해요.",
+    "(라) 점원이 마실 것을 물어요.",
+    "(다) 손님이 오렌지주스를 주문해요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "식당 ZUR POST 안내문과 맞지 않는 것을 고르는 문제예요.",
+   "area": "독해-광고",
+   "why": "우체국 옆에 있다는 내용은 없으므로 ③이 맞지 않아요.",
+   "wrong": [
+    "① Bushaltestelle direkt vor dem Lokal와 같아요.",
+    "② Kein Frühstück과 같아요.",
+    "④ Spielzimmer mit vielen Spielsachen과 같아요."
+   ],
+   "key": [
+    "Lokal",
+    "Kein Frühstück",
+    "Spielzimmer"
+   ],
+   "summary": "ZUR POST는 식당 이름이에요.",
+   "status": "ok",
+   "steps": [
+    "버스정류장이 식당 바로 앞에 있고, 아침 식사는 없어요.",
+    "아이들을 위한 장난감 많은 놀이방이 있어요.",
+    "ZUR POST는 식당 이름일 뿐 우체국 옆이라는 정보는 없어요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "관계절 auf den ich mich verlasse를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "해석-관계대명사",
+   "why": "주어가 ich이고 신뢰 대상이 관계대명사이므로 ①이 맞아요.",
+   "wrong": [
+    "② 주어와 대상을 뒤바꿨어요.",
+    "③ verlassen(떠나다)과 sich verlassen auf(믿다)를 혼동했어요.",
+    "④ 뜻과 주어 모두 틀려요."
+   ],
+   "key": [
+    "sich verlassen auf",
+    "관계대명사",
+    "신뢰"
+   ],
+   "summary": "sich auf jn. verlassen = ~를 믿다예요.",
+   "status": "ok",
+   "steps": [
+    "sich auf jemanden verlassen은 '~를 믿다, 의지하다'예요.",
+    "관계절의 주어는 ich, 대상은 den(=niemanden)이에요.",
+    "따라서 '내가 정말로 신뢰하는 사람이 여기에는 아무도 없다'예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "hätten ... fast gestritten을 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "해석-접속법 2식",
+   "why": "'토론 중에 우리는 거의 다툴 뻔했다'로 실제로는 다투지 않았다는 뜻이라 ②가 맞아요.",
+   "wrong": [
+    "① 실제로 심하게 다툰 것이 아니에요.",
+    "③ 자주 다퉜다는 반복의 뜻이 없어요.",
+    "④ '절대 다투지 않았다'는 fast의 뜻을 살리지 못해요."
+   ],
+   "key": [
+    "접속법 2식",
+    "fast",
+    "비현실"
+   ],
+   "summary": "hätte ... fast = ~할 뻔했다예요.",
+   "status": "ok",
+   "steps": [
+    "hätten + 과거분사는 과거 사실의 반대(비현실)를 나타내요.",
+    "fast와 함께 쓰여 '하마터면 ~할 뻔했다'는 뜻이에요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "시험을 앞둔 친구에게 할 말로 알맞지 않은 것을 고르는 문제예요.",
+   "area": "관용 표현",
+   "why": "So ein Pech!는 불운을 안타까워하는 말이라 응원 상황에 맞지 않아요.",
+   "wrong": [
+    "① 행운을 비는 말이에요.",
+    "② '행운을 빌어!'예요.",
+    "④ '응원할게!'라는 관용 표현이에요."
+   ],
+   "key": [
+    "So ein Pech",
+    "Daumen drücken",
+    "응원"
+   ],
+   "summary": "응원에는 Pech가 아니라 Glück을 써요.",
+   "status": "ok",
+   "steps": [
+    "A는 중요한 시험을 앞두고 긴장해 있어요.",
+    "Toi, toi, toi!, Viel Glück!, Ich drücke dir die Daumen!은 모두 행운을 비는 말이에요.",
+    "So ein Pech!는 '운이 나쁘구나!'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "학생·연금생활자가 더 싸게 받는 것을 가리키는 명사를 고르는 문제예요.",
+   "area": "어휘-명사",
+   "why": "Bekommen Sie eine Ermäßigung?은 '할인을 받으시나요?'라는 뜻이라 알맞아요.",
+   "wrong": [
+    "① Übung은 연습이에요.",
+    "② Zeitung은 신문이에요.",
+    "③ Erfahrung은 경험이에요."
+   ],
+   "key": [
+    "Ermäßigung",
+    "preisgünstiger",
+    "할인"
+   ],
+   "summary": "할인 = Ermäßigung이에요.",
+   "status": "ok",
+   "steps": [
+    "B는 대학생, 학생, 연금생활자는 표를 더 싸게 받는다고 해요.",
+    "가격 할인은 Ermäßigung이에요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'라이프치히는 항상 여행할 가치가 있다'에 알맞은 형용사를 고르는 문제예요.",
+   "area": "어휘-형용사",
+   "why": "Leipzig ist immer eine Reise wert는 '라이프치히는 언제나 가볼 만하다'라는 뜻이에요.",
+   "wrong": [
+    "① pur는 '순수한'이에요.",
+    "② voll은 '가득 찬'이에요.",
+    "④ bekannt는 '알려진'으로 eine Reise와 어울리지 않아요."
+   ],
+   "key": [
+    "wert",
+    "eine Reise wert",
+    "관용 표현"
+   ],
+   "summary": "~할 가치가 있다 = wert sein이에요.",
+   "status": "ok",
+   "steps": [
+    "etwas wert sein은 '~의 가치가 있다'예요.",
+    "eine Reise wert sein은 '여행할 만하다'는 관용 표현이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'치즈가 없으니 좀 사다 줄래?'에서 빈칸에 알맞은 대명사를 고르는 문제예요.",
+   "area": "부정대명사",
+   "why": "불특정한 '치즈 좀'을 받으므로 welchen이 알맞아요.",
+   "wrong": [
+    "① den은 특정한 치즈를 가리켜요.",
+    "② ihn도 특정한 그 치즈를 가리켜요.",
+    "③ diesen은 '이 치즈'로 특정해요."
+   ],
+   "key": [
+    "welchen",
+    "불특정 대명사",
+    "Käse"
+   ],
+   "summary": "불특정 물질명사는 welch-로 받아요.",
+   "status": "ok",
+   "steps": [
+    "앞의 keinen Käse는 특정한 치즈가 아니라 불특정한 양이에요.",
+    "불특정한 물질명사를 다시 받을 때는 welch-를 써요.",
+    "Käse가 남성 4격이라 welchen이 돼요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "총선이 '어떻게 끝났는지' 묻는 동사를 고르는 문제예요.",
+   "area": "어휘-분리동사",
+   "why": "wie die Wahl ausgegangen ist는 '선거가 어떻게 끝났는지'라는 뜻이에요.",
+   "wrong": [
+    "① begehen(저지르다)의 과거분사예요.",
+    "② entgehen(벗어나다)의 과거분사예요.",
+    "③ aufgehen(떠오르다, 열리다)의 과거분사예요."
+   ],
+   "key": [
+    "ausgehen",
+    "선거 결과",
+    "분리동사"
+   ],
+   "summary": "결과가 ~로 끝나다 = ausgehen이에요.",
+   "status": "ok",
+   "steps": [
+    "B는 SPD가 가장 많은 표를 얻었다고 결과를 말해요.",
+    "결과로 끝나다는 ausgehen이고 완료형은 ist ausgegangen이에요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "bestehen의 쓰임이 옳은 것을 고르는 문제예요.",
+   "area": "동사-전치사 결합",
+   "why": "in + 3격과 쓴 '견뎌 내다'의 bestehen이 바르게 쓰인 것은 ④예요.",
+   "wrong": [
+    "① auf seinem Recht(3격)이어야 해요.",
+    "② 시험에 합격하다는 die Prüfung bestanden(4격)이에요.",
+    "③ aus frischem Gemüse(중성 3격)이어야 해요."
+   ],
+   "key": [
+    "bestehen auf",
+    "bestehen aus",
+    "3격"
+   ],
+   "summary": "bestehen auf/aus는 3격을 써요.",
+   "status": "ok",
+   "steps": [
+    "bestehen auf + 3격(고집하다), bestehen aus + 3격(구성되다), etwas bestehen(합격하다), in + 3격 bestehen(견뎌 내다)이에요.",
+    "Er kann im Kampf nicht bestehen은 '그는 싸움에서 버티지 못한다'로 맞아요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "키리바시 해수면 상승에 관한 글의 제목을 고르는 문제예요.",
+   "area": "독해-제목",
+   "why": "기후변화가 섬나라를 어떻게 위협하는지가 중심이라 ②가 알맞아요.",
+   "wrong": [
+    "① 바다의 산업적 이용은 나오지 않아요.",
+    "③ 관광 낙원이 된 과정은 주제가 아니에요.",
+    "④ 주민의 생계 수단은 다루지 않아요."
+   ],
+   "key": [
+    "Erderwärmung",
+    "Meeresspiegel",
+    "Kiribati"
+   ],
+   "summary": "해수면 상승으로 위협받는 섬나라 이야기예요.",
+   "status": "ok",
+   "steps": [
+    "지구온난화로 해수면이 올라 키리바시 같은 섬나라가 위험하다고 해요.",
+    "섬이 해수면에서 몇 미터밖에 안 돼 가라앉을 위기라 피지에 땅을 샀다고 해요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "시립공원 가는 길 안내와 맞지 않는 것을 고르는 문제예요.",
+   "area": "독해-길 안내",
+   "why": "300m는 영화관에서 바그너 거리까지의 거리이므로 공원이 바그너 거리에서 300m 떨어져 있다는 ③이 틀려요.",
+   "wrong": [
+    "① in dessen Mitte die großen Bäume stehen과 같아요.",
+    "② 영화관을 지난 뒤 바그너 거리가 나와요.",
+    "④ 분수대에서 오른쪽으로 모차르트 거리에 들어가요."
+   ],
+   "key": [
+    "Springbrunnen",
+    "300 Metern",
+    "Wagnerstraße"
+   ],
+   "summary": "300m는 영화관부터 바그너 거리까지예요.",
+   "status": "ok",
+   "steps": [
+    "분수대에서 오른쪽 모차르트 거리로 들어가요.",
+    "직진해 영화관을 지나고, 거기서 약 300m 뒤 왼쪽 바그너 거리로 들어가요.",
+    "그러면 가운데 큰 나무가 있는 시립공원에 도착해요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "몸짓 언어에 관한 글과 맞는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "얼굴이 여러 감정을 전한다고 하므로 ②가 맞아요.",
+   "wrong": [
+    "① 몸짓이 말보다 섬세하다는 비교는 없어요.",
+    "③ 친절한 얼굴이 초조함을 뜻한다는 내용은 없어요.",
+    "④ 어떤 문화에서만 무례하다고 했지 일반적으로 무례하다는 것은 아니에요."
+   ],
+   "key": [
+    "Körpersprache",
+    "Gesicht",
+    "kulturelle Unterschiede"
+   ],
+   "summary": "얼굴은 다양한 감정을 전해요.",
+   "status": "ok",
+   "steps": [
+    "사람은 말뿐 아니라 몸 전체로 기쁨, 슬픔, 친절, 분노를 표현한다고 해요.",
+    "특히 얼굴은 초조한지 차분한지, 화났는지 편안한지를 보여 준다고 해요.",
+    "감정 표현 정도에는 문화 차이가 있다고 해요."
+   ]
+  }
+ ]
+}
