@@ -1,0 +1,638 @@
+{
+ "exam": "gukga7",
+ "year": "2023",
+ "subj": "s31",
+ "name": "2023 국가직 7급 스페인어",
+ "sname": "스페인어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "습관적으로 구걸하는 사람을 뜻하는 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "El hombre que habitualmente pide limosna는 mendigo의 정의예요.",
+   "wrong": [
+    "② limonero는 레몬나무예요.",
+    "③ camarero는 웨이터예요.",
+    "④ turista는 관광객이에요."
+   ],
+   "key": [
+    "limosna",
+    "mendigo",
+    "pedir"
+   ],
+   "summary": "구걸하는 사람은 mendigo예요.",
+   "status": "ok",
+   "steps": [
+    "pedir limosna는 '구걸하다'라는 뜻이에요.",
+    "습관적으로 구걸하는 사람은 mendigo(거지)예요.",
+    "나머지는 레몬나무, 종업원, 관광객이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Era imposible que 뒤에 올 동사 형태를 고르는 문제예요.",
+   "area": "접속법",
+   "why": "시제 일치에 따라 과거 주절 뒤 접속법 과거 fuera를 써야 해요.",
+   "wrong": [
+    "① iba는 직설법 불완료과거예요.",
+    "② fui는 직설법 단순과거예요.",
+    "③ vaya는 접속법 현재라 과거 주절과 맞지 않아요."
+   ],
+   "key": [
+    "접속법 과거",
+    "시제 일치",
+    "Era imposible que"
+   ],
+   "summary": "과거 주절 뒤에는 접속법 과거 fuera예요.",
+   "status": "ok",
+   "steps": [
+    "Es imposible que처럼 불가능을 나타내는 표현 뒤에는 접속법을 써요.",
+    "주절이 과거(Era)이므로 종속절은 접속법 과거가 돼요.",
+    "ir의 접속법 과거 1인칭은 fuera예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "한 달에 7kg을 뺐다는 말에 대한 알맞은 반응을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "뒤의 '불가능해'와 이어지려면 놀람·불신을 나타내는 No te lo puedo creer가 알맞아요.",
+   "wrong": [
+    "① Bienvenido는 '환영해'예요.",
+    "② Buen viaje는 '좋은 여행 돼'예요.",
+    "③ De nada는 '천만에'예요."
+   ],
+   "key": [
+    "No te lo puedo creer",
+    "imposible",
+    "régimen"
+   ],
+   "summary": "믿기 어렵다는 반응이 알맞아요.",
+   "status": "ok",
+   "steps": [
+    "A가 한 달에 7kg을 뺐다고 해요.",
+    "B가 뒤에 Es imposible이라고 하니 믿기 어렵다는 반응이에요.",
+    "No te lo puedo creer는 '믿을 수 없어'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "tomar el tren por ____로 '간신히 기차를 탔다'를 만드는 관용구를 고르는 문제예요.",
+   "area": "관용 표현",
+   "why": "por los pelos는 '아슬아슬하게'라는 뜻이라 문맥에 맞아요.",
+   "wrong": [
+    "① por los ojos는 이런 관용 의미가 없어요.",
+    "③ por los dientes도 '아슬아슬하게'라는 뜻이 아니에요.",
+    "④ por los hombros도 맞지 않아요."
+   ],
+   "key": [
+    "por los pelos",
+    "관용구",
+    "tomar el tren"
+   ],
+   "summary": "por los pelos = 아슬아슬하게예요.",
+   "status": "ok",
+   "steps": [
+    "por los pelos는 '간발의 차로, 아슬아슬하게'라는 관용구예요.",
+    "관광객들이 기차를 간신히 탔다는 뜻이 돼요.",
+    "나머지 신체 부위는 이 관용구로 쓰이지 않아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "얼마나 자주 테니스를 치는지 묻는 질문에 알맞은 답을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "빈도를 물었으니 '일주일에 한 번'이 알맞은 답이에요.",
+   "wrong": [
+    "① En seguida는 '곧, 즉시'예요.",
+    "② '코트에서 뛰면서'는 방법이에요.",
+    "④ '빠른 속도로'도 빈도가 아니에요."
+   ],
+   "key": [
+    "qué tan seguido",
+    "빈도",
+    "una vez a la semana"
+   ],
+   "summary": "빈도 질문에는 빈도로 답해요.",
+   "status": "ok",
+   "steps": [
+    "¿Qué tan seguido...?는 '얼마나 자주'를 묻는 표현이에요.",
+    "빈도로 답해야 해요.",
+    "Una vez a la semana는 '일주일에 한 번'이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "no A sino más ____ B 구문을 완성하는 문제예요.",
+   "area": "관용 표현",
+   "why": "no ... sino más bien ...은 '…이 아니라 오히려 …'라는 고정 표현이에요.",
+   "wrong": [
+    "① más de는 수량 비교에 써요.",
+    "② más a는 이런 뜻이 없어요.",
+    "③ más allá는 '저 너머'예요."
+   ],
+   "key": [
+    "sino más bien",
+    "오히려",
+    "no...sino"
+   ],
+   "summary": "sino más bien = 오히려예요.",
+   "status": "ok",
+   "steps": [
+    "sino más bien은 '오히려, 차라리'라는 뜻이에요.",
+    "'기쁜 게 아니라 오히려 슬프다'가 돼요.",
+    "다른 단어는 이 구문을 만들지 않아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "한 번 쓰고 버리는 플라스틱 주사기를 뜻하는 형용사를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "se tira después de la primera utilización과 같은 뜻의 desechable(일회용)이 알맞아요.",
+   "wrong": [
+    "① reciclable은 '재활용 가능한'이에요.",
+    "③ inodora는 '냄새 없는'이에요.",
+    "④ insoluble은 '녹지 않는'이에요."
+   ],
+   "key": [
+    "desechable",
+    "jeringa",
+    "se tira"
+   ],
+   "summary": "일회용 주사기 = jeringa desechable예요.",
+   "status": "ok",
+   "steps": [
+    "Manuel Jalón이 첫 사용 후 버리는(se tira) 주사기를 발명했다고 해요.",
+    "'일회용, 버릴 수 있는'은 desechable예요.",
+    "그래서 위생 조건이 크게 좋아졌어요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'그들의 어머니를 많이 닮았다'를 바르게 옮긴 문장을 고르는 문제예요.",
+   "area": "작문-재귀동사",
+   "why": "parecerse a 구문을 바르게 쓴 것은 ①뿐이에요.",
+   "wrong": [
+    "② les parecen은 '그들에게 ~처럼 보인다'라는 다른 구문이에요.",
+    "③ 전치사 a가 빠졌어요.",
+    "④ 재귀대명사 se와 a가 모두 빠졌어요."
+   ],
+   "key": [
+    "parecerse a",
+    "재귀동사",
+    "닮다"
+   ],
+   "summary": "닮다 = parecerse a예요.",
+   "status": "ok",
+   "steps": [
+    "'~를 닮다'는 parecerse a ~예요.",
+    "주어가 복수라 se parecen이 되고 전치사 a가 필요해요.",
+    "David y Juan se parecen mucho a su madre가 맞아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'수십만 명의 사람들'을 바르게 옮긴 문장을 고르는 문제예요.",
+   "area": "작문-수사",
+   "why": "'수십만'은 cientos de miles de로 표현해요.",
+   "wrong": [
+    "① Cientas mil은 문법에 맞지 않아요.",
+    "② Cientos mil은 de가 빠졌어요.",
+    "③ cientos는 명사라 cientas로 바뀌지 않아요."
+   ],
+   "key": [
+    "cientos de miles",
+    "수사",
+    "명사 cientos"
+   ],
+   "summary": "수십만 = cientos de miles예요.",
+   "status": "ok",
+   "steps": [
+    "'수백'은 명사 cientos를 쓰고 '수십만'은 cientos de miles예요.",
+    "cientos는 명사라 personas와 성 일치를 하지 않고 de로 이어요.",
+    "Cientos de miles de personas가 맞아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'피해자인 젊은 남자는 가장 가까운 병원으로 이송되었다'를 옮긴 문장을 고르는 문제예요.",
+   "area": "작문-수동태",
+   "why": "la víctima, fue trasladada, más cercano를 모두 바르게 쓴 것은 ①이에요.",
+   "wrong": [
+    "② víctimo라는 말은 없고 se fue, más cerca도 틀렸어요.",
+    "③ se fue와 más cerca가 틀렸어요.",
+    "④ víctima는 여성명사라 el이 틀렸어요."
+   ],
+   "key": [
+    "víctima",
+    "수동태",
+    "más cercano"
+   ],
+   "summary": "víctima는 늘 여성명사예요.",
+   "status": "ok",
+   "steps": [
+    "víctima는 남자를 가리켜도 항상 여성명사 la víctima예요.",
+    "수동태 ser + 과거분사에서 분사는 주어 la víctima에 맞춰 trasladada가 돼요.",
+    "'가장 가까운'은 más cercano예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'내가 그것을 알자마자 너에게 알려 줄게'를 옮긴 문장을 고르는 문제예요.",
+   "area": "작문-시간 접속사",
+   "why": "En cuanto + 접속법이 '~하자마자'의 뜻이라 ③이 맞아요.",
+   "wrong": [
+    "① Que yo sepa는 '내가 알기로는'이에요.",
+    "② Como + 접속법은 조건·경고의 뜻이에요.",
+    "④ Tanto pronto como가 아니라 Tan pronto como예요."
+   ],
+   "key": [
+    "en cuanto",
+    "접속법",
+    "tan pronto como"
+   ],
+   "summary": "~하자마자 = en cuanto + 접속법이에요.",
+   "status": "ok",
+   "steps": [
+    "'~하자마자'는 en cuanto 또는 tan pronto como예요.",
+    "미래 일을 말하므로 접속법 현재 sepa를 써요.",
+    "En cuanto lo sepa yo, te avisaré가 맞아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "빈칸 두 곳에 들어갈 동사를 짝짓는 문제예요.",
+   "area": "관용 표현",
+   "why": "te toca(네 차례야)와 dejar para mañana(내일로 미루자)가 문맥에 맞아요.",
+   "wrong": [
+    "① pone, dar는 이런 뜻이 되지 않아요.",
+    "② ir para mañana는 '미루다'가 아니에요.",
+    "④ te deja는 '네게 허락한다'라 뜻이 달라요."
+   ],
+   "key": [
+    "tocar",
+    "dejar para",
+    "미루다"
+   ],
+   "summary": "te toca, dejar para mañana예요.",
+   "status": "ok",
+   "steps": [
+    "'네 차례다, 네가 해야 한다'는 A ti te toca ~예요.",
+    "'내일로 미루다'는 dejar para mañana예요.",
+    "그래서 toca - dejar이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'오렌지가 킬로당 5유로이다'에 들어갈 전치사를 고르는 문제예요.",
+   "area": "전치사",
+   "why": "Las naranjas están a cinco euros por kilo가 바른 표현이에요.",
+   "wrong": [
+    "① para kilo는 쓰지 않아요.",
+    "② estar para는 가격 표현이 아니에요.",
+    "③ estar por는 가격 표현이 아니에요."
+   ],
+   "key": [
+    "estar a",
+    "por",
+    "가격"
+   ],
+   "summary": "가격은 estar a, 단위당은 por예요.",
+   "status": "ok",
+   "steps": [
+    "가격을 말할 때 estar a + 가격을 써요.",
+    "단위당은 por를 써서 por kilo예요.",
+    "그래서 a - por예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "gustar·encantar류 동사의 쓰임이 틀린 문장을 고르는 문제예요.",
+   "area": "문법-역구조 동사",
+   "why": "간접목적대명사 le가 없어서 ③이 문법적으로 틀렸어요.",
+   "wrong": [
+    "① Me gustas tú는 '나는 네가 좋아'로 맞아요.",
+    "② 복수 주어라 gustan이 맞아요.",
+    "④ A mí me encanta + 동사원형이 맞아요."
+   ],
+   "key": [
+    "encantar",
+    "간접목적대명사",
+    "le"
+   ],
+   "summary": "a+사람을 써도 le가 필요해요.",
+   "status": "ok",
+   "steps": [
+    "gustar, encantar는 간접목적대명사가 꼭 필요해요.",
+    "Al profesor Jiménez처럼 a+명사로 써도 le를 함께 써야 해요.",
+    "③은 le가 빠졌어요(Al profesor Jiménez le encanta)."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "saber와 conocer의 쓰임이 틀린 문장을 고르는 문제예요.",
+   "area": "문법-saber/conocer",
+   "why": "conocer는 동사원형을 목적어로 받지 않아요. ②는 Juan sabe hacer tortilla로 써야 해요.",
+   "wrong": [
+    "① 사실(la verdad)은 saber로 맞아요.",
+    "③ 장소(México)는 conocer로 맞아요.",
+    "④ 작품(novela)은 conocer로 맞아요."
+   ],
+   "key": [
+    "saber",
+    "conocer",
+    "동사원형"
+   ],
+   "summary": "~할 줄 안다는 saber + 동사원형이에요.",
+   "status": "ok",
+   "steps": [
+    "saber는 사실·방법(saber + 동사원형)을 알 때 써요.",
+    "conocer는 사람·장소·작품을 경험으로 알 때 써요.",
+    "'토르티야 만들 줄 안다'는 sabe hacer라야 해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "다리가 아프다는 대답 앞에 올 질문으로 알맞지 않은 것을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "①, ②, ④는 모두 상태를 묻는 질문인데 ③은 취향을 물어 대답과 맞지 않아요.",
+   "wrong": [
+    "① Qué tiene는 '어디가 안 좋아요?'로 알맞아요.",
+    "② Qué le pasa는 '무슨 일이에요?'로 알맞아요.",
+    "④ Qué tal se encuentra는 '몸 상태가 어때요?'로 알맞아요."
+   ],
+   "key": [
+    "qué le pasa",
+    "doler",
+    "상태 질문"
+   ],
+   "summary": "취향을 묻는 질문은 맞지 않아요.",
+   "status": "ok",
+   "steps": [
+    "B가 '다리가 많이 아파서 그래'라고 이유를 말해요.",
+    "앞 질문은 '무슨 일이에요/어디 안 좋아요'여야 해요.",
+    "Qué le gusta(무엇을 좋아하세요)는 맞지 않아요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "요리 설명 문장을 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "독해-번역",
+   "why": "'가지와 호박을 색이 날 때까지 해바라기유에 튀기세요'가 바른 번역이에요.",
+   "wrong": [
+    "② 색이 나는 대상이 기름이 아니라 채소예요.",
+    "③ 꺼내 식히라는 말은 없어요.",
+    "④ Fría를 '차가운'으로 잘못 봤어요."
+   ],
+   "key": [
+    "freír",
+    "hasta que",
+    "berenjena"
+   ],
+   "summary": "Fría는 '튀기세요'라는 명령형이에요.",
+   "status": "ok",
+   "steps": [
+    "Fría는 freír(튀기다)의 usted 명령형이에요.",
+    "berenjena는 가지, calabacín은 호박, aceite de girasol은 해바라기유예요.",
+    "hasta que cojan color는 '색이 날 때까지'예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "경제활동 관련 문장을 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "독해-번역",
+   "why": "darse de alta como trabajador por cuenta propia = 개인사업자 등록을 하다라서 ①이 맞아요.",
+   "wrong": [
+    "② 노조 가입은 원문에 없어요.",
+    "③ 가치를 높인다는 말은 없어요.",
+    "④ 계좌 개설·근로자 입증은 없어요."
+   ],
+   "key": [
+    "darse de alta",
+    "por cuenta propia",
+    "자영업자"
+   ],
+   "summary": "개인사업자로 등록해야 한다는 뜻이에요.",
+   "status": "ok",
+   "steps": [
+    "darse de alta는 '등록하다'예요.",
+    "trabajador por cuenta propia는 '자영업자, 개인사업자'예요.",
+    "'경제활동을 하면 개인사업자로 등록해야 한다'는 뜻이에요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "El mundo es un pañuelo의 뜻을 대신할 말을 고르는 문제예요.",
+   "area": "관용 표현",
+   "why": "이 관용구는 '세상 참 좁다'는 뜻이라 pequeño가 알맞아요.",
+   "wrong": [
+    "① grande는 반대 뜻이에요.",
+    "③ vicioso는 '악한, 타락한'이에요.",
+    "④ complicado는 '복잡한'이에요."
+   ],
+   "key": [
+    "un pañuelo",
+    "세상 좁다",
+    "pequeño"
+   ],
+   "summary": "세상은 좁다 = El mundo es un pañuelo예요.",
+   "status": "ok",
+   "steps": [
+    "El mundo es un pañuelo는 '세상은 손수건처럼 작다(좁다)'라는 관용구예요.",
+    "뒤의 '결국 모든 것이 알려진다'와도 이어져요.",
+    "그래서 pequeño(작은)로 바꿀 수 있어요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "현대 히스패닉 가족에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "글은 도시 이야기만 하고 농촌이 전통 구조를 유지한다는 내용은 없어서 ③이 일치하지 않아요.",
+   "wrong": [
+    "① La estructura tradicional va desapareciendo en los centros urbanos와 일치해요.",
+    "② El tamaño promedio ... está disminuyendo와 일치해요.",
+    "④ 두 부모 모두 밖에서 일하는 가족이 많다는 내용과 일치해요."
+   ],
+   "key": [
+    "familia hispánica",
+    "centros urbanos",
+    "내용 일치"
+   ],
+   "summary": "농촌 이야기는 글에 없어요.",
+   "status": "ok",
+   "steps": [
+    "글은 대도시에서 맞벌이 가족이 많고 전통 구조가 사라진다고 해요.",
+    "도시 가족의 평균 규모가 줄어든다고 해요.",
+    "농촌(시골)에 대한 언급은 없어요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "중미 이민 행렬(caravanas)에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "최초 행렬은 온두라스인이 시작했으니 엘살바도르라고 한 ②가 틀렸어요.",
+   "wrong": [
+    "① 베네수엘라인도 포함된다고 해 일치해요.",
+    "③ cruzando múltiples fronteras와 일치해요.",
+    "④ 과테말라 이민자가 가난과 폭력 때문에 떠났다고 해 일치해요."
+   ],
+   "key": [
+    "caravanas",
+    "hondureños",
+    "migrantes"
+   ],
+   "summary": "첫 행렬은 온두라스에서 시작했어요.",
+   "status": "ok",
+   "steps": [
+    "첫 행렬은 2018년 10월 약 1,000명의 온두라스인이 시작했다고 해요.",
+    "이후 과테말라·엘살바도르 이민자가 가난과 폭력 때문에 뒤따랐어요.",
+    "지금은 베네수엘라·쿠바·아이티인도 함께해요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "guardias tumbados에 관한 글의 주제를 고르는 문제예요.",
+   "area": "독해-주제",
+   "why": "과속방지턱 확산에 따른 위험과 법적 논쟁이 글의 주제라서 ②예요.",
+   "wrong": [
+    "① 스쿨존 이야기는 없어요.",
+    "③ 단속카메라 이야기가 아니에요.",
+    "④ 암행순찰차 이야기가 아니에요."
+   ],
+   "key": [
+    "guardias tumbados",
+    "과속방지턱",
+    "Reglamento de Circulación"
+   ],
+   "summary": "guardias tumbados는 과속방지턱이에요.",
+   "status": "ok",
+   "steps": [
+    "guardias tumbados('누운 경찰')는 과속방지턱을 말해요.",
+    "차량 완충장치·조향에 주는 피해, 소음, 법적 공백과 배상 문제를 다뤄요.",
+    "새 도로교통규칙은 기준을 지키면 장애물이 아니라고 해요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "젊은이들의 은어(jerga)에 관한 글의 주제를 고르는 문제예요.",
+   "area": "독해-주제",
+   "why": "글은 은어 사용이 나이와 관련된다는 점을 말해서 ④가 주제예요.",
+   "wrong": [
+    "① 세대 간 문화 갈등은 다루지 않아요.",
+    "② 고령화 사회 이야기가 아니에요.",
+    "③ 은어의 사회적 문제점을 말하지 않아요."
+   ],
+   "key": [
+    "jerga",
+    "edad",
+    "madurar"
+   ],
+   "summary": "은어는 나이에 따른 현상이에요.",
+   "status": "ok",
+   "steps": [
+    "은어는 문화가 아니라 나이에 따른 것이라고 해요.",
+    "성숙하면서 은어를 버린다고 해요.",
+    "어른은 돈이 있으니 'simpa'(무전취식)를 하지 않는다는 예를 들어요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'지중해식 식단' 표현에 관한 글의 주제를 고르는 문제예요.",
+   "area": "독해-주제",
+   "why": "지중해식 식단이라는 말이 왜곡되어 쓰이니 과학적 개념을 구별해 이해해야 한다는 것이 주제예요.",
+   "wrong": [
+    "① 특징과 장단점을 설명하는 글이 아니에요.",
+    "② 수명 효과는 언급되지 않아요.",
+    "④ 다른 지역의 영향은 다루지 않아요."
+   ],
+   "key": [
+    "dieta mediterránea",
+    "alegación de salud",
+    "concepto científico"
+   ],
+   "summary": "지중해식 식단 개념의 왜곡을 지적하는 글이에요.",
+   "status": "ok",
+   "steps": [
+    "식품 산업이 '지중해식 식단'을 건강 주장처럼 남용해 가공식품·술·과자를 홍보한다고 해요.",
+    "과학적 개념과 미디어·대중적 개념을 구분해야 한다고 말해요.",
+    "즉 왜곡을 지적하고 올바른 이해가 필요하다는 글이에요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "쌍둥이 출산 이야기와 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "estaba en camino la adopción, nos vimos sorprendidos por el embarazo에 따라 입양 절차 중 임신한 것이 맞아요.",
+   "wrong": [
+    "① 글쓴이는 분만실이 아니라 다른 방으로 불려 갔어요.",
+    "② 산모는 마취에서 회복 중이라 마취를 했어요.",
+    "④ 치료는 출산 전 임신을 위해 받은 것이에요."
+   ],
+   "key": [
+    "mellizos",
+    "adopción",
+    "embarazo"
+   ],
+   "summary": "입양을 기다리던 중 임신했어요.",
+   "status": "ok",
+   "steps": [
+    "글쓴이는 병원 방송으로 불려 가 의사에게서 아기들을 받아요.",
+    "의사가 산모는 마취에서 회복 중이라고 말해요.",
+    "여러 치료가 효과가 없던 뒤 입양을 진행 중이었는데 임신 소식에 놀랐다고 해요."
+   ]
+  }
+ ]
+}
