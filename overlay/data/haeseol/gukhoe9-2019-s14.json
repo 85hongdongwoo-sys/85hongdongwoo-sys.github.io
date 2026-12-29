@@ -1,0 +1,322 @@
+{
+ "exam": "gukhoe9",
+ "year": "2019",
+ "subj": "s14",
+ "name": "2019 국회직 9급 전기이론",
+ "sname": "전기이론",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 5,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "20A 전류원에 3Ω과 (2Ω+5H) 가지가 병렬로 연결된 회로에서, 스위치를 닫기 직전 인덕터 전류를 구하는 문제예요.",
+   "area": "회로이론-과도현상",
+   "why": "t=0 직전에는 정상상태라 인덕터가 단락이고, 2Ω 가지로 12A가 흘러요.",
+   "wrong": [
+    "① 10A는 전류가 똑같이 나뉜다고 잘못 계산한 값이에요.",
+    "③ 14A는 전류분배 결과와 맞지 않아요.",
+    "④ 16A는 전류분배 결과와 맞지 않아요.",
+    "⑤ 18A는 전류분배 결과와 맞지 않아요."
+   ],
+   "key": [
+    "정상상태",
+    "인덕터 단락",
+    "전류분배"
+   ],
+   "summary": "직류 정상상태에서 L은 단락이고, I_L = 20×3/5 = 12A예요.",
+   "status": "ok",
+   "steps": [
+    "스위치가 오래 열려 있었으므로 직류 정상상태에서 인덕터는 단락(도선)처럼 동작해요.",
+    "20A가 3Ω 가지와 2Ω 가지로 나뉘므로 전류분배 법칙을 써요.",
+    "I_L = 20 × 3/(3+2) = 12A예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 3,
+   "answer": 5,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "병렬 1Ω, 직렬 2Ω, 병렬 1Ω인 π형 2단자쌍 회로의 ABCD(전송) 파라미터를 구하는 문제예요.",
+   "area": "회로이론-2포트 회로",
+   "why": "π형 회로의 ABCD 공식에 대입하면 A=3, B=2, C=4, D=3이에요.",
+   "wrong": [
+    "① C=1, D=2는 공식과 맞지 않아요.",
+    "② A=2, B=3은 공식과 맞지 않아요.",
+    "④ A=2, B=2, C=4, D=4는 공식과 맞지 않아요.",
+    "⑤ B=4, C=2는 공식과 맞지 않아요."
+   ],
+   "key": [
+    "ABCD 파라미터",
+    "π형 회로",
+    "전송 행렬"
+   ],
+   "summary": "π형 회로는 A=1+ZY2, B=Z, C=Y1+Y2+ZY1Y2, D=1+ZY1이에요.",
+   "status": "ok",
+   "steps": [
+    "어드미턴스 Y1 = 1 S, 직렬 임피던스 Z = 2Ω, Y2 = 1 S인 π형 회로예요.",
+    "A = 1 + Z·Y2 = 3, B = Z = 2예요.",
+    "C = Y1 + Y2 + Z·Y1·Y2 = 1+1+2 = 4, D = 1 + Z·Y1 = 3이에요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "전압원 두 개와 종속전압원 4I1이 있는 세 가지 병렬 회로에서 V1과 I1을 구하는 문제예요.",
+   "area": "회로이론-종속전원",
+   "why": "마디 해석으로 V1 = 8V, I1 = -1A가 나와요. 가지 전류 합 -2 -1 +3 = 0으로 검산돼요.",
+   "wrong": [
+    "② I1 = 2는 KCL을 만족하지 않아요.",
+    "③ V1 = 16은 KCL을 만족하지 않아요.",
+    "④ V1 = 16, I1 = 2는 KCL을 만족하지 않아요.",
+    "⑤ V1 = 24, I1 = -3은 KCL을 만족하지 않아요."
+   ],
+   "key": [
+    "마디 해석",
+    "KCL",
+    "종속전원"
+   ],
+   "summary": "마디 해석으로 V1 = 8V, I1 = -1A예요.",
+   "status": "ok",
+   "steps": [
+    "위쪽 마디 전압을 V1로 두고 아래로 흐르는 가지 전류를 쓰면 (V1-12)/2, I1 = (V1-12)/4, (V1-4I1)/4예요.",
+    "KCL: (V1-12)/2 + (V1-12)/4 + (V1-4I1)/4 = 0이에요. V1-4I1 = 12이므로 셋째 항은 3이에요.",
+    "(V1-12)·3/4 = -3 → V1 = 8V, I1 = (8-12)/4 = -1A예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 5,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 11,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "6V 전원, 10Ω, 20Ω, R이 직렬로 연결되고 R 양단 전압이 1V일 때 R을 구하는 문제예요.",
+   "area": "회로이론-직렬회로",
+   "why": "전압 분배로 R/(30+R) = 1/6이 되어 R = 6Ω이에요.",
+   "wrong": [
+    "① R=2면 R 전압은 6×2/32 ≈ 0.375V예요.",
+    "② R=3이면 약 0.55V예요.",
+    "③ R=4면 약 0.71V예요.",
+    "④ R=5면 약 0.86V예요."
+   ],
+   "key": [
+    "직렬회로",
+    "전압 분배",
+    "KVL"
+   ],
+   "summary": "R/(30+R) = 1/6 → R = 6Ω이에요.",
+   "status": "ok",
+   "steps": [
+    "직렬회로라 전류는 I = 1/R이에요.",
+    "KVL: 6 = I(10+20+R) = (30+R)/R이에요.",
+    "6R = 30 + R → R = 6Ω이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 14,
+   "answer": 5,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "평형 3상 Y결선과 Δ결선의 전압·전류 관계 중 옳은 것을 고르는 문제예요.",
+   "area": "교류회로-3상 결선",
+   "why": "ㄱ(Y결선 선간전압 √3배, 30° 앞섬)과 ㄹ(Δ결선 선전류 √3배, 30° 뒤짐)이 맞아요.",
+   "wrong": [
+    "① ㄴ: Y결선은 선전류와 상전류가 같아요.",
+    "② ㄷ: Δ결선은 선간전압과 상전압이 같아요.",
+    "④ ㄴ과 ㄷ 모두 틀려요.",
+    "⑤ ㄴ이 틀려요."
+   ],
+   "key": [
+    "Y결선",
+    "Δ결선",
+    "√3배"
+   ],
+   "summary": "Y는 전압이 √3배·30° 앞섬, Δ는 전류가 √3배·30° 뒤짐이에요.",
+   "status": "ok",
+   "steps": [
+    "Y결선은 선전류와 상전류가 같고, 선간전압이 상전압의 √3배이며 30° 앞서요.",
+    "Δ결선은 선간전압과 상전압이 같고, 선전류가 상전류의 √3배이며 30° 뒤져요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": null,
+   "text": null,
+   "area": null,
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  }
+ ]
+}
