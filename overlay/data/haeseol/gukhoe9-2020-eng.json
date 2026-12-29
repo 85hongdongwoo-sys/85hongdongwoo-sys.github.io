@@ -1,0 +1,533 @@
+{
+ "exam": "gukhoe9",
+ "year": "2020",
+ "subj": "eng",
+ "name": "2020 국회직 9급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "표현의 자유라는 권리를 '얻기까지' 피의 대가가 있었다는 글에서 attainment와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "attainment(획득)와 procurement(획득·입수)는 무언가를 얻어 낸다는 의미가 같아요.",
+   "wrong": [
+    "② suppliance는 '탄원, 간청'이라는 뜻이에요.",
+    "③ requirement는 '요구 사항'이에요.",
+    "④ process는 '과정'이에요.",
+    "⑤ delinquency는 '비행, 체납'이에요."
+   ],
+   "key": [
+    "attainment",
+    "procurement",
+    "획득"
+   ],
+   "summary": "attainment = procurement(획득)",
+   "status": "ok",
+   "steps": [
+    "attainment는 '획득, 달성'이라는 뜻이에요.",
+    "'the way to its attainment'는 그 권리를 얻기까지의 길을 말해요.",
+    "'획득, 조달'이라는 뜻의 procurement가 가장 가까워요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "나노 크기로 줄어든 원소가 초능력을 갖게 된다는 글에서 어법상 틀린 부분을 고르는 문제예요.",
+   "area": "어법-분사구문",
+   "why": "원소가 가장 작은 크기로 '줄여질 때'라는 수동 의미이므로 reducing이 아니라 reduced가 맞아요.",
+   "wrong": [
+    "① have found는 주어 Nanoscientists와 수가 맞는 현재완료예요.",
+    "③ slaying은 앞의 conductivity, detection 등과 함께 나열된 동명사구예요.",
+    "④ that detects는 단수 선행사 a super-material을 받는 주격 관계대명사절이에요.",
+    "⑤ capable of identifying은 smart plastic wrap을 꾸미는 형용사구예요."
+   ],
+   "key": [
+    "분사구문",
+    "수동태",
+    "의미상 주어"
+   ],
+   "summary": "원소가 '줄여지는' 것 → reduced",
+   "status": "ok",
+   "steps": [
+    "when 분사구문의 의미상 주어는 주절의 주어 certain elements예요.",
+    "원소는 스스로 줄이는 것이 아니라 '줄여지는' 대상이므로 수동인 reduced가 와야 해요.",
+    "나머지 have found(현재완료), slaying(나열된 동명사), that detects(주격 관계대명사), capable of(형용사구)는 모두 맞아요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "근력 운동이 먼저 신경계를 바꾼다는 연구 글에서 어법상 틀린 부분을 고르는 문제예요.",
+   "area": "어법-관계대명사",
+   "why": "콤마 뒤 계속적 용법에서는 that을 쓸 수 없으므로 ②의 that은 which로 고쳐야 해요.",
+   "wrong": [
+    "① do는 nervous systems(복수)에 맞춘 대동사예요.",
+    "③ that은 suggests의 목적어절을 이끄는 접속사예요.",
+    "④ that은 and로 연결된 두 번째 목적어절 접속사예요.",
+    "⑤ what은 선행사를 포함한 관계대명사로 constitutes의 주어예요."
+   ],
+   "key": [
+    "계속적 용법",
+    "관계대명사 that",
+    "which"
+   ],
+   "summary": "콤마 뒤 계속적 용법 → which",
+   "status": "ok",
+   "steps": [
+    "The study 뒤에 콤마가 있어 계속적 용법의 관계절이에요.",
+    "관계대명사 that은 계속적 용법에 쓸 수 없으므로 which가 되어야 해요.",
+    "① do는 앞의 strengthen and change를 받는 대동사, ③④ that은 suggests의 목적어절, ⑤ what은 constitutes의 주어 역할을 해요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "Frank McCourt의 비참한 어린 시절(작고 더럽고 추운 집)을 묘사하는 글의 빈칸에 알맞은 단어를 고르는 문제예요.",
+   "area": "빈칸 추론-어휘",
+   "why": "비참한 생활과 낡고 물이 새는 집을 묘사하므로 '황폐한, 허물어진'의 dilapidated가 가장 알맞아요.",
+   "wrong": [
+    "① decumbent는 '누워 있는'이라는 뜻이에요.",
+    "② unraveled는 '(실 등이) 풀린'이에요.",
+    "③ scribbled는 '휘갈겨 쓴'이에요.",
+    "④ succinct는 '간결한'이에요."
+   ],
+   "key": [
+    "dilapidated",
+    "misery",
+    "빈곤 묘사"
+   ],
+   "summary": "낡고 비참한 집 = dilapidated",
+   "status": "ok",
+   "steps": [
+    "글은 음식 부족, 작고 더럽고 추운 집, 비 오면 물에 잠기는 바닥 등 가난과 비참함을 묘사해요.",
+    "이런 집의 상태를 나타내기에 알맞은 형용사는 '다 허물어져 가는'이라는 뜻의 dilapidated예요.",
+    "나머지 단어는 집이나 비참한 환경과 어울리지 않아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "알코올 중독이 여러 요인과 '연관'되지만 그것들에 의해 '야기'되지는 않는다는 글의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "글 전체가 '연관은 있지만 원인은 아니다'를 보여 주므로, 이론들이 원인과 연관성을 혼동했다는 association이 알맞아요.",
+   "wrong": [
+    "① evidence는 증거로, 원인과 혼동한 대상이 아니에요.",
+    "② alcoholism은 설명 대상 자체예요.",
+    "③ depression은 예시 중 하나일 뿐이에요.",
+    "⑤ self-medication은 글 끝의 세부 내용이에요."
+   ],
+   "key": [
+    "cause",
+    "association",
+    "상관과 인과"
+   ],
+   "summary": "원인(cause)과 연관(association)을 혼동",
+   "status": "ok",
+   "steps": [
+    "예시마다 'associated with but not caused by'라는 표현이 반복돼요.",
+    "즉 일부 이론은 원인(cause)과 단순한 연관(association)을 혼동했다는 뜻이에요.",
+    "따라서 빈칸에는 association이 들어가요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "대부분 사람이 뉴스를 위해 CNN, BBC 같은 전통 매체에 '의지한다'는 빈칸에 알맞은 표현을 고르는 문제예요.",
+   "area": "어휘-구동사",
+   "why": "뉴스를 얻으려고 전통 매체를 찾는다는 의미이므로 turn to(~에 의지하다)가 맞아요.",
+   "wrong": [
+    "① turn out은 '~로 판명되다'예요.",
+    "③ turn into는 '~로 변하다'예요.",
+    "④ turn over는 '뒤집다, 넘기다'예요.",
+    "⑤ turn out of는 '~에서 쫓아내다'예요."
+   ],
+   "key": [
+    "turn to",
+    "의지하다",
+    "구동사"
+   ],
+   "summary": "turn to A for B = B를 얻으려 A에 의지하다",
+   "status": "ok",
+   "steps": [
+    "'turn to A for B'는 'B를 얻으려고 A에 의지하다'라는 뜻이에요.",
+    "빈칸 뒤에 traditional media sources ... for their news가 이어져요.",
+    "따라서 turn to가 알맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "매립지 부족으로 재활용이 늘고, 개인들도 여러 실천을 한다는 글의 (A), (B)에 알맞은 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "(A)는 인과 관계의 As a result, (B)는 앞의 예에 실천을 덧붙이는 In addition이 자연스러워요.",
+   "wrong": [
+    "② However는 (A)의 인과 관계와 맞지 않아요.",
+    "③ Incidentally(그런데)와 Overall(전반적으로)은 흐름과 맞지 않아요.",
+    "④ (B) For instance는 이미 앞에서 예시를 들었으므로 첨가의 의미가 더 적절해요.",
+    "⑤ (B) Particularly(특히)는 강조할 대상이 없어 어색해요."
+   ],
+   "key": [
+    "As a result",
+    "In addition",
+    "인과·첨가"
+   ],
+   "summary": "(A) 결과, (B) 첨가",
+   "status": "ok",
+   "steps": [
+    "(A) 앞은 매립 공간 부족이라는 원인, 뒤는 재활용 확산이라는 결과이므로 As a result가 알맞아요.",
+    "(B) 앞에서 이미 for example로 신문 재활용·옷 기부를 들었고, 뒤에 음식물 퇴비화라는 실천을 하나 더 추가해요.",
+    "따라서 (B)는 In addition이 알맞아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "대의 민주주의의 대표자가 시민과 소통하지 않는 엘리트가 되어 진정한 ○○ 정부가 존재하지 않는다는 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론-어휘",
+   "why": "선출되었지만 시민의 뜻을 대변하지 않으니 진정한 대의(representative) 정부는 없다는 흐름이에요.",
+   "wrong": [
+    "① sincere(진실한)는 정부 형태와 연결이 약해요.",
+    "② responsible은 글의 비판 초점(대표성)과 맞지 않아요.",
+    "③ universal(보편적)은 문맥과 무관해요.",
+    "⑤ perpetual(영구적)은 문맥과 무관해요."
+   ],
+   "key": [
+    "representative democracy",
+    "elites",
+    "대표성"
+   ],
+   "summary": "대표가 시민을 대변 못 함 → 진정한 representative 정부 없음",
+   "status": "ok",
+   "steps": [
+    "글은 공화제와 대의(대표) 민주주의를 다뤄요.",
+    "비판의 핵심은 선출된 대표가 시민을 대변하지 않는다는 점이에요.",
+    "그러므로 '진정으로 대표하는(representative)' 정부가 없다는 뜻이 돼요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'이 새 유행은 사실 아주 오래된 것으로 인도에서 신부를 칠해 주던 것'이라는 문장이 들어갈 위치를 묻는 문제예요.",
+   "area": "문장 삽입",
+   "why": "새 유행 소개 직후, 'Another fad from India' 바로 앞인 ③에 넣어야 흐름이 이어져요.",
+   "wrong": [
+    "① 아직 새 유행이 소개되기 전이에요.",
+    "② 새 유행 소개 문장보다 앞이라 'This new fad'가 가리킬 대상이 없어요.",
+    "④ 비디 담배 이야기 중간이라 맞지 않아요.",
+    "⑤ 글을 마무리하는 부분이라 맞지 않아요."
+   ],
+   "key": [
+    "문장 삽입",
+    "This new fad",
+    "Another fad from India"
+   ],
+   "summary": "새 유행 소개 뒤, 'Another fad from India' 앞",
+   "status": "ok",
+   "steps": [
+    "②번 뒤 문장에서 3주 정도 지속되는 일시적 신체 페인팅이라는 '새 유행'이 소개돼요.",
+    "주어진 문장은 그 유행(헤나)이 인도의 오래된 풍습이라고 설명해요.",
+    "③ 뒤 문장의 'Another fad from India'는 앞에서 인도 유행이 이미 언급되어야 자연스러워요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "주택 대출·은퇴 정책·사회보장 개선을 제안하는 글의 (A), (B)에 알맞은 단어를 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "(A) 제시된 개선책을 모두(both) 실행하는 것이 첫걸음이고, (B) 경제·인종 공정성은 더 이상 별개(separate) 문제가 아니라는 흐름이에요.",
+   "wrong": [
+    "① neither는 앞의 개선 제안을 부정해 흐름과 맞지 않아요.",
+    "② equality issues는 '더 이상 평등 문제가 아니다'가 되어 글의 주장과 반대예요.",
+    "③ either와 social은 논지와 맞지 않아요.",
+    "④ neither는 흐름과 맞지 않고 income도 어색해요."
+   ],
+   "key": [
+    "both",
+    "separate",
+    "경제·인종 공정성"
+   ],
+   "summary": "(A) both, (B) separate",
+   "status": "ok",
+   "steps": [
+    "앞에서 제시한 정책 개선책들을 '모두' 실행하는 것이 첫걸음이라는 뜻이므로 (A)는 both가 자연스러워요.",
+    "마지막 문장은 경제적 공정성과 인종적 공정성이 서로 얽혀 있다는 결론이에요.",
+    "따라서 더 이상 '별개의(separate)' 문제로 볼 수 없다는 뜻이 돼요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "심장마비 증상을 설명하는 글에서 어법상 틀린 부분을 고르는 문제예요.",
+   "area": "어법-비교 구문",
+   "why": "'The more ~, the greater ~' 구문이므로 great을 비교급 greater로 고쳐야 해요.",
+   "wrong": [
+    "① who는 사람 선행사 people을 받는 주격 관계대명사예요.",
+    "② others는 Some people과 짝을 이루는 대명사예요.",
+    "④ The earliest는 최상급으로 맞아요.",
+    "⑤ triggered by는 pain을 꾸미는 과거분사예요."
+   ],
+   "key": [
+    "the 비교급, the 비교급",
+    "greater",
+    "비교 구문"
+   ],
+   "summary": "the more ~, the greater ~",
+   "status": "ok",
+   "steps": [
+    "'the 비교급 ~, the 비교급 …'은 '~할수록 더 …하다'라는 구문이에요.",
+    "앞에 the more signs가 있으므로 뒤도 the greater the chance가 되어야 해요.",
+    "③ the great은 원급이라 틀려요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "경찰이 허가를 받았다면 성공이었을 것이라는 가정법 과거완료 문장의 (A), (B)를 고르는 문제예요.",
+   "area": "어법-가정법",
+   "why": "과거 사실 반대 가정이므로 (A) would have been, (B) If 생략 도치 Had they used가 맞아요.",
+   "wrong": [
+    "② will be와 If they used는 시제가 맞지 않아요.",
+    "③ will have been, If they use는 가정법이 아니에요.",
+    "④ would be와 Have they used는 형태가 틀려요.",
+    "⑤ Had they been used는 '그들이 사용되었다면'이라는 수동 의미가 되어 틀려요."
+   ],
+   "key": [
+    "가정법 과거완료",
+    "도치",
+    "If 생략"
+   ],
+   "summary": "(A) would have been, (B) Had they used",
+   "status": "ok",
+   "steps": [
+    "(A) If절이 had asked(가정법 과거완료)이므로 주절은 would have been이에요.",
+    "(B) 뒤에 it would have been fine이 있어 가정법 과거완료 조건절이 필요해요.",
+    "If they had used에서 If를 생략하고 도치하면 Had they used가 돼요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "건국자들이 자유와 연방의 '보존'은 책임 있는 시민 의식에 달려 있다고 가르쳤다는 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론-어휘",
+   "why": "자유와 연방의 보존(preservation)이 책임 있는 시민 의식에 달려 있다는 의미예요.",
+   "wrong": [
+    "① submission(복종)은 자유와 어울리지 않아요.",
+    "② admonition(훈계)은 문맥과 맞지 않아요.",
+    "③ devastation(파괴)은 반대 의미예요.",
+    "⑤ mitigation(완화)은 문맥과 맞지 않아요."
+   ],
+   "key": [
+    "preservation",
+    "responsible citizenship",
+    "liberty"
+   ],
+   "summary": "자유·연방의 보존 = preservation",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤 our liberty and our union이 책임 있는 시민 의식에 달려 있다는 내용이에요.",
+    "자유와 연방을 '지키는 것'이 시민의 책임에 달렸다는 뜻이 자연스러워요.",
+    "따라서 preservation(보존)이 알맞아요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "코넬대 연구팀이 밝힌 '정직하지 못한 이메일'의 특징으로 옳지 않은 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "글은 거짓말하는 사람이 더 많은 세부 내용을 준다고 했으므로 '자세한 설명을 회피한다'는 옳지 않아요.",
+   "wrong": [
+    "① 28% 더 길다고 나와요.",
+    "② 감각동사를 더 많이 쓴다고 나와요.",
+    "③ 3인칭 과다 사용이 거짓 지표로 나와요.",
+    "④ 부정적 형용사·동사의 잦은 사용이 지표로 나와요."
+   ],
+   "key": [
+    "falsehood indicators",
+    "28% longer",
+    "more detail"
+   ],
+   "summary": "거짓 이메일은 오히려 더 자세함",
+   "status": "ok",
+   "steps": [
+    "거짓 이메일은 평균 28% 더 길고, see·feel 같은 감각동사를 더 많이 써요.",
+    "거짓 지표로 3인칭 과다 사용, 부정적 형용사·동사의 잦은 사용이 제시돼요.",
+    "거짓말할 때 설득력을 걱정해 오히려 더 자세하게 설명하는 경향이 있다고 했어요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "윌리엄 텔 이야기에서 사역동사 make와 suggest 뒤의 동사 형태를 고르는 문제예요.",
+   "area": "어법-동사 형태",
+   "why": "(A) bring, (B) to stand, (C) shoot 조합인 ②가 맞아요.",
+   "wrong": [
+    "① (A) to bring, (C) shot이 틀려요.",
+    "③ (B) stand, (C) shot이 틀려요.",
+    "④ (C) shot이 틀려요.",
+    "⑤ (A) to bring, (B) stand가 틀려요."
+   ],
+   "key": [
+    "사역동사 make",
+    "수동태 to부정사",
+    "suggest+(should) 동사원형"
+   ],
+   "summary": "bring / to stand / shoot",
+   "status": "ok",
+   "steps": [
+    "(A) make+목적어+동사원형: make the hunter's own skill bring him to grief → bring이에요.",
+    "(B) 사역동사 make가 수동태(be made)가 되면 to부정사가 와요 → to stand예요.",
+    "(C) 제안 동사 suggest 뒤 that절에서는 (should)+동사원형 → shoot이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "네팔 고르카 지역 지진 피해를 다룬 글에서 흐름과 무관한 문장을 고르는 문제예요.",
+   "area": "무관한 문장",
+   "why": "피해 서술의 흐름 속에서 ④만 재건 방법을 묻는 질문이라 흐름과 무관해요.",
+   "wrong": [
+    "① 집이 쉽게 무너진 이유를 설명해 흐름에 맞아요.",
+    "② 사진가가 본 피해 현장이에요.",
+    "③ 건물이 무너진 모습을 묘사해요.",
+    "⑤ 추가 지진이라는 다음 피해로 이어져요."
+   ],
+   "key": [
+    "무관한 문장",
+    "지진 피해",
+    "흐름"
+   ],
+   "summary": "피해 서술 속 재건 질문(④)이 무관",
+   "status": "ok",
+   "steps": [
+    "글은 진흙으로 쌓은 집 → 쉽게 무너짐 → 사진가가 본 폐허 → 두 번째 지진 순서로 피해 상황을 서술해요.",
+    "④는 '땅이 언제 흔들릴지 모르는데 어떻게 재건하나'라는 재건 문제 질문이에요.",
+    "④ 뒤 ⑤ 'Worst of all, there was more to come'은 ③의 피해 서술과 바로 이어져요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'또한 방어적 비관주의는 일부에게 유용한 인지 전략'이라는 문장이 들어갈 위치를 묻는 문제예요.",
+   "area": "문장 삽입",
+   "why": "주어진 문장의 '방어적 비관주의'를 ④ 뒤 문장(기대를 낮추고 철저히 대비)이 구체적으로 설명하므로 ④가 알맞아요.",
+   "wrong": [
+    "① 글의 시작 부분이라 In addition이 올 수 없어요.",
+    "② 지도자 장점 설명 바로 뒤라 연결이 어색해요.",
+    "③ 뒤 문장(비관의 정도와 사회 조건)과 이어지지 않아요.",
+    "⑤ 방어적 비관주의 설명 뒤라 순서가 맞지 않아요."
+   ],
+   "key": [
+    "defensive pessimism",
+    "In addition",
+    "문장 삽입"
+   ],
+   "summary": "방어적 비관주의의 설명 바로 앞(④)",
+   "status": "ok",
+   "steps": [
+    "앞에서 비관주의의 장점(더 나은 지도자, 선전에 대한 저항)이 나열돼요.",
+    "④ 뒤 문장 'They set their expectations low ... preparing thoroughly'는 방어적 비관주의의 구체적 설명이에요.",
+    "따라서 그 설명 바로 앞인 ④에 넣어야 They가 defensive pessimists를 가리키며 자연스러워요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "약 2억 5천만 년 전 대멸종(Great Dying)을 설명한 글의 제목을 고르는 문제예요.",
+   "area": "제목",
+   "why": "글의 중심은 대량 멸종이 지구 생명에 끼친 영향이므로 'The Earth Affected by Mass Die-offs'가 가장 알맞아요.",
+   "wrong": [
+    "② 화산 폭발은 가능한 원인 중 하나일 뿐이에요.",
+    "③ 생명의 시작은 다루지 않아요.",
+    "④ 운석 충돌도 가설 중 하나일 뿐이에요.",
+    "⑤ 화산을 원인으로 단정하지 않았어요."
+   ],
+   "key": [
+    "Great Dying",
+    "mass extinction",
+    "제목"
+   ],
+   "summary": "대량 멸종이 지구에 끼친 영향",
+   "status": "ok",
+   "steps": [
+    "글은 지구 역사의 여러 멸종 사건 중 가장 큰 Great Dying을 소개해요.",
+    "원인으로 소행성, 메탄 방출, 화산 활동 등 여러 가설을 제시해요.",
+    "동물 과의 57%, 속의 83%가 사라졌다는 대량 멸종의 영향을 강조해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "달러 몰락 예측이 과장되었다는 주어진 글 뒤 (A)~(C)의 순서를 정하는 문제예요.",
+   "area": "글의 순서",
+   "why": "배경(B) → 비판의 구체적 내용(C) → 반전과 현재 상황(A)의 순서가 자연스러워요.",
+   "wrong": [
+    "① (A)의 But 반전이 처음에 올 수 없어요.",
+    "② (A) 뒤 (C)는 비판 내용이 반전 뒤에 와서 어색해요.",
+    "④ (C)가 처음이면 위기 배경이 빠져요.",
+    "⑤ (A)가 (B)보다 앞서면 시간 순서가 맞지 않아요."
+   ],
+   "key": [
+    "글의 순서",
+    "demise of the dollar",
+    "반전"
+   ],
+   "summary": "(B) 배경 → (C) 비판 → (A) 반전",
+   "status": "ok",
+   "steps": [
+    "(B)는 2008~09년 금융 위기 이후 달러 몰락 예측이 쏟아졌다는 배경이에요.",
+    "(C)는 베이징·모스크바 등의 정책 입안자들이 달러 체제를 비판한 구체적 내용으로 (B)를 이어요.",
+    "(A)는 'But here we are, six years after'로 반전하며 달러가 여전히 강하다고 결론 내려요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "스마트폰의 특징을 설명한 문장에서 proliferation과 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "proliferation(급증·확산)과 expansion(확대)은 수나 양이 크게 늘어난다는 의미가 같아요.",
+   "wrong": [
+    "① reduction은 '감소'로 반대 의미예요.",
+    "③ prospect는 '전망'이에요.",
+    "④ acquisition은 '획득'이에요.",
+    "⑤ utilization은 '활용'이에요."
+   ],
+   "key": [
+    "proliferation",
+    "expansion",
+    "급증"
+   ],
+   "summary": "proliferation = expansion(확산)",
+   "status": "ok",
+   "steps": [
+    "proliferation은 '급증, 확산'이라는 뜻이에요.",
+    "'proliferation of free or cheap apps'는 무료·저가 앱의 급증을 말해요.",
+    "가장 가까운 뜻은 expansion(확대, 팽창)이에요."
+   ]
+  }
+ ]
+}
