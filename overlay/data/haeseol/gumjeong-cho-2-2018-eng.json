@@ -1,0 +1,513 @@
+{
+ "exam": "gumjeong-cho-2",
+ "year": "2018",
+ "subj": "eng",
+ "name": "2018년 초졸 검정고시 2회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "고양이·가방·귀 그림의 c_t, b_g, e_r 빈칸에 공통으로 들어갈 알파벳을 고르는 문제예요.",
+   "area": "알파벳·낱말",
+   "why": "cat, bag, ear 세 낱말의 빈칸에 모두 a가 들어가므로 ①이 정답이에요.",
+   "wrong": [
+    "② e를 넣으면 cet, beg, eer가 되어 그림과 맞지 않아요.",
+    "③ i를 넣으면 cit, big, eir가 되어 뜻이 맞지 않아요.",
+    "④ o를 넣으면 cot, bog, eor가 되어 그림과 맞지 않아요."
+   ],
+   "key": [
+    "cat",
+    "bag",
+    "ear"
+   ],
+   "summary": "cat·bag·ear의 공통 글자는 a예요.",
+   "status": "ok",
+   "steps": [
+    "고양이는 영어로 cat이에요.",
+    "가방은 bag, 귀는 ear예요.",
+    "세 낱말 모두 빈칸에 a가 들어가요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "동물을 나타내는 낱말이 아닌 것을 고르는 문제예요.",
+   "area": "낱말 뜻",
+   "why": "sun은 '해'를 뜻하므로 동물이 아니에요. 그래서 ④가 정답이에요.",
+   "wrong": [
+    "① cow는 소로 동물이에요.",
+    "② dog는 개로 동물이에요.",
+    "③ pig는 돼지로 동물이에요."
+   ],
+   "key": [
+    "cow",
+    "pig",
+    "sun"
+   ],
+   "summary": "sun(해)만 동물이 아니에요.",
+   "status": "ok",
+   "steps": [
+    "cow는 소, dog는 개, pig는 돼지로 모두 동물이에요.",
+    "sun은 해(태양)라는 뜻이에요.",
+    "동물이 아닌 낱말은 sun이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "엄지를 들고 활짝 웃는 아이 그림과 어울리는 표현을 고르는 문제예요.",
+   "area": "감정 표현",
+   "why": "엄지를 들고 웃는 모습은 기분이 좋다는 뜻이므로 I'm great.가 정답이에요.",
+   "wrong": [
+    "① I'm sad.는 '슬퍼'라는 뜻이라 웃는 그림과 맞지 않아요.",
+    "② I'm sick.는 '아파'라는 뜻이라 맞지 않아요.",
+    "④ Not so good.은 '별로 좋지 않아'라는 뜻이라 맞지 않아요."
+   ],
+   "key": [
+    "great",
+    "기분",
+    "감정"
+   ],
+   "summary": "웃는 얼굴 + 엄지 = I'm great.",
+   "status": "ok",
+   "steps": [
+    "그림 속 아이는 웃으며 두 엄지를 들고 있어요.",
+    "기분이 아주 좋다는 뜻의 표현을 찾아요.",
+    "I'm great.(나는 아주 좋아.)가 알맞아요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "How's the weather?에 It's cloudy.라고 답한 대화에 맞는 그림을 고르는 문제예요.",
+   "area": "날씨 표현",
+   "why": "cloudy는 구름이 낀 날씨이므로 구름 그림 ②가 정답이에요.",
+   "wrong": [
+    "① 해 그림은 sunny(맑음)를 나타내요.",
+    "③ 눈사람 그림은 snowy(눈 옴)를 나타내요.",
+    "④ 우산과 비 그림은 rainy(비 옴)를 나타내요."
+   ],
+   "key": [
+    "weather",
+    "cloudy",
+    "날씨"
+   ],
+   "summary": "cloudy = 구름 낀 날씨.",
+   "status": "ok",
+   "steps": [
+    "How's the weather?는 날씨를 묻는 말이에요.",
+    "It's cloudy.는 '흐려요(구름이 꼈어요)'라는 뜻이에요.",
+    "구름 그림인 ②가 알맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "침대 아래에 있는 모자의 위치를 바르게 표현한 문장을 고르는 문제예요.",
+   "area": "위치 표현",
+   "why": "모자가 침대 아래에 있으므로 under를 쓴 ④가 정답이에요.",
+   "wrong": [
+    "① in은 '~ 안에'라서 맞지 않아요.",
+    "② on은 '~ 위에(붙어서)'라서 맞지 않아요.",
+    "③ over는 '~ 위쪽에'라서 맞지 않아요."
+   ],
+   "key": [
+    "under",
+    "cap",
+    "위치"
+   ],
+   "summary": "침대 밑 = under the bed.",
+   "status": "ok",
+   "steps": [
+    "화살표가 가리키는 모자는 침대 밑 바닥에 있어요.",
+    "'~ 아래에'는 under로 나타내요.",
+    "The cap is under the bed.가 알맞아요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "수미의 자기소개 글에서 알 수 없는 내용을 고르는 문제예요.",
+   "area": "글의 세부 내용",
+   "why": "글에 이름, 출신지, 할 수 있는 것, 좋아하는 음식은 나오지만 학년은 나오지 않으므로 ③이 정답이에요.",
+   "wrong": [
+    "① 이름은 'My name is Sumi.'로 알 수 있어요.",
+    "② 출신지는 'I am from Korea.'로 알 수 있어요.",
+    "④ 좋아하는 음식은 'I like pizza.'로 알 수 있어요."
+   ],
+   "key": [
+    "자기소개",
+    "from",
+    "like"
+   ],
+   "summary": "학년은 글에 없어요.",
+   "status": "ok",
+   "steps": [
+    "My name is Sumi.로 이름을 알 수 있어요.",
+    "I am from Korea.로 출신지를, I like pizza.로 좋아하는 음식을 알 수 있어요.",
+    "학년에 대한 말은 없어요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "어제가 금요일이면 오늘은 무슨 요일인지 고르는 문제예요.",
+   "area": "요일",
+   "why": "어제가 금요일(Friday)이면 오늘은 토요일(Saturday)이므로 ④가 정답이에요.",
+   "wrong": [
+    "① Sunday는 일요일이라 하루가 더 지나야 해요.",
+    "② Tuesday는 화요일이라 맞지 않아요.",
+    "③ Thursday는 목요일로 금요일 전날이에요."
+   ],
+   "key": [
+    "Yesterday",
+    "Friday",
+    "Saturday"
+   ],
+   "summary": "금요일 다음 = Saturday.",
+   "status": "ok",
+   "steps": [
+    "Yesterday was Friday.는 '어제는 금요일이었다'예요.",
+    "금요일 다음 날은 토요일이에요.",
+    "토요일은 Saturday예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "지난 주말에 지호와 나미가 한 일을 대화에서 찾는 문제예요.",
+   "area": "대화 세부 내용",
+   "why": "지호는 영화 보기, 나미는 바이올린 연주를 했으므로 ①이 정답이에요.",
+   "wrong": [
+    "② 나미는 피아노가 아니라 바이올린을 연주했어요.",
+    "③ 지호는 피아노 연주를 하지 않았고 나미도 독서를 하지 않았어요.",
+    "④ 바이올린을 연주한 사람은 나미이고, 독서는 나오지 않아요."
+   ],
+   "key": [
+    "last weekend",
+    "movie",
+    "violin"
+   ],
+   "summary": "지호=영화, 나미=바이올린.",
+   "status": "ok",
+   "steps": [
+    "나미가 What did you do last weekend?라고 물어요.",
+    "지호는 I watched a movie.(영화를 봤어)라고 답해요.",
+    "나미는 I played the violin.(바이올린을 연주했어)이라고 말해요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "시계가 9시 30분, 창밖이 밤, 아이가 자는 그림과 일치하는 문장을 고르는 문제예요.",
+   "area": "그림 묘사",
+   "why": "밤 9시 30분에 잠자리에 드는 그림이므로 I go to bed at nine thirty.인 ②가 정답이에요.",
+   "wrong": [
+    "① 7시에 일어나는 장면이 아니에요.",
+    "③ 3시 30분에 집에 오는 장면이 아니에요.",
+    "④ 8시 30분에 학교에 가는 장면이 아니에요."
+   ],
+   "key": [
+    "go to bed",
+    "nine thirty",
+    "시각"
+   ],
+   "summary": "밤 9:30 잠자리 = go to bed at nine thirty.",
+   "status": "ok",
+   "steps": [
+    "시계의 짧은바늘은 9와 10 사이, 긴바늘은 6을 가리켜 9시 30분이에요.",
+    "창밖에 달과 별이 있어 밤이에요.",
+    "아이가 침대에서 자고 있으니 잠자리에 드는 장면이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "피아노와 의자를 비교해 빈칸에 알맞은 말을 고르는 문제예요.",
+   "area": "비교 표현",
+   "why": "피아노가 의자보다 크므로 bigger인 ④가 정답이에요.",
+   "wrong": [
+    "① faster는 '더 빠른'이라 그림과 관계없어요.",
+    "② shorter는 '더 짧은/작은'이라 반대예요.",
+    "③ smaller는 '더 작은'이라 반대예요."
+   ],
+   "key": [
+    "bigger",
+    "than",
+    "비교"
+   ],
+   "summary": "피아노가 더 크다 = bigger.",
+   "status": "ok",
+   "steps": [
+    "그림에서 피아노가 의자보다 훨씬 커요.",
+    "'더 큰'은 bigger예요.",
+    "The piano is bigger than the chair.가 알맞아요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Can I take a picture here?에 대한 대답으로 알맞지 않은 것을 고르는 문제예요.",
+   "area": "허락 구하기",
+   "why": "Can I ~? 질문에는 Yes, you can./Sure. 등으로 답해야 하므로 Yes, I am.인 ③이 어울리지 않아요.",
+   "wrong": [
+    "① Sure.는 '물론이야'로 허락하는 알맞은 대답이에요.",
+    "② No problem.은 '괜찮아'로 허락하는 알맞은 대답이에요.",
+    "④ Sorry, you can't.는 거절하는 알맞은 대답이에요."
+   ],
+   "key": [
+    "Can I",
+    "허락",
+    "Sure"
+   ],
+   "summary": "Can I ~?에 Yes, I am.은 어색해요.",
+   "status": "ok",
+   "steps": [
+    "Can I ~?는 허락을 구하는 말이에요.",
+    "Sure., No problem.은 허락, Sorry, you can't.는 거절이에요.",
+    "Yes, I am.은 Are you ~? 질문에 하는 대답이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "그림 속 여자아이의 모습과 일치하는 문장을 고르는 문제예요.",
+   "area": "그림 묘사",
+   "why": "아이가 모자를 쓰고 있으므로 ②가 정답이에요.",
+   "wrong": [
+    "① 아이는 책을 들고 있지 않아요.",
+    "③ 아이는 아이스크림을 들고 있지 않아요.",
+    "④ 아이는 안경을 쓰고 있지 않아요."
+   ],
+   "key": [
+    "wearing",
+    "hat",
+    "그림"
+   ],
+   "summary": "모자를 썼다 = wearing a hat.",
+   "status": "ok",
+   "steps": [
+    "여자아이는 리본이 달린 큰 모자를 쓰고 있어요.",
+    "책, 아이스크림, 안경은 보이지 않아요.",
+    "She is wearing a hat.이 알맞아요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "지도에서 은행 가는 길을 알려 주는 대화의 빈칸 ⓐ, ⓑ를 고르는 문제예요.",
+   "area": "길 안내",
+   "why": "곧장 가서 모퉁이에서 왼쪽으로 돌면 은행이 오른쪽에 있으므로 ①이 정답이에요.",
+   "wrong": [
+    "② 왼쪽으로 돈 뒤 은행은 왼쪽이 아니라 오른쪽에 있어요.",
+    "③ 오른쪽으로 돌면 동물원·공원 쪽으로 가게 돼요.",
+    "④ 오른쪽으로 돌면 은행이 나오지 않아요."
+   ],
+   "key": [
+    "turn left",
+    "on your right",
+    "길 안내"
+   ],
+   "summary": "왼쪽으로 돌면 은행은 오른편.",
+   "status": "ok",
+   "steps": [
+    "현재 위치에서 위로 곧장 가면 네거리가 나와요.",
+    "은행은 네거리의 왼쪽 위에 있으니 모퉁이에서 왼쪽으로 돌아요(ⓐ left).",
+    "왼쪽으로 돈 뒤에는 은행이 오른편에 보여요(ⓑ right)."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "좋아하는 계절을 묻고 답하는 대화에서 알 수 있는 것을 고르는 문제예요.",
+   "area": "대화 세부 내용",
+   "why": "B가 여름을 좋아한다고 말했으므로 'B가 좋아하는 계절'인 ④가 정답이에요.",
+   "wrong": [
+    "① 운동에 대한 이야기는 없어요.",
+    "② B가 좋아하는 운동은 나오지 않아요.",
+    "③ A는 질문만 했고 자기가 좋아하는 계절은 말하지 않았어요."
+   ],
+   "key": [
+    "favorite",
+    "season",
+    "summer"
+   ],
+   "summary": "B는 여름을 좋아해요.",
+   "status": "ok",
+   "steps": [
+    "A가 What's your favorite season?이라고 B에게 물어요.",
+    "B가 My favorite season is summer.라고 답해요.",
+    "B가 좋아하는 계절이 여름임을 알 수 있어요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "It's ten dollars.라는 대답에 알맞은 A의 질문을 고르는 문제예요.",
+   "area": "가격 묻기",
+   "why": "가격을 말하는 대답에는 가격을 묻는 How much is it?이 어울리므로 ②가 정답이에요.",
+   "wrong": [
+    "① How are you?는 안부를 묻는 말이에요.",
+    "③ How old are you?는 나이를 묻는 말이에요.",
+    "④ How many apples?는 개수를 묻는 말이라 dollars 대답과 맞지 않아요."
+   ],
+   "key": [
+    "How much",
+    "dollars",
+    "가격"
+   ],
+   "summary": "가격 질문 = How much is it?",
+   "status": "ok",
+   "steps": [
+    "It's ten dollars.는 '10달러예요'라는 가격 대답이에요.",
+    "가격을 묻는 말은 How much is it?이에요.",
+    "따라서 ②가 알맞아요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "전화로 유미를 찾는 말 다음에 이어질 대화의 순서를 고르는 문제예요.",
+   "area": "대화 순서",
+   "why": "전화 받기 → 제안 → 수락 순서이므로 (B)-(C)-(A)인 ④가 정답이에요.",
+   "wrong": [
+    "① 제안을 하기 전에 That's a good idea!가 먼저 나올 수 없어요.",
+    "② 첫 응답이 Speaking.이어야 하는데 (A)가 먼저 나와 어색해요.",
+    "③ (B) 다음에 제안 없이 (A)가 나와 흐름이 맞지 않아요."
+   ],
+   "key": [
+    "Speaking",
+    "Let's",
+    "전화"
+   ],
+   "summary": "Speaking → 제안 → 수락.",
+   "status": "ok",
+   "steps": [
+    "May I speak to Yumi?에 유미 본인이 Speaking.(전데요)이라고 답해요 — (B).",
+    "토니가 Let's go skating this afternoon.이라고 제안해요 — (C).",
+    "유미가 That's a good idea!라고 받아들여요 — (A)."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "장래희망 막대그래프와 일치하는 문장을 고르는 문제예요.",
+   "area": "그래프 읽기",
+   "why": "과학자를 원하는 학생이 2명이므로 Two students want to be scientists.인 ①이 정답이에요.",
+   "wrong": [
+    "② 의사는 3명이 아니라 5명이에요.",
+    "③ 화가는 4명이 아니라 3명이에요.",
+    "④ 요리사는 5명이 아니라 4명이에요."
+   ],
+   "key": [
+    "want to be",
+    "scientist",
+    "그래프"
+   ],
+   "summary": "과학자 2명이 맞아요.",
+   "status": "ok",
+   "steps": [
+    "그래프에서 과학자 2명, 의사 5명, 화가 3명, 요리사 4명이에요.",
+    "①은 과학자 2명이라 그래프와 같아요.",
+    "나머지는 숫자가 서로 바뀌어 있어요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "소라와 진우의 생일 파티 대화와 일치하는 것을 고르는 문제예요.",
+   "area": "대화 세부 내용",
+   "why": "진우가 소라에게 파티에 올 수 있는지 물으며 초대하므로 ②가 정답이에요.",
+   "wrong": [
+    "① 9월 1일은 소라가 아니라 진우의 생일 파티예요.",
+    "③ 소라는 Sorry, I can't.라고 해서 갈 수 없어요.",
+    "④ 삼촌을 방문하는 사람은 진우가 아니라 소라예요."
+   ],
+   "key": [
+    "birthday party",
+    "Can you come",
+    "Sorry, I can't"
+   ],
+   "summary": "진우가 소라를 초대했어요.",
+   "status": "ok",
+   "steps": [
+    "소라가 진우에게 생일 파티가 언제인지 물어요.",
+    "진우는 9월 1일이라고 하며 Can you come to my party?라고 초대해요.",
+    "소라는 삼촌을 방문할 거라서 갈 수 없다고 해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "Whose book is this?에 대한 대답으로 알맞지 않은 것을 고르는 문제예요.",
+   "area": "소유 묻기",
+   "why": "주인을 묻는 질문에 That's OK.는 어울리지 않으므로 ②가 정답이에요.",
+   "wrong": [
+    "① It's mine.은 '내 거야'로 알맞은 대답이에요.",
+    "③ It's Yuna's.는 '유나 거야'로 알맞은 대답이에요.",
+    "④ I don't know.는 '모르겠어'로 쓸 수 있는 대답이에요."
+   ],
+   "key": [
+    "Whose",
+    "mine",
+    "소유"
+   ],
+   "summary": "Whose 질문에 That's OK.는 어색해요.",
+   "status": "ok",
+   "steps": [
+    "Whose ~?는 '누구의 ~?'라고 주인을 묻는 말이에요.",
+    "It's mine., It's Yuna's., I don't know.는 모두 주인에 대한 대답이에요.",
+    "That's OK.는 '괜찮아'라는 뜻으로 질문과 맞지 않아요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "학교 건물 층별 안내 그림과 일치하지 않는 문장을 고르는 문제예요.",
+   "area": "그림 묘사",
+   "why": "우리 교실은 3층인데 fifth floor(5층)라고 했으므로 ③이 그림과 일치하지 않아요.",
+   "wrong": [
+    "① 음악실은 1층(first floor)이 맞아요.",
+    "② 도서관은 2층(second floor)이 맞아요.",
+    "④ 과학실은 4층(fourth floor)이 맞아요."
+   ],
+   "key": [
+    "floor",
+    "classroom",
+    "서수"
+   ],
+   "summary": "우리 교실은 5층이 아니라 3층.",
+   "status": "ok",
+   "steps": [
+    "1층 음악실, 2층 도서관, 3층 우리 교실, 4층 과학실이에요.",
+    "③은 우리 교실이 5층(fifth floor)이라고 했어요.",
+    "우리 교실은 3층(third floor)이므로 틀렸어요."
+   ]
+  }
+ ]
+}

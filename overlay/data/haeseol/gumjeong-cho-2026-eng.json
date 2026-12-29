@@ -1,0 +1,513 @@
+{
+ "exam": "gumjeong-cho",
+ "year": "2026",
+ "subj": "eng",
+ "name": "2026년 초졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "펜(pen), 돼지(pig), 모자(cap) 그림의 빈칸에 공통으로 들어갈 철자를 고르는 문제예요.",
+   "area": "어휘-철자",
+   "why": "pen, pig, cap 모두 p가 들어가요. 그래서 ②가 정답이에요.",
+   "wrong": [
+    "① c를 넣으면 cen, cig처럼 그림과 맞지 않아요.",
+    "③ s를 넣으면 sen, sig, cas로 뜻이 맞지 않아요.",
+    "④ t를 넣으면 ten, tig, cat으로 그림과 맞지 않아요."
+   ],
+   "key": [
+    "pen",
+    "pig",
+    "cap"
+   ],
+   "summary": "pen·pig·cap의 공통 철자는 p예요.",
+   "status": "ok",
+   "steps": [
+    "그림은 펜, 돼지, 야구 모자예요.",
+    "□en은 pen, □ig는 pig예요.",
+    "ca□는 cap이므로 공통 철자는 p예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "What are you doing?에 I'm reading a book.이라고 답한 B가 하는 일을 고르는 문제예요.",
+   "area": "대화-현재 하는 일",
+   "why": "reading a book은 책을 읽는 것, 곧 독서예요. 그래서 ①이 정답이에요.",
+   "wrong": [
+    "② 요리는 cooking이에요.",
+    "③ 운동은 exercising이에요.",
+    "④ 청소는 cleaning이에요."
+   ],
+   "key": [
+    "reading",
+    "book",
+    "What are you doing"
+   ],
+   "summary": "reading a book = 독서예요.",
+   "status": "ok",
+   "steps": [
+    "A가 지금 무엇을 하는지 물어요.",
+    "B는 I'm reading a book(책을 읽고 있어)이라고 해요.",
+    "책 읽기는 독서예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Who is he?(그는 누구니?)에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화-인물 묻기",
+   "why": "사람이 누구냐는 질문에는 He is my brother처럼 누구인지 답해요. 그래서 ③이 정답이에요.",
+   "wrong": [
+    "① Sounds good은 제안에 대한 대답이에요.",
+    "② Today is Sunday는 요일에 대한 대답이에요.",
+    "④ It's nine hundred won은 가격에 대한 대답이에요."
+   ],
+   "key": [
+    "Who",
+    "brother",
+    "인물"
+   ],
+   "summary": "Who is he? → He is my brother.",
+   "status": "ok",
+   "steps": [
+    "Who is he?는 사람이 누구인지 묻는 말이에요.",
+    "누구인지 관계나 이름으로 답해야 해요.",
+    "He is my brother(그는 내 남동생/형이야)가 알맞아요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "공이 어디 있는지 묻자 It's on the chair라고 답한 대화와 맞는 그림을 고르는 문제예요.",
+   "area": "대화-위치",
+   "why": "on the chair는 의자 위라는 뜻이므로 의자 위에 공이 놓인 ③이 정답이에요.",
+   "wrong": [
+    "① 공이 상자 안(in the box)에 있어요.",
+    "② 공이 상자 옆(next to the box)에 있어요.",
+    "④ 공이 의자 아래(under the chair)에 있어요."
+   ],
+   "key": [
+    "on",
+    "chair",
+    "Where"
+   ],
+   "summary": "on the chair = 의자 위예요.",
+   "status": "ok",
+   "steps": [
+    "A가 Where is my ball?(내 공은 어디 있니?)이라고 물어요.",
+    "B는 It's on the chair(의자 위에 있어)라고 해요.",
+    "공이 의자 위에 있는 그림을 찾아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "길 안내(한 블록 직진 후 왼쪽으로 돌면 오른쪽)를 따라가면 나오는 장소를 고르는 문제예요.",
+   "area": "대화-길 안내",
+   "why": "직진 후 좌회전하면 오른편에 박물관이 있으므로 A는 박물관 가는 길을 물었어요. 그래서 ② museum이 정답이에요.",
+   "wrong": [
+    "① 병원은 출발 지점 오른쪽 아래에 있어요.",
+    "③ 학교는 오른쪽으로 돌아야 왼편에 있어요.",
+    "④ 경찰서는 출발 지점 왼쪽 아래에 있어요."
+   ],
+   "key": [
+    "Go straight",
+    "turn left",
+    "museum"
+   ],
+   "summary": "직진 → 좌회전 → 오른쪽은 박물관이에요.",
+   "status": "ok",
+   "steps": [
+    "출발점은 아래쪽, 경찰서와 병원 사이 길이에요.",
+    "한 블록 곧장 올라가 교차로에서 왼쪽으로 돌아요.",
+    "왼쪽으로 돌면 오른쪽(위쪽)에 있는 건물은 박물관이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "수영하는 그림을 보고 Let's go ____에 알맞은 말을 고르는 문제예요.",
+   "area": "어휘-활동",
+   "why": "그림이 수영하는 모습이므로 Let's go swimming이 알맞아요. 그래서 ④가 정답이에요.",
+   "wrong": [
+    "① climbing은 등산·암벽 타기예요.",
+    "② shopping은 쇼핑하기예요.",
+    "③ skating은 스케이트 타기예요."
+   ],
+   "key": [
+    "swimming",
+    "Let's go",
+    "활동"
+   ],
+   "summary": "헤엄치는 그림 → swimming이에요.",
+   "status": "ok",
+   "steps": [
+    "그림에서 사람들이 물속에서 헤엄치고 있어요.",
+    "Let's go 뒤에 활동 이름(-ing)이 들어가요.",
+    "헤엄치는 활동은 swimming이에요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "일과표를 보고 학교 가는 시각을 답하는 문제예요.",
+   "area": "대화-시각",
+   "why": "등교 시각이 08:30이므로 I go to school at eight thirty가 알맞아요. 그래서 ④가 정답이에요.",
+   "wrong": [
+    "① seven(7:00)은 기상 시각이에요.",
+    "② seven thirty(7:30)는 세수 시각이에요.",
+    "③ eight(8:00)는 아침 식사 시각이에요."
+   ],
+   "key": [
+    "What time",
+    "eight thirty",
+    "등교"
+   ],
+   "summary": "등교 08:30 = eight thirty예요.",
+   "status": "ok",
+   "steps": [
+    "A가 What time do you go to school?이라고 물어요.",
+    "일과표에서 '등교'는 08:30이에요.",
+    "8시 30분은 영어로 eight thirty예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "미술을 좋아하고 매일 그림을 그리는 아이의 장래 희망을 고르는 문제예요.",
+   "area": "어휘-직업",
+   "why": "그림을 좋아하고 화가를 상상하므로 I want to be a painter가 알맞아요. 그래서 ①이 정답이에요.",
+   "wrong": [
+    "② pilot은 비행기 조종사예요.",
+    "③ scientist는 과학자예요.",
+    "④ writer는 작가예요."
+   ],
+   "key": [
+    "painter",
+    "draw",
+    "want to be"
+   ],
+   "summary": "그림 그리는 직업은 painter예요.",
+   "status": "ok",
+   "steps": [
+    "I like art, I draw pictures every day라고 했어요.",
+    "아이가 이젤 앞에서 그림 그리는 모습을 상상해요.",
+    "그림 그리는 직업은 painter(화가)예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Can I use your computer?로 A가 허락을 구한 것을 고르는 문제예요.",
+   "area": "대화-허락 구하기",
+   "why": "A는 컴퓨터를 사용해도 되는지 허락을 구했어요. 그래서 ③이 정답이에요.",
+   "wrong": [
+    "① 사진 찍기는 take a picture예요.",
+    "② 연필 빌리기는 borrow a pencil이에요.",
+    "④ 화장실 이용은 use the restroom이에요."
+   ],
+   "key": [
+    "Can I",
+    "use",
+    "computer"
+   ],
+   "summary": "Can I use your computer? = 컴퓨터 써도 돼?",
+   "status": "ok",
+   "steps": [
+    "Can I ~?는 '~해도 되니?'라는 허락 표현이에요.",
+    "use your computer는 네 컴퓨터를 쓰는 것이에요.",
+    "B가 Yes, you can으로 허락했어요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "그림 속 여자아이를 바르게 설명한 문장을 고르는 문제예요.",
+   "area": "묘사-외모",
+   "why": "아이의 머리가 곱슬머리이므로 She has curly hair가 알맞아요. 그래서 ①이 정답이에요.",
+   "wrong": [
+    "② 우산(umbrella)을 들고 있지 않아요.",
+    "③ 모자(hat)를 쓰고 있지 않아요.",
+    "④ 바지(pants)가 아니라 원피스를 입었어요."
+   ],
+   "key": [
+    "curly hair",
+    "외모",
+    "She has"
+   ],
+   "summary": "곱슬머리 = curly hair예요.",
+   "status": "ok",
+   "steps": [
+    "그림 속 아이는 곱슬곱슬한 머리를 하고 있어요.",
+    "우산이나 모자는 없고 원피스를 입고 있어요.",
+    "She has curly hair가 그림과 맞아요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "기린과 판다의 키를 비교하는 문장의 빈칸을 고르는 문제예요.",
+   "area": "문법-비교급",
+   "why": "The panda is shorter than the giraffe(판다는 기린보다 작다)가 알맞아요. 그래서 ②가 정답이에요.",
+   "wrong": [
+    "① short는 비교급이 아니라 than과 쓸 수 없어요.",
+    "③ tall은 비교급이 아니고 뜻도 반대예요.",
+    "④ taller는 판다가 더 크다는 뜻이라 그림과 반대예요."
+   ],
+   "key": [
+    "shorter",
+    "than",
+    "비교급"
+   ],
+   "summary": "판다 < 기린 → shorter than이에요.",
+   "status": "ok",
+   "steps": [
+    "그림에서 판다가 기린보다 훨씬 키가 작아요.",
+    "than이 있으므로 비교급(-er)이 들어가요.",
+    "'더 작은'은 shorter예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "거실 그림을 보고 There is a ____ in the living room의 빈칸을 고르는 문제예요.",
+   "area": "어휘-사물",
+   "why": "거실 그림에 탁자가 있으므로 There is a table이 알맞아요. 그래서 ③이 정답이에요.",
+   "wrong": [
+    "① 책(book)은 그림에 보이지 않아요.",
+    "② 난로(stove)는 그림에 없어요.",
+    "④ 텔레비전(TV)은 그림에 없어요."
+   ],
+   "key": [
+    "table",
+    "There is",
+    "living room"
+   ],
+   "summary": "거실 그림 속 탁자 = table이에요.",
+   "status": "ok",
+   "steps": [
+    "그림에 소파, 스탠드, 낮은 탁자가 있어요.",
+    "선택지 중 그림에 있는 물건을 찾아요.",
+    "탁자는 table이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Whose bag is this?(이건 누구의 가방이니?)에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화-소유",
+   "why": "가방의 주인이 Hana이므로 It's Hana's가 알맞아요. 그래서 ④가 정답이에요.",
+   "wrong": [
+    "① It's big은 크기를 말해요.",
+    "② It's blue는 색깔을 말해요.",
+    "③ It's a hat은 물건 이름이고 가방과 맞지 않아요."
+   ],
+   "key": [
+    "Whose",
+    "Hana's",
+    "소유"
+   ],
+   "summary": "Whose bag? → It's Hana's.",
+   "status": "ok",
+   "steps": [
+    "Whose는 '누구의'라는 뜻으로 주인을 묻는 말이에요.",
+    "가방 이름표에 Hana라고 쓰여 있어요.",
+    "주인을 말하는 It's Hana's(하나의 것이야)가 알맞아요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "내일 무엇을 할지 묻는 말에 I'm going to ride a bike라고 답한 B의 계획을 고르는 문제예요.",
+   "area": "대화-계획",
+   "why": "B는 내일 자전거를 탈 거라고 했어요. 그래서 ①이 정답이에요.",
+   "wrong": [
+    "② 음악 감상은 listen to music이에요.",
+    "③ 텔레비전 보기는 watch TV예요.",
+    "④ 박물관 방문은 visit a museum이에요."
+   ],
+   "key": [
+    "be going to",
+    "ride a bike",
+    "tomorrow"
+   ],
+   "summary": "ride a bike = 자전거 타기예요.",
+   "status": "ok",
+   "steps": [
+    "What are you going to do tomorrow?는 내일 계획을 묻는 말이에요.",
+    "B는 I'm going to ride a bike라고 답해요.",
+    "ride a bike는 자전거 타기예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "에너지를 아끼자는 말 뒤 How about ____?에 알맞은 말을 고르는 문제예요.",
+   "area": "대화-제안",
+   "why": "전등을 끄는 것(turning off the light)이 에너지를 아끼는 방법이에요. 그래서 ④가 정답이에요.",
+   "wrong": [
+    "① 피자 먹기는 에너지 절약과 관계없어요.",
+    "② 축구하기는 에너지 절약과 관계없어요.",
+    "③ 우유 마시기는 에너지 절약과 관계없어요."
+   ],
+   "key": [
+    "save energy",
+    "How about",
+    "turning off"
+   ],
+   "summary": "에너지 절약 → 불 끄기 제안이에요.",
+   "status": "ok",
+   "steps": [
+    "You should save energy(에너지를 아껴야 해)라고 말해요.",
+    "그림에 켜진 전등과 스위치가 있어요.",
+    "에너지 절약 방법으로 불 끄기를 제안해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Why are you happy?에 B가 행복한 이유를 고르는 문제예요.",
+   "area": "대화-이유",
+   "why": "B는 야구 경기를 이겨서 행복하다고 했어요. 그래서 ④가 정답이에요.",
+   "wrong": [
+    "① 시험 이야기는 나오지 않아요.",
+    "② 놀이공원 이야기는 나오지 않아요.",
+    "③ 시계 선물 이야기는 나오지 않아요."
+   ],
+   "key": [
+    "Why",
+    "Because",
+    "won"
+   ],
+   "summary": "won the baseball game = 야구 경기에서 이김이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 왜 행복한지 물어요.",
+    "B는 Because we won the baseball game이라고 답해요.",
+    "won the baseball game은 야구 경기에서 이겼다는 뜻이에요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "A가 사려는 물건과 가격을 바르게 연결한 것을 고르는 문제예요.",
+   "area": "대화-물건 사기",
+   "why": "A가 사려는 것은 양말이고 가격은 5달러예요. 그래서 ②가 정답이에요.",
+   "wrong": [
+    "① 모자(hat)가 아니라 양말이에요.",
+    "③ 모자도 아니고 가격도 10달러가 아니에요.",
+    "④ 가격이 10달러가 아니라 5달러예요."
+   ],
+   "key": [
+    "How much",
+    "socks",
+    "five dollars"
+   ],
+   "summary": "socks 5달러 = 양말 $5예요.",
+   "status": "ok",
+   "steps": [
+    "A가 How much are these socks?라고 물어요.",
+    "socks는 양말이에요.",
+    "B가 They are five dollars라고 했으니 5달러예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "음악회에 와 달라는 글을 쓴 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "음악회에 와 달라고 날짜·장소를 알리는 글이므로 초대하기 위한 글이에요. 그래서 ④가 정답이에요.",
+   "wrong": [
+    "① 고맙다는 말(Thank you)이 없어요.",
+    "② 미안하다는 말(I'm sorry)이 없어요.",
+    "③ 위로하는 내용이 없어요."
+   ],
+   "key": [
+    "초대",
+    "concert",
+    "Can you come"
+   ],
+   "summary": "음악회에 오라고 하는 초대 글이에요.",
+   "status": "ok",
+   "steps": [
+    "제목이 Music Concert예요.",
+    "Can you come to the music concert?라고 물어요.",
+    "날짜(5월 25일)와 장소·시간을 알려 주며 오라고 해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "How often do you wash your hands?(손을 얼마나 자주 씻니?)에 알맞은 대답을 고르는 문제예요.",
+   "area": "대화-빈도",
+   "why": "빈도를 묻는 질문에는 Five times a day처럼 횟수로 답해요. 그래서 ③이 정답이에요.",
+   "wrong": [
+    "① I'm hungry는 배고프다는 말이에요.",
+    "② I have a cold는 감기에 걸렸다는 말이에요.",
+    "④ Today is so hot은 날씨를 말해요."
+   ],
+   "key": [
+    "How often",
+    "times a day",
+    "빈도"
+   ],
+   "summary": "How often? → Five times a day.",
+   "status": "ok",
+   "steps": [
+    "How often은 얼마나 자주인지 횟수를 묻는 말이에요.",
+    "그림은 손 씻는 모습이에요.",
+    "횟수로 답하는 Five times a day(하루에 다섯 번)가 알맞아요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "수호의 자기소개 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "세부 내용 파악",
+   "why": "수호는 미국이 아니라 한국(Korea)에서 왔어요. 그래서 ②가 일치하지 않아요.",
+   "wrong": [
+    "① My name is Suho와 일치해요.",
+    "③ My favorite subject is math와 일치해요.",
+    "④ I can dance very well과 일치해요."
+   ],
+   "key": [
+    "from Korea",
+    "favorite subject",
+    "자기소개"
+   ],
+   "summary": "수호는 한국에서 왔어요(미국 ×).",
+   "status": "ok",
+   "steps": [
+    "My name is Suho → 이름은 수호예요.",
+    "I am from Korea → 한국에서 왔어요.",
+    "좋아하는 과목은 수학이고, 춤을 잘 춰요."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,496 @@
+{
+ "exam": "gumjeong-cho",
+ "year": "2020",
+ "subj": "eng",
+ "name": "2020년 초졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "알파벳 대문자와 소문자가 바르게 짝지어진 것을 찾는 문제예요.",
+   "area": "알파벳",
+   "why": "Q의 소문자는 q라서 ④가 바르게 연결되었어요.",
+   "wrong": [
+    "① K의 소문자는 k예요.",
+    "② L의 소문자는 l이에요.",
+    "③ M의 소문자는 m이에요."
+   ],
+   "key": [
+    "대문자",
+    "소문자",
+    "알파벳"
+   ],
+   "summary": "Q - q가 바른 짝이에요.",
+   "status": "ok",
+   "steps": [
+    "K의 소문자는 k, L은 l, M은 m, Q는 q예요.",
+    "보기에서 짝이 맞는 것을 찾아요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "sunny, Monday, year에 공통으로 들어갈 철자를 찾는 문제예요.",
+   "area": "철자",
+   "why": "sunny, Monday, year에 공통으로 y가 들어가요.",
+   "wrong": [
+    "① d를 넣으면 낱말이 되지 않아요.",
+    "② i를 넣으면 낱말이 되지 않아요.",
+    "③ w를 넣으면 낱말이 되지 않아요."
+   ],
+   "key": [
+    "sunny",
+    "Monday",
+    "year"
+   ],
+   "summary": "세 낱말 모두 y가 들어가요.",
+   "status": "ok",
+   "steps": [
+    "해 그림은 sunny(화창한)예요.",
+    "월요일은 Monday예요.",
+    "2020년은 year(해, 년)예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "지수의 컵 색깔을 묻는 문제예요.",
+   "area": "대화 이해",
+   "why": "black은 검정이에요.",
+   "wrong": [
+    "② 노랑은 yellow예요.",
+    "③ 빨강은 red예요.",
+    "④ 파랑은 blue예요."
+   ],
+   "key": [
+    "color",
+    "black",
+    "cup"
+   ],
+   "summary": "black = 검정이에요.",
+   "status": "ok",
+   "steps": [
+    "Bora가 컵 색깔을 물었어요.",
+    "Jisu가 It's black.이라고 답했어요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'먹지 마세요' 표지판을 영어로 바르게 나타낸 것을 고르는 문제예요.",
+   "area": "표지판",
+   "why": "eat은 '먹다'라서 Don't eat.이 알맞아요.",
+   "wrong": [
+    "② Don't run.은 뛰지 마세요예요.",
+    "③ Don't push.는 밀지 마세요예요.",
+    "④ Don't touch.는 만지지 마세요예요."
+   ],
+   "key": [
+    "Don't",
+    "eat",
+    "표지판"
+   ],
+   "summary": "Don't + 동사 = ~하지 마세요예요.",
+   "status": "ok",
+   "steps": [
+    "표지판에 음식 그림 위로 금지 표시가 있어요.",
+    "'먹지 마세요'는 Don't eat.이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "A가 B에게 허락받은 것을 찾는 문제예요.",
+   "area": "허락 구하기",
+   "why": "take a picture는 사진을 찍다라서 사진 찍기를 허락받았어요.",
+   "wrong": [
+    "② 음식물 먹기는 eat이에요.",
+    "③ 자전거 타기는 ride a bike예요.",
+    "④ 애완동물은 pet이에요."
+   ],
+   "key": [
+    "May I",
+    "take a picture",
+    "허락"
+   ],
+   "summary": "May I ~?는 허락을 구하는 말이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 May I take a picture?라고 물었어요.",
+    "B가 Yes, you may.라고 허락했어요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "B가 가장 좋아하는 과목을 찾는 문제예요.",
+   "area": "대화 이해",
+   "why": "math는 수학이에요.",
+   "wrong": [
+    "① 과학은 science예요.",
+    "② 미술은 art예요.",
+    "④ 체육은 P.E.예요."
+   ],
+   "key": [
+    "favorite",
+    "subject",
+    "math"
+   ],
+   "summary": "math = 수학이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 favorite subject를 물었어요.",
+    "B가 My favorite subject is math.라고 했어요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "이유를 답하는 대화의 빈칸에 들어갈 의문사를 고르는 문제예요.",
+   "area": "의문사",
+   "why": "Because로 이유를 답했으니 Why are you sad?가 알맞아요.",
+   "wrong": [
+    "① Who는 누구를 물어요.",
+    "③ Where는 장소를 물어요.",
+    "④ Whose는 누구의 것인지 물어요."
+   ],
+   "key": [
+    "Why",
+    "Because",
+    "이유"
+   ],
+   "summary": "Why로 묻고 Because로 답해요.",
+   "status": "ok",
+   "steps": [
+    "B가 Because ~(왜냐하면)로 답했어요.",
+    "이유를 묻는 의문사는 Why예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "B가 주말에 한 일을 찾는 문제예요.",
+   "area": "대화 이해",
+   "why": "read a book은 책을 읽었다는 뜻이에요.",
+   "wrong": [
+    "② 수영장은 swimming pool이에요.",
+    "③ 음식 축제는 나오지 않아요.",
+    "④ 할머니 댁은 나오지 않아요."
+   ],
+   "key": [
+    "weekend",
+    "read",
+    "book"
+   ],
+   "summary": "I read a book. = 책을 읽었어요.",
+   "status": "ok",
+   "steps": [
+    "A가 What did you do?라고 물었어요.",
+    "B가 I read a book.이라고 답했어요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "B의 아빠 직업을 찾는 문제예요.",
+   "area": "직업",
+   "why": "doctor는 의사예요.",
+   "wrong": [
+    "① 가수는 singer예요.",
+    "② 경찰은 police officer예요.",
+    "④ 비행기 조종사는 pilot이에요."
+   ],
+   "key": [
+    "doctor",
+    "dad",
+    "직업"
+   ],
+   "summary": "doctor = 의사예요.",
+   "status": "ok",
+   "steps": [
+    "B가 He is my dad.라고 했어요.",
+    "이어서 He is a doctor.라고 했어요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "은행과 병원 사이에 있는 건물을 찾는 문제예요.",
+   "area": "위치 표현",
+   "why": "은행과 병원 사이에 식당이 있으니 restaurant이 알맞아요.",
+   "wrong": [
+    "① bank는 은행으로 기준이 되는 건물이에요.",
+    "② school은 그림에 없어요.",
+    "③ hospital은 병원으로 기준이 되는 건물이에요."
+   ],
+   "key": [
+    "between",
+    "restaurant",
+    "위치"
+   ],
+   "summary": "between A and B = A와 B 사이예요.",
+   "status": "ok",
+   "steps": [
+    "B가 It's between the bank and the hospital.이라고 했어요.",
+    "그림에서 은행과 병원 사이에는 식당이 있어요.",
+    "식당은 restaurant이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Fifth의 빈칸에 들어갈 철자를 찾는 문제예요.",
+   "area": "서수",
+   "why": "5th는 Fifth라서 빈칸에 th가 들어가요.",
+   "wrong": [
+    "① st는 first(1st)에 써요.",
+    "② nd는 second(2nd)에 써요.",
+    "③ rd는 third(3rd)에 써요."
+   ],
+   "key": [
+    "서수",
+    "Fifth",
+    "th"
+   ],
+   "summary": "5번째는 Fifth예요.",
+   "status": "ok",
+   "steps": [
+    "1st, 2nd, 3rd 다음부터는 대부분 th를 붙여요.",
+    "Fourth(4th)처럼 Fifth(5th)도 th예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "B의 증상을 찾는 문제예요.",
+   "area": "아픈 곳 표현",
+   "why": "stomachache는 배가 아픈 것이에요.",
+   "wrong": [
+    "① 열이 나다는 have a fever예요.",
+    "③ 머리가 아프다는 have a headache예요.",
+    "④ 콧물이 흐르다는 have a runny nose예요."
+   ],
+   "key": [
+    "What's wrong",
+    "stomachache",
+    "증상"
+   ],
+   "summary": "stomachache = 배앓이예요.",
+   "status": "ok",
+   "steps": [
+    "A가 What's wrong?이라고 물었어요.",
+    "B가 I have a stomachache.라고 했어요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "B의 어머니 모습을 찾는 문제예요.",
+   "area": "외모 묘사",
+   "why": "긴 머리에 안경을 쓰고 있어요.",
+   "wrong": [
+    "① 모자(hat)는 나오지 않아요.",
+    "③ 짧은 머리가 아니고 모자도 없어요.",
+    "④ 머리가 짧지 않고 길어요."
+   ],
+   "key": [
+    "long hair",
+    "glasses",
+    "look like"
+   ],
+   "summary": "long hair + glasses = 긴 머리, 안경이에요.",
+   "status": "ok",
+   "steps": [
+    "She has long hair.는 머리가 길다는 뜻이에요.",
+    "She wears glasses.는 안경을 쓴다는 뜻이에요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "I'm from Canada.에 알맞은 질문을 고르는 문제예요.",
+   "area": "출신 묻기",
+   "why": "I'm from ~으로 답했으니 Where are you from이 알맞아요.",
+   "wrong": [
+    "① Earth Day가 언제인지 묻는 말이에요.",
+    "③ 책을 쓴 사람을 묻는 말이에요.",
+    "④ 몇 학년인지 묻는 말이에요."
+   ],
+   "key": [
+    "Where",
+    "from",
+    "Canada"
+   ],
+   "summary": "Where are you from? - I'm from ~.",
+   "status": "ok",
+   "steps": [
+    "B는 캐나다에서 왔다고 답했어요.",
+    "출신을 묻는 말은 Where are you from?이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Amy(12세)와 Ben(9세)을 비교하는 말을 고르는 문제예요.",
+   "area": "비교 표현",
+   "why": "Amy가 Ben보다 나이가 많으므로 older가 알맞아요.",
+   "wrong": [
+    "② shorter는 키가 더 작다예요. Amy가 더 커요.",
+    "③ smaller는 더 작다예요.",
+    "④ younger는 나이가 더 어리다예요."
+   ],
+   "key": [
+    "older",
+    "than",
+    "비교"
+   ],
+   "summary": "나이가 많으면 older예요.",
+   "status": "ok",
+   "steps": [
+    "Amy는 12세, Ben은 9세예요.",
+    "Amy가 나이가 더 많아요.",
+    "나이가 더 많다는 older예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "달력에서 생일이 있는 달을 찾는 문제예요.",
+   "area": "월 이름",
+   "why": "생일이 5월 13일이므로 May가 알맞아요.",
+   "wrong": [
+    "① March는 3월이에요.",
+    "② April은 4월이에요.",
+    "④ June은 6월이에요."
+   ],
+   "key": [
+    "May",
+    "birthday",
+    "달력"
+   ],
+   "summary": "5월 = May예요.",
+   "status": "ok",
+   "steps": [
+    "달력이 5월이고 13일에 '내 생일!'이라고 표시되어 있어요.",
+    "5월은 영어로 May예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "A가 이번 토요일에 할 일을 찾는 문제예요.",
+   "area": "계획 말하기",
+   "why": "go swimming은 수영하러 가는 것이에요.",
+   "wrong": [
+    "① 등산은 go hiking이에요.",
+    "② 쇼핑은 go shopping이에요.",
+    "④ 영화 보기는 watch a movie예요."
+   ],
+   "key": [
+    "be going to",
+    "swimming",
+    "Saturday"
+   ],
+   "summary": "A는 수영을 하러 가요.",
+   "status": "ok",
+   "steps": [
+    "B는 태권도를 한다고 했어요.",
+    "A가 I'm going to go swimming.이라고 했어요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "20달러 바지 가격을 영어로 말하는 문제예요.",
+   "area": "숫자",
+   "why": "20달러이므로 twenty가 알맞아요.",
+   "wrong": [
+    "① ten은 10이에요.",
+    "③ thirty는 30이에요.",
+    "④ forty는 40이에요."
+   ],
+   "key": [
+    "How much",
+    "twenty",
+    "dollars"
+   ],
+   "summary": "20 = twenty예요.",
+   "status": "ok",
+   "steps": [
+    "가격표에 $20이라고 쓰여 있어요.",
+    "20은 twenty예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "미나가 권하는 것을 찾는 문제예요.",
+   "area": "제안하기",
+   "why": "병을 재활용하자고 권하고 있어요.",
+   "wrong": [
+    "① 나무 심기는 plant trees예요.",
+    "② 물 절약은 save water예요.",
+    "③ 계단 이용은 use the stairs예요."
+   ],
+   "key": [
+    "should",
+    "recycle",
+    "bottles"
+   ],
+   "summary": "We should ~ = ~해야 해요.",
+   "status": "ok",
+   "steps": [
+    "Mina가 We should recycle bottles.라고 했어요.",
+    "recycle은 재활용하다, bottles는 병이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Hajun이 Tony에게 쓴 글의 목적을 찾는 문제예요.",
+   "area": "글의 목적",
+   "why": "날짜와 장소를 알리고 오라고 하니 초대하려는 글이에요.",
+   "wrong": [
+    "① 불평하는 내용이 없어요.",
+    "② 사과하는 내용이 없어요.",
+    "④ 칭찬하는 내용이 없어요."
+   ],
+   "key": [
+    "invite",
+    "Please come",
+    "sports festival"
+   ],
+   "summary": "Please come ~은 초대하는 표현이에요.",
+   "status": "ok",
+   "steps": [
+    "운동회 날짜(8월 17일)와 할 수 있는 일을 알려 줘요.",
+    "마지막에 Please come to the sports park.라고 했어요."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,513 @@
+{
+ "exam": "gumjeong-cho",
+ "year": "2025",
+ "subj": "eng",
+ "name": "2025년 초졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "모자·케이크·시계 그림의 낱말 h_t, c_ke, w_tch 빈칸에 공통으로 들어갈 철자를 고르는 문제예요.",
+   "area": "영어-낱말 철자",
+   "why": "hat, cake, watch 모두 두 번째 글자가 a예요. 그래서 공통 철자는 a예요.",
+   "wrong": [
+    "② e를 넣으면 het, ceke, wetch로 낱말이 안 돼요.",
+    "③ f를 넣으면 낱말이 안 돼요.",
+    "④ g를 넣으면 낱말이 안 돼요."
+   ],
+   "key": [
+    "hat",
+    "cake",
+    "watch"
+   ],
+   "summary": "hat·cake·watch의 공통 철자는 a예요.",
+   "status": "ok",
+   "steps": [
+    "모자는 hat, 케이크는 cake, 손목시계는 watch예요.",
+    "세 낱말 모두 빈칸에 a가 들어가요.",
+    "h-a-t, c-a-ke, w-a-tch로 완성돼요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "그림과 낱말이 일치하지 않는 것을 고르는 문제예요.",
+   "area": "영어-낱말",
+   "why": "② 그림은 자(ruler)인데 chair(의자)라고 적혀 있어 일치하지 않아요.",
+   "wrong": [
+    "① 자전거와 bike는 일치해요.",
+    "③ 지우개와 eraser는 일치해요.",
+    "④ 연필과 pencil은 일치해요."
+   ],
+   "key": [
+    "ruler",
+    "chair",
+    "낱말"
+   ],
+   "summary": "자는 chair가 아니라 ruler예요.",
+   "status": "ok",
+   "steps": [
+    "① 자전거 bike, ③ 지우개 eraser, ④ 연필 pencil은 맞아요.",
+    "② 그림은 자인데 낱말은 chair(의자)예요.",
+    "자는 영어로 ruler예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'만지지 마세요' 표지판을 영어로 바르게 표현한 것을 고르는 문제예요.",
+   "area": "영어-금지 표현",
+   "why": "touch는 '만지다'라서 Don't touch.가 '만지지 마세요'예요.",
+   "wrong": [
+    "① Don't run.은 '뛰지 마세요'예요.",
+    "② Don't jump.는 '점프하지 마세요'예요.",
+    "④ Don't dance.는 '춤추지 마세요'예요."
+   ],
+   "key": [
+    "Don't",
+    "touch",
+    "표지판"
+   ],
+   "summary": "만지지 마세요 = Don't touch.예요.",
+   "status": "ok",
+   "steps": [
+    "표지판에 손 그림 위에 금지 표시가 있어요.",
+    "'만지지 마세요'는 Don't touch.예요.",
+    "Don't + 동사원형은 '~하지 마'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "강아지를 안고 있는 아이 그림을 설명한 문장을 고르는 문제예요.",
+   "area": "영어-그림 묘사",
+   "why": "아이가 강아지를 안고 있으므로 I have a dog.가 그림에 맞아요.",
+   "wrong": [
+    "① I can ski.는 스키를 탈 수 있다는 뜻이에요.",
+    "② I'm a pilot.은 조종사라는 뜻이에요.",
+    "④ I'm on the bed.는 침대 위에 있다는 뜻이에요."
+   ],
+   "key": [
+    "have",
+    "dog",
+    "그림 묘사"
+   ],
+   "summary": "강아지를 안은 그림 = I have a dog.예요.",
+   "status": "ok",
+   "steps": [
+    "그림 속 아이가 강아지를 안고 있어요.",
+    "'나는 개가 있어요'는 I have a dog.예요.",
+    "스키, 조종사, 침대 그림은 없어요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "지도를 보고 학교 가는 길 안내의 빈칸 ⓐ, ⓑ를 고르는 문제예요.",
+   "area": "영어-길 안내",
+   "why": "한 블록 가서 왼쪽으로 돌면 학교가 오른쪽에 보여요. 그래서 ⓐ left, ⓑ right예요.",
+   "wrong": [
+    "② 왼쪽으로 돌면 학교는 왼쪽이 아니라 오른쪽에 있어요.",
+    "③ 오른쪽으로 돌면 옷가게 쪽으로 가요.",
+    "④ 오른쪽으로 돌면 학교가 아니라 옷가게가 나와요."
+   ],
+   "key": [
+    "turn left",
+    "on your right",
+    "길 안내"
+   ],
+   "summary": "왼쪽으로 돌면 학교는 오른쪽이에요.",
+   "status": "ok",
+   "steps": [
+    "출발점에서 위로 한 블록 곧장 가면 교차로가 나와요.",
+    "학교는 왼쪽 위에 있으므로 왼쪽으로 돌아요(turn left).",
+    "왼쪽으로 돌면 학교는 오른쪽에 있어요(on your right)."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "A가 사려는 물건과 가격을 고르는 문제예요.",
+   "area": "영어-물건 사기",
+   "why": "물건은 cap(모자), 가격은 5,000원이라 ①이에요.",
+   "wrong": [
+    "② 양말 3,000원은 대화에 없어요.",
+    "③ 바지 9,000원은 대화에 없어요.",
+    "④ 젓가락 2,000원은 대화에 없어요."
+   ],
+   "key": [
+    "How much",
+    "cap",
+    "five thousand"
+   ],
+   "summary": "모자 5,000원 = ①이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 How much is this cap?이라고 물어요.",
+    "B가 five thousand won(5,000원)이라고 답해요.",
+    "A가 I'll take it.이라고 하니 모자를 5,000원에 사요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "슬픈 이유를 묻고 답하는 대화 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "영어-대화 이해",
+   "why": "B가 가방을 잃어버려서 슬프다고 했으므로 ④가 맞아요.",
+   "wrong": [
+    "① A는 날씨가 아니라 슬픈 이유를 물어요.",
+    "② B는 행복한 것이 아니라 슬퍼요.",
+    "③ A는 왜 기쁜지가 아니라 왜 슬픈지 물어요."
+   ],
+   "key": [
+    "Why",
+    "sad",
+    "lost"
+   ],
+   "summary": "B는 가방을 잃어버려 슬퍼요.",
+   "status": "ok",
+   "steps": [
+    "A가 Why are you sad?로 왜 슬픈지 물어요.",
+    "B는 Because I lost my bag.이라고 답해요.",
+    "lost my bag은 '가방을 잃어버렸다'예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'It's Tina's.'라는 대답에 맞는 질문을 고르는 문제예요.",
+   "area": "영어-소유 묻기",
+   "why": "주인을 묻는 Whose 질문에 'Tina의 것'이라고 답한 것이라 ④가 맞아요.",
+   "wrong": [
+    "① What's wrong?은 무슨 일이 있는지 묻는 말이에요.",
+    "② What time is it?은 시간을 묻는 말이에요.",
+    "③ How is the weather?는 날씨를 묻는 말이에요."
+   ],
+   "key": [
+    "Whose",
+    "소유",
+    "Tina's"
+   ],
+   "summary": "누구 것인지 = Whose book is this?예요.",
+   "status": "ok",
+   "steps": [
+    "대답 It's Tina's.는 '그것은 Tina의 것이야'예요.",
+    "주인을 묻는 질문이 필요해요.",
+    "Whose book is this?가 '이것은 누구의 책이니?'예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "B가 원하는 음식을 고르는 문제예요.",
+   "area": "영어-음식 주문",
+   "why": "B가 피자를 원한다고 했으므로 ②예요.",
+   "wrong": [
+    "① 국수는 noodles예요.",
+    "③ 샐러드는 salad예요.",
+    "④ 김밥은 gimbap이에요."
+   ],
+   "key": [
+    "would like",
+    "pizza",
+    "음식"
+   ],
+   "summary": "I'd like a pizza. = 피자예요.",
+   "status": "ok",
+   "steps": [
+    "A가 What would you like?로 무엇을 원하는지 물어요.",
+    "B는 I'd like a pizza.라고 답해요.",
+    "pizza는 피자예요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'Minsu, how do you spell your name?'에 대한 대답을 고르는 문제예요.",
+   "area": "영어-철자 묻기",
+   "why": "이름의 철자를 물었으니 M-I-N-S-U라고 한 글자씩 답해요.",
+   "wrong": [
+    "② 손을 씻는다는 말은 질문과 관계없어요.",
+    "③ 책이 많다는 말은 질문과 관계없어요.",
+    "④ 에너지를 아껴야 한다는 말은 질문과 관계없어요."
+   ],
+   "key": [
+    "spell",
+    "name",
+    "철자"
+   ],
+   "summary": "철자를 물으면 M-I-N-S-U로 답해요.",
+   "status": "ok",
+   "steps": [
+    "spell은 '철자를 말하다'예요.",
+    "이름 철자를 묻고 있어요.",
+    "Minsu의 철자는 M-I-N-S-U예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'What are you doing?'에 대한 B의 대답을 고르는 문제예요.",
+   "area": "영어-현재 진행",
+   "why": "지금 하는 일을 물었으니 '그림을 그리고 있어'가 알맞아요.",
+   "wrong": [
+    "① 시각을 말하는 대답이에요.",
+    "② 배가 고프다는 대답이에요.",
+    "③ 출신 나라를 말하는 대답이에요."
+   ],
+   "key": [
+    "What are you doing",
+    "-ing",
+    "drawing"
+   ],
+   "summary": "뭐 하니? → I'm drawing a picture.예요.",
+   "status": "ok",
+   "steps": [
+    "What are you doing?은 '지금 뭐 하고 있니?'예요.",
+    "하고 있는 일을 I'm + -ing로 답해요.",
+    "I'm drawing a picture.가 그 형식이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "B가 가장 좋아하는 과목을 고르는 문제예요.",
+   "area": "영어-좋아하는 것",
+   "why": "B가 가장 좋아하는 과목은 music, 즉 음악이에요.",
+   "wrong": [
+    "① 국어는 Korean이에요.",
+    "② 사회는 social studies예요.",
+    "③ 수학은 math예요."
+   ],
+   "key": [
+    "favorite",
+    "subject",
+    "music"
+   ],
+   "summary": "music = 음악이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 favorite subject(가장 좋아하는 과목)를 물어요.",
+    "B는 My favorite subject is music.이라고 해요.",
+    "music은 음악이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "키 150cm인 Suho와 130cm인 Hamin 그림을 설명한 문장을 고르는 문제예요.",
+   "area": "영어-비교 표현",
+   "why": "Suho의 키가 더 크므로 Suho is taller than Hamin.이 맞아요.",
+   "wrong": [
+    "① Hamin이 더 크다는 말이라 틀려요.",
+    "③ 빠르기(faster)는 그림에 나오지 않아요.",
+    "④ 빠르기(faster)는 그림에 나오지 않아요."
+   ],
+   "key": [
+    "taller than",
+    "비교",
+    "키"
+   ],
+   "summary": "150cm인 Suho가 더 커요.",
+   "status": "ok",
+   "steps": [
+    "Suho는 150cm, Hamin은 130cm예요.",
+    "Suho가 더 커요.",
+    "'Suho가 Hamin보다 키가 크다'는 Suho is taller than Hamin.예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "B가 내일 하려고 하는 것을 고르는 문제예요.",
+   "area": "영어-계획 말하기",
+   "why": "B는 내일 가족과 캠핑을 가겠다고 했으므로 ②예요.",
+   "wrong": [
+    "① 친구와 숙제하기는 대화에 없어요.",
+    "③ 박물관 견학은 대화에 없어요.",
+    "④ 뮤지컬 관람은 대화에 없어요."
+   ],
+   "key": [
+    "going to",
+    "camping",
+    "family"
+   ],
+   "summary": "내일 계획 = 가족과 캠핑이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 What are you going to do tomorrow?로 내일 계획을 물어요.",
+    "B는 go camping with my family라고 답해요.",
+    "가족과 캠핑하러 간다는 뜻이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Jinho의 장래 희망을 고르는 문제예요.",
+   "area": "영어-장래 희망",
+   "why": "Jinho는 가수(singer)가 되고 싶다고 했어요.",
+   "wrong": [
+    "② 화가는 painter예요.",
+    "③ 경찰관은 police officer예요.",
+    "④ 소방관은 firefighter예요."
+   ],
+   "key": [
+    "want to be",
+    "singer",
+    "장래 희망"
+   ],
+   "summary": "singer = 가수예요.",
+   "status": "ok",
+   "steps": [
+    "Jinho는 노래를 잘한다고 해요.",
+    "I want to be a singer.라고 말해요.",
+    "singer는 가수예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "글에 나타난 생활 습관을 고르는 문제예요.",
+   "area": "영어-빈도 표현",
+   "why": "five times a week는 '일주일에 다섯 번'이라 아침 식사를 주 5회 해요.",
+   "wrong": [
+    "① 아침 식사는 주 4회가 아니라 5회예요.",
+    "③ 운동은 하루가 아니라 일주일에 4회예요.",
+    "④ 운동은 하루에 5회가 아니라 일주일에 4회예요."
+   ],
+   "key": [
+    "times a week",
+    "breakfast",
+    "exercise"
+   ],
+   "summary": "아침은 주 5회, 운동은 주 4회예요.",
+   "status": "ok",
+   "steps": [
+    "I have breakfast five times a week.는 아침을 일주일에 5번 먹는다는 뜻이에요.",
+    "I exercise four times a week.는 운동을 일주일에 4번 한다는 뜻이에요.",
+    "선택지 중 '아침 식사를 주 5회'가 맞아요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "주말에 무엇을 했는지 묻고 답하는 대화의 주제를 고르는 문제예요.",
+   "area": "영어-대화 주제",
+   "why": "대화 전체가 주말에 한 일에 관한 내용이라 ①이 주제예요.",
+   "wrong": [
+    "② 학교 소개는 나오지 않아요.",
+    "③ 떡볶이 만드는 방법은 나오지 않아요.",
+    "④ 도서관 약속은 나오지 않아요."
+   ],
+   "key": [
+    "weekend",
+    "watched",
+    "cleaned"
+   ],
+   "summary": "주제 = 주말에 한 일이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 How was your weekend?로 주말이 어땠는지 물어요.",
+    "A는 영화를 봤고, B는 방을 청소했다고 해요.",
+    "두 사람 모두 주말에 한 일을 이야기해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'What grade are you in?'에 대한 B의 대답을 고르는 문제예요.",
+   "area": "영어-학년 묻기",
+   "why": "학년을 물었으니 '나는 3학년이야'라고 답한 ④가 알맞아요.",
+   "wrong": [
+    "① 음악을 좋아한다는 대답이에요.",
+    "② 우유를 원한다는 대답이에요.",
+    "③ 6시에 일어난다는 대답이에요."
+   ],
+   "key": [
+    "grade",
+    "third",
+    "학년"
+   ],
+   "summary": "몇 학년? → I'm in the third grade.예요.",
+   "status": "ok",
+   "steps": [
+    "grade는 '학년'이에요.",
+    "몇 학년인지 묻는 질문이에요.",
+    "I'm in the third grade.(3학년이야)가 알맞아요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'이가 아파요'라는 그림에 맞게 I have a ____.를 완성하는 문제예요.",
+   "area": "영어-아픈 곳 말하기",
+   "why": "tooth(이) + ache(아픔) = toothache라서 이가 아프다는 뜻이에요.",
+   "wrong": [
+    "① fever는 열이에요.",
+    "② headache는 두통이에요.",
+    "④ runny nose는 콧물이에요."
+   ],
+   "key": [
+    "toothache",
+    "아픈 곳",
+    "I have a"
+   ],
+   "summary": "이가 아파요 = toothache예요.",
+   "status": "ok",
+   "steps": [
+    "그림 속 아이가 볼을 잡고 '이가 아파요'라고 해요.",
+    "이가 아픈 것은 toothache예요.",
+    "I have a toothache.가 돼요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "초대장을 보고 피아노 연주회 날짜를 고르는 문제예요.",
+   "area": "영어-날짜 말하기",
+   "why": "연주회 날짜가 5월 2일이므로 May 2nd가 알맞아요.",
+   "wrong": [
+    "① April은 4월이에요.",
+    "③ June은 6월이에요.",
+    "④ October는 10월이에요."
+   ],
+   "key": [
+    "May",
+    "날짜",
+    "2nd"
+   ],
+   "summary": "5월 2일 = May 2nd예요.",
+   "status": "ok",
+   "steps": [
+    "초대장에 '날짜: 5월 2일'이라고 적혀 있어요.",
+    "5월은 May, 2일은 2nd예요.",
+    "그래서 It's on May 2nd.예요."
+   ]
+  }
+ ]
+}

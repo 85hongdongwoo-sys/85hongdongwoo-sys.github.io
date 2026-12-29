@@ -1,0 +1,513 @@
+{
+ "exam": "gumjeong-cho-2",
+ "year": "2022",
+ "subj": "eng",
+ "name": "2022년 초졸 검정고시 2회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "알파벳 대문자와 소문자를 바르게 짝지은 것을 고르는 문제예요.",
+   "area": "알파벳",
+   "why": "H와 h가 같은 글자의 대문자·소문자이므로 ①이 답이에요.",
+   "wrong": [
+    "② J의 소문자는 i가 아니라 j예요.",
+    "③ R의 소문자는 u가 아니라 r이에요.",
+    "④ U의 소문자는 v가 아니라 u예요."
+   ],
+   "key": [
+    "대문자",
+    "소문자",
+    "알파벳"
+   ],
+   "summary": "H-h가 바른 짝이에요.",
+   "status": "ok",
+   "steps": [
+    "H의 소문자는 h예요.",
+    "J의 소문자는 j, R은 r, U는 u예요.",
+    "그래서 바르게 짝지은 것은 H-h예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "pen□il, □amera, musi□에 공통으로 들어갈 철자를 고르는 문제예요.",
+   "area": "철자",
+   "why": "세 단어 모두 c가 들어가므로 ①이 답이에요.",
+   "wrong": [
+    "② d를 넣으면 pendil처럼 맞지 않는 단어가 돼요.",
+    "③ g를 넣어도 맞는 단어가 되지 않아요.",
+    "④ t를 넣어도 맞는 단어가 되지 않아요."
+   ],
+   "key": [
+    "pencil",
+    "camera",
+    "music"
+   ],
+   "summary": "pencil, camera, music에는 c가 들어가요.",
+   "status": "ok",
+   "steps": [
+    "연필은 pencil이에요.",
+    "카메라는 camera예요.",
+    "음악은 music이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'What time is it?'의 대답을 고르는 문제예요.",
+   "area": "대화-시각",
+   "why": "시각을 말하는 twelve thirty가 알맞으므로 ④가 답이에요.",
+   "wrong": [
+    "① yours는 '너의 것'이에요.",
+    "② sunny는 날씨를 말할 때 써요.",
+    "③ my father는 '나의 아버지'예요."
+   ],
+   "key": [
+    "What time",
+    "시각",
+    "twelve thirty"
+   ],
+   "summary": "몇 시냐고 물으면 시각으로 답해요.",
+   "status": "ok",
+   "steps": [
+    "What time is it?은 몇 시인지 묻는 말이에요.",
+    "대답은 It's 다음에 시각이 와요.",
+    "twelve thirty는 12시 30분이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "상자 안에 축구공이 있는 그림을 보고 위치를 말하는 문제예요.",
+   "area": "위치 표현",
+   "why": "공이 상자 안에 있으므로 'It's in the box.'인 ①이 답이에요.",
+   "wrong": [
+    "② 그림의 물건은 컵(cup)이 아니라 상자예요.",
+    "③ under는 '~ 아래에'라서 맞지 않아요.",
+    "④ 위치와 물건이 모두 틀려요."
+   ],
+   "key": [
+    "in",
+    "box",
+    "Where"
+   ],
+   "summary": "상자 안은 in the box예요.",
+   "status": "ok",
+   "steps": [
+    "그림에서 축구공은 상자 안에 있어요.",
+    "'~ 안에'는 in이에요.",
+    "상자는 box예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "July-August-ⓐ-October에서 9월을 뜻하는 말을 고르는 문제예요.",
+   "area": "달 이름",
+   "why": "9월은 September이므로 ②가 답이에요.",
+   "wrong": [
+    "① January는 1월이에요.",
+    "③ November는 11월이에요.",
+    "④ December는 12월이에요."
+   ],
+   "key": [
+    "September",
+    "9월",
+    "달"
+   ],
+   "summary": "9월은 September예요.",
+   "status": "ok",
+   "steps": [
+    "7월 July, 8월 August, 10월 October예요.",
+    "ⓐ는 9월이에요.",
+    "9월은 September예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "태극기를 든 한복 입은 아이가 어디서 왔는지 말하는 문제예요.",
+   "area": "대화-출신",
+   "why": "태극기와 한복으로 보아 'I'm from Korea.'인 ④가 답이에요.",
+   "wrong": [
+    "① old는 '나이 든'이에요.",
+    "② many는 '많은'이에요.",
+    "③ English는 영어(언어)예요."
+   ],
+   "key": [
+    "Where are you from",
+    "Korea",
+    "나라"
+   ],
+   "summary": "I'm from 다음에 나라 이름이 와요.",
+   "status": "ok",
+   "steps": [
+    "Where are you from?은 어느 나라에서 왔는지 묻는 말이에요.",
+    "아이는 태극기를 들고 한복을 입었어요.",
+    "그래서 Korea에서 왔다고 답해요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "키 재기 그림을 알맞게 표현한 문장을 고르는 문제예요.",
+   "area": "비교 표현",
+   "why": "기린이 개보다 크므로 ②가 답이에요.",
+   "wrong": [
+    "① 개가 기린보다 크다는 말이라 틀려요.",
+    "③ 기린이 개보다 작다는 말이라 틀려요.",
+    "④ 기린이 개보다 작다는 말이라 틀려요."
+   ],
+   "key": [
+    "taller",
+    "than",
+    "비교"
+   ],
+   "summary": "기린이 개보다 커요(taller than).",
+   "status": "ok",
+   "steps": [
+    "그림에서 기린이 개보다 훨씬 커요.",
+    "taller는 '더 키가 큰'이에요.",
+    "The giraffe is taller than the dog.이 맞아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'6학년'을 든 그림을 보고 빈칸에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "대화-학년",
+   "why": "학년을 뜻하는 grade가 두 빈칸에 모두 맞으므로 ③이 답이에요.",
+   "wrong": [
+    "① book은 책이에요.",
+    "② name은 이름이에요.",
+    "④ juice는 주스예요."
+   ],
+   "key": [
+    "grade",
+    "sixth",
+    "학년"
+   ],
+   "summary": "몇 학년이냐는 What grade are you in?이에요.",
+   "status": "ok",
+   "steps": [
+    "What ___ are you in?은 몇 학년인지 묻는 말이에요.",
+    "I'm in the sixth ___.는 6학년이라는 대답이에요.",
+    "학년은 grade예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'I'd like a chicken curry, please.'라는 대답에 맞는 질문을 고르는 문제예요.",
+   "area": "대화-주문",
+   "why": "무엇을 원하는지 묻는 ③이 답이에요.",
+   "wrong": [
+    "① 앉아도 되는지 묻는 말이에요.",
+    "② 이것이 너의 지우개인지 묻는 말이에요.",
+    "④ 생일이 언제인지 묻는 말이에요."
+   ],
+   "key": [
+    "What would you like",
+    "I'd like",
+    "주문"
+   ],
+   "summary": "원하는 것을 물을 땐 What would you like?예요.",
+   "status": "ok",
+   "steps": [
+    "B는 치킨 카레를 원한다고 말해요.",
+    "무엇을 먹고 싶은지 묻는 질문이 와야 해요.",
+    "What would you like?가 알맞아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'I ride a bike twice a week.'에서 자전거 타는 횟수를 고르는 문제예요.",
+   "area": "빈도 표현",
+   "why": "twice a week는 일주일에 두 번이므로 ④가 답이에요.",
+   "wrong": [
+    "① 하루에 한 번은 once a day예요.",
+    "② 하루에 두 번은 twice a day예요.",
+    "③ 일주일에 한 번은 once a week예요."
+   ],
+   "key": [
+    "twice",
+    "a week",
+    "빈도"
+   ],
+   "summary": "twice a week = 일주일에 두 번이에요.",
+   "status": "ok",
+   "steps": [
+    "twice는 두 번이에요.",
+    "a week는 일주일에예요.",
+    "그래서 일주일에 두 번이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Let's go camping this Sunday.'에서 제안한 것을 고르는 문제예요.",
+   "area": "대화-제안",
+   "why": "A는 캠핑 가자고 제안했으므로 ②가 답이에요.",
+   "wrong": [
+    "① 수영하기는 go swimming이에요.",
+    "③ 배드민턴은 play badminton이에요.",
+    "④ 스케이트 타기는 go skating이에요."
+   ],
+   "key": [
+    "Let's",
+    "camping",
+    "제안"
+   ],
+   "summary": "Let's go camping = 캠핑 가자예요.",
+   "status": "ok",
+   "steps": [
+    "Let's는 '~하자'라는 제안이에요.",
+    "go camping은 캠핑 가기예요.",
+    "B는 Sounds great!로 좋다고 해요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'I played baseball.'에서 B가 어제 한 일을 고르는 문제예요.",
+   "area": "대화-과거",
+   "why": "B는 어제 야구를 했으므로 ③이 답이에요.",
+   "wrong": [
+    "① 책 읽기는 read a book이에요.",
+    "② 농구는 basketball이에요.",
+    "④ 쿠키 만들기는 make cookies예요."
+   ],
+   "key": [
+    "yesterday",
+    "played",
+    "baseball"
+   ],
+   "summary": "played baseball = 야구를 했다예요.",
+   "status": "ok",
+   "steps": [
+    "What did you do yesterday?는 어제 무엇을 했는지 묻는 말이에요.",
+    "B는 played baseball이라고 해요.",
+    "baseball은 야구예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "준호의 거실에 있는 물건을 고르는 문제예요.",
+   "area": "글 내용 파악",
+   "why": "글에 tables가 나오므로 ③ 탁자가 답이에요.",
+   "wrong": [
+    "① 시계(clock)는 나오지 않아요.",
+    "② 침대(bed)는 나오지 않아요.",
+    "④ 컴퓨터(computer)는 나오지 않아요."
+   ],
+   "key": [
+    "living room",
+    "table",
+    "There is"
+   ],
+   "summary": "거실에는 소파, 탁자, 피아노가 있어요.",
+   "status": "ok",
+   "steps": [
+    "거실에는 sofa가 있어요.",
+    "two tables(탁자 두 개)가 있어요.",
+    "piano도 있어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "A가 사려는 물건과 가격을 고르는 문제예요.",
+   "area": "대화-가격",
+   "why": "신발이 15달러이므로 ①이 답이에요.",
+   "wrong": [
+    "② 가격은 20달러가 아니라 15달러예요.",
+    "③ 물건은 양말이 아니라 신발이에요.",
+    "④ 물건이 양말(socks)이 아니에요."
+   ],
+   "key": [
+    "How much",
+    "shoes",
+    "fifteen"
+   ],
+   "summary": "신발 - 15달러예요.",
+   "status": "ok",
+   "steps": [
+    "A는 these shoes의 가격을 물어요.",
+    "B는 fifteen dollars라고 해요.",
+    "shoes는 신발, fifteen은 15예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "그림 속 소녀의 모습과 맞는 문장을 고르는 문제예요.",
+   "area": "그림 묘사",
+   "why": "소녀가 셔츠를 입었으므로 ④가 답이에요.",
+   "wrong": [
+    "① 방망이(bat)를 들고 있지 않아요.",
+    "② 모자(hat)를 쓰지 않았어요.",
+    "③ 바지가 아니라 치마를 입었어요."
+   ],
+   "key": [
+    "wearing",
+    "shirt",
+    "묘사"
+   ],
+   "summary": "소녀는 셔츠를 입고 있어요.",
+   "status": "ok",
+   "steps": [
+    "소녀는 방망이를 들고 있지 않아요.",
+    "모자를 쓰지 않았고 바지가 아니라 치마를 입었어요.",
+    "단추 달린 셔츠를 입고 있어요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "글을 보고 일과표 ⓐ(8시), ⓑ(10시 30분)에 들어갈 내용을 고르는 문제예요.",
+   "area": "글 내용 파악",
+   "why": "8시 양치질, 10시 30분 잠자리이므로 ②가 답이에요.",
+   "wrong": [
+    "① ⓑ는 손 씻기가 아니에요.",
+    "③ ⓐ는 아침 식사가 아니고 ⓑ도 틀려요.",
+    "④ ⓐ는 아침 식사가 아니라 양치질이에요."
+   ],
+   "key": [
+    "brush my teeth",
+    "go to bed",
+    "일과"
+   ],
+   "summary": "8시 양치, 10시 30분 잠자리예요.",
+   "status": "ok",
+   "steps": [
+    "I brush my teeth at eight. → 8시에 양치질해요.",
+    "I go to bed at ten thirty. → 10시 30분에 잠자리에 들어요.",
+    "그래서 ⓐ 양치질하기, ⓑ 잠자리에 들기예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'Go straight and turn left. It's next to the park.'로 은행 위치를 찾는 문제예요.",
+   "area": "길 찾기",
+   "why": "왼쪽으로 돌아 공원 옆에 있는 곳은 ⓒ이므로 ③이 답이에요.",
+   "wrong": [
+    "① ⓐ는 도서관 옆이에요.",
+    "② ⓑ는 오른쪽 레스토랑 옆이에요.",
+    "④ ⓓ는 오른쪽 우체국 옆이에요."
+   ],
+   "key": [
+    "Go straight",
+    "turn left",
+    "next to"
+   ],
+   "summary": "왼쪽으로 돌아 공원 옆이 은행이에요.",
+   "status": "ok",
+   "steps": [
+    "출발에서 위로 곧장 가요.",
+    "사거리에서 왼쪽으로 돌아요.",
+    "왼쪽 길에서 공원 옆에 있는 곳은 ⓒ예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "B의 상태와 A의 조언을 고르는 문제예요.",
+   "area": "대화-증상과 조언",
+   "why": "감기에 걸렸고 약을 먹으라고 했으므로 ④가 답이에요.",
+   "wrong": [
+    "① 배가 아픈 것이 아니고, 조언도 달라요.",
+    "② 배가 아픈 것(stomachache)이 아니에요.",
+    "③ 조언은 일찍 자기가 아니라 약 먹기예요."
+   ],
+   "key": [
+    "cold",
+    "medicine",
+    "조언"
+   ],
+   "summary": "감기에는 약을 먹으라고 했어요.",
+   "status": "ok",
+   "steps": [
+    "B는 I have a cold.라고 해요 → 감기에 걸렸어요.",
+    "A는 Take some medicine.이라고 해요 → 약을 먹으라는 조언이에요.",
+    "그래서 감기-약 먹기예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "Zoey의 편지 내용과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "글 내용 일치",
+   "why": "콘서트는 토요일(Saturday)이므로 '수요일'이라고 한 ②가 일치하지 않아요.",
+   "wrong": [
+    "① I'm going to go to a concert.와 일치해요.",
+    "③ June 30th와 일치해요.",
+    "④ It starts at 7 o'clock.과 일치해요."
+   ],
+   "key": [
+    "Saturday",
+    "June 30th",
+    "concert"
+   ],
+   "summary": "콘서트는 수요일이 아니라 토요일이에요.",
+   "status": "ok",
+   "steps": [
+    "Zoey는 콘서트에 갈 예정이에요.",
+    "콘서트는 Saturday, June 30th예요.",
+    "7 o'clock에 시작해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Jessie의 글과 일치하는 것을 고르는 문제예요.",
+   "area": "글 내용 일치",
+   "why": "의사가 되고 싶다는 ④가 글과 일치해요.",
+   "wrong": [
+    "① 13살이 아니라 11살이에요.",
+    "② 토끼가 아니라 로봇을 좋아해요.",
+    "③ 과학이 아니라 수학을 좋아해요."
+   ],
+   "key": [
+    "eleven",
+    "math",
+    "doctor"
+   ],
+   "summary": "Jessie는 의사가 되고 싶어 해요.",
+   "status": "ok",
+   "steps": [
+    "Jessie는 eleven years old, 11살이에요.",
+    "robots를 좋아하고 가장 좋아하는 과목은 math예요.",
+    "I want to be a doctor. → 의사가 되고 싶어요."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,513 @@
+{
+ "exam": "gumjeong-cho",
+ "year": "2023",
+ "subj": "eng",
+ "name": "2023년 초졸 검정고시 1회 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "그림과 영어 낱말이 맞게 짝지어진 것을 고르는 문제예요.",
+   "area": "낱말-그림",
+   "why": "우산 그림과 umbrella가 일치하므로 ④가 정답이에요.",
+   "wrong": [
+    "① 연필 그림이므로 bag(가방)과 맞지 않아요.",
+    "② 지우개 그림이므로 cap(모자)과 맞지 않아요.",
+    "③ 자 그림이므로 doll(인형)과 맞지 않아요."
+   ],
+   "key": [
+    "umbrella",
+    "우산",
+    "낱말"
+   ],
+   "summary": "우산은 umbrella예요.",
+   "status": "ok",
+   "steps": [
+    "① 그림은 연필(pencil)인데 bag이라고 적혀 있어요.",
+    "② 그림은 지우개(eraser), ③ 그림은 자(ruler)예요.",
+    "④ 그림은 우산이고 umbrella라고 적혀 있어요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Sunday와 Tuesday의 빈칸에 공통으로 들어갈 철자를 고르는 문제예요.",
+   "area": "철자",
+   "why": "S_nday와 T_esday에 공통으로 u가 들어가 Sunday, Tuesday가 되므로 ④가 맞아요.",
+   "wrong": [
+    "① a를 넣으면 Sanday, Taesday로 틀린 철자예요.",
+    "② e를 넣으면 Senday, Teesday로 틀린 철자예요.",
+    "③ o를 넣으면 Sonday, Toesday로 틀린 철자예요."
+   ],
+   "key": [
+    "Sunday",
+    "Tuesday",
+    "요일"
+   ],
+   "summary": "Sunday, Tuesday 모두 u가 들어가요.",
+   "status": "ok",
+   "steps": [
+    "일요일은 Sunday예요.",
+    "화요일은 Tuesday예요.",
+    "두 낱말 모두 빈칸에 u가 들어가요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "\"Is this your watch?\"에 \"No. My watch is black.\"이라 답한 대화에서 알 수 있는 것을 고르는 문제예요.",
+   "area": "대화 이해",
+   "why": "B가 'My watch is black'이라고 했으므로 B의 시계가 검정색이라는 ②가 맞아요.",
+   "wrong": [
+    "① 검정색인 것은 A가 아니라 B의 시계예요.",
+    "③ 자전거(bike)는 대화에 나오지 않아요.",
+    "④ 대화는 시계(watch)에 관한 것이지 자전거가 아니에요."
+   ],
+   "key": [
+    "watch",
+    "black",
+    "my"
+   ],
+   "summary": "B의 시계가 검정색이에요.",
+   "status": "ok",
+   "steps": [
+    "A가 B에게 이것이 네 시계냐고 물어요.",
+    "B는 아니라며 자기 시계는 검정색이라고 해요.",
+    "따라서 B의 시계가 검정색이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "\"It's 10. It's time for bed.\"라는 대답에 알맞은 질문을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "시각(10시)을 대답했으므로 'What time is it?'인 ①이 알맞아요.",
+   "wrong": [
+    "② 모자가 어디 있는지 묻는 질문이라 맞지 않아요.",
+    "③ 이름을 묻는 질문이라 맞지 않아요.",
+    "④ 날씨를 묻는 질문이라 맞지 않아요."
+   ],
+   "key": [
+    "What time",
+    "시각",
+    "bed"
+   ],
+   "summary": "시각을 물을 때는 What time is it?이에요.",
+   "status": "ok",
+   "steps": [
+    "B가 '10시야. 잘 시간이야.'라고 답해요.",
+    "시각을 대답했으므로 시각을 묻는 질문이 필요해요.",
+    "시각을 묻는 표현은 What time is it?이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "빗 그림을 보고 \"Whose ⓐ is this? It's ⓑ.\"의 빈칸을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "ⓐ는 그림의 brush, ⓑ는 소유를 나타내는 mine이 알맞아서 ②가 정답이에요.",
+   "wrong": [
+    "① It's me는 '나야'라는 뜻이라 소유를 묻는 질문에 맞지 않아요.",
+    "③ 그림은 배낭(backpack)이 아니고, me도 맞지 않아요.",
+    "④ 그림은 배낭이 아니라 빗이에요."
+   ],
+   "key": [
+    "brush",
+    "whose",
+    "mine"
+   ],
+   "summary": "누구 것이냐에는 mine으로 답해요.",
+   "status": "ok",
+   "steps": [
+    "그림 속 물건은 머리빗(brush)이에요.",
+    "Whose ~?는 누구의 것인지 묻는 말이에요.",
+    "'내 것이야'는 It's mine.이라고 해요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "\"What did you do last weekend?\"에 \"I visited my grandma.\"라고 답한 대화에서 B가 한 일을 고르는 문제예요.",
+   "area": "대화 이해",
+   "why": "B는 지난 주말에 할머니를 찾아뵈었으므로 ④가 맞아요.",
+   "wrong": [
+    "① 수영(swim) 이야기는 없어요.",
+    "② 축구(soccer) 이야기는 없어요.",
+    "③ 캠프(camp) 이야기는 없어요."
+   ],
+   "key": [
+    "visited",
+    "grandma",
+    "last weekend"
+   ],
+   "summary": "B는 할머니를 방문했어요.",
+   "status": "ok",
+   "steps": [
+    "A가 지난 주말에 무엇을 했는지 물어요.",
+    "B는 'I visited my grandma.'라고 해요.",
+    "visited는 '방문했다', grandma는 '할머니'예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "방 그림에 대한 설명으로 알맞지 않은 것을 고르는 문제예요.",
+   "area": "그림 묘사",
+   "why": "그림에는 램프가 없으므로 'There is a lamp.'인 ②가 알맞지 않아요.",
+   "wrong": [
+    "① 침대가 있으므로 맞는 설명이에요.",
+    "③ 탁자 위에 책들이 있으므로 맞는 설명이에요.",
+    "④ 의자가 두 개 있으므로 맞는 설명이에요."
+   ],
+   "key": [
+    "There is",
+    "lamp",
+    "chairs"
+   ],
+   "summary": "그림에 램프는 없어요.",
+   "status": "ok",
+   "steps": [
+    "그림에 침대가 하나 있어요.",
+    "탁자 위에 책들이 있고 의자가 두 개 있어요.",
+    "전등(lamp)은 그림에 보이지 않아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "long curly hair이고 glasses를 쓴 Mina의 모습을 고르는 문제예요.",
+   "area": "인물 묘사",
+   "why": "길고 곱슬한 머리에 안경을 쓴 사람은 ①뿐이에요.",
+   "wrong": [
+    "② 긴 생머리이고 안경을 쓰지 않았어요.",
+    "③ 짧은 생머리이고 안경을 쓰지 않았어요.",
+    "④ 짧은 곱슬머리이고 안경을 쓰지 않았어요."
+   ],
+   "key": [
+    "long curly hair",
+    "glasses",
+    "외모"
+   ],
+   "summary": "긴 곱슬머리에 안경 쓴 사람이에요.",
+   "status": "ok",
+   "steps": [
+    "long curly hair는 길고 곱슬곱슬한 머리예요.",
+    "wearing glasses는 안경을 썼다는 뜻이에요.",
+    "두 조건을 모두 만족하는 그림을 찾아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "\"Why are you upset?\"에 \"Because my brother broke my toy.\"라고 답한 이유를 고르는 문제예요.",
+   "area": "대화 이해",
+   "why": "동생(형)이 장난감을 망가뜨려서 화가 났으므로 ①이 맞아요.",
+   "wrong": [
+    "② 컴퓨터 게임 이야기는 없어요.",
+    "③ 키보드를 찾는 이야기는 없어요.",
+    "④ 축구공을 잃어버린 이야기는 없어요."
+   ],
+   "key": [
+    "upset",
+    "broke",
+    "toy"
+   ],
+   "summary": "장난감이 망가져서 화가 났어요.",
+   "status": "ok",
+   "steps": [
+    "upset은 '화가 난, 속상한'이에요.",
+    "Because 뒤에 이유가 나와요.",
+    "broke my toy는 '내 장난감을 망가뜨렸다'는 뜻이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "영어 일과표와 일치하는 우리말 설명을 고르는 문제예요.",
+   "area": "글 이해",
+   "why": "일과표에 8시에 아침을 먹는다고 했으므로 ②가 일치해요.",
+   "wrong": [
+    "① 6시가 아니라 7시에 일어나요.",
+    "③ 10시가 아니라 9시에 운동해요.",
+    "④ 11시가 아니라 10시에 샤워해요."
+   ],
+   "key": [
+    "get up",
+    "breakfast",
+    "schedule"
+   ],
+   "summary": "8시에 아침을 먹어요.",
+   "status": "ok",
+   "steps": [
+    "get up at seven: 7시에 일어나요.",
+    "have breakfast at eight: 8시에 아침을 먹어요.",
+    "exercise at nine: 9시 운동, take a shower at ten: 10시 샤워예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "\"My favorite animal is a ___.\"의 빈칸에 알맞지 않은 낱말을 고르는 문제예요.",
+   "area": "빈칸 완성",
+   "why": "빈칸에는 동물이 들어가야 하는데 flower(꽃)는 동물이 아니므로 ②가 알맞지 않아요.",
+   "wrong": [
+    "① cat(고양이)은 동물이라 들어갈 수 있어요.",
+    "③ rabbit(토끼)은 동물이라 들어갈 수 있어요.",
+    "④ giraffe(기린)는 동물이라 들어갈 수 있어요."
+   ],
+   "key": [
+    "favorite",
+    "animal",
+    "flower"
+   ],
+   "summary": "꽃은 동물이 아니에요.",
+   "status": "ok",
+   "steps": [
+    "질문은 좋아하는 동물이 무엇인지 묻고 있어요.",
+    "cat, rabbit, giraffe는 모두 동물이에요.",
+    "flower는 꽃이라 동물이 아니에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "출발점에서 한 블록 직진 후 왼쪽으로 돌아 도서관 옆에 있는 곳을 찾는 문제예요.",
+   "area": "길 안내",
+   "why": "한 블록 직진 후 왼쪽으로 돌면 도서관 옆에 박물관이 있으므로 museum인 ①이 맞아요.",
+   "wrong": [
+    "② 학교는 오른쪽으로 돌아야 있어요.",
+    "③ 병원은 출발점 오른쪽 블록에 있어요.",
+    "④ 우체국은 출발점 바로 왼쪽 아래 블록이고 도서관 옆이 아니에요."
+   ],
+   "key": [
+    "go straight",
+    "turn left",
+    "next to"
+   ],
+   "summary": "도서관 옆은 박물관이에요.",
+   "status": "ok",
+   "steps": [
+    "출발점에서 위로 한 블록 곧장 가요.",
+    "왼쪽으로 돌면 왼쪽 위 블록(도서관, 박물관)이 나와요.",
+    "도서관 옆에 있는 건물은 박물관이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "아침 식사 체크리스트를 보고 일주일에 몇 번 먹는지 고르는 문제예요.",
+   "area": "그림·표 이해",
+   "why": "아침을 먹은 날이 5일이므로 'five times'인 ③이 맞아요.",
+   "wrong": [
+    "① twice는 두 번이에요.",
+    "② three times는 세 번이에요.",
+    "④ six times는 여섯 번이에요."
+   ],
+   "key": [
+    "How often",
+    "five times",
+    "a week"
+   ],
+   "summary": "일주일에 다섯 번 먹었어요.",
+   "status": "ok",
+   "steps": [
+    "체크 표시를 세어 봐요: 월, 화, 수, 금, 일.",
+    "모두 5번이에요.",
+    "'다섯 번'은 five times예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "스마트폰과 태블릿을 비교하는 문장의 빈칸을 고르는 문제예요.",
+   "area": "비교 표현",
+   "why": "스마트폰이 태블릿보다 작으므로 smaller인 ④가 맞아요.",
+   "wrong": [
+    "① taller(더 키가 큰)는 그림과 맞지 않아요.",
+    "② longer(더 긴)는 그림과 맞지 않아요.",
+    "③ bigger(더 큰)는 반대 뜻이에요."
+   ],
+   "key": [
+    "smaller",
+    "than",
+    "비교급"
+   ],
+   "summary": "스마트폰이 더 작아요.",
+   "status": "ok",
+   "steps": [
+    "그림에서 스마트폰이 태블릿보다 작아요.",
+    "'~보다 더 작은'은 smaller than이에요.",
+    "taller/longer/bigger는 사실과 맞지 않아요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "지구를 위해 할 수 있는 일로 거리가 먼 것을 고르는 문제예요.",
+   "area": "글의 흐름",
+   "why": "take a long shower(오래 샤워하기)는 물을 낭비해 지구를 위한 일이 아니므로 ③이에요.",
+   "wrong": [
+    "① save water(물 아끼기)는 지구를 위한 일이에요.",
+    "② turn off the light(불 끄기)는 에너지를 아껴요.",
+    "④ recycle(재활용)은 환경 보호예요."
+   ],
+   "key": [
+    "earth",
+    "save water",
+    "recycle"
+   ],
+   "summary": "오래 샤워하기는 환경 보호가 아니에요.",
+   "status": "ok",
+   "steps": [
+    "질문은 '지구를 위해 무엇을 할 수 있을까?'예요.",
+    "물 아끼기, 불 끄기, 캔·병 재활용은 환경 보호예요.",
+    "샤워를 오래 하면 물을 낭비해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "\"I will take swimming lessons.\"에서 B가 이번 주말에 할 일을 고르는 문제예요.",
+   "area": "대화 이해",
+   "why": "B는 수영 수업을 들을 예정이므로 수영 배우기인 ③이 맞아요.",
+   "wrong": [
+    "① 독서(read books) 이야기는 없어요.",
+    "② 여행(travel) 이야기는 없어요.",
+    "④ 놀이공원(amusement park) 이야기는 없어요."
+   ],
+   "key": [
+    "will",
+    "swimming",
+    "lessons"
+   ],
+   "summary": "B는 수영을 배울 거예요.",
+   "status": "ok",
+   "steps": [
+    "A가 이번 주말에 무엇을 할지 물어요.",
+    "B는 'I will take swimming lessons.'라고 해요.",
+    "swimming lessons는 수영 수업이에요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "아이들을 위한 이야기를 쓰고 싶다는 Minho의 장래 희망을 고르는 문제예요.",
+   "area": "글 이해",
+   "why": "이야기를 쓰는 일을 하고 싶어 하므로 작가인 ①이 가장 알맞아요.",
+   "wrong": [
+    "② 경찰관은 이야기를 쓰는 직업이 아니에요.",
+    "③ 소방관은 불을 끄는 직업이에요.",
+    "④ 요리사는 음식을 만드는 직업이에요."
+   ],
+   "key": [
+    "write stories",
+    "writer",
+    "장래 희망"
+   ],
+   "summary": "이야기를 쓰는 사람은 작가예요.",
+   "status": "ok",
+   "steps": [
+    "Minho는 이야기 쓰기를 좋아한다고 해요.",
+    "아이들을 위한 이야기를 쓰고 싶다고 해요.",
+    "이야기를 쓰는 사람은 작가예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "한국 음식 축제 초대장에서 알 수 없는 내용을 고르는 문제예요.",
+   "area": "글 이해",
+   "why": "초대장에 날짜·장소·시간은 있지만 준비물은 없으므로 ④가 정답이에요.",
+   "wrong": [
+    "① 날짜는 March 21st로 나와 있어요.",
+    "② 장소는 Grand park로 나와 있어요.",
+    "③ 시간은 11:00으로 나와 있어요."
+   ],
+   "key": [
+    "invitation",
+    "March 21st",
+    "Grand park"
+   ],
+   "summary": "준비물은 초대장에 없어요.",
+   "status": "ok",
+   "steps": [
+    "날짜: March 21st(3월 21일)가 나와요.",
+    "장소: Grand park, 시간: 11:00이 나와요.",
+    "준비물에 대한 내용은 없어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "신발과 치마의 가격을 듣고 물건과 가격이 맞게 짝지어진 것을 고르는 문제예요.",
+   "area": "대화 이해",
+   "why": "치마가 13,000원이므로 ③이 바르게 짝지어졌어요.",
+   "wrong": [
+    "① 신발은 30,000원이 아니라 12,000원이에요.",
+    "② 신발은 20,000원이 아니라 12,000원이에요.",
+    "④ 치마는 12,000원이 아니라 13,000원이에요."
+   ],
+   "key": [
+    "How much",
+    "thousand",
+    "won"
+   ],
+   "summary": "치마는 13,000원이에요.",
+   "status": "ok",
+   "steps": [
+    "shoes는 twelve thousand won = 12,000원이에요.",
+    "skirt는 thirteen thousand won = 13,000원이에요.",
+    "선택지에서 이 내용과 맞는 것을 찾아요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Tom의 자기소개 글과 일치하는 내용을 고르는 문제예요.",
+   "area": "글 이해",
+   "why": "Tom은 축구하는 것을 좋아한다고 했으므로 ④가 일치해요.",
+   "wrong": [
+    "① 영국이 아니라 호주(Australia)에서 왔어요.",
+    "② 5학년이 아니라 4학년이에요.",
+    "③ 환경 동아리가 아니라 축구 동아리예요."
+   ],
+   "key": [
+    "Australia",
+    "fourth grade",
+    "soccer"
+   ],
+   "summary": "Tom은 축구를 좋아해요.",
+   "status": "ok",
+   "steps": [
+    "I'm from Australia: 호주에서 왔어요.",
+    "I'm in the fourth grade: 4학년이에요.",
+    "soccer club 회원이고, I like to play soccer: 축구를 좋아해요."
+   ]
+  }
+ ]
+}
