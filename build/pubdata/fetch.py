@@ -495,7 +495,7 @@ def apt(only=None):
             with open(os.path.join(OUT, 'apt', 'meta.json'), encoding='utf-8') as fp: meta = json.load(fp)
             meta.setdefault('sum', {}).update(summ); meta['count'] = sum(v[0] for v in meta['sum'].values() if v)
             meta['part'] = sorted((set(meta.get('part') or []) - set(regs)) | set(part))
-            meta['filled'] = sorted(summ); meta['fill_at'] = NOW.strftime('%Y-%m-%d %H:%M'); write('apt/meta.json', meta)
+            meta['filled'] = sorted(summ); meta['filled_ever'] = sorted(set(meta.get('filled_ever') or []) | set(summ)); meta['fill_at'] = NOW.strftime('%Y-%m-%d %H:%M'); write('apt/meta.json', meta)
         except Exception as e: log('apt', 'meta merge failed', repr(e)[:120])
         log('apt', 'filled', sorted(summ), 'trades', total, 'part', len(part)); return
     write('apt/meta.json', {'v': 2, 'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'months': months, 'regions': APT_REG, 'sum': summ,
@@ -533,7 +533,9 @@ def apt_keep():
             try:
                 j = json.loads(get(LIVE + 'apt/%s%s.json' % (code, suf), tries=2))
                 # 배포본이 빈 자리 파일인데 meta 에는 거래가 있다고 돼 있으면(앞 배포에서 파일이 빠졌던 흔적) 다시 받을 지역으로
-                if not suf and not j.get('rows') and ((meta.get('sum') or {}).get(code) or [0])[0] > 0: APT_MISSING.append(code)
+                # 또는 meta 에 거래 0건으로 적혔는데 아직 한 번도 다시 채워 본 적 없는 지역(옛 코드가 시간 제한으로 못 받은 지역을 0건으로 남긴 흔적)
+                n0 = ((meta.get('sum') or {}).get(code) or [0])[0]
+                if not suf and not j.get('rows') and (n0 > 0 or code not in (meta.get('filled_ever') or [])): APT_MISSING.append(code)
                 write('apt/%s%s.json' % (code, suf), j)
             except Exception:
                 if not suf: APT_MISSING.append(code)
