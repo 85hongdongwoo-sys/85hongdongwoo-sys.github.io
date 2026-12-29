@@ -1,0 +1,513 @@
+{
+ "exam": "gyoyuk9",
+ "year": "2022",
+ "subj": "eng",
+ "name": "2022 교육청 9급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "교사가 학생들의 다양한 능력 수준에 대처하려면 flexible해야 한다는 문장에서 밑줄 친 단어의 뜻을 고르는 문항이에요.",
+   "area": "어휘",
+   "why": "flexible과 adaptable은 모두 상황에 맞게 바꿀 수 있다는 뜻이라 가장 가까워요.",
+   "wrong": [
+    "① strong은 '강한'이라 뜻이 달라요.",
+    "③ honest는 '정직한'이라 뜻이 달라요.",
+    "④ passionate는 '열정적인'이라 뜻이 달라요."
+   ],
+   "key": [
+    "flexible",
+    "adaptable",
+    "cope with"
+   ],
+   "summary": "flexible = adaptable(융통성 있는)",
+   "status": "ok",
+   "steps": [
+    "flexible은 '융통성 있는, 유연한'이라는 뜻이에요.",
+    "'다양한 능력 수준에 대처하다(cope with)'는 문맥과도 상황에 맞춰 바꿀 수 있는 태도가 어울려요.",
+    "같은 뜻을 가진 선택지는 adaptable(적응할 수 있는)이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "작물 수확량이 어떤 지역은 늘고 어떤 지역은 줄어 vary한다는 문장에서 밑줄 친 단어의 뜻을 고르는 문항이에요.",
+   "area": "어휘",
+   "why": "vary는 '변하다, 달라지다'로 change와 의미가 가장 가까워요.",
+   "wrong": [
+    "② decline은 '감소하다'로 한쪽 방향만 뜻해요.",
+    "③ expand는 '확대되다'라 뜻이 달라요.",
+    "④ include는 '포함하다'라 뜻이 달라요."
+   ],
+   "key": [
+    "vary",
+    "change",
+    "crop yields"
+   ],
+   "summary": "vary = change(달라지다)",
+   "status": "ok",
+   "steps": [
+    "vary는 '다르다, 달라지다, 변하다'라는 뜻이에요.",
+    "뒤의 '어떤 곳은 좋아지고 어떤 곳은 떨어진다'는 설명이 '서로 달라진다'는 뜻을 뒷받침해요.",
+    "같은 뜻의 선택지는 change예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'내 학력에 관해서는 누구에게도 열등감을 느끼지 않는다'는 문장에서 with respect to의 뜻을 고르는 문항이에요.",
+   "area": "어휘-숙어",
+   "why": "with respect to와 in terms of는 모두 '~에 관해서, ~ 면에서'라는 뜻이에요.",
+   "wrong": [
+    "① in danger of는 '~의 위험에 처한'이에요.",
+    "② in spite of는 '~에도 불구하고'예요.",
+    "③ in favor of는 '~에 찬성하여'예요."
+   ],
+   "key": [
+    "with respect to",
+    "in terms of",
+    "inferior"
+   ],
+   "summary": "with respect to = in terms of",
+   "status": "ok",
+   "steps": [
+    "with respect to는 '~에 관하여, ~ 면에서'라는 뜻이에요.",
+    "같은 뜻의 표현은 in terms of(~의 측면에서)예요.",
+    "나머지 선택지는 위험·양보·찬성의 의미예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'때때로 우리는 다음 월급날 훨씬 전에 돈이 ____'에 알맞은 표현을 고르는 문항이에요.",
+   "area": "어휘-숙어",
+   "why": "월급날 전에 돈이 바닥난다는 뜻이 되어야 하므로 run out of가 알맞아요.",
+   "wrong": [
+    "① turn into는 '~으로 변하다'예요.",
+    "② start over는 '다시 시작하다'예요.",
+    "③ put up with는 '~을 참다'예요."
+   ],
+   "key": [
+    "run out of",
+    "payday",
+    "숙어"
+   ],
+   "summary": "run out of money = 돈이 바닥나다",
+   "status": "ok",
+   "steps": [
+    "'다음 월급날 훨씬 전에(long before the next payday)'라는 말에서 돈이 떨어지는 상황임을 알 수 있어요.",
+    "run out of는 '~을 다 써 버리다, ~이 바닥나다'라는 뜻이에요.",
+    "따라서 run out of money가 자연스러워요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "어법상 옳지 않은 문장을 고르는 문항이에요.",
+   "area": "어법-수 일치",
+   "why": "복수 주어 Toys에 맞춰 have recently discarded가 되어야 하므로 ②가 틀려요.",
+   "wrong": [
+    "① why I kept coming back은 간접의문문 어순(의문사+주어+동사)이 맞아요.",
+    "③ who is always ready to lend는 someone을 꾸미는 관계절로 맞아요.",
+    "④ scents that aren't obvious는 복수 선행사에 맞는 관계절이에요."
+   ],
+   "key": [
+    "수 일치",
+    "관계절",
+    "복수 주어"
+   ],
+   "summary": "Toys(복수) … have discarded",
+   "status": "ok",
+   "steps": [
+    "②의 주어는 Toys이고, children wanted all year long은 Toys를 꾸미는 관계절(목적격 관계대명사 생략)이에요.",
+    "주어가 복수이므로 동사는 has가 아니라 have가 되어야 해요.",
+    "나머지 문장은 어법상 문제가 없어요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "어법상 옳지 않은 문장을 고르는 문항이에요.",
+   "area": "어법-병렬구조",
+   "why": "전치사 of의 목적어로 명사들이 병렬되어야 하므로 형용사 warm은 warmth가 되어야 해요.",
+   "wrong": [
+    "① both sides of the paper는 맞는 표현이에요.",
+    "③ The number of ~는 단수 취급이라 is가 맞아요.",
+    "④ Had I realized ~, I would have stopped는 가정법 과거완료 도치가 맞아요."
+   ],
+   "key": [
+    "병렬구조",
+    "warmth",
+    "가정법 도치"
+   ],
+   "summary": "security, warmth, and love로 병렬",
+   "status": "ok",
+   "steps": [
+    "②의 a feeling of 다음 security, warm, love가 병렬로 나열돼요.",
+    "security와 love는 명사인데 warm은 형용사라 병렬이 깨져요.",
+    "warm을 명사 warmth로 고쳐야 해요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "우리말을 영어로 잘못 옮긴 것을 고르는 문항이에요.",
+   "area": "영작",
+   "why": "'~할 여유가 없다'는 can't afford to이므로 긍정문으로 쓴 ①은 잘못 옮겼어요.",
+   "wrong": [
+    "② fade from her face는 '얼굴에서 사라지다'로 맞아요.",
+    "③ have no alternative but to는 '~할 수밖에 없다'로 맞아요.",
+    "④ be aiming to는 '~할 작정이다'로 맞아요."
+   ],
+   "key": [
+    "can't afford to",
+    "alternative",
+    "영작"
+   ],
+   "summary": "'낭비할 수 없다' = can't afford to waste",
+   "status": "ok",
+   "steps": [
+    "①의 우리말은 '한 푼도 낭비할 수 없다'는 부정의 뜻이에요.",
+    "영어 문장 I can afford to waste even one cent는 '낭비할 여유가 있다'는 긍정이에요.",
+    "can't afford to로 고쳐야 해요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "우리말을 영어로 잘못 옮긴 것을 고르는 문항이에요.",
+   "area": "영작-도치",
+   "why": "No sooner had I finished the meal than I started feeling hungry again이 되어야 하므로 ①이 틀려요.",
+   "wrong": [
+    "② sooner or later는 '조만간'으로 맞아요.",
+    "③ A is to B what C is to D 구문이 맞아요.",
+    "④ end up -ing는 '결국 ~하게 되다'로 맞아요."
+   ],
+   "key": [
+    "No sooner ~ than",
+    "도치",
+    "과거완료"
+   ],
+   "summary": "No sooner had I finished ~ than ~",
+   "status": "ok",
+   "steps": [
+    "'~하자마자 …했다'는 No sooner had + 주어 + p.p. ~ than + 과거 시제로 써요.",
+    "No sooner가 문장 앞에 오면 주어와 조동사가 도치돼요.",
+    "①은 도치도 안 되었고 시제(have finishing)도 틀렸어요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "두 사람의 대화 중 가장 어색한 것을 고르는 문항이에요.",
+   "area": "생활영어",
+   "why": "그림 소재를 묻는 질문에 학교 과목 성적 이야기를 하므로 ④가 가장 어색해요.",
+   "wrong": [
+    "① 편향되지 않은 신문이라 발행 부수가 가장 많다는 대답은 자연스러워요.",
+    "② 차려입은 이유를 묻자 면접이 있다고 답해 자연스러워요.",
+    "③ 연습 때와 달리 경기 때 공이 안 맞는다는 말에 공감하는 대답이 자연스러워요."
+   ],
+   "key": [
+    "subject",
+    "생활영어",
+    "대화 흐름"
+   ],
+   "summary": "그림 소재 질문에 과목 성적 대답 = 어색",
+   "status": "ok",
+   "steps": [
+    "④에서 A는 캔버스에 그리고 싶은 특별한 소재(subject)가 있는지 묻고 있어요.",
+    "B는 고등학교 때 역사 과목 성적이 좋지 않았다고 답해요.",
+    "subject를 '과목'으로 잘못 이해한 대답이라 흐름이 맞지 않아요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "과학 시험을 잘 봤다며 '그것에 대해 한턱낼게'라고 말하기 전 빈칸에 들어갈 말을 고르는 문항이에요.",
+   "area": "생활영어",
+   "why": "한턱내겠다는 말과 It's my pleasure라는 응답을 보면 B가 도와준 것에 대한 감사 표현이 와야 해요.",
+   "wrong": [
+    "① '자책할 필요 없어'는 시험을 잘 본 상황과 맞지 않아요.",
+    "② '여기서 만날 줄 몰랐어'는 문맥과 관계없어요.",
+    "③ '실망했다'는 시험이 잘 됐다는 말과 모순돼요."
+   ],
+   "key": [
+    "I owe you a treat",
+    "It's my pleasure",
+    "감사 표현"
+   ],
+   "summary": "도와준 것에 감사 → 한턱",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤 I owe you a treat for that(그것 때문에 한턱낼게)이 있어요.",
+    "B가 It's my pleasure라고 답하므로 A가 B에게 고마워하는 말이 와야 해요.",
+    "'도와줘서 정말 고마워'라는 ④가 알맞아요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "시각장애인에게 일상 일이 어렵다는 글 다음에 이어질 순서를 고르는 문항이에요.",
+   "area": "글의 순서",
+   "why": "어려움 → 눈을 빌린다는 발상(B) → 그 발상에 기반한 Aira 소개(A) → 상담원 역할(C) 순서가 자연스러워요.",
+   "wrong": [
+    "① (A)의 That이 가리킬 내용이 (B)에 있으므로 (A)가 먼저 올 수 없어요.",
+    "② (A)가 먼저 올 수 없고, (C)는 Aira 소개 뒤에 와야 해요.",
+    "④ (C)의 The Aira agents는 Aira가 소개된 뒤에 나와야 해요."
+   ],
+   "key": [
+    "Aira",
+    "지시어 That",
+    "글의 순서"
+   ],
+   "summary": "(B) 발상 → (A) 서비스 → (C) 상담원",
+   "status": "ok",
+   "steps": [
+    "주어진 글은 시각장애인이 우편물 정리·빨래 등 일상에서 겪는 어려움을 말해요.",
+    "(B) '하지만 볼 수 있는 사람의 눈을 빌릴 수 있다면?'이 문제 제기에 이어져요.",
+    "(A) That's the thinking behind Aira가 (B)의 생각을 받아 서비스를 소개하고, (C) The Aira agents가 상담원이 하는 일을 설명해요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'하지만 심장을 펌프에 비유하는 것은 진정한 유추이다'라는 문장이 들어갈 위치를 고르는 문항이에요.",
+   "area": "문장 삽입",
+   "why": "주어진 문장이 ③에 들어가야 뒤의 These가 심장과 펌프를 가리키고, however의 대조도 자연스러워요.",
+   "wrong": [
+    "① 아직 장미·카네이션의 공통점 설명이 이어지는 중이에요.",
+    "② But they exhibit ~ same genus는 장미·카네이션 이야기라 끊으면 안 돼요.",
+    "④ 이미 심장과 펌프 공통점 설명 중이라 소개 문장이 올 자리가 아니에요."
+   ],
+   "key": [
+    "analogy",
+    "disparate",
+    "however"
+   ],
+   "summary": "These(심장·펌프) 앞 ③에 삽입",
+   "status": "ok",
+   "steps": [
+    "③ 앞까지는 장미와 카네이션이 같은 속이라 유추가 아니라는 설명이에요.",
+    "③ 뒤의 These are disparate things(이것들은 서로 다른 것)는 심장과 펌프를 가리켜야 해요.",
+    "however로 앞의 '유추가 아닌 예'와 대조하며 심장-펌프를 소개하는 문장은 ③에 들어가야 해요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "개인 생산성을 높여 효율을 올리려면 멀티태스킹을 끝내고 한 가지 일에 집중하라는 글의 제목을 고르는 문항이에요.",
+   "area": "제목",
+   "why": "글의 핵심은 '한 번에 한 가지 일을 해야 효율이 높아진다'이므로 ④가 제목으로 알맞아요.",
+   "wrong": [
+    "① 삶의 선택지 만들기는 글과 관계없어요.",
+    "② 신체 능력 향상은 글의 주제가 아니에요.",
+    "③ 멀티태스킹이 답이라는 것은 글의 주장과 반대예요."
+   ],
+   "key": [
+    "multitasking",
+    "productivity",
+    "one thing"
+   ],
+   "summary": "멀티태스킹 대신 한 가지에 집중",
+   "status": "ok",
+   "steps": [
+    "글은 직원 생산성을 높이는 방법으로 멀티태스킹을 끝내라고 권해요.",
+    "동시에 여러 일을 하면 25~40% 더 오래 걸린다는 연구를 근거로 들어요.",
+    "마지막에 '한 가지 일을 방해 없이 오래 하라'는 인용으로 결론을 내려요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "좋은 논쟁 기술과 창의성의 관계를 다룬 글에서 흐름상 어색한 문장을 고르는 문항이에요.",
+   "area": "무관한 문장",
+   "why": "갈등이 창의성을 키운다는 흐름 속에서 '평화로운 환경에서 가장 창의적'이라는 ③은 어색해요.",
+   "wrong": [
+    "① 부모가 안정된 가정을 위해 갈등을 숨긴다는 문제 제기로 흐름에 맞아요.",
+    "② 의견 충돌에 노출되지 않으면 창의성이 제한된다는 핵심 주장이에요.",
+    "④ 창의적인 사람은 긴장 있는 가정에서 자란다는 근거로 이어져요."
+   ],
+   "key": [
+    "disagreement",
+    "creativity",
+    "tension"
+   ],
+   "summary": "갈등 노출이 창의성을 키움 → ③ 무관",
+   "status": "ok",
+   "steps": [
+    "글의 요지는 아이들이 의견 충돌(disagreement)에 노출되어야 창의성이 커진다는 것이에요.",
+    "②와 ④는 갈등에 노출되지 않으면 창의성이 제한되고, 창의적인 사람은 긴장 있는 가정에서 자란다고 말해 흐름에 맞아요.",
+    "③은 칭찬과 격려가 가득한 평화로운 환경에서 가장 창의적이라고 해 요지와 반대예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "뇌 손상을 갖고 태어난 작가 Christopher Nolan에 대한 글의 내용과 일치하지 않는 것을 고르는 문항이에요.",
+   "area": "내용 불일치",
+   "why": "글에서 그의 청력은 정상(normal)이었다고 했으므로 청각장애로 들을 수 없었다는 ③은 일치하지 않아요.",
+   "wrong": [
+    "① 'Brain damaged since birth'와 일치해요.",
+    "② 'difficulty in swallowing food'와 일치해요.",
+    "④ 'while still a teenager' 책을 냈다는 내용과 일치해요."
+   ],
+   "key": [
+    "Christopher Nolan",
+    "hearing was normal",
+    "내용 일치"
+   ],
+   "summary": "청력은 정상 → ③ 불일치",
+   "status": "ok",
+   "steps": [
+    "Brain damaged since birth → 뇌 손상을 갖고 태어났어요(① 일치).",
+    "difficulty in swallowing food → 음식 삼키기도 어려웠어요(② 일치).",
+    "his hearing was normal → 청력은 정상이었어요(③ 불일치). 10대에 책을 냈어요(④ 일치)."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "여러 문화권의 아이 이름 짓는 방식을 소개한 글의 내용과 일치하지 않는 것을 고르는 문항이에요.",
+   "area": "내용 불일치",
+   "why": "글에서 호주 원주민은 중요한 경험에 따라 평생 이름을 계속 바꿀 수 있다고 했으므로 '전혀 받아들여지지 않는다'는 ③은 틀려요.",
+   "wrong": [
+    "① 'children are often named after saints'와 일치해요.",
+    "② 'only name their children when they reach five years old'와 일치해요.",
+    "④ 글 전체가 문화마다 다른 작명 방식을 보여 줘 일치해요."
+   ],
+   "key": [
+    "naming",
+    "Australian aborigines",
+    "re-name"
+   ],
+   "summary": "호주 원주민은 이름을 바꿀 수 있음",
+   "status": "ok",
+   "steps": [
+    "가톨릭 국가에서는 성인(saint)의 이름을 따요(① 일치).",
+    "아프리카 일부 부족은 5살이 되어야 이름을 지어요(② 일치).",
+    "호주 원주민 일부는 평생 이름을 바꿀 수 있다고 했어요(③ 불일치)."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "같은 옷차림의 사람의 부탁을 더 잘 들어준다는 실험을 소개한 글의 요지를 고르는 문항이에요.",
+   "area": "요지",
+   "why": "사람들은 자신과 비슷하게 입은 사람을 더 잘 돕는다는 것이 글의 요지라 ①이 맞아요.",
+   "wrong": [
+    "② 정장 차림이 아니라 '비슷한' 차림이 핵심이에요.",
+    "③ 전화는 실험 소재일 뿐 요지가 아니에요.",
+    "④ 1970년대 패션에 대한 감탄은 글에 없어요."
+   ],
+   "key": [
+    "similarity",
+    "dress",
+    "positive response"
+   ],
+   "summary": "비슷하게 입은 사람을 더 잘 돕는다",
+   "status": "ok",
+   "steps": [
+    "실험자와 학생의 옷차림이 같으면 2/3 넘게 동전을 줬고, 다르면 절반도 안 됐어요.",
+    "반전 시위 참가자도 비슷한 차림의 요청자 청원에 더 잘, 읽지도 않고 서명했어요.",
+    "두 실험 모두 비슷한 사람에게 자동적으로 긍정 반응을 보인다는 것을 보여 줘요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "만남의 빈도와 지속 시간이 반비례한다는 글에서 (A), (B)에 알맞은 연결어를 고르는 문항이에요.",
+   "area": "연결어",
+   "why": "(A)는 예시, (B)는 앞과 반대되는 경우를 이끄므로 For example – Conversely가 맞아요.",
+   "wrong": [
+    "② Nonetheless는 앞의 일반론과 예시를 잇기에 맞지 않아요.",
+    "③ Therefore는 결론을 이끄는 말이라 (A)에 맞지 않아요.",
+    "④ In the same way, Thus는 대조 관계를 나타내지 못해요."
+   ],
+   "key": [
+    "inverse relationship",
+    "For example",
+    "Conversely"
+   ],
+   "summary": "(A) 예시 For example, (B) 대조 Conversely",
+   "status": "ok",
+   "steps": [
+    "(A) 앞은 '빈도와 지속 시간은 반비례'라는 일반 진술, 뒤는 '매일 보면 짧고 1년에 두 번 보면 길다'는 구체적 예시라 For example이 알맞아요.",
+    "(B) 앞은 반비례의 예, 뒤는 연인 관계에서는 빈도와 지속 시간이 둘 다 높다는 반대 경우예요.",
+    "그래서 (B)에는 Conversely(반대로)가 알맞아요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "선전가가 대중과 같은 사람처럼 보이게 하는 선전 기법을 설명한 글의 빈칸을 고르는 문항이에요.",
+   "area": "빈칸 추론",
+   "why": "글 전체가 '평범한 사람(plain folks)처럼 보여 신뢰를 얻는 기법'을 설명하므로 ②가 알맞아요.",
+   "wrong": [
+    "① 미사여구를 넘어선다는 말은 문맥과 맞지 않아요.",
+    "③ 남들과 다르게 보이는 것은 기법의 목적과 반대예요.",
+    "④ 대중보다 많이 배운 사람처럼 보이는 것도 목적과 반대예요."
+   ],
+   "key": [
+    "plain folks",
+    "propaganda",
+    "just one of the folks"
+   ],
+   "summary": "평범한 사람처럼 보이기 기법",
+   "status": "ok",
+   "steps": [
+    "정치인이 소매를 걷고 넥타이를 풀고 일부러 말을 틀리게 해 'just one of the folks'처럼 보이려 한다고 해요.",
+    "노동 지도자, 사업가 등도 이 기법으로 신뢰를 얻는다고 해요.",
+    "빈칸은 '우리 같은 평범한 사람인 것처럼' 보이는 내용이어야 해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "롤러코스터의 에너지 전환을 설명한 글에서 브레이크가 두 표면 사이에 만드는 것을 고르는 문항이에요.",
+   "area": "빈칸 추론",
+   "why": "브레이크는 두 표면 사이 마찰로 운동에너지를 열에너지로 바꾸므로 friction이 맞아요.",
+   "wrong": [
+    "① gravity는 두 표면 사이에서 생기는 힘이 아니에요.",
+    "③ vacuum(진공)은 열을 만들지 않아요.",
+    "④ acceleration은 속도를 줄이는 브레이크 작용과 맞지 않아요."
+   ],
+   "key": [
+    "friction",
+    "kinetic energy",
+    "heat"
+   ],
+   "summary": "두 표면 사이에서 열 발생 = 마찰",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤에 '이 운동이 그것들을 뜨겁게 만든다', '운동에너지가 열에너지로 바뀐다'는 설명이 있어요.",
+    "두 표면 사이에서 운동을 늦추며 열을 내는 것은 마찰이에요.",
+    "따라서 friction이 알맞아요."
+   ]
+  }
+ ]
+}
