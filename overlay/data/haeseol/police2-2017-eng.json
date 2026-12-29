@@ -1,0 +1,516 @@
+{
+ "exam": "police2",
+ "year": "2017",
+ "subj": "eng",
+ "name": "2017 경찰 순경 2차 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'He could not efface the impression'에서 efface와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "efface는 흔적이나 기억을 지운다는 뜻이라 erase(지우다)와 같아요.",
+   "wrong": [
+    "② enlighten은 '깨우치다'예요.",
+    "③ resurrect는 '되살리다'로 오히려 반대에 가까워요.",
+    "④ revere는 '숭배하다'예요."
+   ],
+   "key": [
+    "efface",
+    "erase",
+    "지우다"
+   ],
+   "summary": "efface = erase(지우다)",
+   "status": "ok",
+   "steps": [
+    "efface는 '지우다, 없애다'라는 뜻이에요.",
+    "문장은 '그는 그 인상을 마음에서 지울 수 없었다'는 의미예요.",
+    "선택지 중 '지우다'에 해당하는 것은 erase예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'The drugs they gave her only exacerbated the pain.'에서 exacerbated의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "exacerbate와 aggravate는 모두 '(상황·통증을) 더 나쁘게 만들다'라는 뜻이에요.",
+   "wrong": [
+    "① alluded는 '암시하다'예요.",
+    "② ameliorated는 '개선하다'로 반대 뜻이에요.",
+    "④ alleviated는 '완화하다'로 반대 뜻이에요."
+   ],
+   "key": [
+    "exacerbate",
+    "aggravate",
+    "악화"
+   ],
+   "summary": "exacerbate = aggravate(악화시키다)",
+   "status": "ok",
+   "steps": [
+    "exacerbate는 '악화시키다'라는 뜻이에요.",
+    "'only'가 붙어 약이 오히려 고통을 심하게 했다는 흐름이에요.",
+    "'악화시키다'와 같은 뜻은 aggravated예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "일정 ( ) 때문에 시장이 송별회에 참석하지 못했다는 문장의 빈칸 어휘 문제예요.",
+   "area": "어휘",
+   "why": "scheduling conflict는 '일정 충돌'이라는 굳은 표현이라 참석을 막은 원인으로 자연스러워요.",
+   "wrong": [
+    "① production(생산)은 문맥에 맞지 않아요.",
+    "③ deduction(공제, 추론)은 의미가 통하지 않아요.",
+    "④ response(반응)는 참석을 막은 이유가 되지 않아요."
+   ],
+   "key": [
+    "scheduling conflict",
+    "일정 충돌",
+    "빈칸 어휘"
+   ],
+   "summary": "일정이 겹침 = scheduling conflict",
+   "status": "ok",
+   "steps": [
+    "시장이 참석을 못 한 이유가 '일정'과 관련된 것이에요.",
+    "일정이 겹치는 것을 scheduling conflict라고 해요.",
+    "나머지 단어는 scheduling과 어울리지 않아요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'원시' 언어가 동물 언어와 문명 언어의 중간이라는 생각을, 문법 규칙의 복잡성이 사회 발달과 무관함을 발견하고 어떻게 했는지 묻는 문제예요.",
+   "area": "빈칸 어휘",
+   "why": "발견한 사실이 기존 생각과 맞지 않으니, 그 생각을 버렸다(abandoned)가 논리적으로 맞아요.",
+   "wrong": [
+    "① adopted(채택했다)는 발견 내용과 반대예요.",
+    "③ appreciated(높이 평가했다)는 흐름에 맞지 않아요.",
+    "④ absorbed(흡수했다)도 반박의 흐름과 어긋나요."
+   ],
+   "key": [
+    "abandon",
+    "primitive languages",
+    "반박"
+   ],
+   "summary": "반대 증거를 발견 → 생각을 버림(abandoned)",
+   "status": "ok",
+   "steps": [
+    "처음 생각은 원시 언어가 중간 단계라는 것이에요.",
+    "그런데 문법의 복잡성이 사회 발달과 독립적으로 다양하다는 사실을 발견했어요.",
+    "이 발견은 처음 생각을 반박하므로 그 생각을 '버렸다'가 알맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "명사절 접속사(That/What)와 request 뒤 that절의 동사 형태(stay/stayed)를 고르는 문제예요.",
+   "area": "어법",
+   "why": "완전한 절을 이끄는 주어 명사절은 That, 요구 동사 request 뒤 that절은 (should) stay이므로 ①이에요.",
+   "wrong": [
+    "② What은 뒤에 완전한 절이 와서 쓸 수 없어요.",
+    "③ stayed는 request 뒤 that절의 (should) 동사원형 규칙에 어긋나요.",
+    "④ What, stayed 둘 다 틀렸어요."
+   ],
+   "key": [
+    "명사절 That",
+    "요구 동사",
+    "should 생략"
+   ],
+   "summary": "완전한 절 → That, request that + 동사원형",
+   "status": "ok",
+   "steps": [
+    "㉠ 뒤에 'the adult smoking rate is gradually dropping'이라는 완전한 절이 오므로 명사절 접속사 That이 맞아요(What은 불완전한 절을 이끌어요).",
+    "㉡ request 같은 요구 동사 뒤 that절에는 (should) + 동사원형을 써요.",
+    "따라서 stay가 맞아요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "전기 에너지에 관한 글에서 밑줄 친 어법이 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "관계절 동사는 선행사에 수를 맞춰야 하는데, sources가 복수라 is는 틀리고 are가 맞아요.",
+   "wrong": [
+    "① Creating은 동명사 주어로 맞게 쓰였어요.",
+    "② it은 앞의 electricity를 받는 대명사로 맞아요.",
+    "④ using은 are와 함께 현재진행형을 이뤄 맞아요."
+   ],
+   "key": [
+    "관계대명사 수일치",
+    "선행사 복수",
+    "sources"
+   ],
+   "summary": "sources that are … (is ×)",
+   "status": "ok",
+   "steps": [
+    "㉠ Creating은 동명사 주어로 단수 동사 creates와 맞아요.",
+    "㉡ it은 electricity를 가리켜 맞아요.",
+    "㉢ 관계대명사 that의 선행사는 alternative sources(복수)이므로 is가 아니라 are여야 해요.",
+    "㉣ those which we are presently using은 진행형으로 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "네 문장의 밑줄 중 어법이 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "본동사 claims보다 이전 시점(yesterday)의 일은 완료부정사로 나타내야 하므로 to be robbed가 틀렸어요.",
+   "wrong": [
+    "② 그릇이 '깨진' 수동 상태이므로 broken이 맞아요.",
+    "③ 시간 선행사 the time 뒤 관계부사 when은 맞아요.",
+    "④ If her father had not told의 도치형으로 맞아요."
+   ],
+   "key": [
+    "완료부정사",
+    "시제 차이",
+    "가정법 도치"
+   ],
+   "summary": "과거 일 → to have been robbed",
+   "status": "ok",
+   "steps": [
+    "㉠ claims(현재)보다 yesterday의 일이 앞서므로 완료부정사 to have been robbed를 써야 해요.",
+    "㉡ found + 목적어 + 과거분사 broken(깨진 상태)은 맞아요.",
+    "㉢ the time을 꾸미는 관계부사 when은 맞아요.",
+    "㉣ Had her father not told…는 If가 생략된 가정법 과거완료 도치로 맞아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "멸종위기종을 옮기는 것이 장기적으로 '살아남으려면' 필요하다는 if절의 동사 형태를 고르는 문제예요.",
+   "area": "어법",
+   "why": "if 조건절의 be to 용법은 '~하려면'(의도)의 뜻이라 'they are to survive'가 자연스러워요.",
+   "wrong": [
+    "① survive는 자동사라 수동태로 쓸 수 없어요.",
+    "② 단순현재 survive는 '살아남는다면'이 되어 '살아남으려면 필요하다'는 의도 의미가 약해요.",
+    "③ are surviving(진행형)은 장기적인 의도의 의미가 아니에요."
+   ],
+   "key": [
+    "be to 용법",
+    "의도",
+    "자동사 survive"
+   ],
+   "summary": "if절 의도 → are to survive",
+   "status": "ok",
+   "steps": [
+    "의미는 '그들이 장기적으로 살아남으려면'이에요.",
+    "조건절에서 의도·목적을 나타낼 때 be to 용법(are to survive)을 써요.",
+    "survive는 자동사라 수동태(are to be survived)는 쓸 수 없어요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'나는 그런 관대한 인물을 아직 본 적이 없다'를 바르게 영작한 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "부정어 도치(Never have I)와 such a generous man 어순이 모두 맞는 것은 ④뿐이에요.",
+   "wrong": [
+    "① 도치가 안 됐고 관사 a도 빠졌어요.",
+    "② 도치가 안 됐어요.",
+    "③ 관사 a가 빠졌어요(such a generous man)."
+   ],
+   "key": [
+    "부정어 도치",
+    "such a 형용사 명사",
+    "Never have I"
+   ],
+   "summary": "Never have I + p.p., such a + 형 + 명",
+   "status": "ok",
+   "steps": [
+    "부정어 Never가 문장 앞에 오면 조동사가 주어 앞으로 나와 Never have I met이 돼요.",
+    "such는 such + a + 형용사 + 명사 어순이에요.",
+    "두 조건을 모두 만족하는 것은 Never have I met such a generous man before예요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "A, B 대화 중 어색한 것을 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "몸이 안 좋다는 말에 '결정을 내려라'는 답은 대화가 맞지 않아요.",
+   "wrong": [
+    "② 경멸하냐는 말에 '오히려 존경한다'는 대답은 자연스러워요.",
+    "③ 동의 여부에 '그의 편이다'는 적절한 대답이에요.",
+    "④ Do you mind…?에 No, not at all은 허락의 뜻이라 자연스러워요."
+   ],
+   "key": [
+    "come down with",
+    "make up one's mind",
+    "생활영어"
+   ],
+   "summary": "아프다는 말에 '결정해라'는 어색",
+   "status": "ok",
+   "steps": [
+    "① 'coming down with something'은 '병에 걸릴 것 같다'는 뜻이에요.",
+    "그런데 B가 '결정을 해야 한다(make up your mind)'고 답해 어울리지 않아요.",
+    "② despise(경멸)에 '반대로 존경한다(look up to)', ③ '그의 편이다', ④ Do you mind…?에 'No, not at all'은 모두 자연스러워요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "동남아 대중교통은 예측하기 어려워 일정이 크게 늘어날 수 있다는 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "글 전체가 이동 시간이 예측보다 늘어날 수 있으니 대비하라는 내용이에요.",
+   "wrong": [
+    "① 책·음악 플레이어는 부수적인 조언일 뿐 요지가 아니에요.",
+    "② 건기에만 여행하라는 말은 없어요.",
+    "④ 건기에 시간표가 유연하다는 내용은 없어요."
+   ],
+   "key": [
+    "unpredictable",
+    "지연",
+    "대비"
+   ],
+   "summary": "동남아 여행은 예상치 못한 지연에 대비",
+   "status": "ok",
+   "steps": [
+    "첫 문장에서 동남아 대중교통이 예측 불가능해 이동 시간을 가늠하기 어렵다고 해요.",
+    "건기 3시간이 우기에는 12시간이 걸리는 예를 들어요.",
+    "그래서 엄격한 일정을 짜지 말라고 하며, 예상치 못한 지연에 대비하라는 것이 요지예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "최초의 아메리카인이 어떻게 들어왔는지에 대한 여러 학설을 소개하는 글의 주제를 고르는 문제예요.",
+   "area": "주제",
+   "why": "세 가지 경쟁하는 학설을 나열하므로 '아메리카 최초 정착에 관한 경쟁 이론들'이 주제예요.",
+   "wrong": [
+    "① 베링 육교 이주를 반증하는 증거는 제시되지 않았어요.",
+    "② 빙하기 생존 방법은 다루지 않아요.",
+    "③ 해상 이동 기술의 발달은 언급되지 않아요."
+   ],
+   "key": [
+    "competing theories",
+    "Bering Land Bridge",
+    "first Americans"
+   ],
+   "summary": "아메리카 최초 정착에 대한 여러 학설",
+   "status": "ok",
+   "steps": [
+    "베링 육교를 건넜다는 학설을 먼저 소개해요.",
+    "대서양을 건넌 솔뤼트레 문화 연결설을 however로 제시해요.",
+    "태평양을 건넜다는 또 다른 주장(Yet another suggestion)도 소개해요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "프리랜서는 수입이 일정하지 않으니 덜 버는 시기를 위해 계획적으로 지출해야 한다는 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "불규칙한 수입에 대비해 지출을 계획하라는 것이 글의 핵심이라 ③이에요.",
+   "wrong": [
+    "① 프리랜서가 되기 위한 준비는 다루지 않아요.",
+    "② 과소비 경향은 유혹으로 언급될 뿐 요지가 아니에요.",
+    "④ 영업 전략은 언급되지 않아요."
+   ],
+   "key": [
+    "freelance",
+    "fluctuating income",
+    "지출 계획"
+   ],
+   "summary": "프리랜서는 불규칙한 수입에 맞춰 지출 계획",
+   "status": "ok",
+   "steps": [
+    "프리랜서에게 변동하는 수입에 대처하는 방법이 중요하다고 해요.",
+    "가장 중요한 것은 수입이 일정하지 않음을 알고 지출을 계획하는 것이라고 해요.",
+    "마지막에 버는 것보다 적게 쓰고 저축하라고 결론지어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "선사시대 웜뱃 화석 연구 내용과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 불일치",
+   "why": "본문은 increasingly dry climate 때문에 멸종했다고 하므로 '습해지는 기후'는 틀렸어요.",
+   "wrong": [
+    "① primarily a tree-dweller와 일치해요.",
+    "② extremely long forearms and short hind legs와 일치해요.",
+    "③ consumed foliage rather than meat와 일치해요."
+   ],
+   "key": [
+    "wombat",
+    "dry climate",
+    "멸종"
+   ],
+   "summary": "건조해진 기후로 멸종(습해짐 ×)",
+   "status": "ok",
+   "steps": [
+    "주로 나무에서 살았다(tree-dweller), 긴 앞다리와 짧은 뒷다리, 고기보다 잎을 먹었다는 내용이 있어요.",
+    "마지막 문장은 온대 우림이 점점 건조한(dry) 기후로 바뀌면서 멸종했다고 해요.",
+    "④는 '점점 습해지는 기후'라고 해서 본문과 반대예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "CD-ROM은 음성 안내가 많지만 온라인 자료는 다르다는 글의 빈칸 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "㉠은 대조(Yet), ㉡은 앞 내용의 결과(Thus)라서 ②예요.",
+   "wrong": [
+    "① In other words는 대조가 아니라 바꿔 말하기예요.",
+    "③ In other words가 ㉠에 맞지 않아요.",
+    "④ Similarly는 인과 결론이 아니라 유사 나열이에요."
+   ],
+   "key": [
+    "Yet",
+    "Thus",
+    "연결어"
+   ],
+   "summary": "대조 Yet, 결과 Thus",
+   "status": "ok",
+   "steps": [
+    "㉠ 앞은 CD-ROM이 음성 지시를 쓴다는 내용, 뒤는 온라인 자료는 상황이 다르다는 대조이므로 Yet이 맞아요.",
+    "㉡ 앞은 온라인 자료가 글로 된 설명에 의존한다는 내용이에요.",
+    "㉡ 뒤는 그 결과 읽기 능력이 더 중요한 전제 조건이 된다는 결론이라 Thus가 맞아요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "가스 거대 행성이 가장 흔하다고 여겨졌지만 케플러 자료로 작은 암석 행성이 더 흔하다는 것이 드러났다는 글의 요지예요.",
+   "area": "요지",
+   "why": "마지막 문장 'gas giants are less prevalent than once estimated'와 같은 뜻인 ②가 요지예요.",
+   "wrong": [
+    "① 암석 행성 크기 비교는 요지가 아니에요.",
+    "③ 가스 거대 행성이 더 발견될 것이라는 말은 없어요.",
+    "④ 케플러가 가스 거대 행성을 관측하지 못한다는 말은 없어요."
+   ],
+   "key": [
+    "gas giants",
+    "Kepler",
+    "less prevalent"
+   ],
+   "summary": "가스 거대 행성은 생각보다 흔하지 않다",
+   "status": "ok",
+   "steps": [
+    "처음엔 가스 거대 행성이 가장 흔한 유형이라고 믿었어요.",
+    "하지만 가까운 항성계만 관측할 수 있어 편향이 있었어요.",
+    "케플러 자료로 작은 암석 행성이 훨씬 흔하다는 것이 밝혀져, 가스 거대 행성은 생각보다 흔하지 않다고 결론지어요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "개발도상국 빈곤 해결의 장기적 해결책으로 연료 접근성을 강조하는 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "연료 접근성 향상이 장기적 빈곤 해결에 도움이 된다는 것이 글의 핵심이라 ④예요.",
+   "wrong": [
+    "① 다양한 분야의 지원은 구체적 요지(연료)를 담지 못해요.",
+    "② 연료비 증가가 빈곤을 늘렸다는 내용은 없어요.",
+    "③ 교육은 연료 제공의 효과로 언급될 뿐 최선의 해결책이라고 하지 않았어요."
+   ],
+   "key": [
+    "access to fuel",
+    "long-term solution",
+    "poverty"
+   ],
+   "summary": "연료 접근성 향상 → 장기적 빈곤 해결",
+   "status": "ok",
+   "steps": [
+    "빈곤 완화의 첫 단계는 식량과 주거지지만, 장기 해결책은 다른 문제에 집중해야 한다고 해요.",
+    "그 중 하나가 연료 접근성이라고 말해요.",
+    "연료를 제공하면 교육·사업에 시간과 돈을 쓸 수 있어 장기적으로 빈곤의 고리를 끊는다고 해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'근로자의 여가 시간을 늘리는 것 외에 이 조치는 실업 완화도 기대된다'는 문장이 들어갈 곳을 찾는 문제예요.",
+   "area": "문장 삽입",
+   "why": "this move가 프랑스의 근로시간 단축법을 받으므로, 그 설명 바로 뒤인 ③이 알맞아요.",
+   "wrong": [
+    "① 미국인의 여가 활동 이야기라 this move가 가리킬 조치가 없어요.",
+    "② 아직 프랑스 법이 나오기 전이에요.",
+    "④ 독일의 긴 근무 시간 뒤라 '여가 증가'와 맞지 않아요."
+   ],
+   "key": [
+    "this move",
+    "근로시간 단축",
+    "문장 삽입"
+   ],
+   "summary": "this move = 프랑스의 주 35시간 법",
+   "status": "ok",
+   "steps": [
+    "보기의 'this move'는 노동 시간을 줄이는 구체적 조치를 가리켜야 해요.",
+    "프랑스 법이 20인 이상 회사에 주 39시간에서 35시간으로 줄이도록 했다는 문장이 그 조치예요.",
+    "그 뒤 ③ 자리에 넣으면 이어 독일은 반대로 근무 시간이 길어질 수 있다는 대조로 자연스럽게 이어져요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "조언과 도움이 받는 사람에게 의존감·무력감을 줄 수 있으니 조언은 어떻게 접근해야 하는지 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "조언이 역효과를 낼 수 있다는 내용이 이어지므로 approach with caution(조심스럽게 접근)이 맞아요.",
+   "wrong": [
+    "① honesty(정직)는 글의 논지와 관련이 없어요.",
+    "② bravery(용기)는 조심하라는 흐름과 반대예요.",
+    "③ delight(기쁨)는 불만족의 위험과 맞지 않아요."
+   ],
+   "key": [
+    "advice",
+    "dissatisfied",
+    "caution"
+   ],
+   "summary": "조언은 신중하게",
+   "status": "ok",
+   "steps": [
+    "조언과 도움이 오히려 반갑지 않을 수 있다고 해요.",
+    "받는 사람의 감정을 고려하지 않은 조언은 양쪽 모두 불만족스럽게 만든다고 해요.",
+    "따라서 조언은 '신중하게(caution)' 해야 한다는 결론이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "돌묵상어(basking shark)에 관한 글의 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "'In the winter months … spend more time in deep waters'와 ③이 일치해요.",
+   "wrong": [
+    "① not aggressive and generally harmless와 반대예요.",
+    "② migrates with the seasons와 반대예요.",
+    "④ 임신 기간은 4년이 아니라 2년 이상이에요(4살에 번식 가능)."
+   ],
+   "key": [
+    "basking shark",
+    "deep waters",
+    "winter"
+   ],
+   "summary": "돌묵상어는 겨울에 심해에서 지냄",
+   "status": "ok",
+   "steps": [
+    "돌묵상어는 공격적이지 않고 사람에게 대체로 무해하다고 해요.",
+    "계절에 따라 이동한다고 해요.",
+    "겨울에는 표면이 아니라 깊은 물에서 더 많은 시간을 보낸다고 하므로 ③이 일치해요.",
+    "임신 기간은 약 2년 이상이에요."
+   ]
+  }
+ ]
+}
