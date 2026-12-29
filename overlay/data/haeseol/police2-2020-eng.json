@@ -1,0 +1,492 @@
+{
+ "exam": "police2",
+ "year": "2020",
+ "subj": "eng",
+ "name": "2020 경찰 순경 2차 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 18,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "감시 카메라가 범죄를 막는 수단이 될 수 있다는 문장의 빈칸 어휘 문제예요.",
+   "area": "어휘",
+   "why": "감시 카메라가 범죄 억제책(deterrent)이 될 수 있다는 뜻이 자연스러워서 ②예요.",
+   "wrong": [
+    "① decency는 '품위'라 문맥과 무관해요.",
+    "③ delicacy는 '섬세함, 진미'예요.",
+    "④ deviation은 '일탈, 벗어남'이라 반대 뉘앙스예요."
+   ],
+   "key": [
+    "deterrent",
+    "surveillance",
+    "crime"
+   ],
+   "summary": "serve as a deterrent to a crime = 범죄 억제책이 되다예요.",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤 'to a crime'과 어울려 '범죄를 막는 것'이라는 뜻이 필요해요.",
+    "deterrent는 '억제책, 제지하는 것'이에요.",
+    "decency(품위), delicacy(섬세함), deviation(일탈)은 문맥에 맞지 않아요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "범죄를 인정하는 진술을 뜻하는 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "범죄 사실을 인정하는 진술은 confession이고 make a full confession은 '전부 자백하다'라서 ①이에요.",
+   "wrong": [
+    "② confinement는 '감금'이에요.",
+    "③ conformity는 '순응, 일치'예요.",
+    "④ confutation은 '논박'이에요."
+   ],
+   "key": [
+    "confession",
+    "admit",
+    "guilty"
+   ],
+   "summary": "make a full confession = 전부 자백하다예요.",
+   "status": "ok",
+   "steps": [
+    "정의가 '자신이 유죄임을 인정하는 진술'이에요.",
+    "예문 'made a full ( )'는 '완전히 자백했다'는 뜻이에요.",
+    "confession(자백)이 두 칸에 모두 맞아요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "세 문장 빈칸에 공통으로 들어갈 동사를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "identify가 '찾아내다·동일시하다·확인하다' 뜻으로 세 문장에 모두 맞아 ②예요.",
+   "wrong": [
+    "① associate는 ㉢의 '자기 가방 확인'에 맞지 않아요.",
+    "③ discern은 ㉡의 'with'와 어울리지 않아요.",
+    "④ recall은 ㉠·㉢에 맞지 않아요."
+   ],
+   "key": [
+    "identify",
+    "identify A with B",
+    "link"
+   ],
+   "summary": "identify: 밝혀내다, 동일시하다, 확인하다예요.",
+   "status": "ok",
+   "steps": [
+    "㉠ 과학자들이 식단과 암의 관련성을 '밝혀냈다'는 identify a link예요.",
+    "㉡ identify A with B는 'A를 B와 동일시하다'예요.",
+    "㉢ 승객이 자기 가방을 '확인하다'도 identify예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "arising/arousing, ingenious/ingenuous를 구별하는 문제예요.",
+   "area": "어휘",
+   "why": "㉠ arising, ㉡ ingenious 조합인 ①이 맞아요.",
+   "wrong": [
+    "② ingenuous는 '순진한'이라 장치를 꾸미지 못해요.",
+    "③ arousing은 '자극하는'이라 회의록 문맥에 맞지 않아요.",
+    "④ 두 단어 모두 틀렸어요."
+   ],
+   "key": [
+    "arising from",
+    "ingenious",
+    "ingenuous"
+   ],
+   "summary": "arise from(생기다), ingenious(독창적인)예요.",
+   "status": "ok",
+   "steps": [
+    "㉠ 'matters arising from the minutes'는 '지난 회의록에서 생겨난 안건'이라 arising이에요.",
+    "arousing은 '감정을 불러일으키는'이라 맞지 않아요.",
+    "㉡ 증기기관차는 '독창적인(ingenious)' 장치예요. ingenuous는 '순진한'이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "특허 설명글의 빈칸에 들어갈 수 없는 단어를 고르는 문제예요.",
+   "area": "어휘-문맥",
+   "why": "빈칸은 agreements, ownership, improvement로 채워지고 membership은 들어갈 자리가 없어 ②예요.",
+   "wrong": [
+    "① improvement는 마지막 빈칸에 들어가요.",
+    "③ agreements는 첫 빈칸에 들어가요.",
+    "④ ownership은 두 번째 빈칸에 들어가요."
+   ],
+   "key": [
+    "patent",
+    "ownership",
+    "improvement"
+   ],
+   "summary": "특허는 발명자와 정부의 합의로 일정 기간 소유권을 줘요.",
+   "status": "ok",
+   "steps": [
+    "'Patents are agreements between inventors and governments'가 자연스러워요.",
+    "'giving inventors ownership of their creations'로 소유권을 준다는 뜻이에요.",
+    "'new and useful improvement to them'은 미국 특허법 문구예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "어법상 옳은 문장을 고르는 문제예요.",
+   "area": "어법",
+   "why": "'If 과거완료, 주어+would+동사원형+now/today' 혼합가정법이 맞게 쓰인 ③이 옳아요.",
+   "wrong": [
+    "① borrow 대신 lend를 써야 해요.",
+    "② explain us가 아니라 explain to us예요.",
+    "④ objected to giving이어야 해요."
+   ],
+   "key": [
+    "혼합가정법",
+    "lend/borrow",
+    "object to -ing"
+   ],
+   "summary": "과거 조건과 현재 결과는 혼합가정법이에요.",
+   "status": "ok",
+   "steps": [
+    "borrow는 '빌리다'라 '빌려주다'는 lend여야 해요(①).",
+    "explain은 4형식을 쓰지 않아 explain to us가 맞아요(②).",
+    "③은 과거 사실(어젯밤)과 현재 결과(today)를 잇는 혼합가정법으로 옳아요.",
+    "object to 뒤에는 동명사(giving)가 와야 해요(④)."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "의미가 같은 문장으로 바르게 바꾼 것을 고르는 문제예요.",
+   "area": "어법-문장 전환",
+   "why": "'not A until B'를 'It was not until B that A'로 바꾼 ④가 옳아요.",
+   "wrong": [
+    "① asked me that이 아니라 asked me if예요.",
+    "② lest는 부정 의미라 not이 빠졌어요.",
+    "③ any other mountain(단수)이어야 해요."
+   ],
+   "key": [
+    "It was not until",
+    "lest",
+    "any other+단수"
+   ],
+   "summary": "not until 강조 구문 전환이 바르게 된 문장이에요.",
+   "status": "ok",
+   "steps": [
+    "①은 의문문 간접화법이라 asked me if he could use my mobile phone이어야 해요.",
+    "②의 lest ~ should는 '~하지 않도록'이라 so that he should not feel sleepy가 맞아요.",
+    "③은 any other 뒤에 단수명사 mountain이 와야 해요.",
+    "④의 not ~ until은 It was not until ~ that 구문으로 바르게 바뀌었어요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "시제 일치가 틀린 밑줄을 고르는 문제예요.",
+   "area": "어법-시제",
+   "why": "learnt보다 앞선 일이므로 과거완료 had bought가 필요해 ④가 틀려요.",
+   "wrong": [
+    "① 과거보다 앞선 일이라 had just moved가 맞아요.",
+    "② 과거 시점의 진행 상황이라 맞아요.",
+    "③ by the time 절의 과거완료로 맞아요."
+   ],
+   "key": [
+    "과거완료",
+    "시제 일치",
+    "by the time"
+   ],
+   "summary": "알게 된 시점보다 앞선 일은 과거완료예요.",
+   "status": "ok",
+   "steps": [
+    "㉠ 집을 처음 봤을 때보다 이사 온 것이 먼저라 과거완료가 맞아요.",
+    "㉡ 당시 진행 중이던 상태라 과거진행이 가능해요.",
+    "㉢ by the time 절에서 과거완료는 가능해요.",
+    "㉣ 내가 알게 된(learnt) 시점보다 개발업자가 산 것이 먼저라 had bought가 되어야 해요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "우리말을 바르게 영작한 것을 고르는 문제예요.",
+   "area": "어법-영작",
+   "why": "Scarcely 도치 구문과 before가 바르게 쓰여 ②가 옳아요.",
+   "wrong": [
+    "① advice는 불가산이라 a piece of advice로 써야 해요.",
+    "③ was receded가 아니라 receded예요.",
+    "④ as ~ as 구문에 than을 쓸 수 없어요."
+   ],
+   "key": [
+    "Scarcely ~ before",
+    "불가산명사",
+    "자동사"
+   ],
+   "summary": "Scarcely had we p.p. before ~ = ~하자마자예요.",
+   "status": "ok",
+   "steps": [
+    "advice는 셀 수 없는 명사라 an advice는 틀려요(①).",
+    "'~하자마자'는 Scarcely had S p.p. before/when ~ 구문이에요(②).",
+    "recede는 자동사라 수동태가 안 돼요(③).",
+    "as intimately as가 맞는데 than을 써서 틀려요(④)."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "어색한 대화를 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "water under the bridge는 '이미 지나간 일'이라 앞으로 바가지를 피하고 싶다는 말에 맞지 않아요.",
+   "wrong": [
+    "① 행선지 묻고 답하기로 자연스러워요.",
+    "② not my cup of tea는 '내 취향이 아니다'예요.",
+    "④ get one's feet wet은 '처음 해 보다'예요."
+   ],
+   "key": [
+    "water under the bridge",
+    "ripped off",
+    "cup of tea"
+   ],
+   "summary": "water under the bridge는 지나간 일에 쓰는 표현이에요.",
+   "status": "ok",
+   "steps": [
+    "①은 어디 가냐는 물음에 경주로 간다고 해서 자연스러워요.",
+    "②는 롤러코스터 제안에 '내 취향 아니야'라고 해 자연스러워요.",
+    "④는 운전해 봤냐는 물음에 '아니, 빨리 해 보고 싶어(get my feet wet)'라고 해 자연스러워요.",
+    "③은 너무 비싸 바가지 쓰기 싫다는 말에 '이미 지난 일이야'라고 해서 어색해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "잃은 500달러의 고통이 얻은 500달러의 기쁨보다 크다는 편향 이름을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "손실의 고통이 이익의 기쁨을 크게 넘는다는 것은 뇌의 부정성 편향이라 ④예요.",
+   "wrong": [
+    "① positivity는 긍정 경험에 더 반응하는 것이라 반대예요.",
+    "② neutrality는 중립이라 차이를 설명 못 해요.",
+    "③ possibility bias는 문맥과 무관해요."
+   ],
+   "key": [
+    "negativity bias",
+    "loss",
+    "distress"
+   ],
+   "summary": "손실을 더 크게 느끼는 것은 부정성 편향이에요.",
+   "status": "ok",
+   "steps": [
+    "같은 금액이라도 상실의 고통이 획득의 기쁨보다 크다고 했어요.",
+    "부정적인 경험에 더 강하게 반응하는 경향은 부정성 편향(negativity bias)이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "대명사가 가리키는 대상이 다른 하나를 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "㉠~㉢은 euphemisms, ㉣은 learners를 가리켜 ④예요.",
+   "wrong": [
+    "① ㉠은 euphemisms예요.",
+    "② ㉡은 euphemisms예요.",
+    "③ ㉢은 euphemisms의 소유격이에요."
+   ],
+   "key": [
+    "euphemism",
+    "learners",
+    "대명사 지칭"
+   ],
+   "summary": "㉣만 영어 학습자를 가리켜요.",
+   "status": "ok",
+   "steps": [
+    "㉠ them은 불쾌한 생각을 숨기는 '완곡어법'이에요.",
+    "㉡ they는 더 어려운 단어를 담고 있는 '완곡어법'이에요.",
+    "㉢ their는 완곡어법의 직접적인 대응어라 역시 '완곡어법'을 가리켜요.",
+    "㉣ they는 'short'로 충분히 말할 수 있는 '영어 학습자'예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "물 소비와 회수의 차이를 설명한 글의 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "㉠은 소비수와 회수수의 대조, ㉡은 앞 주장에 대한 반론이라 ①이에요.",
+   "wrong": [
+    "② ㉡ Thus는 반론 앞에 맞지 않아요.",
+    "③ ㉠ for instance는 예시가 아니라 대조라 맞지 않아요.",
+    "④ ㉠ as a result, ㉡ For example 모두 흐름에 맞지 않아요."
+   ],
+   "key": [
+    "consumed",
+    "withdrawn",
+    "However"
+   ],
+   "summary": "대조는 on the other hand, 반론은 However예요.",
+   "status": "ok",
+   "steps": [
+    "consumed water는 사라지고, withdrawn water는 반대로 원래 수원으로 돌아올 수 있어서 ㉠은 대조 on the other hand예요.",
+    "물은 결국 강수로 돌아온다는 주장 뒤에, 증발과 강수가 고르지 않다는 반론이 나와 ㉡은 However예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "동의에 의한 치안과 경찰 정당성을 다룬 글의 제목을 고르는 문제예요.",
+   "area": "제목",
+   "why": "경찰 활동(policing)과 그 정당성(legitimacy)이 글 전체 주제라 ②예요.",
+   "wrong": [
+    "① 공정성은 정당성의 근거로 일부만 다뤄요.",
+    "③ doctrine은 글에 나오지 않아요.",
+    "④ 신뢰는 부수적 내용이에요."
+   ],
+   "key": [
+    "policing by consent",
+    "legitimacy",
+    "Peel's Principles"
+   ],
+   "summary": "경찰 정당성은 대중의 동의와 공정함에서 나와요.",
+   "status": "ok",
+   "steps": [
+    "필의 원칙에 따라 경찰 활동이 대중의 동의로 발전했다고 해요.",
+    "공정성에 대한 믿음이 경찰 정당성(legitimacy)으로 이어진다고 해요.",
+    "정당성을 유지하려면 예의·공정·존중이 필요하다고 마무리해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "주어진 문장 '그러나 만든 것으로 사람을 구분하면 창조의 보편성을 놓친다'의 위치를 찾는 문제예요.",
+   "area": "문장 삽입",
+   "why": "차이 예시가 끝나고 보편성을 설명하는 For 문장 앞인 ㉢에 들어가야 해요.",
+   "wrong": [
+    "① ㉠ 뒤에는 차이 예시가 이어져야 해요.",
+    "② ㉡ 뒤에도 차이 예시가 계속돼요.",
+    "④ ㉣은 이미 보편성 설명이 진행 중이라 늦어요."
+   ],
+   "key": [
+    "universality",
+    "tools for thinking",
+    "however"
+   ],
+   "summary": "차이 예시 뒤, 보편성 근거 앞에 들어가요.",
+   "status": "ok",
+   "steps": [
+    "앞부분은 시와 공식, 작곡가와 화가 등 만드는 것의 차이를 예로 들어요.",
+    "㉢ 뒤에서 'For at the level of the creative process'로 공통된 생각 도구를 말해요.",
+    "차이 → however 보편성 → For(이유)의 흐름이라 ㉢ 자리가 맞아요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "자동차 산업 발전의 숨은 요인을 설명하는 글의 순서를 고르는 문제예요.",
+   "area": "글의 순서",
+   "why": "요인 제시(㉡) → 없을 때 결과(㉠) → 있어서 가능한 결과(㉢)라 ①이에요.",
+   "wrong": [
+    "② ㉢이 먼저 오면 But의 대조 대상이 없어요.",
+    "③ ㉠의 them이 가리킬 대상이 아직 없어요.",
+    "④ ㉠이 첫 문장이 될 수 없어요."
+   ],
+   "key": [
+    "interchangeability",
+    "mass-production",
+    "Without them"
+   ],
+   "summary": "호환성·대량생산이 자동차 대중화의 숨은 요인이에요.",
+   "status": "ok",
+   "steps": [
+    "주어진 문장은 그 바탕 요인을 간과한다고 끝나요.",
+    "㉡에서 그 요인이 호환성과 대량생산이라고 밝혀요.",
+    "㉠ 'Without them'의 them은 이 두 기술이에요.",
+    "㉢ 'But'으로 이 기술 덕분에 수백만 대가 생산된다고 마무리해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "자연과학 법칙도 절대적으로 증명할 수 없다는 예시의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "'물이 100도에서 끓지 않는 경우가 결코 없다'고 말할 수 없다는 예시가 법칙 위반 사례로 맞아 ④예요.",
+   "wrong": [
+    "① 지구 자전은 법칙 위반이 아니라 법칙 자체예요.",
+    "② 중력이 있다는 것도 위반 사례가 아니에요.",
+    "③ 산소가 연소 조건이라는 것도 법칙 그 자체예요."
+   ],
+   "key": [
+    "universal statement",
+    "absolute proof",
+    "violation"
+   ],
+   "summary": "법칙의 '위반' 사례가 빈칸에 들어가요.",
+   "status": "ok",
+   "steps": [
+    "빈칸은 '그런 일이 절대 없다고 말할 수 없는' 법칙 위반 사례예요.",
+    "이어서 그런 위반이 일어나면 놀라운 일이 생긴 것이라 했어요.",
+    "물이 100도에서 끓지 않는 것이 일반 법칙의 위반 사례예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "뛰어난 성취자는 낮은 자신감을 갖고 꾸준히 연습한다는 글의 요지를 고르는 문제예요.",
+   "area": "요지 추론",
+   "why": "낮은 자신감이 꾸준한 준비로 이어져 성공의 원천이 된다는 것이 요지라 ④예요.",
+   "wrong": [
+    "① 긍정적 피드백이 역량을 떨어뜨린다고까지 하지는 않았어요.",
+    "② 높은 자신감은 오히려 자기 비판을 어렵게 한다고 했어요.",
+    "③ 약점을 아는 것은 더 잘 준비하게 한다고 했어요."
+   ],
+   "key": [
+    "low self-confidence",
+    "pessimism",
+    "preparation"
+   ],
+   "summary": "낮은 자신감이 노력을 낳아 성공의 원천이 돼요.",
+   "status": "ok",
+   "steps": [
+    "낙관 편향은 부정적 피드백을 무시하게 만든다고 해요.",
+    "약점을 알수록 준비가 잘 되고, 비관이 야망과 만나면 뛰어난 성과를 낸다고 해요.",
+    "뛰어난 성취자는 늘 낮은 자신감을 느끼고 연습한다고 해요."
+   ]
+  }
+ ]
+}
