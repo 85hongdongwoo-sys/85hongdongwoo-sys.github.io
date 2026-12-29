@@ -1,0 +1,495 @@
+{
+ "exam": "gyoyuk9",
+ "year": "2026",
+ "subj": "eng",
+ "name": "2026 교육청 9급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "패스트푸드 과다 섭취로 아이들의 건강이 어떻게 되는지 빈칸에 알맞은 어휘를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "패스트푸드 과다 섭취 때문에 건강이 '악화되고 있다'는 뜻이 자연스러워요.",
+   "wrong": [
+    "② improving(개선되는)은 Unfortunately와 맞지 않아요.",
+    "③ recovering(회복되는)은 긍정적 의미예요.",
+    "④ advancing(진보하는)은 문맥과 맞지 않아요."
+   ],
+   "key": [
+    "deteriorate",
+    "Unfortunately",
+    "fast food"
+   ],
+   "summary": "부정적 원인 → deteriorating.",
+   "status": "ok",
+   "steps": [
+    "'Unfortunately'와 'due to overconsumption of fast food'로 보아 부정적인 변화가 와야 해요.",
+    "deteriorating(악화되는)이 문맥에 맞아요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "많은 사람이 알지 않기를 원한다면 문제를 어떻게 논의해야 하는지 고르는 문제예요.",
+   "area": "어휘",
+   "why": "비밀 유지를 원하면 discreetly(조심스럽게, 은밀히) 논의해야 해요.",
+   "wrong": [
+    "② publicly(공개적으로)는 반대 의미예요.",
+    "③ loudly(큰 소리로)는 반대 의미예요.",
+    "④ outwardly(겉으로)는 문맥과 맞지 않아요."
+   ],
+   "key": [
+    "discreetly",
+    "비밀",
+    "조건절"
+   ],
+   "summary": "남이 모르게 = discreetly.",
+   "status": "ok",
+   "steps": [
+    "조건절 'if you don't want many people to know about it'이 단서예요.",
+    "남들이 모르게 '신중하게, 은밀하게' 논의해야 하므로 discreetly가 알맞아요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "매머드 상아로 만든 명판을 수식하는 알맞은 동사 형태를 고르는 문제예요.",
+   "area": "문법-분사",
+   "why": "A small plaque made from mammoth ivory처럼 과거분사가 후치 수식해요.",
+   "wrong": [
+    "① makes는 동사라 본동사가 두 개가 돼요.",
+    "③ to make는 '만들기 위한'이라는 능동 의미라 맞지 않아요.",
+    "④ was made도 본동사라 문장이 성립하지 않아요."
+   ],
+   "key": [
+    "과거분사",
+    "후치 수식",
+    "본동사"
+   ],
+   "summary": "plaque (which was) made from ivory.",
+   "status": "ok",
+   "steps": [
+    "문장의 본동사는 'is thought'이므로 빈칸에는 본동사가 올 수 없어요.",
+    "명판은 상아로 '만들어진' 것이므로 수동의 과거분사 made가 명사를 뒤에서 수식해요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "공항 픽업 예약 채팅에서 빈칸에 들어갈 질문을 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "'Where is your group headed?(어디로 가시나요?)'라는 질문에 호텔 이름으로 답한 흐름이에요.",
+   "wrong": [
+    "① 큰 밴이 필요하다고 했으므로 작은 차를 묻는 것은 어색해요.",
+    "③ 체류 기간을 물었다면 호텔 이름으로 답하지 않아요.",
+    "④ 짐 찾는 시간에 대한 답이 아니에요."
+   ],
+   "key": [
+    "목적지",
+    "픽업 서비스",
+    "대화 흐름"
+   ],
+   "summary": "답이 호텔 이름 → 목적지 질문.",
+   "status": "ok",
+   "steps": [
+    "빈칸 질문에 James가 'Riverside Hotel. Is it far from the airport?'라고 답해요.",
+    "따라서 빈칸은 목적지를 묻는 질문이어야 해요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "응급 전화 대화에서 빈칸에 들어갈 B의 질문을 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "'How long will it take for the ambulance to get here?'에 '몇 분 안에 도착'이라는 답이 맞아요.",
+   "wrong": [
+    "① 전문의 여부에 대한 답이 아니에요.",
+    "② 신분증 필요 여부에 대한 답이 아니에요.",
+    "③ 요금에 대한 답이 아니에요."
+   ],
+   "key": [
+    "ambulance",
+    "도착 시간",
+    "응급 전화"
+   ],
+   "summary": "답이 '몇 분 안에' → 소요 시간 질문.",
+   "status": "ok",
+   "steps": [
+    "A가 구급차를 보낸다고 하자 B가 질문하고, A는 '가장 가까운 구급차가 출발해 몇 분 안에 도착한다'고 답해요.",
+    "도착까지 걸리는 시간을 묻는 질문이 와야 해요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "쥐 방제 프로그램 안내 웹페이지의 제목을 고르는 문제예요.",
+   "area": "제목",
+   "why": "글은 Springfield의 매개체 방제 서비스를 소개하므로 ④가 제목으로 알맞아요.",
+   "wrong": [
+    "① 가정 내 매개체 확산은 다루지 않아요.",
+    "② 스스로 매개체를 식별하는 방법은 내용이 아니에요.",
+    "③ 방역업자 자격 취득은 다루지 않아요."
+   ],
+   "key": [
+    "Vector Control",
+    "Springfield",
+    "제목"
+   ],
+   "summary": "매개체 방제 서비스 소개.",
+   "status": "ok",
+   "steps": [
+    "Springfield 공중보건의 매개체(쥐) 방제 프로그램 절차와 조건을 안내하는 글이에요.",
+    "전체 내용을 아우르는 제목은 'Springfield's Vector Control Service'예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "쥐 방제 프로그램 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "요건에 개 배설물이 없어야 한다고 했으므로 ③이 일치해요.",
+   "wrong": [
+    "① 팀이 방문해 평가(assessment)를 한다고 했어요.",
+    "② 매달 1회 권장 처리라고 했어요.",
+    "④ 실외만 처리하고 집 안 쥐는 집주인이나 방역업체에 연락하라고 했어요."
+   ],
+   "key": [
+    "requirements",
+    "dog waste",
+    "outdoor"
+   ],
+   "summary": "No dog waste → 처리 안 함.",
+   "status": "ok",
+   "steps": [
+    "'Requirements for our rat program'에 'No dog waste'가 있어요.",
+    "즉 개 배설물이 있으면 처리해 주지 않아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "가정용 유해 폐기물(HHW) 안내 글의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "HHW의 안전한 처리를 홍보하는 것이 목적이에요.",
+   "wrong": [
+    "② 수거 센터의 관리 방식은 설명하지 않아요.",
+    "③ 일반 쓰레기와 구별하는 방법이 중심이 아니에요.",
+    "④ 지역 기관을 소개하는 글이 아니에요."
+   ],
+   "key": [
+    "HHW",
+    "safe disposal",
+    "목적"
+   ],
+   "summary": "HHW 안전 처리 안내.",
+   "status": "ok",
+   "steps": [
+    "HHW의 정의·위험성을 설명하고 'What you can do'에서 구매 줄이기, 수거 행사 이용, 지역 규칙 확인을 안내해요.",
+    "결국 HHW를 안전하게 처리하도록 권장하는 글이에요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 regular의 문맥상 의미를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "regular trash = ordinary trash(일반 쓰레기)예요.",
+   "wrong": [
+    "① recyclable(재활용 가능한)은 의미가 달라요.",
+    "② regional(지역의)은 의미가 달라요.",
+    "④ burnable(가연성의)은 의미가 달라요."
+   ],
+   "key": [
+    "regular",
+    "ordinary",
+    "trash"
+   ],
+   "summary": "regular = ordinary.",
+   "status": "ok",
+   "steps": [
+    "'thrown out with regular trash'는 유해 폐기물을 일반 쓰레기와 함께 버리는 것을 말해요.",
+    "여기서 regular는 '보통의, 일반적인' 뜻이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "도서관장에게 보낸 이메일의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "도서관 시설·자료 이용 허가를 요청하는 메일이에요.",
+   "wrong": [
+    "② 분석 방법 도움 요청이 아니에요.",
+    "③ 반납일 연장 이야기는 없어요.",
+    "④ 자료 수집 방법을 문의하지 않아요."
+   ],
+   "key": [
+    "permission",
+    "library facilities",
+    "요청"
+   ],
+   "summary": "도서관 이용 권한 요청.",
+   "status": "ok",
+   "steps": [
+    "연구 프로젝트에 도서관 자료가 도움이 될 것이라고 밝혀요.",
+    "'I would greatly appreciate it if you could grant me permission to use the library facilities'가 핵심이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "국립공원 자원봉사 프로그램 안내와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 불일치",
+   "why": "응급처치 교육을 신청 전에 받아야 한다는 내용은 없어 ③이 불일치해요.",
+   "wrong": [
+    "① 'Warmly greeting and assisting visitors'와 일치해요.",
+    "② 'regular commitments'가 가능하다고 했어요.",
+    "④ 웹사이트에서 신청서를 작성하라고 했어요."
+   ],
+   "key": [
+    "Volunteer Program",
+    "first aid training",
+    "불일치"
+   ],
+   "summary": "응급처치 교육은 제공되는 지원.",
+   "status": "ok",
+   "steps": [
+    "'We provide comprehensive support, including first aid training'이라고 했어요.",
+    "응급처치 교육은 지원 내용이지 신청 전 필수 조건이 아니에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "캠퍼스 공사 안내와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 불일치",
+   "why": "오후 시간대에도 교통량이 늘어나므로 ④가 불일치해요.",
+   "wrong": [
+    "① cross-disciplinary research를 가능하게 한다고 했어요.",
+    "② 예기치 못한 상황에 저녁·주말 작업이 있을 수 있어요.",
+    "③ 주변 공공설비에 영향이 없을 것으로 예상된다고 했어요."
+   ],
+   "key": [
+    "construction",
+    "peak activity",
+    "불일치"
+   ],
+   "summary": "교통량 증가는 아침+오후.",
+   "status": "ok",
+   "steps": [
+    "동쪽 입구 차량 증가의 피크는 6:00~7:30 a.m.과 3:30~4:00 p.m.이에요.",
+    "오후에도 증가하므로 '아침에만' 증가한다는 것은 틀려요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "성격 유형 분류 글에서 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "'help people gain a better insight'가 되어야 하므로 ③이 틀렸어요.",
+   "wrong": [
+    "① depending on은 '~에 따라'라는 분사구문으로 맞아요.",
+    "② that은 systems를 받는 주격 관계대명사로 맞아요.",
+    "④ prefer to use는 맞는 표현이에요."
+   ],
+   "key": [
+    "help+목적어+동사원형",
+    "관계대명사",
+    "어법"
+   ],
+   "summary": "help O 동사원형.",
+   "status": "ok",
+   "steps": [
+    "help는 목적어 뒤에 동사원형이나 to부정사를 써요(help people gain).",
+    "③ gains는 3인칭 단수 동사 형태라 틀렸어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Moltbook 소개 글에서 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "병렬 구조상 book을 booking으로 고쳐야 해요.",
+   "wrong": [
+    "① where는 a site를 수식하는 관계부사로 맞아요.",
+    "② with subreddits는 부대 상황의 전치사구로 맞아요.",
+    "③ only as observers는 '관찰자로서만'으로 맞아요."
+   ],
+   "key": [
+    "병렬 구조",
+    "동명사",
+    "관계부사"
+   ],
+   "summary": "reading… organising… booking.",
+   "status": "ok",
+   "steps": [
+    "such as 뒤에 reading, summarising, responding, organising이 병렬로 이어져요.",
+    "④ book도 같은 동명사 형태인 booking이 되어야 해요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "기린 무늬와 생존율 연구 글의 주제를 고르는 문제예요.",
+   "area": "주제",
+   "why": "새끼 기린의 무늬와 생존율의 관계가 주제예요.",
+   "wrong": [
+    "① 기린 사육 방법은 다루지 않아요.",
+    "② 지역별 생존율 비교가 아니에요.",
+    "④ 연구 방법론이 중심이 아니에요."
+   ],
+   "key": [
+    "giraffe",
+    "patches",
+    "survival rate"
+   ],
+   "summary": "무늬 ↔ 생존율.",
+   "status": "ok",
+   "steps": [
+    "크고 둥근 무늬가 생후 4개월 전 생존 확률을 높일 수 있다고 해요.",
+    "크고 적은 점, 둥근 점을 가진 새끼의 생존율이 각각 17%, 27% 더 높았어요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "교사 부족 문제에 대한 학교의 대응을 다룬 글의 순서를 정하는 문제예요.",
+   "area": "글의 순서",
+   "why": "(A)-(C)-(B) 순서가 '문제 제기→지식 포착→지식 전달'로 이어져요.",
+   "wrong": [
+    "① (B)의 'this vital information'은 (C)의 knowledge를 받아야 해요.",
+    "③ (B)가 처음에 오면 this information이 가리킬 대상이 없어요.",
+    "④ (B)가 처음에 올 수 없어요."
+   ],
+   "key": [
+    "teacher shortage",
+    "succession planning",
+    "지시어"
+   ],
+   "summary": "these shortages → knowledge → this information.",
+   "status": "ok",
+   "steps": [
+    "주어진 글은 학교가 효과성을 높일 방법을 찾는다고 해요.",
+    "(A)는 교사 이해 지원으로 효과성을 높이고 퇴직 등에 따른 교사 부족에 대응할 수 있다고 해요.",
+    "(C)는 'these shortages'를 받아 교사들이 떠나기 전 지식을 포착할 절차가 필요하다고 하고, (B)는 'then' 그 정보를 교사에게 전달해야 한다고 해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'차이는 아침 식사보다 학교 자원과 더 관련 있다'는 문장이 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "The gap이 가리키는 학교별 차이 바로 뒤인 ④가 알맞아요.",
+   "wrong": [
+    "① 아직 차이(gap)가 언급되기 전이에요.",
+    "② 연구 결과가 나오기 전이에요.",
+    "③ 연구 내용 소개 전이라 gap이 가리킬 대상이 없어요."
+   ],
+   "key": [
+    "문장 삽입",
+    "the gap",
+    "resources"
+   ],
+   "summary": "학교별 차이 제시 직후.",
+   "status": "ok",
+   "steps": [
+    "④ 앞에서 어떤 학교는 아침 후 행동이 좋아지고 다른 학교는 나빠졌다는 차이를 제시해요.",
+    "주어진 문장이 그 차이(gap)를 학교 자원으로 설명하고, 뒤 문장이 '시설 좋은 학교 학생은 식단과 관계없이 행동이 낫다'로 구체화해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "영화의 교육적 활용을 다룬 글에서 흐름상 어색한 문장을 고르는 문제예요.",
+   "area": "무관한 문장",
+   "why": "②는 일반적 활용 수준을 설명하는 흐름을 끊는 특정 작품 소개예요.",
+   "wrong": [
+    "① 낮은 수준의 활용(영어 교육)을 제시해요.",
+    "③ 높은 수준의 활용을 제시해요.",
+    "④ 할리우드 영화의 내용 기반 수업 활용으로 흐름을 이어요."
+   ],
+   "key": [
+    "무관한 문장",
+    "education",
+    "movies"
+   ],
+   "summary": "On a simpler level → On a higher level 흐름.",
+   "status": "ok",
+   "steps": [
+    "글은 영화가 낮은 수준(영어 교육)에서 높은 수준(복잡한 세계 이해)까지 교육 도구로 쓰인다는 흐름이에요.",
+    "② 특정 애니메이션 Future Galaxy가 사회 문제를 다룬다는 내용은 '수준별 활용' 흐름에서 벗어나요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "우리가 색을 무엇을 통해 지각하는지 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "색 지각이 언어에 영향을 받는다는 내용이므로 'the lens of our mother tongue'가 알맞아요.",
+   "wrong": [
+    "① 빛의 반사는 언어와 무관해요.",
+    "② 색조 비교는 핵심이 아니에요.",
+    "④ 다른 언어 사용자 간 의사소통은 다루지 않아요."
+   ],
+   "key": [
+    "언어 상대성",
+    "color perception",
+    "mother tongue"
+   ],
+   "summary": "색 지각 = 모국어의 렌즈.",
+   "status": "ok",
+   "steps": [
+    "언어마다 가시광선 스펙트럼을 나누는 방식이 달라요.",
+    "언어가 구별하도록 요구하는 색이 시각 민감도를 높이고, 색 이름이 다르면 뇌가 차이를 과장해요.",
+    "즉 모국어라는 렌즈를 통해 색을 지각한다는 뜻이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "과학자가 믿을 만한 이유를 설명하는 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "과학자는 관찰(observation)에서 결론을 이끌어 내기 때문에 신뢰받아요.",
+   "wrong": [
+    "① intuition(직관)은 관찰과 반대예요.",
+    "② inspiration(영감)은 근거가 아니에요.",
+    "④ speculation(추측)은 관찰과 반대예요."
+   ],
+   "key": [
+    "empiricist",
+    "observation",
+    "facts"
+   ],
+   "summary": "볼 수 있는 것 = observation.",
+   "status": "ok",
+   "steps": [
+    "과학자들은 세상을 관찰하고 기록·분석해 결론을 내린다고 해요.",
+    "경험주의자가 교조주의자를 이긴 뒤 '눈으로 볼 수 있는 것'에 근거한 결론을 존중해 왔다고 해요."
+   ]
+  }
+ ]
+}
