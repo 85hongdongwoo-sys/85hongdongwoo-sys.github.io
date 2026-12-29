@@ -1,0 +1,513 @@
+{
+ "exam": "seoul7",
+ "year": "2026",
+ "subj": "s20",
+ "name": "2026 서울시 7급 약물학",
+ "sname": "약물학",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "혈관 평활근 K+ 통로를 열어 혈압을 낮추고 다모증을 일으키는 약물을 고르는 문제예요.",
+   "area": "심혈관계-혈관확장제",
+   "why": "Minoxidil(활성대사체 minoxidil sulfate)은 ATP 의존성 K+ 통로를 열어 세동맥을 확장해요. 부작용으로 다모증이 나타나 국소제는 탈모 치료에 쓰여요.",
+   "wrong": [
+    "① Hydralazine은 NO 관련 기전의 직접 세동맥 확장제로, 대표 부작용은 루푸스 유사 증후군이에요.",
+    "③ Fenoldopam은 D1 수용체 효능약이에요.",
+    "④ Nitroprusside는 NO를 방출해 cGMP를 늘리고, 시안화물 독성이 문제예요."
+   ],
+   "key": [
+    "minoxidil",
+    "K+ 통로 개방",
+    "다모증"
+   ],
+   "summary": "K+ 통로 개방 + 다모증 = minoxidil이에요.",
+   "status": "ok",
+   "steps": [
+    "K+ 통로 개방 → 세포막 과분극 → 평활근 이완이라는 기전을 떠올려요.",
+    "선택지 중 K+ 통로 개방제는 minoxidil이에요.",
+    "minoxidil의 대표 부작용이 다모증(그래서 탈모 치료제로도 쓰임)이라는 점을 확인해요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "우울증뿐 아니라 금연 치료에도 쓰는 항우울제를 고르는 문제예요.",
+   "area": "중추신경계-항우울제",
+   "why": "Bupropion은 DA·NE 재흡수를 억제하는 비정형 항우울제로, 금연 치료제로도 쓰여요. 발작 역치를 낮추는 부작용이 있어요.",
+   "wrong": [
+    "① Fluoxetine은 SSRI로 금연 적응증이 없어요.",
+    "③ Mirtazapine은 α2 길항 항우울제(NaSSA)로 진정·체중 증가가 특징이에요.",
+    "④ Trazodone은 5-HT2A 길항·SERT 억제제로 수면 보조에 주로 쓰여요."
+   ],
+   "key": [
+    "bupropion",
+    "금연",
+    "NDRI"
+   ],
+   "summary": "금연에도 쓰는 항우울제는 bupropion이에요.",
+   "status": "ok",
+   "steps": [
+    "금연 보조제로 허가된 항우울제를 떠올려요.",
+    "bupropion은 도파민·노르에피네프린 재흡수 억제제(NDRI)예요.",
+    "니코틴 의존 치료에 쓰이는 점을 확인해요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "저마그네슘혈증, NKCC2 억제, indomethacin에 의한 효과 감소, 고요산혈증을 보이는 이뇨약을 고르는 문제예요.",
+   "area": "신장-이뇨제",
+   "why": "Furosemide는 굵은 상행각의 NKCC2를 억제하는 고리이뇨제예요. 저마그네슘혈증·고요산혈증, NSAID 병용 시 효과 감소가 모두 들어맞아요.",
+   "wrong": [
+    "① Dichlorphenamide는 탄산탈수효소 억제제예요.",
+    "② Spironolactone은 알도스테론 길항제(칼륨보존 이뇨제)예요.",
+    "③ Hydrochlorothiazide는 원위세관 NCC를 억제하는 티아지드예요."
+   ],
+   "key": [
+    "NKCC2",
+    "고리이뇨제",
+    "furosemide"
+   ],
+   "summary": "NKCC2 억제 = 고리이뇨제 furosemide예요.",
+   "status": "ok",
+   "steps": [
+    "NKCC2(Na+/K+/2Cl- 공동수송체)는 헨레고리 굵은 상행각에 있어요.",
+    "이를 억제하는 약은 고리이뇨제(furosemide)예요.",
+    "고리이뇨제는 Mg2+ 재흡수도 줄여 저마그네슘혈증, NSAID는 프로스타글란딘을 억제해 이뇨작용을 줄여요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "DNA 가교를 만들고 신장독성·말초신경병증·귀독성이 대표적인 항암제를 고르는 문제예요.",
+   "area": "항암제-백금화합물",
+   "why": "Cisplatin은 DNA 가교로 작용하며 용량 제한 독성이 신장독성이고, 귀독성·말초신경병증도 심해요. 그래서 수액 공급(hydration) 등으로 신장을 보호해요.",
+   "wrong": [
+    "② Carboplatin은 신장독성이 적고 골수억제가 주된 독성이에요.",
+    "③ Oxaliplatin은 냉감에 유발되는 말초신경병증이 특징이고 신장·귀독성은 적어요.",
+    "④ Doxorubicin은 안트라사이클린으로, DNA에 끼어들고 topoisomerase II를 억제하며 심장독성이 특징이에요."
+   ],
+   "key": [
+    "cisplatin",
+    "DNA 가교",
+    "신장독성"
+   ],
+   "summary": "신장·귀독성 대표 백금 항암제는 cisplatin이에요.",
+   "status": "ok",
+   "steps": [
+    "DNA 사슬 내·사슬 간 가교를 만드는 것은 백금 화합물이에요.",
+    "백금 화합물 중 신장독성·귀독성이 가장 두드러진 것은 cisplatin이에요.",
+    "carboplatin은 골수억제, oxaliplatin은 말초신경병증이 주로 문제예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "반감기가 10초 미만이고 PSVT를 빠르게 끝내는 1차 약물을 고르는 문제예요.",
+   "area": "심혈관계-항부정맥제",
+   "why": "Adenosine은 반감기가 10초 미만이고 AV결절 전도를 순간 차단해 PSVT를 종료시키는 1차 약이에요.",
+   "wrong": [
+    "① Lidocaine은 Ib군으로 심실성 부정맥에 써요.",
+    "② Amiodarone은 III군으로 반감기가 매우 길어요(수 주).",
+    "③ Flecainide는 Ic군으로 반감기가 길고 PSVT 급성 종료의 우선 약이 아니에요."
+   ],
+   "key": [
+    "adenosine",
+    "PSVT",
+    "짧은 반감기"
+   ],
+   "summary": "초단기 반감기 PSVT 종료약은 adenosine이에요.",
+   "status": "ok",
+   "steps": [
+    "AV결절 의존성 PSVT의 급성 종료에는 AV 전도를 순간적으로 차단하는 약이 필요해요.",
+    "adenosine은 A1 수용체를 통해 K+ 전류를 늘리고 AV결절 전도를 억제해요.",
+    "반감기가 수 초로 매우 짧아 빠르게 정맥 주사해요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "고혈압 치료 기전이 나머지와 다른 약을 고르는 문제예요.",
+   "area": "심혈관계-항고혈압제",
+   "why": "Losartan·Captopril·Aliskiren은 레닌-안지오텐신계를 억제하지만, Amlodipine은 혈관 평활근의 L형 칼슘 통로를 막아요. 그래서 기전이 다른 것은 amlodipine이에요.",
+   "wrong": [
+    "① Losartan은 AT1 수용체 차단으로 RAAS 억제예요.",
+    "② Captopril은 ACE 억제로 RAAS 억제예요.",
+    "④ Aliskiren은 직접 레닌 억제로 RAAS 억제예요."
+   ],
+   "key": [
+    "RAAS",
+    "칼슘통로차단제",
+    "amlodipine"
+   ],
+   "summary": "RAAS 억제제 셋과 Ca 통로 차단제 하나 — 답은 amlodipine이에요.",
+   "status": "ok",
+   "steps": [
+    "Losartan은 AT1 수용체 차단제(ARB)예요.",
+    "Captopril은 ACE 억제제, Aliskiren은 레닌 억제제로 모두 RAAS를 억제해요.",
+    "Amlodipine만 L형 Ca2+ 통로 차단제예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "혈뇌장벽을 쉽게 통과해 졸음·항콜린 부작용이 강한 1세대 H1 길항약을 고르는 문제예요.",
+   "area": "자가조절물질-항히스타민제",
+   "why": "Diphenhydramine은 1세대 항히스타민제로 중추 진정과 무스카린 차단 작용이 강해요. 수면 보조제로도 쓰여요.",
+   "wrong": [
+    "① Cetirizine은 2세대로 진정이 적어요.",
+    "③ Fexofenadine은 2세대로 BBB 통과가 거의 없어요.",
+    "④ Loratadine은 2세대 비진정성 약이에요."
+   ],
+   "key": [
+    "1세대 H1 길항제",
+    "diphenhydramine",
+    "항콜린"
+   ],
+   "summary": "졸음·항콜린이 강한 1세대는 diphenhydramine이에요.",
+   "status": "ok",
+   "steps": [
+    "1세대 H1 길항약은 지용성이 높아 BBB를 잘 통과해요.",
+    "diphenhydramine이 대표적인 1세대로 진정·항콜린 작용이 강해요.",
+    "나머지는 2세대(비진정성)예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "비강 혈관을 수축시켜 코막힘을 줄이는 직접 작용 α1 선택적 효능약을 고르는 문제예요.",
+   "area": "자율신경계-아드레날린 효능약",
+   "why": "Phenylephrine은 α1 수용체에 직접 작용해 점막 혈관을 수축시켜 코막힘을 줄여요.",
+   "wrong": [
+    "① Albuterol은 β2 효능약(기관지 확장)이에요.",
+    "② Atenolol은 β1 선택적 차단제예요.",
+    "③ Bethanechol은 무스카린 효능약이에요."
+   ],
+   "key": [
+    "α1 효능약",
+    "phenylephrine",
+    "비충혈 완화"
+   ],
+   "summary": "α1 직접 효능 비충혈제거제는 phenylephrine이에요.",
+   "status": "ok",
+   "steps": [
+    "α1 수용체를 자극하면 혈관이 수축해요.",
+    "선택지 중 α1 선택적 직접 효능약은 phenylephrine이에요.",
+    "비충혈 완화제로 쓰여요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "전정기관 무스카린 수용체를 막아 멀미를 예방하는 약을 고르는 문제예요.",
+   "area": "자율신경계-항무스카린제",
+   "why": "Scopolamine은 중추로 잘 들어가 전정계 무스카린 수용체를 차단하므로 멀미 예방에 가장 효과적이에요.",
+   "wrong": [
+    "① Atropine은 서맥·유기인 중독 등에 쓰고 멀미 예방의 표준 약이 아니에요.",
+    "② Ipratropium은 4급 암모늄으로 흡입해 기관지 확장에 써요.",
+    "④ Tropicamide는 산동·조절마비용 점안제예요."
+   ],
+   "key": [
+    "scopolamine",
+    "멀미",
+    "무스카린 차단"
+   ],
+   "summary": "멀미 예방 항무스카린제는 scopolamine이에요.",
+   "status": "ok",
+   "steps": [
+    "멀미 예방에 쓰는 대표 항무스카린제를 떠올려요.",
+    "scopolamine은 중추 이행이 좋아 경피 패치로 멀미 예방에 써요.",
+    "다른 항무스카린제의 주 용도와 비교해요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Benzodiazepine 과량 투여 시 해독제를 고르는 문제예요.",
+   "area": "중추신경계-진정수면제",
+   "why": "Flumazenil은 GABA-A 수용체의 benzodiazepine 결합 부위를 경쟁적으로 막아 BZD 과량 작용을 되돌려요.",
+   "wrong": [
+    "① Buspirone은 5-HT1A 부분효능 항불안제예요.",
+    "② Ramelteon은 멜라토닌 수용체 효능 수면제예요.",
+    "③ Zolpidem은 BZD 부위에 작용하는 수면제로 오히려 작용약이에요."
+   ],
+   "key": [
+    "flumazenil",
+    "benzodiazepine",
+    "해독제"
+   ],
+   "summary": "BZD 해독제는 flumazenil이에요.",
+   "status": "ok",
+   "steps": [
+    "BZD 결합 부위의 경쟁적 길항제를 떠올려요.",
+    "flumazenil이 GABA-A 수용체의 BZD 부위 길항제예요.",
+    "나머지는 수면·항불안 작용약이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "비타민 K로 항응고 효과를 되돌릴 수 있는 약을 고르는 문제예요.",
+   "area": "혈액-항응고제",
+   "why": "Warfarin은 VKORC1을 억제해 비타민 K 의존 응고인자 생성을 막으므로 비타민 K가 해독제가 돼요.",
+   "wrong": [
+    "② Dabigatran은 직접 트롬빈 억제제로 해독제는 idarucizumab이에요.",
+    "③ Rivaroxaban은 Xa 억제제로 해독제는 andexanet alfa예요.",
+    "④ Apixaban도 Xa 억제제로 비타민 K로 역전되지 않아요."
+   ],
+   "key": [
+    "warfarin",
+    "비타민 K",
+    "VKOR"
+   ],
+   "summary": "비타민 K로 역전되는 항응고제는 warfarin이에요.",
+   "status": "ok",
+   "steps": [
+    "비타민 K 의존 응고인자(II, VII, IX, X) 합성을 막는 약을 찾아요.",
+    "warfarin은 비타민 K 에폭시드 환원효소(VKOR)를 억제해요.",
+    "따라서 비타민 K 투여로 효과가 역전돼요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "SNRI에 해당하는 약을 고르는 문제예요.",
+   "area": "중추신경계-항우울제",
+   "why": "Venlafaxine은 SERT·NET을 모두 억제하는 SNRI예요.",
+   "wrong": [
+    "① Citalopram은 SSRI예요.",
+    "② Paroxetine은 SSRI예요.",
+    "③ Trazodone은 5-HT2A 길항·재흡수 억제제(SARI)예요."
+   ],
+   "key": [
+    "SNRI",
+    "venlafaxine",
+    "재흡수 억제"
+   ],
+   "summary": "SNRI는 venlafaxine이에요.",
+   "status": "ok",
+   "steps": [
+    "SNRI는 세로토닌과 노르에피네프린 재흡수를 함께 억제해요.",
+    "venlafaxine(·duloxetine)이 대표 SNRI예요.",
+    "나머지는 SSRI 또는 SARI예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "항균 작용기전이 나머지와 다른 약을 고르는 문제예요.",
+   "area": "항균제-작용기전",
+   "why": "Vancomycin은 펩티도글리칸 전구체의 D-Ala-D-Ala 말단에 결합해 세포벽 합성을 막아요. 나머지 셋은 50S 단백질 합성 억제제예요.",
+   "wrong": [
+    "② Clindamycin은 50S 결합 단백질 합성 억제제예요.",
+    "③ Erythromycin은 마크롤라이드로 50S 억제예요.",
+    "④ Clarithromycin도 마크롤라이드로 50S 억제예요."
+   ],
+   "key": [
+    "vancomycin",
+    "세포벽 합성",
+    "50S"
+   ],
+   "summary": "세포벽 억제(vancomycin) vs 50S 억제 셋이에요.",
+   "status": "ok",
+   "steps": [
+    "Clindamycin, erythromycin, clarithromycin은 모두 50S 리보솜에 붙어 단백질 합성을 억제해요.",
+    "Vancomycin은 D-Ala-D-Ala에 결합해 세포벽 합성을 억제해요.",
+    "따라서 기전이 다른 것은 vancomycin이에요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "AMPK를 활성화해 간의 포도당 신생합성을 억제하는 제2형 당뇨병약을 고르는 문제예요.",
+   "area": "내분비-당뇨병약",
+   "why": "Metformin은 AMPK를 활성화해 간 포도당 신생합성을 억제하는 biguanide예요.",
+   "wrong": [
+    "① Acarbose는 α-glucosidase 억제제로 탄수화물 흡수를 늦춰요.",
+    "② Glimepiride는 설포닐우레아로 인슐린 분비를 촉진해요.",
+    "④ Pioglitazone은 PPAR-γ 효능약이에요."
+   ],
+   "key": [
+    "metformin",
+    "AMPK",
+    "포도당 신생합성"
+   ],
+   "summary": "AMPK 활성화 당뇨약은 metformin이에요.",
+   "status": "ok",
+   "steps": [
+    "AMPK 활성화는 biguanide계의 대표 기전이에요.",
+    "metformin은 간의 포도당 신생을 줄이고 말초 감수성을 높여요.",
+    "나머지 약의 기전과 비교해요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "위장약과 작용기전의 연결이 옳은 것을 고르는 문제예요.",
+   "area": "소화기계-소화성궤양약",
+   "why": "Misoprostol은 PGE1 유사체로 위산 분비를 줄이고 점막을 보호해요. 따라서 ③의 연결이 옳아요.",
+   "wrong": [
+    "① Omeprazole은 H2 길항제가 아니라 양성자펌프 억제제예요.",
+    "② Famotidine은 H+/K+-ATPase 억제제가 아니라 H2 길항제예요(①과 ②가 서로 바뀌어 있음).",
+    "④ Sucralfate는 궤양 부위를 덮는 점막 보호제이지 위산 분비 억제제가 아니에요."
+   ],
+   "key": [
+    "misoprostol",
+    "PGE1 유사체",
+    "소화성궤양"
+   ],
+   "summary": "Misoprostol = PGE1 유사체예요.",
+   "status": "ok",
+   "steps": [
+    "Omeprazole은 양성자펌프(H+/K+-ATPase)의 비가역적 억제제예요.",
+    "Famotidine은 H2 수용체 길항제예요.",
+    "Misoprostol은 PGE1 유사체, Sucralfate는 점막 보호제예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "인슐린의 내분비 효과 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "내분비-인슐린",
+   "why": "인슐린은 근육의 글리코겐 합성을 억제하는 것이 아니라 촉진해요. 그래서 ①이 옳지 않아요.",
+   "wrong": [
+    "② 간에서 지방산·아미노산의 케톤산 전환 억제는 옳은 설명이에요.",
+    "③ 근육 단백질 합성 증가는 옳아요.",
+    "④ 간 중성지방 합성 증가는 옳아요."
+   ],
+   "key": [
+    "인슐린",
+    "글리코겐 합성",
+    "동화작용"
+   ],
+   "summary": "인슐린은 글리코겐 합성을 촉진해요.",
+   "status": "ok",
+   "steps": [
+    "인슐린은 동화 호르몬으로 저장을 촉진해요.",
+    "근육에서는 포도당 흡수·글리코겐 합성·단백질 합성을 늘려요.",
+    "간에서는 케톤체 생성을 억제하고 중성지방 합성을 늘려요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "갑상선 과산화효소 억제와 말초 T4→T3 전환 억제, 중증 간염 경고가 있는 약을 고르는 문제예요.",
+   "area": "내분비-항갑상선제",
+   "why": "Propylthiouracil은 TPO 억제에 더해 말초 5'-탈요오드효소를 억제해 T3 전환도 줄여요. 중증 간독성 경고가 있어요.",
+   "wrong": [
+    "① Methimazole은 TPO만 억제하고 말초 전환 억제는 없어요.",
+    "③ Potassium iodide는 호르몬 방출을 억제하는 요오드제예요.",
+    "④ Propranolol은 β 차단제로 증상 완화와 약한 T4→T3 억제가 있지만 TPO 억제제가 아니에요."
+   ],
+   "key": [
+    "PTU",
+    "T4→T3 전환",
+    "간독성"
+   ],
+   "summary": "TPO 억제+말초 전환 억제 = PTU예요.",
+   "status": "ok",
+   "steps": [
+    "thioamide계(methimazole, PTU)는 모두 thyroid peroxidase를 억제해요.",
+    "그중 말초 탈요오드화(T4→T3)까지 억제하는 것은 PTU예요.",
+    "PTU에는 중증 간손상 경고가 있어요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "골격근 RyR1 Ca2+ 통로를 차단하고 악성 고열증 치료에 쓰는 약을 고르는 문제예요.",
+   "area": "근이완제",
+   "why": "Dantrolene은 RyR1을 차단해 근소포체 Ca2+ 유리를 억제하므로 악성 고열증의 특이 치료제예요.",
+   "wrong": [
+    "① Baclofen은 GABA-B 효능 중추성 근이완제예요.",
+    "② Tizanidine은 α2 효능 중추성 근이완제예요.",
+    "③ Botulinum toxin은 아세틸콜린 방출을 억제해요."
+   ],
+   "key": [
+    "dantrolene",
+    "RyR1",
+    "악성 고열증"
+   ],
+   "summary": "악성 고열증 치료제는 dantrolene이에요.",
+   "status": "ok",
+   "steps": [
+    "악성 고열증은 RyR1 이상으로 근소포체에서 Ca2+가 과다 유리돼 생겨요.",
+    "dantrolene은 RyR1을 막아 Ca2+ 유리를 억제해요.",
+    "말초 직접 작용 근이완제예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "저용량 aspirin의 항혈소판 작용기전을 고르는 문제예요.",
+   "area": "혈액-항혈소판제",
+   "why": "저용량 aspirin은 혈소판 COX-1을 비가역적으로 아세틸화해 thromboxane A2 합성을 막아요.",
+   "wrong": [
+    "① COX-2 가역적 억제가 아니라 COX-1 비가역적 억제예요.",
+    "③ P2Y12 비가역 차단은 clopidogrel 등의 기전이에요.",
+    "④ GP IIb/IIIa 차단은 abciximab, eptifibatide 등의 기전이에요."
+   ],
+   "key": [
+    "aspirin",
+    "COX-1 아세틸화",
+    "TXA2"
+   ],
+   "summary": "aspirin = COX-1 비가역 아세틸화예요.",
+   "status": "ok",
+   "steps": [
+    "aspirin은 COX를 아세틸화해 비가역적으로 억제해요.",
+    "혈소판은 핵이 없어 COX-1을 새로 만들지 못해요.",
+    "따라서 혈소판 수명 동안 TXA2 합성이 억제돼요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "진통 기전이 나머지와 다른 오피오이드를 고르는 문제예요.",
+   "area": "진통제-오피오이드",
+   "why": "Nalbuphine은 κ 수용체 효능과 μ 수용체 부분 길항을 함께 가진 혼합 효능-길항제예요. 나머지는 모두 μ 완전 효능약이에요.",
+   "wrong": [
+    "① Hydromorphone은 μ 완전 효능약이에요.",
+    "② Fentanyl은 강력한 μ 완전 효능약이에요.",
+    "④ Oxycodone은 μ 완전 효능약이에요."
+   ],
+   "key": [
+    "nalbuphine",
+    "κ 효능",
+    "μ 길항"
+   ],
+   "summary": "혼합 효능-길항제는 nalbuphine이에요.",
+   "status": "ok",
+   "steps": [
+    "Hydromorphone, fentanyl, oxycodone은 μ 수용체 완전 효능약이에요.",
+    "Nalbuphine은 κ 효능·μ 길항(혼합 효능-길항)약이에요.",
+    "따라서 기전이 다른 것은 nalbuphine이에요."
+   ]
+  }
+ ]
+}
