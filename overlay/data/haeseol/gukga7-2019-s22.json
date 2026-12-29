@@ -1,0 +1,502 @@
+{
+ "exam": "gukga7",
+ "year": "2019",
+ "subj": "s22",
+ "name": "2019 국가직 7급 독어",
+ "sname": "독어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "스페인 여행 갈 때 날씨가 좋으니 잊지 말라는 물건을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "날씨가 좋은 스페인으로 가니 선글라스를 잊지 말라는 흐름이 자연스러워요. 그래서 ②예요.",
+   "wrong": [
+    "① Postkarte(엽서)는 날씨와 관련이 없어요.",
+    "③ Eintrittskarte(입장권)는 문맥과 맞지 않아요.",
+    "④ Handynummer(휴대폰 번호)는 날씨와 관련이 없어요."
+   ],
+   "key": [
+    "Sonnenbrille",
+    "Wetter",
+    "vergessen"
+   ],
+   "summary": "좋은 날씨 → 선글라스.",
+   "status": "ok",
+   "steps": [
+    "뒤 문장 'Dort ist tolles Wetter.'(그곳은 날씨가 아주 좋다)가 단서예요.",
+    "좋은 날씨(햇볕)에 챙길 물건은 선글라스(Sonnenbrille)예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "요일과 시각 앞에 쓰는 전치사를 고르는 문제예요.",
+   "area": "전치사",
+   "why": "'am Samstag um 11 Uhr'가 올바른 표현이므로 ①이에요.",
+   "wrong": [
+    "② 시각 앞에는 am이 아니라 um을 써요.",
+    "③ 요일 앞에는 im이 아니라 am을 써요.",
+    "④ 시각 앞에 am은 쓰지 않아요."
+   ],
+   "key": [
+    "am + 요일",
+    "um + 시각",
+    "전치사"
+   ],
+   "summary": "am Samstag, um 11 Uhr.",
+   "status": "ok",
+   "steps": [
+    "요일 앞에는 am(an dem)을 써요: am Samstag.",
+    "시각 앞에는 um을 써요: um 11:00 Uhr."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "해고당했다는 문장 뒤에 이어질 상태를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "해고된 결과 지금은 실업 상태이므로 arbeitslos인 ①이에요.",
+   "wrong": [
+    "② angestellt는 '고용된'이라 반대예요.",
+    "③ pensioniert는 '퇴직(연금 생활)한'으로 해고와 달라요.",
+    "④ eingestellt는 '채용된'이라 반대예요."
+   ],
+   "key": [
+    "kündigen",
+    "arbeitslos",
+    "Passiv"
+   ],
+   "summary": "해고 → 실직(arbeitslos).",
+   "status": "ok",
+   "steps": [
+    "'Mir ist gekündigt worden.'은 '나는 해고되었다'는 뜻이에요.",
+    "해고된 뒤의 상태는 실직한(arbeitslos)이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'jeden Morgen'(매일 아침)과 의미가 가장 가까운 말을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "매일 아침 마신다는 것은 항상(immer) 마신다는 뜻에 가장 가까워요. 그래서 ④예요.",
+   "wrong": [
+    "① manchmal은 '때때로'예요.",
+    "② ab und zu는 '가끔'이에요.",
+    "③ selten은 '드물게'예요."
+   ],
+   "key": [
+    "jeden Morgen",
+    "immer",
+    "빈도 부사"
+   ],
+   "summary": "매일 아침 = 항상.",
+   "status": "ok",
+   "steps": [
+    "jeden Morgen은 '매일 아침', 즉 빠짐없이 늘 한다는 뜻이에요.",
+    "빈도 부사 중 '항상'을 뜻하는 것은 immer예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'An meine Heimat'라는 대답에 맞는 의문사를 고르는 문제예요.",
+   "area": "전치사 동사",
+   "why": "사물에 대해 'an + 4격'을 묻는 의문사는 Woran이에요. 그래서 ②예요.",
+   "wrong": [
+    "① An wessen은 2격 형태로 denken an과 맞지 않아요.",
+    "③ An wen은 사람(4격)을 물을 때 써요.",
+    "④ An wem은 3격 사람을 물을 때 써요."
+   ],
+   "key": [
+    "denken an",
+    "Woran",
+    "wo-복합형"
+   ],
+   "summary": "사물을 물을 땐 Woran.",
+   "status": "ok",
+   "steps": [
+    "denken an + 4격은 '~을 생각하다'예요.",
+    "대답이 사물(고향)이므로 wo(r)+전치사 형태인 Woran으로 물어요.",
+    "An wen은 사람을 물을 때 써요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "관계절 'Hunde, ___ ziemlich egal ist, …'에 들어갈 말을 고르는 문제예요.",
+   "area": "관계대명사",
+   "why": "'그 개들의 주인들에게는 상관없다'는 뜻으로 소유 관계대명사 deren + 복수 3격 Besitzern이 맞아요. 그래서 ③이에요.",
+   "wrong": [
+    "① denen만 쓰면 개들 자신에게 상관없다는 뜻이 되어 문맥(주인의 태도)과 맞지 않아요.",
+    "② Besitzer는 3격 복수 어미 -n이 빠졌어요.",
+    "④ denen die Besitzer는 문법적으로 성립하지 않아요."
+   ],
+   "key": [
+    "deren",
+    "3격 복수",
+    "egal sein"
+   ],
+   "summary": "소유는 deren, 3격 복수는 -n.",
+   "status": "ok",
+   "steps": [
+    "'egal sein'은 3격 사람을 취해요: Es ist dem Besitzer egal.",
+    "선행사 Hunde(복수)의 소유 관계는 deren으로 나타내요.",
+    "복수 3격이므로 deren Besitzern(복수 3격 -n)이 돼요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "명령문 동사 형태가 틀린 것을 고르는 문제예요.",
+   "area": "명령법",
+   "why": "fahren의 du 명령형은 'Fahr!'예요. 'Fähr'로 쓴 ②가 틀렸어요.",
+   "wrong": [
+    "① nehmen의 du 명령형 Nimm은 옳아요.",
+    "③ sein의 du 명령형 Sei는 옳아요.",
+    "④ ihr 명령형 Macht는 옳아요."
+   ],
+   "key": [
+    "명령법",
+    "fahren",
+    "움라우트"
+   ],
+   "summary": "a→ä 동사는 명령형에서 움라우트를 빼요.",
+   "status": "ok",
+   "steps": [
+    "du 명령형은 어간만 써요. nehmen처럼 e→i 바뀌는 동사는 Nimm이 돼요.",
+    "fahren은 du 현재형에서 fährst로 움라우트가 생기지만 명령형에는 움라우트가 없어요: Fahr!",
+    "sein의 du 명령형은 Sei, ihr 명령형 Macht는 옳아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "대화의 흐름이 어색한 것을 고르는 문제예요.",
+   "area": "대화",
+   "why": "생선 맛을 묻는데 호텔 방 예약을 말하는 ③이 어울리지 않아요.",
+   "wrong": [
+    "① 표 구매와 편도/왕복 질문은 자연스러워요.",
+    "② 신분증을 요구하자 운전면허증만 있다고 답해 자연스러워요.",
+    "④ 공항 가는 법을 묻자 버스를 안내해 자연스러워요."
+   ],
+   "key": [
+    "Fisch",
+    "schmecken",
+    "Doppelzimmer"
+   ],
+   "summary": "맛 질문에 방 예약 답은 어색해요.",
+   "status": "ok",
+   "steps": [
+    "① 승차권 요청 → 편도·왕복 질문으로 자연스러워요.",
+    "③ '생선 맛이 어때?'에 '조식 포함 2인실을 예약하고 싶다'고 답해 맞지 않아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "부정 의문문 'Hast du den Film noch nicht gesehen?'에 대한 올바른 대답을 고르는 문제예요.",
+   "area": "부정 의문문 대답",
+   "why": "부정 질문에 '이미 봤다'는 긍정 답은 Doch로 시작해요. 그래서 ①이에요.",
+   "wrong": [
+    "② Nein 뒤에는 부정 내용(noch nicht)이 와야 해요.",
+    "③ 부정 의문문에 긍정으로 답할 때 Ja는 쓰지 않아요.",
+    "④ Doch 뒤에 부정 내용이 오면 모순이에요."
+   ],
+   "key": [
+    "Doch",
+    "부정 의문문",
+    "schon"
+   ],
+   "summary": "부정 질문 긍정 답은 Doch.",
+   "status": "ok",
+   "steps": [
+    "부정 의문문에 긍정으로 답할 때는 Doch를 써요.",
+    "'Doch, ich habe den Film schon gesehen.'(아니, 벌써 봤어)이 맞아요.",
+    "부정으로 답하면 'Nein, ich habe ihn noch nicht gesehen.'이 돼요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'청소년 약 60%가 이중 직업교육에 참가한다'를 독일어로 옮기는 문제예요.",
+   "area": "독작",
+   "why": "분리동사 teilnehmen과 전치사 an + 3격을 바르게 쓴 ③이 맞아요.",
+   "wrong": [
+    "① teilnehmen은 für가 아니라 an과 함께 써요.",
+    "② 분리동사를 분리하지 않았고 전치사 für도 틀려요.",
+    "④ 주문장에서 teilnehmen을 분리하지 않아 틀려요."
+   ],
+   "key": [
+    "teilnehmen an",
+    "분리동사",
+    "3격"
+   ],
+   "summary": "nehmen … an + 3격 … teil.",
+   "status": "ok",
+   "steps": [
+    "'~에 참가하다'는 분리동사 teilnehmen an + 3격이에요.",
+    "주문장에서 nehmen이 2번째 자리, teil은 문장 끝으로 가요.",
+    "an 뒤 3격 여성: an einer dualen Berufsausbildung."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "완료형 조동사(haben/sein)와 과거분사 쓰임이 틀린 것을 고르는 문제예요.",
+   "area": "현재완료",
+   "why": "schneien은 haben 지배 동사이므로 'ist … geschneit'인 ①이 틀렸어요.",
+   "wrong": [
+    "② studieren은 haben + studiert로 옳아요.",
+    "③ bleiben은 sein + geblieben으로 옳아요.",
+    "④ 재귀동사 sich unterhalten은 haben + unterhalten으로 옳아요."
+   ],
+   "key": [
+    "schneien",
+    "haben/sein",
+    "현재완료"
+   ],
+   "summary": "schneien은 haben 완료.",
+   "status": "ok",
+   "steps": [
+    "날씨 동사 schneien은 haben으로 완료형을 만들어요: Es hat geschneit.",
+    "bleiben은 sein, studieren·sich unterhalten은 haben을 써요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Vielen Dank für deine Hilfe.'에 대한 대답으로 알맞지 않은 것을 고르는 문제예요.",
+   "area": "대화 표현",
+   "why": "감사 인사에 '마음에 든다(Gefällt mir)'는 맞지 않아요. 그래서 ②예요.",
+   "wrong": [
+    "① Mit Vergnügen은 '기꺼이(했어요)'로 알맞아요.",
+    "③ Gern geschehen은 '천만에요'로 알맞아요.",
+    "④ Keine Ursache는 '별말씀을요'로 알맞아요."
+   ],
+   "key": [
+    "Gern geschehen",
+    "Keine Ursache",
+    "Gefällt mir"
+   ],
+   "summary": "감사에 대한 답은 Gern geschehen 등.",
+   "status": "ok",
+   "steps": [
+    "감사에 대한 대답은 '천만에요' 류의 표현이에요.",
+    "Mit Vergnügen, Gern geschehen, Keine Ursache는 모두 '천만에요'예요.",
+    "Gefällt mir는 '내 마음에 든다'는 뜻이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "12월 31일 밤에서 1월 1일로 넘어가며 새해를 맞는 풍습을 설명한 글이 무엇인지 고르는 문제예요.",
+   "area": "독해-문화",
+   "why": "한 해의 시작(12월 31일→1월 1일)을 축하하는 내용이므로 새해(Das Neujahr)인 ②예요.",
+   "wrong": [
+    "① Fasching은 사육제(카니발)예요.",
+    "③ Oktoberfest는 뮌헨 맥주 축제예요.",
+    "④ Weihnachtsfest는 성탄절이에요."
+   ],
+   "key": [
+    "Neujahr",
+    "Silvester",
+    "Feuerwerk"
+   ],
+   "summary": "12월 31일 밤 불꽃놀이 = 새해.",
+   "status": "ok",
+   "steps": [
+    "'Den Beginn des Jahres feiert man'으로 한 해의 시작을 축하한다고 해요.",
+    "자정에 불꽃놀이로 새해를 맞고 소시지·굴라시 수프·베를리너를 먹고 젝트를 마셔요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'Je länger man wartet, desto ungeduldiger wird man.'을 옮기는 문제예요.",
+   "area": "번역",
+   "why": "'오래 기다릴수록 그만큼 더 초조해진다'는 ④가 정확해요.",
+   "wrong": [
+    "① '참을성이 많다'는 뜻이 반대예요.",
+    "② je-desto 구조와 내용이 다른 문장이에요.",
+    "③ '인내심이 커진다'는 ungeduldig(초조한)와 반대예요."
+   ],
+   "key": [
+    "je … desto",
+    "비교급",
+    "ungeduldig"
+   ],
+   "summary": "je 비교급, desto 비교급 = ~할수록 더 ~.",
+   "status": "ok",
+   "steps": [
+    "je + 비교급 …, desto + 비교급 …은 '~할수록 더 ~하다'예요.",
+    "länger warten = 더 오래 기다리다, ungeduldiger = 더 초조해지다."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'Bei allen Schwierigkeiten hat er die Arbeit endlich geschafft.'를 옮기는 문제예요.",
+   "area": "번역",
+   "why": "'온갖 어려움에도 불구하고 그는 마침내 그 일을 해냈다'인 ③이 맞아요.",
+   "wrong": [
+    "① geschafft는 '포기했다'가 아니라 '해냈다'예요.",
+    "② '끝까지 고민했다'는 원문에 없어요.",
+    "④ '그가 적격이다'는 geschafft의 뜻이 아니에요."
+   ],
+   "key": [
+    "bei allen Schwierigkeiten",
+    "schaffen",
+    "endlich"
+   ],
+   "summary": "schaffen = 해내다.",
+   "status": "ok",
+   "steps": [
+    "bei allen Schwierigkeiten은 여기서 '온갖 어려움에도 불구하고'예요.",
+    "endlich geschafft는 '마침내 해냈다'예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'서울에 도착한 후 나는 곧장 식당으로 갔다'를 독일어로 옮기는 문제예요.",
+   "area": "시제 일치",
+   "why": "주절 과거(ging)와 nachdem 절 과거완료(angekommen war)를 바르게 쓴 ③이 맞아요.",
+   "wrong": [
+    "① 주절이 과거완료, nachdem 절이 현재완료라 시제 관계가 틀려요.",
+    "② nachdem 절이 현재(ankomme)라 시제가 맞지 않아요.",
+    "④ 부문장에서 war가 문장 끝에 오지 않았어요."
+   ],
+   "key": [
+    "nachdem",
+    "과거완료",
+    "어순"
+   ],
+   "summary": "nachdem + 과거완료, 주절 과거.",
+   "status": "ok",
+   "steps": [
+    "nachdem 절은 주절보다 앞선 일을 나타내므로, 주절이 과거면 nachdem 절은 과거완료를 써요.",
+    "주절 ging(과거) + nachdem … angekommen war(과거완료)가 맞아요.",
+    "부문장에서 정동사(war)는 문장 끝에 와요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "오스트리아 여행을 문의하는 편지 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-편지",
+   "why": "베티나는 하이킹 가능성(Wandermöglichkeit)에 대해 문의하고 있으므로 ①이에요.",
+   "wrong": [
+    "② 오스트리아로 휴가를 가려는 것이지 오스트리아 출신이라는 말은 없어요.",
+    "③ 아직 숙소에 묵지 않았으므로 만족한다는 내용이 없어요.",
+    "④ 자전거가 아니라 도보 하이킹을 좋아해요."
+   ],
+   "key": [
+    "wandern",
+    "Unterkunft",
+    "Österreich"
+   ],
+   "summary": "하이킹 가능 여부를 문의하는 편지예요.",
+   "status": "ok",
+   "steps": [
+    "가족이 오스트리아에서 휴가를 보내고 싶다고 해요.",
+    "산에서 하이킹을 좋아하며 숙소에서 숙소로 걸어서 이동할 수 있는지 묻고 정보를 요청해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "60세 이상을 위한 운동 프로그램 안내문에서 알 수 없는 내용을 고르는 문제예요.",
+   "area": "독해-안내문",
+   "why": "'운동을 매우 신중하게 선택해야 한다'는 내용은 글에 없어요. 그래서 ④예요.",
+   "wrong": [
+    "① Krankenkasse 정보센터에서 안내책자를 제공해요.",
+    "② samstags ein Volkslauf vom Marktplatz aus가 있어요.",
+    "③ Morgengymnastik im Stadtpark가 있어요."
+   ],
+   "key": [
+    "Krankenkasse",
+    "Volkslauf",
+    "Morgengymnastik"
+   ],
+   "summary": "신중한 운동 선택 언급은 없어요.",
+   "status": "ok",
+   "steps": [
+    "의료보험사(Krankenkasse) 정보센터에 스포츠 안내책자가 있어요.",
+    "공원 아침 체조, 토요일 광장 출발 달리기(5km), 일요일 하이킹(10km)이 소개돼요.",
+    "자신에게 맞는 운동을 신중하게 골라야 한다는 말은 없어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "리암이 노아 씨에게 남긴 전화 메시지 내용으로 알 수 있는 것을 고르는 문제예요.",
+   "area": "독해-메시지",
+   "why": "노아 씨는 뮐러 씨에게서 책을 찾아갈 수 있으므로 ②예요.",
+   "wrong": [
+    "① 리암은 지금 떠나야 해서 기다릴 수 없어요.",
+    "③ 뮐러 씨는 오늘 18시까지 일해요.",
+    "④ 뮐러 씨는 리암의 동료(meine Kollegin)예요."
+   ],
+   "key": [
+    "abholen",
+    "Kollegin",
+    "Zimmer 213"
+   ],
+   "summary": "책은 뮐러 씨에게서 찾아가면 돼요.",
+   "status": "ok",
+   "steps": [
+    "노아 씨가 책을 리암의 사무실에 두고 갔어요.",
+    "리암은 곧 떠나야 해서 책을 동료 뮐러 씨에게 맡기고, 뮐러 씨는 18시까지 213호에서 일해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "독일인의 휴가 여행 실태에 관한 글에서 알 수 있는 것을 고르는 문제예요.",
+   "area": "독해-설명문",
+   "why": "지난해 집에 머문 독일인의 비율이 EU 평균보다 훨씬 낮다고 했으므로 ④예요.",
+   "wrong": [
+    "① 휴가를 못 가는 이유는 바빠서가 아니라 경제적 이유예요.",
+    "② 16%는 휴가를 다녀온 사람이 아니라 집에 머문 사람의 비율이에요.",
+    "③ 대부분은 1년에 최소 1주 휴가를 가요."
+   ],
+   "key": [
+    "Urlaub",
+    "EU-Durchschnitt",
+    "finanzielle Gründe"
+   ],
+   "summary": "휴가 못 간 비율은 EU 평균보다 훨씬 낮아요.",
+   "status": "ok",
+   "steps": [
+    "대부분 독일인에게 1년에 최소 1주 휴가는 당연해요.",
+    "약 6명 중 1명은 경제적 이유로 집에 있어야 하고, 지난해 16%가 이에 해당했어요.",
+    "그 비율은 최근 줄었고 EU 평균보다 훨씬 낮다(weit unter dem EU-Durchschnitt)고 해요."
+   ]
+  }
+ ]
+}

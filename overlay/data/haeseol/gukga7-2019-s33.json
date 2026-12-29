@@ -1,0 +1,494 @@
+{
+ "exam": "gukga7",
+ "year": "2019",
+ "subj": "s33",
+ "name": "2019 국가직 7급 스페인어",
+ "sname": "스페인어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 19,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "마드리드에서 온 편지를 받아 빨리 '무엇'을 열고 종이를 꺼내는지 고르는 문제예요.",
+   "area": "어휘",
+   "why": "편지 봉투를 열고 종이를 꺼내는 장면이라 sobre(봉투)가 맞아요.",
+   "wrong": [
+    "① sello는 '우표, 도장'이라 여는 대상이 아니에요.",
+    "③ blanco는 '흰색, 과녁'이라 맞지 않아요.",
+    "④ libro는 '책'이라 편지 내용과 맞지 않아요."
+   ],
+   "key": [
+    "sobre",
+    "carta",
+    "어휘"
+   ],
+   "summary": "편지를 담는 봉투 = sobre예요.",
+   "status": "ok",
+   "steps": [
+    "편지(carta)를 받아 '열고(abre)' 안의 종이(papel)를 꺼낸다고 했어요.",
+    "편지를 담은 것을 열어야 하므로 '봉투'가 들어가야 해요.",
+    "sobre는 '봉투'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'근처에 슈퍼마켓이 있나요?'에 '하나도 없어요'라고 답할 부정 표현을 고르는 문제예요.",
+   "area": "부정어",
+   "why": "'하나도 없다'는 no hay ninguno로 표현해요.",
+   "wrong": [
+    "① algo는 '무언가'로 긍정 표현이에요.",
+    "② alguno는 '어떤 것'으로 긍정 표현이에요.",
+    "③ nadie는 '아무도'로 사람에만 써요."
+   ],
+   "key": [
+    "ninguno",
+    "algún",
+    "부정 표현"
+   ],
+   "summary": "사물을 부정할 때 alguno ↔ ninguno예요.",
+   "status": "ok",
+   "steps": [
+    "질문의 algún supermercado(어떤 슈퍼마켓)에 대한 부정 답이에요.",
+    "no hay 뒤에는 사물을 가리키는 부정 형용사·대명사 ninguno가 와요.",
+    "supermercado가 남성 단수라 ninguno가 알맞아요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'할인 가격의 특별 판매'라는 뜻의 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "가격을 깎아 파는 특별 판매는 liquidación(정리 세일)이에요.",
+   "wrong": [
+    "② mercado는 '시장'이에요.",
+    "③ mercancía는 '상품'이에요.",
+    "④ negocio는 '사업, 가게'예요."
+   ],
+   "key": [
+    "liquidación",
+    "rebajados",
+    "세일"
+   ],
+   "summary": "할인 정리 판매 = liquidación이에요.",
+   "status": "ok",
+   "steps": [
+    "venta especial a precios rebajados = 가격을 낮춘 특별 판매예요.",
+    "liquidación은 '재고 정리 세일, 떨이 판매'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "루벤 다리오의 시 구절에서 sin 뒤에 들어갈 동사 형태를 고르는 문제예요.",
+   "area": "전치사+부정사",
+   "why": "전치사 뒤 동사는 부정사여야 하므로 querer가 맞아요.",
+   "wrong": [
+    "② queriendo는 현재분사라 전치사 뒤에 쓰지 않아요.",
+    "③ quiero는 변화형이라 sin 뒤에 올 수 없어요.",
+    "④ quiera는 접속법이라 sin que가 아니면 쓸 수 없어요."
+   ],
+   "key": [
+    "sin + 부정사",
+    "querer",
+    "Rubén Darío"
+   ],
+   "summary": "sin 뒤에는 동사 원형이 와요.",
+   "status": "ok",
+   "steps": [
+    "전치사 sin 뒤에는 동사 원형(부정사)이 와요.",
+    "lloro sin querer는 '나도 모르게(원치 않게) 운다'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "관용 표현 'ser uña y carne'의 뜻을 고르는 문제예요.",
+   "area": "관용 표현",
+   "why": "uña y carne는 매우 친한 관계를 뜻하므로 muy amigos가 같아요.",
+   "wrong": [
+    "① enemigos는 '적'으로 반대 뜻이에요.",
+    "③ parientes는 '친척'이라 뜻이 달라요.",
+    "④ como el perro y el gato는 '개와 고양이처럼' 사이가 나쁘다는 뜻이에요."
+   ],
+   "key": [
+    "uña y carne",
+    "muy amigos",
+    "관용구"
+   ],
+   "summary": "uña y carne = 아주 친한 사이예요.",
+   "status": "ok",
+   "steps": [
+    "uña y carne는 '손톱과 살'처럼 떨어질 수 없는 사이를 뜻해요.",
+    "즉 아주 친한 친구 사이를 말해요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "강물이 오염되어 바다가 '점점 나빠진다'는 표현을 고르는 문제예요.",
+   "area": "관용 표현",
+   "why": "오염이 심해지는 상황이라 ir de mal en peor(점점 악화되다)가 맞아요.",
+   "wrong": [
+    "② tan … como는 비교 구문이라 de … en 틀에 맞지 않아요.",
+    "③ bien … mejor는 좋아진다는 뜻이라 문맥과 반대예요.",
+    "④ bueno … mejor도 좋아진다는 뜻이라 맞지 않아요."
+   ],
+   "key": [
+    "de mal en peor",
+    "오염",
+    "관용구"
+   ],
+   "summary": "ir de mal en peor = 점점 나빠지다예요.",
+   "status": "ok",
+   "steps": [
+    "강이 오염되었으니 바다 상태도 계속 나빠지는 흐름이에요.",
+    "ir de mal en peor는 '갈수록 나빠지다'라는 관용 표현이에요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "¿Cómo es posible que …? 뒤의 동사 형태를 고르는 문제예요.",
+   "area": "접속법",
+   "why": "가능성 표현 es posible que 뒤에는 접속법 현재가 오므로 haya예요.",
+   "wrong": [
+    "① hay는 직설법이라 맞지 않아요.",
+    "② habrá는 직설법 미래라 맞지 않아요.",
+    "④ hubiera는 접속법 과거라 현재 시제 주절과 맞지 않아요."
+   ],
+   "key": [
+    "es posible que",
+    "접속법",
+    "haya"
+   ],
+   "summary": "es posible que + 접속법이에요.",
+   "status": "ok",
+   "steps": [
+    "es posible que처럼 가능성·놀람을 나타내는 표현 뒤 que절에는 접속법을 써요.",
+    "주절이 현재(es)이므로 접속법 현재 haya가 와요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 1,
+   "text": "'네가 돌아가신 줄 몰랐고, 어제 하이메를 통해 알았다'에서 saber의 시제를 고르는 문제예요.",
+   "area": "부정과거와 불완료과거",
+   "why": "",
+   "wrong": [],
+   "key": [
+    "supe",
+    "sabía",
+    "부정과거"
+   ],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "앞 내용을 받는 중성 lo, lo que, lo cual을 고르는 문제예요.",
+   "area": "중성 관사·대명사",
+   "why": "세 자리 모두 성·수가 없는 내용을 받으므로 중성 lo가 들어가요.",
+   "wrong": [
+    "① la는 여성 명사를 받을 때 쓰는데 ⓐ는 형용사 보어, ⓒ는 문장 전체를 받아요.",
+    "② ⓒ에 la cual을 쓰면 여성 명사를 받아야 해서 맞지 않아요.",
+    "③ ⓑ la que는 여성 명사를 가리켜야 해서 맞지 않아요."
+   ],
+   "key": [
+    "중성 lo",
+    "lo que",
+    "lo cual"
+   ],
+   "summary": "형용사·문장 전체를 받을 때는 중성 lo예요.",
+   "status": "ok",
+   "steps": [
+    "ⓐ '벨리사도 그랬다(simpática였다)' — 형용사 보어를 받는 중성 대명사 lo를 써요(también lo era).",
+    "ⓑ '내가 마르타를 좋아했던 것' — 선행사 없는 관계사 lo que예요.",
+    "ⓒ 앞 문장 전체를 받는 관계사 lo cual이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "건강에 대한 현대인의 관심을 다룬 글에서 알 수 없는 내용을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "식단이 관심 주제로 나올 뿐 '수명이 늘었다'는 말은 글에 없으므로 ②를 알 수 없어요.",
+   "wrong": [
+    "① sensibilización del ciudadano con los temas de salud와 일치해요.",
+    "③ campañas educativas de las autoridades sanitarias와 일치해요.",
+    "④ modus vivendi confortable y seguro와 일치해요."
+   ],
+   "key": [
+    "salud",
+    "modus vivendi",
+    "campañas"
+   ],
+   "summary": "수명 증가는 글에 없어요.",
+   "status": "ok",
+   "steps": [
+    "글은 현대인이 건강 문제에 민감하다고 해요(①).",
+    "그 관심을 만든 세 요소로 안락하고 안전한 생활양식(④), 보건 당국 캠페인(③), 언론 보도를 들어요.",
+    "균형 잡힌 식단 덕에 수명이 늘었다는 내용은 없어요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'같이 쇼핑 갈래?'에 승낙하는 대답으로 어울리지 않는 것을 고르는 문제예요.",
+   "area": "생활 회화",
+   "why": "승낙 흐름에서 거절 뜻의 ¡claro que no!는 어울리지 않아요.",
+   "wrong": [
+    "① ¡cómo no!는 '물론이지'예요.",
+    "② ¡de acuerdo!는 '좋아'예요.",
+    "③ ¿por qué no?는 '안 될 것 없지'예요."
+   ],
+   "key": [
+    "claro que no",
+    "de acuerdo",
+    "승낙 표현"
+   ],
+   "summary": "claro que no는 거절이에요.",
+   "status": "ok",
+   "steps": [
+    "B는 Sí라고 하고 무엇을 살지 묻고 Vale, vamos로 따라가요. 승낙 표현이 필요해요.",
+    "¡cómo no!, ¡de acuerdo!, ¿por qué no?는 모두 '좋아/물론'이라는 승낙이에요.",
+    "¡claro que no!는 '물론 아니지'라는 거절이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'나는 오랫동안 그녀를 보지 못했다'를 스페인어로 옮긴 것을 고르는 문제예요.",
+   "area": "작문",
+   "why": "Hace mucho tiempo que no la veo가 '오랫동안 그녀를 못 봤다'는 뜻이에요.",
+   "wrong": [
+    "① '그녀와 오랜 시간을 보냈다'는 뜻이에요.",
+    "② '그녀를 본 지 얼마 안 됐다(본 시간이 짧다)'는 뜻이에요.",
+    "④ '그녀 없이 시간이 빨리 간다'는 뜻이에요."
+   ],
+   "key": [
+    "Hace … que",
+    "no la veo",
+    "기간 표현"
+   ],
+   "summary": "Hace + 기간 + que no … = ~한 지 오래다예요.",
+   "status": "ok",
+   "steps": [
+    "'~한 지 오래되었다'는 Hace + 기간 + que …로 표현해요.",
+    "보지 못한 상태가 지금까지 이어지므로 현재형 no la veo를 써요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "tener mucho mundo가 들어간 문장을 우리말로 옮기는 문제예요.",
+   "area": "관용 표현",
+   "why": "유능하고, 경험이 많고, 돈도 많다는 뜻이라 ③이 맞아요.",
+   "wrong": [
+    "① '세계를 무대로 돈을 벌었다'는 해석은 tener mundo의 뜻과 달라요.",
+    "② 금융권에서 두각을 나타낸다는 내용은 없어요.",
+    "④ 세상을 많이 돌아다녔다는 해석은 틀렸어요."
+   ],
+   "key": [
+    "tener mucho mundo",
+    "capacitado",
+    "관용구"
+   ],
+   "summary": "tener mucho mundo = 경험이 많다예요.",
+   "status": "ok",
+   "steps": [
+    "capacitado는 '유능한'이에요.",
+    "tener mucho mundo는 '세상 경험이 많다, 세상 물정에 밝다'는 관용 표현이에요.",
+    "mucho dinero는 '재력이 있다'예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "y cuanto menos …가 들어간 문장을 우리말로 옮기는 문제예요.",
+   "area": "관용 표현",
+   "why": "모국어도 정확히 못 쓰는데 외국어는 말할 것도 없다는 ①이 맞아요.",
+   "wrong": [
+    "② '배울 엄두도 못 낸다'는 내용은 없어요.",
+    "③ 외국어만큼도 못 쓴다는 비교는 원문과 달라요.",
+    "④ 모국어를 정확히 쓸 줄 안다는 것은 원문과 반대예요."
+   ],
+   "key": [
+    "cuanto menos",
+    "lengua materna",
+    "하물며"
+   ],
+   "summary": "y cuanto menos = 하물며 …는 더하다예요.",
+   "status": "ok",
+   "steps": [
+    "앞 문장: 모국어조차 아직 틀리지 않고 쓰지 못한다예요.",
+    "y cuanto menos …는 '하물며 …는 더 말할 것도 없다'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'안토니오가 에베레스트에 오르고 있어'에 대한 놀람의 반응을 고르는 문제예요.",
+   "area": "생활 회화",
+   "why": "뜻밖의 소식에 놀라는 반응이라 ¡No me digas!가 맞아요.",
+   "wrong": [
+    "① Igualmente는 '당신도요'라는 인사 답례예요.",
+    "③ Qué cobarde는 '겁쟁이 같으니'라 문맥과 반대예요.",
+    "④ Con mucho gusto는 '기꺼이'라는 승낙이에요."
+   ],
+   "key": [
+    "No me digas",
+    "놀람",
+    "회화"
+   ],
+   "summary": "놀람 반응 = ¡No me digas!예요.",
+   "status": "ok",
+   "steps": [
+    "놀라운 소식에 대한 반응이 필요하고, A는 그가 몇 년간 준비했다고 덧붙여요.",
+    "¡No me digas!는 '설마, 정말?'이라는 놀람 표현이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'그 개는 루이스에게 인사할 때마다 두 발을 든다'를 옮긴 문장을 고르는 문제예요.",
+   "area": "작문",
+   "why": "개가 자기 두 발을 드는 것이라 목적어 dos patas만 쓴 ④가 맞아요.",
+   "wrong": [
+    "① les는 복수 간접목적어라 루이스 한 사람과 맞지 않아요.",
+    "② se levanta는 재귀 용법이라 '두 발이 일어나다'처럼 어색해요.",
+    "③ se le levanta는 무의지 용법처럼 되어 뜻이 맞지 않아요."
+   ],
+   "key": [
+    "levantar",
+    "재귀 동사",
+    "간접목적어"
+   ],
+   "summary": "개가 발을 드는 것은 levantar dos patas예요.",
+   "status": "ok",
+   "steps": [
+    "주어는 개이고 목적어는 dos patas(두 발)이므로 타동사 levantar를 그대로 써요.",
+    "재귀 se를 붙이면 '일어나다' 등 다른 뜻이 되고, les는 복수라 루이스와 맞지 않아요.",
+    "Ese perro siempre levanta dos patas cuando saluda a Luis가 자연스러워요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "청소년에게 해로울 수 있는 광고를 다룬 글의 제목을 고르는 문제예요.",
+   "area": "독해-제목",
+   "why": "글의 중심은 광고가 가진 잠재적 해로움이라 '광고의 잠재적 폐해'가 제목이에요.",
+   "wrong": [
+    "② 과장 광고 사례는 나오지 않아요.",
+    "③ 광고비와 매출 관계는 언급되지 않아요.",
+    "④ 광고 전략 이야기는 없어요."
+   ],
+   "key": [
+    "publicidad",
+    "dañinos",
+    "adolescentes"
+   ],
+   "summary": "광고는 특히 청소년에게 잠재적으로 해로워요.",
+   "status": "ok",
+   "steps": [
+    "광고 메시지는 사람들, 특히 청소년에게 잠재적으로 해롭다(potencialmente dañinos)고 해요.",
+    "청소년은 성장기라 이런 공세에 가장 취약하다고 해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "20세기 말 전 세계 공통 현상으로 맥도날드·자라를 예로 든 개념을 고르는 문제예요.",
+   "area": "독해-빈칸",
+   "why": "세계 어디서나 같은 현상이 나타나는 것은 세계화(globalización)예요.",
+   "wrong": [
+    "② socialización는 '사회화'예요.",
+    "③ industrialización는 '산업화'예요.",
+    "④ inmigración는 '이민'이에요."
+   ],
+   "key": [
+    "globalización",
+    "multinacionales",
+    "세계화"
+   ],
+   "summary": "전 세계 공통 현상 = 세계화예요.",
+   "status": "ok",
+   "steps": [
+    "전 세계적(global) 성격의 현상으로 경제·기술·여가에 반영된다고 해요.",
+    "다국적 기업 맥도날드, 세계로 퍼진 자라가 예시예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "스페인의 사교 예절 글과 맞지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "바에서는 각자 계산하지 않고 돌아가며 모두의 몫을 내므로 ②가 틀렸어요.",
+   "wrong": [
+    "① no se puede preguntar en una fiesta와 일치해요.",
+    "③ se puede llevar vino, champán o un pastel과 일치해요.",
+    "④ es necesario elogiar lo que vemos와 일치해요."
+   ],
+   "key": [
+    "consumición",
+    "elogiar",
+    "예절"
+   ],
+   "summary": "스페인 바에서는 돌아가며 한턱 내요.",
+   "status": "ok",
+   "steps": [
+    "파티에서 수입을 물으면 안 된다(①과 일치).",
+    "바에서는 자기 것만 내지 않고 모두가 마신 것을 한 사람이 내고, 다음에 다른 사람이 낸다고 해요.",
+    "초대받으면 포도주·샴페인·케이크를 가져갈 수 있고(③), 집·차·사진을 보여 주면 칭찬해야 해요(④)."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "『백년의 고독』 원고를 부친 일화와 맞지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "부부가 맡긴 것은 가구가 아니라 가전제품이고, 목적도 집필이 아니라 원고 우송비였으므로 ④가 틀렸어요.",
+   "wrong": [
+    "① 멕시코시티 집에서 지냈으니 일치해요.",
+    "② 원고를 부에노스아이레스로 보냈으니 일치해요.",
+    "③ 돈이 부족해 반씩 두 번 보냈으니 일치해요."
+   ],
+   "key": [
+    "García Márquez",
+    "empeñaron",
+    "electrodomésticos"
+   ],
+   "summary": "가전제품을 맡겨 나머지 원고 우송비를 냈어요.",
+   "status": "ok",
+   "steps": [
+    "멕시코시티의 집 근처 우체국에서 부에노스아이레스로 원고를 보냈어요(①②).",
+    "돈이 반만 보낼 만큼밖에 없어 반을 먼저 보내고 나머지를 나중에 보냈어요(③).",
+    "돌아와서 드라이어·히터·믹서 같은 가전제품을 전당포에 맡겨 나머지 우편료를 마련했어요."
+   ]
+  }
+ ]
+}
