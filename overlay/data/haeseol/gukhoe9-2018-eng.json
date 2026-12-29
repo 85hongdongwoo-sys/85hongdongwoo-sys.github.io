@@ -1,0 +1,533 @@
+{
+ "exam": "gukhoe9",
+ "year": "2018",
+ "subj": "eng",
+ "name": "2018 국회직 9급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "민주주의의 확산을 다룬 글에서 밑줄 친 부분 중 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법-관계사",
+   "why": "관계대명사 which 뒤에는 불완전한 절이 와야 하는데, 여기는 완전한 절이에요. 그래서 전치사+관계대명사인 in which가 맞아요.",
+   "wrong": [
+    "① what은 consider의 목적어 역할을 하는 선행사 포함 관계대명사라 맞아요.",
+    "③ every 뒤에는 단수 명사가 오므로 citizen이 맞아요.",
+    "④ What이 이끄는 명사절이 문장의 주어 역할을 해서 맞아요.",
+    "⑤ 주어가 What절(단수)이라 단수 동사 has become이 맞아요."
+   ],
+   "key": [
+    "관계대명사",
+    "전치사+관계대명사",
+    "완전한 절"
+   ],
+   "summary": "완전한 절 앞에는 which가 아니라 in which가 와야 해요.",
+   "status": "ok",
+   "steps": [
+    "②가 이끄는 절 'every adult citizen could vote'는 주어·동사를 다 갖춘 완전한 절이에요.",
+    "vote는 자동사라서 목적어가 빠진 자리가 없으므로 관계대명사 which를 쓸 수 없어요.",
+    "'선거에서 투표하다'는 vote in elections이므로 in which(=where)로 고쳐야 해요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "grapple(붙잡다, 맞붙어 싸우다)과 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "grapple은 '움켜잡다'라는 뜻이고 먹잇감(prey)을 잡는 문맥과도 맞아요. seize가 같은 뜻이에요.",
+   "wrong": [
+    "① identify는 '확인하다'예요.",
+    "② avoid는 '피하다'로 반대 방향이에요.",
+    "③ evoke는 '불러일으키다'예요.",
+    "④ exploit은 '이용하다, 착취하다'예요."
+   ],
+   "key": [
+    "grapple",
+    "seize",
+    "prey"
+   ],
+   "summary": "grapple = seize(꽉 붙잡다)",
+   "status": "ok",
+   "steps": [
+    "문장은 '그가 군중 속으로 뛰어들어 불운한 먹잇감을 grapple했다'는 뜻이에요.",
+    "grapple은 '꽉 붙잡다, 맞붙어 싸우다'라는 뜻이에요.",
+    "선택지 중 '붙잡다'의 뜻은 seize예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "conciliatory(달래는, 회유하는)와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "사과·보상이 예시로 나와 있어 '상대를 달래는 몸짓'이라는 뜻이 분명해요. appeasing이 가장 가까워요.",
+   "wrong": [
+    "① assured는 '확신하는'이에요.",
+    "② punitive는 '처벌의'로 반대예요.",
+    "③ flattering은 '아첨하는'이에요.",
+    "⑤ acquiescing은 '묵인하는, 따르는'이에요."
+   ],
+   "key": [
+    "conciliatory",
+    "appeasing",
+    "forgiveness"
+   ],
+   "summary": "conciliatory = appeasing(달래는)",
+   "status": "ok",
+   "steps": [
+    "사과나 보상 제안 같은 conciliatory gestures가 분노를 줄이고 용서를 촉진한다는 문장이에요.",
+    "conciliatory는 '화해를 위한, 달래는'이라는 뜻이에요.",
+    "선택지 중 같은 뜻은 appeasing(달래는)이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "영국 해변 휴양지 집값 하락에 관한 글에서 어법상 틀린 곳을 고르는 문제예요.",
+   "area": "어법-동사",
+   "why": "문장에는 반드시 시제가 있는 동사가 있어야 하는데 ⑤는 분사 being이라 문장이 성립하지 않아요.",
+   "wrong": [
+    "① 동명사구 Affording a home이 주어로 쓰여 맞아요.",
+    "② 'the+형용사'는 '~한 사람들'이라는 뜻이라 맞아요.",
+    "③ in the last year와 어울리는 현재완료 have fallen이 맞아요.",
+    "④ Sandbanks를 꾸미는 과거분사 renowned가 맞아요."
+   ],
+   "key": [
+    "본동사",
+    "분사",
+    "주어-동사"
+   ],
+   "summary": "문장에 본동사가 없으면 틀려요 — being → are.",
+   "status": "ok",
+   "steps": [
+    "마지막 문장 'And in Sandbanks ..., prices ⑤ being down 5.6%.'를 보면 주어 prices 뒤에 본동사가 없어요.",
+    "being은 분사라 문장의 동사가 될 수 없어요.",
+    "주어가 복수이므로 are down 또는 have fallen 등으로 고쳐야 해요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "남성의 패션 관심에 대한 사회 규범을 설명하는 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "양 극단이 모두 부정적으로 평가된다는 근거 문장이 바로 뒤에 있어 '신중하게 균형 잡힌'이 정답이에요.",
+   "wrong": [
+    "① 철저히 기록된다는 내용은 없어요.",
+    "② 완전히 제거된다면 '너무 적은 관심도 문제'라는 말과 맞지 않아요.",
+    "④ 처음에 무시된다는 내용은 없어요.",
+    "⑤ 보상받는다는 내용은 없어요."
+   ],
+   "key": [
+    "social norms",
+    "too great",
+    "too little"
+   ],
+   "summary": "너무 많아도 적어도 안 됨 → 균형",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤에 '패션에 너무 관심이 많으면 허영·남자답지 못함으로, 너무 적어도 똑같이 문제로 여겨진다'고 해요.",
+    "너무 많아도, 너무 적어도 안 된다는 것은 '적절히 균형을 맞춰야 한다'는 뜻이에요.",
+    "그래서 빈칸에는 carefully balanced가 들어가요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "선천적 시각장애 선수와 정상 시력 선수의 미소 표정을 비교한 연구 결과를 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "관찰·모방 가설을 반박하려면 시각 경험과 상관없이 표정이 같아야 하므로 '차이가 없다'가 들어가요.",
+   "wrong": [
+    "② 변화(change)는 집단 비교와 맞지 않아요.",
+    "③ no match는 '일치하지 않음'이라 결론과 반대예요.",
+    "④ 효과(effect)는 비교 대상 표현으로 어색해요.",
+    "⑤ no link는 집단 사이 표정 비교를 나타내지 못해요."
+   ],
+   "key": [
+    "imitating",
+    "blind since birth",
+    "no difference"
+   ],
+   "summary": "보지 못해도 똑같이 웃는다 → 차이 없음",
+   "status": "ok",
+   "steps": [
+    "글은 '아기가 남을 보고 따라 해서 웃는 법을 배운다는 주장에 증거가 반대한다'고 해요.",
+    "보지 못한 선수도 같은 표정을 지었다면 세 집단 간 표정에 '차이'가 없었다는 결과가 나와야 해요.",
+    "그래서 no difference가 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "여가(leisure)의 정의 뒤에 이어지는 예시를 연결하는 말을 고르는 문제예요.",
+   "area": "연결어",
+   "why": "(A)는 정의에서 나온 결과, (B)는 앞과 반대되는 예를 이끄므로 Thus – On the other hand가 맞아요.",
+   "wrong": [
+    "① Otherwise(그렇지 않으면)는 (A)에 맞지 않아요.",
+    "② In a similar vein(비슷하게)은 (B)의 대조 관계와 맞지 않아요.",
+    "③ Otherwise, For instance 모두 흐름에 맞지 않아요.",
+    "④ (B)에 In a similar vein은 대조 관계와 맞지 않아요."
+   ],
+   "key": [
+    "leisure",
+    "Thus",
+    "On the other hand"
+   ],
+   "summary": "정의→결론(Thus), 반대 예(On the other hand)",
+   "status": "ok",
+   "steps": [
+    "(A) 앞에서 여가는 의무가 없는 시간이라고 정의하고, 뒤에서 집에서 채점하는 교사는 여가가 아니라고 결론을 내려요 → Thus.",
+    "(B) 앞은 여가가 아닌 예(잔디 깎기, 장보기), 뒤는 여가인 예(야구 관람, 영화)예요.",
+    "서로 반대 내용이므로 (B)는 On the other hand예요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "데이터가 많다고 좋은 통찰이 나오는 것은 아니라는 글의 빈칸 문제예요.",
+   "area": "빈칸 추론",
+   "why": "예시가 표본의 대표성 문제를 보여 주므로 '분석에 필요한 대표 표본'이 아니라는 ②가 맞아요.",
+   "wrong": [
+    "① 최신 기술 여부는 글의 쟁점이 아니에요.",
+    "③ '장애물이 아니다'는 문맥과 반대예요.",
+    "④ 정렬된 정보 때문이라는 내용은 없어요.",
+    "⑤ 핵심 정보가 이미 제거되었다는 내용은 없어요."
+   ],
+   "key": [
+    "representative sample",
+    "bias",
+    "Twitter"
+   ],
+   "summary": "데이터가 많아도 대표성이 없으면 소용없어요.",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤의 예시는 트위터 의견과 전체 인구 의견의 차이예요.",
+    "트위터에는 노인·내향적인 사람의 의견이 빠져 있어 전체를 대표하지 못해요.",
+    "즉 데이터가 통계적으로 '분석해야 할 대상의 대표 표본이 아니다'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "옛 지도의 괴물과 요정이 미지에 대한 두려움에서 나왔다는 글의 내용과 다른 것을 고르는 문제예요.",
+   "area": "내용 불일치",
+   "why": "글 마지막에 지금의 선량한 요정에 익숙한 우리는 과거의 요정을 이해하기 어렵다고 할 만큼 인식이 변했어요.",
+   "wrong": [
+    "① 인간은 빈 곳을 견디지 못한다는 내용과 맞아요.",
+    "② 요정은 알 수 없는 것에 대한 두려움에서 태어났다는 내용과 맞아요.",
+    "④ 옛 지도의 빈 곳을 괴물로 채웠다는 내용과 맞아요.",
+    "⑤ 요정이 선량해진 것은 오늘날뿐이라는 내용과 맞아요."
+   ],
+   "key": [
+    "fairies",
+    "blankness",
+    "benign"
+   ],
+   "summary": "요정 인식은 과거와 지금이 크게 달라요.",
+   "status": "ok",
+   "steps": [
+    "글은 요정이 오늘날에서야 완전히 '선량해졌다(benign)'고 해요.",
+    "전깃불·고속도로·휴대폰이 시골의 공포를 몰아낸 뒤 바뀐 것이므로 요정에 대한 인식은 역사적으로 크게 변했어요.",
+    "따라서 '인식에 역사적 변화가 별로 없다'는 ③이 글과 달라요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "시장에 가냐는 대화에서 B가 안 간다고 하자 A가 할 말을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "A가 부탁을 접고 내일 직접 가겠다고 하니 'Oh, never mind.'가 흐름에 맞아요.",
+   "wrong": [
+    "② 나도 병원에 가야 한다는 말은 뒤의 '내일 갈게'와 이어지지 않아요.",
+    "③ 필요한 게 없다면 B의 '들러 줄게'라는 반응이 어색해요.",
+    "④ 계란을 부탁하면 '내일 갈게'와 모순돼요.",
+    "⑤ 사다 주면 고맙겠다는 말도 '내일 갈게'와 모순돼요."
+   ],
+   "key": [
+    "never mind",
+    "drop by",
+    "tomorrow"
+   ],
+   "summary": "부탁을 거둘 때 → Never mind.",
+   "status": "ok",
+   "steps": [
+    "B가 오늘은 병원에 가야 해서 시장에 못 간다며 뭐가 필요하냐고 물어요.",
+    "A는 빈칸 뒤에 '내일 갈게'라고 하므로 부탁을 거두는 말이 와야 해요.",
+    "이어 B가 '아니야, 집에 가는 길에 들를 수 있어'라고 하므로 '신경 쓰지 마'가 자연스러워요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "laudable(칭찬할 만한)과 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "laudable은 laud(칭찬하다)에서 온 말로 praiseworthy와 뜻이 같아요.",
+   "wrong": [
+    "① compelling은 '설득력 있는'이에요.",
+    "② intrepid는 '용감한'이에요.",
+    "④ audacious는 '대담한'이에요.",
+    "⑤ sagacious는 '현명한'이에요."
+   ],
+   "key": [
+    "laudable",
+    "praiseworthy",
+    "medical"
+   ],
+   "summary": "laudable = praiseworthy",
+   "status": "ok",
+   "steps": [
+    "문장은 '의사들이 죽음에 저항하는 것은 전적으로 laudable해 보일 수 있다'는 뜻이에요.",
+    "이유로 '우리는 의사가 건강을 증진하고 생명을 지키길 기대하니까'를 들어요.",
+    "따라서 laudable은 '칭찬할 만한'이고 praiseworthy와 같아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "민주주의는 문화라는 글에서 어법상 틀린 곳을 고르는 문제예요.",
+   "area": "어법-so/such",
+   "why": "명사구 앞에 '~와 같은'을 나타낼 때는 such ... as를 써요. so formal mechanisms는 틀린 표현이에요.",
+   "wrong": [
+    "① 'a set of practices'는 바른 표현이에요.",
+    "③ not only A but (also) B 구조라 맞아요.",
+    "④ that은 지시형용사로 political culture를 꾸며 맞아요.",
+    "⑤ 'so do+주어' 도치 구문이라 맞아요."
+   ],
+   "key": [
+    "such ~ as",
+    "so",
+    "명사구"
+   ],
+   "summary": "명사 앞의 '~같은'은 such ~ as",
+   "status": "ok",
+   "steps": [
+    "② 'in so formal mechanisms as party and ballot'은 '~같은 형식적 장치'라는 뜻이에요.",
+    "'such+(형용사)+명사+as'가 '~같은'이라는 뜻의 바른 구조예요.",
+    "so는 형용사·부사를 꾸미므로 복수 명사 mechanisms 앞에서는 such를 써야 해요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "어법상 틀린 문장을 고르는 문제예요.",
+   "area": "어법-도치",
+   "why": "has만 있고 보어(more serious)를 연결할 been이 빠져 문장이 성립하지 않아요.",
+   "wrong": [
+    "① 보어 Attached를 앞에 둔 도치 문장으로 맞아요.",
+    "② 부정어 Never in my life 뒤 조동사 도치가 맞아요.",
+    "③ If를 생략한 Should 도치 가정문으로 맞아요.",
+    "⑤ Now is the time to ~ 는 바른 표현이에요."
+   ],
+   "key": [
+    "부정어 도치",
+    "현재완료",
+    "been"
+   ],
+   "summary": "Hardly has + 주어 + been ~",
+   "status": "ok",
+   "steps": [
+    "④ 'Hardly has the situation more serious than now.'는 has 뒤에 과거분사가 없어요.",
+    "부정어 도치 구문에서는 'Hardly has the situation been more serious'처럼 been이 있어야 해요.",
+    "나머지는 모두 바른 도치·가정 구문이에요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "inert(무기력한, 움직이지 않는)와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "inert는 '활동하지 않는, 무기력한'이라는 뜻이라 listless가 가장 가까워요.",
+   "wrong": [
+    "① distracted는 '산만한'이에요.",
+    "② fragile은 '깨지기 쉬운'이에요.",
+    "③ allured는 '유혹된'이에요.",
+    "④ irresponsible은 '무책임한'이에요."
+   ],
+   "key": [
+    "inertia",
+    "inert",
+    "listless"
+   ],
+   "summary": "inert = listless(무기력한)",
+   "status": "ok",
+   "steps": [
+    "첫 문장에서 inertia(타성, 무기력)는 인생에서 머물고 싶은 곳이 아니라고 해요.",
+    "inert한 상태로 머물면 목표를 포기하는 것이라고 해요.",
+    "선택지 중 '무기력한'의 뜻은 listless예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "코끼리 의사소통에 관한 글의 (A)(B)(C)에 알맞은 형태를 고르는 문제예요.",
+   "area": "어법-어휘",
+   "why": "abound는 자동사, how+형용사+주어+동사, 능동 의미의 현재분사 throbbing이 모두 맞아요.",
+   "wrong": [
+    "② that 뒤에 형용사 complex가 바로 올 수 없고, throbbed도 어색해요.",
+    "③ (B)에 that은 '얼마나'의 뜻을 못 나타내요.",
+    "④ abound는 자동사라 are abounded가 될 수 없어요.",
+    "⑤ are abounded, that 모두 틀려요."
+   ],
+   "key": [
+    "abound with",
+    "how+형용사",
+    "현재분사"
+   ],
+   "summary": "abound(자동사)–how complex–throbbing",
+   "status": "ok",
+   "steps": [
+    "(A) abound with(~이 많다)는 자동사라 수동태가 안 되므로 abound예요.",
+    "(B) 뒤에 complex(형용사)가 오고 '얼마나 복잡한지'라는 뜻이므로 how예요.",
+    "(C) feel의 목적어 vibrations를 꾸미며 '진동하는'이라는 능동 의미라 throbbing이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "포기하지 말라는 글의 빈칸에 들어갈 단어를 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "글 전체가 포기하지 않고 계속하는 태도를 강조하므로 Perseverance pays off가 맞아요.",
+   "wrong": [
+    "① 불안(Anxiety)은 결실과 관계없어요.",
+    "② 협력(Cooperation)은 글의 초점이 아니에요.",
+    "③ 추측(Speculation)은 문맥과 맞지 않아요.",
+    "⑤ 관습(Convention)은 오히려 '안 된다'는 쪽이에요."
+   ],
+   "key": [
+    "don't give up",
+    "keep trying",
+    "perseverance"
+   ],
+   "summary": "끈기는 보상받는다.",
+   "status": "ok",
+   "steps": [
+    "글은 길이 막혀도 포기하지 말고, 안 된다는 사람 말을 듣지 말라고 해요.",
+    "빈칸 뒤에서 '포기하지 않고 계속 노력해 결국 틀렸음을 증명했다'고 해요.",
+    "따라서 '___가 결실을 맺는다'에는 Perseverance(인내)가 들어가요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "다양성과 의사소통 사이의 긴장을 다룬 글의 빈칸 문제예요.",
+   "area": "빈칸 추론",
+   "why": "'긴장이 있어도 다양성을 포기하지 말자'는 글의 주장과 ③이 일치해요.",
+   "wrong": [
+    "① 사회 조화 관점에서 받아들이기 꺼려진다는 것은 글의 주장과 반대예요.",
+    "② 여러 언어·문화로 추구하라는 내용은 없어요.",
+    "④ 갈등을 만든다는 것은 결론이 아니라 전제예요.",
+    "⑤ 의사소통을 방해할 수 있다는 것은 문제 제기일 뿐 결론이 아니에요."
+   ],
+   "key": [
+    "diversity",
+    "tension",
+    "defeatists"
+   ],
+   "summary": "의사소통을 위해 다양성을 버리지 말자.",
+   "status": "ok",
+   "steps": [
+    "글은 다양성은 해결할 문제가 아니라 소중한 자산이라고 해요.",
+    "의사소통은 사람들이 비슷할 때 잘 되므로 다양성과 긴장이 있지만, 패배주의에 빠지지 말라고 해요.",
+    "그러므로 다양성의 가치는 효과적인 의사소통을 위해 버려서는 안 된다는 결론이 나와요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "회색 옷이 눈에 띄지 않는 사람을 나타낸다는 글의 빈칸 문제예요.",
+   "area": "빈칸 추론",
+   "why": "예쁜 소녀와 대비되어 더 눈에 띄지 않게 되었다는 뜻이 글의 흐름과 맞아요.",
+   "wrong": [
+    "① 더 울림 있는(resonant)은 문맥과 반대예요.",
+    "② 더 돋보이는(distinguished)은 반대 뜻이에요.",
+    "③ 더 뚱한(sullen)은 감정을 나타내 근거가 없어요.",
+    "④ 더 세련된(sophisticated)은 반대 방향이에요."
+   ],
+   "key": [
+    "gray",
+    "merges with background",
+    "inconspicuous"
+   ],
+   "summary": "회색 옷 → 더 눈에 띄지 않음",
+   "status": "ok",
+   "steps": [
+    "회색 옷은 눈에 띄지 않기를 바라거나 배경에 묻히는 사람을 나타낸다고 해요.",
+    "더 활기차고 예쁜 소녀가 들어오자 Lily Briscoe는 작은 회색 옷을 입고 '그 어느 때보다 더 ___해졌다'고 해요.",
+    "배경에 묻히는 모습이므로 more inconspicuous(더 눈에 띄지 않는)예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "대학 생활의 어려움과 졸업하는 사람의 특성에 관한 글의 (A)(B)를 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "끊임없는 과정 속에서도 그만두지 않는 끈기를 가진 사람이 졸업한다는 흐름이라 unrelenting–tenacity가 맞아요.",
+   "wrong": [
+    "① versatility(다재다능)는 '그만두지 않는다'와 맞지 않아요.",
+    "③ impeccable(흠잡을 데 없는), flexibility(유연성) 모두 어울리지 않아요.",
+    "④ irreversible(되돌릴 수 없는), punctuality(시간 엄수)는 맞지 않아요.",
+    "⑤ unprecedented(전례 없는), conformity(순응)는 맞지 않아요."
+   ],
+   "key": [
+    "unrelenting",
+    "tenacity",
+    "won't quit"
+   ],
+   "summary": "끊임없는 과정 – 끈기",
+   "status": "ok",
+   "steps": [
+    "(A) 날마다 새로운 생각이 쏟아지고 마감이 늘 있는 과정이므로 '끊임없는(unrelenting)'이 어울려요.",
+    "(B) 졸업하는 사람은 어려운 장애물이나 실패에도 그만두지 않는다고 해요.",
+    "포기하지 않는 성질은 tenacity(끈기)예요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "필적이 신원 확인 수단이라는 글에서 빈칸에 들어갈 문장을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "빈칸 뒤 예시가 모두 범죄 사건에서 필적이 결정적 단서가 된 경우이므로 ①이 주제문이에요.",
+   "wrong": [
+    "② 유언장·계약서의 의심 필적은 예시와 연결되지 않아요.",
+    "③ 법문서 감정관이 개발했다는 내용은 예시와 무관해요.",
+    "④ 고의로 바꾼 서명 유형은 예시와 맞지 않아요.",
+    "⑤ 필적의 두 종류 분류는 예시와 무관해요."
+   ],
+   "key": [
+    "handwriting",
+    "identification",
+    "criminal cases"
+   ],
+   "summary": "예시(범죄 사건) → 필적 감정의 역할",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤에 'For example'로 연쇄살인범 테드 번디, 나치 전범 멩겔레 사례가 나와요.",
+    "두 사례 모두 필적 감정이 범죄 수사에서 결정적 역할을 한 이야기예요.",
+    "그래서 빈칸에는 '필적 감정이 일부 범죄 사건에서 중요한 역할을 했다'가 와야 해요."
+   ]
+  }
+ ]
+}
