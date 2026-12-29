@@ -1,0 +1,503 @@
+{
+ "exam": "seoul7",
+ "year": "2025",
+ "subj": "s16",
+ "name": "2025 서울시 7급 약물학",
+ "sname": "약물학",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "α1 차단으로 고혈압과 BPH 요 정체에 모두 쓰는 약물을 고르는 문제예요.",
+   "area": "자율신경계 약물",
+   "why": "Terazosin은 α1 차단제로 고혈압과 BPH 모두에 써요.",
+   "wrong": [
+    "① Clonidine은 중추 α2 작용제예요.",
+    "② Finasteride는 5α-환원효소 억제제로 혈압약이 아니에요.",
+    "③ Mirabegron은 β3 작용제로 과민성 방광에 써요."
+   ],
+   "key": [
+    "terazosin",
+    "α1 차단제",
+    "BPH"
+   ],
+   "summary": "α1 차단 = terazosin.",
+   "status": "ok",
+   "steps": [
+    "α1 차단제는 혈관 평활근을 이완해 혈압을 낮춰요.",
+    "전립선·방광경부 평활근도 이완해 BPH 배뇨 장애를 개선해요.",
+    "terazosin·doxazosin이 대표 약물이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "중증 근무력증에 쓰는 가역적 콜린에스테라제 억제제를 고르는 문제예요.",
+   "area": "자율신경계 약물",
+   "why": "Neostigmine은 가역적 콜린에스테라제 억제제로 중증 근무력증에 써요.",
+   "wrong": [
+    "① Baclofen은 GABA-B 작용 근이완제예요.",
+    "② Bethanechol은 무스카린 작용제예요.",
+    "④ Succinylcholine은 탈분극성 근이완제예요."
+   ],
+   "key": [
+    "neostigmine",
+    "중증 근무력증",
+    "콜린에스테라제"
+   ],
+   "summary": "근무력증 = neostigmine.",
+   "status": "ok",
+   "steps": [
+    "중증 근무력증은 니코틴 수용체 자가항체로 신경근 전달이 약해져요.",
+    "가역적 콜린에스테라제 억제제(neostigmine·pyridostigmine)가 ACh를 늘려 근력을 개선해요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "근위세뇨관 탄산탈수효소를 억제해 녹내장·고산병에 쓰지만 대사산증을 일으키는 약물을 고르는 문제예요.",
+   "area": "이뇨제",
+   "why": "조건에 맞는 약물은 acetazolamide예요.",
+   "wrong": [
+    "① Dapagliflozin은 SGLT2 억제제예요.",
+    "② Conivaptan은 바소프레신 수용체 길항제예요.",
+    "③ Amiloride는 집합관 ENaC 차단 칼륨보존 이뇨제예요."
+   ],
+   "key": [
+    "acetazolamide",
+    "탄산탈수효소",
+    "대사산증"
+   ],
+   "summary": "탄산탈수효소 억제 = acetazolamide.",
+   "status": "ok",
+   "steps": [
+    "탄산탈수효소 억제제는 근위세뇨관 HCO3- 재흡수를 막아요.",
+    "그래서 고염소성 대사산증이 생겨요.",
+    "acetazolamide는 녹내장·고산병 예방에 써요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Pilocarpine에 대한 옳은 설명을 고르는 문제예요.",
+   "area": "자율신경계 약물",
+   "why": "Pilocarpine은 무스카린 작용제로 모양체근 수축을 일으켜요.",
+   "wrong": [
+    "① 방수 유출을 오히려 늘려요.",
+    "② 니코틴이 아니라 무스카린 작용제예요.",
+    "③ 콜린에스테라제 억제제가 아니라 직접 작용제예요."
+   ],
+   "key": [
+    "pilocarpine",
+    "무스카린",
+    "모양체근"
+   ],
+   "summary": "pilocarpine = 무스카린 작용제.",
+   "status": "ok",
+   "steps": [
+    "Pilocarpine은 무스카린 수용체 직접 작용제예요.",
+    "모양체근을 수축시켜 섬유주를 열고 방수 유출을 늘려 안압을 낮춰요.",
+    "콜린에스테라제 억제제나 니코틴 작용제가 아니에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "작용시간이 짧은 선택적 β1 차단제로 수술 중 혈압 관리에 쓰는 약물을 고르는 문제예요.",
+   "area": "심혈관 약물",
+   "why": "초단시간형 선택적 β1 차단제는 esmolol이에요.",
+   "wrong": [
+    "② Metoprolol은 β1 선택적이지만 작용시간이 길어요.",
+    "③ Propranolol은 비선택적 β 차단제예요.",
+    "④ Timolol은 비선택적이며 녹내장에 써요."
+   ],
+   "key": [
+    "esmolol",
+    "β1 차단",
+    "단시간 작용"
+   ],
+   "summary": "짧은 β1 차단제 = esmolol.",
+   "status": "ok",
+   "steps": [
+    "Esmolol은 적혈구 에스테라제로 빨리 분해되어 반감기가 약 9분이에요.",
+    "선택적 β1 차단제로 정맥 주입해 수술 전후·응급 상황에서 써요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "칼륨 통로를 차단해 활동전위 기간을 늘리는 심실성 부정맥 치료제를 고르는 문제예요.",
+   "area": "항부정맥제",
+   "why": "Amiodarone은 class III 칼륨 통로 차단제예요.",
+   "wrong": [
+    "② Propafenone은 Na 통로 차단제(Ic)예요.",
+    "③ Propranolol은 β 차단제(II)예요.",
+    "④ Verapamil은 Ca 통로 차단제(IV)예요."
+   ],
+   "key": [
+    "amiodarone",
+    "칼륨 통로",
+    "class III"
+   ],
+   "summary": "K 통로 차단 = amiodarone.",
+   "status": "ok",
+   "steps": [
+    "Class III 항부정맥제는 K+ 통로를 차단해 재분극·활동전위 기간을 늘려요.",
+    "amiodarone이 대표적이에요.",
+    "propafenone은 Ic, propranolol은 II, verapamil은 IV 계열이에요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "항콜린 작용으로 노인의 요저류·변비·기억력 저하를 일으키는 항히스타민제를 고르는 문제예요.",
+   "area": "항히스타민제",
+   "why": "1세대인 diphenhydramine이 항콜린 부작용을 일으켜요.",
+   "wrong": [
+    "① Cetirizine은 2세대 약물이에요.",
+    "③ Fexofenadine은 2세대 약물이에요.",
+    "④ Loratadine은 2세대 약물이에요."
+   ],
+   "key": [
+    "diphenhydramine",
+    "항콜린",
+    "1세대"
+   ],
+   "summary": "항콜린 부작용 = diphenhydramine.",
+   "status": "ok",
+   "steps": [
+    "1세대 항히스타민제는 BBB를 통과하고 항콜린 작용이 강해요.",
+    "Diphenhydramine이 대표 1세대 약물이에요.",
+    "cetirizine·fexofenadine·loratadine은 2세대로 항콜린 작용이 적어요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "SSRI 항우울제를 고르는 문제예요.",
+   "area": "항우울제",
+   "why": "Escitalopram은 선택적 세로토닌 재흡수 억제제예요.",
+   "wrong": [
+    "① Venlafaxine은 SNRI예요.",
+    "② Amitriptyline은 삼환계 항우울제예요.",
+    "④ Bupropion은 도파민·노르에피네프린 재흡수 억제제예요."
+   ],
+   "key": [
+    "escitalopram",
+    "SSRI",
+    "항우울제"
+   ],
+   "summary": "SSRI = escitalopram.",
+   "status": "ok",
+   "steps": [
+    "SSRI에는 fluoxetine, sertraline, (es)citalopram 등이 있어요.",
+    "venlafaxine은 SNRI, amitriptyline은 삼환계, bupropion은 NDRI예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "전압의존성 Na 통로를 차단해 국소발작에 효과적인 항경련제를 고르는 문제예요.",
+   "area": "항경련제",
+   "why": "Na 통로 차단 항경련제는 lamotrigine이에요.",
+   "wrong": [
+    "① Ethosuximide는 T형 Ca 통로 차단제로 결신발작에 써요.",
+    "③ Levetiracetam은 SV2A 결합제예요.",
+    "④ Phenobarbital은 GABA-A 수용체 작용 바르비투르산염이에요."
+   ],
+   "key": [
+    "lamotrigine",
+    "Na 통로",
+    "국소발작"
+   ],
+   "summary": "Na 통로 차단 = lamotrigine.",
+   "status": "ok",
+   "steps": [
+    "Lamotrigine은 전압의존성 Na 통로 차단으로 글루탐산 방출을 줄여요.",
+    "ethosuximide는 T형 Ca 통로, levetiracetam은 SV2A, phenobarbital은 GABA-A에 작용해요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Endothelin 수용체 길항제로 폐동맥고혈압에 쓰는 약물을 고르는 문제예요.",
+   "area": "심혈관 약물",
+   "why": "Endothelin 수용체 길항제는 bosentan이에요.",
+   "wrong": [
+    "② Sildenafil은 PDE5 억제제예요.",
+    "③ Sodium nitroprusside는 NO 공여 혈관확장제예요.",
+    "④ Tolvaptan은 바소프레신 V2 길항제예요."
+   ],
+   "key": [
+    "bosentan",
+    "endothelin",
+    "폐동맥고혈압"
+   ],
+   "summary": "endothelin 길항 = bosentan.",
+   "status": "ok",
+   "steps": [
+    "Bosentan은 ETA·ETB 수용체 길항제예요.",
+    "sildenafil은 PDE5 억제제, nitroprusside는 NO 공여체, tolvaptan은 V2 길항제예요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "GABA 작용을 증강하는 벤조디아제핀계 약물을 고르는 문제예요.",
+   "area": "진정수면제",
+   "why": "Diazepam은 벤조디아제핀계 진정·수면·항불안제예요.",
+   "wrong": [
+    "① Zolpidem은 비벤조디아제핀계(Z-drug)예요.",
+    "② Ramelteon은 멜라토닌 수용체 작용제예요.",
+    "③ Propranolol은 β 차단제예요."
+   ],
+   "key": [
+    "diazepam",
+    "벤조디아제핀",
+    "GABA-A"
+   ],
+   "summary": "벤조디아제핀 = diazepam.",
+   "status": "ok",
+   "steps": [
+    "벤조디아제핀은 GABA-A 수용체 벤조디아제핀 부위에 결합해요.",
+    "diazepam이 대표 약물이에요.",
+    "zolpidem은 비벤조디아제핀계, ramelteon은 멜라토닌 작용제예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "warfarin의 항응고 효과를 저해하지 않는 약물을 고르는 문제예요.",
+   "area": "약물 상호작용",
+   "why": "Cimetidine은 warfarin 대사를 억제해 효과를 증강시키므로 저해하지 않아요.",
+   "wrong": [
+    "① Cholestyramine은 흡수를 줄여 효과를 저해해요.",
+    "③ Rifampin은 CYP 유도로 효과를 저해해요.",
+    "④ Phenobarbital은 CYP 유도로 효과를 저해해요."
+   ],
+   "key": [
+    "warfarin",
+    "CYP 억제",
+    "cimetidine"
+   ],
+   "summary": "cimetidine은 warfarin 효과를 높여요.",
+   "status": "ok",
+   "steps": [
+    "Cholestyramine은 장에서 warfarin 흡수를 막아 효과를 줄여요.",
+    "Rifampin·phenobarbital은 CYP 유도로 warfarin 대사를 늘려 효과를 줄여요.",
+    "Cimetidine은 CYP 억제제로 warfarin 효과를 오히려 높여요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "이상지질혈증 약물과 작용기전의 연결이 옳은 것을 고르는 문제예요.",
+   "area": "이상지질혈증",
+   "why": "Ezetimibe-NPC1L1 억제 연결이 옳아요.",
+   "wrong": [
+    "② Colestipol은 장에서 담즙산을 결합하는 약이에요.",
+    "③ Evolocumab은 PCSK9 억제제예요(PPARα 작용제는 fibrate).",
+    "④ Pitavastatin은 HMG-CoA reductase를 억제해요."
+   ],
+   "key": [
+    "ezetimibe",
+    "NPC1L1",
+    "PCSK9"
+   ],
+   "summary": "ezetimibe = NPC1L1 억제.",
+   "status": "ok",
+   "steps": [
+    "Ezetimibe는 소장 솔가장자리의 NPC1L1을 억제해 콜레스테롤 흡수를 막아요.",
+    "Colestipol은 담즙산 결합 수지예요.",
+    "Evolocumab은 PCSK9 단클론항체, statin은 HMG-CoA reductase 억제제예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "위 배출 지연과 식욕 억제로 체중 감소를 일으키는 GLP-1 수용체 작용제를 고르는 문제예요.",
+   "area": "당뇨병 약물",
+   "why": "Semaglutide는 GLP-1 수용체 작용제예요.",
+   "wrong": [
+    "① Insulin glargine은 지속형 인슐린이에요.",
+    "③ Metformin은 biguanide예요.",
+    "④ Sitagliptin은 DPP-4 억제제예요."
+   ],
+   "key": [
+    "semaglutide",
+    "GLP-1",
+    "체중 감소"
+   ],
+   "summary": "GLP-1 작용제 = semaglutide.",
+   "status": "ok",
+   "steps": [
+    "GLP-1 작용제는 인슐린 분비 촉진, 글루카곤 억제, 위 배출 지연, 식욕 억제를 해요.",
+    "semaglutide가 대표 약물이에요.",
+    "sitagliptin은 DPP-4 억제제로 체중 감소 효과가 거의 없어요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Methimazole을 쓸 수 없는 질병을 고르는 문제예요.",
+   "area": "갑상샘 약물",
+   "why": "하시모토 갑상샘염은 갑상샘 기능저하가 주이므로 methimazole 사용 대상이 아니에요.",
+   "wrong": [
+    "① 그레이브스병은 대표적인 사용 대상이에요.",
+    "② 독성 다결절갑상샘종도 기능항진증이라 사용해요.",
+    "④ 갑상샘발작에도 항갑상샘제를 써요."
+   ],
+   "key": [
+    "methimazole",
+    "하시모토",
+    "기능저하"
+   ],
+   "summary": "하시모토엔 methimazole을 안 써요.",
+   "status": "ok",
+   "steps": [
+    "Methimazole은 thyroid peroxidase를 억제해 갑상샘 호르몬 합성을 줄여요.",
+    "그레이브스병·독성 다결절갑상샘종·갑상샘발작 같은 기능항진증에 써요.",
+    "하시모토 갑상샘염은 대개 기능저하증을 일으켜 levothyroxine을 써요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "MAO-B를 억제해 levodopa 효과를 연장하는 파킨슨병 약물을 고르는 문제예요.",
+   "area": "파킨슨병",
+   "why": "MAO-B 억제제는 rasagiline이에요.",
+   "wrong": [
+    "① Amantadine은 도파민 방출 촉진·NMDA 길항제예요.",
+    "② Carbidopa는 DOPA 탈카복실화효소 억제제예요.",
+    "③ Entacapone은 COMT 억제제예요."
+   ],
+   "key": [
+    "rasagiline",
+    "MAO-B",
+    "levodopa"
+   ],
+   "summary": "MAO-B 억제 = rasagiline.",
+   "status": "ok",
+   "steps": [
+    "MAO-B 억제제로 selegiline·rasagiline이 있어요.",
+    "carbidopa는 말초 DOPA 탈카복실화효소 억제제, entacapone은 COMT 억제제, amantadine은 NMDA 길항·도파민 방출 촉진제예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "squalene epoxidase를 억제하는 항진균제를 고르는 문제예요.",
+   "area": "항진균제",
+   "why": "Terbinafine이 squalene epoxidase 억제제예요.",
+   "wrong": [
+    "① Itraconazole은 lanosterol 14α-demethylase 억제제예요.",
+    "② Flucytosine은 핵산 합성 억제제예요.",
+    "④ Amphotericin B는 ergosterol에 결합해 막에 구멍을 내요."
+   ],
+   "key": [
+    "terbinafine",
+    "squalene epoxidase",
+    "allylamine"
+   ],
+   "summary": "squalene epoxidase 억제 = terbinafine.",
+   "status": "ok",
+   "steps": [
+    "Allylamine계(terbinafine)는 squalene epoxidase를 억제해 squalene이 쌓여요.",
+    "azole은 14α-demethylase, flucytosine은 핵산 합성, amphotericin B는 ergosterol 결합이에요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대사되어 5-FU로 전환되는 전구약물 항암제를 고르는 문제예요.",
+   "area": "항암제",
+   "why": "Capecitabine이 5-FU의 경구 전구약물이에요.",
+   "wrong": [
+    "② Cytarabine은 ara-CTP로 활성화되는 시티딘 유사체예요.",
+    "③ Doxorubicin은 안트라사이클린 항암제예요.",
+    "④ Etoposide는 topoisomerase II 억제제예요."
+   ],
+   "key": [
+    "capecitabine",
+    "5-FU",
+    "전구약물"
+   ],
+   "summary": "5-FU 전구약물 = capecitabine.",
+   "status": "ok",
+   "steps": [
+    "Capecitabine은 경구 전구약물로 간·종양 효소를 거쳐 5-FU가 돼요.",
+    "cytarabine은 시티딘 유사체, doxorubicin은 안트라사이클린, etoposide는 topoisomerase II 억제제예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "선택적 PDE4 억제제로 COPD에 쓰는 약물을 고르는 문제예요.",
+   "area": "호흡기 약물",
+   "why": "PDE4 억제제는 roflumilast예요.",
+   "wrong": [
+    "① Cromolyn sodium은 비만세포 안정제예요.",
+    "③ Vilanterol은 지속형 β2 작용제예요.",
+    "④ Umeclidinium은 지속형 항무스카린제예요."
+   ],
+   "key": [
+    "roflumilast",
+    "PDE4",
+    "COPD"
+   ],
+   "summary": "PDE4 억제 = roflumilast.",
+   "status": "ok",
+   "steps": [
+    "Roflumilast는 경구 선택적 PDE4 억제제로 COPD 악화를 줄여요.",
+    "cromolyn은 비만세포 안정제, vilanterol은 LABA, umeclidinium은 LAMA예요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "NDMA가 검출되어 제조·판매가 중지된 위장약을 고르는 문제예요.",
+   "area": "의약품 안전",
+   "why": "NDMA 검출로 판매 중지된 위장약은 ranitidine이에요.",
+   "wrong": [
+    "① Lansoprazole은 PPI로 해당 조치가 없었어요.",
+    "② Misoprostol은 PGE1 유사체로 해당 조치가 없었어요.",
+    "④ Tegoprazan은 P-CAB으로 해당 조치가 없었어요."
+   ],
+   "key": [
+    "ranitidine",
+    "NDMA",
+    "판매 중지"
+   ],
+   "summary": "NDMA 사태 = ranitidine.",
+   "status": "ok",
+   "steps": [
+    "2019년 ranitidine 제제에서 발암 우려 물질 NDMA가 검출되었어요.",
+    "국내에서도 ranitidine 함유 의약품의 제조·수입·판매가 중지되었어요."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,510 @@
+{
+ "exam": "seoul7",
+ "year": "2025",
+ "subj": "s15",
+ "name": "2025 서울시 7급 수의전염병학",
+ "sname": "수의전염병학",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "반추동물에서 사일리지 급여와 관련해 뇌염과 선회운동을 일으키는 원인체를 고르는 문제예요.",
+   "area": "세균성 전염병",
+   "why": "사일리지와 선회운동은 리스테리아증의 대표 특징이에요.",
+   "wrong": [
+    "① Leptospira는 신장·간 질환과 유산을 일으켜요.",
+    "③ Brucella abortus는 소 유산 원인이에요.",
+    "④ Bordetella bronchiseptica는 호흡기 질환 원인이에요."
+   ],
+   "key": [
+    "리스테리아",
+    "사일리지",
+    "선회병"
+   ],
+   "summary": "사일리지 + 선회 = 리스테리아.",
+   "status": "ok",
+   "steps": [
+    "Listeria monocytogenes는 저온·pH가 높은 불량 사일리지에서 증식해요.",
+    "반추동물에서 뇌간 미세농양형 뇌염으로 선회병(circling disease)을 일으켜요.",
+    "유산·패혈증도 일으킬 수 있어요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "소 기종저에 대한 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "세균성 전염병",
+   "why": "C. chauvoei의 독소는 근육 괴사를 일으키는 독소이고, 강직성 경련을 일으키는 신경독소는 파상풍균(C. tetani)의 것이에요.",
+   "wrong": [
+    "① 혐기성 균이라 옳아요.",
+    "② 6개월~2년령 소 급성 폐사가 특징이라 옳아요.",
+    "④ 가스 괴저로 염발음이 나 옳아요."
+   ],
+   "key": [
+    "기종저",
+    "C. chauvoei",
+    "염발음"
+   ],
+   "summary": "강직성 경련은 파상풍이에요.",
+   "status": "ok",
+   "steps": [
+    "기종저는 혐기성 Clostridium chauvoei가 일으켜요.",
+    "6개월~2세 소에서 근육 종창·가스로 급사해요.",
+    "종창 부위를 누르면 가스 때문에 염발음이 나요.",
+    "독소는 괴사·용혈성 독소이며, 강직성 경련은 파상풍 신경독소의 특징이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "소 유행열의 특징이 아닌 것을 고르는 문제예요.",
+   "area": "바이러스성 전염병",
+   "why": "선천성 관절만곡증은 아카바네병의 특징이고 소 유행열에서는 나타나지 않아요.",
+   "wrong": [
+    "① three-day sickness로 알려져 옳아요.",
+    "② 호흡촉박이 나타나 옳아요.",
+    "④ 침 흘림과 눈물이 관찰돼 옳아요."
+   ],
+   "key": [
+    "소 유행열",
+    "3일열",
+    "아카바네"
+   ],
+   "summary": "관절만곡증은 아카바네병이에요.",
+   "status": "ok",
+   "steps": [
+    "소 유행열(BEF)은 모기·등에모기가 매개하는 rhabdovirus 질병이에요.",
+    "3일열(three-day sickness)이라 불리며 고열·호흡촉박·침흘림·눈물·파행이 나타나요.",
+    "선천성 관절만곡증은 아카바네병 등 태아 감염 바이러스의 특징이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "소 Histophilus somni 감염증에 대한 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "세균성 전염병",
+   "why": "H. somni는 건강한 소에서도 흔히 분리되는 상재균이에요. 분리되지 않는다는 ①이 틀려요.",
+   "wrong": [
+    "② 혈전성 수막뇌염이 대표 질환이라 옳아요.",
+    "③ 심근염·폐렴을 일으켜 옳아요.",
+    "④ 생식기 질환을 일으켜 옳아요."
+   ],
+   "key": [
+    "Histophilus somni",
+    "TME",
+    "상재균"
+   ],
+   "summary": "H. somni는 건강한 소에도 있어요.",
+   "status": "ok",
+   "steps": [
+    "H. somni는 건강한 소의 생식기·호흡기 점막에 상재해요.",
+    "혈전성 수막뇌염(TME), 심근염, 폐렴, 자궁내막염·질염·유산 등을 일으켜요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "소 해면상뇌증에 대한 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "프리온병",
+   "why": "프리온 감염에서는 항체가 형성되지 않아요. 진단은 뇌 조직의 병리검사·면역조직화학·Western blot·ELISA로 PrPSc를 검출해요.",
+   "wrong": [
+    "① 감염성 프리온이 원인이라 옳아요.",
+    "② 뇌 공포화가 특징이라 옳아요.",
+    "③ 열과 자외선에 강해 옳아요."
+   ],
+   "key": [
+    "BSE",
+    "프리온",
+    "항체 미형성"
+   ],
+   "summary": "프리온엔 항체가 안 생겨요.",
+   "status": "ok",
+   "steps": [
+    "BSE는 변형 프리온 단백질이 원인이에요.",
+    "뇌 조직에 공포(해면상 변화)가 생겨요.",
+    "프리온은 열·자외선·소독제에 매우 강해요.",
+    "프리온은 자기 단백질이라 항체가 생기지 않아 혈청학적 진단을 할 수 없어요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "급성 패혈증·다이아몬드 피부병변, 만성 심내막염·관절염의 돼지 세균병을 고르는 문제예요.",
+   "area": "돼지 전염병",
+   "why": "diamond skin lesion은 돼지단독의 특징이에요.",
+   "wrong": [
+    "② 위축성비염은 비갑개 위축이 특징이에요.",
+    "③ 글래서병은 다발성 장막염·관절염이 특징이에요.",
+    "④ 흉막폐렴은 출혈성·괴사성 흉막폐렴이 특징이에요."
+   ],
+   "key": [
+    "돼지단독",
+    "diamond skin",
+    "Erysipelothrix"
+   ],
+   "summary": "다이아몬드 피부병변 = 돼지단독.",
+   "status": "ok",
+   "steps": [
+    "Erysipelothrix rhusiopathiae가 돼지단독을 일으켜요.",
+    "급성형은 패혈증, 아급성형은 마름모꼴(diamond) 피부병변이 나타나요.",
+    "만성형은 사마귀양 심내막염과 관절염이 특징이에요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "PRRS에 대한 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "돼지 전염병",
+   "why": "PRRS는 면역억제로 다른 병원체와의 복합감염이 흔해요. 드물다는 ②가 틀려요.",
+   "wrong": [
+    "① 외피 있는 RNA 바이러스라 옳아요.",
+    "③ 자돈 호흡기 증상·폐렴이 나타나 옳아요.",
+    "④ 접촉·비말·교배(정액)로 전파돼 옳아요."
+   ],
+   "key": [
+    "PRRS",
+    "복합감염",
+    "대식세포"
+   ],
+   "summary": "PRRS는 복합감염이 흔해요.",
+   "status": "ok",
+   "steps": [
+    "PRRSV는 외피가 있는 양성 RNA 바이러스(Arteriviridae)예요.",
+    "폐포 대식세포를 감염해 면역을 떨어뜨려요.",
+    "그래서 PCV2·마이코플라스마·세균 등과의 복합감염(PRDC)이 흔해요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "돼지 증식성 장병증에 대한 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "돼지 전염병",
+   "why": "Lawsonia는 세포 안에서만 증식하므로 혈액배지에서 배양되지 않아요.",
+   "wrong": [
+    "② 비육기 돼지에서 다발해 옳아요.",
+    "③ 소장(회장)·대장 점막 비후가 특징이라 옳아요.",
+    "④ 출혈성 장염형은 혈변과 폐사를 일으켜 옳아요."
+   ],
+   "key": [
+    "Lawsonia",
+    "절대 세포내 기생",
+    "회장염"
+   ],
+   "summary": "Lawsonia는 배지에서 안 자라요.",
+   "status": "ok",
+   "steps": [
+    "Lawsonia intracellularis는 절대 세포내 기생균이에요.",
+    "일반 배지(혈액배지)에서는 자라지 않고 세포배양에서만 증식해요.",
+    "육성·비육돈에서 회장 점막의 과형성성 비후를 일으키고 출혈형은 급사할 수 있어요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "아프리카돼지열병에 대한 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "돼지 전염병",
+   "why": "ASFV는 RNA가 아니라 DNA 바이러스예요.",
+   "wrong": [
+    "① 부검 시 비장 종대가 특징이라 옳아요.",
+    "② 진드기가 전파에 중요해 옳아요.",
+    "④ 돼지열병과 유사해 옳아요."
+   ],
+   "key": [
+    "ASF",
+    "DNA 바이러스",
+    "진드기"
+   ],
+   "summary": "ASFV는 DNA 바이러스예요.",
+   "status": "ok",
+   "steps": [
+    "ASFV는 Asfarviridae, Asfivirus 속의 대형 dsDNA 바이러스예요.",
+    "물렁진드기(Ornithodoros)가 전파에 중요한 역할을 해요.",
+    "비장 종대·출혈이 특징이고 증상·병변이 돼지열병과 비슷해 감별이 필요해요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "돼지 브루셀라 감염증에 대한 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "돼지 전염병",
+   "why": "돼지 브루셀라증의 유산은 임신 시기와 관계없이 일어나요. 임신 후기에만 일어난다는 ②가 틀려요.",
+   "wrong": [
+    "① B. suis가 주 원인체라 옳아요.",
+    "③ 사람에게 파상열을 일으켜 옳아요.",
+    "④ 수퇘지 고환염을 일으켜 옳아요."
+   ],
+   "key": [
+    "Brucella suis",
+    "유산",
+    "고환염"
+   ],
+   "summary": "돼지 브루셀라 유산은 시기 무관이에요.",
+   "status": "ok",
+   "steps": [
+    "주 원인체는 Brucella suis예요.",
+    "유산은 임신 초기·후기 어느 시기에나 일어날 수 있어요.",
+    "사람에게 파상열을, 수퇘지에 고환염을 일으켜요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "말·노새의 폐·피부 농양을 일으키는 Burkholderia 감염병을 고르는 문제예요.",
+   "area": "말 전염병",
+   "why": "Burkholderia mallei에 의한 말의 전염병은 비저예요.",
+   "wrong": [
+    "① 선역은 Streptococcus equi 감염이에요.",
+    "③ 탄저는 Bacillus anthracis 감염이에요.",
+    "④ 말 비폐렴은 equine herpesvirus 감염이에요."
+   ],
+   "key": [
+    "비저",
+    "Burkholderia mallei",
+    "농양"
+   ],
+   "summary": "Burkholderia = 비저.",
+   "status": "ok",
+   "steps": [
+    "비저(glanders)는 Burkholderia mallei가 원인이에요.",
+    "폐·비강·피부(farcy)에 결절과 농양을 만들고 인수공통감염병이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "말 파라티푸스(유산·정소염)의 원인체를 고르는 문제예요.",
+   "area": "말 전염병",
+   "why": "말 파라티푸스 원인체는 Salmonella abortusequi예요.",
+   "wrong": [
+    "② Actinobacillus equuli는 망아지 패혈증(sleepy foal) 원인이에요.",
+    "③ Taylorella equigenitalis는 말 전염성 자궁염 원인이에요.",
+    "④ Rhodococcus equi는 망아지 화농성 폐렴 원인이에요."
+   ],
+   "key": [
+    "말 파라티푸스",
+    "Salmonella abortusequi",
+    "유산"
+   ],
+   "summary": "말 파라티푸스 = S. abortusequi.",
+   "status": "ok",
+   "steps": [
+    "말 파라티푸스는 Salmonella Abortusequi가 원인이에요.",
+    "임신말의 유산, 종웅마의 정소염·관절염을 일으켜요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "PCR 전에 역전사가 필요한, 즉 RNA 바이러스 질병을 고르는 문제예요.",
+   "area": "바이러스 진단",
+   "why": "PED 바이러스는 RNA 바이러스라 역전사 과정이 먼저 필요해요.",
+   "wrong": [
+    "① 럼피스킨병 바이러스는 DNA 바이러스예요.",
+    "② 개 아데노바이러스는 DNA 바이러스예요.",
+    "③ 고양이 파보바이러스는 DNA 바이러스예요."
+   ],
+   "key": [
+    "RT-PCR",
+    "PED",
+    "RNA 바이러스"
+   ],
+   "summary": "RNA 바이러스 = PED.",
+   "status": "ok",
+   "steps": [
+    "RNA 바이러스는 RT-PCR로 cDNA를 만든 뒤 증폭해요.",
+    "럼피스킨병(capripoxvirus), 개 전염성 간염(adenovirus), 고양이 범백혈구감소증(parvovirus)은 DNA 바이러스예요.",
+    "돼지 유행성설사 바이러스는 coronavirus로 RNA 바이러스예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "고양이 할퀸병의 원인체를 고르는 문제예요.",
+   "area": "인수공통감염병",
+   "why": "Cat scratch disease의 원인체는 Bartonella henselae예요.",
+   "wrong": [
+    "① Toxoplasma gondii는 톡소플라스마증 원인이에요.",
+    "② Chlamydia felis는 고양이 결막염 원인이에요.",
+    "④ Feline herpesvirus-1은 고양이 비기관염 원인이에요."
+   ],
+   "key": [
+    "고양이 할퀸병",
+    "Bartonella henselae",
+    "림프절염"
+   ],
+   "summary": "고양이 할퀸병 = Bartonella.",
+   "status": "ok",
+   "steps": [
+    "고양이 할퀸병은 Bartonella henselae 감염이에요.",
+    "고양이벼룩이 고양이 간 전파하고, 사람은 할퀴거나 물려 림프절염이 생겨요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "kennel cough의 주요 원인체가 아닌 것을 고르는 문제예요.",
+   "area": "개 전염병",
+   "why": "Brucella canis는 생식기 질환 원인으로 kennel cough와 관계없어요.",
+   "wrong": [
+    "① Canine adenovirus(CAV-2)는 주요 원인이에요.",
+    "② Canine parainfluenza virus는 주요 원인이에요.",
+    "③ Bordetella bronchiseptica는 주요 원인이에요."
+   ],
+   "key": [
+    "kennel cough",
+    "Bordetella",
+    "Brucella canis"
+   ],
+   "summary": "B. canis는 생식기 질병이에요.",
+   "status": "ok",
+   "steps": [
+    "kennel cough(개 전염성 기관기관지염)는 복합 원인 호흡기 질환이에요.",
+    "CAV-2, 개 파라인플루엔자 바이러스, Bordetella bronchiseptica가 주요 원인이에요.",
+    "Brucella canis는 유산·정소염 등 생식기 질병 원인이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "개 디스템퍼의 임상증상이 아닌 것을 고르는 문제예요.",
+   "area": "개 전염병",
+   "why": "디스템퍼 바이러스는 림프조직을 파괴해 흉선 위축을 일으켜요. 흉선 종대는 증상이 아니에요.",
+   "wrong": [
+    "① 이봉성 발열이 특징이에요.",
+    "② 간질성 폐렴과 장염이 나타나요.",
+    "③ 경련과 비화농성 뇌척수염이 나타나요."
+   ],
+   "key": [
+    "디스템퍼",
+    "흉선 위축",
+    "이봉성 발열"
+   ],
+   "summary": "디스템퍼는 흉선 위축이에요.",
+   "status": "ok",
+   "steps": [
+    "디스템퍼는 이봉성 발열, 간질성 폐렴, 장염을 보여요.",
+    "신경형은 경련과 비화농성 뇌척수염을 보여요.",
+    "림프조직을 파괴해 흉선은 위축되고 면역이 억제돼요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Sacbrood virus 질병과 Ascosphaera apis 질병을 짝짓는 문제예요.",
+   "area": "꿀벌 질병",
+   "why": "(가)는 낭충봉아부패병, (나)는 석고병(백묵병)이에요.",
+   "wrong": [
+    "① (나)의 미국부저병은 세균성이라 틀려요.",
+    "② (가)·(나)가 서로 바뀌었어요.",
+    "③ (가)의 미국부저병은 바이러스병이 아니에요."
+   ],
+   "key": [
+    "낭충봉아부패병",
+    "석고병",
+    "Ascosphaera apis"
+   ],
+   "summary": "Sacbrood = 낭충봉아부패병, Ascosphaera = 석고병.",
+   "status": "ok",
+   "steps": [
+    "Sacbrood virus에 의한 병은 애벌레가 물주머니 모양이 되는 낭충봉아부패병이에요.",
+    "Ascosphaera apis는 곰팡이로 애벌레를 백색·흑색 미라로 만드는 석고병(백묵병)이에요.",
+    "미국부저병은 Paenibacillus larvae 세균병이에요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Clostridium perfringens에 의한 질병이 아닌 것을 고르는 문제예요.",
+   "area": "클로스트리디움 감염",
+   "why": "Black disease는 C. novyi 감염이라 C. perfringens 질병이 아니에요.",
+   "wrong": [
+    "① Struck은 C. perfringens type C 질병이에요.",
+    "② Pulpy kidney disease는 type D 장독혈증이에요.",
+    "④ Yellow lamb disease는 type A 질병이에요."
+   ],
+   "key": [
+    "C. perfringens",
+    "black disease",
+    "C. novyi"
+   ],
+   "summary": "Black disease는 C. novyi예요.",
+   "status": "ok",
+   "steps": [
+    "Struck은 C. perfringens type C, pulpy kidney는 type D, yellow lamb disease는 type A 감염이에요.",
+    "Black disease(전염성 괴사성 간염)는 C. novyi type B가 원인이에요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "Pasteurella multocida 숙주와 질병의 연결이 잘못된 것을 고르는 문제예요.",
+   "area": "파스퇴렐라 감염",
+   "why": "돼지 다발성 장막염은 글래서병으로 P. multocida 질병이 아니에요.",
+   "wrong": [
+    "① 소·물소 출혈성 패혈증 연결이 옳아요.",
+    "③ 가금 콜레라 연결이 옳아요.",
+    "④ 토끼 비염·폐렴 연결이 옳아요."
+   ],
+   "key": [
+    "Pasteurella multocida",
+    "다발성 장막염",
+    "글래서병"
+   ],
+   "summary": "돼지 다발성 장막염은 글래서병이에요.",
+   "status": "ok",
+   "steps": [
+    "소·물소의 출혈성 패혈증, 조류의 가금 콜레라, 토끼의 비염(snuffles)·폐렴은 P. multocida가 원인이에요.",
+    "돼지에서 P. multocida는 위축성비염·폐렴을 일으켜요.",
+    "돼지의 다발성 장막염은 Glaesserella(Haemophilus) parasuis의 글래서병이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "닭 전염성 F낭병에 대한 설명 중 옳지 않은 것을 고르는 문제예요.",
+   "area": "가금 전염병",
+   "why": "IBD는 herpesvirus가 아니라 birnavirus가 원인이고 면역억제가 핵심이에요.",
+   "wrong": [
+    "② 외피가 없어 저항성이 강하다는 설명은 옳아요.",
+    "③ 일령이 감수성에 중요해 옳아요.",
+    "④ F낭 미성숙 B림프구에서 복제해 옳아요."
+   ],
+   "key": [
+    "IBD",
+    "birnavirus",
+    "F낭"
+   ],
+   "summary": "IBD는 birnavirus예요.",
+   "status": "ok",
+   "steps": [
+    "IBD 바이러스는 Birnaviridae의 외피 없는 dsRNA 바이러스라 환경 저항성이 강해요.",
+    "F낭의 미성숙 B림프구에서 복제해 면역억제를 일으켜요.",
+    "3~6주령 병아리가 가장 감수성이 높아요."
+   ]
+  }
+ ]
+}
