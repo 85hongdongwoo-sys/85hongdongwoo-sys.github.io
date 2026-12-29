@@ -1,0 +1,638 @@
+{
+ "exam": "gukga7",
+ "year": "2021",
+ "subj": "s20",
+ "name": "2021 국가직 7급 독어",
+ "sname": "독어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 대화의 빈칸에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "어휘-전치사·부사",
+   "why": "mit은 '~와 함께/~를 넣은'과 '같이(mitkommen)' 두 쓰임이 모두 가능해요. 그래서 ③이 정답이에요.",
+   "wrong": [
+    "① ohne는 '우유 없이'는 되지만 둘째 문장이 어색해요.",
+    "② oft는 'Kaffee oft Milch'가 말이 안 돼요.",
+    "④ gern은 첫 문장 'Kaffee gern Milch'가 말이 안 돼요."
+   ],
+   "key": [
+    "mit",
+    "mitkommen",
+    "전치사"
+   ],
+   "summary": "두 빈칸 모두 mit이에요.",
+   "status": "ok",
+   "steps": [
+    "첫 빈칸은 '우유를 넣은 커피'라는 뜻이라 Kaffee mit Milch가 자연스러워요.",
+    "둘째 빈칸 'Kommst du ___ ins Kino?'는 '같이 갈래?'라는 뜻의 분리동사 mitkommen의 mit이 들어가요.",
+    "두 곳에 모두 맞는 말은 mit이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "주말에 함께 무언가를 하자는 제안에 맞는 동사를 고르는 문제예요.",
+   "area": "어휘-동사",
+   "why": "etwas unternehmen이 '무언가를 하다'라는 관용 표현이라 ②가 정답이에요.",
+   "wrong": [
+    "① stattfinden은 '개최되다'로 사람이 주어일 수 없어요.",
+    "③ gefallen은 '마음에 들다'라 목적어 etwas와 맞지 않아요.",
+    "④ erkälten은 '감기 들다'(재귀동사)라 뜻이 맞지 않아요."
+   ],
+   "key": [
+    "unternehmen",
+    "Wochenende",
+    "제안"
+   ],
+   "summary": "etwas unternehmen = 무언가를 하다예요.",
+   "status": "ok",
+   "steps": [
+    "'etwas zusammen ___'은 '함께 무엇인가를 하다'라는 뜻이 필요해요.",
+    "etwas unternehmen은 '(활동을) 하다, 계획하다'라는 뜻이에요.",
+    "B가 영화가 있다고 답하므로 '함께 뭘 하자'는 제안이 맞아요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "관계대명사의 알맞은 격을 고르는 문제예요.",
+   "area": "문법-관계대명사",
+   "why": "'내가 편지를 쓰는 대상'이므로 남성 3격 dem이 맞아요. 그래서 ③이 정답이에요.",
+   "wrong": [
+    "① der는 남성 1격이라 관계절 주어 자리에 써요.",
+    "② dessen은 소유격(2격)이에요.",
+    "④ den은 4격인데 den Brief가 이미 4격 목적어예요."
+   ],
+   "key": [
+    "관계대명사",
+    "3격",
+    "schreiben"
+   ],
+   "summary": "편지 받는 사람 → dem이에요.",
+   "status": "ok",
+   "steps": [
+    "선행사는 남성명사 Mein Freund예요.",
+    "관계절 'ich den Brief schreibe'에서 schreiben은 '누구에게(3격)'를 받아요.",
+    "남성 3격 관계대명사는 dem이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "평생 혼자 살다가 내년에 결혼하는 삼촌의 현재 혼인 상태를 고르는 문제예요.",
+   "area": "어휘-형용사",
+   "why": "한 번도 결혼하지 않은 상태라 ledig(미혼)가 맞아요. 그래서 ①이 정답이에요.",
+   "wrong": [
+    "② geschieden은 '이혼한'이에요.",
+    "③ verheiratet는 '결혼한'이라 내용과 모순이에요.",
+    "④ verwitwet는 '사별한'이에요."
+   ],
+   "key": [
+    "ledig",
+    "heiraten",
+    "혼인 상태"
+   ],
+   "summary": "아직 미혼 = ledig예요.",
+   "status": "ok",
+   "steps": [
+    "삼촌은 평생 혼자 살았고 내년에 드디어 결혼해요.",
+    "그러니 아직 결혼한 적이 없는 상태예요.",
+    "'미혼'은 ledig예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "감기로 누워 있는 친구에게 보내는 말로 적절하지 않은 것을 고르는 문제예요.",
+   "area": "의사소통-안부",
+   "why": "'Bleib so, wie du bist!'는 '지금 그대로 있어!'라는 뜻이라 아픈 친구에게 어울리지 않아요. 그래서 ①이 정답이에요.",
+   "wrong": [
+    "② Gute Besserung은 '쾌유를 빌어'라는 뜻이라 적절해요.",
+    "③ '곧 나아지길 바라'라는 뜻이라 적절해요.",
+    "④ 'wieder auf die Beine kommen'은 '다시 일어나다(회복하다)'라 적절해요."
+   ],
+   "key": [
+    "Gute Besserung",
+    "Grippe",
+    "안부"
+   ],
+   "summary": "'그대로 있어'는 아픈 친구에게 맞지 않아요.",
+   "status": "ok",
+   "steps": [
+    "Marion이 독감으로 누워 있다는 소식을 듣고 쓰는 메시지예요.",
+    "빨리 낫기를 바라는 말이 와야 해요.",
+    "②·③·④는 모두 쾌유를 비는 표현이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'계산서를 한번 훑어보다'라는 관용 표현에 맞는 명사를 고르는 문제예요.",
+   "area": "어휘-관용표현",
+   "why": "einen Blick werfen이 정해진 표현이라 ②가 정답이에요.",
+   "wrong": [
+    "① Ausblick은 '전망'이에요.",
+    "③ Aussicht는 '경치, 가능성'이에요.",
+    "④ Absicht는 '의도'예요."
+   ],
+   "key": [
+    "einen Blick werfen",
+    "관용표현",
+    "Rechnung"
+   ],
+   "summary": "einen Blick werfen = 힐끗 보다예요.",
+   "status": "ok",
+   "steps": [
+    "'einen Blick auf etwas werfen'은 '~을 힐끗 보다'라는 관용 표현이에요.",
+    "문장은 '계산서를 한번 봤더니 실수를 발견했다'는 뜻이에요.",
+    "werfen과 어울리는 명사는 Blick이에요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "위치(3격)와 방향(4격)을 구분해 문법적으로 옳은 문장을 고르는 문제예요.",
+   "area": "문법-전치사 격",
+   "why": "'Er stellt die Vase auf das Regal.'은 동작 동사 + 4격 중성 das로 맞아요. 그래서 ③이 정답이에요.",
+   "wrong": [
+    "① stehen은 3격이 필요해 auf dem Regal이어야 해요.",
+    "② den은 남성 4격이고 stehen에도 맞지 않아요.",
+    "④ Regal은 중성이라 den이 아니라 das예요."
+   ],
+   "key": [
+    "stehen/stellen",
+    "3격/4격",
+    "이중 전치사"
+   ],
+   "summary": "stellen + auf das Regal이에요.",
+   "status": "ok",
+   "steps": [
+    "auf는 위치를 나타내면 3격, 방향을 나타내면 4격을 써요.",
+    "stehen은 상태(위치)라 'auf dem Regal'이 되어야 하고, stellen은 동작(방향)이라 'auf das Regal'이 돼요.",
+    "Regal은 중성명사라 4격은 das, 3격은 dem이에요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "접속사·부사 뒤 어순이 틀린 문장을 고르는 문제예요.",
+   "area": "문법-어순",
+   "why": "'sonst ich zu spät komme'는 동사 위치가 틀렸어요. 'sonst komme ich zu spät'가 맞아요. 그래서 ①이 정답이에요.",
+   "wrong": [
+    "② danach 뒤 동사 도치가 맞아요.",
+    "③ als 종속절의 동사 후치가 맞아요.",
+    "④ denn 뒤 정치 어순이 맞아요."
+   ],
+   "key": [
+    "sonst",
+    "어순",
+    "등위접속사"
+   ],
+   "summary": "sonst 뒤에는 동사가 먼저 와요.",
+   "status": "ok",
+   "steps": [
+    "sonst는 부사라 뒤에 오면 동사가 바로 와야 해요(sonst komme ich).",
+    "danach도 부사라 'danach gehen wir'가 맞아요. als는 종속접속사라 동사가 끝에 가요.",
+    "denn은 등위접속사라 어순에 영향이 없어 'denn mein Auto war kaputt'가 맞아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "재귀대명사의 격 쓰임이 틀린 것을 고르는 문제예요.",
+   "area": "문법-재귀대명사",
+   "why": "다른 4격 목적어가 없는데 3격 mir를 써서 ①이 틀렸어요. 'Ich habe mich verletzt.'가 맞아요.",
+   "wrong": [
+    "② 목적어가 없으니 4격 mich가 맞아요.",
+    "③ die Hand가 4격이라 재귀대명사 3격 mir가 맞아요.",
+    "④ 부위가 전치사구라 4격 mich가 맞아요."
+   ],
+   "key": [
+    "재귀대명사",
+    "sich verletzen",
+    "3격/4격"
+   ],
+   "summary": "목적어가 없으면 mich예요.",
+   "status": "ok",
+   "steps": [
+    "sich verletzen에서 목적어가 따로 없으면 재귀대명사는 4격(mich)이에요.",
+    "신체 부위(die Hand)가 4격 목적어로 오면 재귀대명사는 3격(mir)이 돼요.",
+    "'an der Hand'처럼 전치사구로 부위를 말하면 다시 4격 mich를 써요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "형용사 어미 변화가 틀린 것을 고르는 문제예요.",
+   "area": "문법-형용사 어미",
+   "why": "정관사 die 뒤 복수 명사에는 -en이 붙어야 해서 ③ 'die schwarze Schuhe'가 틀렸어요.",
+   "wrong": [
+    "① 무관사 복수 hohe Berge가 맞아요.",
+    "② 무관사 중성 4격 frisches Obst가 맞아요.",
+    "④ 남성 4격 einen sauren Geschmack이 맞아요."
+   ],
+   "key": [
+    "형용사 어미",
+    "약변화",
+    "복수"
+   ],
+   "summary": "die 뒤 복수는 -en이에요.",
+   "status": "ok",
+   "steps": [
+    "무관사 복수 1·4격은 -e(hohe Berge), 무관사 중성 4격은 -es(frisches Obst)예요.",
+    "부정관사 남성 4격은 -en(einen sauren Geschmack)이에요.",
+    "정관사 뒤 복수는 약변화로 -en이라 'die schwarzen Schuhe'가 맞아요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "Tobias의 편지 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "주중에 영어 수업을 받는다는 ②가 내용과 일치해요.",
+   "wrong": [
+    "① 혼자가 아니라 청소년 단체와 선생님 두 명과 함께 가요.",
+    "③ 부모가 영국에 있다는 내용은 없어요.",
+    "④ 마티아스가 초대했다는 내용은 없고, 토비아스가 마티아스에게 쓴 편지예요."
+   ],
+   "key": [
+    "Jugendgruppe",
+    "Englischunterricht",
+    "unter der Woche"
+   ],
+   "summary": "주중에 영어 수업을 받아요.",
+   "status": "ok",
+   "steps": [
+    "토비아스는 부모 없이 처음으로 청소년 단체와 영국에 가요.",
+    "선생님 두 명이 함께 가요. 부모님이 어른 없이는 못 가게 하기 때문이에요.",
+    "마지막 문장에 '주중에는 영어 수업이 있다(unter der Woche Englischunterricht)'고 했어요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "격을 지배하는 후치 전치사의 쓰임이 틀린 것을 고르는 문제예요.",
+   "area": "문법-전치사",
+   "why": "Plan은 남성이라 3격은 seinem인데 ④는 seinen(4격)을 썼어요. 그래서 ④가 틀렸어요.",
+   "wrong": [
+    "① 후치 entlang + 4격이 맞아요.",
+    "② meiner Meinung nach가 맞아요.",
+    "③ gegenüber + 3격이 맞아요."
+   ],
+   "key": [
+    "gemäß",
+    "3격 지배",
+    "후치 전치사"
+   ],
+   "summary": "gemäß는 3격 seinem이에요.",
+   "status": "ok",
+   "steps": [
+    "entlang은 뒤에 오면 4격(den Fluss entlang), nach는 '의견에 따르면'일 때 뒤에 3격(meiner Meinung nach)이에요.",
+    "gegenüber는 3격을 받아 seinem Nachbarn gegenüber가 맞아요.",
+    "gemäß도 3격을 받으므로 'seinem Plan gemäß'가 되어야 해요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "슈투트가르트와 베를린 일기예보 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "오늘 슈투트가르트는 해와 구름이 번갈아 나타나므로 ④가 일치해요.",
+   "wrong": [
+    "① 화요일 베를린은 sehr mild(아주 온화)라 서늘하지 않아요.",
+    "② 월요일 슈투트가르트에 안개 이야기는 없어요.",
+    "③ 오늘 베를린은 해가 거의 없고(kaum Sonne) 비가 와요."
+   ],
+   "key": [
+    "Wetter",
+    "Wechsel",
+    "mild"
+   ],
+   "summary": "오늘 슈투트가르트는 해·구름이 번갈아요.",
+   "status": "ok",
+   "steps": [
+    "슈투트가르트 오늘: 해와 구름이 번갈아(Wechsel von Sonne und Wolken), 월: 일부 맑으나 쌀쌀, 화: 대체로 흐리나 건조해요.",
+    "베를린 오늘: 해가 거의 없고 자꾸 비, 월: 구름 양 들쭉날쭉, 화: 맑고 아주 온화해요.",
+    "보기와 하나씩 맞춰 봐요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Hans의 생일 이야기와 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "파티를 1월, 즉 크리스마스 뒤에 하므로 ④가 일치해요.",
+   "wrong": [
+    "① 선물은 파티에서 받아요.",
+    "② 생일은 크리스마스 직전이에요.",
+    "③ 가끔이 아니라 항상 1월에 축하해요."
+   ],
+   "key": [
+    "Geburtstag",
+    "Weihnachten",
+    "Januar"
+   ],
+   "summary": "파티는 크리스마스 뒤 1월이에요.",
+   "status": "ok",
+   "steps": [
+    "한스의 생일은 크리스마스 직전인 12월 22일이에요.",
+    "그래서 생일 파티는 항상 1월에 해요(immer im Januar).",
+    "친구들은 미리 축하하지만 선물은 파티 때 줘요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "무릎이 아파 다른 운동을 찾아야 한다는 말 뒤에 이어질 질문을 고르는 문제예요.",
+   "area": "의사소통-대화 완성",
+   "why": "'Was würdest du mir empfehlen?(뭘 추천하겠니?)'에 A의 추천이 딱 맞는 답이에요. 그래서 ②가 정답이에요.",
+   "wrong": [
+    "① 어디서 수영하는지 묻는 말이라 A의 답과 맞지 않아요.",
+    "③ A가 좋아하는 운동을 묻는 말이라 흐름과 맞지 않아요.",
+    "④ 여가 활동을 묻는 말이라 흐름과 맞지 않아요."
+   ],
+   "key": [
+    "empfehlen",
+    "An deiner Stelle",
+    "Knie"
+   ],
+   "summary": "추천을 구하는 질문이에요.",
+   "status": "ok",
+   "steps": [
+    "B는 무릎 때문에 다른 운동을 찾으라는 말을 들었어요.",
+    "A가 '내가 너라면 수영을 하겠어'라고 추천해요.",
+    "그러니 빈칸은 추천을 구하는 질문이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'Wie wäre es, wenn ...?'과 같은 뜻의 표현을 고르는 문제예요.",
+   "area": "의사소통-제안",
+   "why": "두 표현 모두 극장에 가자는 제안이라 ④가 정답이에요.",
+   "wrong": [
+    "① '꼭 가야 해?'라는 의무의 질문이에요.",
+    "② '우리가 갈 거라고 생각해?'라는 의견 질문이에요.",
+    "③ '극장에 남아 있을래?'라는 뜻이라 달라요."
+   ],
+   "key": [
+    "Wie wäre es",
+    "vorschlagen",
+    "제안"
+   ],
+   "summary": "Wie wäre es = Ich schlage vor예요.",
+   "status": "ok",
+   "steps": [
+    "'Wie wäre es, wenn wir ins Theater gehen?'은 '극장에 가는 게 어때?'라는 제안이에요.",
+    "제안의 뜻을 그대로 가진 표현을 찾아야 해요.",
+    "'Ich schlage vor, dass ...'는 '~하자고 제안해'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "스위스 대학과 다른 유럽 대학을 비교하는 문장의 빈칸을 고르는 문제예요.",
+   "area": "어휘-연결 표현",
+   "why": "대부분의 유럽 대학과 '달리'라는 대조가 필요해 ④가 정답이에요.",
+   "wrong": [
+    "① zum Beispiel은 '예를 들어'라 3격 명사구와 맞지 않아요.",
+    "② auf jeden Fall은 '어쨌든'이에요.",
+    "③ auf keinen Fall은 '결코 ~ 않다'예요."
+   ],
+   "key": [
+    "im Gegensatz zu",
+    "대조",
+    "Hochschule"
+   ],
+   "summary": "~와 달리 = im Gegensatz zu예요.",
+   "status": "ok",
+   "steps": [
+    "문장은 스위스 대학이 국가 돈만 받는 게 아니라 거의 사기업처럼 운영된다고 해요.",
+    "빈칸 뒤 'den meisten europäischen Hochschulen'(3격)과 대비하는 뜻이 필요해요.",
+    "'im Gegensatz zu + 3격'은 '~와 달리'예요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "과거 사실 반대의 접속법 2식 문장을 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "문법-접속법",
+   "why": "getroffen hätte와 wäre geblieben을 모두 맞게 쓴 ①이 정답이에요.",
+   "wrong": [
+    "② bleiben에 hätte를 써서 틀렸어요.",
+    "③ treffen에 wäre를 써서 틀렸어요.",
+    "④ 두 조동사를 모두 틀렸어요."
+   ],
+   "key": [
+    "접속법 2식",
+    "hätte/wäre",
+    "과거 사실 반대"
+   ],
+   "summary": "getroffen hätte, wäre geblieben이에요.",
+   "status": "ok",
+   "steps": [
+    "과거 사실 반대는 'hätte/wäre + 과거분사'를 써요.",
+    "treffen은 완료 조동사로 haben을 써서 'getroffen hätte'가 돼요.",
+    "bleiben은 sein을 써서 'wäre ... geblieben'이 돼요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'비가 오더라도 매일 산책한다'를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "문법-양보절",
+   "why": "양보 접속사 auch wenn과 주절·종속절 관계를 바르게 쓴 ④가 정답이에요.",
+   "wrong": [
+    "① so dass는 '그래서 비가 온다'는 결과의 뜻이에요.",
+    "② trotzdem은 '산책하지만 그럼에도 비가 온다'로 관계가 뒤집혀요.",
+    "③ '그녀가 산책하는데도 매일 비가 온다'로 뜻이 달라요."
+   ],
+   "key": [
+    "auch wenn",
+    "양보",
+    "spazieren gehen"
+   ],
+   "summary": "~하더라도 = auch wenn이에요.",
+   "status": "ok",
+   "steps": [
+    "'~하더라도'는 양보의 auch wenn 또는 obwohl로 나타내요.",
+    "양보절의 주어는 es(비가 온다), 주절은 '그녀가 산책한다'여야 해요.",
+    "'Auch wenn es regnet, geht sie jeden Tag spazieren.'이 그 구조예요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'나를 돕는 사람에게 아버지가 고마워한다'를 부정관계대명사로 옮긴 것을 고르는 문제예요.",
+   "area": "문법-부정관계대명사",
+   "why": "wer(1격)·mir(3격)·dem(3격)을 모두 맞게 쓴 ①이 정답이에요.",
+   "wrong": [
+    "② '내가 돕는 사람'으로 뜻이 바뀌고 den도 틀렸어요.",
+    "③ helfen은 3격이라 wen이 틀렸고 뜻도 바뀌어요.",
+    "④ 주어 자리에 wem을 썼고 den도 틀렸어요."
+   ],
+   "key": [
+    "wer ... dem",
+    "helfen + 3격",
+    "dankbar"
+   ],
+   "summary": "Wer mir hilft, dem ...이에요.",
+   "status": "ok",
+   "steps": [
+    "'나를 돕는 사람'은 관계절 주어가 사람이므로 wer를 쓰고, helfen은 3격 mir를 받아요.",
+    "주절의 dankbar sein은 3격을 받으므로 지시대명사는 dem이에요.",
+    "그래서 'Wer mir hilft, dem ist mein Vater dankbar.'가 돼요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'als hätte er keine Ahnung'을 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "해석-접속법",
+   "why": "'한스는 아무것도 모르는 것처럼 행동한다'가 정확한 번역이라 ③이 정답이에요.",
+   "wrong": [
+    "① '처럼'과 '행동한다'가 빠지고 뜻이 반대예요.",
+    "② '어떻게 할지 모른다'는 뜻이 달라요.",
+    "④ '모르는 것이 없는 것처럼'은 반대 뜻이에요."
+   ],
+   "key": [
+    "als hätte",
+    "sich verhalten",
+    "keine Ahnung"
+   ],
+   "summary": "아무것도 모르는 척 행동해요.",
+   "status": "ok",
+   "steps": [
+    "'sich verhalten'은 '행동하다'예요.",
+    "'als hätte ...'는 '마치 ~인 것처럼'이라는 비현실 비교예요.",
+    "'keine Ahnung haben'은 '아무것도 모르다'예요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Es liegt an mir, dass ...'를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "해석-관용표현",
+   "why": "liegen an은 원인을 나타내서 ②가 정답이에요.",
+   "wrong": [
+    "① '처럼 보였다'는 원문에 없어요.",
+    "③ '걱정된다'는 원문에 없어요.",
+    "④ '속상했다'는 원문에 없고 시제도 달라요."
+   ],
+   "key": [
+    "liegen an",
+    "schlecht gelaunt",
+    "원인"
+   ],
+   "summary": "Es liegt an mir = 나 때문이에요.",
+   "status": "ok",
+   "steps": [
+    "'Es liegt an + 3격'은 '~ 때문이다, ~에게 원인이 있다'예요.",
+    "'schlecht gelaunt sein'은 '기분이 나쁘다'예요.",
+    "합치면 '그가 기분이 나쁜 것은 나 때문이다'예요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "패션 매장 구인광고로 알 수 없는(맞지 않는) 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "광고는 시간제 직원을 구하는데 ③은 전일제(Vollzeit)라고 해 맞지 않아요. 그래서 ③이 정답이에요.",
+   "wrong": [
+    "① 매장이 Bad Waldsee에 있다는 것은 맞아요.",
+    "② 고객을 상담하는 일이라는 것은 맞아요.",
+    "④ 판매 재능이 필요하다는 것은 맞아요."
+   ],
+   "key": [
+    "Teilzeit",
+    "Vollzeit",
+    "구인광고"
+   ],
+   "summary": "전일제가 아니라 시간제예요.",
+   "status": "ok",
+   "steps": [
+    "광고는 Bad Waldsee의 MODE-CITY가 낸 것이에요.",
+    "찾는 사람은 'Teilzeitarbeiterin(시간제 직원)'이에요.",
+    "고객 상담과 판매 재능, 팀워크 등을 요구해요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "2021년 독일 홍수 기사와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "81명은 최종 발표가 아니라 아침 시점 집계이고 더 늘어날 수 있다고 했어요. 그래서 ③이 일치하지 않아요.",
+   "wrong": [
+    "① 전후 최대의 악천후 재해라는 내용과 일치해요.",
+    "② 아직 많은 사람이 실종 상태라는 내용과 일치해요.",
+    "④ 2002년보다 사망자가 많다는 내용과 일치해요."
+   ],
+   "key": [
+    "Unwetter",
+    "vermisst",
+    "Opfer"
+   ],
+   "summary": "81명은 최종 수치가 아니에요.",
+   "status": "ok",
+   "steps": [
+    "2021년 NRW·라인란트팔츠에서 전후 최대 규모의 재해가 났고, 2002년 대홍수보다 사망자가 많다고 해요.",
+    "당국은 아침에 사망자를 81명이라고 밝혔어요.",
+    "하지만 실종자가 많아 정확한 수는 아직 모르고 더 늘어날 것을 우려해요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "스위스 언어 현황 글과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "그라우뷘덴 주는 세 언어를 쓴다고 했으므로 ②가 일치해요.",
+   "wrong": [
+    "① 베른 주는 2개 언어(zweisprachig)예요.",
+    "③ 17개 주가 모두 바젤 방언을 쓰는 것이 아니라 독일어를 써요.",
+    "④ 넷째 공용어는 영어가 아니라 레토로만어예요."
+   ],
+   "key": [
+    "Kanton",
+    "dreisprachig",
+    "Landessprachen"
+   ],
+   "summary": "그라우뷘덴은 3개 언어예요.",
+   "status": "ok",
+   "steps": [
+    "17개 주는 독일어(바젤·베른·취리히 방언 등)를 써요.",
+    "베른·프라이부르크·발레는 2개 언어, 그라우뷘덴은 독일어·이탈리아어·레토로만어 3개 언어를 써요.",
+    "공용어 넷은 독일어·프랑스어·이탈리아어·레토로만어예요."
+   ]
+  }
+ ]
+}
