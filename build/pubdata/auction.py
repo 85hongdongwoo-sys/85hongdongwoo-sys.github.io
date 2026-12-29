@@ -10,7 +10,7 @@ GitHub Actions 배포 때 실행:  python3 build/pubdata/auction.py _site
   · 명세서 원문   POST /pgj/pgj15B/insertDspslGdsSpecArtcWdrwInf.on → 전자문서 뷰어(ecfs.scourt.go.kr) encParam
                   → selectDocVwrInf.on → getPdf.on → StreamDocs(pvo.scourt.go.kr) 페이지별 텍스트 (확정일자·배당요구일)
     명세서는 매각기일 약 1주(법원 화면 MseoViewDate=7) 전부터 공개 — 공개 전이면 dma_result 가 비어 specReady=false.
-- 공개 목록만, 하루 1번, 요청 사이 2.5~3.5초. 차단 신호(data.ipcheck=false·'차단')가 오면 바로 멈추고 재시도하지 않는다.
+- 공개 목록만, 3일에 1번, 요청 사이 2.5~3.5초. 차단 신호(data.ipcheck=false·'차단')가 오면 바로 멈추고 재시도하지 않는다.
 - 실패하면 라이브 사본(https://honglife.co.kr/data/pub/auction/list.json) 유지, 그것도 없으면 빈 목록.
 - 표준 라이브러리만 사용 (urllib, http.cookiejar).
 환경변수: AUC_FORCE=1 (오늘 이미 받았어도 다시), AUC_MAX_DETAIL (사건 조회 최대 건수, 기본 120),
@@ -763,8 +763,20 @@ def live():
         log('no live copy', repr(e)[:120]); return None
 
 
+COLLECT_EVERY_DAYS = 3
+
+
+def _age_days(upd):
+    try: return (NOW.date() - datetime.strptime(str(upd)[:10], '%Y-%m-%d').date()).days
+    except Exception: return 999
+
+
 def keep(lv, why):
     if lv and isinstance(lv.get('items'), list):
+        # 수집하지 않는 날에도 매각기일이 지난 물건은 목록에서 뺀다 (3일에 1번 수집이라 지난 물건이 남지 않게)
+        td = NOW.strftime('%Y-%m-%d')
+        its = [x for x in lv['items'] if not (isinstance(x, dict) and len(str(x.get('saleDate') or '')) == 10 and str(x.get('saleDate')) < td)]
+        if len(its) != len(lv['items']): lv = dict(lv, items=its, count=len(its))
         write(lv); log('kept live', lv.get('updated'), len(lv['items']), why)
     else:
         write({'updated': '', 'source': '법원경매정보', 'items': [], 'note': why}); log('empty', why)
@@ -795,8 +807,8 @@ def main():
     lv = live()
     sample = os.environ.get('AUC_SAMPLE')
     fresh = lv and lv.get('items') and all(isinstance(x, dict) and x.get('pv') == 2 for x in lv['items'][:20])
-    if not sample and not FORCE and fresh and str(lv.get('updated', ''))[:10] == NOW.strftime('%Y-%m-%d'):
-        return keep(lv, 'already today')          # 하루 1번만 수집 (옛 형식이면 오늘 받았어도 다시)
+    if not sample and not FORCE and fresh and _age_days(lv.get('updated', '')) < COLLECT_EVERY_DAYS:
+        return keep(lv, 'within %d days' % COLLECT_EVERY_DAYS)   # 3일에 1번만 수집 (2026-12-30 사용자 결정, 옛 형식이면 다시)
     # 어제 받은 상세는 재사용 — 단 이번 형식(pv 2)으로 받은 것만 (옛 값은 최저가·면적·기일·명세서 칸이 틀렸음)
     old = {x['id']: x for x in (lv or {}).get('items', []) if isinstance(x, dict) and 'id' in x and x.get('pv') == 2}
     if sample:   # 저장된 응답으로 시험: {"search":[응답...], "case":{"법원|사건":응답}}
