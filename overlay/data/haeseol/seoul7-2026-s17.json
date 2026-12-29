@@ -1,0 +1,514 @@
+{
+ "exam": "seoul7",
+ "year": "2026",
+ "subj": "s17",
+ "name": "2026 서울시 7급 수의약리학",
+ "sname": "수의약리학",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "약물이 혈액-뇌 장벽을 쉽게 통과하는 조건으로 틀린 것을 고르는 문제예요.",
+   "area": "약동학",
+   "why": "단백 결합형 약물은 막을 통과할 수 없으므로 BBB 통과가 어려워져요.",
+   "wrong": [
+    "① 지용성은 BBB 통과를 돕는 조건이에요.",
+    "② 작은 분자가 잘 통과해요.",
+    "④ 비이온형이 지질막을 잘 통과해요."
+   ],
+   "key": [
+    "혈액-뇌 장벽",
+    "단백 결합",
+    "지용성"
+   ],
+   "summary": "단백 결합 약물은 BBB 통과 못 함",
+   "status": "ok",
+   "steps": [
+    "BBB는 지용성이 크고, 분자가 작고, 비이온형인 약물이 잘 통과해요.",
+    "혈장 단백질에 결합한 약물은 큰 복합체가 되어 통과하지 못해요.",
+    "유리형(비결합형)만 장벽을 넘으므로 ③이 틀려요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "최소폐포농도(MAC)에 대한 옳은 설명을 고르는 문제예요.",
+   "area": "마취약리",
+   "why": "MAC은 흡입마취제 효력의 표준 지표예요.",
+   "wrong": [
+    "① 100%가 아니라 50%예요.",
+    "③ 상쇄가 아니라 상가 작용을 해요.",
+    "④ 지질 용해성이 높으면 MAC는 '작아지고' 효력은 커져요."
+   ],
+   "key": [
+    "MAC",
+    "흡입마취제",
+    "효력"
+   ],
+   "summary": "MAC = 50% 무반응 농도, 효력 지표",
+   "status": "ok",
+   "steps": [
+    "MAC은 표준 통증 자극에 환자의 50%가 움직이지 않는 폐포 농도예요.",
+    "흡입마취제의 효력(역가)을 비교하는 지표로 써요.",
+    "두 마취제의 MAC는 대략 더해지고(상가), 지질 용해성이 클수록 MAC는 낮고 효력은 커요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "삼환계 항우울제가 아닌 약물을 고르는 문제예요.",
+   "area": "중추신경약리",
+   "why": "Fluoxetine은 SSRI로 삼환계가 아니에요.",
+   "wrong": [
+    "② Doxepin은 삼환계예요.",
+    "③ Amitriptyline은 삼환계예요.",
+    "④ Imipramine은 삼환계예요."
+   ],
+   "key": [
+    "삼환계",
+    "SSRI",
+    "fluoxetine"
+   ],
+   "summary": "Fluoxetine = SSRI",
+   "status": "ok",
+   "steps": [
+    "삼환계 항우울제에는 imipramine, amitriptyline, doxepin, clomipramine 등이 있어요.",
+    "Fluoxetine은 선택적 세로토닌 재흡수 억제제(SSRI)예요.",
+    "그래서 ①이 답이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "동공수축으로 전방각을 넓혀 방수 유출을 늘리는 녹내장 약을 고르는 문제예요.",
+   "area": "자율신경약리",
+   "why": "Pilocarpine은 콜린성 축동제로 방수 유출을 늘려 안압을 낮춰요.",
+   "wrong": [
+    "① Timolol은 β차단제로 방수 생성을 줄여요.",
+    "② Dorzolamide는 탄산탈수효소 억제제로 방수 생성을 줄여요.",
+    "④ Cyclosporine은 면역억제제(건성각결막염 등)예요."
+   ],
+   "key": [
+    "녹내장",
+    "pilocarpine",
+    "축동"
+   ],
+   "summary": "축동 → 방수 유출 증가 = pilocarpine",
+   "status": "ok",
+   "steps": [
+    "무스카린 작용제는 동공괄약근과 섬모체근을 수축시켜요.",
+    "그러면 전방각이 넓어지고 섬유주로 방수 배출이 늘어요.",
+    "Pilocarpine이 대표적인 축동제예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "개·고양이 만성통증·염증에 쓰고 간 대사 후 주로 분변으로 배설되는 약물을 고르는 문제예요.",
+   "area": "소염진통제",
+   "why": "보기 중 만성통증·염증 치료제는 meloxicam뿐이에요.",
+   "wrong": [
+    "① Vinblastine은 빈카 알칼로이드 항암제예요.",
+    "② Actinomycin D는 항암 항생제예요.",
+    "③ Bleomycin은 항암 항생제예요."
+   ],
+   "key": [
+    "meloxicam",
+    "NSAID",
+    "분변 배설"
+   ],
+   "summary": "개·고양이 만성통증 = meloxicam",
+   "status": "ok",
+   "steps": [
+    "Meloxicam은 COX-2 선호 NSAID로 개·고양이의 골관절염 통증에 널리 써요.",
+    "간에서 대사되어 대부분 담즙·분변으로 배설돼요.",
+    "나머지는 항암제예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "DNA 염기를 알킬화해 B세포 활성과 항체 생성을 억제하는 면역억제제를 고르는 문제예요.",
+   "area": "면역약리",
+   "why": "알킬화 기전 면역억제제는 cyclophosphamide예요.",
+   "wrong": [
+    "② Leflunomide는 피리미딘 합성(DHODH) 억제제예요.",
+    "③ Azathioprine은 퓨린 대사 길항제예요.",
+    "④ Oclacitinib은 JAK 억제제예요."
+   ],
+   "key": [
+    "cyclophosphamide",
+    "알킬화",
+    "B세포"
+   ],
+   "summary": "알킬화 면역억제 = cyclophosphamide",
+   "status": "ok",
+   "steps": [
+    "Cyclophosphamide는 간에서 활성화되는 알킬화제예요.",
+    "DNA를 알킬화해 분열하는 림프구, 특히 B세포를 억제해요.",
+    "다른 약은 기전이 달라요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Digoxin에 대한 틀린 설명을 고르는 문제예요.",
+   "area": "심혈관약리",
+   "why": "Digoxin은 방실결절의 전도를 늦추고 불응기를 늘려 심실 박동수를 줄여요.",
+   "wrong": [
+    "① 강심배당체로 임상에서 써요.",
+    "② Na+/K+-ATPase 억제가 기전이에요.",
+    "④ 압수용기 민감도 향상 효과가 있어요."
+   ],
+   "key": [
+    "digoxin",
+    "방실결절",
+    "불응기"
+   ],
+   "summary": "Digoxin: AV 전도 지연 + 불응기 연장",
+   "status": "ok",
+   "steps": [
+    "Digoxin은 Na+/K+-ATPase를 억제하는 강심배당체예요.",
+    "미주신경 작용으로 방실결절 전도시간을 늘리고 방실결절 불응기도 '연장'해요.",
+    "그래서 불응기를 단축한다는 ③이 틀려요. 심부전에서 압수용기 민감도를 회복시켜요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "H+/K+-ATPase를 억제하는 양성자 펌프 억제제를 고르는 문제예요.",
+   "area": "소화기약리",
+   "why": "Omeprazole이 대표적 PPI예요.",
+   "wrong": [
+    "① Ranitidine은 H2 수용체 차단제예요.",
+    "② Cimetidine은 H2 수용체 차단제예요.",
+    "③ Sucralfate는 궤양 부위를 덮는 점막보호제예요."
+   ],
+   "key": [
+    "PPI",
+    "omeprazole",
+    "H+/K+-ATPase"
+   ],
+   "summary": "양성자 펌프 억제 = omeprazole",
+   "status": "ok",
+   "steps": [
+    "양성자 펌프 억제제(PPI)는 벽세포의 H+/K+-ATPase를 비가역적으로 억제해요.",
+    "대표 약은 omeprazole이에요.",
+    "Ranitidine·cimetidine은 H2 차단제예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "점액의 이황화 결합을 끊어 점성을 낮추는 약을 고르는 문제예요.",
+   "area": "호흡기약리",
+   "why": "이황화 결합 분해형 점액용해제는 N-acetylcysteine이에요.",
+   "wrong": [
+    "① Guaifenesin은 분비를 늘리는 거담제예요.",
+    "③ Bromhexine은 점액 섬유를 분해·분비를 촉진하지만 이황화 결합 분해제는 아니에요.",
+    "④ Potassium iodide는 기도 분비를 늘리는 거담제예요."
+   ],
+   "key": [
+    "N-acetylcysteine",
+    "이황화 결합",
+    "점액용해"
+   ],
+   "summary": "S-S 결합 분해 = NAC",
+   "status": "ok",
+   "steps": [
+    "N-acetylcysteine은 유리 설프히드릴기(-SH)를 가져요.",
+    "이것이 점액 당단백질의 이황화 결합(S-S)을 끊어 점성을 낮춰요.",
+    "아세트아미노펜 중독 해독제로도 써요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "Triamterene·amiloride의 작용기전으로 틀린 것을 고르는 문제예요.",
+   "area": "이뇨제",
+   "why": "ENaC 차단제는 알도스테론 비의존적이고 K+ 분비를 줄여요.",
+   "wrong": [
+    "① Na+ 통로 차단으로 Na+ 재흡수를 억제해요.",
+    "③ K+ 배출 증가 없이 Na+·Cl- 배출이 소폭 늘어요.",
+    "④ 고리 이뇨제와 함께 써 K+ 손실을 줄여요."
+   ],
+   "key": [
+    "amiloride",
+    "ENaC",
+    "칼륨 보존"
+   ],
+   "summary": "ENaC 차단 = 알도스테론 비의존",
+   "status": "ok",
+   "steps": [
+    "두 약은 원위세뇨관·집합관의 상피 Na+ 통로(ENaC)를 직접 막아요.",
+    "알도스테론과 '무관하게' 작용하고, K+ 분비의 구동력을 '감소'시켜요(칼륨 보존).",
+    "그래서 알도스테론 의존적이며 구동력을 증가시킨다는 ②가 틀려요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "비선택적 COX 억제제가 아닌 것을 고르는 문제예요.",
+   "area": "소염진통제",
+   "why": "Deracoxib은 COX-2 선택적 억제제예요.",
+   "wrong": [
+    "② Aspirin은 비선택적(비가역) COX 억제제예요.",
+    "③ Ketoprofen은 비선택적 COX 억제제예요.",
+    "④ Flunixin은 비선택적 COX 억제제예요."
+   ],
+   "key": [
+    "COX-2 선택적",
+    "deracoxib",
+    "NSAID"
+   ],
+   "summary": "-coxib = COX-2 선택적",
+   "status": "ok",
+   "steps": [
+    "Aspirin, ketoprofen, flunixin meglumine은 COX-1·COX-2를 모두 억제해요.",
+    "Deracoxib은 coxib 계열의 COX-2 선택적 억제제예요.",
+    "그래서 ①이 답이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "혈관을 수축시키는 오타코이드가 아닌 것을 고르는 문제예요.",
+   "area": "오타코이드",
+   "why": "인슐린은 혈관수축 오타코이드가 아니에요.",
+   "wrong": [
+    "① PGF2α는 혈관·평활근 수축 작용이 있어요.",
+    "② 안지오텐신 II는 강력한 혈관수축제예요.",
+    "④ 트롬복산 A2는 혈관수축·혈소판 응집을 일으켜요."
+   ],
+   "key": [
+    "오타코이드",
+    "혈관수축",
+    "트롬복산"
+   ],
+   "summary": "인슐린 ≠ 혈관수축 오타코이드",
+   "status": "ok",
+   "steps": [
+    "PGF2α, 안지오텐신 II, 트롬복산 A2는 혈관수축 작용이 있어요.",
+    "인슐린은 췌장 호르몬으로 오타코이드가 아니고, 오히려 NO를 통해 혈관을 확장시켜요.",
+    "그래서 ③이 답이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "코르티코스테로이드 중 나트륨 저류(염류코르티코이드) 효력이 가장 큰 약을 고르는 문제예요.",
+   "area": "내분비약리",
+   "why": "Fludrocortisone은 Na 저류 효력이 가장 큰 스테로이드예요.",
+   "wrong": [
+    "① Flumethasone은 당질코르티코이드 작용 위주예요.",
+    "② Hydrocortisone은 기준(1) 수준의 염류 작용이에요.",
+    "③ Triamcinolone은 염류 작용이 거의 없어요."
+   ],
+   "key": [
+    "fludrocortisone",
+    "염류코르티코이드",
+    "나트륨 저류"
+   ],
+   "summary": "Na 저류 최대 = fludrocortisone",
+   "status": "ok",
+   "steps": [
+    "Fludrocortisone은 9α-플루오르화된 합성 염류코르티코이드예요.",
+    "염류코르티코이드 효력이 hydrocortisone의 약 125배예요.",
+    "Flumethasone·triamcinolone은 염류 작용이 거의 없어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "감초에서 나오며 PAR-2 유도 소양증 억제·항균 효과가 있는 물질을 고르는 문제예요.",
+   "area": "피부약리",
+   "why": "감초 유래 성분은 glycyrrhetinic acid예요.",
+   "wrong": [
+    "① Lidocaine은 합성 국소마취제예요.",
+    "③ Pramoxine은 국소마취성 진양제예요.",
+    "④ Menthol은 박하 유래 청량제예요."
+   ],
+   "key": [
+    "감초",
+    "glycyrrhetinic acid",
+    "소양증"
+   ],
+   "summary": "감초 성분 = glycyrrhetinic acid",
+   "status": "ok",
+   "steps": [
+    "감초(licorice)의 주성분은 glycyrrhizin이고 그 아글리콘이 glycyrrhetinic acid예요.",
+    "항염·항소양·항균 효과가 보고되어 피부 제품에 써요.",
+    "나머지는 국소마취·청량 성분이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "콜린성 작용제가 아닌 약물을 고르는 문제예요.",
+   "area": "자율신경약리",
+   "why": "Scopolamine은 항콜린제예요.",
+   "wrong": [
+    "① Pilocarpine은 직접 작용 콜린성 작용제예요.",
+    "② Bethanechol은 직접 작용 콜린성 작용제예요.",
+    "③ Neostigmine은 간접 작용 콜린성 약물이에요."
+   ],
+   "key": [
+    "콜린성",
+    "scopolamine",
+    "항콜린제"
+   ],
+   "summary": "Scopolamine = 무스카린 차단",
+   "status": "ok",
+   "steps": [
+    "Pilocarpine·bethanechol은 직접 작용 무스카린 작용제예요.",
+    "Neostigmine은 콜린에스테라아제 억제제(간접 작용제)예요.",
+    "Scopolamine은 무스카린 수용체 '차단제'라 ④가 답이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "수용체 작용 약물(작용제 종류)에 대한 옳은 설명을 모두 고르는 문제예요.",
+   "area": "약력학",
+   "why": "옳은 것은 ㄱ, ㄷ, ㄹ이에요.",
+   "wrong": [
+    "① ㄴ이 틀려요.",
+    "② ㄹ도 옳으므로 빠졌어요.",
+    "④ ㄴ이 틀려요."
+   ],
+   "key": [
+    "완전 작용제",
+    "부분 작용제",
+    "역작용제"
+   ],
+   "summary": "부분 작용제 최대 반응 < 완전 작용제",
+   "status": "ok",
+   "steps": [
+    "ㄱ: 완전 작용제는 최대 반응을 낼 수 있어요 — 옳아요.",
+    "ㄴ: 부분 작용제의 최대 반응은 완전 작용제보다 '작아요' — 틀려요.",
+    "ㄷ: 함께 주면 부분 작용제가 수용체를 차지해 완전 작용제 효과를 줄여요 — 옳아요.",
+    "ㄹ: 역작용제는 구성적 활성을 억제해요 — 옳아요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "티아민과 구조가 비슷해 기생충의 티아민 수송을 경쟁적으로 억제하는 약을 고르는 문제예요.",
+   "area": "항원충제",
+   "why": "티아민 길항 항콕시듐제는 amprolium이에요.",
+   "wrong": [
+    "① Doxycycline은 테트라사이클린 항생제예요.",
+    "② Metronidazole은 혐기성균·원충의 DNA를 손상시켜요.",
+    "③ Toltrazuril은 트리아진계 항콕시듐제로 기전이 달라요."
+   ],
+   "key": [
+    "amprolium",
+    "티아민",
+    "콕시듐"
+   ],
+   "summary": "티아민 유사체 = amprolium",
+   "status": "ok",
+   "steps": [
+    "Amprolium은 티아민(비타민 B1) 유사체예요.",
+    "콕시듐의 티아민 능동 수송을 경쟁적으로 막아요.",
+    "닭 콕시듐증 예방·치료에 써요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "미세소관과 결합해 유사분열 방추사를 파괴하는 항진균제를 고르는 문제예요.",
+   "area": "항진균제",
+   "why": "방추사 파괴 항진균제는 griseofulvin이에요.",
+   "wrong": [
+    "② Amphotericin B는 에르고스테롤에 결합해 막에 구멍을 내요.",
+    "③ Azole은 에르고스테롤 합성(14α-탈메틸효소)을 억제해요.",
+    "④ Terbinafine은 스쿠알렌 에폭시다제를 억제해요."
+   ],
+   "key": [
+    "griseofulvin",
+    "미세소관",
+    "방추사"
+   ],
+   "summary": "방추사 파괴 = griseofulvin",
+   "status": "ok",
+   "steps": [
+    "Griseofulvin은 진균 세포 안에서 미세소관에 결합해요.",
+    "유사분열 방추사를 망가뜨려 분열을 중기에 멈추게 해요.",
+    "피부사상균 치료에 써요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "대표적 Class III(칼륨 통로 차단) 항부정맥제를 고르는 문제예요.",
+   "area": "심혈관약리",
+   "why": "Amiodarone은 대표적 Class III 항부정맥제예요.",
+   "wrong": [
+    "① Verapamil은 Class IV(칼슘 통로 차단제)예요.",
+    "③ Quinidine은 Class IA(Na 통로 차단제)예요.",
+    "④ Atenolol은 Class II(β차단제)예요."
+   ],
+   "key": [
+    "Class III",
+    "amiodarone",
+    "칼륨 통로"
+   ],
+   "summary": "Class III = amiodarone",
+   "status": "ok",
+   "steps": [
+    "Class III는 K+ 통로를 막아 활동전위와 불응기를 늘려요.",
+    "대표 약은 amiodarone, sotalol이에요.",
+    "Verapamil은 IV, quinidine은 IA, atenolol은 II예요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "평균혈압을 가장 크게 올리는 약을 고르는 문제예요.",
+   "area": "자율신경약리",
+   "why": "말초저항을 가장 크게 높이는 norepinephrine이 평균혈압을 가장 많이 올려요.",
+   "wrong": [
+    "② Phenoxybenzamine은 α 차단제로 혈압을 낮춰요.",
+    "③ Isoproterenol은 β2 혈관 확장으로 평균혈압이 떨어져요.",
+    "④ Epinephrine은 β2 작용으로 이완기 혈압이 덜 올라 평균혈압 상승이 작아요."
+   ],
+   "key": [
+    "norepinephrine",
+    "α1",
+    "평균혈압"
+   ],
+   "summary": "평균혈압 상승 최대 = norepinephrine",
+   "status": "ok",
+   "steps": [
+    "Norepinephrine은 α1 작용으로 말초혈관을 강하게 수축시켜 수축기·이완기 혈압을 모두 올려요.",
+    "Epinephrine은 β2 혈관 확장이 섞여 이완기 혈압 상승이 작아요.",
+    "Isoproterenol은 평균혈압을 낮추고, phenoxybenzamine은 α차단제라 혈압을 낮춰요."
+   ]
+  }
+ ]
+}
