@@ -1,0 +1,513 @@
+{
+ "exam": "police1",
+ "year": "2019",
+ "subj": "eng",
+ "name": "2019 경찰 순경 1차 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 compromise(위태롭게 하다, 약화시키다)와 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "패배가 결승 진출 '가능성을 떨어뜨린다'는 문맥이므로 compromise는 reduce와 뜻이 통해요.",
+   "wrong": [
+    "① rate는 '평가하다'라는 뜻이에요.",
+    "② fancy는 '원하다, 상상하다'라는 뜻이에요.",
+    "④ squander는 '낭비하다'라는 뜻이에요."
+   ],
+   "key": [
+    "compromise",
+    "reduce",
+    "chances"
+   ],
+   "summary": "compromise their chances = 가능성을 줄이다.",
+   "status": "ok",
+   "steps": [
+    "문장은 '이 단계에서의 패배는 결승 진출 가능성을 ___할 것이다'라는 뜻이에요.",
+    "여기서 compromise는 '손상하다, 약화시키다'라는 의미예요.",
+    "선택지 중 '줄이다'라는 뜻의 reduce가 가장 가까워요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "밑줄 친 work up(식욕을 돋우다)과 뜻이 가장 가까운 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "whet one's appetite는 work up one's appetite와 같은 의미의 관용 표현이에요.",
+   "wrong": [
+    "① accommodate는 '수용하다'예요.",
+    "② annihilate는 '전멸시키다'예요.",
+    "③ gratify는 '만족시키다'로, 식욕을 채우는 쪽이라 반대 방향이에요."
+   ],
+   "key": [
+    "work up",
+    "whet",
+    "appetite"
+   ],
+   "summary": "work up/whet one's appetite = 식욕을 돋우다.",
+   "status": "ok",
+   "steps": [
+    "문장은 '그녀는 식욕을 돋우려고 오래 산책했다'라는 뜻이에요.",
+    "work up one's appetite는 '식욕을 자극하다'예요.",
+    "whet도 '(식욕·흥미를) 돋우다'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "다양한 역을 훌륭히 소화한 배우를 묘사하는 형용사를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "다양한 역할을 훌륭하게 해 왔다는 설명과 어울리는 단어는 versatile이에요.",
+   "wrong": [
+    "② sterile은 '불모의, 살균한'이에요.",
+    "③ futile은 '헛된'이에요.",
+    "④ volatile은 '변덕스러운, 휘발성의'예요."
+   ],
+   "key": [
+    "versatile",
+    "variety",
+    "parts"
+   ],
+   "summary": "다양한 역 = versatile(다재다능한) 배우.",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤 who has played a wide variety of parts가 단서예요.",
+    "여러 역할을 두루 잘하는 사람은 '다재다능한' 사람이에요.",
+    "versatile이 '다재다능한'이라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 문장에 공통으로 들어갈 형용사를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "'충족하기에 불충분한'과 '불충분한 준비' 모두 inadequate로 자연스럽게 연결돼요.",
+   "wrong": [
+    "① ambiguous는 '모호한'이에요.",
+    "② thorough는 '철저한'으로 실패의 원인과 맞지 않아요.",
+    "④ sufficient는 첫 문장은 가능하나 둘째 문장(실패 원인)과 맞지 않아요."
+   ],
+   "key": [
+    "inadequate",
+    "flood victims",
+    "preparation"
+   ],
+   "summary": "두 빈칸 모두 '불충분한'이에요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장: 식량이 이재민의 필요를 충족하기에 ___했다 → 부족했다는 뜻이 자연스러워요.",
+    "둘째 문장: 실패의 원인을 ___한 준비 탓으로 돌린다 → '불충분한' 준비가 자연스러워요.",
+    "두 곳 모두 inadequate(불충분한)가 맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "효율성의 정의와, 기업의 효율화가 고객에게 혜택처럼 광고되지만 실제로는 고객이 더 많은 시간을 쓰게 된다는 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "minimum-benefit-spending 조합이 글의 논리(최소 비용, 혜택으로 광고, 고객의 시간·돈 지출)와 맞아요.",
+   "wrong": [
+    "① most, loss, saving은 정의와 반대예요.",
+    "③ maximum은 효율성의 정의와 맞지 않아요.",
+    "④ loss, saving은 문맥과 반대예요."
+   ],
+   "key": [
+    "efficiency",
+    "benefit",
+    "spending"
+   ],
+   "summary": "효율화는 혜택처럼 광고되지만 고객이 시간·돈을 더 쓰게 돼요.",
+   "status": "ok",
+   "steps": [
+    "㉠ 효율성은 최소 비용으로 원하는 결과를 내는 것이므로 minimum이에요.",
+    "㉡ 고객에게 '혜택'으로 광고된다 → benefit이에요.",
+    "㉢ 고객이 예전에 대신 해 주던 일을 직접 하므로 시간과 돈을 더 '쓰게' 된다 → spending이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 부분 중 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "Each color has ... and affects처럼 단수 주어에 맞춘 동사가 와야 하므로 ㉡이 틀렸어요.",
+   "wrong": [
+    "① ㉠ qualities를 꾸미는 과거분사로 맞아요.",
+    "③ ㉢ some combinations와 대비되는 others로 맞아요.",
+    "④ ㉣ take care not to+동사원형으로 맞아요."
+   ],
+   "key": [
+    "주어-동사 수일치",
+    "each",
+    "affects"
+   ],
+   "summary": "Each color가 주어이므로 affects.",
+   "status": "ok",
+   "steps": [
+    "㉠ associated는 qualities를 수식하는 과거분사로 맞아요.",
+    "㉡ affect는 주어 Each color에 이어지는 동사인데, 단수 주어이므로 affects가 되어야 해요.",
+    "㉢ others(다른 조합들), ㉣ take care not to 부정사 구조는 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 부분 중 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "than과 함께 쓰였으므로 원급 low가 아니라 비교급 lower여야 해서 ㉢이 틀렸어요.",
+   "wrong": [
+    "① ㉠ to stand와 병렬인 (to) estimate로 맞아요.",
+    "② ㉡ 나머지 전부를 뜻하는 the others로 맞아요.",
+    "④ ㉣ 과거분사 formed를 꾸미는 부사로 맞아요."
+   ],
+   "key": [
+    "비교급",
+    "than",
+    "lower"
+   ],
+   "summary": "than이 있으니 lower estimates.",
+   "status": "ok",
+   "steps": [
+    "㉠ asked ... to stand ... and (to) estimate의 병렬로 맞아요.",
+    "㉡ 남은 참가자 전체를 가리키는 the others로 맞아요. ㉣ formed를 수식하는 부사 newly도 맞아요.",
+    "㉢ 뒤에 than those who stood alone이 있으므로 비교급 lower가 되어야 해요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "어법상 옳은 문장을 고르는 문제예요.",
+   "area": "어법",
+   "why": "dispose of가 하나의 타동사구라 수동태로 must be disposed of가 돼요.",
+   "wrong": [
+    "① to meet → to meeting이어야 해요.",
+    "② consists with → consists of여야 해요.",
+    "③ familiar to → familiar with여야 해요."
+   ],
+   "key": [
+    "dispose of",
+    "look forward to",
+    "consist of"
+   ],
+   "summary": "구동사 수동태는 전치사까지 남겨요.",
+   "status": "ok",
+   "steps": [
+    "① look forward to 뒤에는 동명사가 와야 해서 meeting이 맞아요.",
+    "② consist of가 맞고 consist with는 '일치하다'라는 다른 뜻이에요. ③ be familiar with가 맞아요.",
+    "④ dispose of의 수동태 be disposed of는 맞는 표현이에요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "우리말을 영어로 옮긴 것 중 옳은 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "형용사+as+S+V는 though로 바꿀 수 있는 양보 구문이라 ①이 옳아요.",
+   "wrong": [
+    "② 과거 부사구와 현재완료를 함께 쓸 수 없어요(said).",
+    "③ were turned → turned여야 해요.",
+    "④ Being → There being이어야 해요."
+   ],
+   "key": [
+    "양보 구문",
+    "현재완료",
+    "독립분사구문"
+   ],
+   "summary": "Hot as the air was = Though the air was hot.",
+   "status": "ok",
+   "steps": [
+    "① 'Hot as the night air was'는 형용사+as+주어+동사의 양보 구문으로 '뜨거웠지만'을 바르게 옮겼어요.",
+    "② last night(과거 시점)과 현재완료 have said는 함께 쓸 수 없어요.",
+    "③ turn green은 자동사라 수동태가 안 되고, ④ 분사구문의 의미상 주어가 달라 There being이 필요해요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "A에 대한 B의 응답 중 어색한 대화를 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "under the weather는 날씨가 아니라 몸 상태를 뜻하므로, 비가 안 온다는 ④의 응답은 어색해요.",
+   "wrong": [
+    "① 공감 표현으로 자연스러워요.",
+    "② 기억이 날 듯 말 듯하다는 자연스러운 응답이에요.",
+    "③ 평론가 호평을 언급하는 자연스러운 응답이에요."
+   ],
+   "key": [
+    "under the weather",
+    "tip of my tongue",
+    "two of us"
+   ],
+   "summary": "under the weather = 몸이 안 좋다.",
+   "status": "ok",
+   "steps": [
+    "① 피곤하다는 말에 That makes two of us(나도 그래)는 자연스러워요.",
+    "② 이름이 기억나냐는 말에 on the tip of my tongue(혀끝에서 맴돈다)도 자연스러워요. ③ 기대된다는 말에 평이 좋다는 응답도 자연스러워요.",
+    "④ under the weather는 '몸이 좀 안 좋다'는 뜻인데 B는 날씨(비)로 오해해 답하고 있어요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "어둠 속에서 맨가슴으로 첼로를 연주하며 몸이 소리에 영향을 준다고 느낀 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "it was the first time ... I'd felt the instrument against my bare chest이므로 '태어나서 처음 첼로를 연주했다'는 ②가 틀려요.",
+   "wrong": [
+    "① I turned off the lights ... In the darkness와 일치해요.",
+    "③ music scholars always talk about the resonating properties와 일치해요.",
+    "④ alter the sound by the way I sat과 일치해요."
+   ],
+   "key": [
+    "first time",
+    "bare chest",
+    "resonating"
+   ],
+   "summary": "처음인 건 '맨가슴으로 느낀 것'이지 연주가 아니에요.",
+   "status": "ok",
+   "steps": [
+    "불을 끄고 어둠 속에서 연주했다(①과 일치).",
+    "'처음'이었던 것은 첼로를 맨가슴에 대고 느낀 것이지, 첼로 연주 자체가 처음이 아니에요(②와 불일치).",
+    "음악학자들은 악기의 공명 특성을 말하고(③), 화자는 앉는 방식과 근육 긴장으로 소리를 바꿀 수 있다고 느꼈어요(④)."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "곰팡이가 많은 지역의 고추에 항균물질 캡사이신이 더 많았다는 연구로부터 추론할 수 있는 것을 고르는 문제예요.",
+   "area": "추론",
+   "why": "환경 속 미생물(곰팡이)에 따라 캡사이신 함량이 달라졌으므로, 과일의 화학 성분이 미생물의 영향을 받을 수 있다는 ③이 추론돼요.",
+   "wrong": [
+    "① 새가 '항상' 도움이 된다는 내용은 없어요.",
+    "② 해로운 생물을 끌어들이는 것은 과일이고, 캡사이신은 오히려 곰팡이를 막아요.",
+    "④ 맛에 대한 언급은 없어요."
+   ],
+   "key": [
+    "capsaicin",
+    "antifungal",
+    "adaptive response"
+   ],
+   "summary": "곰팡이 많은 곳 고추에 캡사이신이 많다 → 환경이 화학 성분을 바꿔요.",
+   "status": "ok",
+   "steps": [
+    "과일은 씨를 퍼뜨리는 새뿐 아니라 씨를 망치는 곰팡이 같은 미생물도 끌어들여요.",
+    "곰팡이가 많은 지역의 고추에 항진균제인 캡사이신이 더 많았어요.",
+    "이는 환경 요인이 과일의 화학 성분에 적응적 반응을 일으킨다는 가설을 뒷받침해요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'그것들이 바로 어떤 지원자에게서든 원하는 자질이다'라는 문장이 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "자질 나열이 끝나고 화제가 바뀌는 ③에 넣어야 those qualities가 앞 내용을 자연스럽게 받아요.",
+   "wrong": [
+    "① 아직 자질이 나열되지 않았어요.",
+    "② 자질 나열이 시작되기 전이에요.",
+    "④ 이미 글쓰기의 사회적 부활로 화제가 바뀐 뒤예요."
+   ],
+   "key": [
+    "those qualities",
+    "clear thinking",
+    "candidate"
+   ],
+   "summary": "자질 나열이 끝나는 ③ 자리.",
+   "status": "ok",
+   "steps": [
+    "보기의 those qualities는 앞에 나열된 자질들을 가리켜야 해요.",
+    "③ 앞에는 소통할 줄 알고, 쉽게 이해시키고, 남의 입장이 되어 보고, 무엇을 뺄지 안다는 자질이 나열돼요.",
+    "③ 뒤는 '글쓰기가 다시 주목받고 있다'는 새로운 화제로 넘어가요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "정도 차이만 있는 연속체에 선을 긋는 문제에 대한 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "기준이 다소 자의적이어도 일단 그어진 구분선은 효력이 있고 지켜야 한다는 것이 글의 요지예요.",
+   "wrong": [
+    "② 자의적 구분을 배격하라는 것은 글의 주장과 반대예요.",
+    "③ 부유층과 빈곤층의 경계는 연속체라 명확하지 않다고 했어요.",
+    "④ 구분이 필요하다고 했어요."
+   ],
+   "key": [
+    "drawing a line",
+    "continuum",
+    "speed limit"
+   ],
+   "summary": "자의적이라도 그어진 선은 존중해야 해요.",
+   "status": "ok",
+   "steps": [
+    "부자와 빈자처럼 연속된 것도 세금 감면 같은 목적을 위해서는 선을 그어야 해요.",
+    "선을 다른 곳에 그을 수도 있었다는 것이 선을 무시해도 된다는 근거가 되지는 않아요.",
+    "제한속도 30마일 예시처럼, 일단 그어진 선은 존중해야 해요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "물을 마시지 않고도 사는 캥거루쥐의 물 절약 방식을 소개한 글의 제목을 고르는 문제예요.",
+   "area": "제목",
+   "why": "글의 중심은 캥거루쥐가 물 부족에 대처하는 방식이므로 ②가 제목으로 알맞아요.",
+   "wrong": [
+    "① 사막 동물 전반은 도입부일 뿐이에요.",
+    "③ 캥거루쥐는 물을 마시지 않아요.",
+    "④ 환경이 동물에 미치는 영향 일반은 너무 넓어요."
+   ],
+   "key": [
+    "kangaroo rat",
+    "parsimony",
+    "metabolic"
+   ],
+   "summary": "캥거루쥐가 물 없이 버티는 법.",
+   "status": "ok",
+   "steps": [
+    "사막 동물들이 물을 얻는 일반적인 방법이 먼저 소개돼요.",
+    "However 이후 가장 놀라운 적응으로 캥거루쥐가 제시돼요.",
+    "캥거루쥐는 대사로 물을 만들고, 배설물과 호흡으로 아주 적은 양만 잃으며 물을 아껴요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "실패를 겪으며 평정심(equanimity)을 기른다는 글에서 '안장 위의 편안한 기수' 이미지에 이어질 내용을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "평정심의 비유이므로 '좋은 일이든 나쁜 일이든 그녀를 낙마시킬 만큼 놀라게 하지 못한다'는 ①이 알맞아요.",
+   "wrong": [
+    "② 한 번의 실패로 스스로를 실패자로 여기는 것은 평정심과 반대예요.",
+    "③ 기수의 지배적 위치를 바란다는 내용은 글과 무관해요.",
+    "④ 성공이 한꺼번에 드러나는 자리라는 내용은 맥락과 맞지 않아요."
+   ],
+   "key": [
+    "equanimity",
+    "setbacks",
+    "saddle"
+   ],
+   "summary": "평정심 = 좋든 나쁘든 흔들리지 않는 기수.",
+   "status": "ok",
+   "steps": [
+    "20대 전후 실패를 겪으면 좌절에도 크게 무너지지 않고 성공에도 들뜨지 않는 평정심이 생긴다고 해요.",
+    "운동선수 출신은 실패에서 잘 회복하고 손실에 감정적으로 얽매이지 않는다는 예가 이어져요.",
+    "안장 위에서 편안한 기수의 이미지는 좋든 나쁘든 어떤 일에도 떨어지지 않는 모습으로 이어져야 해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "인도 중산층에 관한 글의 빈칸 ㉠, ㉡에 알맞은 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "㉠은 전반적 상황을 요약하는 By and large, ㉡은 앞 내용을 구체적으로 강조하는 In fact가 알맞아요.",
+   "wrong": [
+    "① Therefore/Instead는 인과·대체 관계가 아니에요.",
+    "③ On the contrary는 반대 내용이 아니라 맞지 않아요.",
+    "④ Nonetheless/In contrast도 대조 관계가 아니에요."
+   ],
+   "key": [
+    "By and large",
+    "In fact",
+    "population"
+   ],
+   "summary": "㉠ 대체로, ㉡ 실제로.",
+   "status": "ok",
+   "steps": [
+    "앞 문장: 서구식 중산층 생활을 누리는 건 도시 최상위 부유층뿐이에요.",
+    "㉠ 뒤: 인구는 '대체로' 여전히 농촌·빈곤층이에요 → By and large.",
+    "㉡ 뒤: 실제로 2030년엔 인구가 중국을 넘을 전망이에요 → 앞 내용을 강화하는 In fact."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "부적절한 정밀성(inappropriate precision)에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "Frequently, inappropriate precision is an attempt to mask the unscientific nature of a study와 ④가 일치해요.",
+   "wrong": [
+    "① 수치를 최대한 정밀하게 하라는 것은 글의 주장과 반대예요.",
+    "② 이용자 수가 세제 효과를 뒷받침한다는 내용은 없어요.",
+    "③ 더 엄밀한 조사가 필요하다는 주장은 나오지 않아요."
+   ],
+   "key": [
+    "inappropriate precision",
+    "sample",
+    "unscientific"
+   ],
+   "summary": "과도한 정밀성은 비과학성을 숨기는 수단인 경우가 많아요.",
+   "status": "ok",
+   "steps": [
+    "광고는 근거 없는 정밀한 수치(95.45%)를 제시하는 경우가 있어요.",
+    "표본 조사이므로 '응답자의 95% 이상' 정도로 말해야 하고, 소수점 두 자리는 터무니없어요.",
+    "마지막 문장: 부적절한 정밀성은 연구의 비과학적 성격을 감추려는 시도인 경우가 많아요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "대중의 정치적 판단이 미디어를 통해 왜곡될 수 있다는 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "미디어가 보여주는 왜곡된 시각, 그리고 그 편향을 영구적으로 바로잡을 수는 없다는 흐름이므로 distorted-fix가 맞아요.",
+   "wrong": [
+    "① apocalyptic/implant는 문맥과 맞지 않아요.",
+    "③ balanced는 편향을 경계하라는 흐름과 반대예요.",
+    "④ promote는 편향을 '조장'한다는 뜻이라 맞지 않아요."
+   ],
+   "key": [
+    "wisdom of crowds",
+    "media bias",
+    "distorted"
+   ],
+   "summary": "미디어는 왜곡된 시각을 주고, 편향은 영구히 고칠 수 없어요.",
+   "status": "ok",
+   "steps": [
+    "정치에서는 유리병을 직접 보지 못하고 미디어라는 렌즈를 통해 봐요.",
+    "미디어는 '왜곡된(distorted)' 정치상을 보여 준다는 흐름이에요.",
+    "편향을 영원히 '고칠(fix)' 방법은 없지만 인식은 해야 한다는 결론이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'과학적으로 증명됨'이라는 말은 모순어법이며 과학의 토대는 의심의 문을 열어 두는 것이라는 보기 다음 순서를 정하는 문제예요.",
+   "area": "글의 순서",
+   "why": "의심의 가치 → 확실하지 않은 과학자 → 확실성의 해로움 순서인 ㉢-㉡-㉠이 자연스러워요.",
+   "wrong": [
+    "① ㉠의 결론이 맨 앞에 오면 근거 없이 결론부터 나와요.",
+    "② ㉠이 ㉡보다 앞서면 '확실하지 않은 과학자' 논의 전에 결론이 나와요.",
+    "③ ㉠이 맨 앞이라 어색해요."
+   ],
+   "key": [
+    "scientifically proved",
+    "doubt",
+    "certainty"
+   ],
+   "summary": "의심 → 확실성 없음 → 확실성은 해롭다.",
+   "status": "ok",
+   "steps": [
+    "㉢ 모든 것, 특히 전제를 계속 의심하기 때문에 지식을 개선할 준비가 되어 있다 — 보기의 '의심'을 이어받아요.",
+    "㉡ 그러므로 좋은 과학자는 결코 '확실'하지 않고, 확실성 부족이 결론을 더 믿을 만하게 해요.",
+    "㉠ 그러므로 신뢰성을 중시한다면 확실성은 쓸모없을 뿐 아니라 해롭다 — 최종 결론이에요."
+   ]
+  }
+ ]
+}
