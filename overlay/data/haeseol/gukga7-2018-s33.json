@@ -1,0 +1,504 @@
+{
+ "exam": "gukga7",
+ "year": "2018",
+ "subj": "s33",
+ "name": "2018 국가직 7급 스페인어",
+ "sname": "스페인어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "포르투갈이 스페인의 서쪽에 있다고 말할 때 빈칸에 들어갈 표현을 고르는 문제예요.",
+   "area": "전치사",
+   "why": "Está al oeste de España가 '스페인 서쪽에 있다'라는 정해진 표현이에요.",
+   "wrong": [
+    "② del은 '~의'라는 뜻이라 동사 estar 뒤 위치 표현으로 맞지 않아요.",
+    "③ en el oeste de는 '서부 지역 안에'라는 뜻이라 포르투갈 위치와 맞지 않아요.",
+    "④ hasta el은 '~까지'라는 뜻이에요."
+   ],
+   "key": [
+    "al oeste de",
+    "estar",
+    "방위 표현"
+   ],
+   "summary": "'~의 서쪽에'는 al oeste de예요.",
+   "status": "ok",
+   "steps": [
+    "'~의 서쪽에 있다'는 estar al oeste de ~로 표현해요.",
+    "방위 앞에는 a + el = al을 써요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "세 문장의 빈칸에 들어갈 전치사를 순서대로 고르는 문제예요.",
+   "area": "전치사",
+   "why": "pensar en, ser de(소유), vivir sin이 자연스러워 en-de-sin 조합이 맞아요.",
+   "wrong": [
+    "① es por Ud., vivir con mí는 틀려요(con은 conmigo가 돼야 해요).",
+    "③ piensa con ti는 틀린 표현이에요.",
+    "④ piensa de ti는 '~에 대해 의견을 갖다' 뜻이고 con mí도 틀려요."
+   ],
+   "key": [
+    "pensar en",
+    "ser de",
+    "sin mí"
+   ],
+   "summary": "en - de - sin이에요.",
+   "status": "ok",
+   "steps": [
+    "pensar en ~: '~을 생각하다'라서 piensa en ti예요.",
+    "소유는 ser de ~: Este coche es de Ud.(이 차는 당신 것이에요)예요.",
+    "vivir sin ~: '~ 없이 살다'라서 No puedes vivir sin mí예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "엔진이 소리를 많이 내서 정비사에게 가져가라는 문장에 맞는 단어와 동사 형태를 고르는 문제예요.",
+   "area": "어휘·접속법",
+   "why": "hacer mucho ruido와 pedir que + 접속법(explique)이 맞아요.",
+   "wrong": [
+    "① viento(바람)는 어울리지 않고 explica는 직설법이라 틀려요.",
+    "③ gas는 의미가 어색하고 explica는 직설법이에요.",
+    "④ sudor(땀)는 엔진과 어울리지 않아요."
+   ],
+   "key": [
+    "hacer ruido",
+    "pedir que",
+    "접속법"
+   ],
+   "summary": "ruido - explique예요.",
+   "status": "ok",
+   "steps": [
+    "엔진이 '많이 내는' 것은 hacer ruido(소음을 내다)예요.",
+    "Pídele que ~처럼 요청 동사 뒤 que절에는 접속법을 써요.",
+    "그래서 explicar의 접속법 현재 explique가 들어가요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'comer en él es barato(거기서 먹는 건 싸다)'와 같은 뜻을 고르는 문제예요.",
+   "area": "의미 파악",
+   "why": "Comer no cuesta mucho dinero(먹는 데 돈이 많이 안 든다)가 같은 의미예요.",
+   "wrong": [
+    "② 음식이 맛있다는 뜻이라 다른 내용이에요.",
+    "③ 음식이 나쁘다는 뜻이에요.",
+    "④ 식당이 깨끗하다는 뜻이에요."
+   ],
+   "key": [
+    "barato",
+    "costar",
+    "의미 파악"
+   ],
+   "summary": "barato = 돈이 많이 들지 않다예요.",
+   "status": "ok",
+   "steps": [
+    "barato는 '싸다'는 뜻이고 뒤에 '단 5유로'라는 말이 있어요.",
+    "즉 이 식당에서 먹는 데 돈이 많이 들지 않는다는 뜻이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "기저귀 광고의 '3x2'가 뜻하는 것을 고르는 문제예요.",
+   "area": "실용문 이해",
+   "why": "3x2는 3개를 2개 가격에 살 수 있다는 판촉 표현이라 ③이 맞아요.",
+   "wrong": [
+    "① 한 팩에 기저귀가 6개라는 뜻이 아니에요.",
+    "② 두 개를 세 개 값에 사는 것은 반대예요.",
+    "④ 세 개를 사면 두 개를 더 준다는 뜻이 아니에요."
+   ],
+   "key": [
+    "3x2",
+    "oferta",
+    "광고 문구"
+   ],
+   "summary": "3x2 = 3개를 2개 값에예요.",
+   "status": "ok",
+   "steps": [
+    "스페인어권 광고에서 '3x2'는 '세 개를 두 개 값에' 판다는 뜻이에요.",
+    "즉 세 개를 사면 하나는 공짜인 셈이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'내가 그 책을 읽었더라면, 그의 질문에 답할 수 있을 텐데'를 스페인어로 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "가정법",
+   "why": "과거에 읽지 않은 사실 때문에 지금 답하지 못하는 상황이므로 hubiera leído + podría가 맞아요.",
+   "wrong": [
+    "① 직설법 현재 조건문이라 '읽으면 답할 수 있을 것이다'예요.",
+    "② 접속법 과거라 현재 사실의 반대(지금 읽는다면)예요.",
+    "④ habría podido는 '답할 수 있었을 텐데'라는 과거 결과라 우리말과 시제가 달라요."
+   ],
+   "key": [
+    "가정법",
+    "hubiera leído",
+    "podría"
+   ],
+   "summary": "과거 조건 + 현재 결과는 hubiera + 과거분사, 주절 가능법이에요.",
+   "status": "ok",
+   "steps": [
+    "조건절은 과거 사실의 반대(읽었더라면)라서 접속법 과대과거 hubiera leído를 써요.",
+    "주절은 '지금 답할 수 있을 텐데'라는 현재 결과라서 가능법 podría를 써요.",
+    "이런 혼합 가정문이 Si yo hubiera leído ese libro, podría contestar…예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "스페인과 달리 미국에서는 고맙다는 말을 많이 한다는 흐름에 맞는 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "스페인과 미국을 대조하는 문맥이라 en cambio(반면에)가 들어가요.",
+   "wrong": [
+    "② por eso는 '그래서'라는 인과 표현이에요.",
+    "③ aunque는 '비록 ~일지라도'라는 양보 접속사예요.",
+    "④ por lo tanto는 '따라서'라는 결과 표현이에요."
+   ],
+   "key": [
+    "en cambio",
+    "대조",
+    "연결어"
+   ],
+   "summary": "대조는 en cambio예요.",
+   "status": "ok",
+   "steps": [
+    "앞 문장은 스페인 사람은 감사 표현을 덜 한다고 해요.",
+    "뒤 문장은 미국에서는 '전화 주셔서 감사해요'로 통화를 끝내는 게 보통이라고 해요.",
+    "두 나라를 대조하므로 '반면에'라는 en cambio가 맞아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "학생들이 떠드는데 선생님이 '못 본 척했다'는 관용 표현을 완성하는 문제예요.",
+   "area": "관용 표현",
+   "why": "hacer la vista gorda가 '눈감아 주다'라는 관용구라 gorda가 들어가요.",
+   "wrong": [
+    "① empanada는 음식 이름이라 맞지 않아요.",
+    "② vista baja는 '시선을 내리깐'이라는 뜻이에요.",
+    "③ corta de vista는 '근시'라는 뜻이라 다른 표현이에요."
+   ],
+   "key": [
+    "hacer la vista gorda",
+    "관용구",
+    "vista"
+   ],
+   "summary": "못 본 척하다 = hacer la vista gorda예요.",
+   "status": "ok",
+   "steps": [
+    "hacer la vista gorda는 '못 본 척하다, 눈감아 주다'라는 관용 표현이에요.",
+    "학생들이 떠들었지만 선생님이 모른 척했다는 대화 흐름과 맞아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "스페인의 카드 사용이 현금 사용을 앞지른 내용의 글에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "글은 지출 추적성과 익명성 논란을 말할 뿐, 금융 시스템 진보로 가능했다는 내용은 없어요.",
+   "wrong": [
+    "① genera gran controversia por sus beneficios y sus inconvenientes에 나와요.",
+    "③ Por primera vez en la historia에 나와요.",
+    "④ avanza más en países como Suecia o Dinamarca에 나와요."
+   ],
+   "key": [
+    "dinero en metálico",
+    "tarjetas",
+    "controversia"
+   ],
+   "summary": "금융 시스템 진보 이야기는 글에 없어요.",
+   "status": "ok",
+   "steps": [
+    "'역사상 처음으로' 카드 사용이 현금보다 많았다고 해요(③).",
+    "현금 감소는 스웨덴·덴마크 같은 나라에서 더 빨리 진행되고(④), 장단점으로 논란이 크다고 해요(①).",
+    "하지만 카드 사용 증가가 금융 시스템의 진보 덕분이라는 말은 없어요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "OECD 국가의 학력별 남녀 취업률 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "학력이 낮을수록 남녀 격차가 커진다고 했으므로, 학력이 높을수록 차이가 커진다는 ②가 반대예요.",
+   "wrong": [
+    "① 고학력자는 고용률이 높고 실업률이 낮다고 했어요.",
+    "③ 고졸 남성 80%가 대졸 여성 79%보다 높아요.",
+    "④ 각 학력 수준에서 남성 취업률이 여성보다 높아요."
+   ],
+   "key": [
+    "brecha de género",
+    "tasa de ocupación",
+    "educación superior"
+   ],
+   "summary": "학력이 낮을수록 남녀 격차가 커져요.",
+   "status": "ok",
+   "steps": [
+    "대졸: 남성 88%, 여성 79%로 차이 9%p예요.",
+    "고졸: 남성 80%, 여성 66%로 차이 14%p예요.",
+    "고졸 미만: 남성 65%, 여성 45%로 차이 20%p예요. 글에서도 학력이 낮아질수록 격차가 커진다고 해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "식당 예약 대화에서 예약자 이름을 묻는 말을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "a 다음에 이름이 오는 대답과 맞으려면 ¿A nombre de quién?(누구 이름으로요?)이 맞아요.",
+   "wrong": [
+    "① '무엇을 도와드릴까요?'라 대답과 맞지 않아요.",
+    "② '누구시죠(전화)?'라 예약 상황에 맞지 않아요.",
+    "④ '누구와 함께 오세요?'에는 'Con ~'으로 답해야 해요."
+   ],
+   "key": [
+    "a nombre de",
+    "reservar",
+    "예약"
+   ],
+   "summary": "예약자 이름은 ¿A nombre de quién?으로 물어요.",
+   "status": "ok",
+   "steps": [
+    "빈칸 뒤 대답이 'A Felipe González'예요.",
+    "'누구 이름으로 할까요?'라는 질문이 ¿A nombre de quién?이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "전화를 잘못 건 상대에게 할 말을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "Se ha equivocado(번호를 잘못 거셨어요)에 Perdón으로 답하는 흐름이 자연스러워요.",
+   "wrong": [
+    "② Ahora se pone(지금 바꿔 드릴게요)라면 사과할 이유가 없어요.",
+    "③ '누구세요?'에 Perdón으로 답하지 않아요.",
+    "④ '메시지 남기시겠어요?'에도 Perdón은 어색해요."
+   ],
+   "key": [
+    "equivocarse",
+    "전화 표현",
+    "Perdón"
+   ],
+   "summary": "잘못 건 전화엔 Se ha equivocado예요.",
+   "status": "ok",
+   "steps": [
+    "Miguel이 Rodríguez 씨를 찾자 Juan이 대답하고, Miguel이 'Perdón(죄송해요)'이라고 해요.",
+    "사과하는 흐름이므로 Juan은 '잘못 거셨어요'라고 했을 거예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'열대 과일을 친구에게 보냈니?'에 대한 대답에서 대명사 순서를 고르는 문제예요.",
+   "area": "대명사",
+   "why": "Sí, ya se las envié가 맞는 형태예요.",
+   "wrong": [
+    "② 순서가 거꾸로라 틀려요.",
+    "③ le las는 se로 바꾸지 않아 틀려요.",
+    "④ las le는 순서와 형태가 모두 틀려요."
+   ],
+   "key": [
+    "간접목적대명사",
+    "se las",
+    "대명사 순서"
+   ],
+   "summary": "le + las → se las예요.",
+   "status": "ok",
+   "steps": [
+    "간접목적어 le(친구에게)와 직접목적어 las(과일들)가 함께 오면 간접목적어가 앞에 와요.",
+    "le/les 뒤에 lo/la/los/las가 오면 le가 se로 바뀌어 se las가 돼요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "환경 문제 글에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "과학기술과 환경 파괴의 관계는 글에 나오지 않아요.",
+   "wrong": [
+    "① calentamiento, deforestación 등 환경 파괴가 나와요.",
+    "② 1992년 Río de Janeiro 회의가 나와요.",
+    "③ los gobiernos aumentan la protección…로 대책이 나와요."
+   ],
+   "key": [
+    "medio ambiente",
+    "Río de Janeiro",
+    "calentamiento"
+   ],
+   "summary": "과학기술 이야기는 없어요.",
+   "status": "ok",
+   "steps": [
+    "지구 온난화, 산림 파괴, 산성비, 오존층 구멍 등 환경 파괴가 나와요(①).",
+    "1992년 리우데자네이루 환경 회의가 나와요(②).",
+    "정부들이 자연 보호 구역을 늘리고 서식지 파괴를 막는다고 해요(③)."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "a ciencia cierta와 의미가 같은 표현을 고르는 문제예요.",
+   "area": "관용 표현",
+   "why": "a ciencia cierta = con toda seguridad(완전히 확실하게)예요.",
+   "wrong": [
+    "① con razón은 '당연히, 이유가 있게'라는 뜻이에요.",
+    "② por ahora는 '지금으로서는'이에요.",
+    "④ técnicamente는 '기술적으로'예요."
+   ],
+   "key": [
+    "a ciencia cierta",
+    "con seguridad",
+    "관용구"
+   ],
+   "summary": "a ciencia cierta = 확실히예요.",
+   "status": "ok",
+   "steps": [
+    "a ciencia cierta는 '확실하게, 분명히'라는 뜻이에요.",
+    "'그녀가 언제 어떻게 왔는지 확실히는 모른다'는 문장이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "기차를 놓쳐 도착했을 때 수업이 '이미 시작돼 있었다'는 시제를 고르는 문제예요.",
+   "area": "시제",
+   "why": "과거 시점 이전에 이미 일어난 일은 직설법 과거완료 había empezado로 나타내요.",
+   "wrong": [
+    "① empezaba는 진행 중인 배경을 나타내 '이미'와 어울리지 않아요.",
+    "② empieza는 현재형이라 시제가 맞지 않아요.",
+    "④ empezara는 접속법이라 이 문장에 쓰지 않아요."
+   ],
+   "key": [
+    "과거완료",
+    "había empezado",
+    "ya"
+   ],
+   "summary": "과거 이전의 일은 과거완료예요.",
+   "status": "ok",
+   "steps": [
+    "llegué(도착했다)라는 과거 시점보다 앞서 끝난 일이므로 과거완료를 써요.",
+    "cuando ya ~ 구조에 había empezado가 들어가요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "팜플로나 소몰이(encierro) 글로 알 수 없는 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "시청 공무원의 행정 서비스는 글에 나오지 않아요. 글의 policías municipales는 경찰이에요.",
+   "wrong": [
+    "① policías municipales…cordones de seguridad로 나와요.",
+    "② no levantarse…cubrirse la cabeza로 나와요.",
+    "③ servicios de atención sanitaria…de forma gratuita로 나와요."
+   ],
+   "key": [
+    "encierro",
+    "policías municipales",
+    "atención sanitaria"
+   ],
+   "summary": "시청 행정 서비스는 글에 없어요.",
+   "status": "ok",
+   "steps": [
+    "시 경찰이 경로에 안전선을 만들어 혼잡을 막는다고 해요(①).",
+    "넘어지면 일어나지 말고 머리를 감싸라는 안전 수칙이 나와요(②).",
+    "의료 서비스가 다친 사람에게 무료로 제공된다고 해요(③)."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "미국 히스패닉 인구 글에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "독해-내용 불일치",
+   "why": "이익단체를 만들어 정치에 영향을 준다는 내용은 없고, 투표자 수가 많다는 이야기만 있어요.",
+   "wrong": [
+    "① el grupo minoritario más grande del país라고 나와요.",
+    "③ Aportan sus costumbres y tradiciones…로 나와요.",
+    "④ el arte…los deportes 등 여러 분야가 나와요."
+   ],
+   "key": [
+    "población hispana",
+    "patrones electorales",
+    "minoritario"
+   ],
+   "summary": "이익단체 이야기는 글에 없어요.",
+   "status": "ok",
+   "steps": [
+    "히스패닉이 미국 최대 소수 집단이라고 해요(①).",
+    "관습과 전통이 미국 사회를 바꾼다고 해요(③).",
+    "예술·언론·정치·스포츠 등 여러 분야에 있다고 해요(④).",
+    "선거 양상 변화는 투표하는 히스패닉이 많아서라고 할 뿐, 이익단체 이야기는 없어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'유럽에서 육류가 가장 많이 소비되는 나라는 어디인가요?'를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "작문·비교급",
+   "why": "¿Cuál es el país donde más carne se consume de Europa?가 의문사와 최상급 표현 모두 맞아요.",
+   "wrong": [
+    "① Qué es el país와 la más carne가 틀려요.",
+    "② Qué es el país가 틀려요.",
+    "③ la más carne가 틀려요."
+   ],
+   "key": [
+    "Cuál",
+    "최상급",
+    "se pasivo"
+   ],
+   "summary": "¿Cuál es…donde más carne se consume…?예요.",
+   "status": "ok",
+   "steps": [
+    "여럿 중 '어느 것'을 물을 때 ser 앞에는 Qué가 아니라 Cuál을 써요.",
+    "'가장 많이 소비되는'은 donde más carne se consume처럼 más를 써요. 명사 앞 la más는 틀려요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "앞 절 전체를 받아 '그래서 ~이 된다'고 잇는 말을 고르는 문제예요.",
+   "area": "관계사",
+   "why": "세계화가 문화를 동질화하고, 그 때문에 다양성에 위협이 된다는 뜻이라 por lo que가 들어가요.",
+   "wrong": [
+    "① que는 콤마 뒤에서 앞 절 전체를 받지 못해요(lo que가 필요해요).",
+    "② quien은 사람을 받는 관계사예요.",
+    "③ las cuales는 여성 복수 명사를 받아야 하는데 culturas가 주어라면 동사가 constituyen이 돼야 해요."
+   ],
+   "key": [
+    "por lo que",
+    "관계사",
+    "globalización"
+   ],
+   "summary": "앞 절 전체 + 결과는 por lo que예요.",
+   "status": "ok",
+   "steps": [
+    "빈칸은 '세계화가 문화를 동질화하는 경향'이라는 앞 절 전체를 받아요.",
+    "앞 내용 전체를 받으며 결과를 나타내는 por lo que(그래서, 그 때문에)가 맞아요.",
+    "que, quien, las cuales는 특정 명사를 받는 관계사라 절 전체를 받기 어려워요."
+   ]
+  }
+ ]
+}

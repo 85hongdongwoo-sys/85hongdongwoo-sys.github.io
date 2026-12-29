@@ -1,0 +1,513 @@
+{
+ "exam": "gukga7",
+ "year": "2018",
+ "subj": "s28",
+ "name": "2018 국가직 7급 불어",
+ "sname": "불어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 s의 발음이 나머지와 다른 단어를 고르는 문제예요.",
+   "area": "발음",
+   "why": "모음 사이의 s는 [z]로 소리 나므로 fraise만 [z]이고 나머지는 [s]예요.",
+   "wrong": [
+    "① mars는 [s]예요.",
+    "② ouest는 [s]예요.",
+    "④ observation은 [s]예요."
+   ],
+   "key": [
+    "s 발음",
+    "모음 사이",
+    "[z]"
+   ],
+   "summary": "모음 사이 s는 [z]예요.",
+   "status": "ok",
+   "steps": [
+    "mars, ouest의 끝 s는 [s]로 발음해요.",
+    "observation의 s는 [s]로 발음해요(b도 [p]로 무성음화).",
+    "fraise의 s는 모음 사이에 있어 [z]로 발음해요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "어려운 경기에서 이긴 비결을 말하는 대화의 빈칸 어휘를 고르는 문제예요.",
+   "area": "어휘-관용표현",
+   "why": "garder la tête froide(침착함을 유지하다)가 문맥에 맞아요.",
+   "wrong": [
+    "① main(손)은 이 표현에 맞지 않아요.",
+    "③ jambe(다리)는 의미가 통하지 않아요.",
+    "④ bouche(입)는 의미가 통하지 않아요."
+   ],
+   "key": [
+    "tête froide",
+    "관용표현",
+    "침착"
+   ],
+   "summary": "garder la tête froide = 냉정을 유지하다예요.",
+   "status": "ok",
+   "steps": [
+    "B는 중요한 순간에 무엇을 '차갑게' 유지했다고 말해요.",
+    "garder la tête froide는 '냉정을 유지하다'라는 관용표현이에요.",
+    "따라서 tête가 들어가요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "기온 표현과 '100cm는 1m이다'에 공통으로 들어갈 동사를 고르는 문제예요.",
+   "area": "동사 용법",
+   "why": "faire는 기온 표현과 '~이 되다(합계)'의 뜻을 모두 가져요.",
+   "wrong": [
+    "① avoir는 기온 표현에 쓰지 않아요.",
+    "③ mettre는 두 문장 모두 맞지 않아요.",
+    "④ prendre는 두 문장 모두 맞지 않아요."
+   ],
+   "key": [
+    "faire",
+    "비인칭",
+    "기온"
+   ],
+   "summary": "Il fait 35 degrés / font un mètre예요.",
+   "status": "ok",
+   "steps": [
+    "날씨·기온은 비인칭 Il fait ~ degrés로 말해요.",
+    "합계·같음은 faire로 표현해요: Cent centimètres font un mètre.",
+    "공통 원형은 faire예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'이 도구는 무엇에 쓰이나?'의 빈칸 전치사를 고르는 문제예요.",
+   "area": "전치사",
+   "why": "servir à 구문이므로 의문사 quoi 앞에 à가 와요.",
+   "wrong": [
+    "② En은 servir와 결합하지 않아요.",
+    "③ Sur는 맞지 않아요.",
+    "④ Pour는 이 구문에 쓰지 않아요."
+   ],
+   "key": [
+    "servir à",
+    "À quoi",
+    "전치사"
+   ],
+   "summary": "À quoi sert … ? = 무엇에 쓰이나요?",
+   "status": "ok",
+   "steps": [
+    "servir à + 명사/동사는 '~에 쓰이다'예요.",
+    "의문문에서는 À quoi sert ~ ?가 돼요.",
+    "따라서 À가 맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대명동사 복합과거의 과거분사 일치가 틀린 것을 고르는 문제예요.",
+   "area": "문법-대명동사",
+   "why": "Ils ne se sont pas parlé가 맞으므로 parlés로 일치시킨 ①이 틀렸어요.",
+   "wrong": [
+    "② 직접목적어 la jambe가 뒤에 있어 cassé가 맞아요.",
+    "③ se coucher는 se가 직접목적어라 couchés가 맞아요.",
+    "④ se rencontrer는 se가 직접목적어라 rencontrées가 맞아요."
+   ],
+   "key": [
+    "과거분사 일치",
+    "간접목적어",
+    "대명동사"
+   ],
+   "summary": "se가 간접목적어면 과거분사는 일치하지 않아요.",
+   "status": "ok",
+   "steps": [
+    "대명동사는 재귀대명사가 직접목적어일 때만 과거분사가 일치해요.",
+    "parler à qn에서 se는 간접목적어라 일치하지 않아 parlé가 맞아요.",
+    "s'est cassé la jambe는 직접목적어가 la jambe라 일치하지 않아 맞아요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'5분 전에 전화했다'의 알맞은 시제를 고르는 문제예요.",
+   "area": "문법-시제",
+   "why": "특정 과거 시점의 완료된 동작이므로 복합과거 ai téléphoné가 맞아요.",
+   "wrong": [
+    "① 현재형은 과거 시점과 맞지 않아요.",
+    "② 반과거는 완료된 일회성 동작에 맞지 않아요.",
+    "④ 대과거는 기준 과거보다 앞선 일이라 맞지 않아요."
+   ],
+   "key": [
+    "복합과거",
+    "il y a",
+    "시제"
+   ],
+   "summary": "il y a + 기간 → 복합과거예요.",
+   "status": "ok",
+   "steps": [
+    "il y a 5 minutes는 과거의 한 시점을 나타내요.",
+    "완료된 과거 행위는 복합과거로 써요.",
+    "따라서 ai téléphoné예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "대명사 y, le, les, en의 쓰임이 틀린 것을 고르는 문제예요.",
+   "area": "문법-대명사",
+   "why": "수량이 있는 목적어는 en으로 받아야 하므로 les를 쓴 ③이 틀렸어요.",
+   "wrong": [
+    "① 장소 à + 명사 → y로 맞아요.",
+    "② 속사형용사 → 중성 le로 맞아요.",
+    "④ de Bordeaux → en으로 맞아요."
+   ],
+   "key": [
+    "en",
+    "y",
+    "중성 le"
+   ],
+   "summary": "des + 명사(수량) → en이에요.",
+   "status": "ok",
+   "steps": [
+    "à l'école는 장소라 y로 받아요.",
+    "malades 같은 속사는 중성 le로 받아요.",
+    "수량 표현(trois)이 붙은 부정관사 명사(des sœurs)는 en으로 받아야 해요: j'en ai trois."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "관계대명사 쓰임이 옳은 것을 고르는 문제예요.",
+   "area": "문법-관계대명사",
+   "why": "'그 소설의 작가'라는 de 관계이므로 dont이 옳아요.",
+   "wrong": [
+    "① sortir de 장소라 d'où가 맞아요.",
+    "② mourir de라 dont이 맞아요.",
+    "③ canapé는 남성이라 duquel이 맞아요."
+   ],
+   "key": [
+    "dont",
+    "duquel",
+    "d'où"
+   ],
+   "summary": "de + 명사 관계는 dont이에요.",
+   "status": "ok",
+   "steps": [
+    "sortir de 장소 → d'où를 써야 해요.",
+    "mourir de → dont, près de + 남성명사 canapé → duquel이에요.",
+    "l'auteur de ce roman → dont l'auteur가 맞아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "Il이 비인칭으로 쓰이지 않은 문장을 고르는 문제예요.",
+   "area": "문법-비인칭",
+   "why": "형용사 + à + 부정법은 주어가 실제 대상인 인칭 구문이에요. 그래서 ①이 비인칭이 아니에요.",
+   "wrong": [
+    "② 비인칭 Il est temps de~예요.",
+    "③ 비인칭 Il reste~예요.",
+    "④ 비인칭 Il est arrivé~예요."
+   ],
+   "key": [
+    "비인칭 il",
+    "difficile à",
+    "difficile de"
+   ],
+   "summary": "difficile à + inf. → 인칭 주어예요.",
+   "status": "ok",
+   "steps": [
+    "Il est grand temps de~, Il nous reste~, Il est arrivé un accident~는 모두 비인칭 구문이에요.",
+    "Il est difficile à comprendre는 '그것(그)은 이해하기 어렵다'로 il이 구체적 대상을 가리켜요.",
+    "비인칭이면 Il est difficile de comprendre 꼴이 돼요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "만우절 poisson d'avril에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "아이들은 종이 물고기를 친구 등에 붙이지, 그리지 않아요. 그래서 ④가 일치하지 않아요.",
+   "wrong": [
+    "① 4월 1일 장난으로 일치해요.",
+    "② 어른·아이 모두 한다고 했어요.",
+    "③ La presse aussi fait…와 일치해요."
+   ],
+   "key": [
+    "poisson d'avril",
+    "accrocher",
+    "만우절"
+   ],
+   "summary": "종이 물고기를 등에 붙여요.",
+   "status": "ok",
+   "steps": [
+    "4월 1일에 poisson d'avril이라는 장난을 해요.",
+    "어른과 아이 모두 하고, 언론도 전통적으로 해요.",
+    "아이들은 종이 물고기를 친구 등에 '붙여요(accrochent)'."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "형용사의 부사형이 틀린 것을 고르는 문제예요.",
+   "area": "어휘-부사",
+   "why": "gentil의 부사형은 gentiment이므로 ②가 틀렸어요.",
+   "wrong": [
+    "① vraiment은 맞아요.",
+    "③ récemment은 맞아요(-ent → -emment).",
+    "④ profondément은 맞아요."
+   ],
+   "key": [
+    "부사 형성",
+    "gentiment",
+    "-ment"
+   ],
+   "summary": "gentil → gentiment이에요.",
+   "status": "ok",
+   "steps": [
+    "vrai → vraiment, récent → récemment, profond → profondément이에요.",
+    "gentil의 부사는 불규칙형 gentiment이에요.",
+    "gentillement은 틀린 형태예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "하마에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "하마는 코끼리 다음으로 무겁다고 했으므로 '코끼리보다 무겁다'는 ①이 일치하지 않아요.",
+   "wrong": [
+    "② C'est la nuit qu'il cherche sa nourriture와 일치해요.",
+    "③ d'herbes와 일치해요.",
+    "④ recherche l'ombre와 일치해요."
+   ],
+   "key": [
+    "hippopotame",
+    "après l'éléphant",
+    "내용 일치"
+   ],
+   "summary": "하마는 코끼리 '다음'으로 무거워요.",
+   "status": "ok",
+   "steps": [
+    "글은 하마가 코끼리 다음으로 무거운 육상동물이라고 해요.",
+    "밤에 먹이를 찾고 주로 풀을 먹어요.",
+    "물에서 멀어지면 피부 때문에 그늘을 찾아요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "식당 예약 대화를 순서대로 배열하는 문제예요.",
+   "area": "대화 순서",
+   "why": "요청-제안-선호-정보 질문-답의 흐름으로 ㄷ-ㅁ-ㄱ-ㄹ-ㄴ이에요.",
+   "wrong": [
+    "② ㄴ이 ㄹ보다 먼저 올 수 없어요.",
+    "③ 예약 요청(ㄷ) 전에 이름을 묻지 않아요.",
+    "④ 순서가 맞지 않아요."
+   ],
+   "key": [
+    "réserver",
+    "en terrasse",
+    "대화 순서"
+   ],
+   "summary": "ㄷ-ㅁ-ㄱ-ㄹ-ㄴ이에요.",
+   "status": "ok",
+   "steps": [
+    "손님이 먼저 4인석 예약을 요청해요(ㄷ).",
+    "직원이 테라스 자리를 제안하고(ㅁ) 손님이 실내를 원한다고 해요(ㄱ).",
+    "직원이 이름과 시간을 묻고(ㄹ) 손님이 이름과 20시 30분을 말해요(ㄴ)."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "니콜라가 꽃병을 깬 이야기와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "아빠는 아직 오지 않아 사실을 모르므로 '이미 알고 있다'는 ②가 일치하지 않아요.",
+   "wrong": [
+    "① 아빠가 아끼던 꽃병을 깼어요.",
+    "③ tu lui avoueras와 일치해요.",
+    "④ il te punira와 일치해요."
+   ],
+   "key": [
+    "avouer",
+    "punir",
+    "내용 일치"
+   ],
+   "summary": "아빠는 아직 몰라요.",
+   "status": "ok",
+   "steps": [
+    "니콜라는 집에서 공놀이하다 아빠가 아끼는 분홍 꽃병을 깼어요.",
+    "엄마는 아빠가 오면 털어놓으라고, 그러면 벌을 받을 거라고 해요.",
+    "Quand il viendra…로 보아 아빠는 아직 모르는 상태예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "과일가게 대화와 일치하는 것을 고르는 문제예요.",
+   "area": "독해-대화 이해",
+   "why": "손님이 사는 양은 사과 2kg과 토마토 1kg으로 모두 3kg이에요.",
+   "wrong": [
+    "① 토마토는 kg당 4유로예요.",
+    "③ 사과는 개당 1유로로 낱개로도 팔아요.",
+    "④ 사과 값은 2kg×3유로 = 6유로예요."
+   ],
+   "key": [
+    "le kilo",
+    "la pièce",
+    "가격"
+   ],
+   "summary": "사과 2kg+토마토 1kg = 3kg이에요.",
+   "status": "ok",
+   "steps": [
+    "사과는 개당 1유로, kg당 3유로이고 손님은 2kg을 사요.",
+    "토마토는 kg당 4유로이고 1kg을 사요.",
+    "사과 2kg + 토마토 1kg = 총 3kg이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'오늘은 2018년 6월 21일 목요일입니다'를 프랑스어로 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "작문-날짜",
+   "why": "vingt et un과 불변인 mille을 모두 맞게 쓴 ③이 옳아요.",
+   "wrong": [
+    "① vingt un에 et가 빠졌어요.",
+    "② et가 빠지고 milles로 틀렸어요.",
+    "④ milles는 틀렸어요."
+   ],
+   "key": [
+    "vingt et un",
+    "mille 불변",
+    "날짜"
+   ],
+   "summary": "21 = vingt et un, 2018 = deux mille dix-huit예요.",
+   "status": "ok",
+   "steps": [
+    "21은 vingt et un으로 et가 들어가요.",
+    "연도의 mille는 복수에도 s를 붙이지 않아요.",
+    "따라서 vingt et un juin deux mille dix-huit예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "미슐랭 가이드 조사관에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "식사 후 신분을 밝힐 수 있다고 했으므로 '심사가 끝날 때까지 밝혀선 안 된다'는 ③이 일치하지 않아요.",
+   "wrong": [
+    "① L'inscription est gratuite와 일치해요.",
+    "② anonymement와 일치해요.",
+    "④ discutées ensemble autour de l'inspecteur en chef와 일치해요."
+   ],
+   "key": [
+    "anonymement",
+    "révéler leur identité",
+    "gratuite"
+   ],
+   "summary": "식사 후에는 신분을 밝힐 수 있어요.",
+   "status": "ok",
+   "steps": [
+    "조사관은 익명으로 식당을 평가하고 식비를 직접 내요.",
+    "그 뒤(après quoi) 추가 정보를 얻으려 신분을 밝힐 수 있어요.",
+    "가이드 등재는 무료이고, 결정은 수석 조사관을 중심으로 함께 토론해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "사냥꾼 이야기와 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "총소리로 새가 모두 달아났으니 한 마리도 잡지 못했어요. 그래서 ②가 일치해요.",
+   "wrong": [
+    "① tout joyeux와 반대예요.",
+    "③ 소리가 아니라 총을 쏴서 쫓았어요.",
+    "④ 개 없이도 사냥할 줄 알았어요."
+   ],
+   "key": [
+    "faire fuir",
+    "coup de fusil",
+    "tout joyeux"
+   ],
+   "summary": "새를 모두 날려 보내 하나도 못 잡았어요.",
+   "status": "ok",
+   "steps": [
+    "사냥꾼은 개 없이도 사냥할 줄 알았어요(sachant chasser sans son chien).",
+    "총을 쏴 새들을 모두 날려 보냈어요.",
+    "날아가는 모습이 멋져 기뻐하며 돌아갔어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "크리스마스 장작(bûche de Noël) 풍습에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "Les cendres … protégeaient la maison des pouvoirs maléfiques du diable과 ④가 일치해요.",
+   "wrong": [
+    "① 불씨는 지난해 장작의 것이고 가장이 구한 게 아니에요.",
+    "② 장작은 전날 구해 오고 불은 크리스마스 저녁에 피워요.",
+    "③ 어머니가 맡는 건 일부 가정의 경우예요."
+   ],
+   "key": [
+    "bûche",
+    "cendres",
+    "maléfiques"
+   ],
+   "summary": "재가 악마의 힘에서 집을 지켜 줘요.",
+   "status": "ok",
+   "steps": [
+    "장작은 전날 구해 오고 크리스마스 저녁에 가장이 화덕에 놓아요.",
+    "불은 지난해 장작의 불씨로 젊은 딸들이 붙이거나, 다른 집에선 어머니가 붙였어요.",
+    "장작의 재가 악마의 해로운 힘으로부터 집을 지켜 준다고 했어요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'너무 피곤해서 영화를 보다가 잠이 들었다'를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "작문-결과 구문",
+   "why": "결과 구문 tellement … que와 긍정 결과가 맞는 ③이 옳아요.",
+   "wrong": [
+    "① trop … pour는 '너무 피곤해서 잠들 수 없었다'라는 뜻이 돼요.",
+    "② assez … mais는 '꽤 피곤했지만'이라 의미가 달라요.",
+    "④ 잠이 들지 않았다는 부정이라 틀려요."
+   ],
+   "key": [
+    "tellement que",
+    "s'endormir",
+    "결과절"
+   ],
+   "summary": "tellement + 형용사 + que = 너무 ~해서 …예요.",
+   "status": "ok",
+   "steps": [
+    "'너무 ~해서 …했다'는 tellement/si + 형용사 + que로 표현해요.",
+    "잠이 들었으므로 긍정 je me suis endormi예요.",
+    "따라서 J'étais tellement fatigué que je me suis endormi pendant le film이에요."
+   ]
+  }
+ ]
+}
