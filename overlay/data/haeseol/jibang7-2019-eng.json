@@ -1,0 +1,517 @@
+{
+ "exam": "jibang7",
+ "year": "2019",
+ "subj": "eng",
+ "name": "2019 지방직 7급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "약의 부작용 가능성을 알고 정기 검진을 받으며 약의 이점에 집중했다는 문장에서 adverse의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "adverse는 '불리한, 해로운'이라는 뜻으로 harmful과 같아요.",
+   "wrong": [
+    "② favorable(호의적인, 유리한)은 반대 의미예요.",
+    "③ addictive(중독성 있는)는 의미가 달라요.",
+    "④ mild(가벼운, 순한)는 의미가 달라요."
+   ],
+   "key": [
+    "adverse",
+    "side effects",
+    "harmful"
+   ],
+   "summary": "adverse = harmful(해로운)이에요.",
+   "status": "ok",
+   "steps": [
+    "adverse reaction은 '부작용, 해로운 반응'이라는 뜻이에요.",
+    "앞의 side effects(부작용)와 이어지므로 부정적인 의미임을 알 수 있어요.",
+    "harmful(해로운)이 가장 가까워요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "캐나다 정부가 제재 위협을 backed down on 해서 미 국무부의 비난을 샀다는 문장의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "back down on은 주장이나 요구를 굽히고 철회한다는 뜻이므로 withdrew와 같아요.",
+   "wrong": [
+    "① devised(고안했다)는 의미가 달라요.",
+    "② unfolded(펼쳤다, 전개했다)는 의미가 달라요.",
+    "④ reinforced(강화했다)는 반대 의미예요."
+   ],
+   "key": [
+    "back down on",
+    "withdraw",
+    "sanctions"
+   ],
+   "summary": "back down on = withdraw(철회하다)예요.",
+   "status": "ok",
+   "steps": [
+    "back down on은 '(주장·위협 등을) 철회하다, 물러서다'라는 뜻이에요.",
+    "제재 위협을 거두어들여 미국의 비난(rebuke)을 받았다는 흐름과 맞아요.",
+    "withdrew(철회했다)가 가장 가까워요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "두 사람의 대화 중 어색한 것을 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "기간을 묻는 질문에 거리로 답했으므로 ④가 어색해요.",
+   "wrong": [
+    "① 도와드릴까요? - 그냥 구경 중이에요로 자연스러워요.",
+    "② 영화 시작 시각을 묻고 4시라고 답해 자연스러워요.",
+    "③ 지갑을 잃어버렸다고 하자 분실물센터에 가자고 해 자연스러워요."
+   ],
+   "key": [
+    "How long",
+    "기간",
+    "거리"
+   ],
+   "summary": "기간을 묻는데 거리로 답한 ④가 어색해요.",
+   "status": "ok",
+   "steps": [
+    "④에서 How long have you been away from home?은 집을 떠나 있은 '기간'을 묻는 질문이에요.",
+    "대답 It's about ten miles는 '거리'를 말하고 있어 질문과 맞지 않아요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "자기 돈을 써야 하지 않냐는 물음에 'Yeah. But ____. 많이 배웠다'고 답하는 빈칸을 채우는 문제예요.",
+   "area": "생활영어",
+   "why": "비용을 인정하면서도 배운 것이 많다는 흐름이므로 I think it's worth it이 들어가야 해요.",
+   "wrong": [
+    "① I'm buried in work(일에 파묻혀 있다)는 흐름과 맞지 않아요.",
+    "③ I'm paying for lunch(점심은 내가 낸다)는 관계없어요.",
+    "④ I'm so absent-minded(정신이 없다)는 관계없어요."
+   ],
+   "key": [
+    "worth it",
+    "봉사활동",
+    "But"
+   ],
+   "summary": "돈이 들어도 그럴 가치가 있다는 뜻이에요.",
+   "status": "ok",
+   "steps": [
+    "A는 봉사활동에 자기 돈이 드는 것을 지적해요.",
+    "B는 Yeah(맞아)라고 인정한 뒤 But으로 반전하고, 경험을 통해 많이 배웠다고 해요.",
+    "돈이 들어도 '그럴 가치가 있다'는 말이 알맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "우리말을 영어로 가장 잘 옮긴 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "①은 '전화해서 늦을 거라고 알렸어야 했다'를 be supposed to로 자연스럽게 옮겼어요.",
+   "wrong": [
+    "② 과거 시점의 동시 동작이므로 has watched가 아니라 watched여야 해요.",
+    "③ so as not to hurt처럼 to부정사를 써야 해요.",
+    "④ there is no way we can get this project done이 맞고, can't를 쓰면 의미가 반대가 돼요."
+   ],
+   "key": [
+    "be supposed to",
+    "so as not to",
+    "there is no way"
+   ],
+   "summary": "①이 시제·구조가 맞는 번역이에요.",
+   "status": "ok",
+   "steps": [
+    "① '~했어야 했다(그런데 안 했다)'는 be supposed to로 옮길 수 있고, 시제와 구조가 맞아요.",
+    "② While I watched(과거)와 has watched(현재완료)가 어울리지 않아요.",
+    "③ so as not hurting은 so as not to hurt가 되어야 해요.",
+    "④ '끝낼 수 없다'인데 there is no way we can't는 '못 끝낼 리 없다'는 반대 뜻이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "대학의 'Bridge Year' 프로그램을 소개하는 글에서 어법상 옳지 않은 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "동사 offers와 수가 맞지 않으므로 ②의 ones는 the one이 되어야 해요.",
+   "wrong": [
+    "① elect to do로 옳아요.",
+    "③ gain traction(지지를 얻다)의 현재완료진행형으로 옳아요.",
+    "④ '합격 허가를 받은' 수동 의미의 과거분사로 옳아요."
+   ],
+   "key": [
+    "수 일치",
+    "대명사 one",
+    "과거분사"
+   ],
+   "summary": "단수 동사 offers에 맞춰 the one이어야 해요.",
+   "status": "ok",
+   "steps": [
+    "① elect to do(~하기로 선택하다)는 맞는 표현이에요.",
+    "② 뒤의 동사가 offers(단수)인데 ones는 복수예요. 단수인 the one이어야 해요.",
+    "③ has been gaining traction은 현재완료진행형으로 맞아요.",
+    "④ Americans admitted to colleges는 수동의 과거분사로 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "어법상 옳은 문장을 고르는 문제예요.",
+   "area": "어법",
+   "why": "부정어 도치 구문이 바르게 쓰인 ①이 옳아요.",
+   "wrong": [
+    "② 조건 부사절에 will을 쓸 수 없어요.",
+    "③ 간접의문문의 어순이 틀렸어요.",
+    "④ 부가의문문은 has it?이 되어야 해요."
+   ],
+   "key": [
+    "부정어 도치",
+    "간접의문문",
+    "부가의문문"
+   ],
+   "summary": "Little did we think는 맞는 도치예요.",
+   "status": "ok",
+   "steps": [
+    "① 부정어 Little이 문장 앞에 나와 did we think로 도치된 맞는 문장이에요.",
+    "② 조건 부사절에서는 미래 대신 현재(완료)를 써서 if you have finished가 되어야 해요.",
+    "③ 간접의문문은 who I should go to and talk to처럼 '주어+동사' 순서예요.",
+    "④ hasn't come의 부가의문문은 has it?이어야 해요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "위험(risk)에 관한 글에서 어법상 옳은 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "수식어를 걷어 내면 주어가 The necessary calculations이므로 복수 동사 are가 맞아요.",
+   "wrong": [
+    "① in the sense that으로 고쳐야 해요.",
+    "③ decision 뒤에는 to walk가 와야 해요.",
+    "④ everything that we do가 맞아요."
+   ],
+   "key": [
+    "주어-동사 수 일치",
+    "동격 that",
+    "관계대명사 that"
+   ],
+   "summary": "주어 calculations에 맞춰 are가 옳아요.",
+   "status": "ok",
+   "steps": [
+    "① in the sense 뒤에는 동격의 that절이 와야 하므로 how는 틀려요.",
+    "② 주어는 calculations(복수)라서 are가 맞아요(that we make ~ take는 수식어).",
+    "③ making the decision to walk down the street처럼 to부정사가 와야 해요.",
+    "④ everything 뒤에는 관계대명사 that을 써요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "외계 행성 탐사에 관한 글의 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "No planets quite like our own have yet been found, because they're inconspicuous라는 문장과 ②가 일치해요.",
+   "wrong": [
+    "① 외계 행성은 태양이 아닌 다른 별을 도는 행성이에요.",
+    "③ 작은 행성의 중력 영향은 감지하기 매우 어렵다고 했어요.",
+    "④ 지구 같은 행성은 아직 발견되지 않았고, 발견할 날이 가까워지고 있다고만 했어요."
+   ],
+   "key": [
+    "exoplanets",
+    "inconspicuous",
+    "내용 일치"
+   ],
+   "summary": "지구 같은 행성은 잘 보이지 않아 아직 못 찾았어요.",
+   "status": "ok",
+   "steps": [
+    "글에서는 태양이 아닌 '다른 별'을 도는 외계 행성이 370개 넘게 확인되었다고 해요.",
+    "지구 같은 행성은 inconspicuous(눈에 잘 띄지 않아서) 아직 발견되지 않았다고 해요.",
+    "작은 행성의 중력 영향을 감지하는 일은 토네이도 속 귀뚜라미 소리 듣기처럼 어렵다고 해요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "통화 가치가 거의 매일 fluctuate할 때 큰 투자가 불편하다는 문장의 뜻을 묻는 문제예요.",
+   "area": "어휘",
+   "why": "값이 매일 오르내린다는 뜻이므로 흔들린다는 의미의 sway가 가까워요.",
+   "wrong": [
+    "② linger(오래 머물다)는 의미가 달라요.",
+    "③ duplicate(복제하다)는 의미가 달라요.",
+    "④ depreciate(가치가 떨어지다)는 한 방향 하락만 뜻해요."
+   ],
+   "key": [
+    "fluctuate",
+    "sway",
+    "통화 가치"
+   ],
+   "summary": "fluctuate = 오르내리다 ≈ sway예요.",
+   "status": "ok",
+   "steps": [
+    "fluctuate는 '변동하다, 오르내리다'라는 뜻이에요.",
+    "sway(흔들리다, 동요하다)가 가장 가까워요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "우리말을 영어로 잘못 옮긴 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "'~한 것'은 what으로 나타내야 하므로 Please just do what I ordered가 맞아요. ③이 잘못 옮겼어요.",
+   "wrong": [
+    "① 주격 관계대명사 who로 바르게 옮겼어요.",
+    "② 경험을 묻는 현재완료 have been to로 바르게 옮겼어요.",
+    "④ 목적격 관계대명사가 생략된 The woman (whom) he fell in love with로 바르게 옮겼어요."
+   ],
+   "key": [
+    "관계대명사 what",
+    "선행사",
+    "which"
+   ],
+   "summary": "'~한 것'은 what이에요.",
+   "status": "ok",
+   "steps": [
+    "③ '내가 명령한 것'은 선행사를 포함한 관계대명사 what을 써야 해요.",
+    "which는 선행사가 필요한 관계대명사라 do which I ordered는 틀려요.",
+    "나머지는 관계대명사(who, 생략된 목적격)와 현재완료가 바르게 쓰였어요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "보존을 염두에 두고 만든 생태마을과 지속가능성을 다룬 글의 주제를 고르는 문제예요.",
+   "area": "주제",
+   "why": "글 전체가 자연과 협력하는 지속가능한 장소로서의 생태마을을 설명하므로 ④가 주제예요.",
+   "wrong": [
+    "① 소비 시대 인간 욕구 분석은 다루지 않았어요.",
+    "② 생태계 파괴 원인은 다루지 않았어요.",
+    "③ 신기술 위협에 따른 현대 건축 위기는 다루지 않았어요."
+   ],
+   "key": [
+    "ecological village",
+    "sustainability",
+    "cooperation with nature"
+   ],
+   "summary": "자연과 협력하는 지속가능한 생태마을이 주제예요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장에서 보존을 생각하며 집과 공동체를 지으면 '생태마을'이 된다고 해요.",
+    "생태마을은 생태·경제·문화·정신적으로 지속가능한 정착지예요.",
+    "자연과 협력하고 자연의 필요를 존중해야 한다는 내용으로 마무리돼요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "커피가 건강에 미치는 영향에 관한 글의 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "Recent studies have found that coffee helps to prevent certain types of cancer와 ③이 일치해요.",
+   "wrong": [
+    "① 커피는 수면 문제를 일으킬 수 있다고 했어요.",
+    "② 항산화 물질은 질병을 일으키는 것이 아니라 몸을 보호해요.",
+    "④ 일본 연구는 커피를 마시는 사람의 간암 가능성이 오히려 절반이라고 했어요."
+   ],
+   "key": [
+    "antioxidants",
+    "cancer",
+    "내용 일치"
+   ],
+   "summary": "커피는 일부 암 예방에 도움이 된다고 했어요.",
+   "status": "ok",
+   "steps": [
+    "커피는 스트레스와 수면 문제를 일으킬 수 있다고 했어요.",
+    "항산화 물질이 해로운 물질로부터 몸을 보호한다고 했어요.",
+    "최근 연구는 커피가 일부 암 예방에 도움이 된다고 했고, 도쿄 연구에서는 커피를 마시는 사람의 간암 가능성이 절반이었어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "고실업 시대에 직업 안정성보다 만족을 택한 친구의 사례를 다룬 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "첫 부분의 주장과 친구의 실패 사례 모두 지금은 안정적인 일자리를 지키는 편이 낫다는 점을 보여줘요.",
+   "wrong": [
+    "① 새 기술을 배워 안정을 얻는다는 내용은 요지가 아니에요.",
+    "③ 실업자에게 직업 만족이 중요하다는 것은 글의 주장과 반대예요.",
+    "④ 더 나은 소득을 위해 위험을 감수해야 한다는 것도 반대예요."
+   ],
+   "key": [
+    "job security",
+    "job satisfaction",
+    "unemployment"
+   ],
+   "summary": "요즘은 직업 안정성을 택하는 게 현명해요.",
+   "status": "ok",
+   "steps": [
+    "고실업 시대에 직업 안정보다 만족을 우선하는 것은 사치라고 해요.",
+    "친구는 안정적인 비서직을 그만두고 더 흥미로운 일을 찾다가 5년째 정규직을 구하지 못했어요.",
+    "결국 요즘은 직업 안정성을 선택하는 것이 현명하다는 것이 요지예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "하품의 전염성에 관한 글에서 어법상 옳지 않은 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "seeing their owners or strangers yawn(또는 yawning)이 되어야 하므로 ④가 틀렸어요.",
+   "wrong": [
+    "① catching은 contagious와 같은 뜻의 형용사로 옳아요.",
+    "② 분사를 수식하는 부사로 옳아요.",
+    "③ 접속사 when이 이끄는 부사절로 옳아요."
+   ],
+   "key": [
+    "지각동사",
+    "원형부정사",
+    "contagious"
+   ],
+   "summary": "지각동사 see 뒤에는 yawn(원형)이 와요.",
+   "status": "ok",
+   "steps": [
+    "① catching은 '전염되는'이라는 형용사로 맞아요.",
+    "② 과거분사 influenced를 꾸미는 부사 easily로 맞아요.",
+    "③ that절 안에서 시간 부사절을 이끄는 when으로 맞아요.",
+    "④ see(지각동사)+목적어 다음에는 원형부정사나 현재분사가 와야 하므로 to yawn은 틀려요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'문화를 연결해 주는 교차로 중 하나인 하와이에서는 그 어느 곳보다 퓨전 요리가 더욱 눈에 띈다'를 가장 잘 옮긴 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "도치(are fusion dishes), 관계대명사 which, 수 일치(places that bridge)를 모두 만족하는 것은 ①이에요.",
+   "wrong": [
+    "② 관계절에 주어가 필요하므로 where가 아니라 which이고, bridges도 수 일치가 틀려요.",
+    "③ Nowhere 뒤에 도치가 안 됐고 where도 틀려요.",
+    "④ 도치가 안 됐고 bridges도 틀려요."
+   ],
+   "key": [
+    "부정어 도치",
+    "관계대명사 which",
+    "수 일치"
+   ],
+   "summary": "도치 + which + bridge가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "부정어 Nowhere가 앞에 오면 are fusion dishes처럼 도치돼야 해요.",
+    "Hawaii를 꾸미는 관계절 안에서 is의 주어가 필요하므로 where가 아니라 which를 써요.",
+    "bridge의 주어는 복수 places이므로 bridge가 맞아요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "백인들이 평원 인디언을 어떻게 보았는지(A), 초기 이주민과의 관계(B)를 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "복잡한 문화가 있었다는 반전에는 savages가, 교역·통혼 내용에는 friendly가 알맞아요.",
+   "wrong": [
+    "① traitors(배신자)는 맥락과 맞지 않아요.",
+    "③ merchants(상인)는 but 이후 반전과 맞지 않고, hostile(적대적)은 교역 내용과 반대예요.",
+    "④ barbarians는 가능하지만 indifferent(무관심)는 활발한 교역 내용과 맞지 않아요."
+   ],
+   "key": [
+    "savages",
+    "friendly",
+    "Plains Indians"
+   ],
+   "summary": "(A) savages, (B) friendly예요.",
+   "status": "ok",
+   "steps": [
+    "(A) 뒤에 but in fact each tribe had its own complex culture가 나오므로, 백인들은 이들을 문화 없는 '야만인'으로 봤어요.",
+    "(B) 뒤에 교역이 흔했고 결혼도 하며 물건을 교환했다고 하므로 관계는 '우호적'이었어요.",
+    "1840년대에도 공격이 드물었다는 내용도 friendly를 뒷받침해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'그래서 낮이 짧고 어두우면 이 호르몬의 생산이 늘어난다'는 문장이 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "멜라토닌이 어둠 속에서 늘어난다는 설명 직후 ①에 '그래서 짧고 어두운 날에는 이 호르몬이 늘어난다'가 와야 자연스러워요.",
+   "wrong": [
+    "② 앞은 세로토닌 감소 설명이라 '증가'라는 주어진 문장과 맞지 않아요.",
+    "③ 앞은 세로토닌 부족이 우울증 원인이라는 내용이에요.",
+    "④ 앞은 두 물질의 불균형으로 우울증이 생긴다는 정리라서 맞지 않아요."
+   ],
+   "key": [
+    "melatonin",
+    "this hormone",
+    "Therefore"
+   ],
+   "summary": "멜라토닌 설명 바로 뒤 ①이에요.",
+   "status": "ok",
+   "steps": [
+    "주어진 문장의 this hormone은 앞에 나온 특정 호르몬을 가리키고, Therefore로 결론을 내요.",
+    "①앞 문장에서 멜라토닌은 어두울 때 더 많이 만들어지는 수면 호르몬이라고 했어요.",
+    "①뒤에서는 세로토닌이 '감소'한다는 새 내용이 나오므로, 그 전에 멜라토닌 증가 결론이 와야 해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "다윈의 '떠다니는 식물을 타고 종이 퍼진다'는 생각을 2011년 쓰나미로 시험해 본 이야기의 순서를 정하는 문제예요.",
+   "area": "글의 순서",
+   "why": "쓰나미 잔해 발생(B) → 육상 종 없음(C) → 하지만 해양 종은 많음(A) 순서가 자연스러우므로 (B)-(C)-(A)예요.",
+   "wrong": [
+    "① (A)의 marine ones와 though는 (C)의 terrestrial species 다음에 와야 해요.",
+    "③ (C)의 634 objects는 (B)의 잔해가 먼저 나와야 해요.",
+    "④ (C)가 (B)보다 먼저 올 수 없어요."
+   ],
+   "key": [
+    "tsunami",
+    "debris",
+    "terrestrial species"
+   ],
+   "summary": "(B) 잔해 → (C) 육상 종 없음 → (A) 해양 종은 많음이에요.",
+   "status": "ok",
+   "steps": [
+    "주어진 글은 2011년 일본 쓰나미가 일종의 실험을 가능하게 했다고 끝나요.",
+    "(B) 쓰나미가 물에 뜨는 잔해 수백만 개를 끌고 갔다는 내용이 이어져요.",
+    "(C) 634개 물체를 조사했지만 육상 생물은 없었다며 다윈 지지자에게 실망스러운 결과를 말해요.",
+    "(A) though로 대조하며 대신 해양 생물이 많이 발견됐다고 마무리해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "운동 부족이 조기 사망 위험을 42% 높이고 걷기로 의료비 2,500달러를 아낄 수 있다는 두 숫자의 결론을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "활동하지 않으면 수명(years from our lives)과 돈(dollars from our wallets) 모두를 잃는다는 ④가 두 숫자를 정확히 요약해요.",
+   "wrong": [
+    "① 근력·균형 운동과 부상 예방은 언급되지 않았어요.",
+    "② 고혈압과 저혈압 비교는 없어요.",
+    "③ 피할 수 없는 비용 이야기는 글과 반대예요."
+   ],
+   "key": [
+    "fitness",
+    "premature death",
+    "medical costs"
+   ],
+   "summary": "운동 부족은 수명과 돈을 모두 잃게 해요.",
+   "status": "ok",
+   "steps": [
+    "첫 번째 숫자 42%는 몸이 좋지 않으면 조기 사망 위험이 오르는 정도예요(수명 손실).",
+    "두 번째 숫자 2,500달러는 걸으면 아낄 수 있는 심장병 의료비예요(돈 손실).",
+    "In other words로 두 숫자를 합쳐 요약해야 해요."
+   ]
+  }
+ ]
+}
