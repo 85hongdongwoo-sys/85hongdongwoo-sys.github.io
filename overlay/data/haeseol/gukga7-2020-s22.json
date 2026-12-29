@@ -1,0 +1,513 @@
+{
+ "exam": "gukga7",
+ "year": "2020",
+ "subj": "s22",
+ "name": "2020 국가직 7급 독어",
+ "sname": "독어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Meine Freundin trinkt gern ___.'에 들어갈 수 없는 말을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "Leberwurst는 음료가 아닌 음식이므로 '마시다'의 목적어가 될 수 없어요.",
+   "wrong": [
+    "① 사과주스는 마실 수 있어요.",
+    "③ 물은 마실 수 있어요.",
+    "④ 레모네이드는 마실 수 있어요."
+   ],
+   "key": [
+    "trinken",
+    "Leberwurst",
+    "음료"
+   ],
+   "summary": "trinken의 목적어는 음료예요.",
+   "status": "ok",
+   "steps": [
+    "동사 trinken(마시다)의 목적어는 마실 것이어야 해요.",
+    "Apfelsaft(사과주스), Wasser(물), Limonade(레모네이드)는 모두 음료예요.",
+    "Leberwurst는 간 소시지로 먹는 음식이라 trinken과 어울리지 않아요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "자려고 하니 불을 꺼 달라는 대화에 알맞은 분리동사를 고르는 문제예요.",
+   "area": "어휘-분리동사",
+   "why": "자려는 상황이므로 '불을 끄다'의 ausmachen이 알맞아요.",
+   "wrong": [
+    "② anmachen은 불을 켜다라서 상황과 반대예요.",
+    "③ aufmachen은 (문 등을) 열다예요.",
+    "④ mitmachen은 함께 참여하다예요."
+   ],
+   "key": [
+    "ausmachen",
+    "Licht",
+    "schlafen"
+   ],
+   "summary": "das Licht ausmachen = 불을 끄다",
+   "status": "ok",
+   "steps": [
+    "A가 'Ich möchte jetzt schlafen(지금 자고 싶어)'이라고 해요.",
+    "잠자기 전에 부탁할 것은 불을 끄는 것이에요.",
+    "das Licht ausmachen = 불을 끄다예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "오전 11시인데 아무것도 못 먹었다, 왜냐하면 ___할 시간이 없었다에 알맞은 말을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "먹지 못한 이유가 되려면 '아침 식사하기(Frühstücken)'가 들어가야 해요.",
+   "wrong": [
+    "① 샤워는 '먹지 못함'과 연결되지 않아요.",
+    "② 정리정돈은 식사와 무관해요.",
+    "④ TV 시청은 식사와 무관해요."
+   ],
+   "key": [
+    "Frühstücken",
+    "gegessen",
+    "keine Zeit"
+   ],
+   "summary": "zum Frühstücken = 아침 먹을",
+   "status": "ok",
+   "steps": [
+    "nichts gegessen(아무것도 먹지 못함)이 근거예요.",
+    "오전에 먹는 식사는 아침 식사예요.",
+    "keine Zeit zum Frühstücken = 아침 먹을 시간이 없음이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Wie lange dauert die Vorlesung?(강의가 얼마나 걸려요?)'에 대한 대답을 고르는 문제예요.",
+   "area": "대화 응답",
+   "why": "기간을 묻는 질문에는 시간의 길이로 답해야 하므로 '세 시간'이 맞아요.",
+   "wrong": [
+    "① Sehr oft(아주 자주)는 빈도를 나타내요.",
+    "③ Manchmal(가끔)도 빈도예요.",
+    "④ Am Dienstag(화요일에)는 시점이에요."
+   ],
+   "key": [
+    "Wie lange",
+    "dauern",
+    "Stunden"
+   ],
+   "summary": "Wie lange → 기간으로 답하기",
+   "status": "ok",
+   "steps": [
+    "Wie lange는 지속 시간을 묻는 말이에요.",
+    "dauern은 '(시간이) 걸리다'예요.",
+    "지속 시간을 나타내는 답은 Drei Stunden(세 시간)이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'문을 닫아라. 춥다.'를 바르게 옮긴 문장을 고르는 문제예요.",
+   "area": "작문",
+   "why": "zumachen의 du 명령형 Mach die Tür zu와 Mir ist kalt가 함께 쓰인 ①이 맞아요.",
+   "wrong": [
+    "② zuschließen은 '열쇠로 잠그다'라는 뜻이고, Ich bin kalt도 틀려요.",
+    "③ Schließ die Tür zu는 '문을 잠가라'라는 뜻이 되어 '닫아라'와 달라요.",
+    "④ Ich bin kalt는 '춥다'라는 뜻이 아니에요."
+   ],
+   "key": [
+    "Mir ist kalt",
+    "zumachen",
+    "명령형"
+   ],
+   "summary": "춥다 = Mir ist kalt",
+   "status": "ok",
+   "steps": [
+    "'춥다'는 독일어로 비인칭 여격 표현 Mir ist kalt를 써요.",
+    "Ich bin kalt는 '나는 차가운 사람이다'라는 뜻이 돼요.",
+    "문을 닫다는 die Tür zumachen이고, 명령형은 Mach die Tür zu예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'Angela는 Martin의 두 배만큼 채소를 먹는다'를 옮긴 문장을 고르는 문제예요.",
+   "area": "작문-비교",
+   "why": "배수 비교는 doppelt so viel wie로 나타내므로 ②가 맞아요.",
+   "wrong": [
+    "① so viel 뒤에는 als가 아니라 wie가 와야 해요.",
+    "③ zwei mehr ... als는 '두 개 더'라는 뜻이라 배수가 아니에요.",
+    "④ halb so viel wie는 '절반만큼'이에요."
+   ],
+   "key": [
+    "doppelt so viel wie",
+    "배수",
+    "동등비교"
+   ],
+   "summary": "두 배 = doppelt so ... wie",
+   "status": "ok",
+   "steps": [
+    "'~만큼'의 동등 비교는 so ... wie를 써요.",
+    "배수는 so 앞에 doppelt를 붙여 doppelt so viel wie로 나타내요.",
+    "als는 비교급 뒤에 쓰므로 so viel als는 틀려요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "완료형 조동사와 과거분사를 바르게 쓴 문장을 고르는 문제예요.",
+   "area": "문법-현재완료",
+   "why": "ich habe ... abholen müssen은 화법조동사의 이중 부정사 완료형이라 바른 문장이에요.",
+   "wrong": [
+    "① einschlafen은 sein과 결합하므로 ist eingeschlafen이어야 해요.",
+    "② 재귀동사는 haben과 결합하므로 hat sich angezogen이어야 해요.",
+    "③ vergehen은 sein과 결합하므로 sind vergangen이어야 해요."
+   ],
+   "key": [
+    "완료형",
+    "sein/haben",
+    "이중 부정사"
+   ],
+   "summary": "화법조동사 완료형은 부정사 형태 müssen",
+   "status": "ok",
+   "steps": [
+    "einschlafen, vergehen처럼 상태가 바뀌는 자동사는 sein으로 완료형을 만들어요.",
+    "재귀동사 sich anziehen은 haben으로 완료형을 만들어요.",
+    "화법조동사가 다른 동사와 함께 쓰인 완료형에서는 과거분사 대신 부정사(müssen)를 써요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "전치사의 격(3격/4격)을 바르게 쓰지 않은 문장을 고르는 문제예요.",
+   "area": "문법-전치사",
+   "why": "장소를 나타내는데 4격 in die Tanzschule를 썼으므로 틀린 문장이에요.",
+   "wrong": [
+    "① 입구 앞으로 가는 방향이라 4격 vor den Eingang이 맞아요.",
+    "② 길을 건너 달리는 이동이라 4격 über die Straße가 맞아요.",
+    "④ nach는 3격 지배라 nach dem Abitur가 맞아요."
+   ],
+   "key": [
+    "3·4격 전치사",
+    "장소",
+    "방향"
+   ],
+   "summary": "장소 = 3격, 방향 = 4격",
+   "status": "ok",
+   "steps": [
+    "3·4격 지배 전치사는 방향이면 4격, 장소면 3격을 써요.",
+    "'댄스학교에서 즐거웠다'는 장소를 나타내요.",
+    "그래서 In der Tanzschule(3격)가 되어야 해요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "동사 활용과 명령형, 인칭대명사 격에 맞는 말을 고르는 문제예요.",
+   "area": "문법-동사 활용",
+   "why": "machen–Nehmt–euch 조합이 문법에 맞아요.",
+   "wrong": [
+    "① mache는 1인칭 단수 형태이고 dir도 수가 맞지 않아요.",
+    "② macht는 3인칭 단수, Nimm은 du 명령형이라 틀려요.",
+    "④ ⓒ에 1격 ihr를 쓰면 틀려요(3격 euch가 필요해요)."
+   ],
+   "key": [
+    "wir machen",
+    "ihr 명령형",
+    "euch"
+   ],
+   "summary": "두 사람에게는 Nehmt, 그들에게 빌려줌은 euch",
+   "status": "ok",
+   "steps": [
+    "주어 Monika und ich는 wir와 같으므로 machen이에요.",
+    "B는 두 사람(ihr)에게 말하므로 ihr 명령형 Nehmt예요.",
+    "leihen의 여격 목적어는 ihr의 3격 euch예요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "밑줄 친 부분 중 문법적으로 틀린 것을 고르는 문제예요.",
+   "area": "문법-전치사격",
+   "why": "sich auf etwas(4격) freuen이므로 auf den Abend가 되어야 해요.",
+   "wrong": [
+    "① gefallen + 3격이므로 ihm이 맞아요.",
+    "② sich mit jm.(3격) verabreden이므로 mit ihr가 맞아요.",
+    "③ sich treffen의 재귀대명사 sich가 맞아요."
+   ],
+   "key": [
+    "sich freuen auf",
+    "4격",
+    "gefallen"
+   ],
+   "summary": "sich freuen auf + 4격",
+   "status": "ok",
+   "steps": [
+    "gefallen은 여격을 취하므로 ihm이 맞아요.",
+    "sich mit jm. verabreden, sich treffen도 맞게 쓰였어요.",
+    "sich freuen auf는 '앞으로 일어날 일을 기대하다'로 4격을 써야 해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "인사말과 상황이 어울리지 않는 것을 고르는 문제예요.",
+   "area": "의사소통-인사",
+   "why": "환자에게 '재미있게 놀아'라고 하는 것은 어울리지 않아요.",
+   "wrong": [
+    "② 시험 전에 '성공을 빌어'는 어울려요.",
+    "③ 섣달그믐에 새해 인사는 어울려요.",
+    "④ 성탄절에 '즐거운 명절'은 어울려요."
+   ],
+   "key": [
+    "Viel Spaß",
+    "Gute Besserung",
+    "인사말"
+   ],
+   "summary": "환자에게는 Gute Besserung",
+   "status": "ok",
+   "steps": [
+    "Viel Spaß!는 '즐겁게 보내!'라는 뜻이에요.",
+    "아픈 사람에게는 Gute Besserung!(쾌유를 빌어요)이라고 해요.",
+    "나머지는 시험 전(Viel Erfolg), 섣달그믐(Ein gutes neues Jahr), 성탄절(Frohes Fest)에 맞아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "질문과 대답이 어울리지 않는 대화를 고르는 문제예요.",
+   "area": "대화 응답",
+   "why": "전화 건 사람이 누구냐는 질문에 제3자의 직장을 말하는 것은 어울리지 않아요.",
+   "wrong": [
+    "① 주말 계획에 '쇼핑 가요'는 어울려요.",
+    "③ 무엇을 원하느냐에 '스파게티'는 어울려요.",
+    "④ 이사한다는 말에 '도와줄까?'는 어울려요."
+   ],
+   "key": [
+    "am Apparat",
+    "전화",
+    "응답"
+   ],
+   "summary": "Wer ist am Apparat? = 전화 받는 분 누구세요?",
+   "status": "ok",
+   "steps": [
+    "Wer ist am Apparat?는 전화에서 '누구세요?'라는 뜻이에요.",
+    "대답 Sie arbeitet bei Siemens(그녀는 지멘스에서 일해요)는 신원을 밝히는 답이 아니에요.",
+    "나머지 대화는 질문 의도에 맞게 답하고 있어요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Nikol에게 '나 좀 도와줘!'라는 du 명령형을 고르는 문제예요.",
+   "area": "문법-명령형",
+   "why": "helfen의 du 명령형은 hilf예요.",
+   "wrong": [
+    "① helfe는 1인칭 단수 현재형이에요.",
+    "② hilft는 3인칭 단수 현재형이에요.",
+    "④ hilfst는 2인칭 단수 현재형이에요."
+   ],
+   "key": [
+    "helfen",
+    "du 명령형",
+    "hilf"
+   ],
+   "summary": "helfen → Hilf!",
+   "status": "ok",
+   "steps": [
+    "Hans에게 말하는 상황이라 du 명령형이 필요해요.",
+    "helfen처럼 e→i로 바뀌는 동사는 명령형에서도 i를 쓰고 어미 -st를 빼요.",
+    "그래서 Hilf mir!가 돼요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "weder ... noch 구문의 뜻을 고르는 문제예요.",
+   "area": "해석",
+   "why": "weder ... noch는 두 대상을 모두 부정해요.",
+   "wrong": [
+    "① 둘 다 이해했다는 뜻이 되어 반대예요.",
+    "② 한쪽만 이해했다는 뜻이라 틀려요.",
+    "④ 한쪽만 이해했다는 뜻이라 틀려요."
+   ],
+   "key": [
+    "weder ... noch",
+    "부정",
+    "번역"
+   ],
+   "summary": "weder A noch B = A도 B도 아니다",
+   "status": "ok",
+   "steps": [
+    "weder A noch B는 'A도 B도 아니다'라는 뜻이에요.",
+    "englische, deutsche Übersetzung 둘 다 부정돼요.",
+    "따라서 '영어 번역도 독일어 번역도 이해하지 못했다'예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Als 시간 부사절과 Glück mit dem Wetter의 뜻을 고르는 문제예요.",
+   "area": "해석",
+   "why": "als절은 과거의 때를, großes Glück mit dem Wetter는 날씨 운이 좋았음을 나타내요.",
+   "wrong": [
+    "① als는 가정('~했다면')이 아니에요.",
+    "② '좋은 날씨와 큰 행운을 얻었다'는 Glück mit dem Wetter의 뜻과 달라요.",
+    "③ 비교 구문이 아니에요."
+   ],
+   "key": [
+    "als",
+    "Glück haben",
+    "Wetter"
+   ],
+   "summary": "Glück mit dem Wetter = 날씨 운이 좋다",
+   "status": "ok",
+   "steps": [
+    "als는 과거의 한 번 있었던 때를 나타내는 '~했을 때'예요(가정 아님).",
+    "Glück mit dem Wetter haben은 '날씨 운이 좋다'는 뜻이에요.",
+    "따라서 '휴가를 보냈을 때 날씨 운이 매우 좋았다'예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "Manfred의 문자 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용일치",
+   "why": "19시에 만날 수 있냐고 묻고 있으므로 ②가 맞아요.",
+   "wrong": [
+    "① 동료와의 일은 Manfred의 모임이고 요리 이야기가 아니에요.",
+    "③ 피자를 굽는 게 아니라 피자 먹으러 가자는 거예요.",
+    "④ 약 1시간은 동료 모임 시간이지 식사 시간이 아니에요."
+   ],
+   "key": [
+    "SMS",
+    "um 19 Uhr",
+    "treffen"
+   ],
+   "summary": "19시에 만나자는 문자예요.",
+   "status": "ok",
+   "steps": [
+    "Manfred는 요리할 생각이 없어 저녁에 외식하자고 해요.",
+    "17시 30분 동료 모임(약 1시간) 후 'Kannst du um 19 Uhr?'라고 물어요.",
+    "즉 Manfred는 19시에 Maria를 만나고 싶어 해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "일기예보 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용일치",
+   "why": "목요일에 전국이 맑다고 했으므로 ④가 맞아요.",
+   "wrong": [
+    "① 목요일은 25도까지 오르니 춥지 않아요.",
+    "② 북·서부는 오늘 해가 비쳐요.",
+    "③ 남·동부는 오늘 비가 와요."
+   ],
+   "key": [
+    "Wetter",
+    "Donnerstag",
+    "Sonnenschein"
+   ],
+   "summary": "목요일 = 전국 맑음",
+   "status": "ok",
+   "steps": [
+    "오늘 북·서부는 해, 남·동부는 비예요.",
+    "목요일은 'Sonnenschein überall', 기온 25도까지예요.",
+    "따라서 목요일에는 해가 비쳐요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "바이마르 방 2개짜리 집 광고와 일치하는 것을 고르는 문제예요.",
+   "area": "독해-광고",
+   "why": "즉시 입주 가능하므로 '지금부터 임대된다'는 ①이 맞아요.",
+   "wrong": [
+    "② ohne Möbel이므로 가구가 갖춰져 있지 않아요.",
+    "③ 2. Etage(3층)라는 정보는 없어요.",
+    "④ 600유로는 관리비 포함(inkl. NK)이에요."
+   ],
+   "key": [
+    "frei ab sofort",
+    "ohne Möbel",
+    "inkl. NK"
+   ],
+   "summary": "frei ab sofort = 즉시 입주",
+   "status": "ok",
+   "steps": [
+    "'frei ab sofort'는 지금 바로 입주 가능하다는 뜻이에요.",
+    "'ohne Möbel'은 가구 없음, 'inkl. NK'는 관리비 포함이에요.",
+    "층수 정보는 광고에 없어요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Tanja Mayer의 편지와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용불일치",
+   "why": "3월 23일에 돌아오는 사람은 Becker가 아니라 Schmidt예요.",
+   "wrong": [
+    "① Liebe Frau Becker ... Tanja Mayer로 맞아요.",
+    "② Schmidt가 런던에서 중요한 회의가 있다고 했어요.",
+    "④ neuen Termin vereinbaren으로 맞아요."
+   ],
+   "key": [
+    "Termin",
+    "Schmidt",
+    "zurückkommen"
+   ],
+   "summary": "23일에 돌아오는 사람은 Schmidt",
+   "status": "ok",
+   "steps": [
+    "Mayer가 Becker 씨에게 쓴 편지예요.",
+    "런던에 있는 사람은 Schmidt 씨이고, 그가 23일에 돌아올 수 있어요.",
+    "그래서 새 약속 날짜(24일 또는 27일)를 잡으려 해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "시험 스트레스를 줄이는 조언에 해당하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용불일치",
+   "why": "시험 전날 충분히 쉬라는 조언은 글에 없어요.",
+   "wrong": [
+    "② 자신이 배운 것을 보여 주라는 말은 자신감을 갖으라는 조언이에요.",
+    "③ sich danach zu belohnen으로 언급돼요.",
+    "④ Szenarien der Angst는 금지라고 했어요."
+   ],
+   "key": [
+    "Tipps",
+    "belohnen",
+    "Angst"
+   ],
+   "summary": "전날 휴식은 언급되지 않았어요.",
+   "status": "ok",
+   "steps": [
+    "글은 열심히 공부했음을 떠올리고 부정적 생각을 피하라고 해요.",
+    "시험을 끝난 뒤 보상의 계기로 삼으라고 해요.",
+    "'떨어지면 어떡하지' 같은 불안 시나리오는 금지라고 해요."
+   ]
+  }
+ ]
+}
