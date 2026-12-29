@@ -1,0 +1,505 @@
+{
+ "exam": "gyoyuk9",
+ "year": "2021",
+ "subj": "eng",
+ "name": "2021 교육청 9급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "강박적 구매자에게 'gratification'을 주는 것은 구매 행위라는 문장에서 밑줄 의미를 묻는 문제예요.",
+   "area": "어휘",
+   "why": "gratification은 욕구 충족에서 오는 만족감이라 satisfaction과 의미가 같아요.",
+   "wrong": [
+    "① liveliness는 '활기'예요.",
+    "② confidence는 '자신감'이에요.",
+    "③ tranquility는 '평온'이에요."
+   ],
+   "key": [
+    "gratification",
+    "satisfaction",
+    "compulsive buyer"
+   ],
+   "summary": "gratification = satisfaction(만족)이에요.",
+   "status": "ok",
+   "steps": [
+    "gratification은 '만족, 충족감'이라는 뜻이에요.",
+    "구매 행위 자체가 만족감을 준다는 문맥이에요.",
+    "satisfaction이 가장 가까워요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "세계화로 시장이 개방되어 더 낮은 비용과 더 큰 무엇으로 거래하게 되는지 빈칸을 채우는 문제예요.",
+   "area": "어휘-빈칸",
+   "why": "자유무역의 장점으로 낮은 비용과 높은 효율을 함께 말하는 문맥이라 efficiency가 맞아요.",
+   "wrong": [
+    "① extinction(멸종)은 문맥과 무관해요.",
+    "② depression(불황·우울)은 부정적이라 맞지 않아요.",
+    "④ caution(조심)은 문맥과 맞지 않아요."
+   ],
+   "key": [
+    "globalization",
+    "efficiency",
+    "trade"
+   ],
+   "summary": "lower cost와 짝 → greater efficiency예요.",
+   "status": "ok",
+   "steps": [
+    "낮은 비용(at a lower cost)과 나란히 놓인 긍정적 결과가 와야 해요.",
+    "더 큰 '효율성(efficiency)'이 자연스러워요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "번아웃 대처법(정기적으로 쉬기, 회의 줄이기 등)을 가리키는 빈칸을 채우는 문제예요.",
+   "area": "어휘-빈칸",
+   "why": "빈칸 뒤 내용이 모두 번아웃을 해결하는 방법이라 fixes(해결책)가 맞아요.",
+   "wrong": [
+    "② damages는 '손상'으로 해결책과 반대예요.",
+    "③ prizes는 '상'으로 문맥과 무관해요.",
+    "④ complications는 '합병증·문제'로 맞지 않아요."
+   ],
+   "key": [
+    "burnout",
+    "fixes",
+    "intuitive"
+   ],
+   "summary": "나열된 해결책 → fixes예요.",
+   "status": "ok",
+   "steps": [
+    "콜론 뒤에 Unplug, Reduce meetings, Exercise 같은 해결책이 나열돼요.",
+    "이는 번아웃의 '해결책(fixes)'이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "대통령이 참모들에게 소통 채널을 더 열 것을 '요구했다'는 빈칸 문제예요.",
+   "area": "어휘-숙어",
+   "why": "call on/for 사람 to do 구조로 '~하도록 촉구하다'의 뜻이 문맥에 맞아요.",
+   "wrong": [
+    "① fell on은 '(날짜가) ~에 해당하다, 덮치다'예요.",
+    "③ picked up은 '집어 들다, 태우다'예요.",
+    "④ turned down은 '거절하다'예요."
+   ],
+   "key": [
+    "called for",
+    "요구하다",
+    "communication"
+   ],
+   "summary": "참모에게 요구 → called for예요.",
+   "status": "ok",
+   "steps": [
+    "call for A to do는 'A에게 ~하라고 요구하다'예요.",
+    "대통령이 참모들에게 국민과 소통 창구를 더 열라고 요구하는 문맥이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "중국 서예의 미적 의미를 'apprehend'하기 어렵다는 문장의 밑줄 의미를 묻는 문제예요.",
+   "area": "어휘",
+   "why": "apprehend는 여기서 '이해·파악하다'의 뜻이라 grasp와 같아요.",
+   "wrong": [
+    "① encompass는 '포함하다'예요.",
+    "② intrude는 '침입하다'예요.",
+    "③ inspect는 '검사하다'예요."
+   ],
+   "key": [
+    "apprehend",
+    "grasp",
+    "aesthetic"
+   ],
+   "summary": "apprehend = grasp(이해하다)예요.",
+   "status": "ok",
+   "steps": [
+    "apprehend는 '이해하다, 파악하다'(또는 체포하다)예요.",
+    "미적 의미를 이해하기 어렵다는 문맥이에요.",
+    "grasp(이해하다)가 가장 가까워요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "우리말을 영어로 잘못 옮긴 것을 고르는 문제예요.",
+   "area": "문법-영작",
+   "why": "지각동사 saw 다음 목적어 a family가 직접 이사 오는 주체이므로 move(moving) in이 맞아요. 또 upstairs 앞 in도 불필요해요.",
+   "wrong": [
+    "① be hard to read는 난이형용사 구문으로 옳아요.",
+    "② It is no use -ing는 '~해도 소용없다'로 옳아요.",
+    "③ every five years는 '5년마다'로 옳아요."
+   ],
+   "key": [
+    "지각동사",
+    "목적격보어",
+    "분사"
+   ],
+   "summary": "saw a family move in이 맞아요.",
+   "status": "ok",
+   "steps": [
+    "see+목적어+목적격보어에서 목적어가 능동으로 이사 오면 원형·현재분사를 써요.",
+    "a family moved in은 '이사 온 가족'처럼 수동 분사를 써서 틀렸어요 → move in/moving in."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "우리말을 영어로 잘못 옮긴 것을 고르는 문제예요.",
+   "area": "문법-사역동사",
+   "why": "사역동사 let 다음에 과거분사를 바로 쓸 수 없어요. 수동 의미는 let me be distracted로 써야 해서 ②가 틀렸어요.",
+   "wrong": [
+    "① have+목적어+p.p.(the woman arrested)로 옳아요.",
+    "③ let me know로 옳아요.",
+    "④ have+목적어+원형(phone, ask)으로 옳아요."
+   ],
+   "key": [
+    "let",
+    "사역동사",
+    "be p.p."
+   ],
+   "summary": "let 뒤 수동은 be p.p.로 써요.",
+   "status": "ok",
+   "steps": [
+    "let은 목적격보어로 동사원형을 써요.",
+    "'내가 집중력을 잃게(산만해지게)'는 수동이라 let me be distracted 또는 get distracted가 돼야 해요.",
+    "let me distracted는 형태가 틀렸어요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "어법상 옳은 문장을 고르는 문제예요.",
+   "area": "문법",
+   "why": "②는 과거시제 동사 attempted와 had가 병렬로 연결되고 삽입구도 올바라 어법상 옳아요.",
+   "wrong": [
+    "① became 뒤에 부사 unpredictably가 아니라 형용사 unpredictable이 와야 해요.",
+    "③ Upon arrived → Upon arriving이에요.",
+    "④ enough comfortable → comfortable enough예요."
+   ],
+   "key": [
+    "보어",
+    "병렬",
+    "enough 어순"
+   ],
+   "summary": "②만 어법상 맞아요.",
+   "status": "ok",
+   "steps": [
+    "became 뒤에는 형용사 보어가 와야 해 unpredictably는 틀려요.",
+    "Upon 다음에는 동명사가 와야 해 Upon arriving이 맞아요.",
+    "enough는 형용사 뒤에 와서 comfortable enough가 맞아요.",
+    "②는 needless to say가 삽입되고 동사 had가 attempted와 병렬이라 옳아요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'digital turn'을 사회적 현실 속 디지털화의 역할에 초점을 둔 분석 전략으로 설명하는 글의 제목을 고르는 문제예요.",
+   "area": "제목",
+   "why": "글 전체가 사회적 현실이라는 맥락 안에서 디지털화를 분석하는 관점을 설명해 ④가 제목으로 알맞아요.",
+   "wrong": [
+    "① SNS 정체성 재구성은 예시 일부예요.",
+    "② 언어적 전환과의 대비는 보조 설명이에요.",
+    "③ 정보 공유 방법은 다루지 않아요."
+   ],
+   "key": [
+    "digital turn",
+    "digitalization",
+    "social reality"
+   ],
+   "summary": "사회적 현실 속 디지털화가 주제예요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장부터 digital turn이 사회적 현실 속 디지털화의 역할에 초점을 맞춘다고 했어요.",
+    "언어적 전환과 비교하며 사회적 현실이 디지털화로 규정된다고 해요.",
+    "SNS는 그 예시일 뿐이에요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "재생에너지 지원 캠페인 사례들의 순서를 정하는 문제예요.",
+   "area": "글의 순서",
+   "why": "(C)의 마지막 Solar Co-operative를 (A)가 This solar cooperative로 받고, (B)가 Similarly로 비슷한 미국 사례를 이어요.",
+   "wrong": [
+    "② (A)가 먼저 오면 This solar cooperative가 가리킬 대상이 없어요.",
+    "③ (B)의 Similarly가 비교 대상 없이 먼저 나올 수 없어요.",
+    "④ (B)가 (A)보다 앞서면 This solar cooperative의 연결이 끊겨요."
+   ],
+   "key": [
+    "지시어",
+    "Similarly",
+    "협동조합"
+   ],
+   "summary": "(C)-(A)-(B) 순서예요.",
+   "status": "ok",
+   "steps": [
+    "주어진 글은 재생에너지 지원 캠페인을 소개해요.",
+    "(C)가 영국 Westmill Wind Farm 협동조합을 소개하고 그것이 태양광 협동조합 결성에 영감을 주었다고 끝나요.",
+    "(A)의 This solar cooperative가 (C)의 Westmill Solar Co-operative를 받아요.",
+    "(B)는 Similarly로 미국 사례를 덧붙여 마지막이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "영화 Interstellar가 좋았다는 B에게 A가 한 질문을 고르는 문제예요.",
+   "area": "대화문",
+   "why": "빈칸 뒤 답이 영화에서 가장 좋았던 점(특수효과)이라 'What did you like the most about it?'이 맞아요.",
+   "wrong": [
+    "② 좋아하는 장르를 물으면 특수효과로 답하지 않아요.",
+    "③ 해외 홍보 여부와 답이 맞지 않아요.",
+    "④ 제작비 질문과 답이 맞지 않아요."
+   ],
+   "key": [
+    "대화",
+    "특수효과",
+    "질문"
+   ],
+   "summary": "특수효과 칭찬 → 가장 좋았던 점 질문이에요.",
+   "status": "ok",
+   "steps": [
+    "B가 '특수효과가 환상적이었다'고 답해요.",
+    "그러니 A는 무엇이 가장 좋았는지 물었어야 해요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 사람의 대화 중 어색한 것을 고르는 문제예요.",
+   "area": "대화문",
+   "why": "A의 '빨리 지나갔다'에 동의하면서 '지루하게 길었다(dragged on)'고 해 대화가 어색해요.",
+   "wrong": [
+    "① 긴장한 A에게 침착하라고 조언해 자연스러워요.",
+    "② 결혼 소식에 축하하고 날짜를 물어 자연스러워요.",
+    "④ 혀끝에서 맴돈다(기억이 안 난다)고 해 자연스러워요."
+   ],
+   "key": [
+    "drag on",
+    "tie the knot",
+    "tip of my tongue"
+   ],
+   "summary": "동의하며 반대 말 → ③이 어색해요.",
+   "status": "ok",
+   "steps": [
+    "③ A는 방학이 일주일처럼 빨리 지나갔다고 했어요.",
+    "B가 That's the word(맞아)라 동의하면서 '방학이 몇 주나 질질 늘어졌다'고 해 모순이에요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "여성과 남성의 대화 주제 차이에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "본문은 여성의 대화에 스포츠가 빠져 있다고 했으므로 ②가 일치하지 않아요.",
+   "wrong": [
+    "① 남자들은 여성 대화가 사소하다고 생각해 왔다고 했어요.",
+    "③ 여성은 주제를 빨리 바꾼다고 했어요.",
+    "④ 남성은 회의에서 여러 주제를 동시에 다룰 때 집중하기 어렵다고 했어요."
+   ],
+   "key": [
+    "gossiping",
+    "sports absent",
+    "topic"
+   ],
+   "summary": "여성 대화에 스포츠는 없어요.",
+   "status": "ok",
+   "steps": [
+    "여성의 대화는 건강·집·정치·패션 등 다양하지만 'sports are notably absent'라고 했어요.",
+    "②는 여성 대화 주제가 스포츠까지 이른다고 해 틀렸어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "15세기 자연철학과 아리스토텔레스에 관한 글에서 흐름에 맞지 않는 문장을 고르는 문제예요.",
+   "area": "무관한 문장",
+   "why": "아리스토텔레스 중심의 자연철학 흐름 속에 인쇄술 이야기를 넣은 ②가 흐름에서 벗어나요.",
+   "wrong": [
+    "① 고전 저자·아리스토텔레스의 중심성을 말해 흐름에 맞아요.",
+    "③ 아리스토텔레스가 학문의 기초였다고 해 맞아요.",
+    "④ 아랍 번역으로 전해진 아리스토텔레스의 체계를 말해 맞아요."
+   ],
+   "key": [
+    "Aristotle",
+    "natural philosophy",
+    "printing press"
+   ],
+   "summary": "인쇄술 이야기 ②가 무관해요.",
+   "status": "ok",
+   "steps": [
+    "글은 자연철학 발전에서 고전 저자, 특히 아리스토텔레스의 중요성을 다뤄요.",
+    "①③④는 모두 아리스토텔레스의 역할을 설명해요.",
+    "②는 인문주의자들이 인쇄술의 힘을 알아봤다는 내용으로 주제와 무관해요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "어법상 옳지 않은 문장을 고르는 문제예요.",
+   "area": "문법",
+   "why": "will 다음에 be와 동사 vary를 함께 쓸 수 없어 ③이 틀렸어요 (will vary).",
+   "wrong": [
+    "① Fire following an earthquake가 단수 주어, is로 옳아요.",
+    "② were considered to be 수동태로 옳아요.",
+    "④ was created by 수동태, 과거 시점으로 옳아요."
+   ],
+   "key": [
+    "조동사",
+    "동사원형",
+    "vary"
+   ],
+   "summary": "will be vary → will vary예요.",
+   "status": "ok",
+   "steps": [
+    "조동사 will 뒤에는 동사원형이 와야 해요.",
+    "will be vary는 be와 vary가 겹쳐 틀렸고 will vary가 맞아요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "중국 경제 둔화가 다른 곳의 성장을 '짓누를' 것이라는 빈칸 문제예요.",
+   "area": "빈칸 추론",
+   "why": "중국 경제가 세계 성장의 동력이었으니 그 둔화는 다른 곳 성장에 악영향을 주므로 weigh on이 맞아요.",
+   "wrong": [
+    "① speed up(가속하다)은 반대 의미예요.",
+    "③ lead to(초래하다)는 '성장을 초래한다'가 되어 어색해요.",
+    "④ result in도 '성장을 낳는다'가 되어 어색해요."
+   ],
+   "key": [
+    "weigh on",
+    "deceleration",
+    "global economy"
+   ],
+   "summary": "둔화 → 다른 곳 성장을 짓누름(weigh on)이에요.",
+   "status": "ok",
+   "steps": [
+    "중국 성장은 세계 경제를 이끈 연료였다고 했어요.",
+    "그 성장이 둔화되면 다른 곳의 성장에 부정적 영향을 줘요.",
+    "weigh on은 '~을 짓누르다, 부담을 주다'예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "원격 근무하는 팀원에게 더 많이 주어야 할 것을 고르는 빈칸 문제예요.",
+   "area": "빈칸 추론",
+   "why": "감시하지 않고 신뢰하며 책임을 넘기라는 내용이라 더 많은 autonomy를 줘야 해요.",
+   "wrong": [
+    "① work(일)를 더 주라는 내용이 아니에요.",
+    "② rewards(보상)는 언급되지 않아요.",
+    "③ restrictions(제한)는 반대 내용이에요."
+   ],
+   "key": [
+    "autonomy",
+    "trust",
+    "empowered"
+   ],
+   "summary": "신뢰·위임 → autonomy예요.",
+   "status": "ok",
+   "steps": [
+    "뒤에 신뢰, 감시 없이 일을 수행할 권한(empowered), 책임 위임 이야기가 나와요.",
+    "이는 '자율성(autonomy)'을 주는 것이에요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "유대교의 tikkun olam(세상을 고치다) 개념을 소개하는 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "세상을 고치는 행동을 통한 선함이 핵심이라 '세상을 치유하기 위해 일해야 한다'가 요지예요.",
+   "wrong": [
+    "② 공동체가 쉼터 역할을 해야 한다는 내용은 아니에요.",
+    "③ 선함을 믿음이 아니라 봉사(행동)로 개념화한다고 했어요.",
+    "④ 사원의 공동체 기여는 예시 일부예요."
+   ],
+   "key": [
+    "tikkun olam",
+    "repair the world",
+    "service"
+   ],
+   "summary": "행동으로 세상을 고쳐라가 요지예요.",
+   "status": "ok",
+   "steps": [
+    "'우리는 행동으로 정의된다', '부서진 것을 고치는 것이 우리의 일'이라고 했어요.",
+    "선함을 봉사에 기반한 것으로 보고 '세상에 어떤 선을 행하는가'를 물으라고 해요.",
+    "난민 후원은 실천 예시예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "스토아학파의 최악 상상 효과와 긍정적 사고의 대비를 연결하는 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "(A)는 추가, (B)는 대조라 Besides – by contrast 조합이 맞아요.",
+   "wrong": [
+    "① Nevertheless(그럼에도)는 (A)의 추가 관계와 맞지 않아요.",
+    "② for example은 (B)의 대조와 맞지 않아요.",
+    "④ However와 in conclusion 모두 맞지 않아요."
+   ],
+   "key": [
+    "Besides",
+    "by contrast",
+    "premeditation of evils"
+   ],
+   "summary": "추가 + 대조 → Besides, by contrast예요.",
+   "status": "ok",
+   "steps": [
+    "(A) 앞은 불안 감소, 뒤는 감사 증가라는 또 다른 효과를 덧붙여요 → Besides/Furthermore.",
+    "(B)는 앞의 부정적 시각화와 반대로 긍정적 사고는 미래만 본다는 대조예요 → by contrast."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'일은 경제적 안정 이상을 준다'는 문장이 들어갈 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "경제적 안정(paycheck)을 말한 뒤 'more than financial security'로 자신감·정체성 같은 다른 이점으로 넘어가는 ②가 알맞아요.",
+   "wrong": [
+    "① 아직 급여 이야기가 나오기 전이라 financial security를 받을 수 없어요.",
+    "③ 자신감 설명 뒤라 흐름 전환 위치가 아니에요.",
+    "④ 정체성 설명 뒤에는 In addition이 이미 이어져요."
+   ],
+   "key": [
+    "financial security",
+    "paycheck",
+    "self-confidence"
+   ],
+   "summary": "급여 문장 뒤 ②에 들어가요.",
+   "status": "ok",
+   "steps": [
+    "앞에 급여(paycheck), 즉 경제적 이점이 먼저 나와야 해요.",
+    "주어진 문장은 경제적 이점 다음, 자신감 같은 비경제적 이점 앞에 와요.",
+    "따라서 paycheck 문장 바로 뒤 ②예요."
+   ]
+  }
+ ]
+}
