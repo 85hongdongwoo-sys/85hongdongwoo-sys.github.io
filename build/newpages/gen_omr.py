@@ -27,6 +27,7 @@ INK_CSS = r"""
 #ink-bar .ib-w,#ink-bar .ib-b{position:absolute;right:-1px;top:-2px;color:#6E7290;min-width:14px;font-size:9px;font-style:normal;line-height:13px;background:#fff;border:1px solid #C9CDE6;border-radius:6px;padding:0 2px;text-align:center}
 #ink-bar .ink-sep{flex:none;width:24px;height:1px;background:#D3D6EC;margin:3px 0}
 #omr-pdfwrap.ink-has #omr-canvas{padding-left:66px}
+#ink-fabw,#ink-bar .ib-fold{display:none}
 #ink-pop{position:absolute;left:66px;top:48px;z-index:9;width:300px;max-height:calc(82vh - 24px);overflow:auto;box-sizing:border-box;background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(16,24,48,.26);padding:12px 14px 14px;font-size:13px;color:#1B1E3A;text-align:left}
 #ink-pop .ip-grip{display:none}
 #ink-pop .ip-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#ink-pop .ip-h b{font-weight:600;font-size:14px}
@@ -65,6 +66,11 @@ INK_CSS = r"""
 #ink-bar svg{width:18px;height:18px}
 #ink-bar .ib-w{display:none}
 #ink-bar .ink-sep{width:1px;height:26px;margin:0 3px}
+#ink-bar .ib-fold{display:flex;position:sticky;left:-6px;z-index:2;margin:0 4px 0 -6px;width:50px;border-radius:0;background:#fff;box-shadow:6px 0 8px -6px rgba(16,24,48,.25)}
+#ink-bar .ib-fold:hover{background:#fff}
+#omr-pdfwrap.ink-fold #ink-bar,#omr-pdfwrap.ink-fold #omr-zoom,#omr-pdfwrap.ink-fold #ink-pop{display:none!important}
+#omr-pdfwrap.ink-has.ink-fold #ink-fabw{display:block;position:sticky;top:calc(var(--ink-top,0px) + 8px);height:0;z-index:33}
+#ink-fab{position:absolute;right:12px;top:8px;height:44px;padding:0 16px;border:1px solid #D3D6EC;border-radius:22px;background:#fff;color:#3E4260;font:inherit;font-size:14px;font-weight:500;box-shadow:0 4px 14px rgba(16,24,48,.22);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #omr-pdfwrap.ink-has #omr-canvas{padding-left:10px}
 #ink-pop{position:fixed;left:0;right:0;top:auto;bottom:var(--ink-b,0px);width:auto;max-height:min(62vh,460px);border-radius:18px 18px 0 0;z-index:9001;box-shadow:0 -10px 30px rgba(16,24,48,.22);padding:8px 16px 16px;overscroll-behavior:contain}
 #ink-pop .ip-grip{display:block;width:40px;height:4px;border-radius:2px;background:#D3D6EC;margin:0 auto 8px}
@@ -81,7 +87,9 @@ INK_CSS = r"""
 
 _S = lambda d: '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'
 _B = lambda attr, icon, label, title, extra='': ('<button type="button" ' + attr + ' title="' + title + '">' + icon + extra + '<em class="ib-l">' + label + '</em></button>')
-INK_HTML = ('<div id="ink-bar" role="toolbar" aria-label="문제지 필기 도구" hidden>'
+INK_HTML = ('<div id="ink-fabw"><button type="button" id="ink-fab" aria-label="필기 도구 펼치기" title="필기 도구 펼치기">✏️ 펜</button></div>'
+  + '<div id="ink-bar" role="toolbar" aria-label="문제지 필기 도구" hidden>'
+  + _B('data-a="fold" class="ib-fold"', _S('<path d="M6 14.5l6-6 6 6"/>'), '접기', '필기 도구 접기')
   + _B('data-t="view" class="on"', _S('<path d="M8 13V5.5a1.5 1.5 0 013 0V12m0-1V4.5a1.5 1.5 0 013 0V12m0-.5V6.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L3.6 15a1.5 1.5 0 012.5-1.7L8 16"/>'), '보기', '보기·넘기기 (필기 안 함)')
   + _B('data-t="pen"', '<i class="ib-dot"></i>', '펜', '펜 — 한 번 더 누르면 색·굵기', '<small class="ib-w"></small>')
   + _B('data-t="pen2"', '<i class="ib-dot"></i>', '빨간펜', '빨간 펜', '<small class="ib-w"></small>')
@@ -272,6 +280,7 @@ var INK=(function(){var KEY='local',D={},tool='view',pages={},hist=[],redo=[],hi
  pop.addEventListener('change',function(e){if(e.target.type==='color'&&CFG[popK]){setC(e.target.value);scfg();paintBar();openPop(popK)}});
  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var t=b.getAttribute('data-t'),a=b.getAttribute('data-a');
   if(t){if(tool===t&&CFG[t]){if(pop.hidden||popK!==t)openPop(t);else closePop();return}setTool(t);if(!pop.hidden&&CFG[t])openPop(t);else closePop();return}
+  if(a==='fold'){setFold(true);return}
   if(a==='opt'){if(!pop.hidden&&popK===tool)closePop();else openPop(tool);return}
   closePop();
   if(a==='undo')undo();else if(a==='redo')redoF();else if(a==='eye')setHidden(!hidden);
@@ -280,12 +289,15 @@ var INK=(function(){var KEY='local',D={},tool='view',pages={},hist=[],redo=[],hi
    if(!confirm('이 문제지에 쓴 필기를 모두 지울까요? (바로 뒤 ‘취소’로 되돌릴 수 있어요)'))return;abort();hist.push({t:'clr',d:D});redo=[];D={};Object.keys(pages).forEach(function(p){draw(p);texts(p)});svNow();ub()}});
  document.addEventListener('keydown',function(e){if(bar.hidden||!(e.ctrlKey||e.metaKey))return;var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)))return;
   var k=(e.key||'').toLowerCase();if(k==='z'&&!e.shiftKey){e.preventDefault();undo()}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redoF()}});
+ var FOLD=false,lastTool=null;try{FOLD=localStorage.getItem('omrink_fold')==='1'}catch(e){}
+ function setFold(f){FOLD=f;try{localStorage.setItem('omrink_fold',f?'1':'')}catch(e){}if(pwrap)pwrap.classList.toggle('ink-fold',f);if(f){closePop();if(tool!=='view'){lastTool=tool;setTool('view')}}else if(lastTool){setTool(lastTool);lastTool=null}}
+ document.getElementById('ink-fab').addEventListener('click',function(){setFold(false)});
  function topOff(){var b=document.querySelector('.brandbar'),h=0;if(b){var cs=getComputedStyle(b);if(cs.display!=='none'&&/sticky|fixed/.test(cs.position))h=Math.round(b.getBoundingClientRect().height)}document.documentElement.style.setProperty('--ink-top',h+'px')}
  window.addEventListener('resize',function(){topOff();if(!pop.hidden)place()});
  var tT=0;function toast(m){place();toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tT);tT=setTimeout(function(){toastEl.hidden=true},2800)}
  paintBar();applyFinger();setHidden(false);ub();
  return {wrap:wrap,
-  reset:function(k){svNow();KEY=String(k||'local').slice(0,200);topOff();pages={};hist=[];redo=[];cur=null;ld();bar.hidden=false;if(pwrap)pwrap.classList.add('ink-has');setTool('view');closePop();applyFinger();setHidden(false);ub()},
+  reset:function(k){svNow();KEY=String(k||'local').slice(0,200);topOff();pages={};hist=[];redo=[];cur=null;ld();bar.hidden=false;if(pwrap){pwrap.classList.add('ink-has');pwrap.classList.toggle('ink-fold',FOLD)}lastTool=null;setTool('view');closePop();applyFinger();setHidden(false);ub()},
   hide:function(){bar.hidden=true;closePop();if(pwrap)pwrap.classList.remove('ink-has');tool='view';cls()}};})();
 """
 
