@@ -1,0 +1,616 @@
+{
+ "exam": "beobwon",
+ "year": "2018",
+ "subj": "eng",
+ "name": "2018 법원직 9급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 25,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "단기 스트레스와 달리 오래 지속되는 스트레스가 나타내는 신호(집중력 저하, 비관적 태도)를 설명하는 글의 주제를 고르는 문제예요.",
+   "area": "주제 파악",
+   "why": "글 전체가 지나친 스트레스의 징후를 나열하므로 'Signs of excessive stress'가 주제예요.",
+   "wrong": [
+    "① 단기 스트레스의 장점은 도입부에만 나와요.",
+    "② 산만함은 여러 신호 중 하나일 뿐이에요.",
+    "③ 비관주의도 두 번째 신호에 불과해요."
+   ],
+   "key": [
+    "excessive stress",
+    "signs",
+    "concentrate"
+   ],
+   "summary": "과도한 스트레스의 징후를 설명한 글이에요.",
+   "status": "ok",
+   "steps": [
+    "첫 문장에서 단기 스트레스는 이롭지만 'when stress lingers' 문제가 생긴다고 해요.",
+    "'People show some signs when they suffer from more stress than is healthy'가 핵심 문장이에요.",
+    "First(집중 못함), Second(비관적이 됨)로 신호를 나열해요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'white elephant'의 유래를 통해 이 표현이 무엇을 가리키는지 빈칸 (A), (B)를 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "유지비가 많이 들고(costly) 쓸모없는(worthless) 대상을 뜻하므로 ②가 알맞아요.",
+   "wrong": [
+    "① valuable … unprotected는 '쓸모없다'는 핵심과 맞지 않아요.",
+    "③ appropriate는 부정적 의미와 반대예요.",
+    "④ eco-friendly는 글과 무관해요."
+   ],
+   "key": [
+    "white elephant",
+    "costly",
+    "worthless"
+   ],
+   "summary": "white elephant는 돈만 들고 쓸모없는 것을 말해요.",
+   "status": "ok",
+   "steps": [
+    "흰 코끼리는 왕의 선물이라 거절할 수 없지만 유지비가 많이 들어 주인을 파산시킬 수 있었어요.",
+    "타지도 못해 거의 쓸모가 없었다(almost useless)고 해요.",
+    "따라서 '비용은 많이 들지만 쓸모없는' 것을 가리켜요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "칭찬에 대한 반응을 다룬 글에서 문맥상 어색한 낱말을 고르는 문제예요.",
+   "area": "어휘 추론",
+   "why": "예시와 맞추려면 'more likely to accept a compliment coming from a man'이어야 하므로 ③ less가 어색해요.",
+   "wrong": [
+    "① 칭찬에 그저 'Thank you'라고 하는 사람이 3분의 1뿐이라는 뜻으로 simply가 자연스러워요.",
+    "② 두 요구 사이에서의 딜레마라는 뜻으로 맞아요.",
+    "④ 남자 칭찬을 받아들이는 반응이라 affirmatively가 맞아요."
+   ],
+   "key": [
+    "compliment",
+    "accept",
+    "from a man"
+   ],
+   "summary": "남녀 모두 남성의 칭찬을 더 잘 받아들여요.",
+   "status": "ok",
+   "steps": [
+    "뒤의 예시에서 남자가 칭찬하면 여자는 긍정적으로 받아들이고(affirmatively), 여자가 칭찬하면 부정하거나 피해요.",
+    "즉 남녀 모두 남자의 칭찬을 '더' 잘 받아들인다는 내용이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "의장이 회의에서 합의를 이끄는 방법을 설명한 글의 빈칸 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "예시 제시와 반대 경우 제시이므로 for example … on the other hand인 ④가 알맞아요.",
+   "wrong": [
+    "① whereas는 (A)의 예시 기능과 맞지 않아요.",
+    "② therefore는 (B)의 대조 관계와 맞지 않아요.",
+    "③ whereas … for instance는 순서가 반대예요."
+   ],
+   "key": [
+    "chairperson",
+    "consensus",
+    "for example"
+   ],
+   "summary": "예시 → 반대 경우의 흐름이에요.",
+   "status": "ok",
+   "steps": [
+    "(A) 앞은 일반론(의견의 무게가 향하는 방향 찾기), 뒤는 5명 중 2명이 A안인 구체적 사례라 for example이에요.",
+    "(B) 앞은 4번 위원이 A안을 원하는 경우, 뒤는 B안을 원하는 반대 경우라 on the other hand예요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "고대 그리스 테아게네스가 신화를 자연현상 설명 시도로 본 내용의 제목을 고르는 문제예요.",
+   "area": "제목 파악",
+   "why": "신화가 과학적 탐구의 기초였다는 내용이라 'Myths: Basis of Scientific Inquiry'가 알맞아요.",
+   "wrong": [
+    "② 과학에 관한 오해를 없애는 내용이 아니에요.",
+    "③ 창조신화의 보편성은 일부 언급뿐이에요.",
+    "④ 신화가 세계관에 미치는 영향 정도는 다루지 않아요."
+   ],
+   "key": [
+    "myths",
+    "allegories",
+    "forerunners of science"
+   ],
+   "summary": "신화는 과학적 탐구의 출발점이었어요.",
+   "status": "ok",
+   "steps": [
+    "신화는 사람들이 이해하지 못한 자연현상을 설명하려는 과학적 유추였다고 해요.",
+    "이런 신화는 '어떤 면에서 과학의 선구자(forerunners of science)'였다고 해요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "헬싱키 발트해 청어 축제에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "주황색 텐트의 판매자들이 항구를 따라 청어를 판다는 내용과 ②가 일치해요.",
+   "wrong": [
+    "① 2년마다가 아니라 매년 열려요.",
+    "③ 핀란드 전역의 어부가 참여해요.",
+    "④ 각 대회(each competition) 우승자에게 트로피를 줘요."
+   ],
+   "key": [
+    "Baltic Herring Festival",
+    "orange tents",
+    "harbor"
+   ],
+   "summary": "판매자들은 항구에 주황 텐트를 치고 청어를 팔아요.",
+   "status": "ok",
+   "steps": [
+    "'Sellers in bright orange tents line the harbor and sell herring'이라고 해요.",
+    "축제는 매년(Every year) 열리고, 핀란드 전역 어부가 참여하며, 각 대회 우승자에게 트로피를 줘요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "언니와 방을 함께 쓰며 생긴 갈등을 해결한 글에서 문맥상 어색한 낱말을 고르는 문제예요.",
+   "area": "어휘 추론",
+   "why": "'Ultimately the matter was ___'는 해결되었다는 흐름이므로 resolved가 맞고 ③ aggravated(악화된)는 어색해요.",
+   "wrong": [
+    "① 관심사가 달랐다는 뜻으로 맞아요.",
+    "② 타협 시도라는 뜻으로 맞아요.",
+    "④ 함께 문제를 푸는 공통 관심사라 맞아요."
+   ],
+   "key": [
+    "aggravated",
+    "resolved",
+    "compromise"
+   ],
+   "summary": "갈등이 결국 해결된 흐름이라 aggravated가 어색해요.",
+   "status": "ok",
+   "steps": [
+    "서로 다른 관심사(dissimilar) 때문에 갈등이 있었고, 타협(compromise) 시도는 실패했어요.",
+    "시간과 에너지를 낭비하고 있음을 깨달았을 때 문제가 '해결'되었고, 공통 관심사(common interest)로 이어폰이라는 해법을 찾았어요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "게임 Age of Empires에서 경제와 전쟁의 균형을 설명한 글의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "방어를 소홀히 하면 '침략에 취약해진다'가 자연스러워 ③ vulnerable to invasion이 알맞아요.",
+   "wrong": [
+    "① 질병 면역은 무관해요.",
+    "② 변화에 대한 관용은 무관해요.",
+    "④ 오락 중독은 문맥과 맞지 않아요."
+   ],
+   "key": [
+    "defenses",
+    "vulnerable",
+    "balance"
+   ],
+   "summary": "방어를 소홀히 하면 침략에 취약해져요.",
+   "status": "ok",
+   "steps": [
+    "공격만 하는 플레이어는 자원이 고갈된다고 해요.",
+    "부자가 되는 데만 집중하고 방어(defenses)를 소홀히 하면 어떻게 되는지가 빈칸이에요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "버린 휴대폰으로 불법 벌목을 막는 장치를 다룬 글에서 흐름과 무관한 문장을 고르는 문제예요.",
+   "area": "무관한 문장",
+   "why": "④는 장치의 작동·효과와 관계없는 일반론이라 흐름에 맞지 않아요.",
+   "wrong": [
+    "① 장치를 발명한 내용으로 흐름에 맞아요.",
+    "② 장치의 작동 원리예요.",
+    "③ 장치가 주는 효과예요."
+   ],
+   "key": [
+    "illegal logging",
+    "RFCx",
+    "cell phones"
+   ],
+   "summary": "④는 장치 설명과 무관한 문장이에요.",
+   "status": "ok",
+   "steps": [
+    "글은 RFCx 장치가 전기톱 소리를 감지해 경비원에게 알리는 내용이에요.",
+    "④는 열대우림 파괴 원인 전반(농업, 광업 등)을 말해 장치 이야기 흐름에서 벗어나요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "교향곡의 예를 들어 관계들 사이의 관계를 파악하는 능력을 강조한 글의 제목을 고르는 문제예요.",
+   "area": "제목 파악",
+   "why": "부분보다 전체를 보는 사고를 강조하므로 'Seeing the Big Picture'가 알맞아요.",
+   "wrong": [
+    "① 음악의 힘은 예시일 뿐이에요.",
+    "③ 창의성의 본질은 직접 다루지 않아요.",
+    "④ 협업의 차이는 주제가 아니에요."
+   ],
+   "key": [
+    "symphony",
+    "holistic thinking",
+    "big picture"
+   ],
+   "summary": "전체를 보는 능력이 핵심이에요.",
+   "status": "ok",
+   "steps": [
+    "작곡가·지휘자의 궁극적 목표는 개별 관계가 아니라 그것을 전체로 묶는 능력이라고 해요.",
+    "이 능력은 systems thinking, gestalt thinking, holistic thinking이라고 불린다고 해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "형사·민사 사건의 입증책임을 설명한 글에서 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "'refer to A as B'의 수동형은 'A is referred to as B'이므로 ④ referring은 referred가 되어야 해요.",
+   "wrong": [
+    "① persuade the trier that 절로 맞아요.",
+    "② 평결이 '내려지다'라는 수동으로 맞아요.",
+    "③ civil cases를 꾸미는 관계부사 where로 맞아요."
+   ],
+   "key": [
+    "refer to A as B",
+    "수동태",
+    "burden of proof"
+   ],
+   "summary": "is referred to as가 맞는 형태예요.",
+   "status": "ok",
+   "steps": [
+    "this(이 기준)는 '언급되는' 대상이므로 수동태 'is referred to as'가 되어야 해요.",
+    "is 뒤에 referring을 쓰면 진행형 능동이 되어 의미가 맞지 않아요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "에스코피에의 주방 분업 방식에서 'This system'이 가리키는 것을 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "This system은 주방을 여러 구역으로 나눠 식사를 준비하는 방식이라 ④가 알맞아요.",
+   "wrong": [
+    "① 구역 간 경쟁은 언급이 없어요.",
+    "② 재료 준비 공간 확대는 아니에요.",
+    "③ 수석 셰프의 배분은 일부 과정일 뿐이에요."
+   ],
+   "key": [
+    "Escoffier",
+    "sections",
+    "kitchen"
+   ],
+   "summary": "This system은 주방 분업 체계예요.",
+   "status": "ok",
+   "steps": [
+    "에스코피에는 주방을 다섯 구역으로 나누어 각 구역이 맡은 요리를 하게 했어요.",
+    "한 주문도 여러 구역이 나눠 만들고 수석 셰프가 조립해 손님에게 냈어요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "맥아담스의 정체성 관점을 요약문으로 정리하는 문제예요.",
+   "area": "요약문 완성",
+   "why": "정체성은 우리가 만드는 이야기(narrative)이고 사실(factual)일 수도 아닐 수도 있어 ④가 알맞아요.",
+   "wrong": [
+    "① adventure는 글쓴이 개인의 예일 뿐이에요.",
+    "② image, visible은 핵심과 맞지 않아요.",
+    "③ door, available은 무관해요."
+   ],
+   "key": [
+    "identity",
+    "story",
+    "true"
+   ],
+   "summary": "정체성은 사실 여부와 무관한 자기 이야기예요.",
+   "status": "ok",
+   "steps": [
+    "정체성은 과거와 현재를 이해하려고 스스로에게 하는 '이야기(story)'라고 해요.",
+    "이야기가 사실일 필요는 없고, 믿음이 사실인지 여부는 거의 상관없다고 해요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "셜록 홈스와 왓슨의 대화에서 가리키는 대상이 다른 하나를 고르는 문제예요.",
+   "area": "지칭 추론",
+   "why": "①②③은 홈스, ④는 왓슨을 가리켜요.",
+   "wrong": [
+    "① 홈스를 가리켜요.",
+    "② 홈스를 가리켜요.",
+    "③ 홈스를 가리켜요."
+   ],
+   "key": [
+    "Holmes",
+    "Watson",
+    "yourself"
+   ],
+   "summary": "④만 왓슨을 가리켜요.",
+   "status": "ok",
+   "steps": [
+    "① his companion은 왓슨이 지켜보던 홈스예요.",
+    "② 'Me?'는 '너에 대해'라는 말에 되묻는 홈스예요.",
+    "③ myself는 'I(홈스)'를 강조해요. ④ yourself는 홈스가 'you(왓슨)'에게 하는 말이에요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "맨해튼과 브루클린 사이 다리 필요성을 다룬 글에서 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "목적어를 가진 능동 의미이므로 ② connected는 connecting이 되어야 해요.",
+   "wrong": [
+    "① 'and so was the number'는 도치 구문으로 맞아요.",
+    "③ 가주어 it으로 맞아요.",
+    "④ ships를 꾸미는 현재분사로 맞아요."
+   ],
+   "key": [
+    "분사",
+    "능동",
+    "connecting"
+   ],
+   "summary": "목적어가 있는 능동이면 현재분사예요.",
+   "status": "ok",
+   "steps": [
+    "'a bridge ___ Manhattan and Brooklyn'은 다리가 두 곳을 '연결하는' 능동 관계예요.",
+    "뒤에 목적어가 있으므로 현재분사 connecting이 되어야 해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "P2P 대출을 다룬 글에서 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "본동사가 이미 있으므로 ③ enabled는 분사구문 enabling이 되어야 해요.",
+   "wrong": [
+    "① has become 현재완료로 맞아요.",
+    "② 과거 예측 속 would로 맞아요.",
+    "④ 'Being matched'는 수동 동명사 주어로 맞아요."
+   ],
+   "key": [
+    "분사구문",
+    "본동사",
+    "enabling"
+   ],
+   "summary": "본동사가 있으면 분사구문을 써요.",
+   "status": "ok",
+   "steps": [
+    "'P2P lending is the practice … through online services that match …, ___ both parties to go around …'에서 이미 본동사 is가 있어요.",
+    "따라서 뒤는 분사구문이 되어야 하므로 enabling이 맞아요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "나이 든 타자가 홈런인 줄 알았던 타구가 평범한 플라이가 된 장면에서 'I'의 심경을 고르는 문제예요.",
+   "area": "심경 파악",
+   "why": "기대가 무너진 실망감이라 ④ disappointed가 알맞아요.",
+   "wrong": [
+    "① 질투할 대상이 없어요.",
+    "② 결말이 기쁘지 않아요.",
+    "③ 열정적인 감정과 맞지 않아요."
+   ],
+   "key": [
+    "pop-up",
+    "maddening",
+    "disappointed"
+   ],
+   "summary": "홈런 기대가 플라이로 끝난 실망이에요.",
+   "status": "ok",
+   "steps": [
+    "처음엔 멋진 일을 해냈다고 확신했어요(convinced that I had done something fabulous).",
+    "하지만 공은 팝업에 불과했고 'maddening game'이라고 해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "신체 기술 학습에서 정신과 신체의 분리를 다룬 글에서 문맥상 어색한 낱말을 고르는 문제예요.",
+   "area": "어휘 추론",
+   "why": "분리가 더 분명해진다는 흐름이므로 ② less는 more가 되어야 해요.",
+   "wrong": [
+    "① 정신과 몸의 분리라는 뜻으로 맞아요.",
+    "③ 실력이 나아진다는 뜻으로 맞아요.",
+    "④ 충분히 연습하면 자동적이 된다는 뜻으로 맞아요."
+   ],
+   "key": [
+    "separation",
+    "apparent",
+    "automatic"
+   ],
+   "summary": "기술 학습 초기엔 몸과 마음의 분리가 더 뚜렷해져요.",
+   "status": "ok",
+   "steps": [
+    "기술을 처음 배우면 여러 동작과 단계를 의식해야 하고 몸이 서툴게 반응한다는 것을 알게 돼요.",
+    "즉 정신과 몸의 분리가 '더' 뚜렷해진다(more apparent)는 흐름이에요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "모나리자 미소를 설명한 글에서 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "make의 목적격 보어 자리에 3인칭 단수형 seems를 쓸 수 없어 ③이 틀렸어요.",
+   "wrong": [
+    "① way of + 동명사로 맞아요.",
+    "② peripheral vision을 꾸미는 관계대명사로 맞아요.",
+    "④ the fact와 동격인 that절로 맞아요."
+   ],
+   "key": [
+    "사역동사",
+    "동사원형",
+    "make"
+   ],
+   "summary": "make + 목적어 + 동사원형 구조예요.",
+   "status": "ok",
+   "steps": [
+    "사역동사 make는 'make + 목적어 + 동사원형/형용사' 구조를 써요.",
+    "'making the smile seem broader'가 되어야 해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "아기의 뇌가 양육자와의 관계 속에서 발달한다는 글에 주어진 문장을 넣는 문제예요.",
+   "area": "문장 삽입",
+   "why": "주어진 문장이 ②에 들어가야 then이 가리키는 시점이 생겨 흐름이 자연스러워요.",
+   "wrong": [
+    "① 아직 양육자의 반응 설명이 이어지는 중이에요.",
+    "③ 좌뇌 성숙과 '이중 발달' 사이를 끊어요.",
+    "④ 좌뇌로 우뇌 감정을 말하게 되는 결과 부분이에요."
+   ],
+   "key": [
+    "brain development",
+    "caregivers",
+    "It is then"
+   ],
+   "summary": "then이 '두 살 무렵'을 받아요.",
+   "status": "ok",
+   "steps": [
+    "주어진 문장은 '두 살 무렵 뇌에 뚜렷한 고유의 패턴이 생긴다'는 내용이에요.",
+    "② 뒤 'It is then that our left brains mature…'의 then이 '두 살 무렵'을 가리켜요."
+   ]
+  },
+  {
+   "n": 21,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "인류가 위치를 찾으려 애써 온 역사와 GPS를 다룬 글에 주어진 문장을 넣는 문제예요.",
+   "area": "문장 삽입",
+   "why": "과거 설명이 끝나고 'As long as you have a GPS…'가 시작되기 전인 ③이 알맞아요.",
+   "wrong": [
+    "① 과거 어려움 설명 중간이에요.",
+    "② 해결 노력 설명 중간이에요.",
+    "④ GPS 설명이 이미 시작된 뒤예요."
+   ],
+   "key": [
+    "GPS",
+    "Nowadays",
+    "navigate"
+   ],
+   "summary": "과거에서 현재로 넘어가는 곳에 들어가요.",
+   "status": "ok",
+   "steps": [
+    "앞부분은 지도·이정표·별을 이용해 길을 찾던 과거 이야기예요.",
+    "주어진 문장 'Nowadays, it is much easier…'는 현재로 넘어가는 전환이고, 뒤에 GPS 설명이 이어져요."
+   ]
+  },
+  {
+   "n": 22,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "좋은 광고는 겉으로 보이지 않는 부분에서 시작해야 한다는 글의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "좋은 광고는 보이지 않는 부분에서 시작하므로 ② the invisible part가 알맞아요.",
+   "wrong": [
+    "① 효과적 도구는 막연해요.",
+    "③ 기업의 필요가 아니라 소비자의 필요예요.",
+    "④ 표면적 요소는 오히려 부차적이라고 했어요."
+   ],
+   "key": [
+    "advertising",
+    "invisible",
+    "consumer motives"
+   ],
+   "summary": "좋은 광고는 보이지 않는 부분에서 시작해요.",
+   "status": "ok",
+   "steps": [
+    "광고의 보이지 않는 부분이 성공과 더 관련이 있다고 해요.",
+    "표면적 요소가 효과를 내려면 소비자의 실제 동기·문제를 말해야 한다고 해요."
+   ]
+  },
+  {
+   "n": 23,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "프리스비의 탄생 과정을 다룬 글에 주어진 문장을 넣는 문제예요.",
+   "area": "문장 삽입",
+   "why": "Pluto Platter 제작 다음, 1960년대 인기 설명 앞인 ④가 알맞아요.",
+   "wrong": [
+    "① 아직 케이크 팬을 팔던 시기예요.",
+    "② 1938년 이후 새 원반 개발 전이에요.",
+    "③ Pluto Platter가 아직 등장하기 전이에요."
+   ],
+   "key": [
+    "Frisbee",
+    "Pluto Platter",
+    "Wham-O"
+   ],
+   "summary": "Pluto Platter 개발 뒤에 권리 매입이 와요.",
+   "status": "ok",
+   "steps": [
+    "주어진 문장은 Wham-O가 '1년 뒤' 권리를 사 Frisbee로 이름을 바꿨다는 내용이에요.",
+    "③ 뒤에서 Pluto Platter를 만들었고, ④ 뒤 'By the mid-1960s it got so popular…'는 프리스비라는 이름 이후의 인기예요."
+   ]
+  },
+  {
+   "n": 24,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "새 관심의 시작은 스스로 잘 알아채지 못한다는 글의 빈칸을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "아직 자각하기 어려운 시점이므로 ③ premature가 알맞아요.",
+   "wrong": [
+    "① relevant는 글의 논리와 반대예요.",
+    "② necessary도 반대 의미예요.",
+    "④ uncommon은 문맥과 맞지 않아요."
+   ],
+   "key": [
+    "interest",
+    "unnoticed",
+    "premature"
+   ],
+   "summary": "관심 초기엔 열정을 따지는 것이 시기상조예요.",
+   "status": "ok",
+   "steps": [
+    "관심이 생기기 시작할 때는 그 일을 잘 의식하지 못한다고 해요.",
+    "그러니 시작 단계에서 열정을 찾았는지 며칠마다 묻는 건 '시기상조'예요."
+   ]
+  },
+  {
+   "n": 25,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "사자 피해를 막는 LED 장치를 만든 리처드 이야기에서 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "부정어구 문두 도치가 일어나야 하므로 ③ lions crossed가 틀렸어요.",
+   "wrong": [
+    "① 배터리로 '작동되는' 수동 분사로 맞아요.",
+    "② 앞 절 내용을 받는 관계대명사 which로 맞아요.",
+    "④ 서로라는 뜻의 one another로 맞아요."
+   ],
+   "key": [
+    "도치",
+    "Never again",
+    "조동사"
+   ],
+   "summary": "부정어가 문두에 오면 도치해요.",
+   "status": "ok",
+   "steps": [
+    "부정어 Never again이 문장 앞에 오면 주어와 조동사가 도치돼요.",
+    "따라서 'Never again did lions cross Richard's fence'가 되어야 해요."
+   ]
+  }
+ ]
+}
