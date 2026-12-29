@@ -1,0 +1,533 @@
+{
+ "exam": "gukhoe9",
+ "year": "2017",
+ "subj": "eng",
+ "name": "2017 국회직 9급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "젊은 변호사가 졸업장을 ostentatiously(과시하듯) 걸었다는 문장에서 밑줄 의미를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "ostentatiously와 boastfully는 모두 '뽐내며, 과시적으로'라는 뜻이에요.",
+   "wrong": [
+    "① exceptionally는 '예외적으로'예요.",
+    "② confidently는 '자신 있게'예요.",
+    "③ tentatively는 '잠정적으로, 머뭇거리며'예요.",
+    "④ irrationally는 '비이성적으로'예요."
+   ],
+   "key": [
+    "ostentatiously",
+    "boastfully",
+    "과시"
+   ],
+   "summary": "ostentatiously = boastfully예요.",
+   "status": "ok",
+   "steps": [
+    "ostentatiously는 '남에게 보이려고 과시적으로'라는 뜻이에요.",
+    "졸업장을 사무실 문에 건 행동과 잘 어울려요.",
+    "같은 뜻은 boastfully(자랑하듯)예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 여성 사이의 altercation이 행인들의 관심을 끌었다는 문장에서 밑줄 의미를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "altercation은 시끄러운 말싸움을 뜻하므로 wordy quarrel이 가장 가까워요.",
+   "wrong": [
+    "① fist fight는 주먹다짐이에요.",
+    "② discrepancy는 불일치예요.",
+    "④ mutual consent는 상호 합의예요.",
+    "⑤ loud conversation은 시끄러운 대화일 뿐 다툼이 아니에요."
+   ],
+   "key": [
+    "altercation",
+    "quarrel",
+    "언쟁"
+   ],
+   "summary": "altercation = 말다툼이에요.",
+   "status": "ok",
+   "steps": [
+    "altercation은 '말다툼, 언쟁'이라는 뜻이에요.",
+    "행인의 시선을 끈 소란스러운 다툼이라는 문맥과 맞아요.",
+    "가장 가까운 것은 wordy quarrel(말다툼)이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "시간(비언어 신호)은 덜 의식적으로 조작되므로 말보다 덜 '왜곡된다'는 흐름의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론-어휘",
+   "why": "의식적 조작이 적으니 말보다 덜 왜곡된다는 뜻의 distorted가 맞아요.",
+   "wrong": [
+    "① promulgated는 '공포된'이에요.",
+    "② apprehended는 '이해된/체포된'이에요.",
+    "③ derogated는 '폄하된'이에요.",
+    "⑤ unveiled는 '드러난'이에요."
+   ],
+   "key": [
+    "distorted",
+    "manipulate",
+    "비언어"
+   ],
+   "summary": "덜 조작 → 덜 왜곡이에요.",
+   "status": "ok",
+   "steps": [
+    "Time talks, speaks more plainly than words라고 해 시간이 말보다 솔직하다고 해요.",
+    "덜 의식적으로 조작되므로(manipulated less consciously) 말보다 덜 '왜곡되기' 쉽다는 내용이 와야 해요.",
+    "마지막 문장 'It can shout the truth where words lie'와도 이어져요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "remember 뒤에 지나가는 검은 형체를 '본 것'을 기억했다는 의미의 형태를 고르는 문제예요.",
+   "area": "어법-동명사",
+   "why": "과거의 경험을 기억하는 것이므로 remember 뒤에 동명사 seeing이 와요.",
+   "wrong": [
+    "① seen은 remember 목적어로 쓸 수 없어요.",
+    "② to see는 앞으로 할 일을 기억하는 뜻이에요.",
+    "④ being seen은 수동이라 '보여진 것'이 돼요.",
+    "⑤ to be seen은 수동·미래 의미라 맞지 않아요."
+   ],
+   "key": [
+    "remember -ing",
+    "동명사",
+    "to부정사"
+   ],
+   "summary": "과거 일 기억은 remember -ing예요.",
+   "status": "ok",
+   "steps": [
+    "remember + 동명사는 '(과거에) ~한 것을 기억하다'예요.",
+    "remember + to부정사는 '(앞으로) ~할 것을 기억하다'예요.",
+    "형사가 사건을 물었을 때 과거에 본 일을 떠올린 것이므로 remembered seeing a black figure가 맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "파라오 무덤의 위험에 관한 글에서 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "'존재할 수도 있다'는 could also be present이므로 be가 빠진 ④가 틀려요.",
+   "wrong": [
+    "① 수동태로 맞아요.",
+    "② bacteria가 복수 주어라 grow가 맞아요.",
+    "③ 접속사 + 과거분사 생략 구문이 맞아요.",
+    "⑤ 주어 archaeologists의 동사로 맞아요."
+   ],
+   "key": [
+    "be present",
+    "조동사",
+    "수동태"
+   ],
+   "summary": "could also be present가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "① 무덤이 '봉인된' 것이므로 수동태 were sealed가 맞아요.",
+    "③ if (they are) inhaled로 수동 분사구문이 맞고, ⑤ archaeologists가 주어인 현재 동사 wear도 맞아요.",
+    "④ could also 뒤에는 동사원형이 와야 하는데 present는 형용사 '존재하는'으로 써야 하므로 be present가 돼야 해요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "미국 산업가들이 철학적 정당화를 위해 '의지했던' 사람이 스펜서라는 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론-구동사",
+   "why": "산업가들이 부 추구의 철학적 근거를 얻으려 스펜서에게 기댔다는 뜻이라 turned to가 맞아요.",
+   "wrong": [
+    "① gave in은 '굴복하다'예요.",
+    "② put aside는 '제쳐두다'예요.",
+    "④ laid away는 '저축하다, 치워두다'예요.",
+    "⑤ changed into는 '~로 바뀌다'예요."
+   ],
+   "key": [
+    "turn to",
+    "social Darwinism",
+    "Spencer"
+   ],
+   "summary": "turn to A for B = A에 의지하다예요.",
+   "status": "ok",
+   "steps": [
+    "사회 다윈주의가 부의 축적을 '자연 질서'로 믿게 도왔다고 해요.",
+    "whom이 목적어이고 'for the philosophical justification'이 이어지므로 '~에게 의지하다'가 필요해요.",
+    "turn to A for B = B를 얻으려고 A에게 의지하다예요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "임대 건물주가 최고의 책임보험을 사야 하는 이유를 잇는 연결어를 고르는 문제예요.",
+   "area": "빈칸 추론-연결어",
+   "why": "보험이 없을 경우의 결과를 말하므로 Otherwise가 자연스러워요.",
+   "wrong": [
+    "① Likewise는 유사 나열이에요.",
+    "③ In contrast는 대조예요.",
+    "④ Accordingly는 결과예요.",
+    "⑤ As a result는 결과예요."
+   ],
+   "key": [
+    "Otherwise",
+    "책임보험",
+    "연결어"
+   ],
+   "summary": "보험 안 들면 → Otherwise예요.",
+   "status": "ok",
+   "steps": [
+    "앞 문장은 투자를 지키려고 최고의 책임보험을 사야 한다는 내용이에요.",
+    "뒤 문장은 사고 한 번이면 자산 가치가 다 날아갈 수 있다는 내용이에요.",
+    "'그렇게 하지 않으면'의 뜻이므로 Otherwise가 맞아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "선진국 원조금의 효과에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "원조금이 늘 효과적으로 쓰인 것은 아니라는 ⑤가 'often ended up being used ineffectively'와 일치해요.",
+   "wrong": [
+    "① 감시가 엄격해서가 아니라 오히려 감시 강화가 대안으로 제시돼요.",
+    "② 효과적 사용을 의심하는 사람이 많아요.",
+    "③ 전부가 아니라 종종 도난당했어요.",
+    "④ 오히려 의존하게 된다고 해요."
+   ],
+   "key": [
+    "foreign aid",
+    "dependent",
+    "ineffectively"
+   ],
+   "summary": "원조금이 늘 효과적이진 않았어요.",
+   "status": "ok",
+   "steps": [
+    "원조금이 비효율적으로 쓰이거나 부패 관리에게 도난당하는 경우가 '종종(often)' 있었다고 해요.",
+    "가난한 나라가 원조금에 의존하게 되는 문제도 있다고 해요.",
+    "찬성 측은 더 철저히 감시해야 한다고 주장해요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "싱가포르에서 활동하는(operating) NGO, Think Center라고 불리는(called) 형태를 고르는 문제예요.",
+   "area": "어법-분사",
+   "why": "능동의 자동사 operate는 operating, 수동 의미의 call은 called가 와야 해요.",
+   "wrong": [
+    "① calling은 능동이라 틀려요.",
+    "② operated는 자동사 의미에 맞지 않아요.",
+    "③ operation은 명사라 수식할 수 없어요.",
+    "⑤ operated, calling 모두 틀려요."
+   ],
+   "key": [
+    "현재분사",
+    "과거분사",
+    "operate"
+   ],
+   "summary": "operating NGO, called Think Center예요.",
+   "status": "ok",
+   "steps": [
+    "(A) NGO가 싱가포르에서 '운영되는/활동하는' 것으로, operate는 자동사로 '활동하다'이므로 현재분사 operating이 맞아요.",
+    "(B) NGO가 Think Center라고 '불리는' 것이므로 수동 의미의 과거분사 called가 맞아요.",
+    "따라서 operating - called예요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "말이 생각에 영향을 주는가를 다루는 글의 순서를 정하는 문제예요.",
+   "area": "글의 순서",
+   "why": "Cape York·Boroditsky 소개 → 이유(절대 방위 언어) → 구체 비교 순서라 (C)-(A)-(B)예요.",
+   "wrong": [
+    "① (A)가 먼저 오면 Boroditsky·Cape York 소개가 없어요.",
+    "② (B)의 In contrast가 앞 내용 없이 나와요.",
+    "③ (B)가 먼저 올 수 없어요.",
+    "⑤ (B)가 (A)의 설명보다 앞설 수 없어요."
+   ],
+   "key": [
+    "Kuuk Thaayorre",
+    "절대방위",
+    "Boroditsky"
+   ],
+   "summary": "(C) 질문 → (A) 답 → (B) 예시예요.",
+   "status": "ok",
+   "steps": [
+    "주어진 글은 답이 호주 북동부에 있을지 모른다고 해요.",
+    "(C)에서 Boroditsky가 Cape York 원주민 아이들이 방위를 정확히 안다고 소개하고 But why?로 질문해요.",
+    "(A)에서 Kuuk Thaayorre가 절대 방위만 쓴다고 답하고, (B)에서 영어와 비교한 예를 들어요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "윗사람 말을 무조건 따르는 사람을 flattering이라 한 문장에서 밑줄 의미를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "윗사람에게 무조건 맞추는 아첨하는 태도이므로 obsequious가 가까워요.",
+   "wrong": [
+    "① intractable은 '다루기 힘든'이에요.",
+    "② suspicious는 '의심 많은'이에요.",
+    "④ consecutive는 '연속적인'이에요.",
+    "⑤ extraordinary는 '비범한'이에요."
+   ],
+   "key": [
+    "flattering",
+    "obsequious",
+    "아첨"
+   ],
+   "summary": "flattering = obsequious예요.",
+   "status": "ok",
+   "steps": [
+    "윗사람이 제안하는 것은 뭐든 생각 없이 받아들인다고 해요.",
+    "flattering은 '아첨하는'이라는 뜻이에요.",
+    "같은 뜻은 obsequious(비굴하게 아첨하는)예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "화석 일부가 누군가에 의해 fabricated(조작)됐다는 문장에서 밑줄 의미를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "fabricated는 위조·날조됐다는 뜻으로 falsified와 같아요.",
+   "wrong": [
+    "② replaced는 '교체된'이에요.",
+    "③ implanted는 '심어진'으로 planted와 비슷하지만 위조 의미가 없어요.",
+    "④ duplicated는 '복제된'이에요.",
+    "⑤ eradicated는 '근절된'이에요."
+   ],
+   "key": [
+    "fabricate",
+    "falsify",
+    "위조"
+   ],
+   "summary": "fabricated = falsified예요.",
+   "status": "ok",
+   "steps": [
+    "화석이 현대에 구덩이에 '심어졌다(planted)'고 주장하는 문맥이에요.",
+    "fabricate는 '위조하다, 날조하다'예요.",
+    "같은 뜻은 falsified예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "친구들이 소개한 활동이 관심을 끌었지만 결국 이혼의 낙담을 이기지 못했다는 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론-어휘",
+   "why": "관심을 끈 '흥미로운' 활동과 이혼으로 인한 '낙담'이 짝을 이뤄 ⑤가 맞아요.",
+   "wrong": [
+    "① rejoice는 동사 '기뻐하다'라 맞지 않아요.",
+    "② embarrassing은 관심을 끌 활동으로 어색하고 animosity는 적대감이에요.",
+    "③ serenity(평온)는 극복할 대상이 아니에요.",
+    "④ frustrating 활동은 관심을 끌 수 없어요."
+   ],
+   "key": [
+    "intriguing",
+    "despondence",
+    "Although"
+   ],
+   "summary": "흥미로운 활동 vs 낙담이에요.",
+   "status": "ok",
+   "steps": [
+    "(A)는 관심을 끄는 데 성공한 활동이므로 긍정적인 '흥미로운'이 와야 해요.",
+    "(B)는 결혼 파탄에 대해 극복하지 못한 감정이므로 '낙담, 절망'이 와야 해요.",
+    "intriguing - despondence가 두 조건을 모두 만족해요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문장 중 어법상 틀린 것을 고르는 문제예요.",
+   "area": "어법-분사구문",
+   "why": "she는 비교하는 주체가 아니라 비교되는 대상이므로 Comparing을 Compared로 고쳐야 해요.",
+   "wrong": [
+    "① 완료 분사구문 부정이 맞아요.",
+    "③ walking이 couple을 수식해 맞아요.",
+    "④ found my watch missing(5형식)이 맞아요.",
+    "⑤ until (he was) allowed 생략이 맞아요."
+   ],
+   "key": [
+    "분사구문",
+    "Compared with",
+    "수동"
+   ],
+   "summary": "비교되는 대상은 Compared with예요.",
+   "status": "ok",
+   "steps": [
+    "분사구문의 의미상 주어는 주절 주어와 같아요.",
+    "②에서 she가 그녀의 언니와 '비교되는' 것이므로 수동 Compared with가 돼야 해요.",
+    "나머지는 능동 분사구문이나 생략 구문으로 맞아요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "문장 중 어법상 맞는 것을 고르는 문제예요.",
+   "area": "어법-동사",
+   "why": "had better + 동사원형, attend to + 명사가 모두 올바른 ②가 맞아요.",
+   "wrong": [
+    "① await for가 틀려요(await 또는 wait for).",
+    "③ resembles to가 틀려요.",
+    "④ explained me the meaning이 틀려요.",
+    "⑤ discuss about이 틀려요."
+   ],
+   "key": [
+    "attend to",
+    "타동사",
+    "explain"
+   ],
+   "summary": "await·resemble·discuss는 전치사 없이 써요.",
+   "status": "ok",
+   "steps": [
+    "attend to는 '~에 주의를 기울이다, 전념하다'로 You'd better attend to your study는 맞아요.",
+    "await, resemble, discuss는 타동사라 전치사를 쓰지 않아요.",
+    "explain은 4형식을 쓰지 않아 explain the meaning to me로 써야 해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "휴대폰 문제를 말한 손님에게 직원이 할 말을 고르는 대화 문제예요.",
+   "area": "대화 완성",
+   "why": "막연한 문제 제기 뒤 구체적인 증상이 이어지므로 Could you be more specific?이 자연스러워요.",
+   "wrong": [
+    "② 문제를 어디서 발견했는지는 답과 맞지 않아요.",
+    "③ 원인을 묻는 것은 손님이 알 수 없는 내용이에요.",
+    "④ 폰을 좋아한다는 말은 흐름에 어긋나요.",
+    "⑤ 리퍼 여부는 증상 설명 전이라 어색해요."
+   ],
+   "key": [
+    "be more specific",
+    "배터리",
+    "대화"
+   ],
+   "summary": "막연한 문제 → 구체적으로 말해 달라고 해요.",
+   "status": "ok",
+   "steps": [
+    "B가 '폰에 문제가 있다'고만 막연히 말해요.",
+    "빈칸 다음 B가 배터리가 몇 시간밖에 안 간다고 구체적으로 설명해요.",
+    "따라서 '좀 더 구체적으로 말씀해 주시겠어요?'가 와야 해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "창의적 사고에서 규칙을 가끔 '깨뜨린다'는 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "엉뚱한 시도와 낯선 탐색처럼 규칙을 가끔 깨는 것이 창의적 태도와 어울려요.",
+   "wrong": [
+    "② analyze는 규칙 분석이라 문맥과 맞지 않아요.",
+    "③ observe는 규칙을 지키는 것이라 반대예요.",
+    "④ arrange는 맞지 않아요.",
+    "⑤ estimate는 맞지 않아요."
+   ],
+   "key": [
+    "creative thinking",
+    "break the rules",
+    "outlook"
+   ],
+   "summary": "창의성 = 규칙을 깨는 태도예요.",
+   "status": "ok",
+   "steps": [
+    "창의적 태도는 엉뚱하고 비실용적인 아이디어도 시도하는 것이라 해요.",
+    "빈칸 뒤 '특이한 바깥 장소에서 아이디어를 찾는다'와 나란히 와요.",
+    "관습을 벗어나는 행동이므로 break the rules가 맞아요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "선택지가 많을 때의 문제를 다룬 글에서 주어진 문장이 들어갈 곳을 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "'우습다 → 중요한 문제면 우습지 않다 → 생명유지장치 예시' 흐름이라 ⑤에 들어가요.",
+   "wrong": [
+    "① 잼 실험 결과 설명 앞이라 맞지 않아요.",
+    "② 잼 실험과 식당 사례 사이라 맞지 않아요.",
+    "③ 식당 사례와 결론 사이라 맞지 않아요.",
+    "④ funny와 대비되는 amusing 문장보다 앞이라 흐름이 끊겨요."
+   ],
+   "key": [
+    "choice overload",
+    "amusing",
+    "medical"
+   ],
+   "summary": "사소한 선택(우습다) → 중대한 선택(안 우습다)이에요.",
+   "status": "ok",
+   "steps": [
+    "④ 뒤 문장은 커피숍·식료품점·식당에서 선택을 어려워하는 것은 살짝 우스울 수 있다고 해요.",
+    "주어진 문장은 약이나 의료 절차 같은 더 중요한 문제라면 웃을 일이 아니라고 해요.",
+    "⑤ 뒤에 '예를 들어 생명유지장치 제거 결정'이 이어져 주어진 문장의 구체 예가 돼요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "수업 첫 5분에 학생들의 주의를 수업 주제로 모아야 한다는 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "주의를 사로잡아 학습 준비를 시키는 첫 5분이라는 주제와 맞는 것은 ①이에요.",
+   "wrong": [
+    "② 학습의 중요성 설명은 언급되지 않아요.",
+    "③ 산만함을 피하는 법을 가르치는 내용이 아니에요.",
+    "④ 교사 자신의 준비는 오히려 시간 낭비 사례예요.",
+    "⑤ 교실 밖 학습은 관계없어요."
+   ],
+   "key": [
+    "first five minutes",
+    "attention",
+    "distractions"
+   ],
+   "summary": "첫 5분엔 주의를 주제로 모아요.",
+   "status": "ok",
+   "steps": [
+    "학생들은 스마트폰·룸메이트·점심 같은 잡념을 끌고 교실에 들어와요.",
+    "몸은 교실에 있어도 마음은 다른 데 있으므로 수업을 시작할 때 의도적인 노력이 필요하다고 해요.",
+    "그 노력은 학생들의 집중을 지금 다룰 주제로 가져오는 것이에요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "시각화의 역사를 대중화의 역사와 결합하자는 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "대중화의 역사와 결합한다는 앞 내용을 바꿔 말한 것은 '과학에 대한 대중 인식의 역사'예요.",
+   "wrong": [
+    "① 대중이 과학을 바꾸는 방식은 언급되지 않아요.",
+    "③ 과학 예술의 발달사는 관계없어요.",
+    "④ 예술의 과학 담론 기여는 주제가 아니에요.",
+    "⑤ 과학이 대중의 오해를 바로잡는 내용이 아니에요."
+   ],
+   "key": [
+    "visualization",
+    "popularization",
+    "public discourse"
+   ],
+   "summary": "시각화사 + 대중 인식사로 확장해요.",
+   "status": "ok",
+   "steps": [
+    "과학 이미지는 대중에게 큰 영향을 주어 공적 담론에서의 기능도 봐야 한다고 해요.",
+    "Nikolow와 Bluma는 시각화의 역사와 과학 대중화의 역사를 결합하자고 해요.",
+    "그러니 시각화의 역사를 '과학에 대한 대중 인식의 역사'까지 확장하자는 내용이 와야 해요."
+   ]
+  }
+ ]
+}
