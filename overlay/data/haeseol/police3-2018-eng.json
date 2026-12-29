@@ -1,0 +1,516 @@
+{
+ "exam": "police3",
+ "year": "2018",
+ "subj": "eng",
+ "name": "2018 경찰 순경 3차 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "안전벨트 착용이 obligatory(의무적인)하다는 문장에서 밑줄 단어와 뜻이 가까운 것을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "obligatory와 compulsory는 모두 '법이나 규칙상 반드시 해야 하는'의 뜻이에요.",
+   "wrong": [
+    "① clumsy는 '서투른'이에요.",
+    "② nebulous는 '흐릿한, 모호한'이에요.",
+    "④ mutable은 '변하기 쉬운'이에요."
+   ],
+   "key": [
+    "obligatory",
+    "compulsory",
+    "의무"
+   ],
+   "summary": "obligatory = compulsory.",
+   "status": "ok",
+   "steps": [
+    "obligatory는 '의무적인, 강제적인'이라는 뜻이에요.",
+    "차 안의 모든 사람이 안전벨트를 매야 한다는 문맥과도 맞아요.",
+    "같은 뜻의 단어는 compulsory(의무적인)예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "경찰이 그가 범행에 연루됐다는 ( ) 증거를 찾지 못했다는 문장의 빈칸을 채우는 문제예요.",
+   "area": "어휘",
+   "why": "no compelling evidence(설득력 있는 증거가 없다)가 문맥에 가장 자연스러워요.",
+   "wrong": [
+    "① lacking은 '부족한'으로 no와 함께 쓰면 의미가 어색해요.",
+    "② impending은 '임박한'이에요.",
+    "④ upcoming은 '다가오는'이에요."
+   ],
+   "key": [
+    "compelling",
+    "evidence",
+    "연어"
+   ],
+   "summary": "no compelling evidence = 확실한 증거 없음.",
+   "status": "ok",
+   "steps": [
+    "'found no ___ evidence' 구조로 증거를 꾸미는 형용사가 필요해요.",
+    "혐의를 입증할 만한 '설득력 있는, 확실한' 증거라는 뜻이 자연스러워요.",
+    "compelling evidence는 '강력한 증거'라는 관용적 결합이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "노화는 맞서 싸울 수 없는 ( ) 현실이라는 문장의 빈칸을 채우는 문제예요.",
+   "area": "어휘",
+   "why": "맞서 싸울 수 없는 현실이라는 단서와 inexorable(냉혹한, 피할 수 없는)이 일치해요.",
+   "wrong": [
+    "① incipient는 '초기의'예요.",
+    "③ congenial은 '마음이 맞는, 쾌적한'이에요.",
+    "④ salutary는 '유익한'이에요."
+   ],
+   "key": [
+    "inexorable",
+    "노화",
+    "단서"
+   ],
+   "summary": "거스를 수 없는 현실 = inexorable.",
+   "status": "ok",
+   "steps": [
+    "'one cannot really fight against'(맞서 싸울 수 없는)라는 설명이 단서예요.",
+    "거스를 수 없는, 피할 수 없는 현실을 뜻하는 단어가 필요해요.",
+    "inexorable은 '멈출 수 없는, 거스를 수 없는'이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "lay/lie 구분과 prevent A from -ing 구문을 묻는 문제예요.",
+   "area": "어법",
+   "why": "타동사 lay의 과거 laid와 prevent us from playing이 맞아요.",
+   "wrong": [
+    "① lay(=lie의 과거)는 목적어를 못 갖고 to play도 틀려요.",
+    "② lay가 틀렸어요.",
+    "③ prevent 뒤에 to부정사는 쓰지 않아요."
+   ],
+   "key": [
+    "lay/lie",
+    "prevent A from -ing",
+    "타동사"
+   ],
+   "summary": "laid + from playing.",
+   "status": "ok",
+   "steps": [
+    "㉠ 목적어(her book)가 있으므로 타동사 lay(놓다)의 과거 laid가 필요해요.",
+    "lay는 lie(눕다)의 과거형이라 목적어를 가질 수 없어요.",
+    "㉡ prevent+목적어+from -ing 구문이므로 from playing이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "다친 동물이 일어서려는 본능과 사람이 'Fine'이라 답하는 행동을 비교한 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론(어휘)",
+   "why": "further pain, defenseless one, denial이 각 문맥에 가장 자연스러워요.",
+   "wrong": [
+    "① threshold(문턱)는 ㉢에 맞지 않아요.",
+    "② aggressive(공격적인)는 ㉡ 문맥에 맞지 않아요.",
+    "④ voracious(게걸스러운) pain은 어색해요."
+   ],
+   "key": [
+    "further",
+    "defenseless",
+    "denial"
+   ],
+   "summary": "추가 고통·무방비한 동물·부정.",
+   "status": "ok",
+   "steps": [
+    "㉠ 일어서는 것이 '추가적인' 고통을 줄 것이라는 문맥 → further.",
+    "㉡ 일어나지 않으면 포식자가 '무방비한' 동물을 잡아먹음 → defenseless.",
+    "㉢ 다친 사람의 'Fine'을 단순히 '부정(denial)'으로 규정하면 더 깊은 진실을 놓친다는 흐름이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "아이아이원숭이에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "설치류로 여겨진 것은 19세기 일부 기간뿐이므로 ②가 일치하지 않아요.",
+   "wrong": [
+    "① 인간에 대한 두려움이 없다고 했어요.",
+    "③ 큰 귀로 유충 위치를 찾고 긴 중지로 꺼낸다고 했어요.",
+    "④ 가장 독특한 포유류 중 하나라고 했어요."
+   ],
+   "key": [
+    "aye-aye",
+    "during part of",
+    "설치류"
+   ],
+   "summary": "과거 일시적 분류를 현재까지로 바꿔 틀림.",
+   "status": "ok",
+   "steps": [
+    "글에서 계속 자라는 앞니 때문에 '19세기의 일부 기간 동안' 설치류로 여겨졌다고 했어요.",
+    "선택지 ②는 '19세기 이래로 (지금까지) 설치류로 간주되고 있다'고 해 내용과 달라요.",
+    "①③④는 인간을 두려워하지 않음, 귀·중지의 용도, 독특한 포유류라는 내용과 일치해요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 부분 중 어법상 맞는 것을 고르는 문제예요.",
+   "area": "어법",
+   "why": "시간·조건 부사절에서는 현재시제가 미래를 대신하므로 ②가 맞아요.",
+   "wrong": [
+    "① 수동태 was watched가 되어야 해요.",
+    "③ 능동 관계이므로 streaming이어야 해요.",
+    "④ 전치사 into가 빠졌어요(into which she fell)."
+   ],
+   "key": [
+    "조건 부사절 현재시제",
+    "with 분사구문",
+    "전치사+관계대명사"
+   ],
+   "summary": "unless 절의 현재시제 leaves가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "① 경기는 '시청되는' 것이므로 was watched가 맞아요.",
+    "② 조건 부사절 unless에서는 미래 대신 현재시제(leaves)를 써요 — 맞아요.",
+    "③ 'with+목적어+분사'에서 햇빛이 스며드는 능동이므로 streaming이 맞아요.",
+    "④ fall은 자동사라 'into which she fell'이 되어야 해요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "우리말을 영작한 것 중 가장 적절한 것을 고르는 문제예요.",
+   "area": "영작(어법)",
+   "why": "①은 consider -ing 구문이 올바르고, 나머지는 어법 오류가 있어요.",
+   "wrong": [
+    "② provide 대상과 사물의 위치가 뒤바뀌었어요.",
+    "③ ordered that 뒤에는 동사원형(should be)이 필요해요.",
+    "④ deeply는 '깊이(정도)'라는 추상적 뜻이라 deep이 맞아요."
+   ],
+   "key": [
+    "consider -ing",
+    "provide A with B",
+    "당위의 should"
+   ],
+   "summary": "consider applying이 맞는 영작.",
+   "status": "ok",
+   "steps": [
+    "① consider는 동명사를 목적어로 받아 considering applying이 맞아요.",
+    "② provide는 provide A with B 형태로 refugees with commodities가 되어야 해요.",
+    "③ 명령·요구 동사 뒤 that절은 (should) be remanded가 되어야 해요.",
+    "④ 물리적 깊이는 부사 deep을 써 dived deep이 자연스러워요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "A와 B의 대화 중 어색한 것을 고르는 문제예요.",
+   "area": "생활영어",
+   "why": "직장 불만의 이유로 '과식했다'는 문맥에 맞지 않아 ③이 어색해요.",
+   "wrong": [
+    "① tough와 tricky가 호응해요.",
+    "② put you through는 전화 연결 표현이에요.",
+    "④ 런던에 온 이유로 출장(on business)은 자연스러워요."
+   ],
+   "key": [
+    "fed up",
+    "overworked",
+    "생활영어"
+   ],
+   "summary": "overeaten → overworked가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "① 시험 마지막 문제가 어려웠냐는 말에 tricky(까다로운)했다고 답해 자연스러워요.",
+    "② 전화 연결 요청에 바로 연결해 주겠다고 답해 자연스러워요.",
+    "③ 직장에 진절머리 난 이유로 'overeaten(과식했다)'은 맞지 않아요. overworked(과로)가 자연스러워요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "브로콜리 보관법 글에서 어법상 틀린 부분을 고르는 문제예요.",
+   "area": "어법",
+   "why": "since절의 주어 moisture는 불가산·단수이므로 encourage → encourages로 고쳐야 해요.",
+   "wrong": [
+    "① 부사절 주어+be동사 생략이 맞아요.",
+    "② 계속적 용법 관계대명사로 맞아요.",
+    "③ 전치사 뒤 동명사로 맞아요."
+   ],
+   "key": [
+    "주어-동사 수일치",
+    "분사구문 생략",
+    "동명사"
+   ],
+   "summary": "moisture encourages가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "㉠ If (it is) properly stored의 생략 구문이라 맞아요.",
+    "㉡ 앞 내용을 받는 계속적 용법 which가 맞아요.",
+    "㉢ 전치사 before 뒤 동명사 storing이 맞아요.",
+    "㉣ 주어 moisture가 단수이므로 encourages가 되어야 해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "하자라족에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "민간전승을 자신들의 신앙 실천에 녹였다는 것이지 중동 무슬림 신앙의 기반이 됐다는 내용은 없어요.",
+   "wrong": [
+    "① 중앙 아프가니스탄, 시아파 무슬림이라 했어요.",
+    "② 몽골계이며 동유럽·중동 혈통과 섞였다고 했어요.",
+    "③ 페르시아어의 한 형태인 하자라기어를 쓴다고 했어요."
+   ],
+   "key": [
+    "Hazara",
+    "integrating folklore",
+    "내용 일치"
+   ],
+   "summary": "민간전승이 중동 신앙의 바탕이라는 말은 없어요.",
+   "status": "ok",
+   "steps": [
+    "글은 하자라족이 시아파 무슬림이며, 몽골계에 동유럽·중동 혈통이 섞였고, 하자라기어를 쓴다고 했어요.",
+    "마지막에 그들은 풍부한 민간전승과 미신을 '자기들의' 무슬림 신앙 실천에 통합한다고 했어요.",
+    "④는 하자라족 민간전승이 중동 무슬림 신앙의 바탕이 되었다고 해 내용과 달라요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'ponder it(곰곰이 생각해 보라)'과 뜻이 가까운 표현을 고르는 문제예요.",
+   "area": "생활영어(숙어)",
+   "why": "ponder와 mull over는 모두 신중히 오래 생각한다는 뜻이에요.",
+   "wrong": [
+    "② weigh it down은 '짓누르다'예요.",
+    "③ make up for it은 '보상하다'예요.",
+    "④ take it down은 '내리다, 적어 두다'예요."
+   ],
+   "key": [
+    "ponder",
+    "mull over",
+    "숙고"
+   ],
+   "summary": "ponder = mull it over.",
+   "status": "ok",
+   "steps": [
+    "A가 '시간을 갖고 곰곰이 생각해 봐'라고 조언하는 장면이에요.",
+    "ponder는 '숙고하다'예요.",
+    "mull it over도 '곰곰이 생각하다'라는 숙어예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "분류는 공통 특징에 집중해 개별 차이를 놓치게 한다는 글의 주제문 빈칸을 채우는 문제예요.",
+   "area": "요약문 완성",
+   "why": "공통 특징에 집중하고 개별 변이를 간과한다는 ④가 주제와 일치해요.",
+   "wrong": [
+    "① distinctive(구별되는)와 membership은 글과 반대예요.",
+    "② different 특징에 집중한다는 것은 틀려요.",
+    "③ ㉡에서 우리가 놓치는 것은 집단 소속이 아니라 개별 차이예요."
+   ],
+   "key": [
+    "classification",
+    "common features",
+    "individual variation"
+   ],
+   "summary": "공통점 집중 → 개별 변이 간과.",
+   "status": "ok",
+   "steps": [
+    "글은 분류할 때 모든 구성원이 '공유하는' 측면에만 집중한다고 했어요 → ㉠ common.",
+    "그 결과 각 대상이 집단 소속 이상이라는 점, 즉 집단 내 큰 변이를 무시한다고 했어요 → ㉡ individual variations.",
+    "문 범주에 갇혀 눈앞의 나무 조각을 못 본다는 예시도 같은 맥락이에요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "세계사는 박테리아처럼 사회들이 서로를 근본적으로 바꾸는 관계라는 글의 주제문을 완성하는 문제예요.",
+   "area": "요약문 완성",
+   "why": "상호 영향과 근본적 변화라는 핵심을 reciprocal, transformed가 정확히 담아요.",
+   "wrong": [
+    "① inverse(역의)는 상호작용의 의미가 아니에요.",
+    "③ cozy(아늑한), absorbed(흡수)는 문맥과 어긋나요.",
+    "④ isolated(고립)는 상호작용과 반대예요."
+   ],
+   "key": [
+    "reciprocal",
+    "transform",
+    "bacteria 비유"
+   ],
+   "summary": "상호적 관계 속 서로를 변화.",
+   "status": "ok",
+   "steps": [
+    "당구공과 달리 박테리아는 접촉하며 서로의 구성을 근본적으로 바꾼다고 했어요.",
+    "인간 사회도 접촉하며 서로의 발전에 영향을 준다 → '상호적인(reciprocal)' 관계예요.",
+    "서로를 근본적으로 다른 사회로 '변화시켰다(transformed)'가 맞아요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "감독이 이야기를 영화로 만들면 독자의 권리가 사라진다는 문장이 들어갈 곳을 찾는 문제예요.",
+   "area": "문장 삽입",
+   "why": "독자의 권리(감독 역할) 설명 직후, 영화의 침범 설명 직전인 ㉢이 자연스러워요.",
+   "wrong": [
+    "① ㉠ 뒤는 아직 독자의 권리를 설명하기 전이에요.",
+    "② ㉡ 뒤 문장(독자가 감독이 됨)이 'these rights'의 내용이라 그 앞에 올 수 없어요.",
+    "④ ㉣은 결론 뒤라 흐름이 끊겨요."
+   ],
+   "key": [
+    "문장 삽입",
+    "However",
+    "these rights"
+   ],
+   "summary": "독자=감독 설명 뒤 ㉢에 삽입.",
+   "status": "ok",
+   "steps": [
+    "㉡ 뒤 문장은 독자가 감독·제작자가 되어 모든 것을 정한다는 내용이에요.",
+    "보기는 However로 시작해 영화에서는 '이 모든 권리'가 독자에게서 빼앗긴다고 반전해요.",
+    "㉢ 뒤 문장은 세부가 고정될수록 예술가가 관객의 영역을 침범한다고 이어져 보기 내용과 연결돼요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "창작은 규칙·형식의 제약으로부터 이점을 얻는다는 글의 공통 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "창작물이 내재된 규칙에서 이득을 본다는 흐름에 constraints가 들어가야 해요.",
+   "wrong": [
+    "① repercussions는 '(나쁜) 영향, 여파'예요.",
+    "② catastrophes는 '재앙'이에요.",
+    "③ encroachments는 '침해'예요."
+   ],
+   "key": [
+    "constraints",
+    "규칙",
+    "창의성"
+   ],
+   "summary": "창작은 제약(constraints)의 덕을 봐요.",
+   "status": "ok",
+   "steps": [
+    "대중음악은 4/4박자, 3~4분 길이, 후렴 등 정해진 규칙을 따른다고 했어요.",
+    "규칙을 깨는 곡도 '깰 규칙'이 있어 효과를 낸다고 했어요.",
+    "이런 규칙·틀을 뜻하는 단어는 constraints(제약)예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "러스트 벨트의 분진 오염이 기후변화 영향을 늦췄을 수 있다는 글과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "③은 'may have helped slow down the effects of climate change'와 일치해요.",
+   "wrong": [
+    "① 서부가 아니라 동부(eastern U.S.)예요.",
+    "② 오존 증가가 아니라 오존 감소(depletion)예요.",
+    "④ 흡수가 아니라 반사(reflect)예요."
+   ],
+   "key": [
+    "particulate",
+    "reflect",
+    "Rust Belt"
+   ],
+   "summary": "분진이 기후변화를 늦췄을 가능성 → ③.",
+   "status": "ok",
+   "steps": [
+    "글은 하버드 새 연구가 러스트 벨트의 짙은 분진 안개가 기후변화 효과를 늦췄을 수 있다고 했어요.",
+    "분진은 미국 동부 상공으로 배출됐고, 원인이 된 것은 오존 '파괴'예요.",
+    "황산염 입자는 햇빛을 '반사'해 냉각 효과를 낸다고 했어요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "인간은 기호·상징의 세계에 산다며 돌도 죽은 조상의 ( )이 된다는 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "돌이 조상을 떠올리게 하는 상징물이 된다는 의미로 monument가 맞아요.",
+   "wrong": [
+    "② foundation(토대)은 상징 의미가 약해요.",
+    "③ enchantment(마법)는 문맥에 맞지 않아요.",
+    "④ elimination(제거)은 반대 의미예요."
+   ],
+   "key": [
+    "signs and symbols",
+    "monument",
+    "기억"
+   ],
+   "summary": "돌 = 조상의 기념비(상징).",
+   "status": "ok",
+   "steps": [
+    "인간은 과거 경험을 기억해 각 사건이 다른 것을 떠올리게 한다고 했어요.",
+    "그래서 돌은 단순한 물체가 아니라 무언가를 상징하는 기호가 돼요.",
+    "죽은 조상을 기리는 상징물은 monument(기념비)예요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "지구 수용력 한계에 관한 두 견해를 잇는 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "두 번 모두 앞 내용과 반대되는 견해가 나오므로 However, Still이 맞아요.",
+   "wrong": [
+    "② Therefore는 인과 관계라 ㉠에 맞지 않아요.",
+    "③ Hence도 인과 관계예요.",
+    "④ For instance는 예시라 ㉡에 맞지 않아요."
+   ],
+   "key": [
+    "However",
+    "Still",
+    "대조"
+   ],
+   "summary": "대조 + 양보 = However, Still.",
+   "status": "ok",
+   "steps": [
+    "㉠ 앞은 '이미 한계점에 있다', 뒤는 '혁신이 수용력을 늘릴 수 있다'로 대조예요 → However.",
+    "㉡ 앞은 녹색 산업으로 확대 가능성, 뒤는 '그럼에도 결국 한계와 충돌할 것'이라는 양보·대조예요 → Still.",
+    "두 자리 모두 역접 연결어가 필요해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "약속을 지키지 못한 아빠 사례로 아이들이 거짓말의 '의도'를 이해하지 못한다는 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "아이들은 의도와 무관하게 틀린 말을 거짓말로 여긴다는 것이 핵심이므로 ②가 요지예요.",
+   "wrong": [
+    "① 우연히 약속을 어겨도 아이는 거짓말로 받아들인다고 했어요.",
+    "③ 주말에 강습을 더 좋아한다는 내용은 없어요.",
+    "④ 부모가 약속 지키는 습관에 큰 영향을 준다는 내용과 반대예요."
+   ],
+   "key": [
+    "intent",
+    "lie",
+    "children"
+   ],
+   "summary": "아이는 거짓말의 '의도'를 고려하지 못해요.",
+   "status": "ok",
+   "steps": [
+    "아빠는 수영 강습을 몰랐으므로 어른 기준으로는 거짓말이 아니에요.",
+    "아이 기준으로는 의도와 상관없이 사실이 아닌 말은 모두 거짓말이에요.",
+    "즉 아이들은 거짓말에서 의도가 갖는 제한적 역할을 이해하기 어려워요."
+   ]
+  }
+ ]
+}
