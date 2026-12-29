@@ -1,0 +1,535 @@
+{
+ "exam": "gukhoe9",
+ "year": "2025",
+ "subj": "eng",
+ "name": "2025 국회직 9급 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "게임 참가자들이 패배에 indifferent(무관심한)했다는 문장에서 같은 뜻의 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "indifferent는 '무관심한'이라는 뜻이고 apathetic이 가장 가까워요.",
+   "wrong": [
+    "② unsettled는 '불안한, 동요된'이에요.",
+    "③ sympathetic은 '동정적인'이에요.",
+    "④ receptive는 '수용적인'이에요.",
+    "⑤ vigilant는 '경계하는'이에요."
+   ],
+   "key": [
+    "indifferent",
+    "apathetic",
+    "무관심"
+   ],
+   "summary": "indifferent = apathetic(무관심한).",
+   "status": "ok",
+   "steps": [
+    "indifferent about the loss 뒤에 '그냥 넘어가고 잊고 싶어 했다'는 내용이 이어져요.",
+    "즉 패배에 별 관심·감정이 없다는 뜻이에요.",
+    "apathetic(무관심한, 냉담한)이 같은 뜻이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "AI 논쟁이 더 흥미로운 사실을 obscures(가린다)한다는 문장의 동의어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "obscure는 '가리다, 흐리게 하다'로 obfuscate와 뜻이 같아요.",
+   "wrong": [
+    "① streamline은 '간소화하다'예요.",
+    "② alienate는 '멀어지게 하다'예요.",
+    "④ enlighten은 '깨우치다'예요.",
+    "⑤ replicate는 '복제하다'예요."
+   ],
+   "key": [
+    "obscure",
+    "obfuscate",
+    "가리다"
+   ],
+   "summary": "obscure = obfuscate(가리다, 흐리게 하다).",
+   "status": "ok",
+   "steps": [
+    "AI가 좋은지 나쁜지에 대한 논쟁이 '지금 실제로 유용해졌다는 더 흥미로운 사실'을 어떻게 한다는 맥락이에요.",
+    "논쟁 때문에 그 사실이 잘 안 보이게 된다는 뜻이에요.",
+    "obfuscate(흐리게 하다, 모호하게 하다)가 같은 뜻이에요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "creative(spontaneous and improvised) 연주 방식에서 improvised의 동의어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "improvised는 '즉흥적인'이고 impromptu가 같은 뜻이에요.",
+   "wrong": [
+    "① inaccurate는 '부정확한'이에요.",
+    "② inspired는 '영감을 받은'이에요.",
+    "③ immaculate는 '흠 없는'이에요.",
+    "④ impersonated는 '흉내 낸'이에요."
+   ],
+   "key": [
+    "improvised",
+    "impromptu",
+    "spontaneous"
+   ],
+   "summary": "improvised = impromptu(즉흥적인).",
+   "status": "ok",
+   "steps": [
+    "괄호 안 spontaneous(즉흥적인)와 나란히 쓰였고, 반대편은 practiced and deliberate(연습된, 계획된)예요.",
+    "따라서 improvised는 '즉흥으로 한'이라는 뜻이에요.",
+    "impromptu(즉석의, 즉흥적인)가 같은 뜻이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "한 남자가 총리를 chastised(꾸짖었다)했다는 문장의 동의어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "chastise는 '꾸짖다, 질책하다'로 reprimand와 같아요.",
+   "wrong": [
+    "① complimented는 '칭찬했다'예요.",
+    "③ patronized는 '깔보았다, 후원했다'예요.",
+    "④ trailed는 '뒤따랐다'예요.",
+    "⑤ dispelled는 '떨쳐 버렸다'예요."
+   ],
+   "key": [
+    "chastise",
+    "reprimand",
+    "질책"
+   ],
+   "summary": "chastise = reprimand(꾸짖다).",
+   "status": "ok",
+   "steps": [
+    "남자가 총리가 선거운동만 하고 EU와 협상하지 않는다며 어떻게 했다는 맥락이에요.",
+    "비판·질책하는 상황이에요.",
+    "reprimanded(질책했다)가 같은 뜻이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "영양성분표에 관한 글에서 어법상 틀린 밑줄을 고르는 문제예요.",
+   "area": "어법",
+   "why": "be linked to의 to는 전치사라 뒤에 동명사가 와야 해요. 'linked to being overweight'가 맞으므로 ④가 틀려요.",
+   "wrong": [
+    "① the number of + 복수명사(servings)로 맞아요.",
+    "② 분사구문 followed by(뒤에 ~가 이어지는)로 맞아요.",
+    "③ 앞 절 전체를 받는 계속적 용법 which의 단수 동사 makes로 맞아요.",
+    "⑤ help + 동사원형(reduce)으로 맞아요."
+   ],
+   "key": [
+    "be linked to",
+    "전치사 to",
+    "동명사"
+   ],
+   "summary": "be linked to 뒤에는 동명사(being)가 와야 해요.",
+   "status": "ok",
+   "steps": [
+    "④ is linked to be overweight에서 to는 to부정사가 아니라 전치사예요(be linked to + 명사/동명사).",
+    "따라서 be가 아니라 being이 와야 해요.",
+    "나머지 밑줄은 어법상 문제가 없어요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "표절에 관한 글에서 어법상 틀린 밑줄을 고르는 문제예요.",
+   "area": "어법",
+   "why": "자동사 decline은 수동태가 불가능하므로 ⑤ has been declined는 has declined로 고쳐야 해요.",
+   "wrong": [
+    "① make it easier to ~의 가목적어 it으로 맞아요.",
+    "② an article on the subject(그 주제에 관한)로 맞아요.",
+    "③ by + 동명사(pulling up)로 수단을 나타내 맞아요.",
+    "④ signs that ~의 동격 접속사 that으로 맞아요."
+   ],
+   "key": [
+    "자동사",
+    "decline",
+    "수동태 불가"
+   ],
+   "summary": "자동사 decline은 수동태로 쓰지 않아요.",
+   "status": "ok",
+   "steps": [
+    "decline은 '감소하다'라는 자동사라 수동태로 쓸 수 없어요.",
+    "따라서 has been declined가 아니라 has declined가 맞아요.",
+    "나머지는 가목적어 it, on the subject, by pulling up, 동격 that으로 모두 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "대화와 끼어들기에 관한 글에서 흐름과 관계없는 문장을 고르는 문제예요.",
+   "area": "무관한 문장",
+   "why": "글은 끼어들기가 문제인지는 발언권 침해 여부에 달렸다는 관점이에요. 예절상 무례하다는 ④는 이 흐름과 어긋나요.",
+   "wrong": [
+    "① 같은 행동도 사람마다 끼어들기로 보거나 아니라고 본다는 도입이에요.",
+    "② 대화는 차례를 주고받는 것이라는 근거예요.",
+    "③ 발언권을 뺏지 않으면 위반이 아니라는 결론이에요.",
+    "⑤ 결론을 보여주는 저녁 식사 예시예요."
+   ],
+   "key": [
+    "interruption",
+    "turn",
+    "floor"
+   ],
+   "summary": "끼어들기의 기준은 발언권 침해라는 흐름에서 예절 일반론 ④가 벗어나요.",
+   "status": "ok",
+   "steps": [
+    "글은 대화에 대한 생각이 '끼어들기'를 어떻게 보는지 결정한다는 내용이에요.",
+    "①~③은 끼어들기가 발언권을 빼앗지 않으면 위반이 아니라는 논리를 이어가요.",
+    "⑤는 소금 건네 달라는 예시로 그 논리를 보여줘요.",
+    "④는 '예절상 끼어들기는 무례하다'는 일반론으로 흐름을 끊어요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "행복은 유전·환경으로 정해진다는 1996년 연구 결론의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "헛된(futile) 노력이라는 앞말과 이어지는 '그러므로' 결론으로 counterproductive(역효과적인)가 맞아요.",
+   "wrong": [
+    "① essential(필수적인)은 맥락과 반대예요.",
+    "② invaluable(매우 귀중한)도 반대예요.",
+    "③ irresponsible(무책임한)은 맥락과 맞지 않아요.",
+    "④ significant(중요한)도 반대예요."
+   ],
+   "key": [
+    "futile",
+    "counterproductive",
+    "happiness"
+   ],
+   "summary": "행복 추구는 헛되고 역효과라는 결론이에요.",
+   "status": "ok",
+   "steps": [
+    "당시 과학자들은 행복이 노력으로 가꿀 수 없는 무작위적인 것이라고 봤어요.",
+    "'행복해지려는 노력은 키가 커지려는 노력만큼 헛되다'고 했어요.",
+    "그러니 그런 노력은 '역효과를 낳는다(counterproductive)'가 자연스러워요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "자산 관리 기술에 관한 글에서 어법상 틀린 밑줄을 고르는 문제예요.",
+   "area": "어법",
+   "why": "주어 Analysis의 동사가 없으므로 enabling을 enables로 바꿔야 해요. 따라서 ③이 틀려요.",
+   "wrong": [
+    "① can be used to enhance(~하기 위해 사용되다)로 맞아요.",
+    "② Not only가 문두에 와서 도치된 are new materials로 맞아요.",
+    "④ a piece of equipment를 받는 its로 맞아요.",
+    "⑤ know if ~(~인지 아닌지)의 명사절 접속사로 맞아요."
+   ],
+   "key": [
+    "정동사",
+    "병렬",
+    "Not only 도치"
+   ],
+   "summary": "주어 Analysis에 동사가 필요하므로 enables가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "Analysis provided by sensors placed on assets가 주어이고 그 뒤에 본동사가 필요해요.",
+    "③ enabling은 분사라 문장에 정동사가 없게 돼요.",
+    "뒤의 and ... maximizes와 병렬이 되도록 enables로 써야 해요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "아카데미상에 관한 글에서 어법상 틀린 밑줄을 고르는 문제예요.",
+   "area": "어법",
+   "why": "refer to는 구동사라 수동태에서도 to가 남아야 해요. ③이 틀려요.",
+   "wrong": [
+    "① 분사구문 Given annually by ~로 맞아요.",
+    "② 수상자가 상을 받는 수동태 are awarded로 맞아요.",
+    "④ 시상식이 열린 것은 was held로 맞아요.",
+    "⑤ 수상자가 발표된 것은 were announced로 맞아요."
+   ],
+   "key": [
+    "refer to",
+    "구동사 수동태",
+    "be referred to"
+   ],
+   "summary": "refer to의 수동태는 be referred to예요.",
+   "status": "ok",
+   "steps": [
+    "refer to A as B(A를 B라고 부르다)의 수동형은 be referred to as예요.",
+    "③ commonly referred by its nickname은 to가 빠졌어요.",
+    "commonly referred to by its nickname으로 써야 해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "뇌의 가소성에 관한 글의 요지를 고르는 문제예요.",
+   "area": "요지",
+   "why": "글의 핵심은 경험과 환경이 뇌를 바꾼다는 것(가소성)이에요. 따라서 ②가 요지예요.",
+   "wrong": [
+    "① 유전 요인으로 결정된다는 말은 글과 반대예요.",
+    "③ 뇌는 외부 자극에 영향을 받는다고 했어요.",
+    "④ 노화로 쇠퇴하는 경우도 언급되지만 요지가 아니에요.",
+    "⑤ 사용량이 세포 개수를 결정한다는 내용은 없어요."
+   ],
+   "key": [
+    "malleable",
+    "experience",
+    "environment"
+   ],
+   "summary": "경험과 환경이 뇌를 변화시킨다는 것이 요지예요.",
+   "status": "ok",
+   "steps": [
+    "뇌는 변하지 않는 기관이 아니라 우리가 하는 일과 일상 경험에 의해 실제로 형성된다고 해요.",
+    "신경세포 네트워크가 경험과 자극에 반응해 변하고, 성인기 이후에도 변할 수 있다고 해요.",
+    "마지막에 환경이 뇌 발달과 마음 형성에 큰 영향을 준다고 정리해요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "미세플라스틱 건강 문제 다음에 올 글의 순서를 고르는 문제예요.",
+   "area": "글의 순서",
+   "why": "지시어 These health problems → these reasons → The decision의 연결로 (B)-(C)-(A)가 맞아요.",
+   "wrong": [
+    "① (A)의 The decision이 가리킬 대상이 아직 없어요.",
+    "② (B) 다음 (A)는 결정이 나오기 전이라 어색해요.",
+    "④ (C)의 these reasons가 가리킬 원인 설명이 먼저 필요해요.",
+    "⑤ (C)가 맨 앞에 올 수 없어요."
+   ],
+   "key": [
+    "These health problems",
+    "these reasons",
+    "The decision"
+   ],
+   "summary": "지시어를 따라 (B)-(C)-(A) 순서예요.",
+   "status": "ok",
+   "steps": [
+    "주어진 글은 미세플라스틱이 인체에 발견되고 여러 건강 문제를 일으킨다는 내용이에요.",
+    "(B) These health problems로 그 원인(플라스틱 첨가 화학물질)을 설명해요.",
+    "(C) for these reasons로 캐나다 정부가 2022년 일회용 플라스틱을 금지했다고 해요.",
+    "(A) The decision으로 그 결정의 근거(협의·데이터)를 설명해요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "옷차림과 메시지에 관한 글의 (A), (B)에 들어갈 연결어를 고르는 문제예요.",
+   "area": "연결어",
+   "why": "(A)는 재진술(In other words), (B)는 추가(Moreover)가 자연스러워요.",
+   "wrong": [
+    "① For example은 (A) 뒤가 예시가 아니라 어색하고, Nonetheless는 역접이라 맞지 않아요.",
+    "② Under the circumstances, In retrospect는 둘 다 맥락에 맞지 않아요.",
+    "③ By contrast는 대조가 아니라서 맞지 않아요.",
+    "⑤ On occasion, However는 맥락에 맞지 않아요."
+   ],
+   "key": [
+    "In other words",
+    "Moreover",
+    "clothing"
+   ],
+   "summary": "(A) 재진술 In other words, (B) 추가 Moreover예요.",
+   "status": "ok",
+   "steps": [
+    "(A) 앞: 옷 스타일이 사회적 상황 적응 능력을 반영한다. 뒤: 옷 선택이 그 상황에서 받아들여지고 싶은 마음을 반영한다 → 같은 말을 바꿔 말하는 In other words예요.",
+    "(B) 앞: 격식 있는 파티 예시. 뒤: 옷 선택이 정보를 드러내고 소통에 영향을 준다는 추가 설명 → Moreover예요.",
+    "두 연결어가 모두 맞는 선택지는 ④예요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 5,
+   "ai_pick": 5,
+   "text": "deus ex machina에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 불일치",
+   "why": "아리스토텔레스는 deus ex machina를 비판했어요. 개연성을 높인다고 평가했다는 ⑤가 일치하지 않아요.",
+   "wrong": [
+    "① 이야기를 종결짓는(closure) 데 쓰였다고 했어요.",
+    "② literal meaning이 'god from the machine'이라고 했어요.",
+    "③ 신 역할 배우가 크레인 같은 장치로 내려졌다고 했어요.",
+    "④ 그리스 고전 무대에서 흔했다고 했어요."
+   ],
+   "key": [
+    "deus ex machina",
+    "Aristotle",
+    "plot"
+   ],
+   "summary": "아리스토텔레스는 deus ex machina를 비판했어요.",
+   "status": "ok",
+   "steps": [
+    "글 마지막에 아리스토텔레스는 『시학』에서 이런 개입을 심하게 비판했다고 해요.",
+    "플롯의 해결은 플롯 자체에서 나와야 하며 deus ex machina로 해결해서는 안 된다고 했어요.",
+    "따라서 그가 개연성을 높인다고 평가했다는 ⑤는 글과 반대예요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "Clovis 사람들의 생활에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "'It is likely that the Clovis used ambush-hunting techniques ... at marshy watering locations'와 ④가 일치해요.",
+   "wrong": [
+    "① 대부분 1~5인치라고 했어요.",
+    "② 큰 동물을 선호했다고 했어요.",
+    "③ 건축·도구에 쓰인 것은 뼈·엄니·가죽이에요.",
+    "⑤ 부드러운 지형은 이동을 방해(hindered)했어요."
+   ],
+   "key": [
+    "Clovis points",
+    "ambush hunting",
+    "marshy"
+   ],
+   "summary": "Clovis인은 습지 물가에서 매복 사냥을 했을 거예요.",
+   "status": "ok",
+   "steps": [
+    "돌촉 길이는 대부분 1~5인치였고 큰 동물(매머드 등)을 선호했다고 해요.",
+    "뼈·엄니·가죽으로 집과 도구를 만들었다고 했으니 돌촉의 주 용도는 사냥이에요.",
+    "마지막에 습지 물가에 모인 동물을 매복 사냥했을 것이며, 부드러운 땅이 동물 이동을 방해했다고 해요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대공황에 관한 글의 (A), (B)에 들어갈 단어를 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "(A) deprivation(결핍), (B) optimistic(낙관적인)이 문맥에 맞아요.",
+   "wrong": [
+    "② foundation, skeptical은 둘 다 맥락에 맞지 않아요(회의적이지 않게 된다는 것은 반대 의미).",
+    "③ growth는 대공황 맥락과 반대예요.",
+    "④ inequality, guilty는 글의 흐름과 맞지 않아요.",
+    "⑤ balance, defensive는 맥락에 맞지 않아요."
+   ],
+   "key": [
+    "Great Depression",
+    "deprivation",
+    "optimistic"
+   ],
+   "summary": "결핍이 일상이었고, 다시는 경제에 낙관하지 못했어요.",
+   "status": "ok",
+   "steps": [
+    "(A): 아이들은 경제적 '결핍'이 예외가 아니라 일상이라고 생각하며 자랐다 → deprivation이에요.",
+    "(B): 대공황을 겪은 사람들은 다시는 경제적 미래에 대해 그렇게 '낙관적'이지 못할 것이다 → optimistic이에요.",
+    "never again be so ___ 구조에 '정신적 상처'가 앞에 있으므로 긍정적 단어가 와야 해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "꿈에 관한 이론을 소개한 글의 제목을 고르는 문제예요.",
+   "area": "제목",
+   "why": "글 전체가 꿈이 하는 역할(인상 정리)을 설명하므로 'The Function of Dreaming'이 알맞아요.",
+   "wrong": [
+    "① 환상은 일부 요소일 뿐 주제가 아니에요.",
+    "② 뇌 용량과 생각은 너무 넓고 초점이 달라요.",
+    "④ 깊은 잠은 언급되지 않아요.",
+    "⑤ 인상 정리의 '위험'이 아니라 정리하지 못할 때의 문제를 말해요."
+   ],
+   "key": [
+    "dreams",
+    "half-impressions",
+    "function"
+   ],
+   "summary": "꿈은 낮의 반쪽 인상을 정리하는 기능을 한다는 글이에요.",
+   "status": "ok",
+   "steps": [
+    "일부 연구자는 꿈이 뇌가 스스로를 청소하는 방법이라고 생각했다고 시작해요.",
+    "낮에 처리하지 못한 반쪽 인상을 밤에 처리해 버리는 것이 꿈이라고 설명해요.",
+    "꿈을 못 꾸면 반쪽 인상이 쌓여 문제가 된다고 해요. 즉 꿈의 기능을 다룬 글이에요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "플라톤의 동굴 비유에서 빈칸에 들어갈 표현을 고르는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "깨달은 죄수와 동굴에 남은 사람을 대조하므로 '그림자가 진짜 현실이 아니다'라는 ①이 맞아요.",
+   "wrong": [
+    "② 그림자가 바깥 진실을 드러낸다는 것은 반대예요.",
+    "③ 바깥세상을 정확히 비춘다는 것도 반대예요.",
+    "④ 내면의 믿음은 글과 무관해요.",
+    "⑤ 색깔 비교는 글과 무관해요."
+   ],
+   "key": [
+    "allegory of the cave",
+    "shadows",
+    "reality"
+   ],
+   "summary": "깨달은 죄수는 그림자가 현실이 아님을 알아요.",
+   "status": "ok",
+   "steps": [
+    "죄수들은 그림자를 현실로 믿지만 실제로는 보이지 않는 물체가 만든 것이에요.",
+    "밖에 나갔다 온 죄수는 자신이 얼마나 몰랐는지 깨달아요.",
+    "따라서 그는 벽의 그림자가 '진정한 현실을 나타내지 않는다'는 것을 알아요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "AI에 대한 인간의 태도를 다룬 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "'For this reason ... ethical and legal matters'의 이유가 되려면 '기술이 인간 생존에 반하게 될 우려'인 ③이 맞아요.",
+   "wrong": [
+    "① AI가 삶을 개선할 기회는 윤리·법적 고수의 이유가 되기 어려워요.",
+    "② 행동 변화 자체는 걱정을 드러내지 않아요.",
+    "④ AI 문제 해결 능력 증가는 맥락과 맞지 않아요.",
+    "⑤ 법원·의료 데이터 연구는 무관해요."
+   ],
+   "key": [
+    "apprehension",
+    "ethical",
+    "trepidation"
+   ],
+   "summary": "AI가 인간에게 반할 우려 때문에 윤리·법을 지키려 해요.",
+   "status": "ok",
+   "steps": [
+    "앞에서는 인간이 창의력으로 AI와 인공 생명을 만들어 낸다고 해요.",
+    "At the same time 뒤 빈칸 다음에 '이런 이유로 인간은 그 결과에 대한 윤리·법적 문제를 지키려 한다'고 해요.",
+    "또 AI를 두려움과 불안 속에 바라본다고 하니 빈칸에는 걱정이 들어가야 해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "중고품 가게(thrift store)의 이점을 다룬 글의 빈칸을 채우는 문제예요.",
+   "area": "빈칸 추론",
+   "why": "싸게 산다는 앞 문장을 받아 'on a lower budget'이 자연스러워요.",
+   "wrong": [
+    "① 의무 이행은 무관해요.",
+    "③ 물류 지원은 무관해요.",
+    "④ 미니멀리즘 추구는 언급되지 않아요.",
+    "⑤ 명성 얻기는 무관해요."
+   ],
+   "key": [
+    "thrift store",
+    "budget",
+    "recession-proof"
+   ],
+   "summary": "중고품 가게에서는 적은 예산으로 필요한 것을 살 수 있어요.",
+   "status": "ok",
+   "steps": [
+    "쇼핑객은 슈퍼마켓이나 백화점보다 훨씬 싸게 물건을 살 수 있다고 해요.",
+    "그래서 필요한 물건을 '더 적은 예산으로' 살 수 있어요.",
+    "마지막 문장의 '어려운 경제 시기에 도움'과도 이어져요."
+   ]
+  }
+ ]
+}
