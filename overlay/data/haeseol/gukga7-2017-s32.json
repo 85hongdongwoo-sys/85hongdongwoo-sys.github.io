@@ -1,0 +1,506 @@
+{
+ "exam": "gukga7",
+ "year": "2017",
+ "subj": "s32",
+ "name": "2017 국가직 7급 스페인어",
+ "sname": "스페인어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "내일 중요한 시험이 있다는 말에 알맞은 응답을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "¡Suerte!는 '행운을 빌어'라는 뜻으로 시험을 앞둔 친구에게 하는 말이고, 고맙다는 반응과도 이어져요.",
+   "wrong": [
+    "② Perdón은 '미안해요'라 맥락에 맞지 않아요.",
+    "③ De nada는 고맙다는 말에 대한 대답이에요.",
+    "④ Muy rico는 '아주 맛있다'는 뜻이에요."
+   ],
+   "key": [
+    "Suerte",
+    "인사 표현",
+    "대화"
+   ],
+   "summary": "시험 앞둔 사람에게는 ¡Suerte!예요.",
+   "status": "ok",
+   "steps": [
+    "A가 내일 중요한 시험이 있다고 하고, B의 말에 Gracias(고마워)라고 답해요.",
+    "시험을 앞둔 사람에게는 '행운을 빌어'라는 ¡Suerte!가 자연스러워요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "사라사테에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "7살 때 한 것은 첫 연주회이고, 스트라디바리우스는 여왕이 선물한 것이지 본인이 구입한 것이 아니에요.",
+   "wrong": [
+    "② un gran violinista del siglo XIX와 일치해요.",
+    "③ Su obra más importante es Zigeunerweisen과 일치해요.",
+    "④ le ayuda a estudiar en París와 일치해요."
+   ],
+   "key": [
+    "Sarasate",
+    "regalar",
+    "내용 일치"
+   ],
+   "summary": "바이올린은 구입이 아니라 여왕의 선물이에요.",
+   "status": "ok",
+   "steps": [
+    "글에서 7살 때 첫 연주회를 열었다고 해요(a los siete años da su primer concierto).",
+    "스트라디바리우스는 이사벨 2세 여왕이 선물(le regala)했어요.",
+    "19세기 위대한 연주자, 대표작 Zigeunerweisen, 파리 유학 후원은 글과 일치해요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 agarró와 의미가 같은 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "agarró su guitarra는 '기타를 집어 들었다'는 뜻으로 tomó와 바꿔 쓸 수 있어요.",
+   "wrong": [
+    "① desempacó는 '짐을 풀었다'예요.",
+    "② abandonó는 '버렸다'예요.",
+    "④ afirmó는 '단언했다'예요."
+   ],
+   "key": [
+    "agarrar",
+    "tomar",
+    "동의어"
+   ],
+   "summary": "agarrar = tomar(잡다)예요.",
+   "status": "ok",
+   "steps": [
+    "agarrar는 '잡다, 집어 들다'라는 뜻이에요.",
+    "가방을 싸고 기타를 '들고' 뉴욕으로 떠났다는 맥락이에요.",
+    "tomar(tomó)가 '잡다, 들다'로 같은 뜻이에요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "교과서 속 성 역할에 관한 글의 제목을 고르는 문제예요.",
+   "area": "제목 추론",
+   "why": "글 전체가 교과서에 나타나는 전통적 성 역할과 성차별(sexismo) 문제를 다루므로 '교재에 나타난 성 역할 고정관념'이 알맞아요.",
+   "wrong": [
+    "① 직업교육 기능은 글의 주제가 아니에요.",
+    "② 학교 교육의 경쟁력은 언급되지 않아요.",
+    "③ 교재 활용법은 다루지 않아요."
+   ],
+   "key": [
+    "sexismo",
+    "papeles tradicionales",
+    "교과서"
+   ],
+   "summary": "교과서 속 성 고정관념이 주제예요.",
+   "status": "ok",
+   "steps": [
+    "많은 교과서가 전통적 성 역할을 고집하거나 여성을 무시한다고 해요.",
+    "개혁이 있었지만 여전히 남성은 기술자·의사, 여성은 판매원·교사·간호사로 그려진다고 해요.",
+    "핵심은 교재 속 성 역할 고정관념이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "투자자가 받아야 할 수익률을 뜻하는 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "돈을 사용한 대가로 채무자에게서 받는 비율은 tasa de interés(이자율)예요.",
+   "wrong": [
+    "① aduana는 '세관'이에요.",
+    "② paro(tasa de paro)는 '실업률'이에요.",
+    "④ natalidad(tasa de natalidad)는 '출생률'이에요."
+   ],
+   "key": [
+    "interés",
+    "tasa",
+    "이자율"
+   ],
+   "summary": "tasa de interés는 이자율이에요.",
+   "status": "ok",
+   "steps": [
+    "투자자가 돈을 빌려준 대가로 단위 시간당 받는 수익률을 설명해요.",
+    "이는 '이자율(tasa de interés)'이에요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'집에 도착했을 때 고양이는 방에서 잠들어 있었다'를 옮긴 문장을 고르는 문제예요.",
+   "area": "작문",
+   "why": "Cuando llegué a casa(완료 사건), mi gato estaba dormido(그때의 상태)가 시제와 의미에 맞아요.",
+   "wrong": [
+    "① llegaba와 durmió의 시제가 거꾸로 쓰였어요.",
+    "③ ha sido dormido는 문법·의미가 맞지 않아요.",
+    "④ se durmió는 '잠이 들었다'는 사건이라 '자고 있었다'와 달라요."
+   ],
+   "key": [
+    "단순과거",
+    "불완료과거",
+    "estar + 과거분사"
+   ],
+   "summary": "llegué + estaba dormido가 맞아요.",
+   "status": "ok",
+   "steps": [
+    "도착은 한 번 완료된 사건이라 단순과거 llegué를 써요.",
+    "'잠들어 있었다'는 과거의 상태라 불완료과거 estaba + 과거분사 dormido를 써요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'창문을 활짝 열다'라는 숙어의 전치사를 고르는 문제예요.",
+   "area": "숙어",
+   "why": "abrir de par en par는 '(문·창을) 활짝 열다'라는 고정 표현이에요.",
+   "wrong": [
+    "① a … de는 숙어 형태가 아니에요.",
+    "② de … a는 숙어 형태가 아니에요.",
+    "④ en … de는 숙어 형태가 아니에요."
+   ],
+   "key": [
+    "de par en par",
+    "숙어",
+    "abrir"
+   ],
+   "summary": "활짝 열다는 de par en par예요.",
+   "status": "ok",
+   "steps": [
+    "'활짝'이라는 뜻의 숙어는 de par en par예요.",
+    "따라서 ㉠ de, ㉡ en이에요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "No me cansaré de repetirte que vayas의 뜻을 고르는 문제예요.",
+   "area": "해석",
+   "why": "'네가 가라고 너에게 몇 번이고 되풀이해 말하는 데 지치지 않겠다'는 뜻으로 ②가 가장 가까워요.",
+   "wrong": [
+    "① 가라고 하는 것이 피곤하다는 뜻이 아니에요.",
+    "③ '피곤하니까 그만 가라'는 뜻이 아니에요.",
+    "④ 함께 가겠다는 내용이 없어요."
+   ],
+   "key": [
+    "cansarse de",
+    "repetir",
+    "접속법"
+   ],
+   "summary": "몇 번이고 가라고 말하겠다는 뜻이에요.",
+   "status": "ok",
+   "steps": [
+    "cansarse de + 부정사는 '~하는 데 지치다'예요.",
+    "No me cansaré de repetirte는 '너에게 반복해 말하는 것을 지치지 않겠다'예요.",
+    "que vayas는 '네가 가라고'예요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "Estoy de mala leche와 바꿔 쓸 수 있는 표현을 고르는 문제예요.",
+   "area": "관용 표현",
+   "why": "estar de mala leche는 estar de mal humor(기분이 나쁘다)와 같은 뜻이에요.",
+   "wrong": [
+    "① Estoy sucio는 '더럽다'예요.",
+    "② Estoy lleno는 '배부르다'예요.",
+    "④ Estoy resfriado는 '감기에 걸렸다'예요."
+   ],
+   "key": [
+    "mala leche",
+    "mal humor",
+    "tomar el pelo"
+   ],
+   "summary": "mala leche = mal humor예요.",
+   "status": "ok",
+   "steps": [
+    "estar de mala leche는 '기분이 나쁘다'는 구어 표현이에요.",
+    "형이 놀렸다(tomar el pelo)는 이유와도 어울려요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "밑줄 친 부분이 문법적으로 옳은 문장을 고르는 문제예요.",
+   "area": "문법",
+   "why": "백 단위 수사는 뒤 명사의 성에 일치하므로 quinientas mil personas가 옳아요.",
+   "wrong": [
+    "② superior 다음에는 que가 아니라 a를 써요.",
+    "③ Tengo reservada una mesa처럼 성 일치가 필요해요.",
+    "④ joyas에 맞춰 cuantas가 돼야 해요."
+   ],
+   "key": [
+    "수사 일치",
+    "superior a",
+    "성·수 일치"
+   ],
+   "summary": "quinientas mil personas가 옳아요.",
+   "status": "ok",
+   "steps": [
+    "Quinientas mil personas: 백 단위 수사는 명사 성에 일치하므로 personas(여성)에 맞춰 quinientas가 맞아요.",
+    "superior는 비교 대상 앞에 a를 써요(superior a).",
+    "tener + 과거분사는 목적어에 성·수 일치(reservada)해야 하고, cuanto는 joyas에 맞춰 cuantas가 돼야 해요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "칭찬에 겸손하게 답하는 표현을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "lo habría podido hacer mejor(더 잘할 수 있었을 텐데)가 칭찬에 대한 겸손한 응답으로 알맞아요.",
+   "wrong": [
+    "① '힘내, 여자야'는 맥락에 맞지 않아요.",
+    "② Pedro를 칭찬하는 말은 흐름에 맞지 않아요.",
+    "③ '너도 잘 못했잖아'는 맥락에 맞지 않아요."
+   ],
+   "key": [
+    "가능법",
+    "겸손 표현",
+    "habría podido"
+   ],
+   "summary": "더 잘할 수 있었다는 겸손한 응답이에요.",
+   "status": "ok",
+   "steps": [
+    "Pedro가 대회에서 아주 잘했다고 칭찬해요.",
+    "Juan은 Gracias, pero(고마워, 하지만)로 겸손한 말을 이어야 해요.",
+    "'더 잘할 수도 있었을 텐데'가 자연스러워요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "Quedándote en casa mañana…를 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "해석",
+   "why": "'내일 집에 있으면 사무실에 있는 것보다 훨씬 시간을 잘 활용할 것이다'라는 뜻으로 ②가 맞아요.",
+   "wrong": [
+    "① mañana를 '오전'으로 옮겨 틀려요.",
+    "③ 과거 시제로 옮겨 틀려요.",
+    "④ 사무실과 집을 거꾸로 옮겼어요."
+   ],
+   "key": [
+    "현재분사",
+    "조건",
+    "미래 시제"
+   ],
+   "summary": "내일 집에 있으면 시간을 더 잘 쓸 것이라는 뜻이에요.",
+   "status": "ok",
+   "steps": [
+    "현재분사 구문 Quedándote는 조건('있으면')을 나타내요.",
+    "mañana는 '내일', aprovecharás는 미래 '활용할 것이다'예요.",
+    "más … que en tu despacho는 '사무실에서보다 더'예요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "구두 가게에서 점원 B의 말로 어울리지 않는 것을 고르는 문제예요.",
+   "area": "대화 완성",
+   "why": "Me gustan pero no me caben bien은 신어 본 손님의 말이라 점원 B의 응답으로 어울리지 않아요.",
+   "wrong": [
+    "① 끈 있는 구두를 싫어하는지 묻는 점원의 말이에요.",
+    "③ 낮은 굽과 높은 굽 중 선호를 묻는 점원의 말이에요.",
+    "④ 사이즈를 묻는 점원의 말이에요."
+   ],
+   "key": [
+    "zapatería",
+    "caber",
+    "대화 역할"
+   ],
+   "summary": "맞지 않는다는 말은 손님의 말이에요.",
+   "status": "ok",
+   "steps": [
+    "A는 손님으로 구두를 사고 싶다고 해요.",
+    "B는 점원이므로 취향, 굽 높이, 사이즈를 묻는 말이 자연스러워요.",
+    "'마음에 들지만 발에 맞지 않아요'는 손님이 할 말이에요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "스페인 국내 이주에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "글은 이주가 산업 발달 지역으로 향한다고 할 뿐, 농업 성장세가 높은 곳이라고 하지 않아요. 따라서 ②가 일치하지 않아요.",
+   "wrong": [
+    "① Un fenómeno importante … ha sido el movimiento migratorio와 일치해요.",
+    "③ zonas de baja renta per cápita와 일치해요.",
+    "④ 가용 경제자원에 대한 인구 압력 차이가 이주 원인이라는 내용과 일치해요."
+   ],
+   "key": [
+    "movimiento migratorio",
+    "renta per cápita",
+    "desarrollo industrial"
+   ],
+   "summary": "농업 성장 지역이란 말은 없어요.",
+   "status": "ok",
+   "steps": [
+    "이주는 현대 스페인 형성에서 중요한 현상이라고 해요.",
+    "갈리시아·무르시아·엑스트레마두라·안달루시아는 1인당 소득이 낮은 지역이에요.",
+    "이주는 산업이 발달하고 인구 자연증가가 낮은 지역(마드리드, 북부, 카탈루냐)으로 향해요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "풍력 에너지가 무엇의 힘으로 만들어지는지 고르는 문제예요.",
+   "area": "어휘",
+   "why": "eólica는 바람과 관련된 말이라 빈칸에는 viento(바람)가 알맞아요.",
+   "wrong": [
+    "① gas는 '가스'예요.",
+    "② mar는 '바다'예요.",
+    "④ vapor는 '증기'예요."
+   ],
+   "key": [
+    "energía eólica",
+    "viento",
+    "어휘"
+   ],
+   "summary": "풍력은 viento의 힘이에요.",
+   "status": "ok",
+   "steps": [
+    "energía eólica는 '풍력 에너지'예요.",
+    "바람의 힘(la fuerza del viento)으로 생산돼요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'배우가 되고 싶다'에 대한 대답의 빈칸 대명사를 고르는 문제예요.",
+   "area": "대명사",
+   "why": "ser·estar의 보어를 받는 대명사는 중성 lo라서 serlo가 맞아요.",
+   "wrong": [
+    "① la는 보어 대신에 쓰지 않아요.",
+    "③ las는 쓰지 않아요.",
+    "④ los도 쓰지 않아요."
+   ],
+   "key": [
+    "중성 lo",
+    "llegar a ser",
+    "보어 대명사"
+   ],
+   "summary": "보어는 lo로 받아 serlo예요.",
+   "status": "ok",
+   "steps": [
+    "llegar a ser는 '~이 되다'예요.",
+    "ser의 보어(actriz)는 성·수와 관계없이 중성 대명사 lo로 받아요.",
+    "따라서 llegarás a serlo예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "미국-멕시코 국경에 관한 글과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "글은 미국행을 원하는 라틴아메리카 이민자(inmigrantes latinoamericanos que quieren ir a EE UU)를 언급하므로 ④가 일치해요.",
+   "wrong": [
+    "① 정부 간 정치적 갈등은 언급하지 않아요.",
+    "② 영토 분쟁은 언급하지 않아요.",
+    "③ 불법이민자 처우 문제를 다루지 않아요."
+   ],
+   "key": [
+    "frontera",
+    "inmigrantes",
+    "patrullas"
+   ],
+   "summary": "미국행 라틴아메리카 이민자를 언급해요.",
+   "status": "ok",
+   "steps": [
+    "국경은 선진국과 개발도상국 세계 사이의 유일한 가시적 경계라고 해요.",
+    "미국으로 가려는 라틴아메리카 이민자들이 국경 순찰대 감시와 마주한다고 해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "지구온난화와 동물에 관한 글에서 언급되지 않은 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "행동 변화는 언급되지만 '먹이사슬 파괴'는 글에 나오지 않아요.",
+   "wrong": [
+    "① La única solución es reducir las emisiones … de forma radical과 일치해요.",
+    "③ una cuarta parte de las especies … podría extinguirse와 일치해요.",
+    "④ Tanto los animales terrestres como los marinos와 일치해요."
+   ],
+   "key": [
+    "calentamiento global",
+    "especies",
+    "emisiones"
+   ],
+   "summary": "먹이사슬은 언급되지 않아요.",
+   "status": "ok",
+   "steps": [
+    "육상·해양 동물 모두 영향을 받는다고 해요.",
+    "기후 변화는 분포·서식지 관계와 행동에 영향을 준다고 해요.",
+    "멈추지 않으면 종의 4분의 1이 멸종할 수 있고, 유일한 해결책은 온실가스 급감이라고 해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'네가 관심 있는 그 집이 매물로 나와 있다'를 잘못 옮긴 것을 고르는 문제예요.",
+   "area": "관계대명사",
+   "why": "선행사 바로 뒤 제한적 관계절에서 전치사 없이 la que를 쓰지 않아요. La casa que te interesa가 맞아요.",
+   "wrong": [
+    "① por la que tienes interés로 맞아요.",
+    "② que te interesa로 맞아요.",
+    "④ por la cual tienes interés로 맞아요."
+   ],
+   "key": [
+    "관계대명사",
+    "la que",
+    "interesar"
+   ],
+   "summary": "전치사 없는 la que는 틀려요.",
+   "status": "ok",
+   "steps": [
+    "tener interés por는 전치사 por와 함께 por la que / por la cual로 써요.",
+    "interesar는 la casa가 주어라 que te interesa로 써요.",
+    "전치사 없이 la que를 바로 쓰는 la casa la que…는 문법에 맞지 않아요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "하숙집 식당 장면에서 '나'와 관계없는 내용을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "comer en compañía는 '다른 사람과 함께 식사하는 것'이지 '회사에서 식사하는 것'이 아니에요.",
+   "wrong": [
+    "① el único huésped라 하숙생이 맞아요.",
+    "② busqué en mi diccionario … las cosas que no conocía와 일치해요.",
+    "③ había comido bien과 일치해요."
+   ],
+   "key": [
+    "huésped",
+    "en compañía",
+    "내용 일치"
+   ],
+   "summary": "en compañía는 회사가 아니라 '함께'예요.",
+   "status": "ok",
+   "steps": [
+    "'나'는 식당에서 기다리며 사전으로 모르는 물건 이름을 찾아봤어요.",
+    "음식을 맛있게 먹었고(comido bien), 유일한 하숙인(huésped)이라고 해요.",
+    "마지막에 '함께 먹는 것(en compañía)을 더 좋아한다'고 해요."
+   ]
+  }
+ ]
+}

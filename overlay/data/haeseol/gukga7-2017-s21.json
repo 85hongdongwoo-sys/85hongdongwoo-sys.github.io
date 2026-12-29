@@ -1,0 +1,501 @@
+{
+ "exam": "gukga7",
+ "year": "2017",
+ "subj": "s21",
+ "name": "2017 국가직 7급 독어",
+ "sname": "독어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'내가 함께 갈 수 있을지 아직 불확실하다'에 맞는 접속사를 고르는 문제예요.",
+   "area": "문법-접속사",
+   "why": "Es ist unsicher, ob ...는 '~인지 불확실하다'라는 뜻이라서 ob가 들어가야 해요.",
+   "wrong": [
+    "① wenn은 '~하면/~할 때'라는 뜻이에요.",
+    "③ als는 과거의 1회적 '~했을 때'나 비교에 써요.",
+    "④ als ob는 '마치 ~인 것처럼'이에요."
+   ],
+   "key": [
+    "ob",
+    "간접의문문",
+    "unsicher"
+   ],
+   "summary": "불확실함 뒤의 '~인지'는 ob예요.",
+   "status": "ok",
+   "steps": [
+    "unsicher(불확실한) 뒤에는 '~인지 아닌지'를 나타내는 간접의문 접속사가 와야 해요.",
+    "ob는 예/아니오 간접의문문을 이끄는 종속접속사예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'7시에 저를 데리러 와 주세요!'를 바르게 독일어로 옮긴 것을 고르는 문제예요.",
+   "area": "작문-분리동사",
+   "why": "Holen Sie mich bitte um sieben Uhr ab!가 분리동사 어순과 4격 목적어가 모두 맞아요.",
+   "wrong": [
+    "② mir는 3격이라서 틀려요.",
+    "③ Sie 명령문에서 분리전철이 분리되지 않아 틀려요.",
+    "④ 분리되지 않았고 3격까지 써서 틀려요."
+   ],
+   "key": [
+    "abholen",
+    "분리동사",
+    "명령문"
+   ],
+   "summary": "abholen은 분리되고 목적어는 mich예요.",
+   "status": "ok",
+   "steps": [
+    "'데리러 오다'는 분리동사 abholen이고, 목적어는 4격(mich)이에요.",
+    "Sie 명령문에서는 분리전철 ab이 문장 끝으로 가요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "외투가 더러워졌을 때 가져가야 할 곳을 고르는 문제예요.",
+   "area": "어휘-장소",
+   "why": "더러운 외투는 세탁소(die Reinigung)에 맡겨야 해요.",
+   "wrong": [
+    "① Apotheke는 약국이에요.",
+    "② Drogerie는 생활용품점이에요.",
+    "④ Bäckerei는 빵집이에요."
+   ],
+   "key": [
+    "Reinigung",
+    "Mantel",
+    "dreckig"
+   ],
+   "summary": "더러운 외투는 세탁소로 가져가요.",
+   "status": "ok",
+   "steps": [
+    "A가 외투(Mantel)가 더러워졌다(dreckig)고 말해요.",
+    "옷을 맡기는 곳은 세탁소(Reinigung)예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "전치사 격 사용이 문법적으로 올바른 문장을 고르는 문제예요.",
+   "area": "문법-3·4격 지배 전치사",
+   "why": "④만 장소 표현에 3격을 바르게 썼어요.",
+   "wrong": [
+    "① auf den Spielplatz → auf dem Spielplatz여야 해요.",
+    "② an die Haltestelle → an der Haltestelle여야 해요.",
+    "③ ins Bett → im Bett여야 해요."
+   ],
+   "key": [
+    "3격",
+    "장소",
+    "전치사"
+   ],
+   "summary": "정지 상태 장소에는 3격을 써요.",
+   "status": "ok",
+   "steps": [
+    "verbringen ... auf dem Spielplatz처럼 장소(wo)에는 3격을 써요.",
+    "warten an der Haltestelle, bleiben im Bett도 장소라서 3격이 필요해요.",
+    "auf der Reise sein(여행 중이다)은 3격이라 올바르고, zur Zeit(현재)도 맞아요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "관용 표현 ums Leben bringen과 Stellung nehmen을 묻는 문제예요.",
+   "area": "어휘-숙어",
+   "why": "㉠ gebracht, ㉡ nehmen이 들어가야 두 관용구가 완성돼요.",
+   "wrong": [
+    "① gesetzt/haben은 관용구가 아니에요.",
+    "② gestellt/beziehen은 맞지 않아요(Stellung beziehen은 있지만 ums Leben gestellt는 없어요).",
+    "③ gemacht/machen은 관용구가 아니에요."
+   ],
+   "key": [
+    "ums Leben bringen",
+    "Stellung nehmen",
+    "숙어"
+   ],
+   "summary": "ums Leben bringen, Stellung nehmen이에요.",
+   "status": "ok",
+   "steps": [
+    "jemanden ums Leben bringen은 '~의 목숨을 앗아가다'예요.",
+    "zu etwas Stellung nehmen은 '~에 대해 입장을 표명하다'예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "엘케의 다이어트 이야기와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "엘케는 다이어트를 두 번 시도했어요. 그래서 한 번 시도한 후 곧장 그만두었다는 ②는 일치하지 않아요.",
+   "wrong": [
+    "① 'wollte gar nicht abnehmen'과 일치해요.",
+    "③ 'erst ihre Mutter brachte sie auf diese Idee'와 일치해요.",
+    "④ 'ganz fallen lassen und ist trotzdem zufrieden'과 일치해요."
+   ],
+   "key": [
+    "abnehmen",
+    "Diät",
+    "zufrieden"
+   ],
+   "summary": "엘케는 다이어트를 두 번 시도했어요.",
+   "status": "ok",
+   "steps": [
+    "처음에는 살을 뺄 생각이 없었는데 어머니가 제안했어요.",
+    "첫 다이어트(음식 조절)를 실패하고, 다음에는 실내 운동기구로 다시 시도했어요.",
+    "지금은 계획을 완전히 포기했지만 만족하고 있어요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "약도와 길 안내로 찾는 장소를 고르는 문제예요.",
+   "area": "대화-길 안내",
+   "why": "실러광장을 지나 다음 교차로 오른쪽에 있는 곳은 박물관이에요.",
+   "wrong": [
+    "① Bank는 실러광장 앞쪽에 있어요.",
+    "② Galerie는 왼쪽 위에 있어요.",
+    "④ Schloss는 위쪽에 있어 경로와 맞지 않아요."
+   ],
+   "key": [
+    "길 안내",
+    "Schillerplatz",
+    "Museum"
+   ],
+   "summary": "실러광장 다음 교차로 오른쪽은 박물관이에요.",
+   "status": "ok",
+   "steps": [
+    "현재 위치에서 직진한 뒤 첫 번째 길에서 오른쪽으로 돌아요.",
+    "계속 가서 실러광장을 지나요.",
+    "다음 교차로 오른쪽에 있는 건물은 약도상 Museum이에요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "능동문을 수동태로 바꾸는 문제예요.",
+   "area": "문법-수동태",
+   "why": "Der Patient wird von dem Arzt operiert.가 주어의 격과 과거분사가 모두 맞아요.",
+   "wrong": [
+    "① 주어가 Patienten(4격)이고 geoperiert도 틀려요.",
+    "② geoperiert가 틀려요.",
+    "③ 주어가 4격이라 틀려요."
+   ],
+   "key": [
+    "수동태",
+    "약변화 명사",
+    "operiert"
+   ],
+   "summary": "-ieren 동사의 과거분사에는 ge-가 붙지 않아요.",
+   "status": "ok",
+   "steps": [
+    "4격 목적어 den Patienten이 수동문 주어(1격) der Patient가 돼요(약변화 명사).",
+    "수동태는 werden + 과거분사이고, operieren의 과거분사는 operiert예요(ge- 없음)."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'하마터면 시험에 합격하지 못할 뻔했다'를 독일어로 옮기는 문제예요.",
+   "area": "문법-접속법 2식",
+   "why": "Er hätte die Prüfung beinahe nicht bestanden.이 '하마터면 떨어질 뻔했다'라는 뜻이에요.",
+   "wrong": [
+    "② nicht가 없어 '하마터면 합격할 뻔했다'가 돼요.",
+    "③ habe는 접속법 1식이라 뜻이 맞지 않아요.",
+    "④ hatte는 직설법이고 nicht도 없어요."
+   ],
+   "key": [
+    "접속법 2식",
+    "beinahe",
+    "bestehen"
+   ],
+   "summary": "hätte ... beinahe nicht bestanden = 떨어질 뻔했다예요.",
+   "status": "ok",
+   "steps": [
+    "'~할 뻔했다'는 접속법 2식 과거(hätte + 과거분사)와 beinahe로 나타내요.",
+    "'합격하지 못할 뻔했다'이므로 nicht가 있어야 해요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "주별 여름방학 표와 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-도표",
+   "why": "브레멘의 방학은 헤센보다 일찍 시작했어요. 그래서 '더 늦게 시작했다'는 ②가 틀렸어요.",
+   "wrong": [
+    "① 헤센(7/18)이 바이에른(7/30)보다 먼저 시작해요.",
+    "③ 바이에른(9/12)이 가장 늦게 끝나요.",
+    "④ 헤센이 약 40일로 가장 짧아요."
+   ],
+   "key": [
+    "Sommerferien",
+    "früher",
+    "später"
+   ],
+   "summary": "브레멘은 헤센보다 먼저 방학을 시작했어요.",
+   "status": "ok",
+   "steps": [
+    "바이에른은 7/30~9/12, 브레멘은 6/23~8/3, 헤센은 7/18~8/26이에요.",
+    "브레멘(6/23)은 헤센(7/18)보다 먼저 시작했어요.",
+    "기간은 바이에른 약 45일, 브레멘 약 42일, 헤센 약 40일이라 헤센이 가장 짧아요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "unter vier Augen과 unter Zeitdruck 표현을 묻는 문제예요.",
+   "area": "어휘-숙어",
+   "why": "두 빈칸 모두 unter가 들어가요.",
+   "wrong": [
+    "① ins/mit은 관용구가 아니에요.",
+    "② mit/in은 관용구가 아니에요.",
+    "③ mit vier Augen은 쓰지 않아요."
+   ],
+   "key": [
+    "unter vier Augen",
+    "Zeitdruck",
+    "전치사"
+   ],
+   "summary": "두 표현 모두 unter를 써요.",
+   "status": "ok",
+   "steps": [
+    "unter vier Augen sprechen은 '단둘이 이야기하다'예요.",
+    "unter Zeitdruck stehen은 '시간에 쫓기다'예요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "전치사 mit 뒤에 오는 관계대명사 형태를 고르는 문제예요.",
+   "area": "문법-관계대명사",
+   "why": "복수 3격 관계대명사는 denen이에요.",
+   "wrong": [
+    "① der는 남성 1격·여성 3격이에요.",
+    "③ dessen은 남성·중성 2격이에요.",
+    "④ dem은 남성·중성 3격이에요."
+   ],
+   "key": [
+    "관계대명사",
+    "denen",
+    "3격"
+   ],
+   "summary": "mit + 복수 3격 → denen이에요.",
+   "status": "ok",
+   "steps": [
+    "선행사 die Bekannten은 복수예요.",
+    "mit은 3격 지배라서 복수 3격 관계대명사 denen이 필요해요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "weder ... noch 문장을 우리말로 옮기는 문제예요.",
+   "area": "해석-상관접속사",
+   "why": "'그를 방문하지도 않았고 편지를 쓰지도 않았다'가 정확한 해석이에요.",
+   "wrong": [
+    "① 두 행위를 모두 긍정했어요.",
+    "② 편지를 썼다고 했어요.",
+    "③ '다시 방문했다'는 원문에 없어요."
+   ],
+   "key": [
+    "weder noch",
+    "besuchen",
+    "schreiben"
+   ],
+   "summary": "weder ... noch는 둘 다 부정이에요.",
+   "status": "ok",
+   "steps": [
+    "weder A noch B는 'A도 B도 아니다'예요.",
+    "besucht(방문했다)와 geschrieben(편지를 썼다) 모두 부정돼요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "문법적으로 바르지 않은 문장을 고르는 문제예요.",
+   "area": "문법-접속사 어순",
+   "why": "③은 등위접속사 denn 뒤에서 동사를 끝에 둔 잘못된 어순이에요.",
+   "wrong": [
+    "① 'zu + 부정사 + sein' 구문으로 보아 출제 의도상 맞는 문장이에요.",
+    "② zu ..., um zu 구문이 맞아요.",
+    "④ weil 종속절 동사 후치가 맞아요."
+   ],
+   "key": [
+    "denn",
+    "어순",
+    "등위접속사"
+   ],
+   "summary": "denn 뒤에는 정치(동사 두 번째) 어순을 써요.",
+   "status": "ok",
+   "steps": [
+    "denn은 등위접속사라서 뒤 문장의 동사가 두 번째 자리에 와야 해요.",
+    "③ 'denn sie sich verbeugen'은 동사가 문장 끝에 있어 어순이 틀렸어요. 'denn sie verbeugen sich'여야 해요.",
+    "②의 zu ... um zu, ④의 weil 후치 어순은 맞아요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "독일어가 가장 좋아하는 과목일 때 '나는 그 과목을 잘한다'에 맞는 형용사를 고르는 문제예요.",
+   "area": "대화-어휘",
+   "why": "Da bin ich stark.는 '그 과목은 내가 잘해'라는 뜻이라 흐름에 맞아요.",
+   "wrong": [
+    "② langweilig는 '지루한'이라 맞지 않아요.",
+    "③ böse는 '나쁜, 화난'이에요.",
+    "④ schwach는 '약한, 못하는'이에요."
+   ],
+   "key": [
+    "stark",
+    "Lieblingsfach",
+    "대화"
+   ],
+   "summary": "좋아하는 과목이니 stark(잘한다)가 와요.",
+   "status": "ok",
+   "steps": [
+    "Lieblingsfach(가장 좋아하는 과목)이라고 했으므로 긍정적인 말이 와야 해요.",
+    "in etwas stark sein은 '~을 잘하다'예요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "컴퓨터에 빠진 남편 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "채팅 상대는 친한 친구가 아니라 생판 모르는 사람(wildfremde Menschen)이에요. 그래서 ②가 틀렸어요.",
+   "wrong": [
+    "① 'isst nur schnell ... gleich in den Keller'와 일치해요.",
+    "③ 'schließt er völlig aus seinem Leben aus'와 일치해요.",
+    "④ 'ist ihm wohl ganz egal'과 일치해요."
+   ],
+   "key": [
+    "wildfremd",
+    "Chat",
+    "Keller"
+   ],
+   "summary": "남편의 채팅 상대는 모르는 사람들이에요.",
+   "status": "ok",
+   "steps": [
+    "남편은 밤 늦게까지 컴퓨터로 메일을 쓰거나 전혀 모르는(wildfremd) 사람들과 채팅해요.",
+    "퇴근하면 급히 먹고 지하실로 가요.",
+    "관계가 나빠지는 것에 무관심해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "프라하 여행 글과 일치하는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "모레는 2월 14일이므로 ①이 일치해요.",
+   "wrong": [
+    "② 볼거리가 많다고 했어요.",
+    "③ 자동차가 아니라 기차로 가요.",
+    "④ 친구가 나를 초대했어요."
+   ],
+   "key": [
+    "übermorgen",
+    "Prag",
+    "Zug"
+   ],
+   "summary": "오늘 12일의 모레는 14일이에요.",
+   "status": "ok",
+   "steps": [
+    "오늘은 2월 12일이고 übermorgen(모레) 기차로 프라하에 가요.",
+    "그래서 출발일은 2월 14일이에요.",
+    "프라하에는 볼거리가 많고, 거기 사는 친구가 나를 초대했어요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'Wie wäre es, wenn ...?'(~하면 어떨까?)와 의미가 가까운 표현을 고르는 문제예요.",
+   "area": "대화-제안 표현",
+   "why": "제안의 의미가 같은 것은 Wollen wir heute Abend ins Kino gehen?이에요.",
+   "wrong": [
+    "② Sollen Sie ...?는 상대의 의무를 묻는 말이 돼요.",
+    "③ Müssen Sie ...?는 필요성·의무를 묻는 말이에요.",
+    "④ Brauchen ... zu는 필요성을 묻는 말이라 제안이 아니에요."
+   ],
+   "key": [
+    "제안",
+    "Wie wäre es",
+    "Wollen wir"
+   ],
+   "summary": "Wie wäre es ...? ≈ Wollen wir ...?예요.",
+   "status": "ok",
+   "steps": [
+    "Wie wäre es, wenn wir ...?는 함께 무언가를 하자고 제안하는 표현이에요.",
+    "Wollen wir ...?도 '우리 ~할까?'라는 제안이에요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "여학생의 성적과 아비투어에 관한 문장을 해석하는 문제예요.",
+   "area": "해석",
+   "why": "'여학생은 학업 성적이 더 좋고 아비투어 합격률도 더 높다'가 가장 정확해요.",
+   "wrong": [
+    "① 더 좋은 학교를 졸업한다는 뜻이 아니에요.",
+    "② Schulnoten을 잘못 해석했어요.",
+    "④ schaffen은 '보다'가 아니라 '합격하다'예요."
+   ],
+   "key": [
+    "Schulnoten",
+    "Abitur",
+    "schaffen"
+   ],
+   "summary": "Abitur schaffen = 아비투어에 합격하다예요.",
+   "status": "ok",
+   "steps": [
+    "Schulnoten은 학교 성적이에요(학교 졸업이 아니에요).",
+    "das Abitur schaffen은 아비투어에 합격하다이고, häufiger는 '더 자주/더 많이'예요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "독일 통일 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "독해-내용 일치",
+   "why": "라인 강변에 있는 도시는 본이에요. 그래서 베를린이 라인 강변에 있다는 ③이 틀렸어요.",
+   "wrong": [
+    "① 1990년 10월 3일 통일과 일치해요.",
+    "② 1989년 11월 9일 장벽 붕괴와 일치해요.",
+    "④ 수도 베를린과 상징 곰이 일치해요."
+   ],
+   "key": [
+    "Berliner Mauer",
+    "Bonn",
+    "Wiedervereinigung"
+   ],
+   "summary": "라인 강변 도시는 베를린이 아니라 본이에요.",
+   "status": "ok",
+   "steps": [
+    "베를린 장벽은 1989년 11월 9일에 무너졌고, 1990년 10월 3일에 통일됐어요.",
+    "지금 수도는 베를린이고 상징은 곰이에요.",
+    "라인 강변의 작은 도시는 통일 전 수도 본(Bonn)이에요."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "exam": "gukga7",
+ "year": "2017",
+ "subj": "s27",
+ "name": "2017 국가직 7급 불어",
+ "sname": "불어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 철자(p)가 발음되지 않는 단어를 고르는 문제예요.",
+   "area": "발음",
+   "why": "sculpture(조각)는 철자에 p가 있지만 [skyltyʁ]로 읽어 p가 발음되지 않아요.",
+   "wrong": [
+    "① cap은 [kap]으로 p를 발음해요.",
+    "③ septembre는 [sɛptɑ̃bʁ]로 p를 발음해요.",
+    "④ psychologie는 [psi-]로 p를 발음해요."
+   ],
+   "key": [
+    "묵음",
+    "sculpture",
+    "발음"
+   ],
+   "summary": "sculpture의 p는 묵음",
+   "status": "ok",
+   "steps": [
+    "cap[kap]은 끝의 p를 발음해요.",
+    "sculpture[skyltyʁ]는 p가 묵음이에요.",
+    "septembre[sɛptɑ̃bʁ], psychologie[psikɔlɔʒi]는 p를 발음해요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'차도 커피도 마시지 않는다'의 부정 표현을 채우는 문제예요.",
+   "area": "문법-부정문",
+   "why": "'A도 B도 ~ 아니다'는 ne ... ni ... ni 구문이라 두 칸 모두 ni예요.",
+   "wrong": [
+    "① pas ... pas는 불가능한 형태예요.",
+    "② ne ... pas ... ni는 표준 형태가 아니에요.",
+    "③ ni ... pas도 틀린 형태예요."
+   ],
+   "key": [
+    "ne ... ni ... ni",
+    "부정",
+    "동시 부정"
+   ],
+   "summary": "ne ... ni A ni B",
+   "status": "ok",
+   "steps": [
+    "두 대상을 모두 부정할 때는 ne ... ni A ni B를 써요.",
+    "Il ne boit ni café ni thé.가 돼요.",
+    "pas와 ni를 섞어 쓰지 않아요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'도로 위 차량 흐름을 크게 늦추는 교통 혼잡'을 뜻하는 단어를 고르는 문제예요.",
+   "area": "어휘",
+   "why": "설명은 교통 체증의 정의이므로 embouteillage가 맞아요.",
+   "wrong": [
+    "① autoroute는 고속도로예요.",
+    "② déraillement은 탈선이에요.",
+    "④ location de voitures는 렌터카예요."
+   ],
+   "key": [
+    "embouteillage",
+    "circulation",
+    "어휘"
+   ],
+   "summary": "교통 체증 = embouteillage",
+   "status": "ok",
+   "steps": [
+    "encombrement de la circulation은 교통 혼잡이라는 뜻이에요.",
+    "이를 한 단어로 하면 embouteillage(교통 체증)예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "그랑제콜에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "글에서 그랑제콜은 다른 부처나 사립 기관 소속도 있다고 했으므로 '모두 국가기관 소속'이라는 ④가 틀렸어요.",
+   "wrong": [
+    "① des concours réputés difficiles와 일치해요.",
+    "② situées dans les lycées와 일치해요.",
+    "③ une sélection sur dossier와 일치해요."
+   ],
+   "key": [
+    "grandes écoles",
+    "prépas",
+    "concours"
+   ],
+   "summary": "그랑제콜에는 사립 기관 소속도 있음",
+   "status": "ok",
+   "steps": [
+    "첫 문장: 그랑제콜은 대개 교육부가 아니라 다른 부처나 사립 기관에 속해요.",
+    "입학시험은 어렵기로 유명하고(①), 준비반은 고등학교 안에 있으며(②), 준비반은 서류 심사로 들어가요(③)."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "관계대명사 두 칸을 채우는 문제예요.",
+   "area": "문법-관계대명사",
+   "why": "'derrière laquelle'(그 집 뒤에)와 'dont Paul s'occupe'(Paul이 가꾸는 정원)가 되어 ③이에요.",
+   "wrong": [
+    "① où는 장소 부사적 관계사지만 derrière 뒤에 올 수 없고, que는 s'occuper de와 맞지 않아요.",
+    "② où가 틀려요.",
+    "④ que는 de 구문을 받지 못해요."
+   ],
+   "key": [
+    "laquelle",
+    "dont",
+    "s'occuper de"
+   ],
+   "summary": "derrière laquelle / dont",
+   "status": "ok",
+   "steps": [
+    "전치사 derrière 뒤에 사물 선행사(une petite maison, 여성)가 오면 laquelle을 써요.",
+    "s'occuper de 구문이므로 de를 포함하는 dont를 써요(Paul s'occupe du jardin)."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "상대 반응에 맞춰 반응하는 로봇 Pepper에 관한 글의 제목을 고르는 문제예요.",
+   "area": "주제·제목",
+   "why": "감정을 읽는 로봇이라는 새로운 기술 소개이므로 'Les nouvelles technologies de la robotique'가 알맞아요.",
+   "wrong": [
+    "① 고장 난 로봇 이야기가 아니에요.",
+    "② 로봇 산업의 위기는 언급되지 않아요.",
+    "③ 생산 비용은 언급되지 않아요."
+   ],
+   "key": [
+    "robot",
+    "interlocuteurs",
+    "제목"
+   ],
+   "summary": "감정을 읽는 로봇 = 로봇 신기술",
+   "status": "ok",
+   "steps": [
+    "대부분의 로봇과 달리 Pepper는 상대 감정에 맞춰 반응한다고 해요.",
+    "카메라로 찌푸린 눈썹을 보고 질문을 던지는 새로운 기술을 소개해요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "직접화법 'Ils seront fatigués demain.'을 간접화법으로 바꾸는 문제예요.",
+   "area": "문법-간접화법",
+   "why": "과거 시점에서 본 미래는 조건법 현재로 나타내고, 시간 표현도 le lendemain으로 바꿔야 하므로 ③이에요.",
+   "wrong": [
+    "① 시제 일치와 시간 표현 변경을 하지 않았어요.",
+    "② 반과거와 la veille(전날)는 뜻이 달라져요.",
+    "④ 조건법 과거는 과거 시점의 미래완료에 해당해 맞지 않아요."
+   ],
+   "key": [
+    "간접화법",
+    "시제 일치",
+    "le lendemain"
+   ],
+   "summary": "seront → seraient, demain → le lendemain",
+   "status": "ok",
+   "steps": [
+    "주절이 과거(a pensé)이면 미래(seront)는 조건법 현재(seraient)로 바꿔요.",
+    "demain은 le lendemain으로 바꿔요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "호텔 근무 경력에 관한 대화와 일치하는 것을 고르는 문제예요.",
+   "area": "대화 내용 일치",
+   "why": "B가 주말 근무에 문제없다고 답했으므로 ①이 일치해요.",
+   "wrong": [
+    "② 스페인어는 아직 할 줄 모르고 배울 예정이에요.",
+    "③ A는 '가끔(parfois)' 주말에 일한다고 했지 매주가 아니에요.",
+    "④ B는 2년이 아니라 1년 일했어요."
+   ],
+   "key": [
+    "Pas de problème",
+    "parfois",
+    "week-end"
+   ],
+   "summary": "B는 주말 근무 가능",
+   "status": "ok",
+   "steps": [
+    "B는 베를린 호텔 리셉션에서 1년 일했어요.",
+    "독일어와 영어를 하고 스페인어는 배울 예정이에요.",
+    "주말 근무가 '가끔' 있다는 말에 B는 'Pas de problème'라고 했어요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'나는 Marie에게 가방 옮기는 것을 도와주겠다고 제안했다'를 불어로 옮기는 문제예요.",
+   "area": "작문",
+   "why": "'J'ai proposé à Marie de l'aider à porter sa valise.'가 모든 구문 규칙에 맞아요.",
+   "wrong": [
+    "② proposer 뒤에 à가 빠졌고, aider는 간접목적 lui를 받지 않아요.",
+    "③ Marie 앞 à가 없고 'à lui aider de'도 틀려요.",
+    "④ aider 뒤에는 de가 아니라 à가 와요."
+   ],
+   "key": [
+    "proposer à qn de",
+    "aider qn à",
+    "목적어 대명사"
+   ],
+   "summary": "proposer à qn de + l'aider à porter",
+   "status": "ok",
+   "steps": [
+    "proposer à qn de + 부정사 구문을 써요.",
+    "aider는 직접목적어를 받으므로 Marie는 l'(la)로 받아요: l'aider.",
+    "aider qn à faire 구문이므로 à porter예요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "'tient à'(~에서 기인하다)와 의미가 가장 가까운 표현을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "대통령 사임이 건강 상태 때문이라는 뜻이므로 provient de가 가장 가까워요.",
+   "wrong": [
+    "① servir de는 '~로 쓰이다'예요.",
+    "② mettre fin à는 '~을 끝내다'예요.",
+    "③ se rendre à는 '~에 가다'예요."
+   ],
+   "key": [
+    "tenir à",
+    "provenir de",
+    "원인"
+   ],
+   "summary": "tenir à = provenir de",
+   "status": "ok",
+   "steps": [
+    "tenir à qc는 '~에 기인하다, ~ 때문이다'라는 뜻이에요.",
+    "provenir de도 '~에서 비롯되다'라는 뜻이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "프랑스 젊은이들의 영화·TV 이용에 관한 글과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 불일치",
+   "why": "글에서 저녁 식사 때 가족과 TV를 본다고 했으므로 '저녁 식사 시간에 TV를 보지 않는다'는 ②가 일치하지 않아요.",
+   "wrong": [
+    "① la moitié du public des cinémas와 일치해요.",
+    "③ le partage des émotions avec les copains와 일치해요.",
+    "④ le cinéma beaucoup, la télé un peu와 일치해요."
+   ],
+   "key": [
+    "cinéma",
+    "télévision",
+    "dîner"
+   ],
+   "summary": "저녁엔 가족과 TV를 봄",
+   "status": "ok",
+   "steps": [
+    "15~25세가 영화 관객의 절반이에요(①).",
+    "영화는 도피·자유·친구와 감정 공유예요(③).",
+    "반면 저녁 식사 시간에는 가족과 TV를 본다고 했어요.",
+    "영화는 많이, TV는 조금 좋아한다고 마무리해요(④)."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "신발 가게 대화를 <보기 1> 표현으로 완성하는 문제예요.",
+   "area": "대화 완성",
+   "why": "치수를 묻고 답한 뒤 신어 보라고 권하고, 가격을 묻는 흐름이라 ㄹ-ㄱ-ㄷ-ㄴ이에요.",
+   "wrong": [
+    "① 치수를 묻기 전에 신어 보라는 말이 먼저 나와 어색해요.",
+    "② 가격을 묻기 전에 신발을 고르는 단계가 빠졌어요.",
+    "③ (D)에 ㄷ(점원의 말)이 손님 자리에 와서 틀려요."
+   ],
+   "key": [
+    "pointure",
+    "essayer",
+    "대화 순서"
+   ],
+   "summary": "ㄹ-ㄱ-ㄷ-ㄴ",
+   "status": "ok",
+   "steps": [
+    "손님이 샌들을 사고 싶다 → 점원: 'D'accord. Quelle pointure faites-vous?'(ㄹ).",
+    "손님: 'Du 38.'(ㄱ).",
+    "점원: 'Alors, essayez celles-ci.'(ㄷ).",
+    "손님: 'Très bien. C'est combien?'(ㄴ) → 점원: 45 euros."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "역장에게 보낸 편지의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "표 값을 돌려 달라는 요청이므로 기차표 환불 요청이에요.",
+   "wrong": [
+    "① 여행 후기가 아니에요.",
+    "③ 승무원 서비스는 언급되지 않아요.",
+    "④ 감사 인사가 아니라 요청이에요."
+   ],
+   "key": [
+    "rembourser",
+    "billet",
+    "편지"
+   ],
+   "summary": "표 값 75유로 환불 요청",
+   "status": "ok",
+   "steps": [
+    "스트라스부르–파리 편도표를 샀지만 개인 사정으로 기차를 타지 못했다고 해요.",
+    "그래서 낸 75유로를 돌려 달라고(me rendre 75 euros) 요청해요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'프랑스어를 하는 사람을 찾는다'에서 빈칸 동사형을 고르는 문제예요.",
+   "area": "문법-현재분사",
+   "why": "목적어를 거느린 현재분사 parlant이 'qui parle français' 뜻이 되어 ③이에요.",
+   "wrong": [
+    "① 과거분사 parlé는 수동 의미예요.",
+    "② 부정사 parler는 명사를 바로 수식하지 못해요.",
+    "④ 동형용사 parlante는 목적어를 가질 수 없어요."
+   ],
+   "key": [
+    "현재분사",
+    "parlant",
+    "수식"
+   ],
+   "summary": "une personne parlant français",
+   "status": "ok",
+   "steps": [
+    "une personne를 수식하면서 목적어(français)를 갖는 형태가 필요해요.",
+    "현재분사 parlant은 성·수 변화를 하지 않아요.",
+    "parlante는 형용사적 용법이라 목적어를 가질 수 없어요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "거짓말에 관한 조사 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "남자들이 se valoriser 위해 속인다고 했으므로 '자신을 부각시키기 위해 거짓말한다'는 ④가 일치해요.",
+   "wrong": [
+    "① 여자는 상대를 편하게 하려고 거짓말해 이기심이 아니에요.",
+    "② 여자가 더 자주 하지 않는다고 했어요.",
+    "③ 10분에 3번이므로 한 시간에 약 18번이에요."
+   ],
+   "key": [
+    "mentir",
+    "se valoriser",
+    "enquête"
+   ],
+   "summary": "남자는 자신을 돋보이려 거짓말",
+   "status": "ok",
+   "steps": [
+    "10분마다 평균 약 3번 거짓말을 한다고 했어요.",
+    "여자는 남자보다 거짓말을 더 많이 하지 않고, 상대를 편하게 하려고 지어낸 말을 해요.",
+    "남자는 자신을 돋보이게 하려고(se valoriser) 속인다고 했어요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'모두 왔으니 회의를 시작할 수 있다'의 접속 표현을 고르는 문제예요.",
+   "area": "문법-접속사",
+   "why": "결과를 나타내며 직설법을 이끄는 de sorte que가 알맞아요.",
+   "wrong": [
+    "① pourvu que(~하기만 하면)는 조건이고 접속법이에요.",
+    "② pour que(~하도록)는 목적이고 접속법이에요.",
+    "④ bien que(~에도 불구하고)는 양보이고 접속법이에요."
+   ],
+   "key": [
+    "de sorte que",
+    "결과",
+    "직설법"
+   ],
+   "summary": "결과 + 직설법 = de sorte que",
+   "status": "ok",
+   "steps": [
+    "뒤 절이 직설법(on peut)이고 결과를 나타내요.",
+    "de sorte que + 직설법은 결과(그래서)를 나타내요.",
+    "pourvu que, pour que, bien que는 접속법을 요구해요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "빠르게 성장하는 기업에 관한 글로 알 수 있는 것을 고르는 문제예요.",
+   "area": "내용 파악",
+   "why": "증시 상장을 결정했으므로 회사 주식이 증시에 상장될 것이라는 ③을 알 수 있어요.",
+   "wrong": [
+    "① 유럽 시장을 닫는다는 말은 없어요.",
+    "② 주식을 모두 잃는다는 말은 없어요.",
+    "④ 다른 대륙에 진출하려 한다고 했어요."
+   ],
+   "key": [
+    "Bourse",
+    "capitaux",
+    "s'attaquer à"
+   ],
+   "summary": "자본 마련 위해 증시 상장",
+   "status": "ok",
+   "steps": [
+    "회사는 거의 모든 유럽 국가에 있고 다른 대륙에 진출하려 해요.",
+    "이를 위해 큰 자본이 필요해 연말 전에 증시 상장(s'introduire en Bourse)을 결정했어요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "'quelque chose de beau'와 'cinq euros de trop'에 공통으로 들어갈 말을 고르는 문제예요.",
+   "area": "문법-전치사",
+   "why": "두 문장 모두 de가 들어가요.",
+   "wrong": [
+    "② en은 두 구문에 맞지 않아요.",
+    "③ par는 두 구문에 맞지 않아요.",
+    "④ pour는 quelque chose 뒤 형용사나 de trop 구문에 쓰지 않아요."
+   ],
+   "key": [
+    "quelque chose de",
+    "de trop",
+    "전치사 de"
+   ],
+   "summary": "quelque chose de beau / de trop",
+   "status": "ok",
+   "steps": [
+    "quelque chose 뒤 형용사는 de를 넣어 이어요: quelque chose de beau.",
+    "'~만큼 더'는 수량 + de trop으로 나타내요: cinq euros de trop."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'그는 우리를 서로 소개해 줬다'를 불어로 옮기는 문제예요.",
+   "area": "작문",
+   "why": "'Il nous a présentés l'un à l'autre.'가 구문과 과거분사 일치 모두 맞아요.",
+   "wrong": [
+    "① 과거분사 일치가 없고 à가 빠졌어요.",
+    "③ 과거분사가 일치하지 않았어요.",
+    "④ 'à l'un à l'autre'로 전치사가 중복돼요."
+   ],
+   "key": [
+    "l'un à l'autre",
+    "과거분사 일치",
+    "présenter"
+   ],
+   "summary": "Il nous a présentés l'un à l'autre.",
+   "status": "ok",
+   "steps": [
+    "présenter A à B 구문이라 '서로'는 l'un à l'autre예요.",
+    "직접목적어 nous가 avoir 동사 앞에 있으므로 과거분사가 일치해 présentés가 돼요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'저녁에는 치즈를 조금 넣은 야채수프를 먹는다'의 빈칸을 채우는 문제예요.",
+   "area": "문법-관사",
+   "why": "습관적 시간은 Le soir, 수량 표현 뒤는 de이므로 ②예요.",
+   "wrong": [
+    "① Au soir는 습관 표현이 아니고 un peu du도 틀려요.",
+    "③ Hier(어제)는 현재형 je mange와 맞지 않아요.",
+    "④ Ce soir는 '오늘 저녁'으로 습관이 아니고 un peu de la도 틀려요."
+   ],
+   "key": [
+    "le soir",
+    "un peu de",
+    "관사"
+   ],
+   "summary": "Le soir / un peu de",
+   "status": "ok",
+   "steps": [
+    "습관(매일 저녁)은 정관사 le soir로 나타내요.",
+    "un peu 같은 수량 표현 뒤에는 de만 써요: un peu de fromage."
+   ]
+  }
+ ]
+}
