@@ -108,6 +108,15 @@ for r in Q['rows']:
                 meta['hosts'].setdefault(host, {'files': 0, 'bytes': 0}); meta['hosts'][host]['files'] += 1; meta['hosts'][host]['bytes'] += sz
             out[fn] = rec
             meta['files'][fn] = {'host': host, 'q': r['q'], 'y': r['y'], 'title': r['title'], 'part': part}
+# 추가 26종목 (2026-12-29): jagyeok_solve2.py 가 만든 표. 문제지는 gichul-gong3·4·7·8 /q/ 에 올려 둠(로컬 사본 없음 → 크기는 표에 적힌 값)
+S2 = json.load(open(os.path.join(D, 'jagyeok_solve2.json'), encoding='utf-8')) if os.path.exists(os.path.join(D, 'jagyeok_solve2.json')) else {}
+ROWS = {r['seq']: r for r in Q['rows']}
+for fn, v in S2.items():
+    r = ROWS[v['row']]
+    out[fn] = {k: v[k] for k in ('g', 'n', 't', 'c', 'secs', 'part', 'row', 'release')}
+    out[fn]['pdf'] = f"/{v['host']}/q/{fn}"
+    meta['hosts'].setdefault(v['host'], {'files': 0, 'bytes': 0}); meta['hosts'][v['host']]['files'] += 1; meta['hosts'][v['host']]['bytes'] += v['bytes']
+    meta['files'][fn] = {'host': v['host'], 'q': r['q'], 'y': v['y'], 'title': r['title'], 'part': v['part'], 'bytes': v['bytes']}
 json.dump(out, open(os.path.join(D, 'jagyeok_solve.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 K = json.load(open(os.path.join(D, 'jagyeok_keys.json'), encoding='utf-8'))
 meta['keys'] = {g: len(v) for g, v in K.items()}

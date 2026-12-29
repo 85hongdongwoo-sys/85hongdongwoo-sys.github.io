@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자격증(큐넷) 기출 9종목 → 공무원 기출과 같은 형식(/ipsi/g/<slug>.html 목록 + /ipsi/g/<slug>/<연도>.html 회차) (2026-12-20)
+"""자격증(큐넷) 기출 9종목(+2026-12-29 추가 26종목) → 공무원 기출과 같은 형식(/ipsi/g/<slug>.html 목록 + /ipsi/g/<slug>/<연도>.html 회차) (2026-12-20)
 입력(읽기만): build/exams/data/jagyeok_solve.json · jagyeok_solve_meta.json · jagyeok_keys.json
 출력: data/gosi/<slug>_catalog.json, data/gosi/ans/<slug>_<y>.json  →  gen_gichul_exam.run()/run_list()
       + overlay/ipsi/jagyeok-gichul.html 위에 종목별 목록 카드(#jg-new)
@@ -37,6 +37,63 @@ X = collections.OrderedDict([
   ('사회복지사1급', ('sabok1', dict(name='사회복지사1급', long='사회복지사 1급', ico='사복', subj='인간행동과 사회환경·사회복지조사론·사회복지실천론·사회복지정책론·사회복지법제론 등',
       ov='1교시 사회복지기초(인간행동과 사회환경·사회복지조사론), 2교시 사회복지실천(사회복지실천론·실천기술론·지역사회복지론), 3교시 사회복지정책과 제도(사회복지정책론·행정론·법제론)를 봐요. 한 과목은 25문항·5지선다예요.'))),
 ])
+
+# 추가 26종목 (2026-12-29, 큐넷 기출 게시판 1차 객관식만) — slug는 /ipsi/jagyeok/ 목록 페이지(gen_exams_more.QSLUG)와 같게
+def _x(q, sl, name, long, ico, subj, ov):
+    X[q] = (sl, dict(name=name, long=long, ico=ico, subj=subj, ov=ov))
+_x('가맹거래사', 'gamaeng', '가맹거래사', '가맹거래사 제1차', '가맹', '경제법·민법·경영학',
+   '1차는 경제법·민법·경영학 3과목을 한 교시(120분)에 봐요. 한 과목은 40문항·5지선다예요. 영어는 공인영어성적으로 대신하고, 2차는 논술형이라 여기엔 넣지 않았어요.')
+_x('소방안전교육사', 'sobang-anjeon-gyoyuk', '소방안전교육사', '소방안전교육사 제1차', '소교', '소방학개론·구급 및 응급처치론·재난관리론·교육학개론',
+   '1차는 소방학개론·구급 및 응급처치론·재난관리론·교육학개론 4과목 중 3과목을 골라 75분 동안 풀어요. 한 과목은 25문항이에요. 문제지에는 4과목 100문항이 다 들어 있어요.')
+_x('소방시설관리사', 'sobang-gwanri', '소방시설관리사', '소방시설관리사 제1차', '소관', '소방안전관리론·소방수리학·소방관련법령·위험물·소방시설의 구조원리',
+   '1차는 5과목을 한 교시(125분)에 봐요. 한 과목은 25문항·4지선다예요. 2차는 논술형이라 여기엔 넣지 않았어요.')
+_x('박물관 및 미술관 준학예사', 'junhakye', '준학예사', '박물관 및 미술관 준학예사', '학예', '박물관학',
+   '2교시 공통과목 박물관학은 40문항·4지선다 객관식이에요. 1교시 선택과목은 논술형이라 여기엔 넣지 않았어요.')
+_x('한국어교육능력검정시험', 'hangugeo-gyoyuk', '한국어교육능력검정', '한국어교육능력검정시험', '한교', '한국어학·일반언어학 및 응용언어학',
+   '1교시는 한국어학 60문항과 일반언어학 및 응용언어학 20문항, 모두 80문항·4지선다예요. 2교시는 주관식 문항이 섞여 있어 여기엔 넣지 않았어요.')
+_x('관광통역안내사', 'gwangwang-tongyeok', '관광통역안내사', '관광통역안내사 제1차', '관통', '국사·관광자원해설·관광법규·관광학개론',
+   '1차는 국사·관광자원해설·관광법규·관광학개론 4과목, 한 과목 25문항·4지선다예요. 2022년까지는 1교시(국사·관광자원해설)와 2교시(관광법규·관광학개론)로 나눠 봤어요.')
+_x('호텔관리사', 'hotel-gwanri', '호텔관리사', '호텔관리사 제1차', '호관', '관광법규·관광학개론·호텔관리론',
+   '1차는 관광법규·관광학개론·호텔관리론 3과목, 한 과목 25문항·4지선다로 75분 동안 봐요.')
+_x('호텔경영사', 'hotel-gyeongyeong', '호텔경영사', '호텔경영사 제1차', '호경', '관광법규·호텔회계론·호텔인사 및 조직관리론·호텔마케팅론',
+   '1차는 관광법규·호텔회계론·호텔인사 및 조직관리론·호텔마케팅론 4과목, 한 과목 25문항·4지선다로 100분 동안 봐요.')
+_x('국내여행안내사', 'gungnae-yeohaeng', '국내여행안내사', '국내여행안내사 제1차', '국내', '국사·관광자원해설·관광법규·관광학개론',
+   '1차는 국사 15문항·관광자원해설 10문항·관광법규 10문항·관광학개론 15문항, 모두 50문항·4지선다예요.')
+_x('호텔서비스사', 'hotel-service', '호텔서비스사', '호텔서비스사 제1차', '호서', '관광법규·호텔실무',
+   '1차는 관광법규 15문항과 호텔실무 35문항, 모두 50문항·4지선다예요.')
+_x('국가유산수리기술자', 'gukgayusan-gisul', '국가유산수리기술자', '국가유산수리기술자(문화재수리기술자) 1교시', '유산', '국가유산관련법령·한국건축사·화학·토양학·조경사',
+   '1교시는 국가유산(문화재)관련법령과 종목별 전공 1과목(보수·단청·실측설계는 한국건축사, 보존과학은 화학, 식물보호는 토양학, 조경은 조경사)을 봐요. 한 과목은 25문항·4지선다예요. 2019년까지는 한국사도 함께 봤어요. 2·3교시는 주관식이라 넣지 않았어요.')
+_x('농산물품질관리사', 'nongsanmul-pumjil', '농산물품질관리사', '농산물품질관리사 제1차', '농산', '농산물품질관리 관계법령·원예작물학·수확 후 품질관리론·농산물유통론',
+   '1차는 4과목, 한 과목 25문항·4지선다예요. 2차는 서술형이라 여기엔 넣지 않았어요.')
+_x('경매사', 'gyeongmae', '경매사', '경매사 제1차', '경매', '농수산물 유통 및 가격안정에 관한 법률·상품성 평가·농수산물 유통론',
+   '1차는 농수산물 유통 및 가격안정에 관한 법률, 부류별 상품성 평가(청과·수산·양곡·축산·화훼·약용), 농수산물 유통론 3과목이에요. 한 과목은 25문항·4지선다예요.')
+_x('경영지도사', 'gyeongyeong-jido', '경영지도사', '경영지도사 제1차', '경지', '중소기업관계법령·회계학개론·경영학·기업진단론·조사방법론',
+   '1차는 중소기업관계법령·회계학개론·경영학·기업진단론·조사방법론 5과목, 한 과목 25문항·5지선다예요. 예전에는 1·2교시로 나눠 봤고, 2021년까지는 영어도 시험으로 봤어요.')
+_x('기술지도사', 'gisul-jido', '기술지도사', '기술지도사 제1차', '기지', '중소기업관계법령·산업경영공학·자연과학개론·기업진단론·조사방법론',
+   '1차는 중소기업관계법령·산업경영공학(예전 공업경영학)·자연과학개론·기업진단론·조사방법론 5과목, 한 과목 25문항·5지선다예요. 예전에는 1·2교시로 나눠 봤어요.')
+_x('정수시설운영관리사', 'jeongsu-siseol', '정수시설운영관리사', '정수시설운영관리사 제1차', '정수', '수처리공정·수질분석 및 관리·설비운영·정수시설 수리학',
+   '1차는 1·2·3급 모두 수처리공정·수질분석 및 관리·설비운영·정수시설 수리학 4과목, 한 과목 20문항·4지선다예요. 한 해에 두 번 치르는 해도 있어 회차와 급수로 나눴어요.')
+_x('산업안전지도사', 'saneop-anjeon', '산업안전지도사', '산업안전지도사 제1차', '산안', '산업안전보건법령·산업안전일반·기업진단·지도',
+   '1차는 산업안전보건법령·산업안전일반·기업진단·지도 3과목, 한 과목 25문항·5지선다예요.')
+_x('산업보건지도사', 'saneop-bogeon', '산업보건지도사', '산업보건지도사 제1차', '산보', '산업안전보건법령·산업위생일반·기업진단·지도',
+   '1차는 산업안전보건법령·산업위생일반·기업진단·지도 3과목, 한 과목 25문항·5지선다예요.')
+_x('물류관리사', 'mulryu', '물류관리사', '물류관리사', '물류', '물류관리론·화물운송론·국제물류론·보관하역론·물류관련법규',
+   '1교시는 물류관리론·화물운송론·국제물류론(120분), 2교시는 보관하역론·물류관련법규(80분)를 봐요. 한 과목은 40문항·5지선다예요.')
+_x('검수사', 'geomsu', '검수사', '검수사 제1차', '검수', '검수에 관한 일반적 지식·영어',
+   '1차는 검수에 관한 일반적 지식과 영어, 한 과목 25문항·4지선다로 50분 동안 봐요.')
+_x('검량사', 'geomryang', '검량사', '검량사 제1차', '검량', '선박의 구조 및 흘수계산방법·검량에 관한 일반적 지식·영어',
+   '1차는 선박의 구조 및 흘수계산방법·검량에 관한 일반적 지식·영어 3과목, 한 과목 25문항·4지선다로 75분 동안 봐요.')
+_x('감정사', 'gamjeongsa', '감정사', '감정사 제1차', '감정', '전문분야 해당과목·감정에 관한 일반적 지식·유류오염손해배상·영어',
+   '1차는 전문분야 해당과목·감정에 관한 일반적 지식·선박에 의한 유류오염손해배상에 관한 일반지식·영어 4과목, 한 과목 25문항·4지선다로 100분 동안 봐요.')
+_x('청소년지도사', 'cheongsonyeon-jido', '청소년지도사', '청소년지도사 2급·3급 필기', '청지', '청소년육성제도론·청소년지도방법론·청소년심리 및 상담·청소년문화·청소년활동 등',
+   '2급은 1교시 4과목·2교시 4과목, 3급은 1교시 4과목·2교시 3과목이고 한 과목은 20문항·5지선다예요. 1급은 주관식 문항이 섞여 있어 여기엔 넣지 않았어요.')
+_x('청소년상담사', 'cheongsonyeon-sangdam', '청소년상담사', '청소년상담사 필기', '청상', '발달심리·상담이론·청소년상담의 이론과 실제·진로상담 등',
+   '급수마다 필수과목과 선택과목이 달라요. 한 과목은 25문항·5지선다이고, 선택과목 교시는 문제지의 4과목 중 2과목을 골라 풀어요.')
+_x('수산물품질관리사', 'susanmul-pumjil', '수산물품질관리사', '수산물품질관리사 제1차', '수산', '수산물품질관리 관련법령·수산물유통론·수확 후 품질관리론·수산일반',
+   '1차는 4과목, 한 과목 25문항·4지선다로 120분 동안 봐요. 2차는 단답형·서술형이라 넣지 않았어요.')
+_x('손해평가사', 'sonhae-pyeongga', '손해평가사', '손해평가사 제1차', '손해', '상법 보험편·농어업재해보험법령·재배학 및 원예작물학',
+   '1차는 상법 보험편·농어업재해보험법령·농학개론 중 재배학 및 원예작물학 3과목, 한 과목 25문항·4지선다로 90분 동안 봐요.')
+NEW_SLUGS = [v[0] for q, v in list(X.items())[9:]]
 EXTRA = {'junggaesa-2': dict(name='공인중개사(제15회 추가)', long='공인중개사 자격(제15회 추가)', ico='중개', subj='부동산학개론·민법·공인중개사법령·부동산공법·부동산공시법령·부동산세법',
                              ov='2005년에는 제15회 추가시험과 제16회 시험을 따로 치렀어요. 1차는 부동산학개론·민법 및 민사특별법, 2차는 공인중개사법령 및 중개실무·부동산공시법령 및 부동산세법·부동산공법이에요. 한 과목은 40문항·5지선다예요.')}
 
@@ -68,11 +125,12 @@ def exams():
     return out
 
 
-def size(p):
+def size(p, b0=None):
     try:
         b = os.path.getsize(HOME + p)
     except OSError:
-        return ''
+        if not b0: return ''
+        b = b0
     return '%.1fMB' % (b / 1048576) if b >= 1048576 else '%dKB' % max(1, round(b / 1024))
 
 
@@ -86,7 +144,7 @@ def collect():
         if m['q'] not in X or f not in S or not S[f].get('pdf'):
             continue
         sv = S[f]
-        if not os.path.exists(HOME + sv['pdf']):
+        if not os.path.exists(HOME + sv['pdf']) and not m.get('bytes'):
             miss.append(sv['pdf']); continue
         part = m['part']
         py = re.match(r'(\d{4})년 (.*)', part)
@@ -99,7 +157,7 @@ def collect():
         key = K.get(f, '')
         if len(key) != sv['n'] or not re.fullmatch(r'[0-5]+', key or '0'):
             key = ''
-        rec = dict(f=f, pdf=sv['pdf'], n=sv['n'], c=sv['c'], t=sv['t'], secs=sv.get('secs', ''), key=key, title=m.get('title', ''))
+        rec = dict(f=f, bytes=m.get('bytes'), pdf=sv['pdf'], n=sv['n'], c=sv['c'], t=sv['t'], secs=sv.get('secs', ''), key=key, title=m.get('title', ''))
         old = G[(sl, y)].get(part)
         # 같은 이름(1차 일반/기계 공통, 중복 게시) → 정답 있는 것, 그다음 먼저 올라온 것
         if old is None or (key and not old['key']):
@@ -121,11 +179,11 @@ def write(G):
             aj = dict(date=str(y), ans={s: yd[y][s]['key'] for s in subs},
                       n={s: yd[y][s]['n'] for s in subs}, c={s: yd[y][s]['c'] for s in subs}, t={s: yd[y][s]['t'] for s in subs},
                       secs={s: yd[y][s]['secs'] for s in subs if yd[y][s]['secs']}, pdf={s: yd[y][s]['pdf'] for s in subs}, dap='',
-                      sizes={s: size(yd[y][s]['pdf']) for s in subs}, bk={}, tn=exams()[sl]['long'], src='qnet')
+                      sizes={s: size(yd[y][s]['pdf'], yd[y][s].get('bytes')) for s in subs}, bk={}, tn=exams()[sl]['long'], src='qnet')
             json.dump(aj, open(os.path.join(gd, 'ans', '%s_%d.json' % (sl, y)), 'w', encoding='utf-8'), ensure_ascii=False)
         json.dump(cat, open(os.path.join(gd, sl + '_catalog.json'), 'w', encoding='utf-8'), ensure_ascii=False)
         # 데이터에서 빠진 연도 → 예전에 만든 회차 페이지·ans 지움(이 스크립트가 만든 것만)
-        for p in glob.glob(os.path.join(ROOT, 'overlay', 'ipsi', 'g', sl, '*.html')):
+        for p in glob.glob(os.path.join(ROOT, 'overlay', 'ipsi', 'g', sl, '*.html')):  # (JAG_ONLY 면 그 종목만)
             if int(os.path.basename(p)[:4]) not in yd:
                 os.remove(p)
         for p in glob.glob(os.path.join(gd, 'ans', sl + '_*.json')):
@@ -169,14 +227,14 @@ def patch_hub(by):
     if not os.path.exists(fp):
         return
     E = exams()
-    order = ['junggaesa', 'jutaek', 'sabok1', 'gamjeong', 'gyeongbi', 'gwanse', 'nomusa', 'semusa', 'byeonrisa', 'cpa', 'haengjeongsa', 'beopmusa', 'byeonhosa']
+    order = ['junggaesa', 'jutaek', 'sabok1', 'gamjeong', 'gyeongbi', 'gwanse', 'nomusa', 'semusa', 'byeonrisa', 'cpa', 'haengjeongsa', 'beopmusa', 'byeonhosa'] + NEW_SLUGS
     old = {'cpa': ('공인회계사 1차', '회계'), 'haengjeongsa': ('행정사 1차', '행정'), 'beopmusa': ('법무사 1차', '법무'), 'byeonhosa': ('변호사시험 선택형', '변시')}
     cards = []
     for sl in order:
         if sl in by:
             ys = sorted(by[sl]); nm, ic = E[sl]['name'], E[sl]['ico']
-        elif sl in old and os.path.exists(os.path.join(ROOT, 'data', 'gosi', sl + '_catalog.json')):
-            ys = sorted(int(y) for y in json.load(open(os.path.join(ROOT, 'data', 'gosi', sl + '_catalog.json'), encoding='utf-8'))['years']); nm, ic = old[sl]
+        elif (sl in old or sl in E) and os.path.exists(os.path.join(ROOT, 'data', 'gosi', sl + '_catalog.json')):
+            ys = sorted(int(y) for y in json.load(open(os.path.join(ROOT, 'data', 'gosi', sl + '_catalog.json'), encoding='utf-8'))['years']); nm, ic = old[sl] if sl in old else (E[sl]['name'], E[sl]['ico'])
         else:
             continue
         cards.append('<a class="gxc" href="/ipsi/g/%s.html"><i>%s</i><span><b>%s 기출</b><small>%d~%d · %d개 연도</small></span></a>' % (sl, ic, nm, ys[0], ys[-1], len(ys)))
@@ -213,6 +271,8 @@ def fix_list(sl, yd):
 
 def main():
     G, miss = collect()
+    only = set(os.environ.get('JAG_ONLY', '').split())   # 일부 종목만 다시 만들 때 (로컬에 PDF 없는 옛 종목 페이지를 지우지 않게)
+    if only: G = {k: v for k, v in G.items() if k[0] in only}
     if miss:
         print('PDF 없음(건너뜀):', len(miss), miss[:5])
     by = write(G)
