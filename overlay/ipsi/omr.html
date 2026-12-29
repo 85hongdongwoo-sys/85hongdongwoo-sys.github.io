@@ -239,6 +239,13 @@ function mbDraw(){if(mq>N)mq=N;var pv=mq>1?ans[mq-2]:0,pl=pv?(mq-1)+'번 '+(SA[m
  if(SA[mq])h+='<span class="msa"><input type="text" inputmode="numeric" maxlength="4" placeholder="단답" aria-label="'+mq+'번 단답" value="'+(ans[mq-1]||'')+'"><button type="button" data-s="1">입력</button></span>';
  else{h+='<span class="mc">';for(var c=1;c<=C;c++)h+='<button type="button" data-c="'+c+'" class="'+(ans[mq-1]===c?'on':'')+'">'+CH[c-1]+'</button>';h+='</span>';}
  h+='<button class="mv" type="button" data-m="1" aria-label="다음 문항">▶</button><button class="mx" type="button" data-x="all">전체·채점</button><button class="msz" type="button" data-x="size" aria-label="OMR 띠 크기">'+(document.body.classList.contains('omr-big')?'작게':'크게')+'</button>';mb.innerHTML=h;}
+/* 휴대폰에서 문제지를 손가락으로 확대해도 아래 OMR 띠는 화면 아래에 같은 크기로 고정 (2026-12-29) */
+(function(){var vv=window.visualViewport;if(!vv)return;var raf=0;
+ function fit(){raf=0;var s=vv.scale||1;if(s<=1.01){mb.style.transform='';mb.style.top='';mb.style.bottom='';mb.style.width='';return;}
+  mb.style.transformOrigin='0 0';mb.style.top='0';mb.style.bottom='auto';mb.style.width=document.documentElement.clientWidth+'px';
+  var h=mb.offsetHeight/s;mb.style.transform='translate('+vv.offsetLeft+'px,'+(vv.offsetTop+vv.height-h)+'px) scale('+(1/s)+')';}
+ function q(){if(!raf)raf=requestAnimationFrame(fit);}
+ vv.addEventListener('resize',q);vv.addEventListener('scroll',q);window.addEventListener('scroll',q,{passive:true});})();
 window.__mbSync=function(q,keep){mq=q;if(!keep)mbDraw();};var mbT=null;
 function mbSa(){var x=mb.querySelector('.msa input');if(!x)return;if(ans.length!==N)buildGrid();var v=x.value.replace(/[^0-9]/g,'');ans[mq-1]=v===''?0:+v;var g=$('#orow'+mq+' .omr-sa');if(g)g.value=v;if(v!==''&&mq<N){mq++;mbDraw();}else mbDraw();}
 mb.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches('.msa input')){e.preventDefault();mbSa();}});
