@@ -1,0 +1,518 @@
+{
+ "exam": "jiyeok9",
+ "year": "2022",
+ "subj": "eng",
+ "name": "2022 지역인재 9급 영어(지역인재9급)",
+ "sname": "영어(지역인재9급)",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 20,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "졸업식 날 학생들이 선생님의 헌신에 gratitude를 표현했다는 문장에서 gratitude의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "gratitude는 '감사'라는 뜻으로 appreciation과 같은 의미예요.",
+   "wrong": [
+    "① anxiety는 '불안'이에요.",
+    "② solitude는 '고독'이에요.",
+    "④ tension은 '긴장'이에요."
+   ],
+   "key": [
+    "gratitude",
+    "appreciation",
+    "devotion"
+   ],
+   "summary": "gratitude = appreciation(감사)",
+   "status": "ok",
+   "steps": [
+    "express gratitude to A for B는 'B에 대해 A에게 감사를 표하다'예요.",
+    "선생님의 헌신(devotion)에 대한 반응이므로 '감사'가 자연스러워요.",
+    "감사의 뜻을 가진 선택지는 appreciation이에요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "야당 대표가 의장 사퇴를 위한 노력을 persist in하겠다고 약속했다는 문장의 뜻을 고르는 문제예요.",
+   "area": "어휘",
+   "why": "persist in은 '고집스럽게 계속하다'라는 뜻이라 continue와 가장 가까워요.",
+   "wrong": [
+    "① reject는 '거부하다'예요.",
+    "③ suspect는 '의심하다'예요.",
+    "④ announce는 '발표하다'예요."
+   ],
+   "key": [
+    "persist in",
+    "continue",
+    "resignation"
+   ],
+   "summary": "persist in = continue(계속하다)",
+   "status": "ok",
+   "steps": [
+    "persist in은 '~을 끈질기게 계속하다'라는 뜻이에요.",
+    "노력을 '계속하겠다'고 약속하는 문맥이에요.",
+    "같은 뜻의 선택지는 continue예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "APEC 회의에서 컴퓨터가 종이를 took the place of했다는 문장의 뜻을 고르는 문제예요.",
+   "area": "어휘(숙어)",
+   "why": "took the place of는 '~을 대신했다'는 뜻이므로 were used instead of(~대신 쓰였다)와 같아요.",
+   "wrong": [
+    "② '~때문에 느리게 작동했다'는 뜻이에요.",
+    "③ '~와의 연결이 끊겼다'는 뜻이에요.",
+    "④ '~와 함께 옮겨졌다'는 뜻이에요."
+   ],
+   "key": [
+    "take the place of",
+    "instead of",
+    "replace"
+   ],
+   "summary": "take the place of = 대신하다",
+   "status": "ok",
+   "steps": [
+    "take the place of는 '~을 대신하다'라는 뜻이에요.",
+    "컴퓨터가 종이 대신 쓰였다는 의미예요.",
+    "'~ 대신 사용되었다'는 were used instead of예요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "10대의 ___는 부모에게 두려움을 주는 주제이며 제대로 행동하지 않는 아이를 다루기 힘들다는 글의 빈칸 문제예요.",
+   "area": "빈칸 추론",
+   "why": "말을 듣지 않는 아이들을 다루기 어렵다는 내용과 맞는 것은 rebellion(반항)이에요.",
+   "wrong": [
+    "① excellence(뛰어남)는 두려움을 주는 주제가 아니에요.",
+    "② mission(임무)은 문맥과 관계없어요.",
+    "④ politeness(공손함)는 제대로 행동하지 않는다는 말과 반대예요."
+   ],
+   "key": [
+    "rebellion",
+    "teenage",
+    "behave"
+   ],
+   "summary": "말 안 듣는 10대 → 반항(rebellion)",
+   "status": "ok",
+   "steps": [
+    "부모의 마음에 두려움을 일으키는 주제라고 해요.",
+    "뒤 문장에서 아이들이 '제대로 행동하지 않을 때' 다루기 힘들다고 해요.",
+    "이는 10대의 반항을 뜻해요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "약국에서 처방약을 받은 손님이 부작용이 있느냐고 묻는 대화의 빈칸 문제예요.",
+   "area": "생활 영어",
+   "why": "부작용을 묻는 질문에 '졸릴 수 있으니 복용 후 운전하지 마세요'가 직접적인 답이에요.",
+   "wrong": [
+    "① 물과 함께 먹으라는 것은 복용법이지 부작용이 아니에요.",
+    "② 기침 사탕 이야기는 질문과 관계없어요.",
+    "③ 아침에 먹으라는 것은 복용 시간 안내예요."
+   ],
+   "key": [
+    "side-effect",
+    "prescription",
+    "sleepy"
+   ],
+   "summary": "부작용 질문 → 졸림 주의",
+   "status": "ok",
+   "steps": [
+    "손님이 하루 두 번 복용법을 들은 뒤 부작용(side-effects)을 물어요.",
+    "약사의 답은 부작용에 대한 내용이어야 해요.",
+    "졸릴 수 있으니 복용 후 운전하지 말라는 것이 부작용 안내예요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "어법상 옳지 않은 문장을 고르는 문제예요.",
+   "area": "어법",
+   "why": "It is not you but he that ~에서 동사는 he에 맞춰 is가 되어야 하는데 are를 써서 틀렸어요.",
+   "wrong": [
+    "① 올바른 문장이에요.",
+    "③ be going to로 예정된 일을 나타낸 올바른 문장이에요.",
+    "④ 현재 사실과 반대되는 소망을 가정법 과거로 바르게 썼어요."
+   ],
+   "key": [
+    "not A but B",
+    "수 일치",
+    "강조구문"
+   ],
+   "summary": "not you but he → 동사는 he에 일치(is)",
+   "status": "ok",
+   "steps": [
+    "① 미래 조동사 will + 동사원형으로 맞아요.",
+    "② not A but B 구문은 B(he)에 동사를 맞춰야 해요.",
+    "③ 가까운 미래는 현재진행형으로 나타낼 수 있어요.",
+    "④ I wish + 가정법 과거(were)로 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "어법상 옳지 않은 문장을 고르는 문제예요.",
+   "area": "어법",
+   "why": "'never knew an intensity'처럼 know는 바로 목적어를 받으므로 for which가 아니라 which(또는 that)를 써야 해요.",
+   "wrong": [
+    "① 개가 '따라오는' 능동이라 following이 맞아요.",
+    "② 부정어 도치 구문을 바르게 썼어요.",
+    "③ so wrapped up in myself that ~ 구문이 올바라요."
+   ],
+   "key": [
+    "관계대명사",
+    "전치사+관계대명사",
+    "도치"
+   ],
+   "summary": "knew는 타동사 → for which 아닌 which",
+   "status": "ok",
+   "steps": [
+    "① with + 목적어 + 현재분사(following) 부대상황으로 맞아요.",
+    "② 부정어 Little이 문장 앞에 와서 did he know로 도치된 것이 맞아요.",
+    "③ so ~ that 구문과 wrapped up in이 맞아요.",
+    "④ know는 타동사라 목적어를 받는 관계대명사 앞에 전치사 for가 필요 없어요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "두 사람의 대화 중 가장 어색한 것을 고르는 문제예요.",
+   "area": "생활 영어",
+   "why": "최근 이사 온 사람이 상대에게 '수년간 좋은 이웃이었다'고 말하는 것은 시간상 맞지 않아요.",
+   "wrong": [
+    "① 질문과 답이 자연스럽게 이어져요.",
+    "③ 가게에서 흔한 자연스러운 대화예요.",
+    "④ 읽는 책을 묻고 답하는 자연스러운 대화예요."
+   ],
+   "key": [
+    "recently",
+    "neighbor",
+    "for years"
+   ],
+   "summary": "최근 이사 vs 수년간 이웃 → 어색",
+   "status": "ok",
+   "steps": [
+    "①은 집에 가는 길이냐는 물음에 곧 퇴근한다고 답해요.",
+    "②는 최근 이사 왔다고 들었다는 말에 '수년간 좋은 이웃이었다'고 답해요.",
+    "③은 찾는 것을 묻자 기념품을 찾는다고 해요.",
+    "④는 무엇을 읽는지 묻자 소설이라고 답해요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "우리말을 영어로 바르게 옮긴 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "provide our students with effective ways는 '학생들에게 효과적인 방법을 제공하다'를 정확히 옮겼어요.",
+   "wrong": [
+    "① consists of ten elements가 맞아요.",
+    "② woke up late가 맞아요.",
+    "③ most of which I couldn't answer가 맞아요."
+   ],
+   "key": [
+    "provide A with B",
+    "consist of",
+    "late/lately"
+   ],
+   "summary": "provide A with B를 바르게 쓴 ④",
+   "status": "ok",
+   "steps": [
+    "① consist는 자동사라 consists of가 되어야 해요.",
+    "② '늦게'는 late이고 lately는 '최근에'예요.",
+    "③ 콤마 뒤 계속적 용법에는 what이 아니라 which를 써서 most of which가 되어야 해요.",
+    "④ provide A with B 구문을 바르게 썼어요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "우리말을 영어로 잘못 옮긴 것을 고르는 문제예요.",
+   "area": "영작",
+   "why": "'충분히 친절한'은 kind enough로 써야 하므로 not enough kind는 어순이 틀렸어요.",
+   "wrong": [
+    "② 숫자 표현과 동사가 바르게 쓰였어요.",
+    "③ 가목적어 it을 쓴 올바른 관용 표현이에요.",
+    "④ 의문사가 문장 앞에 오는 올바른 어순이에요."
+   ],
+   "key": [
+    "enough 어순",
+    "take it for granted",
+    "간접의문문"
+   ],
+   "summary": "형용사 + enough → kind enough",
+   "status": "ok",
+   "steps": [
+    "① enough가 형용사를 꾸밀 때는 형용사 뒤에 와야 해요(kind enough).",
+    "② live in that island는 '섬에 산다'로 뜻이 통해요.",
+    "③ take it for granted that ~은 '~을 당연하게 여기다'예요.",
+    "④ Who do you think will win ~은 간접의문문이 do you think와 결합한 올바른 어순이에요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "극장 후원 회원이 편지로 다음 해에 회원권을 갱신하지 않겠다고 알리는 글의 목적을 고르는 문제예요.",
+   "area": "글의 목적",
+   "why": "편지의 핵심은 'we will not be renewing our membership'이므로 갱신하지 않겠다고 통보하는 것이 목적이에요.",
+   "wrong": [
+    "② 공연 일정 안내 요청은 없어요.",
+    "③ 할인 혜택 문의는 없어요.",
+    "④ 취소 수수료 불만은 없어요."
+   ],
+   "key": [
+    "renew",
+    "membership",
+    "budget"
+   ],
+   "summary": "회원권 갱신 안 함 통보",
+   "status": "ok",
+   "steps": [
+    "10년간 후원 회원으로 즐거웠다고 인사해요.",
+    "However 뒤에 내년에는 회원권을 갱신하지 않겠다고 해요.",
+    "고정 수입과 비용 상승을 이유로 들어요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "대공황과 관련된 글에서 내용과 일치하는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "'Black Tuesday is the day that the stock market crashed'와 ①이 일치해요.",
+   "wrong": [
+    "② New Deal을 약속한 사람은 Roosevelt예요.",
+    "③ WPA는 일자리를 제공해 실업률을 줄이려 했어요.",
+    "④ 2차 대전 참전으로 대공황이 끝났어요."
+   ],
+   "key": [
+    "Black Tuesday",
+    "New Deal",
+    "WPA"
+   ],
+   "summary": "Black Tuesday = 주가 폭락일",
+   "status": "ok",
+   "steps": [
+    "Black Tuesday는 주식시장이 폭락한 날이라고 해요.",
+    "New Deal을 약속한 것은 Hoover가 아니라 Roosevelt예요.",
+    "WPA는 일자리 기회를 제공했고, 대공황은 2차 대전 참전으로 '끝났어요'."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "코페르니쿠스에 관한 글에서 내용과 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "망원경이 아직 없었다고 했으므로 망원경으로 관측했다는 ④는 틀려요.",
+   "wrong": [
+    "① 'His father died when Nicholas was ten'과 일치해요.",
+    "② 'This gave him a secure income'과 일치해요.",
+    "③ 'He built a roofless tower'와 일치해요."
+   ],
+   "key": [
+    "Copernicus",
+    "telescope",
+    "roofless tower"
+   ],
+   "summary": "망원경은 아직 없었다",
+   "status": "ok",
+   "steps": [
+    "아버지는 그가 열 살 때 돌아가셨다고 해요.",
+    "대성당 일자리로 안정된 수입을 얻었고, 지붕 없는 탑을 지었어요.",
+    "'아직 망원경이 없었다(there were not yet any telescopes)'고 했어요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "쓰레기 수거원 호세 구티에레스가 버려진 책으로 도서관을 만든 이야기에서 일치하지 않는 것을 고르는 문제예요.",
+   "area": "내용 일치",
+   "why": "'ranging from chemistry textbooks to children's classics'라 했으므로 아동 고전만 모았다는 ③은 틀려요.",
+   "wrong": [
+    "① 첫 문장과 일치해요.",
+    "② 'driving a garbage truck ... wealthier neighborhoods'와 일치해요.",
+    "④ 'low-income neighborhoods such as his'와 일치해요."
+   ],
+   "key": [
+    "garbage collector",
+    "library",
+    "classics"
+   ],
+   "summary": "책은 교과서부터 고전까지 다양",
+   "status": "ok",
+   "steps": [
+    "수천 명의 콜롬비아 아이들에게 독서의 선물을 주었다고 해요.",
+    "부유한 동네를 밤에 쓰레기 트럭으로 돌았어요.",
+    "책은 화학 교과서부터 아동 고전까지 다양하다고 했어요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "아침 운동이 가장 좋다는 글에서 흐름상 어색한 문장을 고르는 문제예요.",
+   "area": "무관한 문장",
+   "why": "③은 아침에 근육이 뻣뻣해 아침 운동이 맞지 않는다고 해서 아침 운동을 권하는 글의 흐름과 반대예요.",
+   "wrong": [
+    "① 아침 운동하는 사람이 더 꾸준하다는 근거예요.",
+    "② 다른 일이 끼어들기 전에 운동한다는 장점이에요.",
+    "④ 시간 관리와 활력이라는 장점이에요."
+   ],
+   "key": [
+    "morning workout",
+    "consistent",
+    "energized"
+   ],
+   "summary": "아침 운동 권장 글에 반대 내용 ③",
+   "status": "ok",
+   "steps": [
+    "첫 문장과 마지막 문장 모두 아침 운동을 권해요.",
+    "①②④는 아침 운동의 장점을 설명해요.",
+    "③은 아침 운동이 맞지 않는다는 반대 내용이에요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "'하지만 벌은 위협받고 있고 가장 큰 가해자는 인간이다'라는 문장의 위치를 고르는 문제예요.",
+   "area": "문장 삽입",
+   "why": "벌의 중요성을 말한 뒤 ② 자리에서 위협과 인간을 언급해야 'Our activities ...'가 자연스럽게 이어져요.",
+   "wrong": [
+    "① 아직 벌의 역할(생물 다양성 유지) 설명이 끝나지 않았어요.",
+    "③ 이미 인간 활동의 피해가 나오고 있어 However가 필요 없어요.",
+    "④ 피해 설명 중간이라 전환어가 들어갈 자리가 아니에요."
+   ],
+   "key": [
+    "pollinator",
+    "However",
+    "offender"
+   ],
+   "summary": "중요성 → (However) 위협 → 인간 활동",
+   "status": "ok",
+   "steps": [
+    "앞부분은 벌이 꽃가루 매개자로서 생태계에 중요하다는 내용이에요.",
+    "② 뒤부터는 인간의 활동이 환경과 먹이를 파괴했다는 내용이에요.",
+    "However로 중요성 → 위협으로 전환되고, Our activities가 human beings를 이어받아요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "기계적 반복 학습이 쓸모없다는 생각은 잘못이라는 글의 주제를 고르는 문제예요.",
+   "area": "주제",
+   "why": "필자는 반복 학습에 대한 개혁가들의 생각이 틀렸다고 주장하므로 '반복 학습에 대한 오해'가 주제예요.",
+   "wrong": [
+    "② 반복 학습의 해로운 효과는 필자가 반박하는 내용이에요.",
+    "③ 복잡한 정보를 외우는 방법은 다루지 않아요.",
+    "④ 암기가 노력의 낭비라는 것은 필자가 부정해요."
+   ],
+   "key": [
+    "rote learning",
+    "misconception",
+    "creativity"
+   ],
+   "summary": "반복 학습에 대한 오해",
+   "status": "ok",
+   "steps": [
+    "20세기 초 개혁가들이 rote learning을 비효율적이라며 없앴다고 해요.",
+    "의식의 통제가 중요하다면 암기는 노력의 낭비가 아니라고 해요.",
+    "창의성과 암기가 양립할 수 없다고 보는 것은 실수라고 해요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "의식이 뇌 신경세포의 성질과 조직에서 생긴다는 관점과 그 연구를 소개하는 글의 제목을 고르는 문제예요.",
+   "area": "제목",
+   "why": "의식의 생물학적 근거(뉴런)를 밝히려는 연구를 다루므로 ①이 제목으로 알맞아요.",
+   "wrong": [
+    "② 마음과 몸의 분리는 과학자들이 반박하는 옛 생각이에요.",
+    "③ 실험 비용은 언급되지 않아요.",
+    "④ 뇌와 지능의 차이는 다루지 않아요."
+   ],
+   "key": [
+    "consciousness",
+    "neuron",
+    "biological basis"
+   ],
+   "summary": "의식의 생물학적 근거",
+   "status": "ok",
+   "steps": [
+    "예전에는 마음과 몸이 분리돼 있다고 믿었어요.",
+    "오늘날 과학자들은 의식이 뉴런의 성질과 조직에서 생긴다고 봐요.",
+    "그 생물학적 과정을 밝히는 실험이 막 시작되었다고 해요."
+   ]
+  },
+  {
+   "n": 19,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "사이 영과 타이거 우즈 예시로 많이 이기려면 많이 진다는 교훈을 전하는 글의 빈칸 문제예요.",
+   "area": "빈칸 추론",
+   "why": "많이 이기려면 많이 져야 한다는 교훈이므로 '이기기 위해 실패하기'가 빈칸에 알맞아요.",
+   "wrong": [
+    "① 명확한 목표 설정은 글에 나오지 않아요.",
+    "② 경기의 재미는 다루지 않아요.",
+    "④ 에너지를 현명하게 쓰는 것과 관계없어요."
+   ],
+   "key": [
+    "lose",
+    "win",
+    "Cy Young"
+   ],
+   "summary": "이기려면 지는 것도 감수",
+   "status": "ok",
+   "steps": [
+    "사이 영은 가장 많이 이겼지만 가장 많이 지기도 했어요.",
+    "우즈도 골프에서는 이기는 것보다 지는 대회가 훨씬 많다고 했어요.",
+    "결론: 이기고 싶다면 지는 것에 익숙해져라."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "학교 성적이 좋지 않았어도 최선을 다했다면 낙담하지 말라는 글의 빈칸 문제예요.",
+   "area": "빈칸 추론",
+   "why": "낙담하지 말고 계속 노력하라는 근거이므로 '나중에 인생에서 크게 성공했다'가 알맞아요.",
+   "wrong": [
+    "① 나중에도 계속 힘들었다면 계속 노력하라는 말의 근거가 되지 않아요.",
+    "② 위대한 일을 거의 못했다는 것은 격려와 반대예요.",
+    "④ 소박한 삶은 글의 논리와 연결되지 않아요."
+   ],
+   "key": [
+    "persevere",
+    "discouraged",
+    "successful"
+   ],
+   "summary": "학교에서 못해도 나중에 성공",
+   "status": "ok",
+   "steps": [
+    "뛰어난 사람도 어린 나이에 꼭 발달하지는 않는다고 해요.",
+    "최선을 다했다면 끈기 있게 계속하라고 해요.",
+    "그 이유로, 열심히 했지만 학교에서 못했던 많은 사람이 나중에 어떻게 되었는지가 와야 해요."
+   ]
+  }
+ ]
+}
