@@ -1,0 +1,496 @@
+{
+ "exam": "police1",
+ "year": "2020",
+ "subj": "eng",
+ "name": "2020 경찰 순경 1차 영어",
+ "sname": "영어",
+ "model": "claude",
+ "made": "2026-12-29",
+ "agree": 19,
+ "check": "key-match",
+ "items": [
+  {
+   "n": 1,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "밑줄 친 contain 과 뜻이 가장 가까운 것을 골라요.",
+   "area": "어휘",
+   "why": "contain the epidemic 은 전염병 확산을 막는다는 뜻이라 prevent the spread of 와 같아요.",
+   "wrong": [
+    "① include(포함하다)는 문맥에 맞지 않아요.",
+    "② suffer from(~을 앓다)은 뜻이 달라요.",
+    "④ transmit(전염시키다)는 반대 의미예요."
+   ],
+   "key": [
+    "contain",
+    "epidemic",
+    "억제하다"
+   ],
+   "summary": "contain = 확산을 막다",
+   "status": "ok",
+   "steps": [
+    "문장은 '의사들이 전염병을 ___하려 애썼지만 세계로 퍼졌다'는 뜻이에요.",
+    "although 뒤에 '퍼졌다'가 오므로 contain 은 '확산을 막다, 억제하다'예요."
+   ]
+  },
+  {
+   "n": 2,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "밑줄 친 wind up 과 뜻이 가장 가까운 것을 골라요.",
+   "area": "어휘",
+   "why": "wind up dead 는 '결국 죽게 되다'라서 end up 과 같아요.",
+   "wrong": [
+    "① blow up 은 '폭발하다'예요.",
+    "③ make up 은 '꾸며내다, 화해하다'예요.",
+    "④ use up 은 '다 써 버리다'예요."
+   ],
+   "key": [
+    "wind up",
+    "end up",
+    "결국 ~하게 되다"
+   ],
+   "summary": "wind up = end up",
+   "status": "ok",
+   "steps": [
+    "'그렇게 위험을 무릅쓰면 결국 죽게 될 것'이라는 뜻이에요.",
+    "wind up + 형용사/분사는 '결국 ~하게 되다'예요."
+   ]
+  },
+  {
+   "n": 3,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "형사들이 단서를 ___해서 범인을 잡았다는 문장의 빈칸을 채워요.",
+   "area": "어휘",
+   "why": "scrutinize(면밀히 조사하다)해야 단서로 범인을 잡을 수 있어요.",
+   "wrong": [
+    "① obliterated(지워 없애다)는 반대예요.",
+    "② distorted(왜곡하다)는 맞지 않아요.",
+    "③ complimented(칭찬하다)는 문맥과 무관해요."
+   ],
+   "key": [
+    "scrutinize",
+    "clue",
+    "면밀히 조사하다"
+   ],
+   "summary": "단서를 면밀히 조사 → scrutinized",
+   "status": "ok",
+   "steps": [
+    "단서를 어떻게 해서 범인을 체포할 수 있었는지 생각해요.",
+    "단서를 '면밀히 조사하다'가 자연스러워요."
+   ]
+  },
+  {
+   "n": 4,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "두 문장 빈칸에 공통으로 들어갈 단어를 골라요.",
+   "area": "어휘",
+   "why": "square 는 '똑바로'와 '정사각형으로 만들다' 두 뜻으로 두 빈칸에 모두 맞아요.",
+   "wrong": [
+    "① court 는 두 문장에 맞지 않아요.",
+    "② overhead 는 문장 구조에 맞지 않아요.",
+    "④ trace 는 '따라 그리다'로 첫 문장에 맞지 않아요."
+   ],
+   "key": [
+    "square",
+    "square the circle",
+    "불가능한 일"
+   ],
+   "summary": "square 공통",
+   "status": "ok",
+   "steps": [
+    "look someone square in the face 는 '똑바로 쳐다보다'예요.",
+    "square a circle(원을 정사각형으로 만들기)은 '불가능한 일'을 뜻하는 표현이에요."
+   ]
+  },
+  {
+   "n": 5,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "경찰의 ___을 요청하다 / UN의 ___을 위반하다에 공통으로 맞는 단어를 골라요.",
+   "area": "어휘",
+   "why": "sanction 은 '허가'와 '제재'라는 두 뜻으로 두 빈칸에 모두 들어가요.",
+   "wrong": [
+    "① approval 은 'UN의 approval 위반'이 어색해요.",
+    "② encouragement 는 두 문장 모두 어색해요.",
+    "③ neutralization 은 뜻이 맞지 않아요."
+   ],
+   "key": [
+    "sanction",
+    "승인",
+    "제재"
+   ],
+   "summary": "sanction = 허가/제재",
+   "status": "ok",
+   "steps": [
+    "첫 문장은 경찰의 '승인, 허가'가 필요하다는 뜻이에요.",
+    "둘째 문장은 UN의 '제재'를 어겼다는 뜻이에요.",
+    "sanction 은 '승인'과 '제재' 뜻을 모두 가져요."
+   ]
+  },
+  {
+   "n": 6,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "어법상 틀린 문장을 골라요.",
+   "area": "어법",
+   "why": "Most of 뒤의 명사가 복수이므로 동사도 복수형 were 를 써야 해요.",
+   "wrong": [
+    "① shouldn't have eaten 은 과거 후회를 나타내 맞아요.",
+    "③ Providing 은 '~라면'이라는 접속사로 맞아요.",
+    "④ had been playing ... when 은 과거완료진행으로 맞아요."
+   ],
+   "key": [
+    "수 일치",
+    "Most of",
+    "복수 동사"
+   ],
+   "summary": "Most of the suggestions → were",
+   "status": "ok",
+   "steps": [
+    "Most of + 복수명사(the suggestions)는 복수 동사를 써요.",
+    "② 는 'Most of the suggestions ... was'라서 were 가 되어야 해요.",
+    "① 후회(shouldn't have p.p.), ③ Providing(~라면), ④ 과거완료진행은 맞아요."
+   ]
+  },
+  {
+   "n": 7,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "어법상 틀린 문장을 골라요.",
+   "area": "어법",
+   "why": "부정어 Little 이 앞에 나왔는데 도치가 일어나지 않아 틀려요.",
+   "wrong": [
+    "① No sooner + had + 주어 + p.p. ~ than 은 맞아요.",
+    "③ Written 은 수동 분사구문으로 맞아요.",
+    "④ couldn't help but fall 은 맞아요."
+   ],
+   "key": [
+    "도치",
+    "부정어",
+    "Little"
+   ],
+   "summary": "Little did I dream",
+   "status": "ok",
+   "steps": [
+    "부정어 Little 이 문장 앞에 오면 조동사 + 주어 순서로 도치돼요.",
+    "② 는 'Little did I dream that ...'이 되어야 해요.",
+    "① No sooner had ... than, ③ 분사구문, ④ couldn't help but + 동사원형은 맞아요."
+   ]
+  },
+  {
+   "n": 8,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "A와 B의 대화가 어색한 것을 골라요.",
+   "area": "생활영어",
+   "why": "먹을지 묻는 말에 권하는 사람처럼 답해 대화가 맞지 않아요.",
+   "wrong": [
+    "① 자연스러운 대화예요.",
+    "② 자연스러운 대화예요.",
+    "③ 자연스러운 대화예요."
+   ],
+   "key": [
+    "help yourself",
+    "대화 흐름",
+    "권유"
+   ],
+   "summary": "권유받은 사람이 권유하는 답 → 어색",
+   "status": "ok",
+   "steps": [
+    "① 전화기 잊었다 → '늘 그러네' 는 자연스러워요.",
+    "② 셔츠 뒤집어 입었냐 → '원래 솔기가 보이게 만든 것' 은 자연스러워요.",
+    "③ 싼 컴퓨터 → 온라인 구매가 최선 은 자연스러워요.",
+    "④ 케이크 먹겠냐고 권했는데 B가 '더 마음껏 드세요'라고 오히려 권해 어색해요."
+   ]
+  },
+  {
+   "n": 9,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "파티에 못 가는 B가 할 말을 골라요.",
+   "area": "생활영어",
+   "why": "can you give me a raincheck 은 '다음 기회로 미뤄 줄래?'라서 A의 답과 이어져요.",
+   "wrong": [
+    "② 안부 전해 달라는 말은 A의 '언제든 환영'과 맞지 않아요.",
+    "③ '집에 갈까?'는 문맥에 맞지 않아요.",
+    "④ 가게 점원이 하는 말이에요."
+   ],
+   "key": [
+    "raincheck",
+    "다음 기회",
+    "초대 거절"
+   ],
+   "summary": "raincheck = 다음 기회로",
+   "status": "ok",
+   "steps": [
+    "B는 오늘 밤 급한 일로 파티에 못 간다고 해요.",
+    "Instead 뒤에는 '다음 기회로 미뤄도 되겠니'가 자연스러워요.",
+    "A가 '언제든 환영'이라고 답해 이어져요."
+   ]
+  },
+  {
+   "n": 10,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "우리말을 영어로 옮긴 것 중 어법상 맞는 것을 골라요.",
+   "area": "어법",
+   "why": "관계대명사 whose 를 both of 뒤에 써서 '곰 인형의 두 눈 모두'를 옳게 나타냈어요.",
+   "wrong": [
+    "① so kind people 은 such kind people 이어야 해요.",
+    "③ most easiest 는 이중 최상급이에요.",
+    "④ dress 는 dressed 가 되어야 해요."
+   ],
+   "key": [
+    "관계대명사 whose",
+    "such",
+    "이중 최상급"
+   ],
+   "summary": "both of whose eyes 가 맞음",
+   "status": "ok",
+   "steps": [
+    "① such + a/형용사 + 명사: 'such kind people'이 맞아요.",
+    "③ easiest 는 이미 최상급이라 most 를 함께 쓰면 안 돼요.",
+    "④ get + 목적어 + p.p.(dressed)가 되어야 해요.",
+    "② both of whose eyes 는 관계대명사 소유격으로 맞아요."
+   ]
+  },
+  {
+   "n": 11,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "단어 쌍 회상의 효과와 대가를 다룬 글의 제목을 골라요.",
+   "area": "제목",
+   "why": "회상 연습이 기억을 강화하지만 다른 항목 회상을 어렵게 하는 대가도 있다는 내용이라 ①이 맞아요.",
+   "wrong": [
+    "② 짝을 맞추는 기술은 다루지 않아요.",
+    "③ 회상의 중요성만 말하지 않아요.",
+    "④ 올바른 연습법을 제시하지 않아요."
+   ],
+   "key": [
+    "retrieval",
+    "suppression",
+    "word pairs"
+   ],
+   "summary": "회상의 장점과 대가 → ①",
+   "status": "ok",
+   "steps": [
+    "red→blood 를 회상하면 그 기억이 강해진다는 장점이 나와요.",
+    "그러나 다른 'red 관련 항목'을 억제하느라 radish 를 나중에 떠올리기 어려워진다는 단점이 나와요.",
+    "장점과 단점을 함께 말하는 글이에요."
+   ]
+  },
+  {
+   "n": 12,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "'역경이 충분히 위협적이거나 예고 없이 오면 단번에 균형을 무너뜨린다'가 들어갈 곳을 골라요.",
+   "area": "문장 삽입",
+   "why": "주어진 문장이 ㉢에 들어가야 '이런 식으로' 링컨도 쓰러졌다와 '다른 때에는 누적된다'가 자연스럽게 이어져요.",
+   "wrong": [
+    "① ㉠은 책임 이야기가 나오기 전이에요.",
+    "② ㉡은 지렛대 비유 전이라 흐름이 끊겨요.",
+    "④ ㉣은 링컨 예시 뒤라 this way 가 받을 내용이 없어져요."
+   ],
+   "key": [
+    "leader",
+    "adversity",
+    "cumulative"
+   ],
+   "summary": "단번에 무너짐 → 링컨 예 → 누적 효과",
+   "status": "ok",
+   "steps": [
+    "㉢ 앞에서 책임은 역경이 누르면 균형을 흔드는 지렛대 같다고 해요.",
+    "㉢ 뒤 'Even a leader as great as Lincoln was floored ... in this way'의 this way 가 '단번에 무너지는 것'을 받아요.",
+    "㉣ 뒤 'Other times the effect is cumulative'는 단번에 오는 경우와 대비돼요."
+   ]
+  },
+  {
+   "n": 13,
+   "answer": 3,
+   "ai_pick": 3,
+   "text": "칼로리 섭취가 알츠하이머 위험·활성 산소에 미치는 영향을 다룬 글의 제목을 골라요.",
+   "area": "제목",
+   "why": "글의 중심은 섭취 칼로리가 노화·뇌 건강에 주는 영향이라 ③이 맞아요.",
+   "wrong": [
+    "① BMI는 오히려 관련이 적다고 해요.",
+    "② 위험을 줄이는 방법 안내가 아니에요.",
+    "④ 정크푸드의 부작용만 다루지 않아요."
+   ],
+   "key": [
+    "caloric intake",
+    "Alzheimer's",
+    "free radicals"
+   ],
+   "summary": "칼로리 섭취의 영향",
+   "status": "ok",
+   "steps": [
+    "알츠하이머 위험은 체중·BMI보다 칼로리 섭취와 더 관련된다고 해요.",
+    "활성 산소 양도 체중이 아니라 섭취 칼로리와 관련된다고 해요.",
+    "결국 칼로리 섭취가 몸과 마음에 주는 영향을 말해요."
+   ]
+  },
+  {
+   "n": 14,
+   "answer": 4,
+   "ai_pick": 4,
+   "text": "초자연주의 믿음에 대한 빈칸을 채워요.",
+   "area": "빈칸 추론",
+   "why": "원시인과 현대 이웃을 함께 예로 들었으므로 '알려진 모든 민족에게 과거와 현재 보편적'이 맞아요.",
+   "wrong": [
+    "① 지지자가 크게 늘었다는 내용은 없어요.",
+    "② 고대 문명 발전과는 관계없어요.",
+    "③ 의학에 긍정적 영향이라는 말은 없어요."
+   ],
+   "key": [
+    "supernaturalism",
+    "universal",
+    "self-preservation"
+   ],
+   "summary": "초자연주의는 보편적",
+   "status": "ok",
+   "steps": [
+    "원시인도 현대인도 위기에서 미신·돌팔이 같은 방법에 기대요.",
+    "살고자 하는 의지가 초자연주의 믿음에 기대어 있다고 해요.",
+    "이는 과거와 현재 모든 민족에게 보편적이라는 내용이 이어져야 해요."
+   ]
+  },
+  {
+   "n": 15,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "적당한 역경이 길러 주는 것을 빈칸 세 곳에 공통으로 넣어요.",
+   "area": "빈칸 추론",
+   "why": "적당한 스트레스가 회복력(resilience)을 길러 준다는 내용이에요.",
+   "wrong": [
+    "② impression 은 문맥에 맞지 않아요.",
+    "③ creativity 는 스트레스 대처와 맞지 않아요.",
+    "④ depression 은 반대 의미예요."
+   ],
+   "key": [
+    "resilience",
+    "adversity",
+    "curvilinear"
+   ],
+   "summary": "적당한 역경 → resilience",
+   "status": "ok",
+   "steps": [
+    "중간 정도 역경을 겪은 사람이 더 건강했다고 해요.",
+    "실험실 스트레스에도 가장 큰 ___를 보였다고 해요.",
+    "미래 스트레스에 맞설 ___을 쌓는다는 흐름이라 '회복력'이 맞아요."
+   ]
+  },
+  {
+   "n": 16,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "도덕 행위자에 관한 글의 빈칸 ㉠, ㉡에 들어갈 연결어를 골라요.",
+   "area": "연결어",
+   "why": "㉠ However, ㉡ That is 가 흐름에 맞아요.",
+   "wrong": [
+    "② Furthermore 는 대조가 아니고, Otherwise 는 맞지 않아요.",
+    "③ To put it briefly, After all 은 흐름에 맞지 않아요.",
+    "④ In particular, Even so 는 맞지 않아요."
+   ],
+   "key": [
+    "However",
+    "That is",
+    "moral agent"
+   ],
+   "summary": "역접 However / 재진술 That is",
+   "status": "ok",
+   "steps": [
+    "㉠ 앞은 '이성적 사고'라는 논란 없는 특징, 뒤는 '이를 넘어서면' 다른 특징이 나와 역접(However)이에요.",
+    "㉡ 뒤는 '정해진 답이 없다'로 앞 내용(여러 관점을 가져온다)을 바꿔 말해 That is 예요."
+   ]
+  },
+  {
+   "n": 17,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "태양이 밝아질 때 지구의 물이 빠져나가는 과정의 빈칸을 채워요.",
+   "area": "빈칸 추론",
+   "why": "㉠ evaporating, ㉡ misleading 이 문맥에 맞아요.",
+   "wrong": [
+    "① accumulating(쌓이는)은 ㉠에 맞지 않아요.",
+    "③ flowing, persuading 은 뜻이 맞지 않아요.",
+    "④ seeping, expelling 은 맞지 않아요."
+   ],
+   "key": [
+    "evaporating",
+    "misleading",
+    "runaway greenhouse"
+   ],
+   "summary": "증발 / 오해하게 만들다",
+   "status": "ok",
+   "steps": [
+    "바다에서 물이 ___하면 폭주 온실효과가 생긴다 → 증발(evaporating)이에요.",
+    "산소가 성층권에 남아 외계인이 지구에 생명이 있다고 생각하게 '오해하게 만든다' → misleading 이에요."
+   ]
+  },
+  {
+   "n": 18,
+   "answer": 4,
+   "ai_pick": null,
+   "text": "",
+   "area": "",
+   "why": "",
+   "wrong": [],
+   "key": [],
+   "summary": "",
+   "status": "hold"
+  },
+  {
+   "n": 19,
+   "answer": 2,
+   "ai_pick": 2,
+   "text": "통찰(insight)에 관한 필자의 주장을 골라요.",
+   "area": "요지",
+   "why": "필자는 실패한 해결 시도를 겪으며 재구성이 일어나 통찰이 생긴다고 보므로 ②가 맞아요.",
+   "wrong": [
+    "① 통찰력 있는 사람의 특성을 말하는 글이 아니에요.",
+    "③ 집착하지 않을 때 재구성된다는 것은 필자가 반박한 견해예요.",
+    "④ 분석적 사고와 통찰을 대조되는 능력으로 보지 않아요."
+   ],
+   "key": [
+    "insight",
+    "restructuring",
+    "analytical thinking"
+   ],
+   "summary": "실패한 시도 → 재구성 → 통찰",
+   "status": "ok",
+   "steps": [
+    "어떤 심리학자는 통찰에 특별한 지식이 필요 없다고 했어요.",
+    "Nevertheless 뒤에서 필자는 통찰이 평범한 분석적 사고의 결과라고 해요.",
+    "재구성은 문제 해결에 실패한 시도들로 새 정보가 들어오면서 일어난다고 해요."
+   ]
+  },
+  {
+   "n": 20,
+   "answer": 1,
+   "ai_pick": 1,
+   "text": "선택 편향이 이해관계자에게 주는 힘을 설명하는 빈칸을 채워요.",
+   "area": "빈칸 추론",
+   "why": "편향된 조사로 다른 사람들이 대세에 편승하도록(bandwagon) 부추길 수 있다는 뜻이에요.",
+   "wrong": [
+    "② wag the dog 은 관심 돌리기라 문맥과 달라요.",
+    "③ 약자 편을 들게 하는 것은 반대 효과예요.",
+    "④ 부동층으로 만드는 것은 흐름과 맞지 않아요."
+   ],
+   "key": [
+    "selection bias",
+    "bandwagon",
+    "poll"
+   ],
+   "summary": "편향 → 편승 효과 유도",
+   "status": "ok",
+   "steps": [
+    "1948년 여론조사가 듀이 승리를 예측한 것은 선택 편향 때문이었어요.",
+    "이 편향은 우연이었지만, 사람들의 마음을 움직이려는 이해관계자에게는 위험한 힘이 될 수 있어요.",
+    "편향된 여론조사로 '대세'를 보여 주면 사람들이 따라가게 할 수 있어요."
+   ]
+  }
+ ]
+}
