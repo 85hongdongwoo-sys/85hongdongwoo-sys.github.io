@@ -9,6 +9,7 @@ import hashlib, html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from cats import CATS, NEW_NAMES, HUBS  # noqa: E402
+from seo_cats import render as seo_render  # noqa: E402
 
 mode, root = sys.argv[1], sys.argv[2]
 B = 'https://honglife.co.kr'
@@ -393,6 +394,18 @@ def hub(cat, only=None):
                           ('<a class="gxh-b" href="%s"><b>새로 보강된 도구</b> · %s ▶</a>' % (new[0], E(new[1]))) if new else '', flt, li,
                           ('<section class="card cx-guide"><h2>%s 도구 쓰는 법</h2>%s</section>' % (E(cat['name']), ''.join('<p>%s</p>' % E(x) for x in cat['guide']))) if cat.get('guide') else '')
     page = hub_look(head + main + tail, cat)
+    # 검색 설명글 (2026-12-30): 출처 줄은 머리말 아래, 목차·섹션·자주 묻는 질문은 도구 목록 아래(도구가 먼저 보이게)
+    seo = None if cat.get('sub') else seo_render(cat['key'], cat['name'], cat['url'], B)
+    if seo:
+        top, body, ldh = seo
+        k = page.find('</header>', page.find('<main'))
+        if k > 0:
+            k += len('</header>'); page = page[:k] + top + page[k:]
+        k = page.find('<section class="card cx-guide">')
+        if k < 0:
+            k = page.rfind('</main>')
+        page = page[:k] + body + page[k:]
+        page = page.replace('</head>', ldh + '</head>', 1)
     out = fpath(cat['url'])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(page)
