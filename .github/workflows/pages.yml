@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      auc_force:
+        description: '경매 물건 3일 규칙 무시하고 지금 다시 받기 (1)'
+        required: false
+        default: ''
   schedule:
     - cron: '17 * * * *'   # 매시간: 공공데이터(응급실·대기질 등) 새로고침
     - cron: '47 23,0-8 * * *'   # 한국 오전 8시~오후 6시 사이 매시 47분: 전기차 충전소만 추가 갱신(30분 간격)
@@ -85,7 +90,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 45
         env:
-          AUC_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          AUC_FORCE: ${{ github.event.inputs.auc_force == '1' && '1' || '' }}   # 다른 작업이 배포를 부를 때마다 경매를 다시 받지 않게 (2026-12-30)
         run: python3 build/pubdata/auction.py _site
       - name: 국가교통정보센터 CCTV·돌발상황 넣기 (data-its 브랜치, 3시간마다 갱신)
         continue-on-error: true
