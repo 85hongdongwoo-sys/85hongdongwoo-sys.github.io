@@ -108,6 +108,7 @@ button.pill{font-family:inherit;cursor:pointer}
 .art.big div{position:absolute;left:0;right:0;bottom:0;padding:14px;border-radius:0 0 14px 14px;background:linear-gradient(transparent,rgba(20,24,60,.78));color:#fff}
 .art.big b{display:block;font-size:19px;font-weight:600;margin-top:6px}.art.big em{font-style:normal;font-size:12px;opacity:.9}
 .art2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.more{display:block;text-align:center;margin:12px 0 4px;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--acc);font-size:14px;text-decoration:none}
 .art2 b{display:block;font-size:14px;font-weight:500;margin-top:6px}.art2 em{font-style:normal;font-size:12px;color:var(--mute)}
 .art .pet{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--acc);font-size:13px;border:1px dashed var(--line)}
 .gnb{display:flex;justify-content:space-between;gap:8px;overflow-x:auto;padding:0 14px;border-bottom:1px solid var(--line);background:#fff;scrollbar-width:none}
