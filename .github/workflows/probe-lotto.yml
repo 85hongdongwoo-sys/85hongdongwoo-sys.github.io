@@ -1,0 +1,9 @@
+name: Probe lotto source
+on:
+  workflow_dispatch:
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -m 30 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' -H 'X-Requested-With: XMLHttpRequest' -H 'Referer: https://www.dhlottery.co.kr/lt645/result' 'https://www.dhlottery.co.kr/lt645/selectPstLt645InfoNew.do?srchDir=center&srchLtEpsd=1256' | head -c 600; echo; echo EXIT $?
