@@ -434,6 +434,38 @@ async function lawApi(req, env, url, origin, ip) {
   }
 }
 
+// ---------- 맞춤법 AI 문맥 검사 (2027-01-02) — /spell POST {text} → {ok, items:[{from,to,why}]}
+// 설정: Settings → Variables and Secrets → GEMINI_KEY (Google AI Studio 키). 없으면 {ok:false}. 글은 저장하지 않아요.
+async function spellAi(req, env, origin, ip) {
+  if (req.method !== 'POST') return json({ ok: false }, 405, origin);
+  if (origin && !ALLOW.includes(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin)) return json({ ok: false, msg: 'origin' }, 403, origin);
+  if (!env.GEMINI_KEY) return json({ ok: false, msg: 'AI 검사는 준비 중이에요. 규칙 검사는 그대로 돼요' }, 200, origin);
+  let d; try { d = await req.json(); } catch (e) { return json({ ok: false, msg: '잘못된 요청이에요' }, 400, origin); }
+  const text = String(d && d.text || '').slice(0, 4000);
+  if (text.trim().length < 5) return json({ ok: false, msg: '글이 너무 짧아요' }, 200, origin);
+  const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), k = 'sp:' + day + ':' + (await sha(ip));
+  const n = +(await env.RATE.get(k)) || 0;
+  if (n >= 40) return json({ ok: false, msg: '오늘 AI 검사를 많이 썼어요. 내일 다시 써 주세요 (규칙 검사는 그대로 돼요)' }, 200, origin);
+  await env.RATE.put(k, String(n + 1), { expirationTtl: 60 * 60 * 30 });
+  const prompt = '너는 한국어 교정 전문가야. 아래 글에서 맞춤법·띄어쓰기·문맥상 틀린 낱말(로서/로써, 결재/결제, 맞히다/맞추다 등)·어색한 조사만 찾아. 문체나 내용은 바꾸지 마. ' +
+    '반드시 JSON 배열만 답해: [{"from":"글에 실제로 있는 틀린 부분(그대로 복사, 2~15자)","to":"고친 말","why":"짧은 이유(한국어 40자 이내)"}]. 틀린 곳이 없으면 [].\n\n글:\n' + text;
+  let r;
+  try {
+    r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + env.GEMINI_KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json' } })
+    });
+  } catch (e) { return json({ ok: false, msg: 'AI 서버에 연결하지 못했어요' }, 200, origin); }
+  if (!r.ok) return json({ ok: false, msg: 'AI 검사를 지금 쓸 수 없어요 (' + r.status + ')' }, 200, origin);
+  const j = await r.json().catch(() => null);
+  let items = [];
+  try { items = JSON.parse(j.candidates[0].content.parts.map(x => x.text).join('')); } catch (e) { items = []; }
+  if (!Array.isArray(items)) items = [];
+  items = items.filter(x => x && typeof x.from === 'string' && typeof x.to === 'string' && x.from && x.from !== x.to && text.includes(x.from))
+    .slice(0, 60).map(x => ({ from: x.from.slice(0, 40), to: String(x.to).slice(0, 40), why: String(x.why || '').slice(0, 80) }));
+  return json({ ok: true, items }, 200, origin);
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), origin = req.headers.get('Origin') || '';
@@ -441,6 +473,7 @@ export default {
     if (url.pathname.startsWith('/auth/')) return auth(req, env, url, origin);
     const ip = req.headers.get('CF-Connecting-IP') || '0';
     if (url.pathname.startsWith('/law/')) return lawApi(req, env, url, origin, ip);
+    if (url.pathname === '/spell') return spellAi(req, env, origin, ip);
     if (url.pathname === '/v' || url.pathname.startsWith('/v/') || url.pathname === '/req' || url.pathname.startsWith('/req/')) return gx(req, env, ctx, url, origin, ip);
 
     // 별점 읽기

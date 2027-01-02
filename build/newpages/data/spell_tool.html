@@ -1,0 +1,92 @@
+<section class="card tool sp2" id="tool">
+<div class="sp-tabs" id="tabs" role="tablist" aria-label="문항"></div>
+<div class="sp-row">
+ <input id="ttl" class="sp-ttl" aria-label="문항 제목" placeholder="문항 제목 (예: 지원동기)">
+ <label class="sp-file btn ghost sm">파일 열기<input type="file" id="file" accept=".txt,.md,.hwp,.hwpx,.docx,.pdf,text/plain" hidden></label>
+ <button class="btn ghost sm" id="delq" type="button">이 문항 지우기</button>
+</div>
+<label for="src" class="sp-lab">검사할 글 <span class="note">— 붙여 넣으면 바로 검사돼요. 글자 수·검사 횟수 제한 없어요.</span></label>
+<textarea id="src" rows="7" spellcheck="false" placeholder="여기에 글을 붙여 넣으세요."></textarea>
+<div class="sp-lim"><label for="lim">글자 수 제한</label><input id="lim" inputmode="numeric" placeholder="예) 1000"><span>자</span><select id="limt" aria-label="제한 기준"><option value="all">공백 포함</option><option value="nos">공백 제외</option><option value="byte">바이트</option></select><span id="cc" class="sp-cc"></span></div>
+<div class="sp-gauge" id="gauge" hidden><i></i></div>
+<div class="sp-opts">
+ <label class="sp-tg"><input type="checkbox" id="o-ws" checked><span></span>띄어쓰기까지</label>
+ <label class="sp-tg"><input type="checkbox" id="o-ctx" checked><span></span>문맥 검사 <small>로서/로써·결재/결제</small></label>
+ <label class="sp-tg"><input type="checkbox" id="o-only"><span></span>띄어쓰기만 보기</label>
+</div>
+<div class="sp-sum" id="sum"></div>
+<div class="sp-cols">
+ <div class="sp-pane"><div class="sp-ph"><span>원문</span><span id="n1"></span></div><div id="view" class="sp-txt"></div></div>
+ <div class="sp-pane fx"><div class="sp-ph"><span>고친 글 <em>미리 보기</em></span><span id="n2"></span></div><div id="prev" class="sp-txt"></div></div>
+</div>
+<div class="sp-list" id="list"></div>
+<div class="sp-act">
+ <button class="btn" id="fixall" type="button">확실한 것 모두 고치기</button>
+ <button class="btn ghost" id="cp" type="button">고친 글 복사</button>
+ <button class="btn ghost" id="undo" type="button" hidden>되돌리기</button>
+ <button class="btn ghost" id="ignr" type="button" hidden>무시한 것 다시 보기</button>
+ <button class="btn ghost" id="qz" type="button">틀린 단어로 퀴즈</button>
+ <button class="btn ghost" id="ai" type="button">AI로 문맥 한 번 더 보기</button>
+</div>
+<div class="sp-quiz" id="quiz" hidden></div>
+<div class="sp-chips"><span class="note">자주 틀리는 말</span>
+ <a href="/text/spelling/roseo-rosseo.html">로서·로써</a><a href="/text/spelling/gyeolje-gyeoljae.html">결재·결제</a><a href="/text/spelling/myeochil.html">며칠·몇일</a><a href="/text/spelling/doe-dwae.html">되·돼</a><a href="/text/spelling/an-anta.html">안·않</a><a href="/text/spelling/lge-lkke.html">할게·할께</a><a href="/text/spelling/eotteokhae.html">어떡해·어떻게</a><a href="/text/spelling/su-tteeosseugi.html">‘수’ 띄어쓰기</a><a href="/text/spelling/">170가지 모음</a><a href="/text/romanize.html">로마자 표기</a>
+</div>
+<p class="note sp-foot">규칙 <b id="rc"></b>개로 찾고, 헷갈리는 말은 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서 한 번 더 확인하세요. 작성 중인 글은 이 기기에 자동 저장돼요.</p>
+<style>
+.sp2{--r:#E5484D;--a:#D9822B;--b:#3B82F6;--v:#7B5CE6;--g:#1F9D6B}
+.sp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sp-tabs button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#E5E8EB);background:#fff;color:#333;cursor:pointer}
+.sp-tabs button.on{background:#EEF0FF;border-color:#D6DAFF;color:#3C45C8}
+.sp-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.sp-ttl{flex:1 1 180px;min-width:0;min-height:36px;padding:6px 10px;border:1px solid var(--line,#E5E8EB);border-radius:10px;font:inherit;font-size:14px}
+.sp-file{cursor:pointer}
+.sp-lab{display:block;font-size:14.5px;margin:2px 0 6px}
+#src{width:100%;min-height:150px;font:inherit;font-size:16px;line-height:1.8;padding:12px;border:1px solid var(--line,#E5E8EB);border-radius:12px;resize:vertical;box-sizing:border-box}
+.sp-lim{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13.5px;margin:8px 0 4px;color:#4E5968}
+.sp-lim input{width:84px;min-height:34px;padding:4px 8px;border:1px solid var(--line,#E5E8EB);border-radius:8px;font:inherit}
+.sp-lim select{width:auto!important;flex:0 0 auto;min-height:34px;border:1px solid var(--line,#E5E8EB);border-radius:8px;font:inherit;padding:2px 6px;background:#fff}
+.sp-cc{flex-basis:100%;color:#333}.sp-cc b{font-weight:500}
+.sp-gauge{height:6px;border-radius:99px;background:#EEF0F4;overflow:hidden;margin:4px 0 8px}.sp-gauge i{display:block;height:100%;width:0;background:#8A90F0;transition:width .3s}.sp-gauge.over i{background:#E5484D}
+.sp-opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sp-tg{display:flex;align-items:center;gap:7px;font-size:13.5px;padding:6px 11px;border:1px solid var(--line,#E5E8EB);border-radius:999px;background:#fff;cursor:pointer}
+.sp-tg input{position:absolute;opacity:0;width:1px;height:1px}
+.sp-tg span{width:28px;height:16px;border-radius:99px;background:#D9DDE3;position:relative;transition:background .2s;flex:none}
+.sp-tg span::after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .2s}
+.sp-tg input:checked+span{background:#A6ACF5}.sp-tg input:checked+span::after{left:14px}
+.sp-tg input:focus-visible+span{outline:2px solid #5B63F0;outline-offset:2px}
+.sp-tg small{color:#8B95A1;font-size:11.5px}
+.sp-sum{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;margin:4px 0 10px}
+.sp-sum span{padding:4px 9px;border-radius:8px;background:#F4F5FA}.sp-sum i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.sp-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-pane{border:1px solid var(--line,#E5E8EB);border-radius:12px;padding:10px 12px;background:#FBFCFF;min-width:0}
+.sp-pane.fx{background:#FAFDFB}
+.sp-ph{display:flex;justify-content:space-between;font-size:12.5px;color:#6B7684;margin-bottom:4px}.sp-ph em{font-style:normal;color:#1F9D6B}
+.sp-txt{font-size:15.5px;line-height:2;word-break:keep-all;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+.sp-txt mark{background:#FDECEC;border-bottom:2px solid var(--r);border-radius:3px;padding:0 1px;cursor:pointer;color:inherit}
+.sp-txt mark.ctx{background:#FFF3E3;border-bottom-color:var(--a)}.sp-txt mark.ws{background:#E8F1FF;border-bottom-color:var(--b)}.sp-txt mark.ai{background:#F1ECFF;border-bottom-color:var(--v)}
+.sp-txt ins{text-decoration:none;background:#E3F6EE;color:#136B49;border-radius:3px;padding:0 1px;font-weight:400}
+.sp-pane .sp-txt{color:#191F28;font-weight:400}
+.sp-list{margin-top:10px;border-top:1px solid var(--line,#E5E8EB)}
+.sp-it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 2px;border-bottom:1px solid var(--line,#E5E8EB);font-size:14px;transition:background .3s}
+.sp-it.hl{background:#EEF0FF}
+.sp-it .d{width:9px;height:9px;border-radius:50%;margin-top:7px;background:var(--r)}.sp-it .d.ctx{background:var(--a)}.sp-it .d.ws{background:var(--b)}.sp-it .d.ai{background:var(--v)}
+.sp-it b{font-weight:500}.sp-it small{display:block;color:#6B7684;font-size:12.5px;line-height:1.55;margin-top:2px}.sp-it small a{color:#5B63F0}
+.sp-it .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sp-it button{font:inherit;font-size:12.5px;padding:5px 9px;border-radius:8px;border:1px solid var(--line,#E5E8EB);background:#fff;cursor:pointer;white-space:nowrap}
+.sp-it button.a{background:#EEF0FF;border-color:#D6DAFF;color:#3C45C8}
+.sp-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sp-act .btn{font-size:13.5px;padding:7px 12px;min-height:36px;font-weight:400}
+.sp2 #fixall{background:#7C83E6;border-color:#7C83E6;color:#fff}
+.sp2 .sp-file{font-weight:400}
+.sp-quiz{margin-top:12px;border:1px solid #D6DAFF;background:#F7F8FF;border-radius:12px;padding:12px}
+.sp-quiz .q{font-size:15.5px;margin:4px 0 10px}.sp-quiz .c{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sp-quiz .c button{font:inherit;font-size:15px;padding:10px;border-radius:10px;border:1px solid var(--line,#E5E8EB);background:#fff;cursor:pointer}
+.sp-quiz .c button.y{background:#E3F6EE;border-color:#9ED9C0}.sp-quiz .c button.n{background:#FDECEC;border-color:#F3B4B6}
+.sp-quiz .m{font-size:13px;color:#4E5968;margin-top:8px;line-height:1.6}
+.sp-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.sp-chips a{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line,#E5E8EB);background:#fff;color:#333;text-decoration:none}
+.sp-foot{margin-top:10px}
+@media(max-width:640px){.sp-cols{grid-template-columns:1fr}.sp-it{grid-template-columns:auto 1fr}.sp-it .bt{grid-column:2;justify-content:flex-start}.sp-quiz .c{grid-template-columns:1fr}}
+</style>
+</section>
