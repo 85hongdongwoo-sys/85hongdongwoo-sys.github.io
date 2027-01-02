@@ -1,0 +1,62 @@
+<section class="card tool md" id="tool">
+<div class="md-top">
+ <select id="md-list" aria-label="내 만다라트"></select>
+ <button class="btn ghost sm" id="md-new" type="button">+ 새 만다라트</button>
+ <button class="btn ghost sm" id="md-del" type="button">지우기</button>
+</div>
+<div class="md-bar">
+ <div class="md-seg" role="tablist" aria-label="보기">
+  <button type="button" data-v="all" class="on">9×9 전체</button><button type="button" data-v="blk">한 블록씩</button><button type="button" data-v="core">핵심 3×3</button>
+ </div>
+ <label class="md-sel">예시로 채우기 <select id="md-tpl"><option value="">고르기</option><option value="new">새해 목표</option><option value="study">공부·시험 합격</option><option value="health">건강·다이어트</option><option value="career">일·커리어</option><option value="money">돈 모으기</option><option value="base">운동선수형(야구)</option></select></label>
+ <label class="md-sel">색 <select id="md-th"><option value="v">블루바이올렛</option><option value="s">하늘</option><option value="m">민트</option><option value="p">파스텔</option><option value="k">흑백 인쇄</option></select></label>
+</div>
+<div class="md-prog" id="md-prog"></div>
+<div class="md-wrap"><div class="md-grid" id="md-grid" aria-label="만다라트 81칸"></div></div>
+<div class="md-nav" id="md-nav" hidden><button type="button" class="btn ghost sm" id="md-prev">◀ 이전 블록</button><span id="md-pos"></span><button type="button" class="btn ghost sm" id="md-next">다음 블록 ▶</button></div>
+<p class="note md-hint">칸을 누르면 바로 써요. 실천 과제 칸의 <b>✓</b>를 누르면 한 것으로 표시되고 달성률이 올라가요. 가운데 블록의 세부 목표는 바깥 블록 한가운데에 저절로 옮겨 써져요.</p>
+<div class="md-act">
+ <button class="btn" id="md-png" type="button">이미지로 저장</button>
+ <button class="btn ghost" id="md-print" type="button">A4 인쇄·PDF</button>
+ <button class="btn ghost" id="md-xlsx" type="button">엑셀로 받기</button>
+ <button class="btn ghost" id="md-copy" type="button">글로 복사</button>
+ <button class="btn ghost" id="md-reset" type="button">체크 모두 풀기</button>
+</div>
+<style>
+.md{--c1:#5B63F0;--c2:#EEF0FF;--c3:#F7F8FF;--c4:#D6DAFF;--t:#191F28}
+.md[data-th=s]{--c1:#2F80ED;--c2:#E6F1FF;--c3:#F5F9FF;--c4:#C9DEFA}
+.md[data-th=m]{--c1:#1F9D8B;--c2:#E2F6F2;--c3:#F4FBF9;--c4:#BDE7DF}
+.md[data-th=p]{--c1:#8B6CE0;--c2:#F2ECFF;--c3:#FFF6FB;--c4:#E3D6FF}
+.md[data-th=k]{--c1:#333;--c2:#EDEDED;--c3:#fff;--c4:#BBB}
+.md-top,.md-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.md-top select{flex:1 1 160px;min-width:0;min-height:36px;border:1px solid var(--line,#E5E8EB);border-radius:10px;padding:4px 10px;font:inherit;font-size:14px;background:#fff}
+.md-seg{display:inline-flex;border:1px solid var(--line,#E5E8EB);border-radius:999px;overflow:hidden;background:#fff}
+.md-seg button{font:inherit;font-size:13px;padding:6px 11px;border:0;background:none;cursor:pointer;color:#333}
+.md-seg button.on{background:var(--c2);color:var(--c1)}
+.md-sel{display:flex;align-items:center;gap:6px;font-size:13px;color:#4E5968}
+.md-sel select{width:auto!important;min-height:32px;border:1px solid var(--line,#E5E8EB);border-radius:8px;font:inherit;font-size:13px;padding:2px 6px;background:#fff}
+.md-prog{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;margin-bottom:10px}
+.md-prog span{padding:4px 9px;border-radius:8px;background:var(--c3);border:1px solid var(--c4)}.md-prog b{font-weight:500;color:var(--c1)}
+.md-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
+.md-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;min-width:620px}
+.md[data-v=blk] .md-grid,.md[data-v=core] .md-grid{min-width:0;grid-template-columns:1fr;max-width:460px;margin:0 auto}
+.md-b{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:10px;background:var(--c3);border:1px solid var(--c4)}
+.md-b.mid{background:var(--c2)}
+.md-c{position:relative;aspect-ratio:1/1;border-radius:7px;background:#fff;border:1px solid #E9ECF2;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;overflow:hidden}
+.md-c textarea{width:100%;height:100%;border:0;background:transparent;resize:none;font:inherit;font-size:12px;line-height:1.35;text-align:center;color:var(--t);padding:0;overflow:hidden;max-height:100%}
+.md[data-v=blk] .md-c textarea,.md[data-v=core] .md-c textarea{font-size:15px}
+.md-c textarea:focus{outline:2px solid var(--c1);outline-offset:1px;border-radius:5px}
+.md-c textarea::placeholder{color:#C4C9D4}
+.md-c.goal textarea::placeholder{color:#DADDFE}
+.md-c.sub{background:var(--c2)}.md-c.sub textarea{color:var(--c1);font-weight:500}
+.md-c.goal{background:var(--c1)}.md-c.goal textarea{color:#fff;font-weight:500;font-size:13px}
+.md-c.done{background:#EAF7F0}.md-c.done textarea{color:#136B49;text-decoration:line-through;text-decoration-color:#9ED9C0}
+.md-ck{position:absolute;right:2px;bottom:2px;width:18px;height:18px;border-radius:5px;border:1px solid #D9DDE3;background:#fff;font-size:11px;line-height:16px;color:#1F9D6B;cursor:pointer;padding:0}
+.md-c.done .md-ck{background:#1F9D6B;color:#fff;border-color:#1F9D6B}
+.md-nav{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:#4E5968}
+.md-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.md-act .btn{font-size:13.5px;padding:7px 12px;min-height:36px;font-weight:400}
+.md #md-png{background:#7C83E6;border-color:#7C83E6;color:#fff}
+@media print{body *{visibility:hidden!important}#md-grid,#md-grid *{visibility:visible!important}#md-grid{position:fixed;left:0;top:0;width:100%;min-width:0}.md-ck{display:none}@page{size:A4 landscape;margin:8mm}}
+</style>
+</section>
