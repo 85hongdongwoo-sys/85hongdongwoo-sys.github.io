@@ -172,6 +172,8 @@ jobs:
       - name: 하트 특수기호·특수문자 모음 — 다른 페이지의 링크 이름도 새 이름으로
         run: python3 build/patch_heart.py _site names || true
       - uses: actions/configure-pages@v5
+      - name: 계산기 사이트로 넘기던 옛 주소를 도구 사이트 안으로 (2027-01-03)
+        run: python3 build/retarget_calc_stubs.py _site
       - name: 계산기 사이트(honglifecalc.com)로 가는 링크 끊기 — 같은 도구가 있으면 도구 사이트로 (2026-12-21)
         run: python3 build/cut_calc_links.py _site
       - name: 정리용 페이지 빼기 — 계산기 사이트로 넘기던 옛 주소·글 짧은 검색 제외 페이지 (2026-12-25)

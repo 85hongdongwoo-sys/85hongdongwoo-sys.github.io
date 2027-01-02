@@ -1,14 +1,15 @@
 {
-  "_": "같은 기능 도구 합치기 (2026-12-27). merged: 옛 주소(파일) → 대표 주소. fix_redirects.py 가 배포 끝에 옛 주소를 넘김 페이지로 바꾸고 내부 링크·사이트맵·검색 목록을 대표로 정리. 기능 옮기기는 merge_tools.py.",
-  "merged": {
-    "life/big-timer.html": "/calendar/timer.html",
-    "image/photo-ocr.html": "/image/ocr.html",
-    "doc/calendar-print.html": "/calendar/print.html#hl-mg-cal",
-    "sheet/moving-checklist.html": "/life/moving-checklist.html#hl-mg-move",
-    "text/kakao-analyze.html": "/life/kakao-chat-analysis.html"
-  },
-  "broken_fallback": {
-    "/calendar/born/": "/calendar/age.html",
-    "/life/pyeong/": "/life/pyeong.html"
-  }
+ "_": "같은 기능 도구 합치기 (2026-12-27). merged: 옛 주소(파일) → 대표 주소. fix_redirects.py 가 배포 끝에 옛 주소를 넘김 페이지로 바꾸고 내부 링크·사이트맵·검색 목록을 대표로 정리. 기능 옮기기는 merge_tools.py.",
+ "merged": {
+  "life/big-timer.html": "/calendar/timer.html",
+  "image/photo-ocr.html": "/image/ocr.html",
+  "doc/calendar-print.html": "/calendar/print.html#hl-mg-cal",
+  "sheet/moving-checklist.html": "/life/moving-checklist.html#hl-mg-move",
+  "text/kakao-analyze.html": "/life/kakao-chat-analysis.html",
+  "calendar/date-add.html": "/calendar/dday.html"
+ },
+ "broken_fallback": {
+  "/calendar/born/": "/calendar/age.html",
+  "/life/pyeong/": "/life/pyeong.html"
+ }
 }
