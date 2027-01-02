@@ -625,6 +625,7 @@ function renderPdf(src,fallbackUrl,inkKey){INK.reset(inkKey||(typeof src==='stri
  var rt=null;window.addEventListener('resize',function(){if(!PDF||ZOOM>1.001)return;clearTimeout(rt);rt=setTimeout(drawPdf,300);});})();
 function showPdf(url){if(!url)return;var nt=$('#omr-newtab');nt.href=url;nt.hidden=false;renderPdf(url,url);}
 var _vpdf=qp('pdf');if(_vpdf)showPdf(_vpdf);
+/* 인기 기출: 기출 페이지에서 ▶ 바로 풀기로 연 풀이 한 번 = 1회 (2026-12-20, 2027-01-02 되살림) */(function(){try{if(!qp('pdf'))return;var r=document.referrer?new URL(document.referrer):null;if(!r||r.origin!==location.origin||!/^\/ipsi\/[a-z0-9\-\/._]+\.html$/.test(r.pathname)||r.pathname==='/ipsi/omr.html')return;var k='gxs:'+r.pathname+location.search;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var b=JSON.stringify({url:r.pathname});if(!(navigator.sendBeacon&&navigator.sendBeacon('https://hl-rate.85hongdongwoo.workers.dev/v/solve',new Blob([b],{type:'text/plain'}))))fetch('https://hl-rate.85hongdongwoo.workers.dev/v/solve',{method:'POST',body:b,keepalive:true}).catch(function(){})}catch(e){}})();
 $('#omr-file').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;$('#omr-newtab').hidden=true;
   var fr=new FileReader();fr.onload=function(){renderPdf({data:fr.result},null,'file:'+f.name+':'+f.size);};fr.readAsArrayBuffer(f);});
 buildGrid();
