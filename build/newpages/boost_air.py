@@ -27,6 +27,7 @@ HTML = r'''
 .ax-vals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .ax-vals div{background:rgba(255,255,255,.18);border-radius:10px;padding:6px 8px;font-size:12.5px}
 .ax-vals b{display:block;font-size:16px;font-weight:600}
+.ax24{margin-top:10px;background:#f6f7fc;border-radius:12px;padding:10px 12px}.ax24 svg{width:100%;height:120px;display:block}.ax24 .lg{font-size:12.5px;color:#556;display:flex;gap:12px;flex-wrap:wrap}.ax24 .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .ax-do{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .ax-do div{background:#f6f7fc;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:#445}
 .ax-do div b{display:block;font-size:15px;font-weight:600;margin:4px 0 2px}
@@ -46,6 +47,7 @@ ul.aq li .ax-star.on{color:#f2a900}
 </style>
 <div class="ax-h">내 측정소 <span class="ax-seg" id="axStd"><button type="button" data-s="4" class="on">환경부 4단계</button><button type="button" data-s="8">세분 8단계</button></span></div>
 <div id="axMe"><p class="note">아래 목록에서 측정소를 누르면 여기에 크게 보여요. ★를 누르면 다음에 들어와도 그 측정소가 먼저 나와요.</p></div>
+<div id="ax24"></div>
 <div class="ax-h">지금 해도 될까?</div>
 <div class="ax-do" id="axDo"></div>
 <div class="ax-h">미세먼지 예보 <span class="note" style="font-weight:400" id="axFcSt"></span></div>
@@ -77,7 +79,12 @@ function me(){var R=rows(),o=null;if(FAV&&FAV[0]===$('a-sido').value)o=R.filter(
  var g10=gi(o.pm10,'pm10'),g25=gi(o.pm25,'pm25'),gw=g25>g10?g25:g10,wc=g25>g10?'pm25':'pm10',C=GG(),c=gw<0?['점검중','#ADB5BD','❔']:C[gw],g3=gi(o.o3,'o3');
  $('axMe').innerHTML='<div class="ax-me" style="background:'+c[1]+'"><div class="ax-face">'+c[2]+'<b>'+c[0]+'</b></div><div><h3>'+(o.avg?'':esc(o.sido)+' ')+esc(o.station)+(FAV&&!o.avg?' ★':'')+'</h3><p>'+(gw<0?'지금 측정값이 없어요':(wc==='pm25'?'초미세먼지':'미세먼지')+' 기준 ‘'+c[0]+'’이에요')+'</p><p style="font-size:12.5px">'+esc(o.time||'')+' 측정'+(o.avg?' · 시도 측정소 평균':'')+'</p>'
   +'<div class="ax-vals"><div>미세먼지<b>'+(isNaN(parseFloat(o.pm10))?'-':o.pm10)+'</b>'+(g10<0?'':C[g10][0])+'</div><div>초미세먼지<b>'+(isNaN(parseFloat(o.pm25))?'-':o.pm25)+'</b>'+(g25<0?'':C[g25][0])+'</div><div>오존<b>'+(o.o3&&!isNaN(parseFloat(o.o3))?o.o3:'-')+'</b>'+(g3<0?'ppm':G4[g3][0])+'</div></div></div></div>';
- doit(lvl(gw))}
+ doit(lvl(gw));g24(o)}
+var A24=null;function g24(o){var el=$('ax24');if(!A24||!o||o.avg){el.innerHTML='';return}var ser=A24.s[o.sido+'|'+o.station];if(!ser||ser.filter(Boolean).length<2){el.innerHTML='';return}
+ var T=A24.t,W=600,H=120,P=22,n=T.length,mx=Math.max(80,Math.max.apply(null,ser.map(function(x){return x?Math.max(x[0]||0,x[1]||0):0})));var bw=(W-P)/n;
+ var b='',l='',pts=[];ser.forEach(function(x,i){var X=P+i*bw;if(x&&x[1]!=null){var h=x[1]/mx*(H-20);b+='<rect x="'+(X+1).toFixed(1)+'" y="'+(H-14-h).toFixed(1)+'" width="'+Math.max(2,bw-2).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+GG()[Math.max(0,gi(x[1],'pm25'))][1]+'"/>'}if(x&&x[0]!=null)pts.push((X+bw/2).toFixed(1)+','+(H-14-x[0]/mx*(H-20)).toFixed(1))});
+ var lab='';T.forEach(function(t,i){if(i%6===0||i===n-1)lab+='<text x="'+(P+i*bw+bw/2).toFixed(1)+'" y="'+(H-2)+'" font-size="10" text-anchor="middle" fill="#778">'+t.slice(11,13)+'시</text>'});
+ el.innerHTML='<div class="ax24"><div class="lg"><b style="font-weight:600;color:#2b2f55">최근 24시간</b><span><i style="background:#12B886"></i>초미세먼지(막대)</span><span><i style="background:#4a4f7a;height:2px"></i>미세먼지(선)</span></div><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="최근 24시간 미세먼지 그래프">'+b+'<polyline points="'+pts.join(' ')+'" fill="none" stroke="#4a4f7a" stroke-width="2"/>'+lab+'</svg></div>'}
 function doit(l){var A=[['🪟','창문 환기',['좋아요','짧게 10분','닫아 두세요','닫아 두세요'],['ok','ok','no','no']],['🏃','바깥 운동',['좋아요','괜찮아요','실내로','쉬세요'],['ok','ok','no','no']],['👕','빨래 널기',['밖도 OK','밖도 OK','실내 건조','실내 건조'],['ok','ok','mid','no']],['😷','마스크',['필요 없어요','민감하면 KF80','KF80 이상','KF94 권장'],['ok','mid','no','no']]];
  $('axDo').innerHTML=A.map(function(a){if(l<0)return'<div>'+a[0]+'<b>-</b>'+a[1]+'</div>';return'<div class="'+a[3][l]+'">'+a[0]+'<b>'+a[2][l]+'</b>'+a[1]+'</div>'}).join('')}
 var FCR={'강원':['영서','영동'],'경기':['경기남부','경기북부']};
@@ -105,6 +112,7 @@ $('a-sido').addEventListener('change',function(){fc()});
 fetch('/data/pub/air.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){D=j;
  if(FAV&&$('a-sido').value!==FAV[0]){$('a-sido').value=FAV[0];$('a-q').dispatchEvent(new Event('input'))}
  deco();me();rank();fc()}).catch(function(){});
+fetch('/data/pub/air24.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){A24=j;me()}).catch(function(){});
 fetch('/data/pub/airfc.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){F=j;fc()}).catch(function(){fc()});
 })();
 </script>'''
@@ -130,6 +138,9 @@ BODY = [
  '<tr><td>최고</td><td>0~15</td><td>0~8</td></tr><tr><td>좋음</td><td>16~30</td><td>9~15</td></tr><tr><td>양호</td><td>31~40</td><td>16~20</td></tr><tr><td>보통</td><td>41~50</td><td>21~25</td></tr>'
  '<tr><td>나쁨</td><td>51~75</td><td>26~37</td></tr><tr><td>상당히 나쁨</td><td>76~100</td><td>38~50</td></tr><tr><td>매우 나쁨</td><td>101~150</td><td>51~75</td></tr><tr><td>최악</td><td>151 이상</td><td>76 이상</td></tr></tbody></table>'
  '<p>세분 기준은 참고용이고, 공식 예보·경보와 학교·회사의 야외활동 조정은 환경부 4단계를 따라요. 아이가 어리거나 천식·알레르기가 있으면 세분 기준의 ‘나쁨’부터 바깥 활동을 줄이는 식으로 쓰면 편해요.</p>'),
+('측정소별 24시간 미세먼지 그래프',
+ '<p>목록에서 측정소를 누르면 ‘내 측정소’ 카드 아래에 최근 24시간 동안의 초미세먼지(막대)와 미세먼지(선) 변화가 그래프로 나와요. 막대 색은 그 시각의 등급 색이라, 밤사이 나빠졌는지, 오후에 좋아지고 있는지 한눈에 알 수 있어요. 창문을 열거나 산책 나갈 시간을 정할 때, 지금 숫자 하나보다 흐름을 보는 게 더 정확해요.</p>'
+ '<p>그래프는 에어코리아 실시간 값을 매시간 모아 만든 것이라 처음에는 몇 시간치만 보이다가 하루가 지나면 24시간이 다 채워져요. 측정기 점검 시간에는 그 칸이 비어 있어요.</p>'),
 ('내일 미세먼지 예보 보는 법',
  '<p>예보는 에어코리아가 하루 네 번(5시·11시·17시·23시) 발표하는 시도별 ‘오늘·내일·모레’ 등급이에요. 강원은 영서·영동, 경기는 남부·북부로 나뉘어 나오고, 예보 아래에는 먼지가 왜 늘거나 줄어드는지(국외 유입, 대기 정체, 비 등) 설명이 붙어요.</p>'
  '<p>실시간 측정값은 ‘지금 이 순간’이고 예보는 ‘그날 하루 평균’이라서, 아침에는 좋았다가 오후에 예보대로 나빠지는 일이 흔해요. 나들이·운동·캠핑 계획은 예보를, 지금 창문을 열지는 실시간 값을 보는 게 맞아요. 겨울과 봄(12~4월)에는 난방과 황사, 대기 정체로 ‘나쁨’이 잦고, 여름·가을은 비와 바람 덕분에 비교적 깨끗한 날이 많아요.</p>'),

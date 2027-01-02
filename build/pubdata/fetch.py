@@ -220,6 +220,26 @@ def air():
              x.get('pm25Grade1h') or x.get('pm25Grade'), x.get('o3Value'), x.get('khaiGrade')] for x in it]
     write('air.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'cols': ['sido', 'station', 'time', 'pm10', 'pm25', 'pm10g', 'pm25g', 'o3', 'khai'], 'rows': rows}); log('air ok', len(rows))
 
+# ── 6-3) 측정소별 최근 24시간 미세먼지 (air.json을 매시간 이어 붙임) ──
+def air24():
+    cur = json.load(open(os.path.join(OUT, 'air.json'), encoding='utf-8'))
+    try: prev = json.loads(get(LIVE + 'air24.json', tries=2))
+    except Exception: prev = {'t': [], 's': {}}
+    t = cur.get('updated', '')[:13]
+    T = [x for x in prev.get('t', []) if x != t][-23:] + [t]
+    S = {}
+    old = prev.get('s', {})
+    def n(v):
+        try: return int(float(v))
+        except Exception: return None
+    for r in cur.get('rows', []):
+        k = f'{r[0]}|{r[1]}'
+        o = old.get(k, [])
+        idx = {x: i for i, x in enumerate(prev.get('t', []))}
+        ser = [o[idx[x]] if x in idx and idx[x] < len(o) else None for x in T[:-1]] + [[n(r[3]), n(r[4])]]
+        S[k] = ser
+    write('air24.json', {'updated': cur.get('updated', ''), 't': T, 's': S}); log('air24 ok', len(S), len(T))
+
 # ── 6-2) 미세먼지 예보 (오늘·내일·모레, 시도별 등급 + 예보 개황) ──
 def airfc():
     out = {}
@@ -312,7 +332,7 @@ def rest():
 
 JOBS = [  # (이름, 함수, 필요한 키, 몇 시간마다, 나눠 저장?)
     ('pharmacy', pharmacy, DK, 24, True), ('er', er, DK, 1, True), ('ev', ev, DK, 3, True), ('parking', parking, DK, 24 * 7, True),
-    ('toilet', toilet, DK, 24 * 7, True), ('air.json', air, DK, 1, False), ('airfc.json', airfc, DK, 3, False), ('festival', festival, DK, 24, True), ('camping', camping, DK, 24 * 7, True),
+    ('toilet', toilet, DK, 24 * 7, True), ('air.json', air, DK, 1, False), ('air24.json', air24, DK, 1, False), ('airfc.json', airfc, DK, 3, False), ('festival', festival, DK, 24, True), ('camping', camping, DK, 24 * 7, True),
     ('fuel', fuel, OK, 6, True), ('rest.json', rest, EK, 6, False)]
 
 # ── 아파트 실거래가 (서울·경기·인천 전 시군구, 최근 12개월 매매 + 가능하면 전월세) ──
