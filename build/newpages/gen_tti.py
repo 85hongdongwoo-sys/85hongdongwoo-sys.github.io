@@ -226,7 +226,7 @@ P = dict(slug='tti-today', url='/saju/tti-today.html', sec=('게임·테스트·
          lead='쥐띠부터 돼지띠까지 12띠의 오늘 운세를 총운 점수와 재물·애정·건강·일 지수, 1936~2019년생 년생별 한마디로 보여 줘요. 내일 운세, 띠 궁합, 2027 정미년 띠별 흐름도 한 화면에 있어요.',
          desc='오늘의 띠별 운세를 무료로. 12띠 총운 점수, 재물·애정·건강·일 지수, 행운의 색·숫자, 1936~2019년생 년생별 운세에 내일 띠별 운세, 띠 궁합(육합·삼합·충·원진), 2027년 띠별 운세까지 한 번에 봐요.',
          tool=(HTML, JS),
-         rel=('<section class="card rel"><h2>함께 보면 좋은 것</h2><ul><li><a href="/saju/star-today.html"><b>오늘의 별자리 운세</b><span>12별자리 점수·내일 운세·별자리 궁합</span></a></li>'
+         rel=('<section class="card rel"><h2>함께 보면 좋은 것</h2><ul><li><a href="/saju/newyear-2027.html"><b>2027 신년운세</b><span>총운·월별 운세·삼재, 음력 생일 가능</span></a></li><li><a href="/saju/star-today.html"><b>오늘의 별자리 운세</b><span>12별자리 점수·내일 운세·별자리 궁합</span></a></li>'
               '<li><a href="/saju/today.html"><b>오늘의 운세</b><span>생년월일로 보는 총운·재물·연애·건강</span></a></li>'
               '<li><a href="/calendar/tti/"><b>띠별 나이표</b><span>띠마다 출생 연도와 나이</span></a></li>'
               '<li><a href="/calendar/zodiac.html"><b>띠 계산</b><span>출생 연도 → 띠·간지, 입춘 기준</span></a></li>'
