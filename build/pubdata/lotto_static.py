@@ -13,6 +13,10 @@ dr = D.get('draws') or []
 if not dr:
     print('lotto static: no draws'); sys.exit(0)
 d = dr[-1]
+import datetime as _dt
+_est = 1 + (_dt.date.today() - _dt.date(2002, 12, 7)).days // 7
+if d[0] < _est - 1:
+    print('lotto static: data not complete', d[0], _est); sys.exit(0)
 E = html.escape
 
 

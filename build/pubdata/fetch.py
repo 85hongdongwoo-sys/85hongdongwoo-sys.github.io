@@ -341,37 +341,56 @@ def lotto():
     H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
          'X-Requested-With': 'XMLHttpRequest', 'Referer': 'https://www.dhlottery.co.kr/lt645/result', 'Accept': 'application/json'}
     def call(c):
-        req = urllib.request.Request(U % c, headers=H)
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return (json.loads(r.read().decode('utf-8', 'replace')).get('data') or {}).get('list') or []
+        last = None
+        for i in range(3):
+            try:
+                req = urllib.request.Request(U % c, headers=H)
+                with urllib.request.urlopen(req, timeout=45) as r:
+                    return (json.loads(r.read().decode('utf-8', 'replace')).get('data') or {}).get('list') or []
+            except Exception as e:
+                last = e; time.sleep(3 + i * 4)
+        raise last
     try: prev = json.loads(get(LIVE + 'rank/lotto.json', tries=2))
     except Exception: prev = {}
     D = {d[0]: d for d in prev.get('draws', [])}
-    full = bool(D) and min(D) == 1 and len(D) == max(D)
-    # 토요일 20:35 추첨 → 21시 이후부터 새 회차를 찾는다. 자료가 빠졌으면 전부 다시 받는다.
-    start = (max(D) + 1) if full else 1
+    # 처음이거나 빠진 회차: 저장소의 번호 씨앗(1~1256회)으로 먼저 채우고, 당첨금 등은 조금씩 받아 채운다
+    try:
+        seed = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lotto_seed.json')))
+        for i, r in enumerate(seed):
+            n = i + 1
+            if n not in D:
+                dt = (datetime(2002, 12, 7) + timedelta(days=7 * i)).strftime('%Y.%m.%d')
+                D[n] = [n, dt, r[:6], r[6], '-', 0, None, None, 0, 0]
+    except Exception as e: log('lotto seed', repr(e)[:100])
     est = 1 + (NOW.date() - datetime(2002, 12, 7, tzinfo=KST).date()).days // 7
-    if full and start > est and not FORCE:
-        write('rank/lotto.json', prev); log('lotto kept', max(D)); return
-    c = start + 5
-    while c <= est + 10:
+    need = [n for n in range(1, est + 1) if n not in D or D[n][6] is None]
+    t0 = time.time(); got = 0
+    # 최신 회차를 먼저, 그다음 빠진 당첨금 자료를 최근 회차부터
+    need.sort(reverse=True)
+    done = set()
+    for n in need:
+        if n in done: continue
+        if time.time() - t0 > 240: break
+        c = n - 4 if n - 4 >= 1 else 5
         try: L = call(c)
-        except Exception as e: log('lotto call', c, repr(e)[:120]); break
+        except Exception as e: log('lotto call', c, repr(e)[:120]); continue
         for x in L:
-            n = int(x['ltEpsd']); y = str(x.get('ltRflYmd') or '')
-            D[n] = [n, f'{y[:4]}.{y[4:6]}.{y[6:8]}', sorted(int(x[f'tm{i}WnNo']) for i in range(1, 7)), int(x['bnsWnNo']),
+            k = int(x['ltEpsd']); y = str(x.get('ltRflYmd') or '')
+            D[k] = [k, f'{y[:4]}.{y[4:6]}.{y[6:8]}', sorted(int(x[f'tm{i}WnNo']) for i in range(1, 7)), int(x['bnsWnNo']),
                     _won(x.get('rnk1WnAmt')), int(x.get('rnk1WnNope') or 0),
-                    [int(x.get(k) or 0) for k in ('rnk2WnAmt', 'rnk2WnNope', 'rnk3WnAmt', 'rnk3WnNope', 'rnk4WnNope', 'rnk5WnNope')],
-                    [int(x.get(k) or 0) for k in ('winType1', 'winType2', 'winType3')], int(x.get('rlvtEpsdSumNtslAmt') or 0), int(x.get('rnk1WnAmt') or 0)]
-        c += 10; time.sleep(0.3)
+                    [int(x.get(q) or 0) for q in ('rnk2WnAmt', 'rnk2WnNope', 'rnk3WnAmt', 'rnk3WnNope', 'rnk4WnNope', 'rnk5WnNope')],
+                    [int(x.get(q) or 0) for q in ('winType1', 'winType2', 'winType3')], int(x.get('rlvtEpsdSumNtslAmt') or 0), int(x.get('rnk1WnAmt') or 0)]
+            done.add(k); got += 1
+        done.add(n); time.sleep(0.4)
     if not D: raise RuntimeError('lotto: no data')
     ks = sorted(D); draws = [D[k] for k in ks]
     freq = [0] * 45; bfreq = [0] * 45
     for d in draws:
         for v in d[2]: freq[v - 1] += 1
         bfreq[d[3] - 1] += 1
-    write('rank/lotto.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'latest': ks[-1], 'freq': freq, 'bfreq': bfreq, 'freqFrom': ks[0], 'drawsFrom': ks[0], 'draws': draws})
-    log('lotto ok', ks[0], ks[-1], len(ks))
+    write('rank/lotto.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'latest': ks[-1], 'freq': freq, 'bfreq': bfreq, 'freqFrom': ks[0], 'drawsFrom': ks[0], 'draws': draws,
+                              'detailMissing': sum(1 for d in draws if d[6] is None)})
+    log('lotto ok', ks[0], ks[-1], len(ks), 'fetched', got, 'missing detail', sum(1 for d in draws if d[6] is None))
 
 # ── 로또 1등 당첨 판매점 (회차별, 262회부터 공개) → rank/lotto-shops.json(화면용) + rank/lotto-shopagg.json(누적) ──
 def lotto_shops():
@@ -383,13 +402,15 @@ def lotto_shops():
     except Exception: A = {}
     done = set(A.get('done', [])); S = A.get('S', {}); R = {int(k): v for k, v in A.get('R', {}).items()}
     todo = [n for n in range(latest, 261, -1) if n not in done][:350]
+    t0 = time.time()
     for n in todo:
+        if time.time() - t0 > 200: break
         try:
             req = urllib.request.Request(U % n, headers=H)
             with urllib.request.urlopen(req, timeout=30) as r:
                 L = (json.loads(r.read().decode('utf-8', 'replace')).get('data') or {}).get('list') or []
         except Exception as e:
-            log('lotto shops', n, repr(e)[:120]); break
+            log('lotto shops', n, repr(e)[:120]); time.sleep(3); continue
         row = []
         for x in L:
             i = str(x.get('ltShpId') or x.get('shpNm'))
@@ -410,10 +431,33 @@ def lotto_shops():
                                     'recent': rec, 'top': [[e[0], e[1], e[2], e[3], e[4], e[5], sorted(e[6])[-5:]] for e in top], 'region': reg})
     log('lotto shops ok', len(done), len(S))
 
+# ── 환율 (키 없는 공개 자료: open.er-api.com 최신, frankfurter.app(유럽중앙은행 기준) 1년 일별) → fx.json ──
+FXC = ['USD', 'JPY', 'EUR', 'CNY', 'GBP', 'HKD', 'TWD', 'VND', 'THB', 'PHP', 'SGD', 'AUD', 'CAD', 'NZD', 'CHF', 'MYR', 'IDR', 'INR', 'MNT', 'KZT',
+       'AED', 'SAR', 'TRY', 'MXN', 'BRL', 'RUB', 'SEK', 'NOK', 'DKK', 'CZK', 'HUF', 'PLN', 'ZAR', 'EGP', 'LAK', 'KHR', 'MOP']
+def fx():
+    j = json.loads(get('https://open.er-api.com/v6/latest/USD', tries=2))
+    r = j.get('rates') or {}
+    krw = float(r['KRW'])
+    cur = {c: round(krw / float(r[c]), 6) for c in FXC if r.get(c)}
+    out = {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'src_time': j.get('time_last_update_utc', ''), 'krw': cur}
+    try:
+        start = (NOW - timedelta(days=370)).strftime('%Y-%m-%d')
+        h = json.loads(get('https://api.frankfurter.app/%s..?from=USD&to=KRW,JPY,EUR,CNY,GBP,HKD,AUD,CAD,CHF,SGD,THB,PHP,IDR,INR,MYR,NZD,TRY,MXN,BRL,SEK,NOK,DKK,CZK,HUF,PLN,ZAR' % start, tries=2))
+        days = sorted(h.get('rates', {}))
+        ser = {}
+        for c in ['USD', 'JPY', 'EUR', 'CNY', 'GBP', 'HKD', 'AUD', 'CAD', 'CHF', 'SGD', 'THB', 'PHP']:
+            ser[c] = [round(h['rates'][d]['KRW'] / (1.0 if c == 'USD' else h['rates'][d][c]), 3) if c == 'USD' or h['rates'][d].get(c) else None for d in days]
+        out['hist'] = {'d': days, 's': ser}
+    except Exception as e:
+        log('fx hist', repr(e)[:160])
+        try: out['hist'] = json.loads(get(LIVE + 'fx.json', tries=1)).get('hist')
+        except Exception: pass
+    write('fx.json', out); log('fx ok', len(cur), len((out.get('hist') or {}).get('d', [])))
+
 JOBS = [  # (이름, 함수, 필요한 키, 몇 시간마다, 나눠 저장?)
     ('pharmacy', pharmacy, DK, 24, True), ('er', er, DK, 1, True), ('ev', ev, DK, 3, True), ('parking', parking, DK, 24 * 7, True),
     ('toilet', toilet, DK, 24 * 7, True), ('air.json', air, DK, 1, False), ('air24.json', air24, DK, 1, False), ('airfc.json', airfc, DK, 3, False), ('festival', festival, DK, 24, True), ('camping', camping, DK, 24 * 7, True),
-    ('fuel', fuel, OK, 6, True), ('rest.json', rest, EK, 6, False), ('rank/lotto.json', lotto, 'dh', 1, False), ('rank/lotto-shopagg.json', lambda: keep_live('rank/lotto-shopagg.json', False), 'dh', 1, False), ('rank/lotto-shops.json', lotto_shops, 'dh', 1, False)]
+    ('fuel', fuel, OK, 6, True), ('rest.json', rest, EK, 6, False), ('fx.json', fx, 'fx', 1, False), ('rank/lotto.json', lotto, 'dh', 1, False), ('rank/lotto-shopagg.json', lambda: keep_live('rank/lotto-shopagg.json', False), 'dh', 1, False), ('rank/lotto-shops.json', lotto_shops, 'dh', 1, False)]
 
 # ── 아파트 실거래가 (서울·경기·인천 전 시군구, 최근 12개월 매매 + 가능하면 전월세) ──
 # 법정동코드 5자리(LAWD_CD). 구가 있는 시는 구 단위. 2026-02 화성 4개 구, 2026-07 인천 개편(제물포·영종·서해·검단) 반영.
