@@ -1,0 +1,20 @@
+{
+ "$schema": "https://schema.tauri.app/config/2",
+ "productName": "Honglife MiniCalc",
+ "version": "1.0.0",
+ "identifier": "kr.co.honglife.minicalc",
+ "build": {"frontendDist": "../dist"},
+ "app": {
+  "withGlobalTauri": true,
+  "windows": [{"label":"main","title":"홍라이프 미니계산기","width":372,"height":640,"minWidth":300,"minHeight":480,"resizable":true,"center":true}],
+  "security": {"csp": null}
+ },
+ "bundle": {
+  "active": true,
+  "targets": ["nsis"],
+  "publisher": "honglife.co.kr",
+  "shortDescription": "항상 위에 뜨는 미니 계산기",
+  "icon": ["icons/32x32.png","icons/128x128.png","icons/128x128@2x.png","icons/icon.ico"],
+  "windows": {"nsis": {"installMode": "currentUser", "languages": ["Korean"], "displayLanguageSelector": false}}
+ }
+}

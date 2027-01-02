@@ -1,0 +1,45 @@
+name: minicalc-app
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['build/minicalc-app/**', 'build/newpages/data/minicalc.*']
+permissions:
+  contents: write
+concurrency: {group: minicalc-app, cancel-in-progress: true}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build/minicalc-app
+            build/newpages/data
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with: {workspaces: build/minicalc-app/src-tauri}
+      - name: 앱 만들기
+        working-directory: build/minicalc-app
+        shell: bash
+        run: |
+          python make_dist.py
+          npm install --no-audit --no-fund
+          npx tauri icon app-icon.png
+          npx tauri build
+          ls -la src-tauri/target/release/bundle/nsis
+      - name: 내려받기에 올리기
+        shell: bash
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          B=build/minicalc-app/src-tauri/target/release
+          cp "$(ls $B/bundle/nsis/*.exe | head -1)" honglife-minicalc-setup.exe
+          cp "$B/honglife-minicalc.exe" honglife-minicalc-portable.exe
+          ls -la *.exe
+          gh release view minicalc -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create minicalc -R "$GITHUB_REPOSITORY" --title "홍라이프 미니계산기 (Windows)" --notes "항상 위에 뜨는 미니 계산기 — honglife.co.kr/life/calculator.html" --latest=false
+          gh release upload minicalc honglife-minicalc-setup.exe honglife-minicalc-portable.exe -R "$GITHUB_REPOSITORY" --clobber

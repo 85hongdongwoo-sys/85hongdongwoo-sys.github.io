@@ -1,0 +1,44 @@
+<div class="mc" id="mc">
+<style>
+.mc{--bg:#E9ECFA;--pn:#fff;--ink:#11142B;--sub:#4E5478;--ln:#CDD2EE;--k:#fff;--kf:#DDE1F8;--op:#D9DCFF;--opi:#2F33A6;--eq:#5157D6;--eqi:#fff;
+ max-width:360px;margin:0 auto;background:var(--bg);border-radius:20px;padding:10px;font-family:inherit;color:var(--ink);user-select:none;box-sizing:border-box}
+.mc.dark{--bg:#14172A;--pn:#0D0F1E;--ink:#FFFFFF;--sub:#B4B9DC;--ln:#3A4068;--k:#262B4A;--kf:#323862;--op:#3A4190;--opi:#E3E5FF;--eq:#6C72EE;--eqi:#fff}
+.mc *{box-sizing:border-box}
+.mc-bar{display:flex;gap:4px;align-items:center;margin-bottom:6px}
+.mc-bar button{border:0;background:transparent;color:var(--ink);font-weight:500;font:inherit;font-size:12.5px;padding:5px 8px;border-radius:8px;cursor:pointer}
+.mc-bar button.on{background:var(--op);color:var(--opi)}
+.mc-bar .sp{flex:1}
+.mc-dp{background:var(--pn);border:1.5px solid var(--ln);box-shadow:inset 0 1px 3px rgba(20,24,60,.06);border-radius:14px;padding:8px 12px 10px;text-align:right;min-height:92px;cursor:pointer}
+.mc-ex{font-size:13px;color:var(--sub);min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-v{font-size:34px;font-weight:600;letter-spacing:-.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-ko{font-size:12.5px;font-weight:500;color:var(--opi);min-height:16px}
+.mc-tape{background:var(--pn);border:1px solid var(--ln);border-radius:12px;margin-top:6px;max-height:120px;overflow:auto;font-size:12.5px;display:none}
+.mc-tape.on{display:block}
+.mc-tape div{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border-top:1px dashed var(--ln);cursor:pointer}
+.mc-tape div:first-child{border-top:0}
+.mc-tape span{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-tape b{font-weight:500}
+.mc-k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.mc-k button{border:0;border-radius:12px;background:var(--k);color:var(--ink);font:inherit;font-size:20px;font-weight:500;height:50px;cursor:pointer;border:1px solid var(--ln);box-shadow:0 2px 0 var(--ln)}
+.mc-k button:active{transform:translateY(1px)}
+.mc-k .f{background:var(--kf);font-size:15px}
+.mc-k .o{background:var(--op);color:var(--opi);font-size:21px}
+.mc-k .e{background:var(--eq);color:var(--eqi);border-color:var(--eq);font-size:22px}
+.mc-k .s{font-size:13px}
+.mc-x{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.mc-x button{border:1px solid var(--ln);border-radius:10px;background:var(--pn);color:var(--ink);font-weight:500;font:inherit;font-size:12.5px;height:32px;cursor:pointer}
+.mc-tip{font-size:11.5px;color:var(--sub);text-align:center;margin-top:6px}
+</style>
+<div class="mc-bar"><button type="button" id="mcPin" title="다른 창 위에 항상 띄우기 (PC 앱에서)">📌 항상 위</button><button type="button" id="mcT">기록</button><span class="sp"></span><button type="button" id="mcD">🌙</button></div>
+<div class="mc-dp" id="mcDp" title="누르면 결과를 복사해요"><div class="mc-ex" id="mcEx"></div><div class="mc-v" id="mcV">0</div><div class="mc-ko" id="mcKo"></div></div>
+<div class="mc-tape" id="mcTape"></div>
+<div class="mc-k" id="mcK">
+ <button type="button" class="f" data-k="C">C</button><button type="button" class="f" data-k="B">⌫</button><button type="button" class="f" data-k="%">%</button><button type="button" class="o" data-k="/">÷</button>
+ <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="o" data-k="*">×</button>
+ <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="o" data-k="-">−</button>
+ <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="o" data-k="+">+</button>
+ <button type="button" class="f" data-k="00">00</button><button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="e" data-k="=">=</button>
+</div>
+<div class="mc-x" id="mcX"><button type="button" data-x="vat">+부가세</button><button type="button" data-x="novat">−부가세</button><button type="button" data-x="neg">±</button><button type="button" data-x="sq">x²</button></div>
+<div class="mc-tip" id="mcTip">키보드로 바로 입력돼요 · Enter 계산 · Esc 지우기</div>
+</div>
