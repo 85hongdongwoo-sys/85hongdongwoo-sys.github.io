@@ -169,6 +169,8 @@ for rel, t in FINAL.items():
 
 
 def norm(h):
+    if not h:
+        return ''
     return h[len(B):] if h.startswith(B + '/') else h
 
 
@@ -206,7 +208,7 @@ for rel in files:
 
     def card(m):
         global n_drop
-        h = m.group(1) or m.group(2)
+        h = m.group(1) or m.group(2) or ''
         if dup(h):
             n_drop += 1
             return ''
