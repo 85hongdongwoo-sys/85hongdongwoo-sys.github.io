@@ -11,6 +11,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from boost import boost
 
 SUBS = [
+    ("}).filter(Boolean).slice(0,40);", "}).filter(Boolean).slice(0,100);"),
+    ("c.font='700 '+(items.length>12?14:20)+'px", "c.font='700 '+(items.length>40?10:items.length>24?12:items.length>12?14:20)+'px"),
+    ("c.fillStyle=COL[i%COL.length];", "var CC=RL.col||COL;c.fillStyle=CC[i%CC.length];"),
     ("(function(){var $=HL.$;var cv=$('#cv')", "(function(){var $=HL.$;window.RL=window.RL||{};var cv=$('#cv')"),
     ("$('#it').addEventListener('input',function(){if(!spinning){parse();draw()}});parse();draw();",
      "$('#it').addEventListener('input',function(){if(!spinning){parse();draw()}});parse();draw();RL.redraw=function(){if(!spinning){parse();draw()}};RL.busy=function(){return spinning};"),
@@ -49,17 +52,19 @@ HTML = r'''
 <div class="rx-h">바로 쓰는 목록</div>
 <div class="rx-chips" id="rxPre"></div>
 <div class="rx-h">숫자·정리</div>
-<div class="rx-row"><input type="number" id="rxN1" value="1" aria-label="시작 숫자"> ~ <input type="number" id="rxN2" value="10" aria-label="끝 숫자"><button class="btn ghost sm" type="button" id="rxNum">숫자로 채우기</button><button class="btn ghost sm" type="button" id="rxShuf">순서 섞기</button><button class="btn ghost sm" type="button" id="rxDedup">같은 항목 빼기</button></div>
+<div class="rx-row"><input type="number" id="rxN1" value="1" aria-label="시작 숫자"> ~ <input type="number" id="rxN2" value="10" aria-label="끝 숫자"><button class="btn ghost sm" type="button" id="rxNum">숫자로 채우기</button><button class="btn ghost sm" type="button" id="rxShuf">순서 섞기</button><button class="btn ghost sm" type="button" id="rxDedup">같은 항목 빼기</button><button class="btn ghost sm" type="button" id="rxSort">가나다 정렬</button></div>
 <div class="rx-h">돌리기 설정</div>
 <div class="rx-row"><select id="rxDur" aria-label="돌리는 시간"><option value="2500">빠르게 (2.5초)</option><option value="4200" selected>보통 (4초)</option><option value="7000">길게 (7초)</option><option value="11000">아주 길게 (11초, 긴장감)</option></select>
 <label class="chk"><input type="checkbox" id="rxSnd" checked>똑딱 소리</label><label class="chk"><input type="checkbox" id="rxFx" checked>당첨 축하</label>
 <button class="btn ghost sm" type="button" id="rxFull">전체 화면</button></div>
+<div class="rx-row" style="margin-top:8px"><select id="rxTheme" aria-label="색 테마"><option value="0">기본 색</option><option value="1">파스텔</option><option value="2">블루·바이올렛</option><option value="3">비비드</option><option value="4">흑백 (인쇄용)</option></select><span class="note">돌림판을 손가락(마우스)으로 잡아 휙 돌려도 돌아가요</span></div>
 <p class="note">키보드 스페이스바로도 돌릴 수 있어요(글자 칸 밖에서).</p>
 <div class="rx-h">항목별 확률 <span class="note" style="font-weight:400">— 비중(*숫자)에 따라 칸 넓이가 정해져요</span></div>
 <table class="rx-tbl" id="rxProb"></table>
 <div class="rx-h">돌린 결과 통계 <span class="note" style="font-weight:400" id="rxCnt"></span></div>
 <table class="rx-tbl" id="rxStat"><tr><td>아직 돌리지 않았어요</td></tr></table>
-<div class="btns" style="margin-top:6px"><button class="btn ghost sm" type="button" id="rxStatReset">통계 지우기</button></div>
+<div class="btns" style="margin-top:6px"><button class="btn ghost sm" type="button" id="rxStatReset">통계 지우기</button><button class="btn ghost sm" type="button" id="rxCsv">결과 내보내기 (CSV)</button><button class="btn ghost sm" type="button" id="rxSim">1만 번 돌려 보기 (공정성 확인)</button></div>
+<table class="rx-tbl" id="rxSimT" hidden></table>
 <div class="rx-h">목록 저장·공유</div>
 <div class="rx-row"><input id="rxName" placeholder="목록 이름 (예: 우리 반 발표 순서)" style="flex:1;min-width:160px"><button class="btn ghost sm" type="button" id="rxSave">저장</button><button class="btn sm" type="button" id="rxShare">공유 링크 복사</button></div>
 <div class="rx-saved" id="rxSaved" style="margin-top:8px"></div>
@@ -73,7 +78,7 @@ var PRE={'점심 메뉴':'김치찌개\n돈가스\n짜장면\n초밥\n쌀국수\
 $('#rxPre').innerHTML=Object.keys(PRE).map(function(k){return'<button type="button" data-k="'+k+'">'+k+'</button>'}).join('');
 function set(v){it.value=v;RL.redraw();prob();HL.store.set('rl:it',v)}
 $('#rxPre').onclick=function(e){var b=e.target.closest('button');if(b&&!RL.busy())set(PRE[b.dataset.k])};
-$('#rxNum').onclick=function(){var a=parseInt($('#rxN1').value,10),b=parseInt($('#rxN2').value,10);if(isNaN(a)||isNaN(b))return;if(a>b){var t=a;a=b;b=t}if(b-a>39){HL.toast('돌림판에는 40칸까지 넣을 수 있어요');b=a+39}var L=[];for(var i=a;i<=b;i++)L.push(i);set(L.join('\n'))};
+$('#rxNum').onclick=function(){var a=parseInt($('#rxN1').value,10),b=parseInt($('#rxN2').value,10);if(isNaN(a)||isNaN(b))return;if(a>b){var t=a;a=b;b=t}if(b-a>99){HL.toast('돌림판에는 100칸까지 넣을 수 있어요');b=a+99}var L=[];for(var i=a;i<=b;i++)L.push(i);set(L.join('\n'))};
 function lines(){return it.value.split('\n').map(function(l){return l.trim()}).filter(Boolean)}
 $('#rxShuf').onclick=function(){var L=lines();for(var i=L.length-1;i>0;i--){var u=new Uint32Array(1);crypto.getRandomValues(u);var j=u[0]%(i+1),t=L[i];L[i]=L[j];L[j]=t}set(L.join('\n'))};
 $('#rxDedup').onclick=function(){var s={},L=lines().filter(function(l){var k=l.replace(/\s*\*\s*[\d.]+$/,'');if(s[k])return false;s[k]=1;return true});set(L.join('\n'))};
@@ -114,6 +119,19 @@ function b64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').
 function unb64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
 $('#rxShare').onclick=function(){var u=location.origin+location.pathname+'#l='+b64(lines().join('\n'));HL.copy(u,'공유 링크를 복사했어요. 받은 사람도 같은 돌림판이 열려요')};
 try{var h=location.hash.match(/#l=([\w-]+)/);if(h){var v=unb64(h[1]);if(v.trim())set(v.slice(0,3000))}else{var sv=HL.store.get('rl:it',null);if(sv&&sv.trim())set(sv)}}catch(e){}
+/* 정렬·테마·드래그·내보내기·시뮬레이션 */
+$('#rxSort').onclick=function(){var L=lines().sort(function(a,b){return a.localeCompare(b,'ko',{numeric:true})});set(L.join('\n'))};
+var TH=[null,['#F8B4C4','#A7D8F5','#FFE29A','#B9E4C9','#D7C4F2','#FFD0A8','#A8E6E0','#F5C2E7'],['#4C5FD5','#7B61D9','#3E8ED0','#9C7BE0','#2F6FB8','#6C7CE8','#8A5CC7','#5A9BE6'],['#FF4D6D','#FFB703','#06D6A0','#118AB2','#8338EC','#FB5607','#3A86FF','#FF006E'],['#FFFFFF','#DDDDDD','#BBBBBB','#EEEEEE']];
+function theme(){var v=+$('#rxTheme').value;RL.col=TH[v];O.th=v;HL.store.set('rl:opt',{dur:$('#rxDur').value,snd:$('#rxSnd').checked,fx:$('#rxFx').checked,th:v});RL.redraw()}
+if(O.th)$('#rxTheme').value=O.th;$('#rxTheme').onchange=theme;if(O.th)theme();
+(function(){var cv=$('#cv'),st=null;cv.style.touchAction='none';cv.style.cursor='grab';
+ cv.addEventListener('pointerdown',function(e){if(RL.busy())return;st={x:e.clientX,y:e.clientY,t:performance.now()}});
+ cv.addEventListener('pointerup',function(e){if(!st)return;var d=Math.hypot(e.clientX-st.x,e.clientY-st.y),t=performance.now()-st.t;st=null;if(d>30&&t<900)$('#spin').click()});
+ cv.addEventListener('pointercancel',function(){st=null})})();
+$('#rxCsv').onclick=function(){var K=Object.keys(ST);if(!K.length){HL.toast('아직 결과가 없어요');return}var rows=[['항목','나온 횟수','비율(%)']].concat(K.map(function(k){return[k,ST[k],(ST[k]/N*100).toFixed(1)]}));var csv='\ufeff'+rows.map(function(r){return r.map(function(x){x=String(x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(',')}).join('\r\n');HL.download(new Blob([csv],{type:'text/csv'}),'돌림판결과_'+HL.stamp()+'.csv')};
+$('#rxSim').onclick=function(){var L=lines().map(function(l){var m=l.match(/^(.*?)\s*\*\s*(\d+(?:\.\d+)?)$/);return m?[m[1],Math.max(0.05,+m[2])]:[l,1]}).slice(0,100),t=L.reduce(function(a,b){return a+b[1]},0);if(L.length<2)return;var C=L.map(function(){return 0}),n=10000,u=new Uint32Array(n);crypto.getRandomValues(u);
+ for(var k=0;k<n;k++){var r=u[k]/4294967296*t;for(var i=0;i<L.length;i++){r-=L[i][1];if(r<0){C[i]++;break}}}
+ var T=$('#rxSimT');T.hidden=false;T.innerHTML='<tr><td><b>1만 번 가상으로 돌린 결과</b></td><td>나온 횟수</td><td>기대 확률</td></tr>'+L.map(function(x,i){return'<tr><td>'+HL.esc(x[0])+'<div class="rx-bar"><i style="width:'+(C[i]/n*100).toFixed(1)+'%"></i></div></td><td>'+C[i].toLocaleString()+'번 ('+(C[i]/n*100).toFixed(1)+'%)</td><td>'+(x[1]/t*100).toFixed(1)+'%</td></tr>'}).join('')};
 prob();stat();saved();
 })();
 </script>'''
@@ -134,16 +152,21 @@ BODY = [
  '<li><b>발표·청소 순서</b> — 학생 이름이나 모둠을 넣고 ‘당첨 항목은 빼고’를 켜면 순서가 한 명씩 정해져요.</li>'
  '<li><b>벌칙·게임</b> — 모임에서 벌칙 돌림판, 가위바위보 대신 돌림판으로 정하기.</li>'
  '<li><b>이벤트 돌림판</b> — 매장·행사 경품 추첨. 비중으로 1등·2등·꽝 확률을 맞추고 ‘전체 화면’으로 띄우면 큰 모니터나 빔프로젝터에서 보기 좋아요. 종이 돌림판이나 대형 돌림판을 대여하기 전에 화면으로 먼저 써 보세요.</li>'
- '<li><b>숫자 추첨</b> — 1~40 숫자로 채워 번호 뽑기. 40개가 넘는 숫자는 랜덤 뽑기 도구가 더 편해요.</li></ul>'),
+ '<li><b>숫자 추첨</b> — 1~100 숫자로 채워 번호 뽑기. 그보다 많으면 랜덤 뽑기 도구가 더 편해요.</li></ul>'),
 ('전체 화면·소리 — 행사에서 돌림판 띄우기',
  '<p>‘전체 화면’을 누르면 돌림판과 결과만 크게 나와서 교실 TV, 회의실 모니터, 행사장 스크린에 그대로 띄울 수 있어요. 휴대폰을 가로로 눕혀도 잘 보여요. 돌아가는 동안 칸을 지날 때마다 ‘똑딱’ 소리가 나고, 멈추면 축하 효과와 함께 결과가 가운데 크게 떠요. 조용한 곳에서는 ‘똑딱 소리’와 ‘당첨 축하’를 끄면 돼요.</p>'
  '<p>‘아주 길게(11초)’를 고르면 천천히 멈추면서 긴장감이 커져서 경품 추첨처럼 분위기를 띄울 때 좋아요. 스페이스바로 돌릴 수 있어서 진행자가 노트북 앞에 서서 버튼을 찾을 필요가 없어요.</p>'
  '<p>빔프로젝터로 띄울 때는 브라우저 확대(Ctrl + 마우스 휠)로 돌림판을 더 키울 수 있어요. 행사 전에 항목과 비중을 미리 넣어 ‘저장’해 두고, 현장에서는 목록 버튼만 눌러 바로 시작하면 진행이 매끄러워요. 인터넷이 약한 곳이라면 행사 전에 페이지를 한 번 열어 두세요. 한 번 열린 뒤에는 돌리는 데 인터넷이 필요 없어요.</p>'),
+('1만 번 돌려 보기 — 정말 공정한지 직접 확인',
+ '<p>‘1만 번 돌려 보기’를 누르면 지금 항목과 비중으로 돌림판을 가상으로 1만 번 돌린 결과를 바로 보여 줘요. 비중이 같은 항목은 거의 같은 횟수(예: 5칸이면 각 20% 안팎)가 나오고, 비중을 준 항목은 그 비율대로 나오는 것을 눈으로 확인할 수 있어요. 이벤트 전에 참가자들에게 “조작 없는 돌림판”임을 보여 줄 때 쓰면 좋아요. 실제 돌릴 때와 같은 암호학적 난수를 써서 계산해요.</p>'
+ '<p>행사나 수업에서 여러 번 돌린 실제 결과는 ‘결과 내보내기(CSV)’로 엑셀 파일로 받아 기록으로 남길 수 있어요. 항목별 나온 횟수와 비율이 함께 저장돼요.</p>'),
+('돌림판 꾸미기 — 색 테마와 손으로 돌리기',
+ '<p>색 테마는 기본 색, 파스텔, 블루·바이올렛, 비비드, 흑백(인쇄용) 중에서 고를 수 있어요. 흑백은 돌림판 이미지를 저장해 종이로 뽑아 쓸 때 잉크를 아낄 수 있어요. 휴대폰에서는 돌림판을 손가락으로 잡고 휙 밀면 실제 원판처럼 돌아가고, PC에서는 마우스로 끌어 놓아도 돼요. 항목이 많아지면 글씨 크기가 자동으로 작아져서 100칸까지 넣을 수 있어요.</p>'),
 ('목록 저장과 공유 링크',
  '<p>자주 쓰는 목록은 이름을 붙여 ‘저장’해 두세요. 반 학생 명단, 회사 점심 후보, 모임 벌칙 같은 목록을 20개까지 저장해 두고 버튼 한 번으로 다시 불러와요. 저장은 이 기기 브라우저에만 돼요.</p>'
  '<p>‘공유 링크 복사’를 누르면 지금 항목이 담긴 주소가 복사돼요. 카카오톡 단톡방에 붙여 넣으면 받은 사람이 같은 돌림판을 열어 직접 돌려 볼 수 있어요. 항목은 주소 안(# 뒤)에만 들어 있어서 서버에 저장되지 않아요.</p>'),
 ('돌려돌려 돌림판, 다른 돌림판과 무엇이 다른가요',
- '<p>온라인 돌림판은 여러 가지가 있지만 광고가 화면을 가리거나, 항목 수가 적거나, 확률을 조정할 수 없는 경우가 많아요. 이 돌림판은 회원가입 없이 40칸까지, 비중으로 확률 조정, 확률 표와 결과 통계, 당첨 제외, 전체 화면, 소리, 저장·공유, 돌림판 이미지 저장(PNG)을 한 페이지에서 모두 할 수 있어요. 돌림판 그림을 PNG로 저장하면 단톡방 공지나 SNS에 올리기도 편해요.</p>'),
+ '<p>온라인 돌림판은 여러 가지가 있지만 광고가 화면을 가리거나, 항목 수가 적거나, 확률을 조정할 수 없는 경우가 많아요. 이 돌림판은 회원가입 없이 100칸까지, 비중으로 확률 조정, 확률 표와 결과 통계, 당첨 제외, 전체 화면, 소리, 저장·공유, 돌림판 이미지 저장(PNG)을 한 페이지에서 모두 할 수 있어요. 돌림판 그림을 PNG로 저장하면 단톡방 공지나 SNS에 올리기도 편해요.</p>'),
 ('공정하게 추첨하는 진행 팁',
  '<p>여러 사람 앞에서 돌림판으로 추첨할 때는 “미리 짠 것 아니냐”는 말이 나오지 않게 진행하는 것이 중요해요. 몇 가지만 지키면 훨씬 깔끔해요.</p>'
  '<ol><li><b>항목을 먼저 보여 주기</b> — 돌리기 전에 항목과 ‘항목별 확률’ 표를 화면에 띄워 모두가 확인하게 해요. 비중을 쓴 경우 왜 그렇게 정했는지 한마디 설명해요.</li>'
@@ -161,11 +184,11 @@ BODY = [
 ]
 
 FAQ = [
-('돌림판에 몇 칸까지 넣을 수 있어요?', '40칸까지 넣을 수 있어요. 칸이 12개를 넘으면 글씨가 작아지니 항목 이름은 짧게 쓰는 게 보기 좋아요.'),
+('돌림판에 몇 칸까지 넣을 수 있어요?', '100칸까지 넣을 수 있어요. 칸이 많아질수록 글씨가 작아지니 항목 이름은 짧게 쓰는 게 보기 좋아요.'),
 ('특정 항목이 더 잘 나오게 할 수 있나요?', '항목 뒤에 *숫자를 붙이면 칸이 넓어져 그만큼 잘 나와요. 예: 치킨*2는 다른 항목보다 두 배 잘 나와요. 확률은 ‘항목별 확률’ 표에서 확인해요.'),
 ('결과가 조작되지 않았다는 걸 어떻게 믿어요?', '결과는 칸 넓이에 비례하는 암호학적 난수로 정해지고, 항목과 비중이 화면과 확률 표에 그대로 보여요. 통계로 여러 번 돌려 고르게 나오는지 직접 확인할 수도 있어요.'),
 ('한 번 나온 항목을 빼고 돌릴 수 있나요?', '‘당첨 항목은 빼고 다음 판’을 켜면 뽑힌 항목이 목록에서 자동으로 지워져요. 발표 순서나 상품 추첨에 써요.'),
-('숫자 룰렛은 어떻게 만들어요?', '‘숫자·정리’에서 시작과 끝 숫자를 넣고 ‘숫자로 채우기’를 누르면 돼요. 한 번에 40개까지 만들어요.'),
+('숫자 룰렛은 어떻게 만들어요?', '‘숫자·정리’에서 시작과 끝 숫자를 넣고 ‘숫자로 채우기’를 누르면 돼요. 한 번에 100개까지 만들어요.'),
 ('돌림판을 친구에게 보낼 수 있나요?', '‘공유 링크 복사’를 눌러 카톡 등에 붙여 넣으면 받은 사람도 같은 항목의 돌림판이 열려요.'),
 ('소리가 안 나요', '‘똑딱 소리’가 켜져 있는지 확인하고, 휴대폰이 무음 모드면 소리가 안 날 수 있어요. 아이폰은 옆면 무음 스위치를 확인해 주세요.'),
 ('전체 화면이 안 돼요', '일부 휴대폰 브라우저(특히 아이폰 사파리)는 페이지 일부를 전체 화면으로 띄우는 기능을 막아요. 그럴 땐 휴대폰을 가로로 눕히고 화면을 확대해 쓰세요.'),
