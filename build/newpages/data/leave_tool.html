@@ -1,0 +1,45 @@
+<section class="card tool lv" id="tool">
+<style>
+.lv-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lv-g .f{margin:0}
+.lv-seg{display:inline-flex;border:1px solid #d7dbf0;border-radius:10px;overflow:hidden;margin:4px 0 0}
+.lv-seg button{border:0;background:#fff;padding:7px 12px;font-size:14px;color:#4a4f7a;cursor:pointer}
+.lv-seg button.on{background:#eceeff;color:#3b3fa8;font-weight:600}
+.lv-big{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.lv-big div{background:#f4f5ff;border-radius:12px;padding:10px 12px}
+.lv-big div.k{background:#2b2f55;color:#fff}
+.lv-big small{display:block;font-size:12.5px;opacity:.8}
+.lv-big b{display:block;font-size:22px;font-weight:600;margin-top:2px}
+.lv-big em{font-style:normal;font-size:12.5px;opacity:.85}
+.lv-h{font-size:15px;font-weight:600;margin:18px 0 8px;color:#2b2f55}
+.lv-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lv-cmp>div{border:1px solid #e3e6f3;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7}
+.lv-cmp>div.win{border-color:#8b93e8;background:#f7f8ff}
+.lv-cmp b{font-weight:600}
+.lv-t{width:100%;border-collapse:collapse;font-size:14px}
+.lv-t th,.lv-t td{border-bottom:1px solid #eef0f6;padding:6px;text-align:left}
+.lv-t td.n{text-align:right;white-space:nowrap}
+.lv-t tr.now td{background:#f4f5ff;font-weight:600}
+.lv-note{background:#fff8ec;border:1px solid #f1dcb3;border-radius:10px;padding:9px 12px;font-size:13.5px;color:#6b4a10;margin-top:10px}
+@media(max-width:620px){.lv-g{grid-template-columns:1fr 1fr}.lv-big{grid-template-columns:1fr 1fr}.lv-cmp{grid-template-columns:1fr}}
+</style>
+<div class="lv-g">
+ <div class="f"><label for="lvIn">입사일</label><input id="lvIn" type="date" value="2024-03-04"></div>
+ <div class="f"><label for="lvAt">기준일 (오늘 또는 퇴사일)</label><input id="lvAt" type="date"></div>
+ <div class="f"><label>상황</label><div class="lv-seg" id="lvMode"><button type="button" data-m="now" class="on">재직 중</button><button type="button" data-m="out">퇴사 정산</button></div></div>
+ <div class="f"><label>회사 연차 관리 방식</label><div class="lv-seg" id="lvBase"><button type="button" data-b="hire" class="on">입사일 기준</button><button type="button" data-b="fy">회계연도 기준</button></div></div>
+ <div class="f" id="lvFyBox" hidden><label for="lvFy">회계연도 시작 달</label><select id="lvFy"><option value="1">1월 1일</option><option value="3">3월 1일</option><option value="4">4월 1일</option><option value="7">7월 1일</option></select></div>
+ <div class="f"><label for="lvUsed">이번 연차 기간에 쓴 연차 (일)</label><input id="lvUsed" type="number" min="0" step="0.5" value="0" inputmode="decimal"></div>
+ <div class="f"><label for="lvPay">월 통상임금 (원)</label><input id="lvPay" type="text" inputmode="numeric" value="3,000,000"></div>
+ <div class="f"><label for="lvHr">하루 소정 근로시간</label><select id="lvHr"><option value="8">8시간</option><option value="7">7시간</option><option value="6">6시간</option><option value="5">5시간</option><option value="4">4시간</option></select></div>
+ <div class="f"><label for="lvSm">사업장 규모</label><select id="lvSm"><option value="5">상시 5명 이상</option><option value="4">5명 미만</option></select></div>
+</div>
+<div class="lv-big" id="lvBig"></div>
+<div id="lvMsg"></div>
+<div class="lv-h" id="lvCmpH">입사일 기준 vs 회계연도 기준</div>
+<div class="lv-cmp" id="lvCmp"></div>
+<div class="lv-h">연차가 생기는 날 — 연도별 표</div>
+<div class="scroll"><table class="lv-t" id="lvTbl"></table></div>
+<div class="btns"><button class="btn ghost" type="button" id="lvCp">결과 복사</button><button class="btn ghost" type="button" id="lvIcs">다음 연차 발생일 휴대폰 달력에 넣기</button></div>
+<p class="note">근로기준법 제60조(1년 미만 매월 1일·최대 11일, 1년 80% 이상 출근 시 15일, 3년차부터 2년마다 1일 가산·최대 25일)에 따라 계산한 참고값이에요. 출근율 80% 미만인 해, 육아휴직·산재 기간, 회사 취업규칙의 소수점 처리에 따라 달라질 수 있어요.</p>
+</section>
