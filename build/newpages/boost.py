@@ -59,11 +59,12 @@ def boost(rel, tool_add=None, body=None, faq=None, h2=None, src_html=None):
         s = s[:k] + '<!--hl-boost-js-->' + tool_add[1] + '<!--/hl-boost-js-->' + s[k:]
     # 2) 설명 카드 (FAQ 앞)
     if body:
+        body = [(t, b.replace('<table class="tbl">', '<div class="bx-tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="tbl" style="min-width:0;font-size:14px">').replace('</table>', '</table></div>')) for t, b in body]
         toc = ''.join(f'<a href="#bx-{i+1}">{t}</a>' for i, (t, _) in enumerate(body))
         card = (f'<!--hl-boost-start--><section class="card guide" id="bx"><h2>{h2 or "더 알아보기"}</h2><p class="note">홍라이프 도구 · 2027-01-02 보강</p>'
                 f'<nav class="xp-toc" aria-label="차례">{toc}</nav>' + ''.join(f'<h3 id="bx-{i+1}">{t}</h3>{b}' for i, (t, b) in enumerate(body))
                 + (f'<h3>참고한 자료</h3><ul class="src">{src_html}</ul>' if src_html else '') + '</section><!--hl-boost-end-->')
-        m = re.search(r'<section class="card faq"', s)
+        m = re.search(r'<section class="card faq"', s) or re.search(r'<section class="card"><h2>자주 묻는 질문</h2>', s) or re.search(r'<section class="card rel"', s)
         if m:
             s = s[:m.start()] + card + s[m.start():]
         else:
@@ -72,7 +73,11 @@ def boost(rel, tool_add=None, body=None, faq=None, h2=None, src_html=None):
     if faq:
         items = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
         m = re.search(r'(<section class="card faq"><h2>[^<]*</h2>)', s)
-        if m:
+        m2 = re.search(r'(<section class="card"><h2>자주 묻는 질문</h2><dl class="pe-faq">)', s)
+        if not m and m2:
+            dl = ''.join(f'<dt>{q}</dt><dd>{a}</dd>' for q, a in faq)
+            s = s[:m2.end()] + '<!--hl-boost-faq-->' + dl + '<!--/hl-boost-faq-->' + s[m2.end():]
+        elif m:
             s = s[:m.end()] + '<!--hl-boost-faq-->' + items + '<!--/hl-boost-faq-->' + s[m.end():]
         else:
             s = s.replace('</main>', '<section class="card faq"><h2>자주 묻는 질문</h2><!--hl-boost-faq-->' + items + '<!--/hl-boost-faq--></section></main>', 1)

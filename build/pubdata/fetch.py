@@ -220,6 +220,23 @@ def air():
              x.get('pm25Grade1h') or x.get('pm25Grade'), x.get('o3Value'), x.get('khaiGrade')] for x in it]
     write('air.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'cols': ['sido', 'station', 'time', 'pm10', 'pm25', 'pm10g', 'pm25g', 'o3', 'khai'], 'rows': rows}); log('air ok', len(rows))
 
+# ── 6-2) 미세먼지 예보 (오늘·내일·모레, 시도별 등급 + 예보 개황) ──
+def airfc():
+    out = {}
+    for code in ('PM10', 'PM25'):
+        it = paged('https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth', {'searchDate': NOW.strftime('%Y-%m-%d'), 'returnType': 'json', 'informCode': code}, rows=100, maxpage=1)
+        it = sorted(it, key=lambda x: x.get('dataTime') or '', reverse=True)
+        for x in it:
+            d = (x.get('informData') or '')[:10]
+            if not d or (code, d) in out: continue
+            g = {}
+            for part in (x.get('informGrade') or '').split(','):
+                if ':' in part:
+                    a, b = part.split(':', 1); g[a.strip()] = b.strip()
+            out[(code, d)] = {'code': code, 'date': d, 'issued': x.get('dataTime', ''), 'grade': g, 'overall': x.get('informOverall', ''), 'cause': x.get('informCause', '')}
+    days = sorted({d for _, d in out})
+    write('airfc.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'days': [{'date': d, 'pm10': out.get(('PM10', d)), 'pm25': out.get(('PM25', d))} for d in days]}); log('airfc ok', len(days))
+
 # ── 7) 축제 (한국관광공사) ──
 def festival():
     start = (NOW - timedelta(days=0)).strftime('%Y%m%d')
@@ -295,7 +312,7 @@ def rest():
 
 JOBS = [  # (이름, 함수, 필요한 키, 몇 시간마다, 나눠 저장?)
     ('pharmacy', pharmacy, DK, 24, True), ('er', er, DK, 1, True), ('ev', ev, DK, 3, True), ('parking', parking, DK, 24 * 7, True),
-    ('toilet', toilet, DK, 24 * 7, True), ('air.json', air, DK, 1, False), ('festival', festival, DK, 24, True), ('camping', camping, DK, 24 * 7, True),
+    ('toilet', toilet, DK, 24 * 7, True), ('air.json', air, DK, 1, False), ('airfc.json', airfc, DK, 3, False), ('festival', festival, DK, 24, True), ('camping', camping, DK, 24 * 7, True),
     ('fuel', fuel, OK, 6, True), ('rest.json', rest, EK, 6, False)]
 
 # ── 아파트 실거래가 (서울·경기·인천 전 시군구, 최근 12개월 매매 + 가능하면 전월세) ──
