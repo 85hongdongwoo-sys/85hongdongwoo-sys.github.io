@@ -149,6 +149,7 @@ P = dict(slug='today', url='/saju/today.html', sec=('게임·테스트·운세',
   tool=TOOL,
   rel=('<section class="card rel"><h2>함께 보면 좋은 것</h2><ul>'
        '<li><a href="/saju/ilju/"><b>60일주 풀이</b><span>태어난 날 간지로 보는 성격·연애·직업</span></a></li>'
+       '<li><a href="/saju/tti-today.html"><b>오늘의 띠별 운세</b><span>12띠 년생별·내일 운세·띠 궁합</span></a></li>'
        '<li><a href="/calendar/zodiac.html"><b>띠 계산</b><span>출생 연도 → 띠·간지, 입춘 기준</span></a></li>'
        '<li><a href="/calendar/tti/"><b>띠별 나이표</b><span>띠마다 출생 연도와 나이</span></a></li>'
        '<li><a href="/calendar/lunar.html"><b>음력 ↔ 양력 변환</b><span>음력 생일을 양력으로</span></a></li>'
