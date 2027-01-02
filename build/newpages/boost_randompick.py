@@ -37,7 +37,7 @@ HTML = r'''
 #pxFullBox:fullscreen .px-cards{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 #pxFullBox:fullscreen .px-c span{font-size:22px}
 </style>
-<div class="px-tabs" id="pxTabs"><button type="button" data-m="card" class="on">제비뽑기 카드</button><button type="button" data-m="prize">등수별 경품 추첨</button><button type="button" data-m="seat">랜덤 자리 뽑기</button></div>
+<div class="px-tabs" id="pxTabs"><button type="button" data-m="card" class="on">제비뽑기 카드</button><button type="button" data-m="prize">등수별 경품 추첨</button><button type="button" data-m="seat">랜덤 자리 뽑기</button><button type="button" data-m="ord">순서·짝 정하기</button></div>
 <div id="pxFullBox">
 <div data-pm="card">
 <div class="px-row"><div class="f"><label for="pcN">제비 수</label><input id="pcN" type="number" min="2" max="60" value="12"></div><div class="f"><label for="pcW">당첨 수</label><input id="pcW" type="number" min="0" value="2"></div><div class="f"><label for="pcWt">당첨 글자</label><input id="pcWt" value="당첨"></div><div class="f"><label for="pcLt">꽝 글자</label><input id="pcLt" value="꽝"></div></div>
@@ -50,13 +50,20 @@ HTML = r'''
 2등 커피 쿠폰 3
 3등 음료 5</textarea></div>
 <p class="note">추첨 대상은 위 ‘명단에서 뽑기’ 칸의 명단이에요. 낮은 등수부터 뽑을지, 1등부터 뽑을지 고를 수 있어요.</p>
-<div class="btns"><button class="btn dl" type="button" id="ppGo">경품 추첨</button><label class="chk"><input type="checkbox" id="ppRev" checked>낮은 등수부터 발표 (긴장감)</label><button class="btn ghost" type="button" id="ppCp">결과 복사</button></div>
+<p class="note">응모권이 여러 장인 사람은 명단에 “김민준*3”처럼 적으면 그만큼 당첨 확률이 높아져요(한 사람은 한 번만 당첨).</p>
+<div class="btns"><button class="btn dl" type="button" id="ppGo">경품 추첨</button><label class="chk"><input type="checkbox" id="ppRev" checked>낮은 등수부터 발표 (긴장감)</label><label class="chk"><input type="checkbox" id="ppCd" checked>3·2·1 카운트다운</label><button class="btn ghost" type="button" id="ppCp">결과 복사</button><button class="btn ghost" type="button" id="ppCsv">CSV 저장</button></div>
+<div id="ppCdV" style="font-size:64px;font-weight:600;text-align:center;color:#6f78de;min-height:0"></div>
 <div class="px-prize" id="ppOut"></div></div>
 <div data-pm="seat" hidden>
 <div class="px-row"><div class="f"><label for="psR">줄(가로 줄 수)</label><input id="psR" type="number" min="1" max="15" value="4"></div><div class="f"><label for="psC">칸(한 줄 자리 수)</label><input id="psC" type="number" min="1" max="12" value="6"></div><div class="f"><label for="psX">비울 자리 번호 (쉼표)</label><input id="psX" placeholder="예: 6, 12"></div></div>
 <p class="note">위 ‘명단에서 뽑기’ 칸의 명단을 자리에 무작위로 앉혀요. 앞쪽이 칠판(교탁)이에요.</p>
 <div class="btns"><button class="btn dl" type="button" id="psGo">자리 뽑기</button><button class="btn ghost" type="button" id="psPr">자리표 인쇄</button><button class="btn ghost" type="button" id="psCp">자리표 복사</button></div>
 <div class="px-board">칠판 · 교탁</div><div class="px-seat" id="psOut"></div></div>
+<div data-pm="ord" hidden>
+<div class="px-row"><div class="f"><label for="poM">방식</label><select id="poM"><option value="all">모두 순서 정하기 (1번~끝번)</option><option value="pair">2명씩 짝 짓기</option><option value="vs">대진표 (토너먼트 1라운드)</option></select></div></div>
+<p class="note">위 ‘명단에서 뽑기’ 칸의 명단으로 정해요. 발표 순서, 청소 순번, 탁구·배드민턴 대진표에 써요.</p>
+<div class="btns"><button class="btn dl" type="button" id="poGo">정하기</button><button class="btn ghost" type="button" id="poCp">결과 복사</button></div>
+<div class="px-prize" id="poOut"></div></div>
 </div>
 <label class="chk" style="margin-top:10px"><input type="checkbox" id="pxRm">‘명단에서 뽑기’에서 뽑힌 사람은 명단에서 빼고 다음에 이어 뽑기</label>
 </div>
@@ -66,7 +73,9 @@ JS = r'''<script>
 (function(){var $=HL.$;if(!$('#names'))return;
 function rnd(n){var a=new Uint32Array(1);var lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
-function names(){var L=$('#names').value.split(/[\n,，、\t]+/).map(function(x){return x.trim()}).filter(Boolean);return L.filter(function(x,i){return L.indexOf(x)===i})}
+function names(){var L=$('#names').value.split(/[\n,，、\t]+/).map(function(x){return x.trim().replace(/\s*\*\s*\d+$/,'')}).filter(Boolean);return L.filter(function(x,i){return L.indexOf(x)===i})}
+function wnames(){var M={},O=[];$('#names').value.split(/[\n,，、\t]+/).forEach(function(x){x=x.trim();if(!x)return;var m=x.match(/^(.*?)\s*\*\s*(\d+)$/),n=m?m[1].trim():x,w=m?Math.max(1,+m[2]):1;if(!(n in M)){M[n]=0;O.push(n)}M[n]+=w});return O.map(function(n){return[n,M[n]]})}
+function wdraw(W,k){W=W.slice();var out=[];while(out.length<k&&W.length){var t=W.reduce(function(a,b){return a+b[1]},0),r=rnd(t),i=0;while(r>=W[i][1]){r-=W[i][1];i++}out.push(W[i][0]);W.splice(i,1)}return out}
 function esc(s){return HL.esc(String(s))}
 $('#pxTabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});HL.$$('[data-pm]').forEach(function(p){p.hidden=p.dataset.pm!==b.dataset.m})};
 /* 제비 */
@@ -82,14 +91,19 @@ $('#pcFull').onclick=function(){var el=$('#pxFullBox');if(document.fullscreenEle
 deal();
 /* 등수별 */
 var PTXT='';
-$('#ppGo').onclick=async function(){var T=$('#ppT').value.split('\n').map(function(l){l=l.trim();if(!l)return null;var m=l.match(/^(.*?)\s+(\d+)\s*명?$/);return m?[m[1],+m[2]]:[l,1]}).filter(Boolean);var L=shuffle(names());
+$('#ppGo').onclick=async function(){var T=$('#ppT').value.split('\n').map(function(l){l=l.trim();if(!l)return null;var m=l.match(/^(.*?)\s+(\d+)\s*명?$/);return m?[m[1],+m[2]]:[l,1]}).filter(Boolean);var W=wnames(),L=wdraw(W,W.length);
  var need=T.reduce(function(a,b){return a+b[1]},0);if(!L.length){HL.toast('명단을 넣어 주세요');return}
  var res=[],k=0;T.forEach(function(t){res.push([t[0],L.slice(k,k+t[1])]);k+=t[1]});
- var order=$('#ppRev').checked?res.slice().reverse():res;$('#ppOut').innerHTML='';this.disabled=true;
+ var order=$('#ppRev').checked?res.slice().reverse():res;$('#ppOut').innerHTML='';this.disabled=true;if($('#ppCd').checked){for(var c=3;c>0;c--){$('#ppCdV').textContent=c;await new Promise(function(z){setTimeout(z,700)})}$('#ppCdV').textContent=''}
  for(var i=0;i<order.length;i++){var r=order[i];var d=document.createElement('div');d.innerHTML='<b>'+esc(r[0])+'</b> — '+(r[1].length?esc(r[1].join(', ')):'<span class="note">남은 사람이 없어요</span>');d.style.opacity=0;d.style.transition='opacity .4s';$('#ppOut').appendChild(d);await new Promise(function(z){setTimeout(z,60)});d.style.opacity=1;if(i<order.length-1)await new Promise(function(z){setTimeout(z,900)})}
  this.disabled=false;if(need>L.length)$('#ppOut').insertAdjacentHTML('beforeend','<p class="note">명단('+L.length+'명)보다 경품('+need+'개)이 많아서 일부 등수가 비었어요.</p>');
  PTXT='[등수별 경품 추첨] '+new Date().toLocaleString('ko-KR')+'\n'+res.map(function(r){return r[0]+': '+r[1].join(', ')}).join('\n')};
 $('#ppCp').onclick=function(){if(PTXT)HL.copy(PTXT,'추첨 결과를 복사했어요')};
+$('#ppCsv').onclick=function(){if(!PTXT)return;var rows=[['등수·경품','당첨자','추첨 시각']],at=new Date().toLocaleString('ko-KR');PTXT.split('\n').slice(1).forEach(function(l){var i=l.indexOf(': ');l.slice(i+2).split(', ').filter(Boolean).forEach(function(n){rows.push([l.slice(0,i),n,at])})});HL.download(new Blob(['\ufeff'+rows.map(function(r){return r.map(function(x){return /[",]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(',')}).join('\r\n')],{type:'text/csv'}),'경품추첨_'+HL.stamp()+'.csv')};
+var OTXT='';$('#poGo').onclick=function(){var L=shuffle(names()),m=$('#poM').value,h='',t=[];if(L.length<2){HL.toast('명단을 2명 이상 넣어 주세요');return}
+ if(m==='all'){h=L.map(function(n,i){return'<div><b>'+(i+1)+'번</b> '+esc(n)+'</div>'}).join('');t=L.map(function(n,i){return(i+1)+'. '+n})}
+ else{for(var i=0;i<L.length;i+=2){var a=L[i],b=L[i+1];h+='<div><b>'+(m==='vs'?(i/2+1)+'경기':(i/2+1)+'조')+'</b> '+esc(a)+(b?(m==='vs'?' <span style="color:#c23a3a">vs</span> ':' · ')+esc(b):' <span class="note">(부전승·혼자)</span>')+'</div>';t.push((i/2+1)+(m==='vs'?'경기: ':'조: ')+a+(b?(m==='vs'?' vs ':', ')+b:' (부전승)'))}}
+ $('#poOut').innerHTML=h;OTXT=t.join('\n')};$('#poCp').onclick=function(){if(OTXT)HL.copy(OTXT,'결과를 복사했어요')};
 /* 자리 */
 var SEAT=[];
 function seat(){var R=Math.min(15,Math.max(1,+$('#psR').value||1)),C=Math.min(12,Math.max(1,+$('#psC').value||1)),X={};$('#psX').value.split(/[,\s]+/).forEach(function(v){v=parseInt(v,10);if(v>0)X[v]=1});
@@ -136,6 +150,10 @@ BODY = [
 ('추첨 프로그램, 설치 없이 바로 쓰기',
  '<p>예전에는 경품 추첨이나 랜덤 뽑기를 하려면 추첨 프로그램을 내려받아 설치해야 했어요. 이 페이지는 인터넷 창에서 바로 돌아가서 회사·학교 컴퓨터처럼 설치가 막힌 곳에서도 쓸 수 있고, 휴대폰·태블릿에서도 똑같이 돼요. 명단과 결과는 이 기기 브라우저에서만 처리되고 서버로 보내지지 않아서, 직원 명단·학생 명단 같은 개인정보를 다룰 때도 부담이 적어요.</p>'
  '<p>자주 쓰는 명단은 메모장이나 엑셀에 보관해 두고 필요할 때 붙여 넣으면 돼요. 한 화면에서 제비뽑기, 당첨자 추첨, 번호 추첨, 조 나누기, 자리 뽑기를 모두 할 수 있어서 수업·회의·행사 준비를 한 번에 끝낼 수 있어요.</p>'),
+('응모권 수만큼 확률 올리기 (가중치 추첨)',
+ '<p>이벤트에서 댓글을 여러 번 달았거나 구매 금액에 따라 응모권을 여러 장 준 경우, 명단에 “김민준*3”처럼 이름 뒤에 *숫자를 붙이면 그 사람의 당첨 확률이 응모권 수만큼 높아져요. 같은 이름을 여러 줄 적어도 자동으로 합쳐 세요. 등수별 경품 추첨에서는 확률만 높아지고 한 사람이 두 번 당첨되지는 않아요. 추첨이 끝나면 ‘CSV 저장’으로 등수·당첨자·추첨 시각이 담긴 엑셀 파일을 받아 증빙으로 남길 수 있어요.</p>'),
+('순서 정하기·짝 짓기·대진표',
+ '<p>‘순서·짝 정하기’는 명단 전체를 한 번에 섞어 1번부터 끝번까지 순서를 정하거나, 2명씩 짝을 짓거나, 토너먼트 1라운드 대진표(1경기 A vs B…)를 만들어 줘요. 인원이 홀수면 마지막 사람은 부전승으로 표시돼요. 발표 순서, 청소 순번, 짝 활동, 탁구·배드민턴·보드게임 대회 대진에 바로 쓸 수 있어요.</p>'),
 ('뽑힌 사람 빼고 이어 뽑기',
  '<p>한 명씩 발표자를 뽑거나, 오늘 뽑힌 사람은 다음 판에서 빼야 할 때는 아래 ‘뽑힌 사람은 명단에서 빼고 다음에 이어 뽑기’를 켜세요. ‘명단에서 뽑기’로 뽑을 때마다 당첨된 사람이 명단 칸에서 자동으로 지워지고, 결과 아래에 남은 인원이 표시돼요. 모두 한 번씩 뽑힐 때까지 반복하면 자연스럽게 순서 정하기가 돼요. 처음 명단이 필요하면 미리 메모장에 복사해 두세요.</p>'),
 ]
