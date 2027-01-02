@@ -278,7 +278,7 @@ P = dict(slug='star-today', url='/saju/star-today.html', sec=('게임·테스트
          lead='양자리부터 물고기자리까지 12별자리의 오늘·내일 운세를 점수와 재물·애정·건강·일 지수로 보여 줘요. 생일로 내 별자리 찾기, 이번 주 흐름, 별자리 궁합, 2027년 별자리 운세까지 한 화면에서.',
          desc='오늘의 별자리 운세와 내일 별자리 운세. 12별자리 점수·★·재물·애정·건강·일 지수, 행운의 색·숫자·아이템, 생일로 내 별자리 찾기, 별자리 날짜표, 별자리 궁합, 2027년 별자리 운세까지 무료로.',
          tool=(HTML, JS),
-         rel=('<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul><li><a href="/saju/newyear-2027.html"><b>2027 신년운세</b><span>총운·월별 운세·삼재, 음력 생일 가능</span></a></li>'
+         rel=('<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul><li><a href="/fun/mbti-test.html"><b>무료 MBTI 검사</b><span>간단 24문항·정밀 60문항, 16유형 풀이</span></a></li><li><a href="/saju/newyear-2027.html"><b>2027 신년운세</b><span>총운·월별 운세·삼재, 음력 생일 가능</span></a></li>'
               '<li><a href="/saju/tti-today.html"><b>띠별 운세</b><span>12띠·년생별 오늘 운세</span></a></li>'
               '<li><a href="/saju/today.html"><b>오늘의 운세</b><span>생년월일로 보는 하루 운세</span></a></li>'
               '<li><a href="/calendar/zodiac.html"><b>띠 계산</b><span>출생 연도로 띠·간지</span></a></li>'
