@@ -101,6 +101,27 @@ BODY = [
  '<li><b>비자·유학·해외 취업 서류</b> — 여권 영문 이름과 함께 영문 주소를 적어요. 서류마다 같은 표기를 유지하는 게 좋아요.</li>'
  '<li><b>해외 거래처·명함</b> — 영문 명함에는 동·호수까지 한 줄로 적고, 마지막에 Republic of Korea를 붙여요.</li>'
  '<li><b>해외 앱·게임 가입</b> — 결제 정보의 청구지 주소(Billing address)에 카드에 등록된 주소를 영문으로 넣어요.</li></ul>'),
+('도로명 영문 표기 규칙 — 길·로·대로',
+ '<table class="tbl"><thead><tr><th>한글</th><th>영문</th><th>예시</th></tr></thead><tbody>'
+ '<tr><td>대로</td><td>-daero</td><td>테헤란로 → Teheran-ro, 세종대로 → Sejong-daero</td></tr>'
+ '<tr><td>로</td><td>-ro</td><td>판교역로 → Pangyoyeok-ro</td></tr><tr><td>길</td><td>-gil</td><td>도산대로45길 → Dosan-daero 45-gil</td></tr>'
+ '<tr><td>시·군·구</td><td>-si, -gun, -gu</td><td>성남시 → Seongnam-si, 분당구 → Bundang-gu</td></tr>'
+ '<tr><td>읍·면·동·리</td><td>-eup, -myeon, -dong, -ri</td><td>지번·시골 주소에서 씀</td></tr>'
+ '<tr><td>특별시·광역시·도</td><td>-si, -do</td><td>서울특별시 → Seoul, 경기도 → Gyeonggi-do</td></tr></tbody></table>'
+ '<p>도로명과 행정구역 이름 사이에는 붙임표(-)를 넣고, 도로명 안의 숫자는 그대로 써요(45-gil). 서울·부산처럼 잘 알려진 도시는 Special City, Metropolitan City를 빼고 Seoul, Busan으로만 써도 배송에 아무 문제가 없어요. 영문 주소는 대소문자를 구분하지 않으니, 사이트가 대문자만 받으면 대문자로 바꿔 넣어도 돼요.</p>'),
+('주소 영어로 쓸 때 자주 하는 실수',
+ '<ul><li><b>한글 순서 그대로 쓰기</b> — “Seoul Gangnam-gu Teheran-ro 123”처럼 큰 단위부터 쓰면 해외 배송 시스템이 도시를 잘못 읽을 수 있어요. 건물번호 → 도로명 → 구 → 시·도 순서로 쓰세요.</li>'
+ '<li><b>우편번호 5자리 대신 옛 6자리</b> — 2015년부터 우편번호는 5자리예요. 옛 번호(123-456)를 넣으면 주소 검증에서 걸릴 수 있어요.</li>'
+ '<li><b>City 칸에 구 이름만</b> — 서울이면 City에 Seoul, 그 밖의 도시는 시 이름(Seongnam-si)을 넣고 구는 Address Line 2로 보내세요.</li>'
+ '<li><b>State 칸 비우기</b> — 필수인 사이트가 많아요. 서울·광역시는 도시 이름, 도 지역은 Gyeonggi-do처럼 도 이름을 넣으면 돼요.</li>'
+ '<li><b>전화번호 국가번호 누락</b> — +82 뒤에 맨 앞 0을 빼고 적어요(+82 10-1234-5678). 택배 기사 연락이 안 되면 통관 후 배송이 늦어질 수 있어요.</li></ul>'
+ '<p>해외 사이트에서 주소 자동완성이 뜨면 한국 주소와 맞지 않는 경우가 많으니, 자동완성 대신 위의 칸별 값을 복사해 붙여 넣는 편이 가장 정확해요.</p>'),
+('영문주소 변환 예시 3가지',
+ '<table class="tbl"><thead><tr><th>한글 주소</th><th>영문 주소</th></tr></thead><tbody>'
+ '<tr><td>서울특별시 강남구 테헤란로 152, 101동 1203호</td><td>101-1203, 152, Teheran-ro, Gangnam-gu, Seoul 06236</td></tr>'
+ '<tr><td>부산광역시 해운대구 센텀중앙로 79</td><td>79, Centum jungang-ro, Haeundae-gu, Busan 48058</td></tr>'
+ '<tr><td>경기도 수원시 영통구 광교로 145</td><td>145, Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do 16229</td></tr></tbody></table>'
+ '<p>예시 주소는 형식을 보여 주기 위한 것이에요. 실제로 쓸 때는 위 변환 칸에 내 주소를 넣고 나온 값을 그대로 복사하세요. 광역시·특별시는 도(Province) 이름이 따로 없어서 State 칸에 도시 이름을 한 번 더 넣는 경우가 많아요.</p>'),
 ]
 
 FAQ = [
