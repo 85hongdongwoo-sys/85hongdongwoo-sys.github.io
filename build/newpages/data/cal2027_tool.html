@@ -1,0 +1,66 @@
+<section class="card tool cv" id="tool">
+<div class="cv-top">
+ <button type="button" class="btn ghost sm" id="cv-prev" aria-label="이전 달">◀</button>
+ <h2 id="cv-title">2027년 1월</h2>
+ <button type="button" class="btn ghost sm" id="cv-next" aria-label="다음 달">▶</button>
+ <select id="cv-y" aria-label="연도"></select>
+ <button type="button" class="btn ghost sm" id="cv-today">오늘</button>
+ <div class="cv-seg" role="tablist"><button type="button" data-v="m" class="on">한 달</button><button type="button" data-v="y">1년 한눈에</button></div>
+</div>
+<div class="cv-opts">
+ <label class="cv-tg"><input type="checkbox" id="o-lunar" checked><span></span>음력</label>
+ <label class="cv-tg"><input type="checkbox" id="o-term" checked><span></span>24절기</label>
+ <label class="cv-tg"><input type="checkbox" id="o-son"><span></span>손없는 날</label>
+ <label class="cv-tg"><input type="checkbox" id="o-gz"><span></span>일진</label>
+ <label class="cv-tg"><input type="checkbox" id="o-mon"><span></span>월요일 시작</label>
+</div>
+<div id="cv-body"></div>
+<div class="cv-side">
+ <div class="cv-box"><h3>기념일 넣기 <small>음력 생일은 해마다 양력으로 바꿔 표시</small></h3>
+  <div class="cv-ev"><select id="ev-k" aria-label="양력·음력"><option value="s">양력</option><option value="l">음력</option></select><input id="ev-m" inputmode="numeric" placeholder="월" maxlength="2"><input id="ev-d" inputmode="numeric" placeholder="일" maxlength="2"><input id="ev-t" placeholder="예) 엄마 생신" maxlength="16"><button type="button" class="btn ghost sm" id="ev-add">넣기</button></div>
+  <div id="ev-list" class="cv-evl"></div>
+  <button type="button" class="btn ghost sm" id="ev-ics">휴대폰 달력에 넣기 (.ics)</button>
+ </div>
+ <div class="cv-box"><h3 id="hol-h">공휴일</h3><div id="hol" class="cv-hol"></div></div>
+ <div class="cv-box"><h3 id="term-h">24절기</h3><div id="terms" class="cv-terms"></div></div>
+</div>
+<div class="cv-act"><a class="btn" href="/calendar/print.html">인쇄용 달력 PDF 만들기</a><a class="btn ghost" href="/calendar/lunar.html">음력 ↔ 양력 변환</a><a class="btn ghost" href="/calendar/son-eomneun-nal.html">손없는 날 이사 날짜</a></div>
+<style>
+.cv-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.cv-top h2{margin:0 6px;font-size:21px;font-weight:500;min-width:120px;text-align:center}
+.cv-top select{width:auto!important;min-height:34px;border:1px solid var(--line,#E5E8EB);border-radius:8px;font:inherit;font-size:14px;padding:2px 8px;background:#fff}
+.cv-top .btn{font-weight:400}
+.cv-seg{display:inline-flex;border:1px solid var(--line,#E5E8EB);border-radius:999px;overflow:hidden;margin-left:auto;background:#fff}
+.cv-seg button{font:inherit;font-size:13px;padding:6px 12px;border:0;background:none;cursor:pointer}.cv-seg button.on{background:#EEF0FF;color:#3C45C8}
+.cv-opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cv-tg{display:flex;align-items:center;gap:7px;font-size:13px;padding:5px 10px;border:1px solid var(--line,#E5E8EB);border-radius:999px;background:#fff;cursor:pointer}
+.cv-tg input{position:absolute;opacity:0;width:1px;height:1px}
+.cv-tg span{width:26px;height:15px;border-radius:99px;background:#D9DDE3;position:relative;flex:none}.cv-tg span::after{content:'';position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:left .2s}
+.cv-tg input:checked+span{background:#A6ACF5}.cv-tg input:checked+span::after{left:13px}
+.cv-m{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.cv-m th{font-size:12.5px;font-weight:500;color:#4E5968;padding:4px 0}.cv-m th.su{color:#E5484D}.cv-m th.sa{color:#3B82F6}
+.cv-m td{vertical-align:top;height:86px;border-radius:9px;background:#FAFBFF;border:1px solid #EEF0F6;padding:5px 6px;font-size:12px;position:relative;overflow:hidden}
+.cv-m td.o{background:transparent;border-color:transparent}
+.cv-m td b{font-size:15px;font-weight:500;display:block}.cv-m td.su b,.cv-m td.hd b{color:#E5484D}.cv-m td.sa b{color:#3B82F6}
+.cv-m td.td{background:#EEF0FF;border-color:#A6ACF5}
+.cv-m .l{position:absolute;right:6px;top:7px;font-size:10.5px;color:#8B95A1}
+.cv-m .n{display:block;font-size:11.5px;line-height:1.35;margin-top:2px;word-break:keep-all}
+.cv-m .h{color:#E5484D}.cv-m .t{color:#1F9D8B}.cv-m .e{color:#5B63F0}.cv-m .s{color:#D9822B}.cv-m .g{color:#8B95A1}
+.cv-y{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cv-y .mm{border:1px solid var(--line,#E5E8EB);border-radius:12px;padding:8px;background:#fff;cursor:pointer}
+.cv-y .mm h4{margin:0 0 4px;font-size:14px;font-weight:500}.cv-y table{width:100%;border-collapse:collapse;font-size:11.5px;text-align:center}
+.cv-y td{padding:2px 0}.cv-y td.su,.cv-y td.hd{color:#E5484D}.cv-y td.sa{color:#3B82F6}.cv-y td.td{background:#EEF0FF;border-radius:4px}
+.cv-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:14px}
+.cv-box{border:1px solid var(--line,#E5E8EB);border-radius:12px;padding:10px 12px;background:#fff}
+.cv-box h3{margin:0 0 8px;font-size:14.5px;font-weight:500}.cv-box h3 small{font-size:11.5px;color:#8B95A1;font-weight:400;margin-left:4px}
+.cv-ev{display:flex;gap:6px;flex-wrap:wrap}.cv-ev select,.cv-ev input{min-height:34px;border:1px solid var(--line,#E5E8EB);border-radius:8px;font:inherit;font-size:13.5px;padding:2px 6px}
+.cv-ev select{width:auto!important;min-width:68px}.cv-ev input{width:44px}.cv-ev #ev-t{flex:1 1 120px;width:auto}
+.cv-evl{margin:8px 0;font-size:13px;display:flex;flex-direction:column;gap:4px}.cv-evl div{display:flex;justify-content:space-between;gap:6px}.cv-evl button{border:0;background:none;color:#B0B8C1;cursor:pointer;font-size:14px}
+.cv-hol,.cv-terms{font-size:13px;display:flex;flex-direction:column;gap:3px;max-height:330px;overflow:auto}
+.cv-hol div,.cv-terms div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #EEF0F4}.cv-hol small,.cv-terms small{color:#8B95A1}
+.cv-hol .past{color:#B0B8C1}
+.cv-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cv-act .btn{font-size:13.5px;padding:7px 12px;font-weight:400}.cv #tool .btn:first-child{}
+.cv-act .btn:first-child{background:#7C83E6;border-color:#7C83E6;color:#fff}
+@media(max-width:560px){.cv-m td{height:66px;padding:3px}.cv-m td b{font-size:13.5px}.cv-m .n{font-size:10px}.cv-m .l{font-size:9px;right:3px;top:5px}.cv-top h2{font-size:18px;min-width:96px}.cv-seg{margin-left:0}}
+</style>
+</section>
