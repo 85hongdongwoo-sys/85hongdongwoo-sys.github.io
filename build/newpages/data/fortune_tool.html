@@ -1,0 +1,59 @@
+<section class="card tool ft" id="tool">
+<div class="ft-tabs" role="tablist" aria-label="운세 종류">
+ <button type="button" class="on" data-t="me">오늘의 운세</button><button type="button" data-t="tti">띠별 운세</button><button type="button" data-t="star">별자리 운세</button>
+</div>
+<div class="ft-day"><button type="button" class="btn ghost sm" data-d="-1">어제</button><button type="button" class="btn ghost sm on" data-d="0">오늘</button><button type="button" class="btn ghost sm" data-d="1">내일</button><span id="ft-date"></span></div>
+
+<div class="ft-p" data-p="me">
+ <div class="ft-form">
+  <label>생년월일 (양력)<input type="date" id="ft-b" min="1920-01-01" max="2026-12-31"></label>
+  <label>이름 (선택)<input id="ft-n" maxlength="10" placeholder="예) 엄마"></label>
+  <button class="btn" id="ft-go" type="button">운세 보기</button>
+ </div>
+ <div class="ft-people" id="ft-people"></div>
+ <div id="ft-out" class="ft-out"></div>
+</div>
+<div class="ft-p" data-p="tti" hidden><div id="ft-tti" class="ft-grid"></div></div>
+<div class="ft-p" data-p="star" hidden><div id="ft-star" class="ft-grid"></div></div>
+<p class="note ft-foot">재미로 보는 운세예요. 오늘의 일진(날의 간지)과 태어난 날의 간지, 띠의 합·충, 오늘 달이 지나는 별자리를 규칙으로 맞춰 본 것이라 예언이나 상담을 대신하지 않아요.</p>
+<style>
+.ft-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ft-tabs button{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line,#E5E8EB);background:#fff;cursor:pointer;color:#333}
+.ft-tabs button.on{background:#EEF0FF;border-color:#D6DAFF;color:#3C45C8}
+.ft-day{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;color:#4E5968}
+.ft-day .btn{font-weight:400}.ft-day .btn.on{background:#EEF0FF;color:#3C45C8;border-color:#D6DAFF}
+.ft-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.ft-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#4E5968;flex:1 1 150px}
+.ft-form input{min-height:40px;border:1px solid var(--line,#E5E8EB);border-radius:10px;padding:6px 10px;font:inherit;font-size:15px}
+.ft-form .btn{background:#7C83E6;border-color:#7C83E6;color:#fff;font-weight:400;min-height:40px}
+.ft-people{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ft-people button{font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#E5E8EB);background:#fff;cursor:pointer}
+.ft-people button.on{background:#EEF0FF;border-color:#D6DAFF;color:#3C45C8}.ft-people i{font-style:normal;color:#B0B8C1;margin-left:4px}
+.ft-out{margin-top:6px}
+.ft-hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px;border-radius:14px;background:linear-gradient(135deg,#F4F2FF,#EEF4FF)}
+.ft-score{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#7C83E6 calc(var(--s)*1%),#E3E6F5 0);position:relative}
+.ft-score::after{content:'';position:absolute;inset:9px;border-radius:50%;background:#fff}
+.ft-score b{position:relative;z-index:1;font-size:26px;font-weight:500;color:#3C45C8}.ft-score small{position:absolute;z-index:1;bottom:22px;font-size:11px;color:#8B95A1}
+.ft-hero h3{margin:0 0 4px;font-size:17px;font-weight:500}.ft-hero p{margin:0;font-size:14.5px;line-height:1.65;color:#333}
+.ft-areas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.ft-a{border:1px solid var(--line,#E5E8EB);border-radius:12px;padding:10px 12px;background:#fff}
+.ft-a b{font-weight:500;font-size:14px}.ft-a .st{color:#7C83E6;letter-spacing:1px;font-size:13px;margin-left:6px}.ft-a p{margin:4px 0 0;font-size:13.5px;line-height:1.6;color:#4E5968}
+.ft-luck{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ft-luck span{font-size:13px;padding:5px 10px;border-radius:999px;background:#F4F5FA}
+.ft-luck i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.1)}
+.ft-week{margin-top:12px;border:1px solid var(--line,#E5E8EB);border-radius:12px;padding:10px 12px}
+.ft-week h4{margin:0 0 8px;font-size:13.5px;font-weight:500}
+.ft-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px}
+.ft-bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11.5px;color:#6B7684}
+.ft-bars i{display:block;width:70%;border-radius:6px 6px 2px 2px;background:#C9CCF7;margin-bottom:4px}.ft-bars .now i{background:#7C83E6}.ft-bars .now{color:#3C45C8}
+.ft-why{margin-top:10px;font-size:13px;color:#4E5968;line-height:1.7;background:#FAFBFF;border-radius:10px;padding:10px 12px}
+.ft-why a{color:#5B63F0}
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.ft-c{border:1px solid var(--line,#E5E8EB);border-radius:12px;padding:10px 12px;background:#fff}
+.ft-c.me{border-color:#A6ACF5;background:#F7F8FF}
+.ft-c h3{margin:0;font-size:15px;font-weight:500;display:flex;justify-content:space-between;align-items:center}.ft-c h3 small{font-size:12px;color:#7C83E6;font-weight:400}
+.ft-c p{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:#333}
+.ft-c ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;color:#4E5968;line-height:1.6}.ft-c li b{font-weight:500;color:#191F28}
+.ft-foot{margin-top:12px}
+@media(max-width:560px){.ft-hero{grid-template-columns:1fr;justify-items:center;text-align:center}.ft-areas{grid-template-columns:1fr}}
+</style>
+</section>
