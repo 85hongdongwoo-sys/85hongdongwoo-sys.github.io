@@ -100,6 +100,7 @@ TYJS = json.dumps({k: list(v) for k, v in TY.items()}, ensure_ascii=False)
 
 HTML = r'''<section class="card tool mb" id="tool">
 <div id="mbStart" class="mb-start">
+<div class="mb-steps"><div><svg viewBox="0 0 48 48" width="44" height="44"><rect x="9" y="6" width="30" height="36" rx="5" fill="#E3E6FB"/><rect x="15" y="14" width="18" height="3" rx="1.5" fill="#7C83E6"/><rect x="15" y="22" width="14" height="3" rx="1.5" fill="#A6ACF5"/><circle cx="33" cy="33" r="8" fill="#5157D6"/><path d="M29.5 33l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><small>1단계</small><b>솔직하게 답하기</b><span>평소의 나에 가까운 쪽을 7단계로 골라요</span></div><div><svg viewBox="0 0 48 48" width="44" height="44"><rect x="6" y="28" width="7" height="12" rx="2" fill="#A6ACF5"/><rect x="16" y="20" width="7" height="20" rx="2" fill="#7C83E6"/><rect x="26" y="12" width="7" height="28" rx="2" fill="#5157D6"/><rect x="36" y="22" width="7" height="18" rx="2" fill="#E0877B"/></svg><small>2단계</small><b>지표별 결과 보기</b><span>E·I, S·N, T·F, J·P, A·T를 %로</span></div><div><svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="18" r="9" fill="#E3E6FB"/><circle cx="24" cy="18" r="5" fill="#5157D6"/><path d="M10 42c2-9 8-13 14-13s12 4 14 13" fill="#A6ACF5"/><path d="M34 8l2 4 4 .6-3 2.9.7 4-3.7-2-3.6 2 .7-4-3-2.9 4-.6z" fill="#F2B84B"/></svg><small>3단계</small><b>16유형 풀이</b><span>강점·연애·직업·잘 맞는 유형까지</span></div></div>
  <div class="mb-mode"><button type="button" data-m="q" class="on"><b>간단 검사</b><small>24문항 · 약 3분</small></button><button type="button" data-m="f"><b>정밀 검사</b><small>60문항 · 약 8분</small></button></div>
  <button type="button" class="btn" id="mbGo">검사 시작</button>
  <p class="note" id="mbResume"></p>
@@ -113,6 +114,14 @@ HTML = r'''<section class="card tool mb" id="tool">
 <div id="mbR" hidden></div>
 <p class="note">MBTI®는 The Myers-Briggs Company의 등록상표예요. 이 검사는 같은 이론(융의 심리유형론)을 바탕으로 홍라이프가 만든 문항이라 공식 검사와 결과가 다를 수 있어요. 답은 이 기기 안에만 저장돼요.</p>
 <style>
+.mb-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mb-steps div{border:1px solid #E5E8F3;border-radius:14px;padding:12px;background:linear-gradient(180deg,#F7F8FF,#fff);display:flex;flex-direction:column;gap:2px}
+.mb-steps small{font-size:11px;color:#5157D6;background:#EEF0FF;border-radius:999px;padding:1px 8px;align-self:flex-start;margin-top:6px}
+.mb-steps b{font-size:14.5px;font-weight:500}.mb-steps span{font-size:12.5px;color:#6B7192;line-height:1.45}
+.mb-prog{position:sticky;top:64px;z-index:3}
+.mb-it{transition:opacity .25s}.mb-it.dim{opacity:.38}.mb-it.cur p{font-size:16.5px;font-weight:500}
+.mb-it.done p{color:#6B7192}
+@media(max-width:560px){.mb-steps{grid-template-columns:1fr}.mb-steps div{flex-direction:row;align-items:center;flex-wrap:wrap;column-gap:10px}.mb-steps svg{flex:none}.mb-steps small{margin-top:0}.mb-steps span{flex-basis:100%}}
 .mb-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mb-mode button{border:1.5px solid #DCDFF3;background:#fff;border-radius:14px;padding:12px;cursor:pointer;font:inherit;text-align:left}
 .mb-mode button b{display:block;font-size:15.5px;font-weight:500}.mb-mode button small{color:#6B7192;font-size:12.5px}
@@ -163,13 +172,14 @@ var MODE='q',IDX=[],ANS={},PG=0,PER=6;
 function load(){var s=HL.store.get('mb:run',null);return s}
 function idx(m){var o=[];Q.forEach(function(q,i){if(m==='f'||q[3])o.push(i)});var r=[],k=0;var by={};o.forEach(function(i){(by[Q[i][0]]=by[Q[i][0]]||[]).push(i)});var ks=Object.keys(by);while(r.length<o.length){ks.forEach(function(a){if(by[a][k]!=null)r.push(by[a][k])});k++}return r}
 function start(m,keep){MODE=m;IDX=idx(m);if(!keep){ANS={};PG=0}$('#mbStart').hidden=true;$('#mbR').hidden=true;$('#mbQ').hidden=false;page()}
+function focus(){var f=false;$$('.mb-it').forEach(function(x){var a=ANS[+x.dataset.i]!=null;x.classList.toggle('done',a);var c=!a&&!f;if(c)f=true;x.classList.toggle('cur',c);x.classList.toggle('dim',!a&&!c)})}
 function page(){var n=Math.ceil(IDX.length/PER),ids=IDX.slice(PG*PER,PG*PER+PER);
  $('#mbPn').textContent=(PG+1)+' / '+n+' 페이지 · '+Object.keys(ANS).length+' / '+IDX.length+'문항';$('#mbBar').style.width=(Object.keys(ANS).length/IDX.length*100)+'%';
  $('#mbList').innerHTML=ids.map(function(i){var v=ANS[i];return '<div class="mb-it" data-i="'+i+'"><p>'+esc(Q[i][2])+'</p><div class="mb-sc"><small>그렇다</small>'+[3,2,1,0,-1,-2,-3].map(function(x){return '<button type="button" data-v="'+x+'" aria-label="'+(x>0?'그렇다 '+x:x<0?'아니다 '+(-x):'중간')+'" class="'+(v===x?'on'+(x<0?' n':''):'')+'"></button>'}).join('')+'<small>아니다</small></div><div class="mb-lg"><span>← 그렇다</span><span>아니다 →</span></div></div>'}).join('');
- $('#mbPrev').style.visibility=PG?'visible':'hidden';$('#mbNext').textContent=PG===n-1?'결과 보기':'다음 →';HL.store.set('mb:run',{m:MODE,a:ANS,p:PG})}
+ focus();$('#mbPrev').style.visibility=PG?'visible':'hidden';$('#mbNext').textContent=PG===n-1?'결과 보기':'다음 →';HL.store.set('mb:run',{m:MODE,a:ANS,p:PG})}
 $('#mbList').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;var it=b.closest('.mb-it'),i=+it.dataset.i,v=+b.dataset.v;ANS[i]=v;it.classList.remove('miss');
  it.querySelectorAll('button').forEach(function(x){x.className=x===b?'on'+(v<0?' n':''):''});$('#mbBar').style.width=(Object.keys(ANS).length/IDX.length*100)+'%';
- $('#mbPn').textContent=$('#mbPn').textContent.replace(/· \d+ \//,'· '+Object.keys(ANS).length+' /');HL.store.set('mb:run',{m:MODE,a:ANS,p:PG});
+ $('#mbPn').textContent=$('#mbPn').textContent.replace(/· \d+ \//,'· '+Object.keys(ANS).length+' /');HL.store.set('mb:run',{m:MODE,a:ANS,p:PG});focus();
  var nx=it.nextElementSibling;if(nx&&ANS[+nx.dataset.i]==null)setTimeout(function(){nx.scrollIntoView({behavior:'smooth',block:'center'})},150)};
 $('#mbNext').onclick=function(){var ids=IDX.slice(PG*PER,PG*PER+PER),miss=ids.filter(function(i){return ANS[i]==null});
  if(miss.length){$$('.mb-it').forEach(function(x){if(ANS[+x.dataset.i]==null)x.classList.add('miss')});HL.toast('아직 안 고른 문항이 '+miss.length+'개 있어요');var f=$('.mb-it.miss');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return}
