@@ -10,6 +10,8 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from boost import boost
 
+SUBS = [('<details><summary>업로드 속도는 왜 안 나오나요?</summary><p>이 사이트는 파일을 내려주기만 하는 정적 서버라 업로드를 받을 수 없어요. 다른 회사의 측정 서버로 데이터를 보내는 방식은 그 서버가 외부 사이트의 이런 사용을 공식 허용하는지 확인하지 못해 넣지 않았어요. 업로드까지 재려면 통신사나 NIA의 공식 측정을 이용해 주세요.</p></details>', '<details><summary>업로드 속도는 어떻게 재요?</summary><p>업로드 속도는 아래 ‘업로드 속도 재기’ 버튼으로 따로 재요. 약 7초 동안 시험 데이터를 홍라이프 서버로 보내고, 받은 크기만 센 뒤 저장하지 않고 버려요.</p></details>'), ('{"@type":"Question","name":"업로드 속도는 왜 안 나오나요?","acceptedAnswer":{"@type":"Answer","text":"이 사이트는 파일을 내려주기만 하는 정적 서버라 업로드를 받을 수 없어요. 다른 회사의 측정 서버로 데이터를 보내는 방식은 그 서버가 외부 사이트의 이런 사용을 공식 허용하는지 확인하지 못해 넣지 않았어요. 업로드까지 재려면 통신사나 NIA의 공식 측정을 이용해 주세요."}},', '{"@type":"Question","name":"업로드 속도는 어떻게 재요?","acceptedAnswer":{"@type":"Answer","text":"업로드 속도는 아래 ‘업로드 속도 재기’ 버튼으로 따로 재요. 약 7초 동안 시험 데이터를 홍라이프 서버로 보내고, 받은 크기만 센 뒤 저장하지 않고 버려요."}},'), ('<p class="note">업로드 속도는 재지 않아요. 이 사이트는 파일을 받기만 하는 정적 서버라 업로드를 받을 곳이 없고, 다른 회사의 측정 서버로 데이터를 보내는 방식은 그 서버가 이런 용도를 공식 허용하는지 확인하지 못해 넣지 않았어요.</p>', '<p class="note">업로드 속도는 아래 ‘업로드 속도 재기’로 따로 재요. 홍라이프 서버로 시험 데이터를 보내고 받은 양만 센 뒤 바로 버려요.</p>')]
+
 HTML = r'''
 <div class="sx">
 <style>
@@ -34,6 +36,9 @@ HTML = r'''
 .sx-avg li{margin:2px 0}
 @media(max-width:560px){.sx-use{grid-template-columns:1fr}}
 </style>
+<div class="sx-h">업로드 속도 재기</div>
+<div class="sx-row" style="align-items:center"><button class="btn" type="button" id="sxUp">업로드 속도 재기</button><span id="sxUpV" style="font-size:18px;font-weight:600;color:#2b2f55"></span></div>
+<p class="note" id="sxUpSt">사진·영상 올리기, 화상 회의 내 화면 송출, 클라우드 백업 속도와 관련 있어요. 한 번에 최대 약 16MB를 보내요.</p>
 <div class="sx-h">가입한 인터넷 속도와 비교</div>
 <div class="sx-row"><div class="f"><label for="sxPlan">가입 상품</label><select id="sxPlan"><option value="100">100M (광랜)</option><option value="500" selected>500M</option><option value="1000">1G (기가)</option><option value="2500">2.5G</option><option value="5000">5G</option><option value="10000">10G</option><option value="0">모바일 데이터(LTE·5G)</option></select></div>
 <div class="f"><label for="sxLink">연결 방식</label><select id="sxLink"><option value="wire">유선 (랜선)</option><option value="wifi" selected>와이파이</option></select></div></div>
@@ -72,6 +77,13 @@ function chart(){var h=H().slice(0,10).reverse();if(!h.length){$('#sxChart').inn
  $('#sxAvg').innerHTML=K.length>1||K[0]!=='메모 없음'?K.map(function(k){var a=G[k],d=a.reduce(function(s,x){return s+x.d},0)/a.length,p=a.reduce(function(s,x){return s+x.p},0)/a.length;return'<li><b>'+HL.esc(k)+'</b> · '+a.length+'번 평균 '+fm(d)+' Mbps · 핑 '+Math.round(p)+' ms</li>'}).join(''):'<li class="note" style="list-style:none">메모(예: 거실 와이파이, 방 유선)를 붙여 재면 장소별 평균을 비교해 줘요.</li>'}
 ['sxPlan','sxLink'].forEach(function(i){$('#'+i).addEventListener('change',cmp)});
 new MutationObserver(function(){cmp();chart()}).observe($('#hist'),{childList:true,subtree:true});
+var API='https://hl-rate.85hongdongwoo.workers.dev';
+$('#sxUp').onclick=async function(){var b=this;b.disabled=true;$('#sxUpV').textContent='재는 중…';var chunk=new Uint8Array(2*1048576);try{crypto.getRandomValues(chunk.subarray(0,65536))}catch(e){}var blob=new Blob([chunk]),sent=0,t0=performance.now(),ok=0;
+ try{while(performance.now()-t0<7000&&sent<16*1048576){var c=new AbortController(),to=setTimeout(function(){c.abort()},8000);var r=await fetch(API+'/up',{method:'POST',body:blob,signal:c.signal,cache:'no-store'});clearTimeout(to);if(!r.ok)throw 0;var j=await r.json();if(!j||!j.n)throw 0;sent+=j.n;ok++}
+  var sec=(performance.now()-t0)/1000,mb=sent*8/sec/1e6;$('#sxUpV').textContent=(mb>=100?Math.round(mb):mb.toFixed(1))+' Mbps';$('#sxUpSt').textContent=sec.toFixed(1)+'초 동안 '+(sent/1048576).toFixed(0)+'MB 보냄. 가정용 인터넷은 보통 업로드가 다운로드와 같거나(광랜·기가) 더 느려요(일부 상품·모바일).';
+  var h=H();if(h[0]&&!h[0].u){h[0].u=mb;HL.store.set('speed-history',h)}}
+ catch(e){$('#sxUpV').textContent='';$('#sxUpSt').textContent=ok?'중간에 연결이 끊겼어요. 다시 눌러 주세요.':'업로드 측정 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'}
+ b.disabled=false};
 cmp();chart();
 })();
 </script>'''
@@ -119,10 +131,9 @@ FAQ = [
 ('휴대폰 데이터 속도도 잴 수 있나요?', '네, 와이파이를 끄고 재면 LTE·5G 속도가 나와요. 측정 한 번에 최대 25MB(절약 모드 10MB)를 쓰니 데이터 요금제를 확인하세요.'),
 ('핑이 높게 나와요', '와이파이 간섭, 다른 기기의 큰 다운로드, 공유기 과부하가 원인인 경우가 많아요. 유선으로 연결하고 다른 기기 사용을 멈춘 뒤 다시 재 보세요.'),
 ('메모별 평균은 어떻게 봐요?', '측정 전에 메모 칸에 장소나 연결 방식을 적으면 기록에 붙고, 그래프 아래에 메모별 평균 속도와 핑이 나와요.'),
-('업로드 속도는 왜 없나요?', '이 사이트는 파일을 내려받기만 하는 정적 서버라 업로드를 받을 곳이 없어요. 업로드 속도가 필요하면 통신사 속도 측정 페이지를 함께 이용하세요.'),
 ]
 
 H2 = '인터넷 속도 측정 더 알아보기 — 와이파이·가입 속도 비교·최저보장속도'
 
 if __name__ == '__main__':
-    print(boost('net/speed-test.html', tool_add=(HTML, JS), body=BODY, faq=FAQ, h2=H2))
+    print(boost('net/speed-test.html', tool_add=(HTML, JS), body=BODY, faq=FAQ, h2=H2, subs=SUBS))
