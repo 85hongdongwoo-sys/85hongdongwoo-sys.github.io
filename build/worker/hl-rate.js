@@ -474,6 +474,12 @@ export default {
     const ip = req.headers.get('CF-Connecting-IP') || '0';
     if (url.pathname.startsWith('/law/')) return lawApi(req, env, url, origin, ip);
     if (url.pathname === '/spell') return spellAi(req, env, origin, ip);
+    // 내 IP 정보 (Cloudflare가 붙여 주는 대략 위치·통신사) — /net/my-ip.html
+    if (url.pathname === '/ip' && req.method === 'GET') {
+      const cf = req.cf || {};
+      return json({ ip, country: cf.country || '', region: cf.region || '', city: cf.city || '', asn: cf.asn || 0, org: cf.asOrganization || '', colo: cf.colo || '', tz: cf.timezone || '', http: cf.httpProtocol || '', tls: cf.tlsVersion || '' }, 200, origin, 'no-store');
+    }
+
     if (url.pathname === '/v' || url.pathname.startsWith('/v/') || url.pathname === '/req' || url.pathname.startsWith('/req/')) return gx(req, env, ctx, url, origin, ip);
 
     // 별점 읽기
