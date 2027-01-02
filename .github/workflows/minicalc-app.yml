@@ -29,7 +29,8 @@ jobs:
         with: {python-version: '3.12'}
       - uses: dtolnay/rust-toolchain@stable
       - uses: swatinem/rust-cache@v2
-        with: {workspaces: build/${{ matrix.dir }}/src-tauri}
+        with:
+          workspaces: build/${{ matrix.dir }}/src-tauri
       - name: 앱 만들기
         working-directory: build/${{ matrix.dir }}
         shell: bash
