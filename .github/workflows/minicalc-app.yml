@@ -3,19 +3,25 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['build/minicalc-app/**', 'build/newpages/data/minicalc.*']
+    paths: ['build/minicalc-app/**', 'build/percent-app/**', 'build/newpages/data/minicalc.*', 'build/newpages/data/percent.*']
 permissions:
   contents: write
-concurrency: {group: minicalc-app, cancel-in-progress: true}
+concurrency: {group: pc-apps, cancel-in-progress: true}
 jobs:
   windows:
     runs-on: windows-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {dir: minicalc-app, bin: honglife-minicalc, tag: minicalc, title: '홍라이프 미니계산기 (Windows)', page: life/calculator.html}
+          - {dir: percent-app, bin: honglife-percent, tag: percent, title: '홍라이프 퍼센트 계산 (Windows)', page: life/percent.html}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            build/minicalc-app
+            build/${{ matrix.dir }}
             build/newpages/data
       - uses: actions/setup-node@v4
         with: {node-version: 20}
@@ -23,9 +29,9 @@ jobs:
         with: {python-version: '3.12'}
       - uses: dtolnay/rust-toolchain@stable
       - uses: swatinem/rust-cache@v2
-        with: {workspaces: build/minicalc-app/src-tauri}
+        with: {workspaces: build/${{ matrix.dir }}/src-tauri}
       - name: 앱 만들기
-        working-directory: build/minicalc-app
+        working-directory: build/${{ matrix.dir }}
         shell: bash
         run: |
           python make_dist.py
@@ -37,9 +43,9 @@ jobs:
         shell: bash
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          B=build/minicalc-app/src-tauri/target/release
-          cp "$(ls $B/bundle/nsis/*.exe | head -1)" honglife-minicalc-setup.exe
-          cp "$B/honglife-minicalc.exe" honglife-minicalc-portable.exe
+          B=build/${{ matrix.dir }}/src-tauri/target/release
+          cp "$(ls $B/bundle/nsis/*.exe | head -1)" ${{ matrix.bin }}-setup.exe
+          cp "$B/${{ matrix.bin }}.exe" ${{ matrix.bin }}-portable.exe
           ls -la *.exe
-          gh release view minicalc -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create minicalc -R "$GITHUB_REPOSITORY" --title "홍라이프 미니계산기 (Windows)" --notes "항상 위에 뜨는 미니 계산기 — honglife.co.kr/life/calculator.html" --latest=false
-          gh release upload minicalc honglife-minicalc-setup.exe honglife-minicalc-portable.exe -R "$GITHUB_REPOSITORY" --clobber
+          gh release view ${{ matrix.tag }} -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ${{ matrix.tag }} -R "$GITHUB_REPOSITORY" --title "${{ matrix.title }}" --notes "honglife.co.kr/${{ matrix.page }}" --latest=false
+          gh release upload ${{ matrix.tag }} ${{ matrix.bin }}-setup.exe ${{ matrix.bin }}-portable.exe -R "$GITHUB_REPOSITORY" --clobber

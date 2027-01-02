@@ -108,7 +108,7 @@ P = dict(slug='calculator', url='/life/calculator.html', sec=('생활·행정', 
          lead='일반·공학용 계산을 한 화면에서. 200+10% 같은 사무용 퍼센트, +부가세/−부가세 버튼, 큰 금액 한글 읽기, 계산 기록까지 돼요. PC에서는 작업표시줄에 두고 항상 위에 띄우는 앱도 받을 수 있어요.',
          desc='설치 없이 바로 쓰는 온라인 계산기. 사칙연산·%계산(사무용 방식)·부가세 포함/공급가·공학용(sin·log·√·괄호)·계산 기록·결과 복사·다크 모드. Windows용 항상 위 미니 계산기 무료 다운로드.',
          tool=(HTML, JS),
-         rel=('<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul>'
+         rel=('<section class="card rel"><h2>함께 쓰면 좋은 도구</h2><ul><li><a href="/life/percent.html"><b>퍼센트 계산</b><span>할인율·증감률·%p 14가지, PC 앱</span></a></li>'
               '<li><a href="/tax/vat.html"><b>부가가치세</b><span>공급가액·세액 분리, 납부세액</span></a></li>'
               '<li><a href="/life/split-bill.html"><b>더치페이</b><span>여러 명 나눠 내기</span></a></li>'
               '<li><a href="/life/exchange-rate.html"><b>환율</b><span>오늘 환율로 원화 계산</span></a></li>'
