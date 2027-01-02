@@ -59,18 +59,22 @@
 .sr-me{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:#4E5968}
 .sr-me input{width:120px;min-height:36px;border:1px solid #DCDFF3;border-radius:10px;padding:4px 10px;font:inherit;font-size:15px}
 .sr-me small{font-size:12px;color:#7C83E6;max-width:260px}
-.sr-moon{margin-top:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#EEF0FF,#EAF3FD);font-size:13.5px;line-height:1.6;color:#2B3160}
-.sr-moon b{font-weight:500;color:#3C45C8}
+.sr-moon{margin-top:10px;padding:14px 14px 14px 64px;border-radius:16px;background:radial-gradient(circle at 12% 40%,#4A52A8 0,#23285E 40%,#151936 100%);font-size:13.5px;line-height:1.65;color:#E6E8FF;position:relative;overflow:hidden}
+.sr-moon::before{content:"";position:absolute;left:16px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:#F6E9B8;box-shadow:0 0 18px rgba(246,233,184,.55)}
+.sr-moon::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 70% 20%,#fff,transparent),radial-gradient(1px 1px at 85% 70%,#fff,transparent),radial-gradient(1.4px 1.4px at 55% 80%,#fff,transparent),radial-gradient(1px 1px at 93% 35%,#fff,transparent),radial-gradient(1px 1px at 40% 15%,#fff,transparent);pointer-events:none}
+.sr-moon b{font-weight:500;color:#FFE7A3}
 .sr-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
 .sr-chips::-webkit-scrollbar{display:none}
 .sr-chips button{flex:0 0 auto;border:1px solid #E1E4F5;background:#fff;border-radius:12px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:center;line-height:1.25}
 .sr-chips button b{display:block;font-size:13.5px;font-weight:500}
+.sr-chips button svg{display:block;margin:0 auto 2px;background:#1F2456;border-radius:8px}
 .sr-chips button i{font-style:normal;font-size:11.5px;color:#7C83E6}
 .sr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:8px}
 .sr-c{border:1px solid #E5E8F3;border-radius:16px;padding:12px 14px;background:#fff;scroll-margin-top:80px}
 .sr-c.me{border-color:#A6ACF5;box-shadow:0 0 0 3px #EEF0FF}
 .sr-hd{display:flex;align-items:center;gap:10px}
-.sr-hz{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#EEF0FF,#E8F2FD);font-size:22px;color:#4B4FB8;flex:none;font-family:"Segoe UI Symbol","Noto Sans Symbols",sans-serif}
+.sr-hz{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#3B4290,#1B1F4B 70%);flex:none;position:relative}
+.sr-hz i{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid #DCDFF3;font-style:normal;font-size:11px;display:grid;place-items:center;color:#3C45C8;font-family:"Segoe UI Symbol","Noto Sans Symbols",sans-serif}
 .sr-hd h3{margin:0;font-size:16px;font-weight:500}
 .sr-hd h3 small{display:block;font-size:12px;color:#8B95A1;font-weight:400;margin-top:1px}
 .sr-sc{margin-left:auto;text-align:right}
@@ -122,7 +126,8 @@ d.querySelector('button').onclick=function(){try{localStorage.setItem('hl_lang',
 <script src="/assets/js/hlhwpkit.js?v=7"></script>
 <script>
 (function(){var $=HL.$,$$=HL.$$,esc=HL.esc;
-var SG=[["양자리", "♈", 321, 419, "불", "화성"], ["황소자리", "♉", 420, 520, "흙", "금성"], ["쌍둥이자리", "♊", 521, 621, "공기", "수성"], ["게자리", "♋", 622, 722, "물", "달"], ["사자자리", "♌", 723, 822, "불", "태양"], ["처녀자리", "♍", 823, 922, "흙", "수성"], ["천칭자리", "♎", 923, 1022, "공기", "금성"], ["전갈자리", "♏", 1023, 1122, "물", "명왕성·화성"], ["사수자리", "♐", 1123, 1221, "불", "목성"], ["염소자리", "♑", 1222, 119, "흙", "토성"], ["물병자리", "♒", 120, 218, "공기", "천왕성·토성"], ["물고기자리", "♓", 219, 320, "물", "해왕성·목성"]],OFF=0,MY=-1;
+var SG=[["양자리", "♈", 321, 419, "불", "화성"], ["황소자리", "♉", 420, 520, "흙", "금성"], ["쌍둥이자리", "♊", 521, 621, "공기", "수성"], ["게자리", "♋", 622, 722, "물", "달"], ["사자자리", "♌", 723, 822, "불", "태양"], ["처녀자리", "♍", 823, 922, "흙", "수성"], ["천칭자리", "♎", 923, 1022, "공기", "금성"], ["전갈자리", "♏", 1023, 1122, "물", "명왕성·화성"], ["사수자리", "♐", 1123, 1221, "불", "목성"], ["염소자리", "♑", 1222, 119, "흙", "토성"], ["물병자리", "♒", 120, 218, "공기", "천왕성·토성"], ["물고기자리", "♓", 219, 320, "물", "해왕성·목성"]],CON={"0": [[[18, 62], [42, 44], [62, 40], [82, 50]]], "1": [[[50, 62], [38, 50], [26, 38], [16, 22]], [[50, 62], [62, 50], [72, 38], [84, 24]], [[50, 62], [50, 80]]], "2": [[[30, 14], [30, 50], [26, 86]], [[62, 14], [62, 50], [68, 86]], [[30, 14], [62, 14]], [[30, 50], [16, 62]], [[62, 50], [80, 60]]], "3": [[[30, 22], [50, 48], [70, 22]], [[50, 48], [50, 84]]], "4": [[[72, 20], [60, 14], [48, 22], [50, 36], [62, 44]], [[62, 44], [40, 56], [22, 66], [44, 72], [62, 44]]], "5": [[[14, 28], [32, 40], [50, 36], [60, 54], [46, 72]], [[60, 54], [76, 62], [88, 78]]], "6": [[[50, 18], [24, 50], [76, 50], [50, 18]], [[24, 50], [18, 78]], [[76, 50], [82, 78]]], "7": [[[14, 24], [20, 34]], [[26, 18], [20, 34]], [[20, 34], [32, 42], [44, 52], [50, 64], [56, 76], [68, 84], [80, 76], [86, 64]]], "8": [[[28, 40], [44, 34], [56, 44], [46, 60], [30, 56], [28, 40]], [[56, 44], [72, 32]], [[46, 60], [62, 72]], [[30, 56], [18, 70]]], "9": [[[14, 30], [40, 70], [62, 72], [86, 34], [60, 42], [14, 30]]], "10": [[[14, 30], [30, 42], [46, 30], [60, 46], [76, 36], [88, 56]], [[46, 30], [50, 72]]], "11": [[[14, 24], [30, 46], [50, 76], [70, 56], [86, 40]], [[14, 24], [8, 16]], [[86, 40], [92, 32]]]},OFF=0,MY=-1;
+function con(i,w){var L=CON[i],pts={},o='<svg viewBox="0 0 100 100" width="'+w+'" height="'+w+'" aria-hidden="true">';L.forEach(function(l){o+='<polyline points="'+l.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>';l.forEach(function(p){pts[p.join(',')]=p})});Object.keys(pts).forEach(function(k,j){var p=pts[k];o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(j%3?3.2:4.6)+'" fill="#fff"/>'});return o+'</svg>'}
 function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}x^=x>>>16;x=Math.imul(x,0x85ebca6b);x^=x>>>13;x=Math.imul(x,0xc2b2ae35);x^=x>>>16;return x>>>0}
 function pick(a,k){return a[h(k)%a.length]}
 function nm(i){return SG[i][0]}function sy(i){return SG[i][1]+'\uFE0E'}
@@ -155,14 +160,14 @@ function stars(s){var n=s>=90?5:s>=80?4:s>=68?3:s>=56?2:1;return '★★★★�
 function score(i,d){var ms=Math.floor(moon(d)/30),r=rel(ms,i),k=ymd(d)+nm(i);return {r:r,ms:ms,s:Math.max(42,Math.min(97,74+AB[r]+(h(k)%11)-5))}}
 function draw(){var d=dayAt(OFF),k=ymd(d),ml=moon(d),ms=Math.floor(ml/30),deg=Math.floor(ml%30);
  $('#srDate').textContent=d.getUTCFullYear()+'.'+(d.getUTCMonth()+1)+'.'+d.getUTCDate()+' ('+'일월화수목금토'[d.getUTCDay()]+')';
- $('#srMoon').innerHTML='🌙 '+(OFF===0?'오늘':OFF>0?'내일':'어제')+' 달은 <b>'+nm(ms)+' '+deg+'°</b> 부근을 지나요. 달과 좋은 각도(120°)인 <b>'+nm((ms+4)%12)+'·'+nm((ms+8)%12)+'</b>, 달이 머무는 <b>'+nm(ms)+'</b>의 운이 높아요.';
+ $('#srMoon').innerHTML=(OFF===0?'오늘':OFF>0?'내일':'어제')+' 달은 <b>'+nm(ms)+' '+deg+'°</b> 부근을 지나요. 달과 좋은 각도(120°)인 <b>'+nm((ms+4)%12)+'·'+nm((ms+8)%12)+'</b>, 달이 머무는 <b>'+nm(ms)+'</b>의 운이 높아요.';
  var S=SG.map(function(x,i){var o=score(i,d);o.i=i;return o});
  var best=S.slice().sort(function(a,b){return b.s-a.s})[0].i;
- $('#srChips').innerHTML=S.map(function(o){return '<button type="button" data-j="'+o.i+'"><b>'+sy(o.i)+' '+nm(o.i).replace('자리','')+'</b><i>'+o.s+'점'+(o.i===best?' 1위':'')+'</i></button>'}).join('');
+ $('#srChips').innerHTML=S.map(function(o){return '<button type="button" data-j="'+o.i+'">'+con(o.i,30)+'<b>'+nm(o.i).replace('자리','')+'</b><i>'+o.s+'점'+(o.i===best?' 1위':'')+'</i></button>'}).join('');
  $('#srGrid').innerHTML=S.map(function(o){var i=o.i,n=nm(i),sc=o.s,c=CLR[h(k+n+'c')%CLR.length],x=SG[i];
   var ar=['재물','애정','건강','일'].map(function(a){var v=Math.max(35,Math.min(98,sc+(h(k+n+a)%21)-10));return [a,v]});
   var lv=function(v){return v>=82?0:v>=62?1:2};
-  return '<div class="sr-c'+(i===MY?' me':'')+'" id="sr-'+i+'"><div class="sr-hd"><div class="sr-hz">'+sy(i)+'</div><h3>'+n+' 운세<small>'+Math.floor(x[2]/100)+'.'+x[2]%100+' ~ '+Math.floor(x[3]/100)+'.'+x[3]%100+' · '+x[4]+'의 별자리</small></h3><div class="sr-sc"><b>'+sc+'</b><small>'+stars(sc)+'</small></div></div>'+
+  return '<div class="sr-c'+(i===MY?' me':'')+'" id="sr-'+i+'"><div class="sr-hd"><div class="sr-hz">'+con(i,44)+'<i>'+sy(i)+'</i></div><h3>'+n+' 운세<small>'+Math.floor(x[2]/100)+'.'+x[2]%100+' ~ '+Math.floor(x[3]/100)+'.'+x[3]%100+' · '+x[4]+'의 별자리</small></h3><div class="sr-sc"><b>'+sc+'</b><small>'+stars(sc)+'</small></div></div>'+
   '<p>'+esc(pick(MS[o.r],k+n+'m'))+'</p>'+
   '<div class="sr-bars">'+ar.map(function(a){return '<div>'+a[0]+' '+a[1]+'<i><u style="width:'+a[1]+'%"></u></i></div>'}).join('')+'</div>'+
   '<ul class="sr-dm">'+ar.map(function(a){return '<li><b>'+a[0]+'</b>'+esc(pick(DM[a[0]][lv(a[1])],k+n+a[0]+'v'))+'</li>'}).join('')+'</ul>'+

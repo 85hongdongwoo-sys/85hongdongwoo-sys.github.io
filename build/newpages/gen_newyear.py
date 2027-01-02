@@ -20,6 +20,7 @@ MON = [(7, 1), (8, 2), (9, 3), (0, 4), (1, 5), (2, 6), (3, 7), (4, 8), (5, 9), (
 MSTART = ['1/5 소한', '2/4 입춘', '3/6 경칩', '4/5 청명', '5/6 입하', '6/6 망종', '7/7 소서', '8/8 입추', '9/8 백로', '10/8 한로', '11/7 입동', '12/7 대설']
 
 HTML = r'''<section class="card tool ny" id="tool">
+<div class="ny-ban"><svg class="ny-cl" viewBox="0 0 120 40" aria-hidden="true"><path d="M8 30c0-7 6-11 12-9 1-7 9-11 16-7 4-6 15-5 17 3 7-2 13 3 12 10" fill="none" stroke="#C9A24A" stroke-width="2.2" stroke-linecap="round"/><path d="M60 34c2-5 8-7 12-4 3-5 11-5 13 1 5-1 9 2 9 6" fill="none" stroke="#C9A24A" stroke-width="2" stroke-linecap="round"/></svg><div class="ny-seal">丁<br>未</div><div class="ny-bt"><small>붉은 양의 해 · 정미년</small><b>2027 신년운세</b><span>총운 · 월별 운세 · 삼재 · 행운</span></div></div>
 <div class="ny-form">
  <div class="ny-cal"><button type="button" data-c="s" class="on">양력</button><button type="button" data-c="l">음력</button><label class="ny-leap" hidden><input type="checkbox" id="nyLeap"> 윤달</label></div>
  <div class="ny-row"><label>생년월일<input type="date" id="nyB" min="1930-01-01" max="2026-12-31" value="1990-01-01"></label><label>이름(선택)<input id="nyN" maxlength="10" placeholder="예) 엄마"></label></div>
@@ -29,6 +30,16 @@ HTML = r'''<section class="card tool ny" id="tool">
 <div id="nyOut"><p class="note">생년월일을 넣고 ‘2027 신년운세 보기’를 누르세요. 음력 생일이면 ‘음력’을 먼저 누르세요. 가족 여러 명을 저장해 두고 눌러서 바꿔 볼 수 있어요.</p></div>
 <p class="note">재미로 보는 운세예요. 태어난 날의 간지(일주)와 2027 정미년·달마다의 간지 관계를 규칙으로 맞춘 것이라 예언이나 상담을 대신하지 않아요.</p>
 <style>
+.ny-ban{position:relative;display:flex;align-items:center;gap:14px;padding:16px 16px;margin-bottom:14px;border-radius:16px;background:linear-gradient(135deg,#FBF1D6,#F3DFA8 55%,#EFD38E);border:1px solid #E2C57A;overflow:hidden}
+.ny-ban::after{content:"";position:absolute;inset:5px;border:1px solid rgba(178,58,42,.35);border-radius:12px;pointer-events:none}
+.ny-cl{position:absolute;right:10px;top:8px;width:92px;opacity:.75}
+.ny-seal{flex:none;width:58px;height:58px;border-radius:10px;background:#B23A2A;color:#FBEFD2;font-family:"Nanum Myeongjo","Batang",serif;font-size:22px;line-height:1.05;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 3px #B23A2A,inset 0 0 0 5px #F3DFA8;transform:rotate(-4deg)}
+.ny-bt small{display:block;font-size:12.5px;color:#8A5A1E}.ny-bt b{display:block;font-size:22px;font-weight:600;color:#8E2A1E;font-family:"Nanum Myeongjo","Batang",serif;letter-spacing:.5px}.ny-bt span{font-size:12.5px;color:#7A5A2E}
+.ny-hero{background:linear-gradient(135deg,#FFF8E7,#FBEFD2)!important;border:1px solid #E8CF8E;position:relative}
+.ny-hero::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(178,58,42,.35);border-radius:12px;pointer-events:none}
+.ny-sc{background:conic-gradient(#B23A2A calc(var(--s)*1%),#F1DDB0 0)!important}
+.ny-sc b{color:#8E2A1E!important}.ny-sc small{color:#B0763A!important;font-size:9px!important;letter-spacing:-1px;bottom:16px!important}
+.ny-kw span{color:#8E2A1E!important;border-color:#E8CF8E!important}
 .ny-form{display:flex;flex-direction:column;gap:10px}
 .ny-cal{display:flex;gap:6px;align-items:center}
 .ny-cal button{font:inherit;font-size:13.5px;padding:6px 14px;border-radius:999px;border:1px solid #DCDFF3;background:#fff;cursor:pointer;color:#333}
