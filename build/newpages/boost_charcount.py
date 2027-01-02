@@ -34,7 +34,8 @@ HTML = r'''
 .cx-words span.hot{background:#ffeede;color:#8a4a12}
 .cx-long li{margin:4px 0;font-size:14px;line-height:1.6}
 .cx-long em{font-style:normal;color:#8a1f1f;font-size:12.5px;margin-left:4px}
-.cx-top .cx-sum{margin:0 0 4px}.cx-sum{font-size:14px;color:#445;margin:6px 0 0}
+.cx-top .cx-gl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 14px;font-size:13px}.cx-gl div{min-width:0}.cx-gl span{display:flex;justify-content:space-between;gap:6px}.cx-gl i{display:block;height:5px;border-radius:3px;background:#e6e8f7;margin-top:3px;overflow:hidden}.cx-gl i b{display:block;height:100%;background:#7f86e0}.cx-gl i b.o{background:#e0565b}@media(max-width:560px){.cx-gl{grid-template-columns:1fr}}
+.cx-sum{margin:0 0 4px}.cx-sum{font-size:14px;color:#445;margin:6px 0 0}
 @media(max-width:560px){.cx-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 <div class="cx-h" id="cxTabsH" style="margin-top:14px">문항 나누기 <span class="note" style="font-weight:400">— 자소서 문항마다 따로 세고, 합계도 봐요</span></div>
@@ -42,6 +43,8 @@ HTML = r'''
 <p class="cx-sum" id="cxSum"></p>
 <div class="cx-h">어디에 쓸 글인가요? <span class="note" style="font-weight:400">— 누르면 목표·기준이 맞춰져요</span></div>
 <div class="cx-chips" id="cxPre"></div>
+<div class="cx-h">한눈에 보기 <span class="note" style="font-weight:400">— 지금 글이 곳곳의 제한 안에 드는지</span></div>
+<div id="cxGl" class="cx-gl"></div>
 <div id="cxOverBox" hidden>
  <div class="cx-h">제한을 넘은 부분</div>
  <div class="cx-over" id="cxOver"></div>
@@ -72,7 +75,9 @@ var PRE=[
  ['유튜브 설명','최대 5,000자',5000,'all'],
  ['문자 SMS','90바이트(한글 45자)',90,'b2'],
  ['문자 LMS','2,000바이트(한글 1,000자)',2000,'b2'],
- ['구글 검색 설명','약 80~90자(한글)',90,'all']];
+ ['구글 검색 설명','약 80~90자(한글)',90,'all'],
+ ['나이스 학생부 (세특·행특)','1,500바이트 · 한글 3·엔터 2',1500,'b3',2],
+ ['나이스 학생부 (창체 특기사항)','1,500바이트 안팎 · 항목별 확인',1500,'b3',2]];
 function cnt(s,b){var nl=+($('#nl').value||1);var x=s.replace(/\r\n/g,'\n');
  if(b==='no')return x.replace(/\s/g,'').length;
  var n=x.replace(/\n/g,'').length+(x.split('\n').length-1)*nl;
@@ -93,7 +98,7 @@ $('#cxTabs').addEventListener('click',function(e){var b=e.target.closest('button
 /* 기준 */
 var ph='';PRE.forEach(function(p,i){ph+='<button type="button" class="cx-chip" data-i="'+i+'"><b>'+p[0]+'</b><span>'+p[1]+'</span></button>'});$('#cxPre').innerHTML=ph;
 $('#cxPre').addEventListener('click',function(e){var b=e.target.closest('.cx-chip');if(!b)return;var p=PRE[+b.dataset.i];
- $('#limit').value=p[2];$('#basis').value=p[3];['input','change'].forEach(function(ev){$('#limit').dispatchEvent(new Event(ev,{bubbles:true}));$('#basis').dispatchEvent(new Event(ev,{bubbles:true}))});
+ $('#limit').value=p[2];$('#basis').value=p[3];if(p[4]){$('#nl').value=String(p[4]);$('#nl').dispatchEvent(new Event('change',{bubbles:true}))}['input','change'].forEach(function(ev){$('#limit').dispatchEvent(new Event(ev,{bubbles:true}));$('#basis').dispatchEvent(new Event(ev,{bubbles:true}))});
  [].forEach.call($('#cxPre').children,function(c){c.classList.toggle('on',c===b)});run()});
 /* 제한 넘은 부분 */
 function cutAt(s,lim,b){var out='',n=0,nl=+($('#nl').value||1);for(var ch of s.replace(/\r\n/g,'\n')){var w;if(ch==='\n')w=b==='no'?0:nl;else if(/\s/.test(ch)&&b==='no')w=0;else{var c=ch.codePointAt(0);w=b==='b2'?(c<128?1:2):b==='b3'?(c<128?1:c<2048?2:c<65536?3:4):1}
@@ -113,7 +118,11 @@ function run(){var s=t.value,lim=+$('#limit').value||0,b=$('#basis').value||'all
  var ss=s.replace(/\n+/g,' ').split(/(?<=[.!?。？！])\s+|(?<=다\.)/).map(function(x){return x.trim()}).filter(Boolean);
  var lg=ss.map(function(x){return[x,Array.from(x).length]}).filter(function(a){return a[1]>80}).sort(function(a,b){return b[1]-a[1]}).slice(0,3);
  $('#cxLong').innerHTML=lg.length?lg.map(function(a){return'<li>'+esc(a[0].slice(0,70))+(a[0].length>70?'…':'')+'<em>'+a[1]+'자</em></li>'}).join(''):'<li style="list-style:none;margin-left:-20px;color:#667">80자 넘는 긴 문장이 없어요</li>';
+ var GL=[['사람인 자소서 1,000자',1000,'all'],['NCS 자소서 700자',700,'all'],['X(트위터) 280 (한글 2)',280,'xw'],['인스타그램 2,200자',2200,'all'],['유튜브 제목 100자',100,'all'],['문자 SMS 90바이트',90,'b2'],['문자 LMS 2,000바이트',2000,'b2'],['나이스 1,500바이트',1500,'nb']];
+ $('#cxGl').innerHTML=GL.map(function(g){var n=g[2]==='nb'?nbyte(s):g[2]==='xw'?xw(s):cnt(s,g[2]),r=n/g[1]*100;return'<div><span><em style="font-style:normal">'+g[0]+'</em><em style="font-style:normal;color:'+(r>100?'#c23a3a':'#556')+'">'+n.toLocaleString()+' / '+g[1].toLocaleString()+'</em></span><i><b class="'+(r>100?'o':'')+'" style="width:'+Math.min(100,r).toFixed(1)+'%"></b></i></div>'}).join('');
  tabs()}
+function xw(s){var n=0;for(var ch of s){var c=ch.codePointAt(0);n+=(c>=0x1100&&(c<=0x11FF||(c>=0x2E80&&c<=0xD7FF)||(c>=0xF900&&c<=0xFAFF)||(c>=0xFF00&&c<=0xFFEF)||c>=0x1F000))?2:1}return n}
+function nbyte(s){var by=0;for(var ch of s.replace(/\r\n/g,'\n')){if(ch==='\n'){by+=2;continue}var c=ch.codePointAt(0);by+=c<128?1:c<2048?2:c<65536?3:4}return by}
 $('#cxCut').onclick=function(){HL.copy(this.dataset.k||'','제한 글자 수까지만 복사했어요')};
 $('#cxSpell').onclick=function(){save();var S=HL.store.get('sp2:docs',null);if(!S||!S.q)S={cur:0,q:[]};var q=D.q[D.cur];
  S.q.push({t:q.t+' (글자수 세기)',x:t.value,lim:$('#limit').value||'',lt:$('#basis').value==='no'?'no':'all'});S.cur=S.q.length-1;HL.store.set('sp2:docs',S);location.href='/text/spell-helper.html'};
@@ -157,6 +166,9 @@ BODY = [
 ('바이트 계산 — 문자 90바이트, 한글은 몇 자?',
  '<p>문자 메시지(SMS)는 90바이트까지 한 통으로 보내지고, 넘으면 장문(LMS)으로 바뀌어 요금이 달라질 수 있어요. 일반적인 문자 기준에서 <b>한글 1자 = 2바이트, 영문·숫자·공백 = 1바이트</b>라서 한글만 쓰면 45자, 영문만 쓰면 90자예요. ‘문자 SMS’ 버튼을 누르면 90바이트 기준으로 맞춰지고, 넘는 부분이 빨갛게 표시돼요.</p>'
  '<p>웹 개발이나 데이터베이스 칸 크기를 정할 때는 UTF-8 기준을 써요. UTF-8에서 한글은 3바이트라서, VARCHAR(100) 같은 칸에 한글 33자 정도만 들어가는 경우가 있어요. ‘바이트(UTF-8, 한글 3)’ 숫자를 보면 바로 알 수 있어요. 공공기관 시스템이나 오래된 프로그램은 EUC-KR(한글 2바이트)을 쓰는 곳이 많아서 ‘바이트(한글 2)’가 맞아요.</p>'),
+('나이스(NEIS) 학생부 글자수 — 바이트로 세요',
+ '<p>선생님들이 학교생활기록부(세부능력 및 특기사항, 행동특성 및 종합의견, 창의적 체험활동 특기사항 등)를 나이스에 입력할 때는 글자 수가 아니라 <b>바이트</b>로 제한돼요. 나이스는 한글 1자를 3바이트, 영문·숫자·공백을 1바이트, 줄바꿈(엔터)을 2바이트로 세기 때문에 1,500바이트 항목에는 한글만 쓰면 약 500자가 들어가요. ‘나이스 학생부’ 버튼을 누르면 이 기준(UTF-8 바이트 + 줄바꿈 2자)으로 바로 맞춰져요.</p>'
+ '<p>항목별 제한 바이트는 학년도 기재요령에 따라 바뀔 수 있으니 그해 학교생활기록부 기재요령에서 꼭 확인하세요. 여러 학생 것을 한꺼번에 쓸 때는 ‘문항 나누기’로 학생마다 탭을 만들면 각자의 바이트를 따로 확인할 수 있어요.</p>'),
 ('원고지 매수 — 200자 원고지로 몇 장?',
  '<p>원고지 매수는 글을 200자 원고지에 옮겨 적었을 때 몇 장인지 어림한 숫자예요. 이 도구는 공백 포함 글자 수를 200으로 나눠 올림해서 보여 줘요. 실제 원고지는 문단 첫 칸을 비우고, 문장부호도 한 칸을 차지하고, 줄 끝 처리 규칙이 있어서 손으로 옮기면 10~20% 정도 더 나오는 경우가 많아요.</p>'
  '<p>독후감·백일장·글짓기 대회에서 “원고지 10매 이내”라고 하면 대략 2,000자 안쪽이에요. 여유 있게 1,700~1,800자로 쓰면 원고지로 옮겼을 때 넘칠 걱정이 줄어요. 원고지 양식이 필요하면 아래 ‘함께 쓰면 좋은 도구’의 인쇄용 양식을 이용하세요.</p>'),
@@ -171,6 +183,7 @@ BODY = [
 ]
 
 FAQ = [
+('나이스 학생부 바이트는 어떻게 세요?', '나이스는 한글 3바이트, 영문·숫자·공백 1바이트, 엔터 2바이트로 세요. ‘나이스 학생부’ 버튼을 누르면 그 기준으로 맞춰지고, ‘한눈에 보기’에도 1,500바이트 기준 막대가 나와요.'),
 ('글자수 계산기와 글자수 세기는 같은 건가요?', '네, 같은 뜻으로 쓰여요. 글을 넣으면 공백 포함·제외 글자 수와 바이트를 세어 주는 도구를 사람마다 글자수 세기, 글자수 확인, 글자수 계산이라고 불러요.'),
 ('자소서 문항 여러 개를 한 번에 셀 수 있나요?', '‘문항 나누기’에서 ＋ 문항을 누르면 문항마다 따로 글을 넣고 각각의 글자 수와 전체 합계를 볼 수 있어요. 최대 12문항까지 만들 수 있어요.'),
 ('제한을 넘은 부분만 지울 수 있나요?', '목표 글자 수를 넣으면 넘는 부분이 빨갛게 표시되고, ‘제한까지만 복사’를 누르면 제한 안쪽 글만 복사돼요. 다만 문장 중간이 잘릴 수 있으니 마지막 문장은 직접 다듬는 게 좋아요.'),
