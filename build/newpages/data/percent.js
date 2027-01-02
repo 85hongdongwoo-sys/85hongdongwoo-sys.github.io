@@ -52,6 +52,7 @@ var pin=false;$('#pcPin').onclick=function(){if(!TA||!TA.window){$('#pcTip').inn
  pin=!pin;TA.window.getCurrentWindow().setAlwaysOnTop(pin);this.classList.toggle('on',pin);try{localStorage.setItem('pc:pin',pin?'1':'')}catch(e){}};
 try{if(TA&&TA.window&&localStorage.getItem('pc:pin')){pin=true;TA.window.getCurrentWindow().setAlwaysOnTop(true);$('#pcPin').classList.add('on')}}catch(e){}
 var h=(location.hash||'').replace('#pc-','');if(h&&$('#pc-'+h))setTimeout(function(){$('#pcTabs [data-j="'+h+'"]')&&$('#pcTabs [data-j="'+h+'"]').click()},300);
+$('#pcRs').onclick=function(){try{localStorage.removeItem('pc:v')}catch(e){}location.hash='';location.reload()};
 tape();
 })();
 </script>

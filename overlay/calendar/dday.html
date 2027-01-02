@@ -53,8 +53,18 @@
 <div class="btns"><button class="btn ghost sm" id="lics" type="button" hidden>목록을 달력 파일(.ics)로</button><button class="btn ghost sm" id="share" type="button">지금 D-day 링크 복사</button></div>
 <!--hl-boost-tool-->
 <div class="dx">
+<div class="dx-h">날짜 계산기 <span class="note" style="font-weight:400">— ○일 후 날짜, 두 날짜 사이 기간, 남은 시간</span></div>
 <style>
 .dx{margin-top:16px;border-top:1px dashed #dfe3ee;padding-top:10px}
+.dx-tabs{display:flex;gap:4px;border-bottom:1.5px solid #E3E6F5;margin:6px 0 10px;overflow-x:auto;scrollbar-width:none}
+.dx-tabs button{flex:none;font:inherit;font-size:14px;padding:9px 12px;border:0;background:none;color:#6B7192;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1.5px}
+.dx-tabs button.on{color:#3C45C8;border-bottom-color:#5157D6;font-weight:500}
+.dx-cal{margin-top:10px;border:1px solid #E3E6F5;border-radius:12px;padding:8px;max-width:340px}
+.dx-cal h5{margin:0 0 6px;font-size:13.5px;font-weight:500;text-align:center;color:#2b2f55}
+.dx-cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12.5px}
+.dx-cal .g span{padding:5px 0;border-radius:8px;color:#333}
+.dx-cal .g .w{color:#8B95A1;font-size:11.5px}.dx-cal .g .su,.dx-cal .g .ho{color:#D9534F}.dx-cal .g .sa{color:#3C6FD6}
+.dx-cal .g .in{background:#EEF0FF}.dx-cal .g .st{outline:1.5px solid #A6ACF5}.dx-cal .g .en{background:#5157D6;color:#fff!important;font-weight:500}
 .dx-h{font-size:15px;font-weight:500;margin:16px 0 8px;color:#2b2f55}
 .dx-box{border:1px solid #E3E6F5;border-radius:14px;padding:12px;background:#fff}
 .dx-row{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
@@ -76,8 +86,8 @@
 .dx-pc a.b{flex:none;padding:8px 12px;border-radius:10px;background:#5157D6;color:#fff;font-size:13.5px;text-decoration:none}
 @media(max-width:560px){.dx-pc{flex-wrap:wrap}.dx-cd b{font-size:20px}}
 </style>
-<div class="dx-h">날짜 더하기·빼기 <span class="note" style="font-weight:400">— ○일 후·○개월 전은 며칠?</span></div>
-<div class="dx-box">
+<div class="dx-tabs" role="tablist"><button type="button" data-t="0" class="on">○일 후 날짜</button><button type="button" data-t="1">기간 계산</button><button type="button" data-t="2">카운트다운</button></div>
+<div class="dx-box dx-p" data-p="0">
  <div class="dx-row">
   <div class="f"><label for="dxA">기준일</label><input type="date" id="dxA"></div>
   <div class="f"><label for="dxS">더하기/빼기</label><select id="dxS"><option value="1">+ 후</option><option value="-1">− 전</option></select></div>
@@ -85,10 +95,9 @@
   <div class="f"><label for="dxU">단위</label><select id="dxU"><option value="d">일</option><option value="w">주</option><option value="m">개월</option><option value="y">년</option><option value="b">평일(영업일)</option></select></div>
  </div>
  <div class="dx-chips" id="dxChips"><button type="button" data-q="1,7,d">+7일</button><button type="button" data-q="1,30,d">+30일</button><button type="button" data-q="1,100,d">+100일</button><button type="button" data-q="1,1000,d">+1000일</button><button type="button" data-q="1,3,m">+3개월</button><button type="button" data-q="1,1,y">+1년</button><button type="button" data-q="1,10,b">평일 10일 후</button><button type="button" data-q="-1,100,d">−100일</button></div>
- <div class="dx-r" id="dxR"></div>
+ <div class="dx-r" id="dxR"></div><div class="dx-cal" id="dxCal"></div>
 </div>
-<div class="dx-h">두 날짜 사이 기간 <span class="note" style="font-weight:400">— ○년 ○개월 ○일, 시간까지</span></div>
-<div class="dx-box">
+<div class="dx-box dx-p" data-p="1" hidden>
  <div class="dx-row">
   <div class="f"><label for="dxP">시작일</label><input type="date" id="dxP"></div>
   <div class="f"><label for="dxQ">끝날</label><input type="date" id="dxQ"></div>
@@ -96,8 +105,7 @@
  <div class="dx-ck"><label><input type="checkbox" id="dxI"> 시작일도 1일로 세기(근무·여행 일수)</label><label><input type="checkbox" id="dxH"> 주말·공휴일 빼고 세기</label></div>
  <div class="dx-r" id="dxR2"></div>
 </div>
-<div class="dx-h">시·분·초 카운트다운</div>
-<div class="dx-box">
+<div class="dx-box dx-p" data-p="2" hidden>
  <div class="dx-row">
   <div class="f"><label for="dxT">날짜</label><input type="date" id="dxT"></div>
   <div class="f"><label for="dxTm">시각</label><input type="time" id="dxTm" value="00:00"></div>
@@ -185,7 +193,9 @@ function one(){var a=P($('#dxA').value),s=+$('#dxS').value,n=Math.max(0,parseInt
  if(u==='d')r=HL.addDays(a,s*n);else if(u==='w')r=HL.addDays(a,s*n*7);else if(u==='m')r=addM(a,s*n);else if(u==='y')r=addM(a,s*n*12);
  else{r=new Date(a);var k=0;while(k<n){r=HL.addDays(r,s);if(!off(r))k++}}
  var fromT=diff(t,r),h=hol(r),wk=r.getDay()===0||r.getDay()===6;
- $('#dxR').innerHTML='<b>'+fmt(r)+'</b>'+fmt(a).replace(/ \(.\)$/,'')+'에서 '+(u==='b'?'평일 '+n+'일(주말·공휴일 빼고)':n+(u==='d'?'일':u==='w'?'주':u==='m'?'개월':'년'))+' '+(s>0?'후':'전')+'예요. 오늘 기준 '+dd(fromT)+(fromT>0?' (앞으로 '+fromT+'일)':fromT<0?' ('+(-fromT)+'일 지남)':'')+(h?' · 이날은 '+h+'이에요':wk?' · 주말이에요':'')+(u==='m'||u==='y'?'<br><span class="note">달마다 날수가 달라 31일이 없는 달은 그달 마지막 날로 맞췄어요.</span>':'')}
+ $('#dxR').innerHTML='<b>'+fmt(r)+'</b>'+fmt(a).replace(/ \(.\)$/,'')+'에서 '+(u==='b'?'평일 '+n+'일(주말·공휴일 빼고)':n+(u==='d'?'일':u==='w'?'주':u==='m'?'개월':'년'))+' '+(s>0?'후':'전')+'예요. 오늘 기준 '+dd(fromT)+(fromT>0?' (앞으로 '+fromT+'일)':fromT<0?' ('+(-fromT)+'일 지남)':'')+(h?' · 이날은 '+h+'이에요':wk?' · 주말이에요':'')+(u==='m'||u==='y'?'<br><span class="note">달마다 날수가 달라 31일이 없는 달은 그달 마지막 날로 맞췄어요.</span>':'');cal(a,r)}
+function cal(a,r){var y=r.getFullYear(),m=r.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),lo=a<r?a:r,hi=a<r?r:a,o='<h5>'+y+'년 '+(m+1)+'월</h5><div class="g">'+W.split('').map(function(x){return '<span class="w">'+x+'</span>'}).join('');for(var i=0;i<f;i++)o+='<span></span>';
+ for(var d=1;d<=n;d++){var c=new Date(y,m,d),k=[],h=hol(c);if(c.getDay()===0)k.push('su');if(c.getDay()===6)k.push('sa');if(h)k.push('ho');if(c>lo&&c<hi)k.push('in');if(+c===+a)k.push('st');if(+c===+r)k.push('en');o+='<span class="'+k.join(' ')+'"'+(h?' title="'+h+'"':'')+'>'+d+'</span>'}$('#dxCal').innerHTML=o+'</div>'}
 function two(){var a=P($('#dxP').value),b=P($('#dxQ').value);if(!a||!b){$('#dxR2').textContent='두 날짜를 골라 주세요';return}var sw=a>b;if(sw){var x=a;a=b;b=x}
  var inc=$('#dxI').checked,n=diff(a,b)+(inc?1:0),y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate()+(inc?1:0);
  if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}
@@ -202,6 +212,7 @@ $('#dxA').value=ymd(t);$('#dxP').value=ymd(t);var d2=$('#d2');$('#dxQ').value=(d
 ['#dxT','#dxTm'].forEach(function(s){$(s).addEventListener('change',cd);$(s).addEventListener('input',cd)});
 $('#dxChips').onclick=function(e){var b=e.target.closest('[data-q]');if(!b)return;var q=b.dataset.q.split(',');$('#dxS').value=q[0];$('#dxN').value=q[1];$('#dxU').value=q[2];one()};
 if(d2)d2.addEventListener('change',function(){if(d2.value){$('#dxT').value=d2.value;cd()}});
+document.querySelectorAll('.dx-tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.dx-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.dx-p').forEach(function(p){p.hidden=p.dataset.p!==b.dataset.t})}});
 one();two();cd();TM=setInterval(cd,1000);
 })();
 </script><!--/hl-boost-js--></body>

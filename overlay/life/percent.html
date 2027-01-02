@@ -30,9 +30,9 @@
 <header class="top"><p class="crumb"><a href="/">홈</a> › <a href="/life/">생활·행정</a> › 퍼센트 계산</p><h1><b>퍼센트</b> 계산 — 14가지 한 화면</h1><p class="lead">○의 몇 %, 몇 %인지, 증감률, 할인가(연속 할인), 원래 가격 역산, %p, 부가세, 마진율, 점수 환산, 비례식까지 숫자만 넣으면 바로 나와요. 풀이식을 함께 보여 주고, PC에서는 항상 위에 띄우는 앱으로도 쓸 수 있어요.</p></header>
 <section class="card tool" id="tool"><div class="pc" id="pc">
 <style>
-.pc{--bg:#E9ECFA;--pn:#fff;--ink:#11142B;--sub:#4E5478;--ln:#CDD2EE;--ac:#5157D6;--acs:#2F33A6;--kf:#DDE1F8;--ok:#1F8A5B;--ng:#C8463D;
+.pc{--bg:#E9ECFA;--pn:#fff;--ink:#11142B;--sub:#4E5478;--ln:#CDD2EE;--ac:#5157D6;--acs:#2F33A6;--kf:#DDE1F8;--ok:#1F8A5B;--ng:#C8463D;--rb:#E4E6FF;--ib:#F3F4FA;
  background:var(--bg);border-radius:20px;padding:12px;color:var(--ink);box-sizing:border-box;font-family:inherit}
-.pc.dark{--bg:#14172A;--pn:#0D0F1E;--ink:#fff;--sub:#B4B9DC;--ln:#3A4068;--ac:#6C72EE;--acs:#C9CCFF;--kf:#262B4A;--ok:#5FD39A;--ng:#FF8C80}
+.pc.dark{--bg:#14172A;--pn:#0D0F1E;--ink:#fff;--sub:#B4B9DC;--ln:#3A4068;--ac:#6C72EE;--acs:#C9CCFF;--kf:#262B4A;--ok:#5FD39A;--ng:#FF8C80;--rb:#2A3070;--ib:#1B1F3A}
 .pc *{box-sizing:border-box}
 .pc-bar{display:flex;gap:4px;align-items:center;margin-bottom:8px}
 .pc-bar button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:500;padding:5px 8px;border-radius:8px;cursor:pointer}
@@ -48,16 +48,16 @@
 .pc-c h3{margin:0 0 8px;font-size:14px;font-weight:500;color:var(--acs);display:flex;justify-content:space-between;align-items:center}
 .pc-c h3 small{font-weight:400;color:var(--sub);font-size:11.5px}
 .pc-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px;line-height:1.4}
-.pc-q input{width:104px!important;flex:none;min-height:38px;border:1.5px solid var(--ln);border-radius:10px;padding:4px 9px;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--pn);text-align:right}
+.pc-q input{width:104px!important;flex:none;min-height:38px;border:1.5px solid var(--ln);border-radius:10px;padding:4px 9px;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--ib);text-align:right}
 .pc-q input.s{width:66px!important}
 .pc-q input:focus{outline:0;border-color:var(--ac)}
 .pc-q select{width:auto!important;flex:none;min-height:38px;border:1.5px solid var(--ln);border-radius:10px;padding:2px 6px;font:inherit;font-size:14.5px;background:var(--pn);color:var(--ink)}
-.pc-r{margin-top:9px;padding-top:8px;border-top:1px dashed var(--ln);display:flex;align-items:flex-end;gap:8px}
+.pc-r{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--rb);display:flex;align-items:center;gap:8px}
 .pc-r div{flex:1;min-width:0}
-.pc-r b{display:block;font-size:22px;font-weight:500;letter-spacing:-.3px;overflow-wrap:anywhere;word-break:keep-all}
+.pc-r b{display:block;font-size:24px;font-weight:500;color:var(--acs);letter-spacing:-.3px;overflow-wrap:anywhere;word-break:keep-all}
 .pc-r b.up{color:var(--ng)}.pc-r b.dn{color:#2F6FD6}
 .pc-r span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.5;overflow-wrap:anywhere;word-break:keep-all}
-.pc-r button{flex:none;border:1px solid var(--ln);background:var(--pn);color:var(--ink);font:inherit;font-size:12px;padding:5px 9px;border-radius:8px;cursor:pointer}
+.pc-r button{flex:none;border:0;background:var(--pn);box-shadow:0 1px 2px rgba(20,24,60,.12);color:var(--ink);font:inherit;font-size:12px;padding:5px 9px;border-radius:8px;cursor:pointer}
 .pc-tape{background:var(--pn);border:1px solid var(--ln);border-radius:12px;margin-top:8px;max-height:150px;overflow:auto;font-size:12.5px;display:none}
 .pc-tape.on{display:block}
 .pc-tape div{padding:6px 10px;border-top:1px dashed var(--ln)}
@@ -65,7 +65,7 @@
 .pc-tip{font-size:11.5px;color:var(--sub);text-align:center;margin-top:8px}
 @media(max-width:560px){.pc-grid{grid-template-columns:1fr}.pc-q input{width:92px!important}.pc-q input.s{width:58px!important}.pc{padding:10px}.pc-c{padding:10px}}
 </style>
-<div class="pc-bar"><button type="button" id="pcPin" title="다른 창 위에 항상 띄우기 (PC 앱에서)">📌 항상 위</button><button type="button" id="pcT">기록</button><span class="sp"></span><button type="button" id="pcD">🌙</button></div>
+<div class="pc-bar"><button type="button" id="pcPin" title="다른 창 위에 항상 띄우기 (PC 앱에서)">📌 항상 위</button><button type="button" id="pcT">기록</button><button type="button" id="pcRs">↺ 처음 값으로</button><span class="sp"></span><button type="button" id="pcD">🌙</button></div>
 <div class="pc-tabs" id="pcTabs"></div>
 <div class="pc-tape" id="pcTape"></div>
 <div class="pc-grid" id="pcGrid"></div>
@@ -142,6 +142,7 @@ var pin=false;$('#pcPin').onclick=function(){if(!TA||!TA.window){$('#pcTip').inn
  pin=!pin;TA.window.getCurrentWindow().setAlwaysOnTop(pin);this.classList.toggle('on',pin);try{localStorage.setItem('pc:pin',pin?'1':'')}catch(e){}};
 try{if(TA&&TA.window&&localStorage.getItem('pc:pin')){pin=true;TA.window.getCurrentWindow().setAlwaysOnTop(true);$('#pcPin').classList.add('on')}}catch(e){}
 var h=(location.hash||'').replace('#pc-','');if(h&&$('#pc-'+h))setTimeout(function(){$('#pcTabs [data-j="'+h+'"]')&&$('#pcTabs [data-j="'+h+'"]').click()},300);
+$('#pcRs').onclick=function(){try{localStorage.removeItem('pc:v')}catch(e){}location.hash='';location.reload()};
 tape();
 })();
 </script>
