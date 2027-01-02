@@ -10,6 +10,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from boost import boost
 
 SUBS = [
+    ('<option value="4.3">4.3 만점</option>', '<option value="4.3">4.3 만점</option><option value="4.0">4.0 만점</option>'),
+    ("function T(){return $('#scale').value==='4.3'?G43:G45}", "var G40={'A+':4.0,'A0':4.0,'B+':3.5,'B0':3.0,'C+':2.5,'C0':2.0,'D+':1.5,'D0':1.0,'F':0,'P':null,'NP':null};function T(){var v=$('#scale').value;return v==='4.3'?G43:v==='4.0'?G40:G45}"),
+    ("if(v==null||r[2]==='NP')return;", "if(v==null||r[2]==='NP')return;if(r[2]==='F'&&window.GPA_NOF)return;"),
     ('<td><button class="btn xs ghost" type="button" data-del="\'+i+\'">삭제</button></td></tr>\'', '<td><button class="btn xs ghost" type="button" data-del="\'+i+\'" aria-label="삭제" title="삭제">✕</button></td></tr>\''),
     ("$('#add').onclick=function(){rows.push(['',3,'A0',0,1]);draw()};",
      "window.GPA={rows:function(){return rows},set:function(r){rows=r;draw()},T:T,avg:avg};$('#add').onclick=function(){rows.push(['',3,'A0',0,1]);draw()};"),
@@ -30,7 +33,7 @@ HTML = r'''
 .gx-row .f{flex:1;min-width:120px;margin:0}
 .gx-res{background:#f4f5ff;border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.7;margin-top:8px;color:#2b2f55}
 .gx-res b{font-weight:600}
-.gx-conv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gx-conv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .gx-conv div{background:#f6f7fc;border-radius:10px;padding:8px 10px}
 .gx-conv small{display:block;color:#667;font-size:12.5px}.gx-conv b{font-size:17px;font-weight:600;color:#2b2f55}
 .gx-dist{display:flex;align-items:flex-end;gap:6px;height:110px;padding:6px 0;border-bottom:1px solid #e3e6f3}
@@ -48,6 +51,8 @@ textarea#gxPaste{width:100%;font-size:14px}
 <textarea id="gxPaste" rows="3" placeholder="예)&#10;자료구조 3 A+&#10;대학영어 2 B0&#10;교양체육 1 P"></textarea>
 <div class="btns" style="margin-top:6px"><button class="btn ghost sm" type="button" id="gxParse">과목 채우기</button><label class="chk"><input type="checkbox" id="gxAppend">지금 목록에 이어 붙이기</label></div>
 <p class="note" id="gxPSt"></p>
+<div class="gx-res" id="gxSub" style="margin-top:6px"></div>
+<label class="chk" style="margin-top:6px"><input type="checkbox" id="gxNoF">F 과목은 평점에서 빼고 보기 (재수강·삭제 예정일 때)</label>
 <div class="gx-h">만점 변환 <span class="note" style="font-weight:400">— 지금 평균 평점 기준, 비례 환산</span></div>
 <div class="gx-conv" id="gxConv"></div>
 <div class="gx-h">등급별 학점 분포</div>
@@ -84,7 +89,7 @@ $('#gxParse').onclick=function(){var t=GPA.T(),keys=Object.keys(t),out=[],skip=0
  GPA.set(($('#gxAppend').checked?GPA.rows():[]).concat(out));$('#gxPSt').textContent=out.length+'과목을 채웠어요'+(skip?' · 읽지 못한 줄 '+skip+'개':'')+'. 전공 여부를 확인해 주세요.'};
 /* 변환·분포 */
 function conv(){var a=GPA.avg(function(){return 1}),m=max();if(a==null){$('#gxConv').innerHTML='<div>성적을 넣으면 보여요</div>';return}
- var r=a/m,C=[['4.5 만점',r*4.5],['4.3 만점',r*4.3],['4.0 만점',r*4.0],['100점 만점',r*100]];
+ var r=a/m,C=[['4.5 만점',r*4.5],['4.3 만점',r*4.3],['4.0 만점',r*4.0],['5.0 만점',r*5],['100점 만점',r*100]];
  $('#gxConv').innerHTML=C.map(function(x){return'<div><small>'+x[0]+'</small><b>'+(x[0]==='100점 만점'?x[1].toFixed(1):f2(x[1]))+'</b></div>'}).join('')}
 function dist(){var t=GPA.T(),D={};GPA.rows().forEach(function(r){if(!r[4])return;var k=r[2].replace(/[+0-]$/,'')||r[2];if(r[2]==='NP')k='NP';D[k]=(D[k]||0)+(+r[1]||0)});
  var K=['A','B','C','D','F','P','NP'].filter(function(k){return D[k]}),mx=Math.max.apply(null,K.map(function(k){return D[k]}).concat([1]));
@@ -113,7 +118,10 @@ function grad(){var V=['gxTot','gxMaj','gxGen','gxDoneT','gxDoneM','gxDoneG'].ma
  var L=[['전체',V[3],V[0]],['전공',V[4],V[1]],['교양',V[5],V[2]]];
  $('#gxGrad').innerHTML=L.map(function(x){var p=x[2]?Math.min(100,x[1]/x[2]*100):0,r=Math.max(0,x[2]-x[1]);return'<div style="font-size:14px;display:flex;justify-content:space-between"><span>'+x[0]+' '+x[1]+' / '+x[2]+'학점</span><span>'+(r?'남은 '+r+'학점':'다 채웠어요 ✓')+'</span></div><div class="gx-bar"><i style="width:'+p.toFixed(1)+'%"></i></div>'}).join('')+(V[0]>V[3]?'<p class="note">한 학기 18학점씩 들으면 약 '+Math.ceil((V[0]-V[3])/18)+'학기가 더 필요해요.</p>':'')}
 ['gxTot','gxMaj','gxGen','gxDoneT','gxDoneM','gxDoneG'].forEach(function(k){$('#'+k).addEventListener('input',grad)});
-document.addEventListener('gpa',function(){conv();dist()});$('#scale').addEventListener('change',function(){cum()});
+function sub(){var t=GPA.T(),g=GPA.avg(function(r){return !r[3]}),tot=0,got=0;GPA.rows().forEach(function(r){if(!r[4])return;var c=+r[1]||0;tot+=c;if(r[2]!=='F'&&r[2]!=='NP')got+=c});
+ $('#gxSub').innerHTML='교양 평점 <b>'+(g==null?'-':f2(g))+'</b> · 신청 '+tot+'학점 중 취득 '+got+'학점 (취득률 '+(tot?(got/tot*100).toFixed(1):'-')+'%)'}
+$('#gxNoF').onchange=function(){window.GPA_NOF=this.checked;GPA.set(GPA.rows())};
+document.addEventListener('gpa',function(){conv();dist();sub()});sub();$('#scale').addEventListener('change',function(){cum()});
 conv();dist();sem();grad();
 })();
 </script>'''
