@@ -221,7 +221,8 @@ P = dict(slug='exchange-rate', url='/life/exchange-rate.html', sec=('생활·행
               '<li><a href="/text/address-en.html"><b>영문주소 변환</b><span>해외 직구·송금 때 영문 주소</span></a></li>'
               '<li><a href="/text/passport-name.html"><b>영어이름 변환</b><span>여권 영문 이름 표기</span></a></li>'
               '<li><a href="/calendar/worldtime/"><b>세계 시간</b><span>여행지 현재 시각</span></a></li>'
-              '<li><a href="/life/split-bill.html"><b>더치페이</b><span>여행 경비 나누기</span></a></li></ul></section>'),
+              '<li><a href="/life/split-bill.html"><b>더치페이</b><span>여행 경비 나누기</span></a></li>'
+              '<li><a href="/life/calculator.html"><b>계산기</b><span>%·부가세·공학용, PC 미니 계산기</span></a></li></ul></section>'),
          body=BODY, faq=FAQ,
          src='<li>현재 환율: open.er-api.com (국제 외환시장 중간값, 한 시간마다 확인)</li><li>일별 환율 그래프: frankfurter.app (유럽중앙은행 기준 환율)</li><li>현찰 스프레드율 참고: 하나은행 현재환율 조회(2026.12.31 고시)</li>')
 

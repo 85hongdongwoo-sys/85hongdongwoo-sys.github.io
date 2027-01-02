@@ -27,11 +27,14 @@
 .mc-k .s{font-size:13px}
 .mc-x{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
 .mc-x button{border:1px solid var(--ln);border-radius:10px;background:var(--pn);color:var(--ink);font-weight:500;font:inherit;font-size:12.5px;height:32px;cursor:pointer}
+.mc-s{display:none;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}.mc-s.on{display:grid}
+.mc-s button{border:1px solid var(--ln);border-radius:10px;background:var(--kf);color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;height:36px;cursor:pointer}
 .mc-tip{font-size:11.5px;color:var(--sub);text-align:center;margin-top:6px}
 </style>
-<div class="mc-bar"><button type="button" id="mcPin" title="다른 창 위에 항상 띄우기 (PC 앱에서)">📌 항상 위</button><button type="button" id="mcT">기록</button><span class="sp"></span><button type="button" id="mcD">🌙</button></div>
+<div class="mc-bar"><button type="button" id="mcPin" title="다른 창 위에 항상 띄우기 (PC 앱에서)">📌 항상 위</button><button type="button" id="mcT">기록</button><button type="button" id="mcSb">공학</button><span class="sp"></span><button type="button" id="mcD">🌙</button></div>
 <div class="mc-dp" id="mcDp" title="누르면 결과를 복사해요"><div class="mc-ex" id="mcEx"></div><div class="mc-v" id="mcV">0</div><div class="mc-ko" id="mcKo"></div></div>
 <div class="mc-tape" id="mcTape"></div>
+<div class="mc-s" id="mcS"><button type="button" data-k="sin(">sin</button><button type="button" data-k="cos(">cos</button><button type="button" data-k="tan(">tan</button><button type="button" data-k="log(">log</button><button type="button" data-k="ln(">ln</button><button type="button" data-k="√(">√</button><button type="button" data-k="^">xʸ</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="π">π</button></div>
 <div class="mc-k" id="mcK">
  <button type="button" class="f" data-k="C">C</button><button type="button" class="f" data-k="B">⌫</button><button type="button" class="f" data-k="%">%</button><button type="button" class="o" data-k="/">÷</button>
  <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="o" data-k="*">×</button>
