@@ -24,22 +24,24 @@ def _tpkg_file(rel):
 
 
 def source(rel):
-    """overlay에 이미 있으면(다른 작업이 만든 것) 그것을, 없으면 tpkg 원본을 쓴다. 단 이전 boost 결과 위에 또 덧붙이지 않도록 표식을 확인."""
-    ov = os.path.join(ROOT, 'overlay', rel)
-    try:
-        s = subprocess.run(['git', '-C', ROOT, 'show', 'origin/main:overlay/' + rel], capture_output=True, text=True).stdout
-    except Exception:
+    """보강 전 원본. 처음 보강할 때 build/newpages/boost_src/<rel> 에 원본을 남겨 두고, 그 뒤로는 늘 그 원본에서 다시 만든다.
+    (원본 생성기가 페이지를 새로 만들면 boost_src 파일을 지우고 다시 돌리면 된다)"""
+    keep = os.path.join(ROOT, 'build', 'newpages', 'boost_src', rel)
+    if os.path.exists(keep):
+        return open(keep, encoding='utf-8').read()
+    s = subprocess.run(['git', '-C', ROOT, 'show', 'origin/main:overlay/' + rel], capture_output=True, text=True).stdout
+    if s and 'hl-boost-v' in s:
         s = ''
-    if not s and os.path.exists(ov):
-        s = open(ov, encoding='utf-8').read()
+    if not s:
+        ov = os.path.join(ROOT, 'overlay', rel)
+        if os.path.exists(ov):
+            s = open(ov, encoding='utf-8').read()
+            if 'hl-boost-v' in s:
+                s = ''
     if not s:
         s = _tpkg_file(rel)
-    if 'hl-boost-' in s:   # 이미 보강한 적이 있으면 표식 사이를 걷어 내고 다시
-        s = re.sub(r'<!--hl-boost-start-->.*?<!--hl-boost-end-->', '', s, flags=re.S)
-        s = re.sub(r'<!--hl-boost-js-->.*?<!--/hl-boost-js-->', '', s, flags=re.S)
-        s = re.sub(r'<!--hl-boost-faq-->.*?<!--/hl-boost-faq-->', '', s, flags=re.S)
-        s = re.sub(r'<!--hl-boost-tool-->.*?<!--/hl-boost-tool-->', '', s, flags=re.S)
-        s = s.replace('<meta name="hl-boost-v" content="1">', '')
+    os.makedirs(os.path.dirname(keep), exist_ok=True)
+    open(keep, 'w', encoding='utf-8').write(s)
     return s
 
 
@@ -47,8 +49,11 @@ def _jesc(s):
     return re.sub(r'<[^>]+>', '', s)
 
 
-def boost(rel, tool_add=None, body=None, faq=None, h2=None, src_html=None):
+def boost(rel, tool_add=None, body=None, faq=None, h2=None, src_html=None, subs=None):
     s = source(rel)
+    for a, b in (subs or []):
+        assert a in s, ('boost subs: not found', a[:60])
+        s = s.replace(a, b, 1)
     # 1) 도구 카드 끝에 기능 블록
     if tool_add and tool_add[0]:
         i = s.index('<section class="card tool"')
