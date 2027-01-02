@@ -11,6 +11,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from boost import boost
 
 SUBS = [
+    ('<button type="button" class="chip" data-q="60">1분</button><button type="button" class="chip" data-q="180">3분</button><button type="button" class="chip" data-q="300">5분</button><button type="button" class="chip" data-q="600">10분</button><button type="button" class="chip" data-q="900">15분</button><button type="button" class="chip" data-q="1800">30분</button><button type="button" class="chip" data-q="3600">1시간</button>', '<button type="button" class="chip" data-q="10">10초</button><button type="button" class="chip" data-q="30">30초</button><button type="button" class="chip" data-q="60">1분</button><button type="button" class="chip" data-q="90">90초</button><button type="button" class="chip" data-q="120">2분</button><button type="button" class="chip" data-q="180">3분</button><button type="button" class="chip" data-q="300">5분</button><button type="button" class="chip" data-q="600">10분</button><button type="button" class="chip" data-q="900">15분</button><button type="button" class="chip" data-q="1200">20분</button><button type="button" class="chip" data-q="1800">30분</button><button type="button" class="chip" data-q="2400">40분</button><button type="button" class="chip" data-q="2700">45분</button><button type="button" class="chip" data-q="3600">1시간</button><button type="button" class="chip" data-q="5400">90분</button><button type="button" class="chip" data-q="7200">2시간</button>'),
+    ("if($('#snd').checked)beep(4);", "if($('#snd').checked)beep(4);TMX.end&&TMX.end();"),
+    ('<div class="bigclock" id="tv">05:00</div>', '<div id="tmLabel" style="text-align:center;font-size:17px;font-weight:600;color:#3b3fa8;min-height:1.3em"></div><div class="bigclock" id="tv">05:00</div>'),
     # 소리 고르기·진동을 위해 beep을 바깥에서 바꿀 수 있게
     ("function beep(n){var c=ac();if(!c)return;", "window.TMX=window.TMX||{};TMX.ac=ac;function beep(n){if(TMX.beep)return TMX.beep(n);var c=ac();if(!c)return;"),
     ("function show(){$('#tv').textContent=f2(left);", "TMX.st=function(){return{left:left,total:total,run:run}};function show(){TMX.draw&&TMX.draw(left,total,run);$('#tv').textContent=f2(left);"),
@@ -43,6 +46,8 @@ HTML = r'''
 .tx-m button.go{border:1px solid #cdd1ee;background:#fff;border-radius:8px;padding:3px 10px;font-size:13px;color:#3a3f7a;cursor:pointer}
 @media(max-width:560px){.tx-in{grid-template-columns:repeat(2,1fr)}.tx-multi{grid-template-columns:repeat(2,1fr)}.tx-big{font-size:36px}}
 </style>
+<div class="tx-row" style="justify-content:center"><input id="tmName" placeholder="타이머 이름 (예: 라면, 수학 문제 풀이)" maxlength="24" style="flex:1;min-width:180px;max-width:360px"><label class="chk"><input type="checkbox" id="tmRep">끝나면 다시 시작 (반복)</label></div>
+<p class="note" style="text-align:center">특정 날짜·시간까지 남은 시간은 <a href="/calendar/dday.html">디데이 계산</a>에서 볼 수 있어요.</p>
 <div class="tx-h">타임타이머 보기 <span class="note" style="font-weight:400">— 남은 시간이 빨간 원으로 줄어들어요</span></div>
 <div class="tx-dial"><canvas id="txDial" width="440" height="440" aria-label="남은 시간 원형 표시"></canvas></div>
 <div class="tx-h">소리·화면</div>
@@ -98,7 +103,10 @@ function dial(left,total,run){var W=440,R=190;cx.clearRect(0,0,W,W);cx.save();cx
  cx.fillStyle='#4a4f7a';cx.font='500 22px sans-serif';cx.textAlign='center';cx.textBaseline='middle';var step=tot/12,unit=tot<=3600?60:3600;
  for(var k=0;k<12;k++){var b=k/12*Math.PI*2-Math.PI/2;var v=Math.round(k*step/unit);cx.fillText(k===0?(tot/unit)+'':''+v,Math.cos(b)*(R-22),Math.sin(b)*(R-22))}
  cx.beginPath();cx.arc(0,0,26,0,7);cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#c9cce3';cx.lineWidth=3;cx.stroke();cx.restore()}
-TMX.draw=dial;var s=TMX.st();dial(s.left,s.total,s.run);
+TMX.draw=dial;
+var NM=HL.store.get('tm:name','');$('#tmName').value=NM;$('#tmLabel').textContent=NM;$('#tmName').addEventListener('input',function(){$('#tmLabel').textContent=this.value;HL.store.set('tm:name',this.value)});
+$('#tmRep').checked=!!O.rep;$('#tmRep').onchange=function(){O.rep=this.checked;HL.store.set('tm:opt',O)};var REPN=0;
+TMX.end=function(){var nm=$('#tmName').value.trim();if(nm){try{if(window.Notification&&Notification.permission==='granted')new Notification(nm+' 끝!')}catch(e){}document.title='⏰ '+nm+' 끝!'}if($('#tmRep').checked){REPN++;setTimeout(function(){$('#tgo').click()},1500);HL.toast('반복 '+REPN+'번째 끝 · 다시 시작해요')}};var s=TMX.st();dial(s.left,s.total,s.run);
 /* 뽀모도로 */
 var PM={i:0,ph:'w',left:0,end:0,run:false,iv:null},PDAY=new Date().toISOString().slice(0,10),PT=HL.store.get('pm:today',{d:PDAY,n:0});if(PT.d!==PDAY)PT={d:PDAY,n:0};
 ['pmW','pmS','pmL','pmN'].forEach(function(k){var v=(O.pm||{})[k];if(v)$('#'+k).value=v;$('#'+k).addEventListener('input',function(){O.pm=O.pm||{};O.pm[k]=this.value;HL.store.set('tm:opt',O);if(!PM.run&&!PM.started){PM.left=dur();pshow()}})});
@@ -172,6 +180,9 @@ BODY = [
  '<li><b>알림 허용</b> — 처음 시작할 때 브라우저가 알림을 물어보면 ‘허용’을 누르세요. 다른 탭이나 프로그램을 보고 있어도 화면 구석에 ‘타이머가 끝났어요’ 알림이 떠요.</li>'
  '<li><b>한 번 화면 누르기</b> — 휴대폰 브라우저는 사용자가 한 번이라도 화면을 눌러야 소리를 낼 수 있어요. 시작 버튼을 누르는 것으로 충분해요.</li>'
  '<li><b>화면 켜 두기</b> — 휴대폰은 화면이 꺼지면 소리가 늦게 나거나 안 날 수 있어요. ‘화면 꺼짐 막기’를 켜거나 충전기에 꽂아 두세요.</li></ol>'),
+('초 단위 타이머와 반복 타이머',
+ '<p>10초·30초·90초처럼 짧은 타이머는 발표 연습, 양치, 스트레칭, 운동 세트 사이 휴식에 많이 써요. 위쪽 버튼에 10초부터 2시간까지 자주 쓰는 시간을 모두 넣어 두었어요. ‘끝나면 다시 시작(반복)’을 켜면 시간이 끝날 때마다 소리가 나고 1.5초 뒤 같은 시간으로 다시 돌아가서, 30분마다 자세 바꾸기, 1시간마다 물 마시기처럼 정해진 간격 알림으로 쓸 수 있어요.</p>'
+ '<p>‘타이머 이름’을 적어 두면 시계 위에 크게 보이고, 끝났을 때 탭 제목과 알림에도 이름이 나와서 여러 창을 띄워 둔 상태에서도 무엇이 끝났는지 바로 알 수 있어요. 특정 날짜·시각까지 남은 시간(예: 시험일, 전역일)은 디데이 계산 도구가 더 편해요.</p>'),
 ('구글 타이머·네이버 타이머와 비교',
  '<p>검색창에서 바로 뜨는 구글·네이버 타이머는 간단하지만, 검색 결과 페이지를 벗어나면 꺼지고 뽀모도로·인터벌·여러 개 동시 타이머는 없어요. 이 페이지는 북마크나 홈 화면에 추가해 두면 앱처럼 바로 열리고, 설정한 소리·뽀모도로 시간·여러 개 타이머가 저장돼요. 회원가입이나 설치 없이 PC와 휴대폰 어디서나 같은 기능을 쓸 수 있어요.</p>'),
 ]
