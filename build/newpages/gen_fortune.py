@@ -147,7 +147,7 @@ P = dict(slug='today', url='/saju/today.html', sec=('게임·테스트·운세',
   lead='생년월일을 넣으면 오늘의 총운과 재물·연애·건강·일 운, 행운의 색·숫자, 앞뒤 7일 흐름까지 보여 줘요. 12띠 년생별 운세와 12별자리 운세, 내일 운세도 한 화면에서 봐요.',
   desc='오늘의 운세를 생년월일로 무료로 봐요. 총운 점수와 재물·연애·건강·일 운, 행운의 색·숫자, 7일 흐름에 띠별 운세(년생별)와 별자리 운세, 내일 운세까지 한 화면에. 일진·십신 근거도 보여 줘요.',
   tool=TOOL,
-  rel=('<section class="card rel"><h2>함께 보면 좋은 것</h2><ul>'
+  rel=('<section class="card rel"><h2>함께 보면 좋은 것</h2><ul><li><a href="/saju/star-today.html"><b>오늘의 별자리 운세</b><span>12별자리 점수·내일 운세·별자리 궁합</span></a></li>'
        '<li><a href="/saju/ilju/"><b>60일주 풀이</b><span>태어난 날 간지로 보는 성격·연애·직업</span></a></li>'
        '<li><a href="/saju/tti-today.html"><b>오늘의 띠별 운세</b><span>12띠 년생별·내일 운세·띠 궁합</span></a></li>'
        '<li><a href="/calendar/zodiac.html"><b>띠 계산</b><span>출생 연도 → 띠·간지, 입춘 기준</span></a></li>'
