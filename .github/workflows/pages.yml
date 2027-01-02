@@ -97,6 +97,9 @@ jobs:
         run: |
           mkdir -p _site/data/its
           if git fetch -q --depth 1 origin data-its; then git archive FETCH_HEAD | tar -x -C _site/data/its; fi
+      - name: 로또 당첨번호 화면에 최신 회차 넣기 (검색용 HTML)
+        continue-on-error: true
+        run: python3 build/pubdata/lotto_static.py _site
       - name: 공공데이터 지도 10종에 지역별 현황 표·사용법 글 넣기
         continue-on-error: true
         run: python3 build/pubdata/summary.py _site

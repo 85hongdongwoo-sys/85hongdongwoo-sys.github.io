@@ -330,10 +330,90 @@ def rest():
         rows.append([x.get('unitName', ''), la, lo, x.get('routeName', ''), (fd.get(k) or [])[:6], ol.get(k)])
     write('rest.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'cols': ['name', 'lat', 'lng', 'route', 'foods', 'oil'], 'rows': rows}); log('rest ok', len(rows))
 
+# ── 로또6/45 당첨번호 (동행복권 공개 당첨결과, 1회~최신) → rank/lotto.json ──
+def _won(n):
+    n = int(n or 0)
+    if not n: return '-'
+    e, m = divmod(n // 10000, 10000)
+    return ((f'{e}억 ' if e else '') + (f'{m:,}만 ' if m else '')).strip() + ' 원'
+def lotto():
+    U = 'https://www.dhlottery.co.kr/lt645/selectPstLt645InfoNew.do?srchDir=center&srchLtEpsd=%d'
+    H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
+         'X-Requested-With': 'XMLHttpRequest', 'Referer': 'https://www.dhlottery.co.kr/lt645/result', 'Accept': 'application/json'}
+    def call(c):
+        req = urllib.request.Request(U % c, headers=H)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return (json.loads(r.read().decode('utf-8', 'replace')).get('data') or {}).get('list') or []
+    try: prev = json.loads(get(LIVE + 'rank/lotto.json', tries=2))
+    except Exception: prev = {}
+    D = {d[0]: d for d in prev.get('draws', [])}
+    full = bool(D) and min(D) == 1 and len(D) == max(D)
+    # 토요일 20:35 추첨 → 21시 이후부터 새 회차를 찾는다. 자료가 빠졌으면 전부 다시 받는다.
+    start = (max(D) + 1) if full else 1
+    est = 1 + (NOW.date() - datetime(2002, 12, 7, tzinfo=KST).date()).days // 7
+    if full and start > est and not FORCE:
+        write('rank/lotto.json', prev); log('lotto kept', max(D)); return
+    c = start + 5
+    while c <= est + 10:
+        try: L = call(c)
+        except Exception as e: log('lotto call', c, repr(e)[:120]); break
+        for x in L:
+            n = int(x['ltEpsd']); y = str(x.get('ltRflYmd') or '')
+            D[n] = [n, f'{y[:4]}.{y[4:6]}.{y[6:8]}', sorted(int(x[f'tm{i}WnNo']) for i in range(1, 7)), int(x['bnsWnNo']),
+                    _won(x.get('rnk1WnAmt')), int(x.get('rnk1WnNope') or 0),
+                    [int(x.get(k) or 0) for k in ('rnk2WnAmt', 'rnk2WnNope', 'rnk3WnAmt', 'rnk3WnNope', 'rnk4WnNope', 'rnk5WnNope')],
+                    [int(x.get(k) or 0) for k in ('winType1', 'winType2', 'winType3')], int(x.get('rlvtEpsdSumNtslAmt') or 0), int(x.get('rnk1WnAmt') or 0)]
+        c += 10; time.sleep(0.3)
+    if not D: raise RuntimeError('lotto: no data')
+    ks = sorted(D); draws = [D[k] for k in ks]
+    freq = [0] * 45; bfreq = [0] * 45
+    for d in draws:
+        for v in d[2]: freq[v - 1] += 1
+        bfreq[d[3] - 1] += 1
+    write('rank/lotto.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'latest': ks[-1], 'freq': freq, 'bfreq': bfreq, 'freqFrom': ks[0], 'drawsFrom': ks[0], 'draws': draws})
+    log('lotto ok', ks[0], ks[-1], len(ks))
+
+# ── 로또 1등 당첨 판매점 (회차별, 262회부터 공개) → rank/lotto-shops.json(화면용) + rank/lotto-shopagg.json(누적) ──
+def lotto_shops():
+    U = 'https://www.dhlottery.co.kr/wnprchsplcsrch/selectLtWnShp.do?srchWnShpRnk=1&srchLtEpsd=%d&srchShpLctn='
+    H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
+         'X-Requested-With': 'XMLHttpRequest', 'Referer': 'https://www.dhlottery.co.kr/wnprchsplcsrch/home', 'Accept': 'application/json'}
+    latest = json.load(open(os.path.join(OUT, 'rank/lotto.json'), encoding='utf-8'))['latest']
+    try: A = json.loads(get(LIVE + 'rank/lotto-shopagg.json', tries=2))
+    except Exception: A = {}
+    done = set(A.get('done', [])); S = A.get('S', {}); R = {int(k): v for k, v in A.get('R', {}).items()}
+    todo = [n for n in range(latest, 261, -1) if n not in done][:350]
+    for n in todo:
+        try:
+            req = urllib.request.Request(U % n, headers=H)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                L = (json.loads(r.read().decode('utf-8', 'replace')).get('data') or {}).get('list') or []
+        except Exception as e:
+            log('lotto shops', n, repr(e)[:120]); break
+        row = []
+        for x in L:
+            i = str(x.get('ltShpId') or x.get('shpNm'))
+            t = x.get('atmtPsvYn') or ''
+            e = S.get(i) or [x.get('shpNm') or '', (x.get('shpAddr') or '').strip(), x.get('region') or '', x.get('shpLat'), x.get('shpLot'), 0, []]
+            e[0] = x.get('shpNm') or e[0]; e[1] = (x.get('shpAddr') or e[1]).strip()
+            if n not in e[6]: e[5] += 1; e[6].append(n)
+            S[i] = e; row.append([i, t])
+        R[n] = row; done.add(n); time.sleep(0.25)
+    write('rank/lotto-shopagg.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'done': sorted(done), 'S': S, 'R': {str(k): v for k, v in R.items()}})
+    rec = []
+    for n in sorted(R, reverse=True)[:30]:
+        rec.append([n, [[S[i][0], S[i][1], S[i][2], t, S[i][3], S[i][4], S[i][5]] for i, t in R[n] if i in S]])
+    top = sorted(S.values(), key=lambda e: (-e[5], -max(e[6] or [0])))[:300]
+    reg = {}
+    for e in S.values(): reg[e[2] or '기타'] = reg.get(e[2] or '기타', 0) + e[5]
+    write('rank/lotto-shops.json', {'updated': NOW.strftime('%Y-%m-%d %H:%M'), 'latest': latest, 'from': min(done) if done else None, 'n': len(done),
+                                    'recent': rec, 'top': [[e[0], e[1], e[2], e[3], e[4], e[5], sorted(e[6])[-5:]] for e in top], 'region': reg})
+    log('lotto shops ok', len(done), len(S))
+
 JOBS = [  # (이름, 함수, 필요한 키, 몇 시간마다, 나눠 저장?)
     ('pharmacy', pharmacy, DK, 24, True), ('er', er, DK, 1, True), ('ev', ev, DK, 3, True), ('parking', parking, DK, 24 * 7, True),
     ('toilet', toilet, DK, 24 * 7, True), ('air.json', air, DK, 1, False), ('air24.json', air24, DK, 1, False), ('airfc.json', airfc, DK, 3, False), ('festival', festival, DK, 24, True), ('camping', camping, DK, 24 * 7, True),
-    ('fuel', fuel, OK, 6, True), ('rest.json', rest, EK, 6, False)]
+    ('fuel', fuel, OK, 6, True), ('rest.json', rest, EK, 6, False), ('rank/lotto.json', lotto, 'dh', 1, False), ('rank/lotto-shopagg.json', lambda: keep_live('rank/lotto-shopagg.json', False), 'dh', 1, False), ('rank/lotto-shops.json', lotto_shops, 'dh', 1, False)]
 
 # ── 아파트 실거래가 (서울·경기·인천 전 시군구, 최근 12개월 매매 + 가능하면 전월세) ──
 # 법정동코드 5자리(LAWD_CD). 구가 있는 시는 구 단위. 2026-02 화성 4개 구, 2026-07 인천 개편(제물포·영종·서해·검단) 반영.
